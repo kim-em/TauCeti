@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean tangent space of the probability simplex
 
-For a finite index type `ι`, the tangent space of the probability simplex on `ι` is the kernel
-of the coordinate sum, with the Euclidean structure induced from the coordinate space. Its
-vectors are those of `TauCeti.singleParityCheckCode ℝ ι`. A permutation `σ` of `ι` permutes the
-coordinates of this space by a linear isometry equivalence (`TauCeti.permSimplexTangent σ`).
+For a finite index type $`\iota`, the tangent space of the probability simplex on $`\iota` is the
+kernel of the coordinate sum, with the Euclidean structure induced from the coordinate space. Its
+vectors are those of {name}`TauCeti.singleParityCheckCode` over ℝ and ι. A permutation $`\sigma` of
+$`\iota` permutes the coordinates of this space by a linear isometry equivalence
+({forward}`TauCeti.permSimplexTangent` applied to σ).
 -/
 
 public noncomputable section
@@ -67,19 +71,19 @@ theorem two_le_finrank_simplexTangent (h : 3 ≤ Fintype.card ι) :
 
 variable {ι}
 
-/-- The permutation of coordinates `z ↦ z ∘ σ⁻¹` by a permutation `σ` of the labels, as a linear
-isometry equivalence of the simplex tangent space `simplexTangent ι`: Mathlib's coordinate
-permutation `LinearIsometryEquiv.piLpCongrLeft` restricted to the sum-zero hyperplane, which it
-maps onto itself. -/
+/-- The permutation of coordinates $`z \mapsto z \circ \sigma^{-1}` by a permutation {lean}`σ` of
+the labels, as a linear isometry equivalence of the simplex tangent space {lean}`simplexTangent ι`:
+Mathlib's coordinate permutation {name}`LinearIsometryEquiv.piLpCongrLeft` restricted to the
+sum-zero hyperplane, which it maps onto itself. -/
 def permSimplexTangent (σ : Equiv.Perm ι) : simplexTangent ι ≃ₗᵢ[ℝ] simplexTangent ι :=
   ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ σ).submoduleMap (simplexTangent ι)).trans
     (LinearIsometryEquiv.ofEq _ _ <| by
       ext z
       simp [Submodule.mem_map_equiv, Equiv.sum_comp])
 
-/-- As a vector of the coordinate space, the permuted vector is the image of `z` under Mathlib's
-coordinate permutation `LinearIsometryEquiv.piLpCongrLeft`. Not `@[simp]`: the coordinate form
-`permSimplexTangent_apply` is the simp normal form. -/
+/-- As a vector of the coordinate space, the permuted vector is the image of {lean}`z` under
+Mathlib's coordinate permutation {name}`LinearIsometryEquiv.piLpCongrLeft`. Not {attr}`@[simp]`: the
+coordinate form {forward}`permSimplexTangent_apply` is the simp normal form. -/
 theorem coe_permSimplexTangent (σ : Equiv.Perm ι) (z : simplexTangent ι) :
     (permSimplexTangent σ z : EuclideanSpace ℝ ι) =
       LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ σ (z : EuclideanSpace ℝ ι) := by
@@ -87,13 +91,14 @@ theorem coe_permSimplexTangent (σ : Equiv.Perm ι) (z : simplexTangent ι) :
   -- rather than as a term-mode `rfl` lemma that importers would have to check.
   rfl
 
-/-- The coordinates of the permuted vector: `(σ · z)_k = z_{σ⁻¹ k}`. -/
+/-- The coordinates of the permuted vector: $`(\sigma \cdot z)_k = z_{\sigma^{-1} k}`. -/
 @[simp]
 theorem permSimplexTangent_apply (σ : Equiv.Perm ι) (z : simplexTangent ι) (k : ι) :
     (permSimplexTangent σ z).val k = z.val (σ.symm k) := by
   rw [coe_permSimplexTangent, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply]
 
-/-- The inverse of the permutation isometry of `σ` is the permutation isometry of `σ⁻¹`. -/
+/-- The inverse of the permutation isometry of {lean}`σ` is the permutation isometry of
+$`\sigma^{-1}`. -/
 @[simp]
 theorem permSimplexTangent_symm (σ : Equiv.Perm ι) :
     (permSimplexTangent σ).symm = permSimplexTangent σ.symm :=
@@ -109,7 +114,7 @@ theorem permSimplexTangent_refl :
     ext k
     simp
 
-/-- Permuting by `σ` and then by `τ` is permuting by the composite `σ.trans τ`. -/
+/-- Permuting by {lean}`σ` and then by {lean}`τ` is permuting by the composite {lean}`σ.trans τ`. -/
 theorem permSimplexTangent_trans (σ τ : Equiv.Perm ι) :
     permSimplexTangent (σ.trans τ) = (permSimplexTangent σ).trans (permSimplexTangent τ) :=
   LinearIsometryEquiv.ext fun z => by

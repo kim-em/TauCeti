@@ -13,30 +13,34 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Convex.Join
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empty lattice segments and triangles are unimodular
 
-Let `L : Submodule ℤ E` be a lattice in a real vector space `E`. A finite set `s` of at most three
-points whose convex hull meets `L` exactly in the points of `s` has index `1`: its edge lattice is
-its direction lattice. The dimension of `E` is arbitrary, and `s` need not be affinely
-independent.
+Let {lean}`∀ (E : Type) [AddCommGroup E] [Module ℝ E] (L : Submodule ℤ E), True` be a lattice in a
+real vector space $`E`. A finite set $`s` of at most three points whose convex hull meets $`L`
+exactly in the points of $`s` has index $`1`: its edge lattice is its direction lattice. The
+dimension of $`E` is arbitrary, and $`s` need not be affinely independent.
 
 ## Main statements
 
-* `Submodule.edgeLattice_eq_directionLattice_of_card_le_three`: a set of at most three points
-  whose convex hull meets `L` exactly in these points has equal edge and direction lattices.
-* `Submodule.latticeIndex_eq_one_of_card_le_three`: a set of at most three points whose convex
-  hull meets `L` exactly in these points has index `1`.
+* {forward}`Submodule.edgeLattice_eq_directionLattice_of_card_le_three`: a set of at most three
+  points whose convex hull meets $`L` exactly in these points has equal edge and direction lattices.
+* {forward}`Submodule.latticeIndex_eq_one_of_card_le_three`: a set of at most three points whose
+  convex hull meets $`L` exactly in these points has index $`1`.
 
 ## Implementation notes
 
-The proof writes a vector `z` of `L` parallel to `s = {a, b, c}` as `z = α • (b - a) + β • (c - a)`
-and removes the integer parts of `α` and `β`. The fractional parts `α'`, `β'` give the lattice
-point `a + α' • (b - a) + β' • (c - a)` of the parallelogram on `a`, `b`, `c`. If `α' + β' ≤ 1`,
-this point lies in the triangle, so it is a point of `s`. Otherwise its reflection
-`b + c - (a + α' • (b - a) + β' • (c - a))` lies in the triangle and is a point of `s`. In both
-cases `z` lies in the edge lattice of `s`.
+The proof writes a vector $`z` of $`L` parallel to $`s = \{a, b, c\}` as
+$`z = \alpha \cdot (b - a) + \beta \cdot (c - a)` and removes the integer parts of $`\alpha` and
+$`\beta`. The fractional parts $`\alpha'`, $`\beta'` give the lattice point
+$`a + \alpha' \cdot (b - a) + \beta' \cdot (c - a)` of the parallelogram on $`a`, $`b`, $`c`. If
+$`\alpha' + \beta' \le 1`, this point lies in the triangle, so it is a point of $`s`. Otherwise its
+reflection $`b + c - (a + \alpha' \cdot (b - a) + \beta' \cdot (c - a))` lies in the triangle and is
+a point of $`s`. In both cases $`z` lies in the edge lattice of $`s`.
 
 ## References
 
@@ -51,9 +55,10 @@ namespace Submodule
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] (L : Submodule ℤ E)
 
-/-- Let `a`, `b`, `c` be points of a finite set `s` with `a ∈ L`, such that each point of `L` in
-the convex hull of `s` is a point of `s`. A vector `x • (b - a) + y • (c - a)` of `L` with
-`0 ≤ x`, `0 ≤ y` and `x + y ≤ 1` lies in the edge lattice of `s`. -/
+/-- Let {lean}`a`, {lean}`b`, {lean}`c` be points of a finite set {lean}`s` with $`a \in L`, such
+that each point of {lean}`L` in the convex hull of {lean}`s` is a point of {lean}`s`. A vector
+$`x \cdot (b - a) + y \cdot (c - a)` of {lean}`L` with $`0 \le x`, $`0 \le y` and $`x + y \le 1`
+lies in the edge lattice of {lean}`s`. -/
 private theorem smul_sub_add_smul_sub_mem_edgeLattice_of_add_le_one {s : Finset E} {a b c : E}
     (ha : a ∈ s) (hb : b ∈ s) (hc : c ∈ s) (haL : a ∈ L)
     (hempty : convexHull ℝ (s : Set E) ∩ L ⊆ s)
@@ -74,8 +79,9 @@ private theorem smul_sub_add_smul_sub_mem_edgeLattice_of_add_le_one {s : Finset 
   have h := L.sub_mem_edgeLattice s hp ha (L.sub_mem hpL haL)
   rwa [add_assoc, add_sub_cancel_left] at h
 
-/-- Let `a`, `b`, `c` be points of a finite set `s` whose convex hull meets `L` exactly in `s`.
-Each vector `α • (b - a) + β • (c - a)` of `L` lies in the edge lattice of `s`. -/
+/-- Let {lean}`a`, {lean}`b`, {lean}`c` be points of a finite set {lean}`s` whose convex hull meets
+{lean}`L` exactly in {lean}`s`. Each vector $`\alpha \cdot (b - a) + \beta \cdot (c - a)` of
+{lean}`L` lies in the edge lattice of {lean}`s`. -/
 private theorem smul_sub_add_smul_sub_mem_edgeLattice {s : Finset E} {a b c : E} (ha : a ∈ s)
     (hb : b ∈ s) (hc : c ∈ s) (hempty : convexHull ℝ (s : Set E) ∩ L = s) {α β : ℝ}
     (hz : α • (b - a) + β • (c - a) ∈ L) :
@@ -110,8 +116,8 @@ private theorem smul_sub_add_smul_sub_mem_edgeLattice {s : Finset E} {a b c : E}
     (L.smul_sub_add_smul_sub_mem_edgeLattice_of_add_le_one ha hb hc (hsL a ha) hempty.le
       (by linarith [Int.fract_lt_one α]) (by linarith [Int.fract_lt_one β]) (by linarith) hreflL)
 
-/-- A finite set `s` of at most three points whose convex hull meets `L` exactly in `s` has equal
-edge lattice and direction lattice. -/
+/-- A finite set {lean}`s` of at most three points whose convex hull meets {lean}`L` exactly in
+{lean}`s` has equal edge lattice and direction lattice. -/
 theorem edgeLattice_eq_directionLattice_of_card_le_three {s : Finset E} (hcard : s.card ≤ 3)
     (hempty : convexHull ℝ (s : Set E) ∩ L = s) :
     L.edgeLattice s = L.directionLattice s := by
@@ -136,8 +142,9 @@ theorem edgeLattice_eq_directionLattice_of_card_le_three {s : Finset E} (hcard :
   obtain ⟨α, β, rfl⟩ := mem_span_pair.1 hzV
   exact L.smul_sub_add_smul_sub_mem_edgeLattice ha hb hc hempty hzL
 
-/-- A set `s` of at most three points whose convex hull meets `L` exactly in `s` has index `1`.
-The dimension of `E` is arbitrary, and `s` need not be affinely independent. -/
+/-- A set {lean}`s` of at most three points whose convex hull meets {lean}`L` exactly in {lean}`s`
+has index $`1`. The dimension of {lean}`E` is arbitrary, and {lean}`s` need not be affinely
+independent. -/
 theorem latticeIndex_eq_one_of_card_le_three {s : Finset E} (hcard : s.card ≤ 3)
     (hempty : convexHull ℝ (s : Set E) ∩ L = s) :
     L.latticeIndex s = 1 := by

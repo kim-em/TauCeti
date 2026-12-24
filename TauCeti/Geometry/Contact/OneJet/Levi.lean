@@ -10,55 +10,61 @@ import TauCeti.Geometry.Contact.Levi
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of the Cartan distribution of a first-jet bundle
 
-Let `V` be a smooth real line bundle over a smooth finite-dimensional manifold `M` without
-boundary, and let `ξ` be the Cartan distribution of its first-jet bundle `J¹V`
-(`TauCeti.FirstJetBundle.cartanDistribution`), the kernel of the `V`-valued Cartan form `θ`
-(`TauCeti.FirstJetBundle.cartanForm`). Since `θ` at a first jet `j` over `x` is onto `Vₓ`, it
-identifies the contact line `T_j J¹V ⧸ ξ_j` with `Vₓ`. This file computes the Levi form of `ξ`
-through this identification: it is the exterior derivative of the Cartan form,
+Let $`V` be a smooth real line bundle over a smooth finite-dimensional manifold $`M` without
+boundary, and let $`\xi` be the Cartan distribution of its first-jet bundle $`J^1V`
+({name}`TauCeti.FirstJetBundle.cartanDistribution`), the kernel of the $`V`-valued Cartan form
+$`\theta` ({name}`TauCeti.FirstJetBundle.cartanForm`). Since $`\theta` at a first jet $`j` over $`x`
+is onto $`V_x`, it identifies the contact line $`T_j J^1V / \xi_j` with $`V_x`. This file computes
+the Levi form of $`\xi` through this identification: it is the exterior derivative of the Cartan
+form,
 
-`θ (L_ξ (u, v)) = dθ (u, v) = B' a - B a'`
+$`\theta (L_{\xi} (u, v)) = d\theta (u, v) = B' a - B a'`
 
-for tangent vectors `u = (a, w, B)` and `v = (a', w', B')` of `ξ_j`, read in the chart at `j`
-(`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution`). The proof transports
-the Levi form along the chart at `j`, a local diffeomorphism, to the Levi form of the kernel of
-the first-jet contact form `dz - A dq`, whose exterior derivative is the evaluation pairing
-`dq ∧ dA` (`TauCeti.mextDeriv_firstJetContactForm_apply`).
+for tangent vectors $`u = (a, w, B)` and $`v = (a', w', B')` of $`\xi_j`, read in the chart at $`j`
+({forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution`). The proof
+transports the Levi form along the chart at $`j`, a local diffeomorphism, to the Levi form of the
+kernel of the first-jet contact form $`dz - A\, dq`, whose exterior derivative is the evaluation
+pairing $`dq \wedge dA` ({name}`TauCeti.mextDeriv_firstJetContactForm_apply`).
 
-Along the zero section the tangent space of `J¹V` splits canonically as `TₓM × J¹Vₓ`
-(`TauCeti.Bundle.zeroSectionTangentEquiv`): the first summand is the differential of the zero
-section, the second the vertical vectors. A vector `(a, J)` lies in the Cartan distribution exactly
-when the value of the jet `J` vanishes
-(`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_symm_mem_cartanDistribution_iff`), that is, when
-`J` is the jet of a homomorphism `B : TₓM →L Vₓ` (`TauCeti.FirstJetBundle.ofDeriv`). On such
-vectors the Levi form is the **tautological pairing** between `TₓM` and `Hom(TₓM, Vₓ)`:
+Along the zero section the tangent space of $`J^1V` splits canonically as $`T_xM \times J^1V_x`
+({name}`TauCeti.Bundle.zeroSectionTangentEquiv`): the first summand is the differential of the zero
+section, the second the vertical vectors. A vector $`(a, J)` lies in the Cartan distribution exactly
+when the value of the jet $`J` vanishes
+({name}`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_symm_mem_cartanDistribution_iff`), that is,
+when $`J` is the jet of a homomorphism $`B : T_xM \to L V_x`
+({name}`TauCeti.FirstJetBundle.ofDeriv`). On such vectors the Levi form is the *tautological
+pairing* between $`T_xM` and $`\operatorname{Hom}(T_xM, V_x)`:
 
-`θ (L_ξ ((a, B), (a', B'))) = B' a - B a'`
+$`\theta (L_{\xi} ((a, B), (a', B'))) = B' a - B a'`
 
-(`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`). In
-particular the Levi form pairs the tangent vector `a` of the zero section with the vertical
-vector `B` to `B a ∈ Vₓ`, and it vanishes on pairs of vectors tangent to the zero section, which
-is Legendrian. No connection, trivialization or contact form is chosen, and the line bundle `V`
-may be nontrivial: this is the line-valued symplectic structure of the twisted one-jet model of a
+({forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`). In
+particular the Levi form pairs the tangent vector $`a` of the zero section with the vertical vector
+$`B` to $`B a \in V_x`, and it vanishes on pairs of vectors tangent to the zero section, which is
+Legendrian. No connection, trivialization or contact form is chosen, and the line bundle $`V` may be
+nontrivial: this is the line-valued symplectic structure of the twisted one-jet model of a
 neighbourhood of a Legendrian submanifold.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution`: the Cartan form carries
-  the Levi form of the Cartan distribution to `dq ∧ dA`.
-* `TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`: along the
-  zero section, the Levi form is the tautological pairing of `TₓM` and `Hom(TₓM, Vₓ)`.
+* {forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution`: the Cartan form
+  carries the Levi form of the Cartan distribution to $`dq \wedge dA`.
+* {forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`: along
+  the zero section, the Levi form is the tautological pairing of $`T_xM` and
+  $`\operatorname{Hom}(T_xM, V_x)`.
 
 ## References
 
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), pp. 34–38 (the line-valued Levi form of a contact structure
   and the one-jet model of a Legendrian neighbourhood).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer (1989), Appendix 4 (the contact structure of the space of one-jets).
 -/
 
@@ -82,13 +88,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle ℝ V] [VectorBundle ℝ ℝ V]
   [ContMDiffVectorBundle ∞ ℝ V I]
 
-/-- **The Levi form of the Cartan distribution is the exterior derivative of the Cartan form.**
-For a smooth real line bundle `V`, the Cartan form `θ` at a first jet `j` over `x` vanishes on
-the Cartan distribution `ξ_j`, so it descends to the contact line `T_j J¹V ⧸ ξ_j`, which it maps
-isomorphically onto `Vₓ` since `θ` is onto (`TauCeti.FirstJetBundle.cartanForm_surjective`). It
-carries the Levi form of `ξ` to `dθ = dq ∧ dA`: for `u = (a, w, B)` and `v = (a', w', B')` in
-`ξ_j`, read in the chart at `j`, `θ (L_ξ (u, v)) = B' a - B a'`, read back in `Vₓ` through the
-trivialization at `x`. -/
+/-- *The Levi form of the Cartan distribution is the exterior derivative of the Cartan form.* For a
+smooth real line bundle {lean}`V`, the Cartan form $`\theta` at a first jet {lean}`j` over $`x`
+vanishes on the Cartan distribution $`\xi_j`, so it descends to the contact line
+$`T_j J^1V / \xi_j`, which it maps isomorphically onto $`V_x` since $`\theta` is onto
+({name}`TauCeti.FirstJetBundle.cartanForm_surjective`). It carries the Levi form of $`\xi` to
+$`d\theta = dq \wedge dA`: for $`u = (a, w, B)` and $`v = (a', w', B')` in $`\xi_j`, read in the
+chart at {lean}`j`, $`\theta (L_{\xi} (u, v)) = B' a - B a'`, read back in $`V_x` through the
+trivialization at $`x`. -/
 theorem liftQ_distributionLeviForm_cartanDistribution
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V))
     (u v : cartanDistribution I ℝ V j) :
@@ -137,13 +144,13 @@ theorem liftQ_distributionLeviForm_cartanDistribution
     (trivializationAt ℝ V j.proj).symmL_continuousLinearMapAt (R := ℝ)
       (mem_baseSet_trivializationAt ℝ V j.proj)]
 
-/-- **Along the zero section, the Levi form of the Cartan distribution is the tautological
-pairing.** At the zero jet over `x`, write tangent vectors of `J¹V` in the canonical splitting
-`TₓM × J¹Vₓ` along the zero section. The Cartan form carries the Levi form of the Cartan
-distribution on the vectors `(a, B)` and `(a', B')`, for `a, a' ∈ TₓM` and vertical vectors given
-by the first jets of homomorphisms `B, B' : TₓM →L Vₓ`, to `B' a - B a' ∈ Vₓ`. In particular the
-Levi form pairs the tangent vector `a` of the zero section with the vertical vector `B` to `B a`,
-and it vanishes on vectors tangent to the zero section. -/
+/-- *Along the zero section, the Levi form of the Cartan distribution is the tautological pairing.*
+At the zero jet over {lean}`x`, write tangent vectors of $`J^1V` in the canonical splitting
+$`T_xM \times J^1V_x` along the zero section. The Cartan form carries the Levi form of the Cartan
+distribution on the vectors $`(a, B)` and $`(a', B')`, for $`a, a' \in T_xM` and vertical vectors
+given by the first jets of homomorphisms $`B, B' : T_xM \to L V_x`, to $`B' a - B a' \in V_x`. In
+particular the Levi form pairs the tangent vector {lean}`a` of the zero section with the vertical
+vector {lean}`B` to {lean}`B a`, and it vanishes on vectors tangent to the zero section. -/
 theorem liftQ_distributionLeviForm_cartanDistribution_zeroSection
     [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] (x : M)
     (a a' : TangentSpace I x) (B B' : TangentSpace I x →L[ℝ] V x) :

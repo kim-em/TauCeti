@@ -10,13 +10,16 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import TauCeti.Geometry.Hodge.Mixed.Category
 public import TauCeti.Geometry.Hodge.Mixed.Quotient
 public import TauCeti.Geometry.Hodge.Mixed.Subobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of mixed Hodge structures
 
 The category of mixed Hodge structures has kernels and cokernels, and both are computed on the
 underlying rational vector spaces; rational realization preserves both constructions. The kernel
-of a morphism `f` is the mixed Hodge structure induced on its rational kernel, and its cokernel
+of a morphism $`f` is the mixed Hodge structure induced on its rational kernel, and its cokernel
 is the quotient of the target by its rational image. Both constructions are available because
 the kernel and the image are sub-mixed Hodge structures: this is where the Deligne bigrading,
 through the functoriality of its pieces, enters the categorical structure.
@@ -26,22 +29,22 @@ is injective, and an epimorphism exactly when its rational map is surjective.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructureCat.kernelCone`: the kernel fork given by the inclusion of
-  the induced structure on the rational kernel.
-* `TauCeti.Hodge.MixedHodgeStructureCat.kernelIsLimit`: this fork is a limit.
-* `TauCeti.Hodge.MixedHodgeStructureCat.cokernelCocone`: the cokernel cofork given by the
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.kernelCone`: the kernel fork given by the inclusion
+  of the induced structure on the rational kernel.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.kernelIsLimit`: this fork is a limit.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.cokernelCocone`: the cokernel cofork given by the
   projection onto the quotient by the rational image.
-* `TauCeti.Hodge.MixedHodgeStructureCat.cokernelIsColimit`: this cofork is a colimit.
-* `TauCeti.Hodge.MixedHodgeStructureCat.mono_iff_injective`,
-  `TauCeti.Hodge.MixedHodgeStructureCat.epi_iff_surjective`: monomorphisms and epimorphisms are
-  detected on rational maps.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.cokernelIsColimit`: this cofork is a colimit.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.mono_iff_injective`,
+  {forward}`TauCeti.Hodge.MixedHodgeStructureCat.epi_iff_surjective`: monomorphisms and epimorphisms
+  are detected on rational maps.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters–Steenbrink, *Mixed Hodge Structures*, Chapter 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters–Steenbrink, _Mixed Hodge Structures_, Chapter 3.
 
 The kernel and cokernel constructions adapt the corresponding formalization in
-`Mathlib.Algebra.Category.ModuleCat.Kernels`, by Markus Himmel.
+{module}`Mathlib.Algebra.Category.ModuleCat.Kernels`, by Markus Himmel.
 -/
 
 public section

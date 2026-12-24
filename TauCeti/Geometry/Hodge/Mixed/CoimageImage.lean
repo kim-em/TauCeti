@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 public import TauCeti.Geometry.Hodge.Mixed.Limits
 
+set_option doc.verso true
+
 /-!
 # Coimages and images of mixed Hodge morphisms
 
@@ -18,12 +20,12 @@ the induced filtrations. This is the first isomorphism theorem for mixed Hodge s
 and supplies the coimage–image condition in the characterization of an abelian category.
 
 Rational realization preserves kernels and cokernels and reflects isomorphisms by strictness.
-Mathlib's `CategoryTheory.Abelian.PreservesCoimageImageComparison.iso` therefore reduces the
+Mathlib's {name}`CategoryTheory.Abelian.PreservesCoimageImageComparison.iso` therefore reduces the
 comparison to the first isomorphism theorem for rational vector spaces.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 2.3.5; Peters–Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, 2.3.5; Peters–Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 
 public section

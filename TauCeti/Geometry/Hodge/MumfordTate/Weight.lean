@@ -11,12 +11,14 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.ScalarTorus
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Weight.Differential
 public import TauCeti.Geometry.Hodge.MumfordTate.Basic
 
+set_option doc.verso true
+
 /-!
 # The weight cocharacter in the Mumford–Tate group
 
-For a rational pure Hodge structure of weight `n`, the inverse diagonal of the Deligne torus
-acts by `t ^ n`. This file proves that the rational cocharacter with this scalar action factors
-through the Mumford–Tate group. When `n ≠ 0`, its scheme-theoretic image is the full scalar
+For a rational pure Hodge structure of weight $`n`, the inverse diagonal of the Deligne torus
+acts by $`t^n`. This file proves that the rational cocharacter with this scalar action factors
+through the Mumford–Tate group. When $`n \ne 0`, its scheme-theoretic image is the full scalar
 subgroup, so the Mumford–Tate group contains the scalars. No polarization is required.
 
 In particular this applies to weight-two Hodge structures, such as the second cohomology of a
@@ -29,7 +31,7 @@ the weight action to a statement on coordinate rings.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, pp. 26–27 and the aside after
+* J. S. Milne, _Introduction to Shimura varieties_, §2, pp. 26–27 and the aside after
   Definition 2.16, p. 31.
 -/
 
@@ -89,8 +91,8 @@ theorem mumfordTateHopfIdeal_le_ker_weightCocharacter :
   rintro z ⟨_, hz⟩
   exact ⟨Units.mk0 z hz, heval _, rfl⟩
 
-/-- The rational weight cocharacter `t ↦ t ^ n` with target the Mumford–Tate group.
-Its composite with the inclusion into `GL(V)` is the constant-weight cocharacter. -/
+/-- The rational weight cocharacter $`t \mapsto t^n` with target the Mumford–Tate group.
+Its composite with the inclusion into $`\operatorname{GL}(V)` is the constant-weight cocharacter. -/
 noncomputable def mumfordTateWeight :
     _root_.CommHopfAlgCat.quotient (coordinateHopfAlgebra ℚ d)
         (hs.mumfordTateHopfIdeal hℚ b) ⟶
@@ -103,8 +105,8 @@ noncomputable def mumfordTateWeight :
         exact (HopfIdeal.mem_ker _).mp
           (hs.mumfordTateHopfIdeal_le_ker_weightCocharacter hℚ b (HopfIdeal.mem_toIdeal.mp hx)))
 
-/-- The weight cocharacter in the Mumford–Tate group recovers the scalar action `t ↦ t ^ n`
-after inclusion into `GL(V)`. -/
+/-- The weight cocharacter in the Mumford–Tate group recovers the scalar action $`t \mapsto t^n`
+after inclusion into $`\operatorname{GL}(V)`. -/
 @[reassoc (attr := simp)]
 theorem mkQuotient_comp_mumfordTateWeight :
     _root_.CommHopfAlgCat.mkQuotient (coordinateHopfAlgebra ℚ d)
@@ -113,7 +115,7 @@ theorem mkQuotient_comp_mumfordTateWeight :
   _root_.CommHopfAlgCat.mkQuotient_comp_liftQuotient _ _ _
 
 /-- The Mumford–Tate group of a rational pure Hodge structure of nonzero weight contains the
-full scalar subgroup of `GL(V)`. -/
+full scalar subgroup of $`\operatorname{GL}(V)`. -/
 theorem mumfordTateHopfIdeal_le_centerDefiningIdeal (hn : n ≠ 0) :
     hs.mumfordTateHopfIdeal hℚ b ≤
       CommHopfAlgCat.centerDefiningIdeal (coordinateHopfAlgebra ℚ d) := by

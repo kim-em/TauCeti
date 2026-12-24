@@ -11,25 +11,28 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
+set_option doc.verso true
+
 /-!
 # Checks for the first-contact lemma
 
-Throughout, `e` is a unit vector and the barrier is the hyperplane `S_t = {⟪e, y⟫ = t}`, the
-graph of `0` over all of `e^⊥` translated by `t e`.
+Throughout, $`e` is a unit vector and the barrier is the hyperplane
+$`S_t = \{\langle e, y\rangle = t\}`, the graph of $`0` over all of $`e^\perp` translated by $`t e`.
 
-* **The sphere.** For the unit sphere of a space of dimension at least two and `T = 2`, the
-  hyperplane `S_t` with `t ≥ 0` meets the sphere exactly when `t ≤ 1`. The first-contact lemma
-  gives the largest contact time `t₀ = 1`, attained only at the pole `e`, where the sphere lies
-  below `S_1` and is tangent to it.
-* **Boundedness is needed.** When `F` has dimension at least two, the graph
-  `f(k) = k + (1 - exp(-‖k‖²)) e` over `e^⊥` is proper and
-  meets `S_t`, `t ≥ 0`, exactly when `t < 1`, in the sphere `‖k‖² = -log(1 - t)`. The union of
-  these contact sets is unbounded, and there is no largest contact time in `[0, 2]`.
+* *The sphere.* For the unit sphere of a space of dimension at least two and $`T = 2`, the
+  hyperplane $`S_t` with $`t \ge 0` meets the sphere exactly when $`t \le 1`. The first-contact
+  lemma gives the largest contact time $`t_0 = 1`, attained only at the pole $`e`, where the sphere
+  lies below $`S_1` and is tangent to it.
+* *Boundedness is needed.* When $`F` has dimension at least two, the graph
+  $`f(k) = k + (1 - \exp(-\|k\|^2)) e` over $`e^\perp` is proper and meets $`S_t`, $`t \ge 0`,
+  exactly when $`t < 1`, in the sphere $`\|k\|^2 = -\log(1 - t)`. The union of these contact sets is
+  unbounded, and there is no largest contact time in $`[0, 2]`.
 
 ## References
 
-* Adapted from Giada Franz’s [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/9079ea427c41cc641ed47a948c01e3b4997f03c0).
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 20.1.
+* Adapted from Giada Franz’s
+  [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/9079ea427c41cc641ed47a948c01e3b4997f03c0).
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 20.1.
 -/
 
 public noncomputable section
@@ -51,8 +54,8 @@ local notation "S" => sphere (0 : F) 1
 local notation "ι" => (Subtype.val : S → F)
 
 omit [FiniteDimensional ℝ F] in
-/-- **Contact times for the sphere.** For `t ≥ 0`, the hyperplane `S_t` meets the unit sphere
-exactly when `t ≤ 1`. -/
+/-- *Contact times for the sphere.* For $`t \ge 0`, the hyperplane $`S_t` meets the unit sphere
+exactly when $`t \le 1`. -/
 theorem nonempty_translatedGraph_inter_range_coe_sphere_iff (hn : 1 ≤ n) (he : ‖e‖ = 1)
     {t : ℝ} (ht : 0 ≤ t) :
     (translatedGraph e univ (fun _ ↦ 0) t ∩ range ι).Nonempty ↔ t ≤ 1 := by
@@ -79,9 +82,10 @@ theorem nonempty_translatedGraph_inter_range_coe_sphere_iff (hn : 1 ≤ n) (he :
     refine ⟨y, (mem_translatedGraph_univ_zero_iff he).2 ?_, ⟨y, by simpa using hy⟩, rfl⟩
     simp [y, inner_add_right, real_inner_smul_right, hew, he]
 
-/-- **First contact of a hyperplane with the sphere.** For the hyperplanes `S_t = {⟪e, y⟫ = t}`
-and `T = 2`, the first-contact lemma gives the largest contact time `t₀ = 1`; the only contact
-point is the pole `e`, where the sphere lies below `S_1` and is tangent to it. -/
+/-- *First contact of a hyperplane with the sphere.* For the hyperplanes
+$`S_t = \{\langle e, y\rangle = t\}` and $`T = 2`, the first-contact lemma gives the largest contact
+time $`t_0 = 1`; the only contact point is the pole {lean}`e`, where the sphere lies below $`S_1`
+and is tangent to it. -/
 theorem firstContact_sphere (hn : 1 ≤ n) (he : ‖e‖ = 1) :
     ∃ t₀ ∈ Ico (0 : ℝ) 2, t₀ = 1 ∧
       (∀ x : S, ι x ∈ translatedGraph e univ (fun _ ↦ 0) t₀ ↔ (x : F) = e) ∧
@@ -121,11 +125,12 @@ section NoLastContact
 
 variable [FiniteDimensional ℝ F]
 
-/-- The graph `k ↦ k + (1 - exp(-‖k‖²)) e` over `e^⊥`. -/
+/-- The graph $`k \mapsto k + (1 - \exp(-\|k\|^2)) e` over $`e^\perp`. -/
 def oneSubExpNegSqGraph (e : F) (k : (ℝ ∙ e)ᗮ) : F := (k : F) + (1 - Real.exp (-‖(k : F)‖ ^ 2)) • e
 
 omit [FiniteDimensional ℝ F] in
-/-- The height of the graph `oneSubExpNegSqGraph e` above `e^⊥` is `1 - exp(-‖k‖²)`. -/
+/-- The height of the graph {lean}`oneSubExpNegSqGraph e` above $`e^\perp` is $`1 - \exp(-\|k\|^2)`.
+-/
 theorem heightAboveGraph_oneSubExpNegSqGraph (he : ‖e‖ = 1) (k : (ℝ ∙ e)ᗮ) :
     heightAboveGraph e (fun _ ↦ 0) (oneSubExpNegSqGraph e k) = 1 - Real.exp (-‖(k : F)‖ ^ 2) := by
   rw [oneSubExpNegSqGraph, heightAboveGraph_add_smul he, sub_zero]
@@ -137,7 +142,7 @@ theorem norm_le_norm_oneSubExpNegSqGraph (k : (ℝ ∙ e)ᗮ) :
   simpa only [oneSubExpNegSqGraph, Submodule.orthogonalProjectionOnto_add_smul] using
     (ℝ ∙ e)ᗮ.norm_orthogonalProjectionOnto_apply_le (oneSubExpNegSqGraph e k)
 
-/-- The graph `oneSubExpNegSqGraph e` is a proper map. -/
+/-- The graph {lean}`oneSubExpNegSqGraph e` is a proper map. -/
 theorem isProperMap_oneSubExpNegSqGraph : IsProperMap (oneSubExpNegSqGraph e) := by
   have hc : Continuous (oneSubExpNegSqGraph e) := by
     unfold oneSubExpNegSqGraph
@@ -151,9 +156,9 @@ theorem isProperMap_oneSubExpNegSqGraph : IsProperMap (oneSubExpNegSqGraph e) :=
   exact (norm_le_norm_oneSubExpNegSqGraph k).trans h
 
 omit [FiniteDimensional ℝ F] in
-/-- **Contact times of the exponential graph.** For `t < 1`, `oneSubExpNegSqGraph e k` lies on
-`S_t` exactly when
-`‖k‖² = -log(1 - t)`. -/
+/-- *Contact times of the exponential graph.* For $`t < 1`, {lean}`oneSubExpNegSqGraph e k` lies on
+$`S_t` exactly when
+$`\|k\|^2 = -\log(1 - t)`. -/
 theorem oneSubExpNegSqGraph_mem_translatedGraph_iff (he : ‖e‖ = 1) {t : ℝ} (ht : t < 1)
     (k : (ℝ ∙ e)ᗮ) :
     oneSubExpNegSqGraph e k ∈ translatedGraph e univ (fun _ ↦ 0) t ↔
@@ -168,8 +173,8 @@ theorem oneSubExpNegSqGraph_mem_translatedGraph_iff (he : ‖e‖ = 1) {t : ℝ}
     ring
 
 omit [FiniteDimensional ℝ F] in
-/-- When `F` has dimension at least two, for `t ≥ 0` the hyperplane `S_t` meets the
-exponential graph exactly when `t < 1`. -/
+/-- When {lean}`F` has dimension at least two, for $`t \ge 0` the hyperplane $`S_t` meets the
+exponential graph exactly when $`t < 1`. -/
 theorem nonempty_translatedGraph_inter_range_oneSubExpNegSqGraph_iff (he : ‖e‖ = 1)
     (hF : 2 ≤ finrank ℝ F) {t : ℝ} (ht : 0 ≤ t) :
     (translatedGraph e univ (fun _ ↦ 0) t ∩ range (oneSubExpNegSqGraph e)).Nonempty ↔ t < 1 := by
@@ -187,10 +192,9 @@ theorem nonempty_translatedGraph_inter_range_oneSubExpNegSqGraph_iff (he : ‖e�
     simp [norm_smul, hw, Real.sq_sqrt hl]
 
 omit [FiniteDimensional ℝ F] in
-/-- **Boundedness is needed for a first contact.** When `F` has dimension at least two,
-for the exponential graph and `T = 2`, the union of
-the contact sets `S_t ∩ f(e^⊥)`, `t ∈ [0, 2]`, is unbounded, and there is no largest contact
-time. -/
+/-- *Boundedness is needed for a first contact.* When {lean}`F` has dimension at least two, for the
+exponential graph and $`T = 2`, the union of the contact sets $`S_t \cap f(e^\perp)`,
+$`t \in [0, 2]`, is unbounded, and there is no largest contact time. -/
 theorem not_isBounded_and_not_exists_firstContact_oneSubExpNegSqGraph (he : ‖e‖ = 1)
     (hF : 2 ≤ finrank ℝ F) :
     ¬Bornology.IsBounded

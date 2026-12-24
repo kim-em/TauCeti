@@ -9,79 +9,89 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Basic
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Filtration
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Deligne cone of a real Dolbeault complex
 
-For a real Dolbeault complex `A` and an integer `p`, the Deligne cone is the homotopy fibre
-`fib(A_ℝ(p) ⊕ FᵖA → A)` of the map `(r, f) ↦ f - r`, where `A_ℝ(p) = (2πi)ᵖ A_ℝ` is the twisted
-real structure and `FᵖA` is the sum of the types `(r, s)` with `p ≤ r`. Its term in degree `n` is
+For a real Dolbeault complex $`A` and an integer $`p`, the Deligne cone is the homotopy fibre
+$`\operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)` of the map $`(r, f) \mapsto f - r`, where
+$`A_{\mathbb{R}}(p) = (2\pi i)^p A_{\mathbb{R}}` is the twisted real structure and $`F^pA` is the
+sum of the types $`(r, s)` with $`p \le r`. Its term in degree $`n` is
 
-`Kⁿ = (Aⁿ ∩ A_ℝ(p)) × (Aⁿ ∩ FᵖA) × Aⁿ⁻¹`,
+$`K^n = (A^n \cap A_{\mathbb{R}}(p)) \times (A^n \cap F^pA) \times A^{n-1}`,
 
-with `Aⁿ` the sum of the types of total degree `n`, and its differential is
-`(r, f, ω) ↦ (d r, d f, f - r - d ω)`. This is the pair fibre `d(a, b) = (d a, φ(a) - d b)` of the
-map `φ(r, f) = f - r`.
+with $`A^n` the sum of the types of total degree $`n`, and its differential is
+$`(r, f, \omega) \mapsto (d r, d f, f - r - d \omega)`. This is the pair fibre
+$`d(a, b) = (d a, \varphi(a) - d b)` of the map $`\varphi(r, f) = f - r`.
 
-Burgos showed that the small Deligne complex `D(A, p)`
-(`TauCeti.Hodge.DolbeaultComplex.deligneComplex`) is a deformation retract of this cone. This file
-constructs the comparison maps and the contraction explicitly. Write `π_q` for the projection
-`TauCeti.Hodge.Conjugation.twistProj` to `A_ℝ(q)`, `π_L`, `π_Q`, `π_Qbar`, `π_PP` and `π_F` for the
-projections onto the types `(r, s)` with `r, s < p`, with `r < p ≤ s`, with `s < p ≤ r`, with
-`p ≤ r, s`, and with `p ≤ r`. Then:
+Burgos showed that the small Deligne complex $`D(A, p)`
+({name}`TauCeti.Hodge.DolbeaultComplex.deligneComplex`) is a deformation retract of this cone. This
+file constructs the comparison maps and the contraction explicitly. Write $`\pi_q` for the
+projection {name}`TauCeti.Hodge.Conjugation.twistProj` to $`A_{\mathbb{R}}(q)`, $`\pi_L`, $`\pi_Q`,
+$`\pi_{\bar{Q}}`, $`\pi_{PP}` and $`\pi_F` for the projections onto the types $`(r, s)` with
+$`r, s < p`, with $`r < p \le s`, with $`s < p \le r`, with $`p \le r, s`, and with $`p \le r`.
+Then:
 
-* the inclusion `D(A, p) → K` sends `x` to `(π_Qbar d x - π_Q d x, 2 π_Qbar d x, x)` in degrees
-  `n < 2p` and to `(x, x, 0)` from degree `2p` on. In degrees `n < 2p` the vector `x` has the types
-  `(r, s)` with `r, s < p` and `r + s = n - 1`, so `π_Qbar d x = ∂ x^{p-1, n-p}` and
-  `π_Q d x = ∂bar x^{n-p, p-1}`;
-* the projection `K → D(A, p)` sends `(r, f, ω)` to `π_{p-1} π_L ω` in degrees `n < 2p` and to
-  `π_PP r + 2 π_p π_PP d π_Q ω` from degree `2p` on. In degrees `n ≥ 2p` the vector
-  `π_PP d π_Q ω` is `∂ ω^{p-1, n-p}`;
-* the contraction `K → K` of degree `-1` sends `(r, f, ω)` to
-  `(π_p (π_L ω + 2 π_Q ω), 2 π_p π_Q ω - π_Q ω - π_F ω, 0)`, in every degree.
+* the inclusion $`D(A, p) \to K` sends $`x` to
+  $`(\pi_{\bar{Q}} d x - \pi_Q d x, 2 \pi_{\bar{Q}} d x, x)` in degrees $`n < 2p` and to
+  $`(x, x, 0)` from degree $`2p` on. In degrees $`n < 2p` the vector $`x` has the types $`(r, s)`
+  with $`r, s < p` and $`r + s = n - 1`, so $`\pi_{\bar{Q}} d x = \partial x^{p-1, n-p}` and
+  $`\pi_Q(d, x) = \partial\operatorname{bar}(x)^{n-p, p-1}`;
+* the projection $`K \to D(A, p)` sends $`(r, f, \omega)` to $`\pi_{p-1} \pi_L \omega` in degrees
+  $`n < 2p` and to $`\pi_{PP} r + 2 \pi_p \pi_{PP} d \pi_Q \omega` from degree $`2p` on. In degrees
+  $`n \ge 2p` the vector $`\pi_{PP} d \pi_Q \omega` is $`\partial \omega^{p-1, n-p}`;
+* the contraction $`K \to K` of degree $`-1` sends $`(r, f, \omega)` to
+  $`(\pi_p (\pi_L \omega + 2 \pi_Q \omega), 2 \pi_p \pi_Q \omega - \pi_Q \omega - \pi_F \omega, 0)`,
+  in every degree.
 
-The projection after the inclusion is the identity of `D(A, p)`, and the inclusion after the
+The projection after the inclusion is the identity of $`D(A, p)`, and the inclusion after the
 projection is homotopic to the identity of the cone through the contraction. So the two complexes
 are homotopy equivalent. For the logarithmic Dolbeault algebra of a smooth complex variety the cone
 computes real Deligne–Beilinson cohomology, and this equivalence is how the small complex
-`D(A, p)` computes it too.
+$`D(A, p)` computes it too.
 
-As for the Deligne complex, the terms of the cone are real subspaces of a single ambient space,
-here `A × A × A`, and the differential, the comparison maps and the contraction are restrictions
-of linear maps between the ambient spaces.
+As for the Deligne complex, the terms of the cone are real subspaces of a single ambient space, here
+$`A \times A \times A`, and the differential, the comparison maps and the contraction are
+restrictions of linear maps between the ambient spaces.
 
 ## Main definitions
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneConePiece`: the term `Kⁿ` of the cone.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`: the differential of the cone.
-* `TauCeti.Hodge.DolbeaultComplex.deligneCone`: the Deligne cone, a real cochain complex.
-* `TauCeti.Hodge.DolbeaultComplex.deligneToCone`: the inclusion `D(A, p) ⟶ K`.
-* `TauCeti.Hodge.DolbeaultComplex.coneToDeligne`: the projection `K ⟶ D(A, p)`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`: the contraction of degree `-1`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy`: the homotopy from the inclusion after the
-  projection to the identity of the cone.
-* `TauCeti.Hodge.DolbeaultComplex.deligneHomotopyEquivCone`: the homotopy equivalence between the
-  Deligne complex and the Deligne cone.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeMap`: the map of Deligne cones induced by a morphism
-  of real Dolbeault complexes, compatible with identities and composition.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConePiece`: the term $`K^n` of the cone.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`: the differential of the cone.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneCone`: the Deligne cone, a real cochain complex.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneToCone`: the inclusion
+  $`D(A, p) \longrightarrow K`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.coneToDeligne`: the projection
+  $`K \longrightarrow D(A, p)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`: the contraction of degree $`-1`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy`: the homotopy from the inclusion
+  after the projection to the identity of the cone.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneHomotopyEquivCone`: the homotopy equivalence
+  between the Deligne complex and the Deligne cone.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeMap`: the map of Deligne cones induced by a
+  morphism of real Dolbeault complexes, compatible with identities and composition.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneToCone_comp_coneToDeligne`: the projection after the
-  inclusion is the identity.
-* `TauCeti.Hodge.DolbeaultComplex.deligneToConeMap_coneToDeligneMap`: on the cone, the inclusion
-  after the projection is `h d + d h + 1`, with `h` the contraction.
-* `TauCeti.Hodge.DolbeaultComplex.deligneMap_comp_deligneToCone`,
-  `TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_coneToDeligne` and
-  `TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneConeContraction`: the inclusion, the projection
-  and the contraction are natural in morphisms of real Dolbeault complexes, and so is the
-  homotopy (`TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy_hom_comp_deligneConeMap_f`).
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneToCone_comp_coneToDeligne`: the projection after
+  the inclusion is the identity.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneToConeMap_coneToDeligneMap`: on the cone, the
+  inclusion after the projection is $`h d + d h + 1`, with $`h` the contraction.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneMap_comp_deligneToCone`,
+  {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_coneToDeligne` and
+  {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneConeContraction`: the inclusion, the
+  projection and the contraction are natural in morphisms of real Dolbeault complexes, and so is the
+  homotopy
+  ({forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy_hom_comp_deligneConeMap_f`).
 
 ## References
 
-* J. I. Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, J. Algebraic Geom.
+* J. I. Burgos Gil, _Arithmetic Chow rings and Deligne–Beilinson cohomology_, J. Algebraic Geom.
   6 (1997), 335–377.
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Definitions 5.7–5.10 and Proposition 5.12.
 -/
 
@@ -104,8 +114,9 @@ local macro "region_omega" : tactic =>
   `(tactic| (intros; simp only [Set.mem_union, Set.mem_ofPred_eq, Prod.fst_swap,
     Prod.snd_swap] at *; omega))
 
-/-- The term `Kⁿ = (Aⁿ ∩ A_ℝ(p)) × (Aⁿ ∩ FᵖA) × Aⁿ⁻¹` of the Deligne cone, where `Aⁿ` is the sum
-of the types `(r, s)` with `r + s = n` and `FᵖA` the sum of those with `p ≤ r`. -/
+/-- The term $`K^n = (A^n \cap A_{\mathbb{R}}(p)) \times (A^n \cap F^pA) \times A^{n-1}` of the
+Deligne cone, where $`A^n` is the sum of the types $`(r, s)` with $`r + s = n` and $`F^pA` the sum
+of those with $`p \le r`. -/
 def deligneConePiece (p n : ℤ) : Submodule ℝ (A × A × A) :=
   (X.twistPiece p n).prod ((hodgeFiltrationPiece 𝒜 p n).prod (totalPiece 𝒜 (n - 1)))
 
@@ -117,9 +128,9 @@ theorem mem_deligneConePiece {p n : ℤ} {x : A × A × A} :
   Iff.rfl
 
 variable {X} in
-/-- Membership in a term of the Deligne cone, componentwise, through the sums of types: `r` is a
-sum of types `(r, s)` with `r + s = n` lying in the real twist `A_ℝ(p)`, `f` a sum of types with
-`r + s = n` and `p ≤ r`, and `ω` a sum of types with `r + s = n - 1`. -/
+/-- Membership in a term of the Deligne cone, componentwise, through the sums of types: $`r` is a
+sum of types $`(r, s)` with $`r + s = n` lying in the real twist $`A_{\mathbb{R}}(p)`, $`f` a sum of
+types with $`r + s = n` and $`p \le r`, and $`\omega` a sum of types with $`r + s = n - 1`. -/
 theorem mem_deligneConePiece_iff_iSup {p n : ℤ} {x : A × A × A} :
     x ∈ X.deligneConePiece p n ↔
       (x.1 ∈ (⨆ i : {i : ℤ × ℤ | i.1 + i.2 = n}, 𝒜 i) ∧ x.1 ∈ X.conj.twist p) ∧
@@ -129,28 +140,28 @@ theorem mem_deligneConePiece_iff_iSup {p n : ℤ} {x : A × A × A} :
     mem_totalPiece]
 
 variable {X} in
-/-- For `(r, f, ω)` in the term `Kⁿ` of the Deligne cone, `r - f` lies in `Aⁿ`. -/
+/-- For $`(r, f, \omega)` in the term $`K^n` of the Deligne cone, $`r - f` lies in $`A^n`. -/
 theorem fst_sub_fst_snd_mem_totalPiece_of_mem_deligneConePiece {p n : ℤ} {x : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) : x.1 - x.2.1 ∈ totalPiece 𝒜 n :=
   sub_mem (mem_twistPiece.1 (mem_deligneConePiece.1 hx).1).1
     (hodgeFiltrationPiece_le_totalPiece p n (mem_deligneConePiece.1 hx).2.1)
 
 variable {X} in
-/-- Below the critical degree, a vector of the Deligne term `Dⁿ(A, p)` lies in `Aⁿ⁻¹`. -/
+/-- Below the critical degree, a vector of the Deligne term $`D^n(A, p)` lies in $`A^{n-1}`. -/
 theorem mem_totalPiece_of_mem_delignePiece_of_lt {p n : ℤ} (h : n < 2 * p) {x : A}
     (hx : x ∈ X.delignePiece p n) : x ∈ totalPiece 𝒜 (n - 1) :=
   mem_totalPiece.2 (mem_iSup_of_subset (S := {i : ℤ × ℤ | i.1 + i.2 = n - 1 ∧ i.1 < p ∧ i.2 < p})
     (fun _ hi ↦ hi.1) ((mem_delignePiece_of_lt h).1 hx).1)
 
 variable {X} in
-/-- From the critical degree on, a vector of the Deligne term `Dⁿ(A, p)` lies in `Aⁿ`. -/
+/-- From the critical degree on, a vector of the Deligne term $`D^n(A, p)` lies in $`A^n`. -/
 theorem mem_totalPiece_of_mem_delignePiece_of_le {p n : ℤ} (h : 2 * p ≤ n) {x : A}
     (hx : x ∈ X.delignePiece p n) : x ∈ totalPiece 𝒜 n :=
   mem_totalPiece.2 (mem_iSup_of_subset (S := {i : ℤ × ℤ | i.1 + i.2 = n ∧ p ≤ i.1 ∧ p ≤ i.2})
     (fun _ hi ↦ hi.1) ((mem_delignePiece_of_le h).1 hx).1)
 
-/-- The differential `(r, f, ω) ↦ (d r, d f, f - r - d ω)` of the Deligne cone, on the ambient
-space `A × A × A`. -/
+/-- The differential $`(r, f, \omega) \mapsto (d r, d f, f - r - d \omega)` of the Deligne cone, on
+the ambient space $`A \times A \times A`. -/
 def deligneConeDiff : A × A × A →ₗ[ℂ] A × A × A where
   toFun x := (X.d x.1, X.d x.2.1, x.2.1 - x.1 - X.d x.2.2)
   map_add' x y := by
@@ -158,7 +169,8 @@ def deligneConeDiff : A × A × A →ₗ[ℂ] A × A × A where
     abel
   map_smul' c x := by simp [smul_sub]
 
-/-- The differential of the Deligne cone is `(r, f, ω) ↦ (d r, d f, f - r - d ω)`. -/
+/-- The differential of the Deligne cone is $`(r, f, \omega) \mapsto (d r, d f, f - r - d \omega)`.
+-/
 @[simp]
 theorem deligneConeDiff_apply (x : A × A × A) :
     X.deligneConeDiff x = (X.d x.1, X.d x.2.1, x.2.1 - x.1 - X.d x.2.2) :=
@@ -171,7 +183,7 @@ theorem deligneConeDiff_deligneConeDiff (x : A × A × A) :
 
 variable {X}
 
-/-- The differential of the Deligne cone carries `Kⁿ` into `Kⁿ⁺¹`. -/
+/-- The differential of the Deligne cone carries $`K^n` into $`K^{n+1}`. -/
 theorem deligneConeDiff_mem {p n : ℤ} {x : A × A × A} (hx : x ∈ X.deligneConePiece p n) :
     X.deligneConeDiff x ∈ X.deligneConePiece p (n + 1) := by
   obtain ⟨hr, hf, hω⟩ := mem_deligneConePiece.1 hx
@@ -182,13 +194,14 @@ theorem deligneConeDiff_mem {p n : ℤ} {x : A × A × A} (hx : x ∈ X.deligneC
 
 variable (X)
 
-/-- The Deligne cone `fib(A_ℝ(p) ⊕ FᵖA → A)` of a real Dolbeault complex: the real cochain
-complex whose term in degree `n` is `TauCeti.Hodge.DolbeaultComplex.deligneConePiece` and whose
-differential is the restriction of `TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`.
+/-- The Deligne cone $`\operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)` of a real Dolbeault
+complex: the real cochain complex whose term in degree $`n` is
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConePiece` and whose differential is the restriction of
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`.
 
-The body is exposed so that, as for `TauCeti.Hodge.DolbeaultComplex.deligneComplex`, the terms of
-the complex are the real subspaces `TauCeti.Hodge.DolbeaultComplex.deligneConePiece` of
-`A × A × A`. -/
+The body is exposed so that, as for {name}`TauCeti.Hodge.DolbeaultComplex.deligneComplex`, the terms
+of the complex are the real subspaces {name}`TauCeti.Hodge.DolbeaultComplex.deligneConePiece` of
+$`A \times A \times A`. -/
 @[expose]
 noncomputable def deligneCone (p : ℤ) : CochainComplex (ModuleCat.{u} ℝ) ℤ :=
   CochainComplex.of (fun n ↦ ModuleCat.of ℝ (X.deligneConePiece p n))
@@ -198,14 +211,14 @@ noncomputable def deligneCone (p : ℤ) : CochainComplex (ModuleCat.{u} ℝ) ℤ
     fun _ ↦ ModuleCat.hom_ext
       (LinearMap.ext fun x ↦ Subtype.ext (X.deligneConeDiff_deligneConeDiff x.val))
 
-/-- The term of the Deligne cone in degree `n` is `Kⁿ`. -/
+/-- The term of the Deligne cone in degree {lean}`n` is $`K^n`. -/
 @[simp]
 theorem deligneCone_X (p n : ℤ) :
     (X.deligneCone p).X n = ModuleCat.of ℝ (X.deligneConePiece p n) :=
   (rfl)
 
-/-- The differential of the Deligne cone between degrees `n` and `m = n + 1` is the restriction of
-`TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`. -/
+/-- The differential of the Deligne cone between degrees {lean}`n` and $`m = n + 1` is the
+restriction of {name}`TauCeti.Hodge.DolbeaultComplex.deligneConeDiff`. -/
 @[simp]
 theorem deligneCone_d_apply (p : ℤ) {n m : ℤ} (h : n + 1 = m) (x : (X.deligneCone p).X n) :
     Subtype.val (p := (· ∈ X.deligneConePiece p m)) ((X.deligneCone p).d n m x) =
@@ -222,10 +235,11 @@ variable [DirectSum.Decomposition 𝒜]
 
 /-! ### The comparison maps on the ambient spaces -/
 
-/-- The complex-linear map `A → A × A × A` whose restriction to `Dⁿ(A, p)` is the inclusion of
-the Deligne complex into the Deligne cone: `x ↦ (π_Qbar d x - π_Q d x, 2 π_Qbar d x, x)` for
-`n < 2p`, where `π_Qbar` and `π_Q` project onto the types `(r, s)` with `s < p ≤ r` and with
-`r < p ≤ s`, and `x ↦ (x, x, 0)` for `2p ≤ n`. -/
+/-- The complex-linear map $`A \to A \times A \times A` whose restriction to $`D^n(A, p)` is the
+inclusion of the Deligne complex into the Deligne cone:
+$`x \mapsto (\pi_{\bar{Q}} d x - \pi_Q d x, 2 \pi_{\bar{Q}} d x, x)` for $`n < 2p`, where
+$`\pi_{\bar{Q}}` and $`\pi_Q` project onto the types $`(r, s)` with $`s < p \le r` and with
+$`r < p \le s`, and $`x \mapsto (x, x, 0)` for $`2p \le n`. -/
 noncomputable def deligneToConeMap (p n : ℤ) : A →ₗ[ℂ] A × A × A :=
   if n < 2 * p then
     ((supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} - supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2}) ∘ₗ
@@ -235,7 +249,7 @@ noncomputable def deligneToConeMap (p n : ℤ) : A →ₗ[ℂ] A × A × A :=
 variable {X}
 
 /-- Below the critical degree the inclusion into the Deligne cone is
-`x ↦ (π_Qbar d x - π_Q d x, 2 π_Qbar d x, x)`. -/
+$`x \mapsto (\pi_{\bar{Q}} d x - \pi_Q d x, 2 \pi_{\bar{Q}} d x, x)`. -/
 theorem deligneToConeMap_of_lt {p n : ℤ} (h : n < 2 * p) (x : A) :
     X.deligneToConeMap p n x =
       (supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.d x) -
@@ -244,7 +258,7 @@ theorem deligneToConeMap_of_lt {p n : ℤ} (h : n < 2 * p) (x : A) :
   rw [deligneToConeMap, ite_eq_left h]
   rfl
 
-/-- From the critical degree on the inclusion into the Deligne cone is `x ↦ (x, x, 0)`. -/
+/-- From the critical degree on the inclusion into the Deligne cone is $`x \mapsto (x, x, 0)`. -/
 theorem deligneToConeMap_of_le {p n : ℤ} (h : 2 * p ≤ n) (x : A) :
     X.deligneToConeMap p n x = (x, x, 0) := by
   rw [deligneToConeMap, ite_eq_right (not_lt.2 h)]
@@ -252,10 +266,11 @@ theorem deligneToConeMap_of_le {p n : ℤ} (h : 2 * p ≤ n) (x : A) :
 
 variable (X)
 
-/-- The real-linear map `A × A × A → A` whose restriction to `Kⁿ` is the projection of the Deligne
-cone onto the Deligne complex: `(r, f, ω) ↦ π_{p-1} π_L ω` for `n < 2p`, where `π_L` projects onto
-the types `(r, s)` with `r, s < p`, and `(r, f, ω) ↦ π_PP r + 2 π_p π_PP d π_Q ω` for `2p ≤ n`,
-where `π_PP` and `π_Q` project onto the types with `p ≤ r, s` and with `r < p ≤ s`. -/
+/-- The real-linear map $`A \times A \times A \to A` whose restriction to $`K^n` is the projection
+of the Deligne cone onto the Deligne complex: $`(r, f, \omega) \mapsto \pi_{p-1} \pi_L \omega` for
+$`n < 2p`, where $`\pi_L` projects onto the types $`(r, s)` with $`r, s < p`, and
+$`(r, f, \omega) \mapsto \pi_{PP} r + 2 \pi_p \pi_{PP} d \pi_Q \omega` for $`2p \le n`, where
+$`\pi_{PP}` and $`\pi_Q` project onto the types with $`p \le r, s` and with $`r < p \le s`. -/
 noncomputable def coneToDeligneMap (p n : ℤ) : A × A × A →ₗ[ℝ] A :=
   if n < 2 * p then
     X.conj.twistProj (p - 1) ∘ₗ (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p}).restrictScalars ℝ ∘ₗ
@@ -269,7 +284,7 @@ noncomputable def coneToDeligneMap (p n : ℤ) : A × A × A →ₗ[ℝ] A :=
 variable {X}
 
 /-- Below the critical degree the projection onto the Deligne complex is
-`(r, f, ω) ↦ π_{p-1} π_L ω`. -/
+$`(r, f, \omega) \mapsto \pi_{p-1} \pi_L \omega`. -/
 theorem coneToDeligneMap_of_lt {p n : ℤ} (h : n < 2 * p) (x : A × A × A) :
     X.coneToDeligneMap p n x =
       X.conj.twistProj (p - 1) (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} x.2.2) := by
@@ -277,7 +292,7 @@ theorem coneToDeligneMap_of_lt {p n : ℤ} (h : n < 2 * p) (x : A × A × A) :
   rfl
 
 /-- From the critical degree on the projection onto the Deligne complex is
-`(r, f, ω) ↦ π_PP r + 2 π_p π_PP d π_Q ω`. -/
+$`(r, f, \omega) \mapsto \pi_{PP} r + 2 \pi_p \pi_{PP} d \pi_Q \omega`. -/
 theorem coneToDeligneMap_of_le {p n : ℤ} (h : 2 * p ≤ n) (x : A × A × A) :
     X.coneToDeligneMap p n x =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ p ≤ i.2} x.1 + 2 • X.conj.twistProj p
@@ -288,13 +303,14 @@ theorem coneToDeligneMap_of_le {p n : ℤ} (h : 2 * p ≤ n) (x : A × A × A) :
 
 variable (X)
 
-/-- The first component `ω ↦ π_p (π_L ω + 2 π_Q ω)` of the contraction of the Deligne cone. -/
+/-- The first component $`\omega \mapsto \pi_p (\pi_L \omega + 2 \pi_Q \omega)` of the contraction
+of the Deligne cone. -/
 private noncomputable def contractionFst (p : ℤ) : A →ₗ[ℝ] A :=
   X.conj.twistProj p ∘ₗ (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} +
     2 • supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2}).restrictScalars ℝ
 
-/-- The second component `ω ↦ 2 π_p π_Q ω - π_Q ω - π_F ω` of the contraction of the Deligne
-cone. -/
+/-- The second component $`\omega \mapsto 2 \pi_p \pi_Q \omega - \pi_Q \omega - \pi_F \omega` of the
+contraction of the Deligne cone. -/
 private noncomputable def contractionSnd (p : ℤ) : A →ₗ[ℝ] A :=
   2 • (X.conj.twistProj p ∘ₗ (supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2}).restrictScalars ℝ) -
     (supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} + supportedProj 𝒜 {i | p ≤ i.1}).restrictScalars ℝ
@@ -309,9 +325,11 @@ private theorem contractionSnd_apply (p : ℤ) (ω : A) :
       supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} ω - supportedProj 𝒜 {i | p ≤ i.1} ω := by
   simp [contractionSnd, sub_add_eq_sub_sub]
 
-/-- The contraction of degree `-1` of the Deligne cone, on the ambient space `A × A × A`:
-`(r, f, ω) ↦ (π_p (π_L ω + 2 π_Q ω), 2 π_p π_Q ω - π_Q ω - π_F ω, 0)`, where `π_L`, `π_Q` and
-`π_F` project onto the types `(r, s)` with `r, s < p`, with `r < p ≤ s` and with `p ≤ r`. -/
+/-- The contraction of degree $`-1` of the Deligne cone, on the ambient space
+$`A \times A \times A`:
+$`(r, f, \omega) \mapsto (\pi_p (\pi_L \omega + 2 \pi_Q \omega), 2 \pi_p \pi_Q \omega - \pi_Q \omega - \pi_F \omega, 0)`,
+where $`\pi_L`, $`\pi_Q` and $`\pi_F` project onto the types $`(r, s)` with $`r, s < p`, with
+$`r < p \le s` and with $`p \le r`. -/
 noncomputable def deligneConeContraction (p : ℤ) : A × A × A →ₗ[ℝ] A × A × A :=
   (contractionFst X p ∘ₗ LinearMap.snd ℝ A A ∘ₗ LinearMap.snd ℝ A (A × A)).prod
     ((contractionSnd X p ∘ₗ LinearMap.snd ℝ A A ∘ₗ LinearMap.snd ℝ A (A × A)).prod 0)
@@ -321,7 +339,8 @@ private theorem deligneConeContraction_eq (p : ℤ) (x : A × A × A) :
   (rfl)
 
 /-- The contraction of the Deligne cone is
-`(r, f, ω) ↦ (π_p (π_L ω + 2 π_Q ω), 2 π_p π_Q ω - π_Q ω - π_F ω, 0)`. -/
+$`(r, f, \omega) \mapsto (\pi_p (\pi_L \omega + 2 \pi_Q \omega), 2 \pi_p \pi_Q \omega - \pi_Q \omega - \pi_F \omega, 0)`.
+-/
 theorem deligneConeContraction_apply (p : ℤ) (x : A × A × A) :
     X.deligneConeContraction p x =
       (X.conj.twistProj p (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} x.2.2 +
@@ -333,9 +352,9 @@ theorem deligneConeContraction_apply (p : ℤ) (x : A × A × A) :
 
 /-! ### Projections onto the four regions of types
 
-The types `(r, s)` split into the regions `r, s < p`, `r < p ≤ s`, `s < p ≤ r` and `p ≤ r, s`.
-The lemmas below record how the projections onto these regions interact with `d` and the
-conjugation. -/
+The types $`(r, s)` split into the regions $`r, s < p`, $`r < p \le s`, $`s < p \le r` and
+$`p \le r, s`. The lemmas below record how the projections onto these regions interact with
+{name}`d` and the conjugation. -/
 
 variable {X}
 
@@ -355,8 +374,8 @@ private theorem supportedProj_partition (p : ℤ) (y : A) :
     exact Set.disjoint_left.2 (by region_omega)
 
 variable (𝒜) in
-/-- The projection onto the types `(r, s)` with `p ≤ r` is the sum of the projections onto the
-types with `s < p ≤ r` and with `p ≤ r, s`. -/
+/-- The projection onto the types $`(r, s)` with $`p \le r` is the sum of the projections onto the
+types with $`s < p \le r` and with $`p \le r, s`. -/
 private theorem supportedProj_hodge (p : ℤ) (y : A) :
     supportedProj 𝒜 {i | p ≤ i.1} y =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} y + supportedProj 𝒜 {i | p ≤ i.1 ∧ p ≤ i.2} y := by
@@ -367,8 +386,8 @@ private theorem supportedProj_hodge (p : ℤ) (y : A) :
   rw [hU, supportedProj_union]
   exact Set.disjoint_left.2 (by region_omega)
 
-/-- Conjugation carries the projection onto the types `(r, s)` with `r < p ≤ s` to the projection
-onto the types with `s < p ≤ r`. -/
+/-- Conjugation carries the projection onto the types $`(r, s)` with $`r < p \le s` to the
+projection onto the types with $`s < p \le r`. -/
 private theorem conj_supportedProj_mixed (p : ℤ) (y : A) :
     X.conj.toEquiv (supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} y) =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.conj.toEquiv y) :=
@@ -382,15 +401,15 @@ private theorem conj_supportedProj_high (p : ℤ) (y : A) :
   X.conj_supportedProj (fun i ↦ by simp only [Set.mem_ofPred_eq, Prod.fst_swap, Prod.snd_swap,
     and_comm]) y
 
-/-- Conjugation carries the projection onto the types `(r, s)` with `s < p ≤ r` to the projection
-onto the types with `r < p ≤ s`. -/
+/-- Conjugation carries the projection onto the types $`(r, s)` with $`s < p \le r` to the
+projection onto the types with $`r < p \le s`. -/
 private theorem conj_supportedProj_mixedBar (p : ℤ) (y : A) :
     X.conj.toEquiv (supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} y) =
       supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} (X.conj.toEquiv y) :=
   X.conj_supportedProj (fun i ↦ by simp only [Set.mem_ofPred_eq, Prod.fst_swap, Prod.snd_swap,
     and_comm]) y
 
-/-- The map `(π_Qbar - π_Q) ∘ d` anticommutes with conjugation. -/
+/-- The map $`(\pi_{\bar{Q}} - \pi_Q) \circ d` anticommutes with conjugation. -/
 private theorem conj_mixedDiff (p : ℤ) (y : A) :
     X.conj.toEquiv (((supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} -
         supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2}) ∘ₗ X.d) y) =
@@ -399,8 +418,8 @@ private theorem conj_mixedDiff (p : ℤ) (y : A) :
   simp only [LinearMap.comp_apply, LinearMap.sub_apply, map_sub, conj_supportedProj_mixed,
     conj_supportedProj_mixedBar, conj_d, neg_sub]
 
-/-- On the real twist `A_ℝ(p)`, twice the projection to `A_ℝ(p)` of the part of type `r < p ≤ s`
-is the sum of the parts of types `r < p ≤ s` and `s < p ≤ r`. -/
+/-- On the real twist $`A_{\mathbb{R}}(p)`, twice the projection to $`A_{\mathbb{R}}(p)` of the part
+of type $`r < p \le s` is the sum of the parts of types $`r < p \le s` and $`s < p \le r`. -/
 private theorem two_nsmul_twistProj_mixed_of_mem_twist {p : ℤ} {r : A}
     (hr : r ∈ X.conj.twist p) :
     2 • X.conj.twistProj p (supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} r) =
@@ -408,7 +427,7 @@ private theorem two_nsmul_twistProj_mixed_of_mem_twist {p : ℤ} {r : A}
   rw [Conjugation.two_nsmul_twistProj, conj_supportedProj_mixed, (Conjugation.mem_twist _).1 hr,
     LinearMap.map_smul_of_tower, smul_smul, Int.units_mul_self, one_smul]
 
-/-- The projection onto the types `(r, s)` with `r < p ≤ s` after `d`. -/
+/-- The projection onto the types $`(r, s)` with $`r < p \le s` after {name}`d`. -/
 private theorem supportedProj_mixed_d (p : ℤ) (y : A) :
     supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} (X.d y) =
       supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} (X.d (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y)) +
@@ -422,8 +441,8 @@ private theorem supportedProj_mixed_d (p : ℤ) (y : A) :
   rw [← eq_sub_iff_add_eq] at hq
   rw [hq, add_sub_assoc]
 
-/-- The projection onto the types `(r, s)` with `s < p ≤ r` after `d`, the conjugate of the
-identity for the types with `r < p ≤ s`. -/
+/-- The projection onto the types $`(r, s)` with $`s < p \le r` after {name}`d`, the conjugate of
+the identity for the types with $`r < p \le s`. -/
 private theorem supportedProj_mixedBar_d (p : ℤ) (y : A) :
     supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.d y) =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.d (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y)) +
@@ -435,7 +454,7 @@ private theorem supportedProj_mixedBar_d (p : ℤ) (y : A) :
     conj_supportedProj_high, conj_d, Conjugation.apply_apply] using
     congrArg X.conj.toEquiv (supportedProj_mixed_d (X := X) p (X.conj.toEquiv y))
 
-/-- The projection onto the types `(r, s)` with `r, s < p` after `d`. -/
+/-- The projection onto the types $`(r, s)` with $`r, s < p` after {name}`d`. -/
 private theorem supportedProj_low_d (p : ℤ) (y : A) :
     supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} (X.d y) =
       X.d (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y) -
@@ -448,7 +467,7 @@ private theorem supportedProj_low_d (p : ℤ) (y : A) :
     supportedProj_d_supportedProj_eq_zero, add_zero] at ha ⊢
   rw [eq_sub_iff_add_eq, eq_sub_iff_add_eq, add_right_comm, ha]
 
-/-- The projection onto the types `(r, s)` with `p ≤ r` after `d`. -/
+/-- The projection onto the types $`(r, s)` with $`p \le r` after {name}`d`. -/
 private theorem supportedProj_hodge_d (p : ℤ) (y : A) :
     supportedProj 𝒜 {i | p ≤ i.1} (X.d y) =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.d (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y)) +
@@ -467,14 +486,15 @@ private theorem supportedProj_hodge_d (p : ℤ) (y : A) :
     map_add]
   abel
 
-/-- A sum of type pieces of total degree `m < 2p` has no part of type `(r, s)` with `p ≤ r, s`. -/
+/-- A sum of type pieces of total degree $`m < 2p` has no part of type $`(r, s)` with $`p \le r, s`.
+-/
 private theorem supportedProj_high_eq_zero {p m : ℤ} (hm : m < 2 * p) {y : A}
     (hy : y ∈ ⨆ i : {i : ℤ × ℤ | i.1 + i.2 = m}, 𝒜 i) :
     supportedProj 𝒜 {i | p ≤ i.1 ∧ p ≤ i.2} y = 0 :=
   supportedProj_eq_zero_of_disjoint (Set.disjoint_left.2 (by region_omega)) hy
 
-/-- A sum of type pieces of total degree `m ≥ 2p - 1` has no part of type `(r, s)` with
-`r, s < p`. -/
+/-- A sum of type pieces of total degree $`m \ge 2p - 1` has no part of type $`(r, s)` with
+$`r, s < p`. -/
 private theorem supportedProj_low_eq_zero {p m : ℤ} (hm : 2 * p - 1 ≤ m) {y : A}
     (hy : y ∈ ⨆ i : {i : ℤ × ℤ | i.1 + i.2 = m}, 𝒜 i) :
     supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y = 0 :=
@@ -482,7 +502,8 @@ private theorem supportedProj_low_eq_zero {p m : ℤ} (hm : 2 * p - 1 ≤ m) {y 
 
 /-! ### The contraction -/
 
-/-- The third component of `h d + d h + 1`: with `h` the contraction, it is `π_{p-1} π_L ω`. -/
+/-- The third component of $`h d + d h + 1`: with $`h` the contraction, it is
+$`\pi_{p-1} \pi_L \omega`. -/
 private theorem contractionSnd_sub_contractionFst_add (p : ℤ) (ω : A) :
     contractionSnd X p ω - contractionFst X p ω + ω =
       X.conj.twistProj (p - 1) (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} ω) := by
@@ -490,7 +511,7 @@ private theorem contractionSnd_sub_contractionFst_add (p : ℤ) (ω : A) :
   linear_combination (norm := abel) -supportedProj_partition 𝒜 p ω -
     X.conj.twistProj_add_twistProj_sub_one p (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} ω)
 
-/-- The commutator of `d` with the first component of the contraction. -/
+/-- The commutator of {name}`d` with the first component of the contraction. -/
 private theorem d_contractionFst_sub (p : ℤ) (ω : A) :
     X.d (contractionFst X p ω) - contractionFst X p (X.d ω) =
       supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p}
@@ -511,7 +532,7 @@ private theorem d_contractionFst_sub (p : ℤ) (ω : A) :
   simp only [map_add, map_sub]
   linear_combination (norm := abel) -e
 
-/-- The commutator of `d` with the second component of the contraction. -/
+/-- The commutator of {name}`d` with the second component of the contraction. -/
 private theorem d_contractionSnd_sub (p : ℤ) (ω : A) :
     X.d (contractionSnd X p ω) - contractionSnd X p (X.d ω) =
       2 • supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p}
@@ -535,7 +556,8 @@ private theorem d_contractionSnd_sub (p : ℤ) (ω : A) :
   simp only [map_add, map_sub]
   linear_combination (norm := abel) -e₁ - e₂
 
-/-- On the real twist `A_ℝ(p)`, the first component of the contraction is `r ↦ r - π_PP r`. -/
+/-- On the real twist $`A_{\mathbb{R}}(p)`, the first component of the contraction is
+$`r \mapsto r - \pi_{PP} r`. -/
 private theorem contractionFst_of_mem_twist {p : ℤ} {r : A} (hr : r ∈ X.conj.twist p) :
     contractionFst X p r = r - supportedProj 𝒜 {i | p ≤ i.1 ∧ p ≤ i.2} r := by
   have hL : supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} r ∈ X.conj.twist p :=
@@ -543,35 +565,37 @@ private theorem contractionFst_of_mem_twist {p : ℤ} {r : A} (hr : r ∈ X.conj
   rw [contractionFst_apply, X.conj.twistProj_of_mem hL, two_nsmul_twistProj_mixed_of_mem_twist hr]
   linear_combination (norm := abel) supportedProj_partition 𝒜 p r
 
-/-- On the real twist `A_ℝ(p)`, the second component of the contraction is `r ↦ -π_PP r`. -/
+/-- On the real twist $`A_{\mathbb{R}}(p)`, the second component of the contraction is
+$`r \mapsto -\pi_{PP} r`. -/
 private theorem contractionSnd_of_mem_twist {p : ℤ} {r : A} (hr : r ∈ X.conj.twist p) :
     contractionSnd X p r = -supportedProj 𝒜 {i | p ≤ i.1 ∧ p ≤ i.2} r := by
   rw [contractionSnd_apply, two_nsmul_twistProj_mixed_of_mem_twist hr, supportedProj_hodge 𝒜 p r]
   abel
 
-/-- A projection onto types `(r, s)` with `r < p` kills a sum of type pieces with `p ≤ r`. -/
+/-- A projection onto types $`(r, s)` with $`r < p` kills a sum of type pieces with $`p \le r`. -/
 private theorem supportedProj_eq_zero_of_mem_hodge {p : ℤ} {P : ℤ × ℤ → Prop}
     {T : Set (ℤ × ℤ)} (hT : T ⊆ {i | p ≤ i.1}) {f : A} (hf : f ∈ ⨆ i : T, 𝒜 i) :
     supportedProj 𝒜 {i | i.1 < p ∧ P i} f = 0 :=
   supportedProj_eq_zero_of_disjoint
     (Set.disjoint_left.2 fun _ (h₁ : _ ∧ _) h₂ ↦ h₁.1.not_ge (hT h₂)) hf
 
-/-- On `FᵖA`, the first component of the contraction vanishes. -/
+/-- On $`F^pA`, the first component of the contraction vanishes. -/
 private theorem contractionFst_of_mem_hodge {p : ℤ} {T : Set (ℤ × ℤ)} (hT : T ⊆ {i | p ≤ i.1})
     {f : A} (hf : f ∈ ⨆ i : T, 𝒜 i) : contractionFst X p f = 0 := by
   rw [contractionFst_apply, supportedProj_eq_zero_of_mem_hodge hT hf,
     supportedProj_eq_zero_of_mem_hodge hT hf]
   simp
 
-/-- On `FᵖA`, the second component of the contraction is `f ↦ -f`. -/
+/-- On $`F^pA`, the second component of the contraction is $`f \mapsto -f`. -/
 private theorem contractionSnd_of_mem_hodge {p : ℤ} {T : Set (ℤ × ℤ)} (hT : T ⊆ {i | p ≤ i.1})
     {f : A} (hf : f ∈ ⨆ i : T, 𝒜 i) : contractionSnd X p f = -f := by
   rw [contractionSnd_apply, supportedProj_eq_zero_of_mem_hodge hT hf,
     supportedProj_eq_self_of_subset hT hf]
   simp
 
-/-- The map `h d + d h + 1` of the Deligne cone, with `h` the contraction, on vectors `(r, f, ω)`
-with `r ∈ A_ℝ(p)` and `f ∈ FᵖA`. Here `ξ = π_{p-1} π_L ω` and `z = 2 π_p π_PP d π_Q ω`. -/
+/-- The map $`h d + d h + 1` of the Deligne cone, with $`h` the contraction, on vectors
+$`(r, f, \omega)` with $`r \in A_{\mathbb{R}}(p)` and $`f \in F^pA`. Here
+$`\xi = \pi_{p-1} \pi_L \omega` and $`z = 2 \pi_p \pi_{PP} d \pi_Q \omega`. -/
 private theorem contraction_deligneConeDiff_add {p : ℤ} {T : Set (ℤ × ℤ)}
     (hT : T ⊆ {i | p ≤ i.1}) {x : A × A × A} (hr : x.1 ∈ X.conj.twist p)
     (hf : x.2.1 ∈ ⨆ i : T, 𝒜 i) :
@@ -609,7 +633,7 @@ private theorem contraction_deligneConeDiff_add {p : ℤ} {T : Set (ℤ × ℤ)}
 
 /-! ### The comparison maps on the terms -/
 
-/-- The inclusion carries `Dⁿ(A, p)` into the term `Kⁿ` of the Deligne cone. -/
+/-- The inclusion carries $`D^n(A, p)` into the term $`K^n` of the Deligne cone. -/
 theorem deligneToConeMap_mem {p n : ℤ} {x : A} (hx : x ∈ X.delignePiece p n) :
     X.deligneToConeMap p n x ∈ X.deligneConePiece p n := by
   rcases lt_or_ge n (2 * p) with h | h
@@ -637,7 +661,7 @@ theorem deligneToConeMap_mem {p n : ℤ} {x : A} (hx : x ∈ X.delignePiece p n)
     rw [deligneToConeMap_of_le h, mem_deligneConePiece_iff_iSup]
     exact ⟨⟨mem_iSup_of_subset h₁ hx.1, hx.2⟩, mem_iSup_of_subset h₂ hx.1, zero_mem _⟩
 
-/-- The projection carries the term `Kⁿ` of the Deligne cone into `Dⁿ(A, p)`. -/
+/-- The projection carries the term $`K^n` of the Deligne cone into $`D^n(A, p)`. -/
 theorem coneToDeligneMap_mem {p n : ℤ} {x : A × A × A} (hx : x ∈ X.deligneConePiece p n) :
     X.coneToDeligneMap p n x ∈ X.delignePiece p n := by
   obtain ⟨⟨hr, hr'⟩, -, hω⟩ := mem_deligneConePiece_iff_iSup.1 hx
@@ -665,7 +689,7 @@ theorem coneToDeligneMap_mem {p n : ℤ} {x : A × A × A} (hx : x ∈ X.deligne
       add_mem (X.conj.map_mem_twist X.conj (fun y ↦ conj_supportedProj_high p y) hr')
         (nsmul_mem (X.conj.twistProj_mem _ _) 2)⟩
 
-/-- The contraction carries the term `Kⁿ⁺¹` of the Deligne cone into `Kⁿ`. -/
+/-- The contraction carries the term $`K^{n+1}` of the Deligne cone into $`K^n`. -/
 theorem deligneConeContraction_mem {p n : ℤ} {x : A × A × A}
     (hx : x ∈ X.deligneConePiece p (n + 1)) :
     X.deligneConeContraction p x ∈ X.deligneConePiece p n := by
@@ -735,7 +759,7 @@ theorem deligneConeDiff_deligneToConeMap {p n : ℤ} {x : A} (hx : x ∈ X.delig
       deligneDiff_of_le (by omega), deligneConeDiff_apply]
     simp
 
-/-- The projection after the inclusion is the identity of `Dⁿ(A, p)`. -/
+/-- The projection after the inclusion is the identity of $`D^n(A, p)`. -/
 theorem coneToDeligneMap_deligneToConeMap {p n : ℤ} {x : A} (hx : x ∈ X.delignePiece p n) :
     X.coneToDeligneMap p n (X.deligneToConeMap p n x) = x := by
   rcases lt_or_ge n (2 * p) with h | h
@@ -751,8 +775,8 @@ theorem coneToDeligneMap_deligneToConeMap {p n : ℤ} {x : A} (hx : x ∈ X.deli
       supportedProj_eq_self_of_subset hPP hx.1]
     simp
 
-/-- On the Deligne cone, the inclusion after the projection is `h d + d h + 1`, where `h` is the
-contraction `TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
+/-- On the Deligne cone, the inclusion after the projection is $`h d + d h + 1`, where $`h` is the
+contraction {name}`TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
 theorem deligneToConeMap_coneToDeligneMap {p n : ℤ} {x : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) :
     X.deligneToConeMap p n (X.coneToDeligneMap p n x) =
@@ -795,8 +819,8 @@ theorem coneToDeligneMap_deligneConeDiff {p n : ℤ} {x : A × A × A}
 
 variable (X)
 
-/-- The inclusion `D(A, p) ⟶ K` of the Deligne complex into the Deligne cone: in each degree, the
-restriction of `TauCeti.Hodge.DolbeaultComplex.deligneToConeMap`. -/
+/-- The inclusion $`D(A, p) \longrightarrow K` of the Deligne complex into the Deligne cone: in each
+degree, the restriction of {name}`TauCeti.Hodge.DolbeaultComplex.deligneToConeMap`. -/
 noncomputable def deligneToCone (p : ℤ) : X.deligneComplex p ⟶ X.deligneCone p :=
   CochainComplex.ofHom
     (fun n ↦ ModuleCat.ofHom (LinearMap.restrict (p := X.delignePiece p n)
@@ -808,8 +832,8 @@ noncomputable def deligneToCone (p : ℤ) : X.deligneComplex p ⟶ X.deligneCone
         ModuleCat.hom_ofHom]
       exact Subtype.ext (deligneConeDiff_deligneToConeMap x.property).symm
 
-/-- The projection `K ⟶ D(A, p)` of the Deligne cone onto the Deligne complex: in each degree,
-the restriction of `TauCeti.Hodge.DolbeaultComplex.coneToDeligneMap`. -/
+/-- The projection $`K \longrightarrow D(A, p)` of the Deligne cone onto the Deligne complex: in
+each degree, the restriction of {name}`TauCeti.Hodge.DolbeaultComplex.coneToDeligneMap`. -/
 noncomputable def coneToDeligne (p : ℤ) : X.deligneCone p ⟶ X.deligneComplex p :=
   CochainComplex.ofHom
     (fun n ↦ ModuleCat.ofHom (LinearMap.restrict (p := X.deligneConePiece p n)
@@ -821,7 +845,7 @@ noncomputable def coneToDeligne (p : ℤ) : X.deligneCone p ⟶ X.deligneComplex
       exact Subtype.ext (coneToDeligneMap_deligneConeDiff x.property)
 
 /-- In each degree, the inclusion into the Deligne cone is
-`TauCeti.Hodge.DolbeaultComplex.deligneToConeMap`. -/
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneToConeMap`. -/
 @[simp]
 theorem deligneToCone_f_apply (p n : ℤ) (x : (X.deligneComplex p).X n) :
     Subtype.val (p := (· ∈ X.deligneConePiece p n)) ((X.deligneToCone p).f n x) =
@@ -829,7 +853,7 @@ theorem deligneToCone_f_apply (p n : ℤ) (x : (X.deligneComplex p).X n) :
   (rfl)
 
 /-- In each degree, the projection onto the Deligne complex is
-`TauCeti.Hodge.DolbeaultComplex.coneToDeligneMap`. -/
+{name}`TauCeti.Hodge.DolbeaultComplex.coneToDeligneMap`. -/
 @[simp]
 theorem coneToDeligne_f_apply (p n : ℤ) (x : (X.deligneCone p).X n) :
     Subtype.val (p := (· ∈ X.delignePiece p n)) ((X.coneToDeligne p).f n x) =
@@ -843,8 +867,8 @@ theorem deligneToCone_comp_coneToDeligne (p : ℤ) :
   ext n x
   exact Subtype.ext (coneToDeligneMap_deligneToConeMap x.property)
 
-/-- The components `Kⁿ ⟶ Kᵐ` of the homotopy: the contraction when `m + 1 = n`, and `0`
-otherwise. -/
+/-- The components $`K^n \longrightarrow K^m` of the homotopy: the contraction when $`m + 1 = n`,
+and $`0` otherwise. -/
 private noncomputable def coneHomotopyHom (p n m : ℤ) :
     (X.deligneCone p).X n ⟶ (X.deligneCone p).X m :=
   if h : m + 1 = n then
@@ -863,9 +887,9 @@ private theorem coneHomotopyHom_apply {p n m : ℤ} (h : m + 1 = n) (x : X.delig
   -- contraction by unfolding `ModuleCat.ofHom`, `LinearMap.restrict` and `Subtype.val`.
   rfl
 
-/-- The homotopy `h d + d h` from the inclusion after the projection to the identity of the
-Deligne cone, where `h` is the contraction
-`TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
+/-- The homotopy $`h d + d h` from the inclusion after the projection to the identity of the
+Deligne cone, where $`h` is the contraction
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
 noncomputable def deligneConeHomotopy (p : ℤ) :
     Homotopy (X.coneToDeligne p ≫ X.deligneToCone p) (𝟙 (X.deligneCone p)) where
   hom := coneHomotopyHom X p
@@ -888,23 +912,24 @@ noncomputable def deligneConeHomotopy (p : ℤ) :
     exact Subtype.ext ((deligneToConeMap_coneToDeligneMap x.property).trans
       (by rw [← e₁, ← e₂]; rfl))
 
-/-- Between degrees `n` and `m = n - 1`, the homotopy of the Deligne cone is the restriction of
-the contraction `TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
+/-- Between degrees {lean}`n` and $`m = n - 1`, the homotopy of the Deligne cone is the restriction
+of the contraction {name}`TauCeti.Hodge.DolbeaultComplex.deligneConeContraction`. -/
 theorem deligneConeHomotopy_hom_apply (p : ℤ) {n m : ℤ} (h : m + 1 = n)
     (x : X.deligneConePiece p n) :
     Subtype.val (p := (· ∈ X.deligneConePiece p m)) ((X.deligneConeHomotopy p).hom n m x) =
       X.deligneConeContraction p x :=
   coneHomotopyHom_apply X h x
 
-/-- Outside the degrees `n` and `m = n - 1`, the homotopy of the Deligne cone vanishes. -/
+/-- Outside the degrees {lean}`n` and $`m = n - 1`, the homotopy of the Deligne cone vanishes. -/
 theorem deligneConeHomotopy_hom_eq_zero (p : ℤ) {n m : ℤ} (h : ¬m + 1 = n) :
     (X.deligneConeHomotopy p).hom n m = 0 :=
   (X.deligneConeHomotopy p).zero n m h
 
-/-- The Deligne complex `D(A, p)` is homotopy equivalent to the Deligne cone
-`fib(A_ℝ(p) ⊕ FᵖA → A)`, through the inclusion `TauCeti.Hodge.DolbeaultComplex.deligneToCone`
-and the projection `TauCeti.Hodge.DolbeaultComplex.coneToDeligne`, whose composite on the Deligne
-complex is the identity. -/
+/-- The Deligne complex $`D(A, p)` is homotopy equivalent to the Deligne cone
+$`\operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)`, through the inclusion
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneToCone` and the projection
+{name}`TauCeti.Hodge.DolbeaultComplex.coneToDeligne`, whose composite on the Deligne complex is the
+identity. -/
 noncomputable def deligneHomotopyEquivCone (p : ℤ) :
     HomotopyEquiv (X.deligneComplex p) (X.deligneCone p) where
   hom := X.deligneToCone p
@@ -913,14 +938,14 @@ noncomputable def deligneHomotopyEquivCone (p : ℤ) :
   homotopyInvHomId := X.deligneConeHomotopy p
 
 /-- The homotopy equivalence with the Deligne cone is the inclusion
-`TauCeti.Hodge.DolbeaultComplex.deligneToCone`. -/
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneToCone`. -/
 @[simp]
 theorem deligneHomotopyEquivCone_hom (p : ℤ) :
     (X.deligneHomotopyEquivCone p).hom = X.deligneToCone p :=
   (rfl)
 
 /-- The inverse of the homotopy equivalence with the Deligne cone is the projection
-`TauCeti.Hodge.DolbeaultComplex.coneToDeligne`. -/
+{name}`TauCeti.Hodge.DolbeaultComplex.coneToDeligne`. -/
 @[simp]
 theorem deligneHomotopyEquivCone_inv (p : ℤ) :
     (X.deligneHomotopyEquivCone p).inv = X.coneToDeligne p :=
@@ -952,8 +977,9 @@ theorem Hom.map_deligneConeDiff (f : Hom X Y) (x : A × A × A) :
       Y.deligneConeDiff (f x.1, f x.2.1, f x.2.2) := by
   simp [map_sub]
 
-/-- The map of Deligne cones induced by a morphism `φ` of real Dolbeault complexes: in each
-degree, `φ` applied in each coordinate, `(r, f, ω) ↦ (φ r, φ f, φ ω)`. -/
+/-- The map of Deligne cones induced by a morphism $`\varphi` of real Dolbeault complexes: in each
+degree, $`\varphi` applied in each coordinate,
+$`(r, f, \omega) \mapsto (\varphi r, \varphi f, \varphi \omega)`. -/
 noncomputable def deligneConeMap (f : Hom X Y) (p : ℤ) : X.deligneCone p ⟶ Y.deligneCone p :=
   CochainComplex.ofHom
     (fun n ↦ ModuleCat.ofHom (LinearMap.restrict (p := X.deligneConePiece p n)

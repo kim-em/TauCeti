@@ -10,31 +10,37 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Stabilizer.Subgroup
 public import TauCeti.Geometry.Hodge.MumfordTate.Stabilizer
 public import TauCeti.Geometry.Hodge.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductivity of the Mumford–Tate group of a polarizable Hodge structure
 
-Let `V` be a rational Hodge structure, pure of weight `n`, with a basis `b` of `V_ℚ`, so that
-`GL_V ≅ GL_d`. Its Mumford–Tate group `MT(V) ⊆ GL_d` is the smallest closed `ℚ`-subgroup through
-whose real extension `h_V : S → GL_{d,ℝ}` factors
-(`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`). This file proves that if `V` is
-polarizable, `MT(V)` is reductive, which is
-`TauCeti.Hodge.HodgeStructureOn.reductiveCommHopfAlgProperty_quotient_mumfordTateHopfIdeal`.
+Let $`V` be a rational Hodge structure, pure of weight $`n`, with a basis $`b` of $`V_{\mathbb{Q}}`,
+so that $`\operatorname{GL}_V \cong \operatorname{GL}_d`. Its Mumford–Tate group
+$`\operatorname{MT}(V) \subseteq \operatorname{GL}_d` is the smallest closed $`\mathbb{Q}`-subgroup
+through whose real extension $`h_V : S \to \operatorname{GL}_{d,\mathbb{R}}` factors
+({name}`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`). This file proves that if $`V` is
+polarizable, $`\operatorname{MT}(V)` is reductive, which is
+{forward}`TauCeti.Hodge.HodgeStructureOn.reductiveCommHopfAlgProperty_quotient_mumfordTateHopfIdeal`.
 
-`MT(V)` is geometrically connected
-(`TauCeti.DeligneTorus.geometricallyConnectedCommHopfAlgProperty_quotient_mumfordTateHopfIdeal`),
-so it is reductive exactly when its standard representation on `ℚ^d` is completely reducible
-(`TauCeti.reductiveCommHopfAlgProperty_iff_isCompletelyReducible_corestrictStandardComodule`).
+$`\operatorname{MT}(V)` is geometrically connected
+({name}`TauCeti.DeligneTorus.geometricallyConnectedCommHopfAlgProperty_quotient_mumfordTateHopfIdeal`),
+so it is reductive exactly when its standard representation on $`\mathbb{Q}^d` is completely
+reducible
+({name}`TauCeti.reductiveCommHopfAlgProperty_iff_isCompletelyReducible_corestrictStandardComodule`).
 By
-`TauCeti.Hodge.HodgeStructureOn.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_piece`,
-an `MT(V)`-stable subspace is a rational sub-Hodge structure. A polarization gives it a
-complementary rational sub-Hodge structure (`TauCeti.Hodge.exists_isCompl_of_isPolarizable`), and
-that complement is again `MT(V)`-stable.
+{name}`TauCeti.Hodge.HodgeStructureOn.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_piece`,
+an $`\operatorname{MT}(V)`-stable subspace is a rational sub-Hodge structure. A polarization gives
+it a complementary rational sub-Hodge structure
+({name}`TauCeti.Hodge.exists_isCompl_of_isPolarizable`), and that complement is again
+$`\operatorname{MT}(V)`-stable.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, p. 31 (the aside after Definition 2.16).
-* P. Deligne, *Hodge cycles on abelian varieties* (notes by J. S. Milne), Proposition 3.6,
+* J. S. Milne, _Introduction to Shimura varieties_, §2, p. 31 (the aside after Definition 2.16).
+* P. Deligne, _Hodge cycles on abelian varieties_ (notes by J. S. Milne), Proposition 3.6,
   pp. 24–25.
 -/
 
@@ -49,9 +55,11 @@ variable {Vℤ Vℚ Vℂ : Type*} [AddCommGroup Vℤ] [AddCommGroup Vℚ] [Modul
   (hℚ : IsBaseChange ℚ ιℚ) {hℂ : IsBaseChange ℂ ιℂ} {n : ℤ} {d : ℕ}
   (b : Module.Basis (Fin d) ℚ Vℚ) (hs : HodgeStructureOn Vℂ (latticeConjugation hℂ) n)
 
-/-- **The Mumford–Tate group of a polarizable Hodge structure is reductive.** For a polarizable
-rational Hodge structure `V` with a basis `b` of `V_ℚ`, the closed subgroup `MT(V) ⊆ GL_d` cut
-out by `TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal` is reductive. -/
+/-- *The Mumford–Tate group of a polarizable Hodge structure is reductive.* For a polarizable
+rational Hodge structure $`V` with a basis {lean}`b` of $`V_{\mathbb{Q}}`, the closed subgroup
+$`\operatorname{MT}(V) \subseteq \operatorname{GL}_d` cut out by
+{name}`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal` is reductive.
+-/
 theorem reductiveCommHopfAlgProperty_quotient_mumfordTateHopfIdeal (hpol : IsPolarizable hℂ hs) :
     reductiveCommHopfAlgProperty ℚ
       (FiniteTypeCommHopfAlgCat.quotient

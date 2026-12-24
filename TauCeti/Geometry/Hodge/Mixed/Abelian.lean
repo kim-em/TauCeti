@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Hodge.Mixed.CoimageImage
 public import TauCeti.Geometry.Hodge.Mixed.Prod
 
+set_option doc.verso true
+
 /-!
 # The abelian category of mixed Hodge structures
 
 Mixed Hodge structures form an abelian category. The finite products supplied by
-`Mixed.Prod`, together with the existing kernels, cokernels and invertible coimage–image
-comparisons, give the abelian structure by
-`CategoryTheory.Abelian.ofCoimageImageComparisonIsIso`.
+{module}`TauCeti.Geometry.Hodge.Mixed.Prod`, together with the existing kernels, cokernels and
+invertible coimage–image comparisons, give the abelian structure by
+{name}`CategoryTheory.Abelian.ofCoimageImageComparisonIsIso`.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 2.3.5; Peters–Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, 2.3.5; Peters–Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 
 public section

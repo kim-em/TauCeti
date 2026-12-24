@@ -9,30 +9,36 @@ public import TauCeti.Algebra.Module.Submodule.Union
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Transverse polyhedral cochains
 
-For a vector `n`, `PolyhedralCochain.transversePart n` keeps the oriented cells whose
-affine directions do not contain `n`. This operation is well-defined on cochains:
-orientation reversal preserves the direction, and every piece of an oriented
-subdivision has the direction of the original cell.
+For a vector $`n`, {forward}`PolyhedralCochain.transversePart` applied to $`n` keeps the oriented
+cells whose affine directions do not contain $`n`. This operation is well-defined on cochains:
+orientation reversal preserves the direction, and every piece of an oriented subdivision has the
+direction of the original cell.
 
-Its image, `transverseSubmodule n`, is precisely the cochains admitting a finite
-presentation by cells transverse to `n`. It is therefore a module on the existing
-cochain carrier, with an injective inclusion, rather than a choice of representatives.
-These are the cochains on which negative-ray sweeps can be defined. Coefficient
-maps commute with transverse projection and restrict functorially to this module.
+Its image, {forward}`PolyhedralCochain.transverseSubmodule` of $`n`, is precisely the cochains
+admitting a finite presentation by cells transverse to $`n`. It is therefore a module on the
+existing cochain carrier, with an injective inclusion, rather than a choice of representatives.
+These are the cochains on which negative-ray sweeps can be defined. Coefficient maps commute with
+transverse projection and restrict functorially to this module.
 
-The construction uses `PolyhedralCochain.lift` and
-`OrientedCell.IsOrientedSubdivision.direction_eq`; its projection and range API uses
-Mathlib's `LinearMap.IsIdempotentElem.mem_range_iff`. No lattice condition on `n` is needed.
+The construction uses {name (full := TauCeti.PolyhedralCochain.lift)}`PolyhedralCochain.lift` and
+{name (full := TauCeti.OrientedCell.IsOrientedSubdivision.direction_eq)}`OrientedCell.IsOrientedSubdivision.direction_eq`;
+its projection and range API uses Mathlib's {name}`LinearMap.IsIdempotentElem.mem_range_iff`. No
+lattice condition on $`n` is needed.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Transverse/Basic.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Transverse/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author: Codex; original copyright: Mei contributors.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/PolyhedralCochain/Transverse/Basic.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -46,7 +52,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
   {R E : Type*} [Ring R] [AddCommGroup E] [Module R E] {k : ℕ}
 
 open Classical in
-/-- Retain the generators transverse to `n`, and discard the tangent generators.
+/-- Retain the generators transverse to {lean}`n`, and discard the tangent generators.
 This descends through both orientation reversal and subdivision. -/
 def transversePart (n : V) : PolyhedralCochain R h E k →ₗ[R] PolyhedralCochain R h E k :=
   lift (fun σ => if n ∉ (affineSpan ℝ σ.carrier).direction then mk σ else 0)
@@ -105,7 +111,7 @@ theorem isIdempotentElem_transversePart (n : V) :
   apply LinearMap.ext
   exact transversePart_transversePart n
 
-/-- Cochains admitting a presentation by cells transverse to `n`, as a submodule of
+/-- Cochains admitting a presentation by cells transverse to {lean}`n`, as a submodule of
 the ordinary polyhedral cochains. -/
 def transverseSubmodule (n : V) : Submodule R (PolyhedralCochain R h E k) :=
   LinearMap.range (transversePart n)

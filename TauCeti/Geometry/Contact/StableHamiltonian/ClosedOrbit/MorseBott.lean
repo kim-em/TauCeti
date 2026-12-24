@@ -10,87 +10,97 @@ public import TauCeti.Geometry.Contact.ClosedOrbit.Basic
 public import TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Topology.Connected.ComponentFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott periodic data of a stable Hamiltonian structure
 
-Let `(α, ω)` be a stable Hamiltonian structure on a boundaryless manifold `M`, with characteristic
-vector field `R`, hyperplane field `ξ = ker α` and complete characteristic flow `φ`. The
-compactness theorem of Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder for holomorphic curves in
-`ℝ × M` assumes the closed orbits of `R` to be nondegenerate or, more generally, **Morse–Bott**:
-for every `T > 0` the set `N_T` of `T`-periodic points, the fixed points of `φ_T`, is a closed
-submanifold, its tangent space at each point `p` is the eigenspace of the monodromy `dφ_T(p)` for
-the eigenvalue `1`, and the restriction of `ω` to `N_T` has locally constant rank. The closed-`α`
-(Levi-flat) ends of cylindrical Heegaard Floer homology are of this kind: there every point is
-periodic, so the closed orbits come in families and none of them is nondegenerate.
+Let $`(\alpha, \omega)` be a stable Hamiltonian structure on a boundaryless manifold $`M`, with
+characteristic vector field $`R`, hyperplane field $`\xi = \ker \alpha` and complete characteristic
+flow $`\varphi`. The compactness theorem of Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder for
+holomorphic curves in $`\mathbb{R} \times M` assumes the closed orbits of $`R` to be nondegenerate
+or, more generally, *Morse–Bott*: for every $`T > 0` the set $`N_T` of $`T`-periodic points, the
+fixed points of $`\varphi_T`, is a closed submanifold, its tangent space at each point $`p` is the
+eigenspace of the monodromy $`d\varphi_T(p)` for the eigenvalue $`1`, and the restriction of
+$`\omega` to $`N_T` has locally constant rank. The closed-$`\alpha` (Levi-flat) ends of cylindrical
+Heegaard Floer homology are of this kind: there every point is periodic, so the closed orbits come
+in families and none of them is nondegenerate.
 
-**The monodromy at a periodic point.** At a point `p` with `φ_T(p) = p`, the monodromy fixes
-`R(p)` and preserves `ξ_p`, where it restricts to the linearized return map `A`. So its eigenspace
-for `1` is the eigenspace of `A` for `1` plus the line of `R(p)`
-(`TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one`, the case of the general
-`TauCeti.eigenspace_mfderiv_flowOf_one_of_isCompl`), of one more dimension
-(`TauCeti.SmoothForm.IsStableHamiltonian.finrank_eigenspace_mfderiv_flowOf_one`). Hence it is the
-line of `R(p)` exactly when `1` is not an eigenvalue of `A`
-(`TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one_eq_span_iff`): a closed
-orbit is nondegenerate exactly when the eigenspace of its monodromy for `1` is the line of `R`
-(`TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff_eigenspace_eq_span`).
+*The monodromy at a periodic point.* At a point $`p` with $`\varphi_T(p) = p`, the monodromy fixes
+$`R(p)` and preserves $`\xi_p`, where it restricts to the linearized return map $`A`. So its
+eigenspace for $`1` is the eigenspace of $`A` for $`1` plus the line of $`R(p)`
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one`, the case of the
+general {name}`TauCeti.eigenspace_mfderiv_flowOf_one_of_isCompl`), of one more dimension
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.finrank_eigenspace_mfderiv_flowOf_one`). Hence it
+is the line of $`R(p)` exactly when $`1` is not an eigenvalue of $`A`
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one_eq_span_iff`): a
+closed orbit is nondegenerate exactly when the eigenspace of its monodromy for $`1` is the line of
+$`R`
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff_eigenspace_eq_span`).
 
-**Morse–Bott submanifolds of periodic points.** As for Morse–Bott functions
-(`TauCeti.IsMorseBottFamily`), the components of `N_T`, which may have different dimensions, are
-presented by smooth embeddings `i : S → M`. Such an embedding is a **Morse–Bott submanifold of
-`T`-periodic points** (`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold`) when
-its points are fixed by `φ_T`, the image of its differential at each point is the eigenspace of
-the monodromy for `1`, and the rank of the pulled-back form `i^* ω` is locally constant. A family
-of such embeddings **exhibits `N_T` as a Morse–Bott submanifold**
-(`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily`) when its pieces are boundaryless
-and their images are the family of connected components of `N_T` (`TauCeti.IsComponentFamily`):
-nonempty, each a connected component of `N_T`, one for each index, and covering `N_T`. Then:
+*Morse–Bott submanifolds of periodic points.* As for Morse–Bott functions
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Family")}`TauCeti.IsMorseBottFamily`), the
+components of $`N_T`, which may have different dimensions, are presented by smooth embeddings
+$`i : S \to M`. Such an embedding is a *Morse–Bott submanifold of $`T`-periodic points*
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold`) when its points are
+fixed by $`\varphi_T`, the image of its differential at each point is the eigenspace of the
+monodromy for $`1`, and the rank of the pulled-back form $`i^* \omega` is locally constant. A family
+of such embeddings *exhibits $`N_T` as a Morse–Bott submanifold*
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily`) when its pieces are
+boundaryless and their images are the family of connected components of $`N_T`
+({name}`TauCeti.IsComponentFamily`): nonempty, each a connected component of $`N_T`, one for each
+index, and covering $`N_T`. Then:
 
-* the pieces cover exactly `N_T` and are pairwise disjoint (`TauCeti.IsComponentFamily.iUnion_eq`,
-  `TauCeti.IsComponentFamily.pairwise_disjoint`), and each is closed
-  (`IsMorseBottPeriodFamily.isClosed_range`) and invariant under the flow
-  (`IsMorseBottPeriodFamily.characteristicFlow_mem_range`): the orbit of a `T`-periodic point
-  consists of `T`-periodic points and is connected;
-* `R` is tangent to every piece
-  (`IsMorseBottPeriodSubmanifold.characteristicVectorField_mem_range_mfderiv`), and the dimension of
-  a piece is one more than that of the eigenspace of the linearized return map for `1` at any of its
-  points (`IsMorseBottPeriodSubmanifold.finrank_eq_finrank_eigenspace_add_one`); so a piece is never
-  a point, and the closed orbits of period `T` through a piece are nondegenerate exactly when the
-  piece is one-dimensional
-  (`IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one`).
+* the pieces cover exactly $`N_T` and are pairwise disjoint
+  ({name}`TauCeti.IsComponentFamily.iUnion_eq`,
+  {name}`TauCeti.IsComponentFamily.pairwise_disjoint`), and each is closed
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily.isClosed_range)}`IsMorseBottPeriodFamily.isClosed_range`)
+  and invariant under the flow
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily.characteristicFlow_mem_range)}`IsMorseBottPeriodFamily.characteristicFlow_mem_range`):
+  the orbit of a $`T`-periodic point consists of $`T`-periodic points and is connected;
+* $`R` is tangent to every piece
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold.characteristicVectorField_mem_range_mfderiv)}`IsMorseBottPeriodSubmanifold.characteristicVectorField_mem_range_mfderiv`),
+  and the dimension of a piece is one more than that of the eigenspace of the linearized return map
+  for $`1` at any of its points
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold.finrank_eq_finrank_eigenspace_add_one)}`IsMorseBottPeriodSubmanifold.finrank_eq_finrank_eigenspace_add_one`);
+  so a piece is never a point, and the closed orbits of period $`T` through a piece are
+  nondegenerate exactly when the piece is one-dimensional
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one)}`IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one`).
 
-On the circle `AddCircle p` with the contact form `dt`, whose flow is the translation flow, every
-point is `T`-periodic for `T ∈ p ℤ`, and the whole circle is the only piece
-(`AddCircle.isMorseBottPeriodFamily_timeForm`).
+On the circle {name}`AddCircle` of $`p` with the contact form $`dt`, whose flow is the translation
+flow, every point is $`T`-periodic for $`T \in p \mathbb{Z}`, and the whole circle is the only piece
+({forward}`AddCircle.isMorseBottPeriodFamily_timeForm`).
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold`: a smooth embedding whose
-  image consists of `T`-periodic points, with tangent spaces the eigenspaces of the monodromy for
-  `1` and pulled-back `ω` of locally constant rank.
-* `TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily`: a family of such embeddings
-  whose images are the connected components of the set of `T`-periodic points.
+* {forward}`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold`: a smooth embedding
+  whose image consists of $`T`-periodic points, with tangent spaces the eigenspaces of the monodromy
+  for $`1` and pulled-back $`\omega` of locally constant rank.
+* {forward}`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily`: a family of such
+  embeddings whose images are the connected components of the set of $`T`-periodic points.
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one`,
-  `TauCeti.SmoothForm.IsStableHamiltonian.finrank_eigenspace_mfderiv_flowOf_one`: the eigenspace of
-  the monodromy for `1` is that of the linearized return map plus the line of `R`.
-* `TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff_eigenspace_eq_span`: a closed
-  orbit is nondegenerate exactly when that eigenspace is the line of `R`.
-* `IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one`, in the namespace
-  `TauCeti.SmoothForm.IsStableHamiltonian`: the closed orbits of period `T` through a Morse–Bott
-  piece are nondegenerate exactly when it is a curve.
-* `TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily.characteristicFlow_mem_range`:
+* {forward}`TauCeti.SmoothForm.IsStableHamiltonian.eigenspace_mfderiv_flowOf_one`,
+  {forward}`TauCeti.SmoothForm.IsStableHamiltonian.finrank_eigenspace_mfderiv_flowOf_one`: the
+  eigenspace of the monodromy for $`1` is that of the linearized return map plus the line of $`R`.
+* {forward}`TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff_eigenspace_eq_span`:
+  a closed orbit is nondegenerate exactly when that eigenspace is the line of $`R`.
+* {forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one)}`IsMorseBottPeriodSubmanifold.isNondegenerateOrbit_mk_iff_finrank_eq_one`,
+  in the namespace {name}`TauCeti.SmoothForm.IsStableHamiltonian`: the closed orbits of period $`T`
+  through a Morse–Bott piece are nondegenerate exactly when it is a curve.
+* {forward}`TauCeti.SmoothForm.IsStableHamiltonian.IsMorseBottPeriodFamily.characteristicFlow_mem_range`:
   the pieces are invariant under the characteristic flow.
-* `AddCircle.isMorseBottPeriodFamily_timeForm`: the circle with `dt`.
+* {forward}`AddCircle.isMorseBottPeriodFamily_timeForm`: the circle with $`dt`.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, and E. Zehnder,
-  *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 799–888,
+  _Compactness results in Symplectic Field Theory_, Geom. Topol. 7 (2003), 799–888,
   arXiv:math/0308183, §§2.1 and 2.3 (Morse–Bott contact forms and stable Hamiltonian structures).
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford University,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford University,
   2002, §1.1 (the Morse–Bott condition on the spaces of periodic Reeb orbits).
 -/
 
@@ -109,7 +119,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {α : SmoothForm I M ℝ 1} {ω : SmoothForm I M ℝ 2}
   (h : α.IsStableHamiltonian ω) (hc : IsCompleteVectorField (α.characteristicVectorField ω))
 
-/-! ### The eigenspace of the monodromy for `1` -/
+/-! ### The eigenspace of the monodromy for $`1` -/
 
 section Monodromy
 
@@ -117,9 +127,9 @@ variable {T : ℝ} {p : M} (hT : (T, p) ∈ flowDomain (α.characteristicVectorF
   (hp : flowOf (α.characteristicVectorField ω) T p = p)
 include h hT hp
 
-/-- **The eigenspace of the monodromy for `1`.** At a point `p` returning to itself at time `T`,
-the vectors fixed by the monodromy `dφ_T(p)` are the vectors of `ξ_p` fixed by the linearized
-return map, plus the multiples of `R(p)`. -/
+/-- *The eigenspace of the monodromy for $`1`.* At a point {lean}`p` returning to itself at time
+{lean}`T`, the vectors fixed by the monodromy $`d\varphi_T(p)` are the vectors of $`\xi_p` fixed by
+the linearized return map, plus the multiples of $`R(p)`. -/
 theorem eigenspace_mfderiv_flowOf_one :
     End.eigenspace (mfderiv I I (flowOf (α.characteristicVectorField ω) T) p).toLinearMap 1 =
       (End.eigenspace (h.linearizedReturn hT hp) 1).map (α.kerDistribution p).subtype ⊔
@@ -129,15 +139,15 @@ theorem eigenspace_mfderiv_flowOf_one :
     (h.coe_linearizedReturn_apply hT hp)
 
 /-- The characteristic vector field is fixed by the monodromy: it lies in its eigenspace for
-`1`. -/
+$`1`. -/
 theorem characteristicVectorField_mem_eigenspace_mfderiv_flowOf :
     α.characteristicVectorField ω p ∈
       End.eigenspace (mfderiv I I (flowOf (α.characteristicVectorField ω) T) p).toLinearMap 1 := by
   rw [h.eigenspace_mfderiv_flowOf_one hT hp]
   exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
 
-/-- **Dimension of the eigenspace of the monodromy for `1`**: one more than that of the
-linearized return map, the extra direction being `R(p)`. -/
+/-- *Dimension of the eigenspace of the monodromy for $`1`*: one more than that of the
+linearized return map, the extra direction being $`R(p)`. -/
 theorem finrank_eigenspace_mfderiv_flowOf_one :
     finrank ℝ
         (End.eigenspace (mfderiv I I (flowOf (α.characteristicVectorField ω) T) p).toLinearMap 1) =
@@ -148,9 +158,9 @@ theorem finrank_eigenspace_mfderiv_flowOf_one :
     (isCompl_kerDistribution_span_characteristicVectorField (h.isContact p))
     (h.coe_linearizedReturn_apply hT hp)
 
-/-- **Nondegeneracy through the monodromy.** At a point returning to itself at time `T`, the
-eigenspace of the monodromy for `1` is the line of `R(p)` exactly when `1` is not an eigenvalue of
-the linearized return map. -/
+/-- *Nondegeneracy through the monodromy.* At a point returning to itself at time {lean}`T`, the
+eigenspace of the monodromy for $`1` is the line of $`R(p)` exactly when $`1` is not an eigenvalue
+of the linearized return map. -/
 theorem eigenspace_mfderiv_flowOf_one_eq_span_iff :
     End.eigenspace (mfderiv I I (flowOf (α.characteristicVectorField ω) T) p).toLinearMap 1 =
         (ℝ ∙ α.characteristicVectorField ω p) ↔
@@ -168,8 +178,8 @@ section Complete
 
 include h
 
-/-- At a `T`-periodic point of the complete characteristic flow, `R` lies in the eigenspace of the
-monodromy for `1`. -/
+/-- At a {lean}`T`-periodic point of the complete characteristic flow, $`R` lies in the eigenspace
+of the monodromy for $`1`. -/
 theorem characteristicVectorField_mem_eigenspace_mfderiv_characteristicFlow {T : ℝ} {x : M}
     (hx : h.characteristicFlow hc T x = x) :
     α.characteristicVectorField ω x ∈
@@ -178,8 +188,8 @@ theorem characteristicVectorField_mem_eigenspace_mfderiv_characteristicFlow {T :
   exact h.characteristicVectorField_mem_eigenspace_mfderiv_flowOf (hc.mem_flowDomain T x)
     ((h.characteristicFlow_apply hc T x).symm.trans hx)
 
-/-- A closed orbit is **nondegenerate exactly when the eigenspace of its monodromy for `1` is the
-line of `R`**: at the base point of a periodic trajectory, the vectors fixed by the differential of
+/-- A closed orbit is *nondegenerate exactly when the eigenspace of its monodromy for $`1` is the
+line of $`R`*: at the base point of a periodic trajectory, the vectors fixed by the differential of
 the time-period map are the multiples of the characteristic vector field. -/
 theorem isNondegenerateOrbit_mk_iff_eigenspace_eq_span
     (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
@@ -198,17 +208,18 @@ section Submanifold
 variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S] {n : WithTop ℕ∞}
 
-/-- A smooth embedding `i : S → M` is a **Morse–Bott submanifold of `T`-periodic points** of the
-characteristic flow `φ` when every point of its image is fixed by `φ_T`, the image of its
-differential at every point is the eigenspace of the monodromy `dφ_T` for the eigenvalue `1`, and
-the rank of the pulled-back two-form `i^* ω` is locally constant on `S`. -/
+/-- A smooth embedding $`i : S \to M` is a *Morse–Bott submanifold of {lean}`T`-periodic points* of
+the characteristic flow $`\varphi` when every point of its image is fixed by $`\varphi_T`, the image
+of its differential at every point is the eigenspace of the monodromy $`d\varphi_T` for the
+eigenvalue $`1`, and the rank of the pulled-back two-form $`i^* \omega` is locally constant on
+{lean}`S`. -/
 structure IsMorseBottPeriodSubmanifold (T : ℝ) (i : SmoothEmbedding J I n S M) : Prop where
-  /-- Every point of the image is `T`-periodic. -/
+  /-- Every point of the image is {lean}`T`-periodic. -/
   apply_eq (s : S) : h.characteristicFlow hc T (i s) = i s
-  /-- The tangent spaces are the eigenspaces of the monodromy for `1`. -/
+  /-- The tangent spaces are the eigenspaces of the monodromy for $`1`. -/
   range_mfderiv (s : S) : LinearMap.range (mfderiv J I i s).toLinearMap =
     End.eigenspace (mfderiv I I (h.characteristicFlow hc T) (i s)).toLinearMap 1
-  /-- The pulled-back form `i^* ω` has locally constant rank. -/
+  /-- The pulled-back form $`i^* \omega` has locally constant rank. -/
   isLocallyConstant_finrank_range : IsLocallyConstant fun s ↦
     finrank ℝ (LinearMap.range ((ω.bilinFormAt (i s)).compl₁₂ (mfderiv J I i s).toLinearMap
       (mfderiv J I i s).toLinearMap))
@@ -217,15 +228,15 @@ namespace IsMorseBottPeriodSubmanifold
 
 variable {h hc} {T : ℝ} {i : SmoothEmbedding J I n S M}
 
-/-- The local characteristic flow returns the points of a Morse–Bott submanifold of `T`-periodic
-points to themselves at time `T`. -/
+/-- The local characteristic flow returns the points of a Morse–Bott submanifold of
+{lean}`T`-periodic points to themselves at time {lean}`T`. -/
 theorem flowOf_apply_eq (hi : h.IsMorseBottPeriodSubmanifold hc T i) (s : S) :
     flowOf (α.characteristicVectorField ω) T (i s) = i s := by
   rw [← h.characteristicFlow_apply hc]
   exact hi.apply_eq s
 
-/-- The tangent spaces of a Morse–Bott submanifold of `T`-periodic points are the eigenspaces for
-`1` of the linearized return maps on `ξ`, plus the line of `R`. -/
+/-- The tangent spaces of a Morse–Bott submanifold of {lean}`T`-periodic points are the eigenspaces
+for $`1` of the linearized return maps on $`\xi`, plus the line of $`R`. -/
 theorem range_mfderiv_eq_sup (hi : h.IsMorseBottPeriodSubmanifold hc T i) (s : S) :
     LinearMap.range (mfderiv J I i s).toLinearMap =
       (End.eigenspace (h.linearizedReturn (hc.mem_flowDomain T (i s)) (hi.flowOf_apply_eq s))
@@ -233,8 +244,8 @@ theorem range_mfderiv_eq_sup (hi : h.IsMorseBottPeriodSubmanifold hc T i) (s : S
         (ℝ ∙ α.characteristicVectorField ω (i s)) := by
   rw [hi.range_mfderiv s, h.characteristicFlow_eq_flowOf hc, h.eigenspace_mfderiv_flowOf_one]
 
-/-- **The characteristic vector field is tangent to a Morse–Bott submanifold of periodic
-points.** -/
+/-- *The characteristic vector field is tangent to a Morse–Bott submanifold of periodic
+points.* -/
 theorem characteristicVectorField_mem_range_mfderiv (hi : h.IsMorseBottPeriodSubmanifold hc T i)
     (s : S) :
     α.characteristicVectorField ω (i s) ∈ LinearMap.range (mfderiv J I i s).toLinearMap := by
@@ -242,8 +253,8 @@ theorem characteristicVectorField_mem_range_mfderiv (hi : h.IsMorseBottPeriodSub
   exact h.characteristicVectorField_mem_eigenspace_mfderiv_flowOf (hc.mem_flowDomain T (i s))
     (hi.flowOf_apply_eq s)
 
-/-- The eigenspace of the monodromy for `1` at a point of a Morse–Bott submanifold of
-`T`-periodic points has the dimension of the submanifold. -/
+/-- The eigenspace of the monodromy for $`1` at a point of a Morse–Bott submanifold of
+{lean}`T`-periodic points has the dimension of the submanifold. -/
 theorem finrank_eigenspace_mfderiv_characteristicFlow_one
     (hi : h.IsMorseBottPeriodSubmanifold hc T i) (hn : n ≠ 0) {x : M} (hx : x ∈ range i) :
     finrank ℝ (End.eigenspace (mfderiv I I (h.characteristicFlow hc T) x).toLinearMap 1) =
@@ -254,8 +265,8 @@ theorem finrank_eigenspace_mfderiv_characteristicFlow_one
   -- The tangent space `TangentSpace J s` is the model space `E'` by definition.
   rfl
 
-/-- **Dimension of a Morse–Bott submanifold of periodic points.** Its dimension is one more than
-that of the eigenspace for `1` of the linearized return map at any of its points. -/
+/-- *Dimension of a Morse–Bott submanifold of periodic points.* Its dimension is one more than
+that of the eigenspace for $`1` of the linearized return map at any of its points. -/
 theorem finrank_eq_finrank_eigenspace_add_one
     (hi : h.IsMorseBottPeriodSubmanifold hc T i) (hn : n ≠ 0) (s : S) :
     finrank ℝ E' =
@@ -271,8 +282,8 @@ theorem finrank_pos (hi : h.IsMorseBottPeriodSubmanifold hc T i)
   rw [hi.finrank_eq_finrank_eigenspace_add_one hn s]
   exact Nat.succ_pos _
 
-/-- **Nondegenerate orbits on a Morse–Bott submanifold.** A closed orbit of period `T` through a
-point of a Morse–Bott submanifold of `T`-periodic points is nondegenerate exactly when the
+/-- *Nondegenerate orbits on a Morse–Bott submanifold.* A closed orbit of period {lean}`T` through a
+point of a Morse–Bott submanifold of {lean}`T`-periodic points is nondegenerate exactly when the
 submanifold is one-dimensional. -/
 theorem isNondegenerateOrbit_mk_iff_finrank_eq_one
     (hi : h.IsMorseBottPeriodSubmanifold hc T i) (hn : n ≠ 0)
@@ -301,15 +312,15 @@ variable {ι : Type*} {E' : ι → Type*} [∀ a, NormedAddCommGroup (E' a)]
   {J : ∀ a, ModelWithCorners ℝ (E' a) (H' a)} {S : ι → Type*} [∀ a, TopologicalSpace (S a)]
   [∀ a, ChartedSpace (H' a) (S a)] {n : WithTop ℕ∞}
 
-/-- A family of smooth embeddings `i a : S a → M`, each modelled on its own space, **exhibits the
-set of `T`-periodic points of the characteristic flow as a Morse–Bott submanifold** when each
-`i a` is a Morse–Bott submanifold of `T`-periodic points whose source is a manifold without
-boundary, and the images of the `i a` are the family of connected components of the set of fixed
-points of `φ_T` (`TauCeti.IsComponentFamily`): nonempty, each a connected component of that set,
-each occurring for exactly one index, and covering it. -/
+/-- A family of smooth embeddings $`i a : S a \to M`, each modelled on its own space, *exhibits the
+set of {lean}`T`-periodic points of the characteristic flow as a Morse–Bott submanifold* when each
+$`i(a)` is a Morse–Bott submanifold of {lean}`T`-periodic points whose source is a manifold without
+boundary, and the images of the $`i(a)` are the family of connected components of the set of fixed
+points of $`\varphi_T` ({name}`TauCeti.IsComponentFamily`): nonempty, each a connected component of
+that set, each occurring for exactly one index, and covering it. -/
 structure IsMorseBottPeriodFamily (T : ℝ) (i : ∀ a, SmoothEmbedding (J a) I n (S a) M) : Prop
     extends IsComponentFamily (fixedPoints (h.characteristicFlow hc T)) fun a ↦ range (i a) where
-  /-- Each piece is a Morse–Bott submanifold of `T`-periodic points. -/
+  /-- Each piece is a Morse–Bott submanifold of {lean}`T`-periodic points. -/
   isMorseBottPeriodSubmanifold (a : ι) : h.IsMorseBottPeriodSubmanifold hc T (i a)
   /-- Each piece is a manifold without boundary. -/
   boundarylessManifold (a : ι) : BoundarylessManifold (J a) (S a)
@@ -318,13 +329,15 @@ namespace IsMorseBottPeriodFamily
 
 variable {h hc} {T : ℝ} {i : ∀ a, SmoothEmbedding (J a) I n (S a) M}
 
-/-- Each piece is closed, as a connected component of the closed set of `T`-periodic points. -/
+/-- Each piece is closed, as a connected component of the closed set of {lean}`T`-periodic points.
+-/
 theorem isClosed_range (hi : h.IsMorseBottPeriodFamily hc T i) (a : ι) :
     _root_.IsClosed (range (i a)) :=
   hi.isClosed (isClosed_fixedPoints ((h.characteristicFlow hc).continuous_toFun T)) a
 
-/-- **The pieces are invariant under the characteristic flow.** The orbit of a `T`-periodic point
-consists of `T`-periodic points and is connected, so it stays in the piece through the point. -/
+/-- *The pieces are invariant under the characteristic flow.* The orbit of a {lean}`T`-periodic
+point consists of {lean}`T`-periodic points and is connected, so it stays in the piece through the
+point. -/
 theorem characteristicFlow_mem_range (hi : h.IsMorseBottPeriodFamily hc T i) (a : ι) (s : S a)
     (t : ℝ) : h.characteristicFlow hc t (i a s) ∈ range (i a) := by
   set φ := h.characteristicFlow hc
@@ -351,9 +364,9 @@ open TauCeti TauCeti.SmoothForm
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- **The circle as a Morse–Bott family.** On `AddCircle p` with the contact form `dt`, every point
-is `T`-periodic for `T ∈ p ℤ`, and the identity of the circle exhibits the set of `T`-periodic
-points as a Morse–Bott submanifold with a single piece. -/
+/-- *The circle as a Morse–Bott family.* On {lean}`AddCircle p` with the contact form $`dt`, every
+point is {lean}`T`-periodic for $`T \in p \mathbb{Z}`, and the identity of the circle exhibits the
+set of {lean}`T`-periodic points as a Morse–Bott submanifold with a single piece. -/
 theorem isMorseBottPeriodFamily_timeForm
     (hc : IsCompleteVectorField
       ((timeForm p).characteristicVectorField (mextDerivₗ 𝓘(ℝ) 1 (timeForm p))))

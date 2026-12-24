@@ -12,67 +12,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Splitting
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan form of the first jets of the trivial line bundle
 
-Let `M × ℝ → M` be the trivial real line bundle over a manifold `M`, with first-jet bundle
-`J¹(M × ℝ)` and its Cartan form (`TauCeti.FirstJetBundle.cartanForm`), which reads `dz - A dq` in
-the charts of `J¹(M × ℝ)`. A first jet over `q` is a pair `(z, A)` of a value and a derivative
-`A ∈ T*_q M`. Give the bundle the connection `∇ = d + a` of a smooth one-form `a`. Its connection
-splitting (`TauCeti.FirstJetBundle.connectionDiffeomorph`) sends a first jet to its value `z` and
-its covariant derivative `p = A + z a_q`. Ordering the two components as a covector and a number
-gives the diffeomorphism
+Let $`M \times \mathbb{R} \to M` be the trivial real line bundle over a manifold $`M`, with
+first-jet bundle $`J^1(M \times \mathbb{R})` and its Cartan form
+({name}`TauCeti.FirstJetBundle.cartanForm`), which reads $`dz - A\, dq` in the charts of
+$`J^1(M \times \mathbb{R})`. A first jet over $`q` is a pair $`(z, A)` of a value and a derivative
+$`A \in T^*_q M`. Give the bundle the connection $`\nabla = d + a` of a smooth one-form $`a`. Its
+connection splitting ({name}`TauCeti.FirstJetBundle.connectionDiffeomorph`) sends a first jet to its
+value $`z` and its covariant derivative $`p = A + z a_q`. Ordering the two components as a covector
+and a number gives the diffeomorphism
 
-`Φ_a : J¹(M × ℝ) ≃ T*M × ℝ`, `(q, z, A) ↦ (q, A + z a_q, z)`
+$`\Phi_a : J^1(M \times \mathbb{R}) \simeq T\cdot M \times \mathbb{R}`,
+$`(q, z, A) \mapsto (q, A + z a_q, z)`
 
-(`TauCeti.FirstJetBundle.trivialLineDiffeomorph a`). It sends the first jet of a function `σ` to
-its covariant one-jet `(q, dσ + σ a, σ)` (`TauCeti.FirstJetBundle.trivialLineDiffeomorph_jet`).
+({forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph` of $`a`). It sends the first jet of a
+function $`\sigma` to its covariant one-jet $`(q, d\sigma + \sigma a, \sigma)`
+({forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_jet`).
 
-On `T*M × ℝ` the connection gives the one-form `θ_a = ∇z - p = dz + z a - λ`
-(`TauCeti.CotangentBundle.connectionOneJetForm a`). This file shows that `Φ_a` identifies the two
-models of the contact structure of the one-jet space: it pulls `θ_a` back to the Cartan form
-(`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`), since
+On $`T\cdot M \times \mathbb{R}` the connection gives the one-form
+$`\theta_a = \nabla z - p = dz + z a - \lambda`
+({name}`TauCeti.CotangentBundle.connectionOneJetForm` of $`a`). This file shows that $`\Phi_a`
+identifies the two models of the contact structure of the one-jet space: it pulls $`\theta_a` back
+to the Cartan form
+({forward}`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`),
+since
 
-`dz + z a(dq) - (A + z a)(dq) = dz - A dq`.
+$`dz + z a(dq) - (A + z a)(dq) = dz - A\, dq`.
 
-So its differential carries the Cartan distribution onto `ker θ_a`
-(`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_kerDistribution_connectionOneJetForm`). For
-the flat connection `a = 0` the model form is `dz - λ`, which is `dz - Σ pᵢ dqᵢ` in coordinates
-(`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_zero_contactization_apply`).
+So its differential carries the Cartan distribution onto $`\ker \theta_a`
+({forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_kerDistribution_connectionOneJetForm`).
+For the flat connection $`a = 0` the model form is $`dz - \lambda`, which is $`dz - \Sigma p_i dq_i`
+in coordinates
+({forward}`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_zero_contactization_apply`).
 
-Changing the connection from `d + a` to `d + b` changes the splitting by the fibre shift
-`(q, p, z) ↦ (q, p - z (a - b)_q, z)` of `T*M × ℝ`
-(`TauCeti.FirstJetBundle.trivialLineDiffeomorph_symm_trans`, with
-`TauCeti.CotangentBundle.connectionShift`). This is the trivial-line case of the
+Changing the connection from $`d + a` to $`d + b` changes the splitting by the fibre shift
+$`(q, p, z) \mapsto (q, p - z (a - b)_q, z)` of $`T\cdot M \times \mathbb{R}`
+({forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_symm_trans`, with
+{name}`TauCeti.CotangentBundle.connectionShift`). This is the trivial-line case of the
 difference-of-connections law of the splittings
-(`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`). The shift pulls `θ_b` back to
-`θ_a` (`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`), so the models of
+({name}`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`). The shift pulls $`\theta_b`
+back to $`\theta_a`
+({name}`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`), so the models of
 two connections are strictly contactomorphic.
 
 ## Main definitions
 
-* `TauCeti.FirstJetBundle.trivialLineDiffeomorph a`: the diffeomorphism `J¹(M × ℝ) ≃ T*M × ℝ`
-  of the connection `d + a`.
+* {forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph` of $`a`: the diffeomorphism
+  $`J^1(M \times \mathbb{R}) \simeq T\cdot M \times \mathbb{R}` of the connection $`d + a`.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply`: `Φ_a` sends `(q, z, A)` to
-  `(q, A + z a_q, z)`.
-* `TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply_eq_connectionEquiv`: `Φ_a` is the
-  connection splitting of `d + a`.
-* `TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`: `Φ_a`
-  pulls `θ_a = dz + z a - λ` back to the Cartan form.
-* `TauCeti.FirstJetBundle.cartanDistribution_eq_comap_kerDistribution_connectionOneJetForm`: the
-  differential of `Φ_a` identifies the Cartan distribution with `ker θ_a`.
-* `TauCeti.FirstJetBundle.trivialLineDiffeomorph_symm_trans`: a change of connection is the fibre
-  shift by the difference of the connection forms.
+* {forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply`: $`\Phi_a` sends $`(q, z, A)` to
+  $`(q, A + z a_q, z)`.
+* {forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply_eq_connectionEquiv`: $`\Phi_a` is
+  the connection splitting of $`d + a`.
+* {forward}`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`:
+  $`\Phi_a` pulls $`\theta_a = dz + z a - \lambda` back to the Cartan form.
+* {forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_kerDistribution_connectionOneJetForm`:
+  the differential of $`\Phi_a` identifies the Cartan distribution with $`\ker \theta_a`.
+* {forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_symm_trans`: a change of connection is the
+  fibre shift by the difference of the connection forms.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   Springer (1993), §17 (connections and first jets).
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Chapter 4 (first-order jet bundles and their contact structure).
 -/
 
@@ -93,8 +104,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The splitting of the flat connection -/
 
-/-- The direct sum `(M × ℝ) ⊕ T*M`, with the trivial line first, is diffeomorphic to
-`T*M × ℝ` by exchanging the two components. -/
+/-- The direct sum $`(M \times \mathbb{R}) \oplus T\cdot M`, with the trivial line first, is
+diffeomorphic to $`T\cdot M \times \mathbb{R}` by exchanging the two components. -/
 private def trivialLineProdDiffeomorph :
     TotalSpace (ℝ × (E →L[ℝ] ℝ)) (Trivial M ℝ ×ᵇ fun x ↦ TangentSpace I x →L[ℝ] Trivial M ℝ x)
       ≃ₘ⟮I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)), (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)⟯
@@ -117,7 +128,8 @@ private theorem trivialLineProdDiffeomorph_apply
     trivialLineProdDiffeomorph w = (⟨w.proj, w.snd.2⟩, w.snd.1) :=
   rfl
 
-/-- The splitting `J¹(M × ℝ) ≃ T*M × ℝ`, `(q, z, A) ↦ (q, A, z)`, of the flat connection `d`. -/
+/-- The splitting $`J^1(M \times \mathbb{R}) \simeq T\cdot M \times \mathbb{R}`,
+$`(q, z, A) \mapsto (q, A, z)`, of the flat connection $`d`. -/
 private def trivialLineFlatDiffeomorph :
     TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ))
       ≃ₘ⟮I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)), (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)⟯
@@ -136,23 +148,24 @@ private theorem trivialLineFlatDiffeomorph_apply
     covariantDerivative_trivial (CovariantDerivative.trivial ℝ).isCovariantDerivativeOn
       (mem_univ _), trivialLineProdDiffeomorph_apply]
 
-/-! ### The splitting of the connection `d + a` -/
+/-! ### The splitting of the connection $`d + a` -/
 
 variable (I) in
-/-- **The connection splitting of the first jets of the trivial line bundle.** For the connection
-`d + a` of a smooth one-form `a` on the trivial line bundle `M × ℝ`, the diffeomorphism
-`J¹(M × ℝ) ≃ T*M × ℝ` which sends a first jet over `q` with value `z` and derivative `A` to its
-covariant derivative `A + z a_q`, a covector at `q`, and its value `z`. It is the connection
-splitting of `d + a` (`TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply_eq_connectionEquiv`),
-and it pulls the one-jet form `θ_a = dz + z a - λ` back to the Cartan form
-(`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`). -/
+/-- *The connection splitting of the first jets of the trivial line bundle.* For the connection
+$`d + a` of a smooth one-form {lean}`a` on the trivial line bundle $`M \times \mathbb{R}`, the
+diffeomorphism $`J^1(M \times \mathbb{R}) \simeq T\cdot M \times \mathbb{R}` which sends a first jet
+over $`q` with value $`z` and derivative $`A` to its covariant derivative $`A + z a_q`, a covector
+at $`q`, and its value $`z`. It is the connection splitting of $`d + a`
+({forward}`TauCeti.FirstJetBundle.trivialLineDiffeomorph_apply_eq_connectionEquiv`), and it pulls
+the one-jet form $`\theta_a = dz + z a - \lambda` back to the Cartan form
+({forward}`TauCeti.FirstJetBundle.mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply`). -/
 def trivialLineDiffeomorph (a : SmoothForm I M ℝ 1) :
     TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ))
       ≃ₘ⟮I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)), (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)⟯
       CotangentBundle I M × ℝ :=
   trivialLineFlatDiffeomorph.trans (CotangentBundle.connectionShift I (-a))
 
-/-- The splitting of `d + a` sends a first jet `(q, z, A)` to `(q, A + z a_q, z)`. -/
+/-- The splitting of $`d + a` sends a first jet $`(q, z, A)` to $`(q, A + z a_q, z)`. -/
 @[simp]
 theorem trivialLineDiffeomorph_apply (a : SmoothForm I M ℝ 1)
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ))) :
@@ -163,8 +176,8 @@ theorem trivialLineDiffeomorph_apply (a : SmoothForm I M ℝ 1)
     trivialLineFlatDiffeomorph_apply, CotangentBundle.connectionShift_apply]
   simp only [map_neg, ContMDiffSection.coe_neg, Pi.neg_apply, smul_neg, sub_neg_eq_add]
 
-/-- The inverse of the splitting of `d + a` sends `(q, p, z)` to the first jet over `q` with value
-`z` and derivative `p - z a_q`. -/
+/-- The inverse of the splitting of $`d + a` sends $`(q, p, z)` to the first jet over $`q` with
+value $`z` and derivative $`p - z a_q`. -/
 @[simp]
 theorem trivialLineDiffeomorph_symm_apply (a : SmoothForm I M ℝ 1) (w : CotangentBundle I M × ℝ) :
     (trivialLineDiffeomorph I a).symm w =
@@ -174,9 +187,10 @@ theorem trivialLineDiffeomorph_symm_apply (a : SmoothForm I M ℝ 1) (w : Cotang
   rw [trivialLineDiffeomorph_apply]
   exact Prod.ext (CotangentBundle.ext rfl fun v ↦ by simp) rfl
 
-/-- **`Φ_a` is the connection splitting of `d + a`.** The splitting of the connection `d + a`, for
-the endomorphism-valued form `A_x v = v a_x` of `a`, sends a first jet to its value and its
-covariant derivative; `trivialLineDiffeomorph` records them as the number and the covector. -/
+/-- *$`\Phi_a` is the connection splitting of $`d + a`.* The splitting of the connection $`d + a`,
+for the endomorphism-valued form $`A_x v = v a_x` of {lean}`a`, sends a first jet to its value and
+its covariant derivative; {name}`trivialLineDiffeomorph` records them as the number and the
+covector. -/
 theorem trivialLineDiffeomorph_apply_eq_connectionEquiv (a : SmoothForm I M ℝ 1)
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ))) :
     trivialLineDiffeomorph I a j =
@@ -193,15 +207,15 @@ theorem trivialLineDiffeomorph_apply_eq_connectionEquiv (a : SmoothForm I M ℝ 
     trivialLineDiffeomorph_apply]
   simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply]
 
-/-- **First jets of functions go to covariant one-jets.** The splitting of `d + a` sends the
-first jet at `q` of a function `σ` to `(q, dσ_q + σ q a_q, σ q)`. -/
+/-- *First jets of functions go to covariant one-jets.* The splitting of $`d + a` sends the
+first jet at {lean}`q` of a function {lean}`σ` to $`(q, d\sigma_q + \sigma(q) a_q, \sigma(q))`. -/
 theorem trivialLineDiffeomorph_jet (a : SmoothForm I M ℝ 1) (σ : M → ℝ) (q : M) :
     trivialLineDiffeomorph I a ⟨q, jet I ℝ (σ : Π y, Trivial M ℝ y) q⟩ =
       (⟨q, mvfderiv I σ q + σ q • SmoothForm.degreeOneEquiv a q⟩, σ q) := by
   rw [trivialLineDiffeomorph_apply, jet_trivial]
 
-/-- **Change of connection.** Passing from the splitting of `d + a` to that of `d + b` is the
-fibre shift `(q, p, z) ↦ (q, p - z (a - b)_q, z)` by the difference of the connection forms. -/
+/-- *Change of connection.* Passing from the splitting of $`d + a` to that of $`d + b` is the fibre
+shift $`(q, p, z) \mapsto (q, p - z (a - b)_q, z)` by the difference of the connection forms. -/
 @[simp]
 theorem trivialLineDiffeomorph_symm_trans (a b : SmoothForm I M ℝ 1) :
     (trivialLineDiffeomorph I a).symm.trans (trivialLineDiffeomorph I b) =
@@ -210,7 +224,7 @@ theorem trivialLineDiffeomorph_symm_trans (a b : SmoothForm I M ℝ 1) :
 
 /-! ### The Cartan form -/
 
-/-- **The flat splitting pulls `dz - λ` back to the Cartan form.** -/
+/-- *The flat splitting pulls $`dz - \lambda` back to the Cartan form.* -/
 private theorem mpullback_trivialLineFlatDiffeomorph_apply
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ)))
     (v : TangentSpace (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) j) :
@@ -263,8 +277,8 @@ private theorem mpullback_trivialLineFlatDiffeomorph_apply
   -- the first-jet bundle as a map on `E`, and `TangentSpace I j.proj` is `E` by definition.
   rfl
 
-/-- The splitting of `d + a` and the one-jet form `θ_a` give the same form on `J¹(M × ℝ)` for
-every connection: `Φ_a^* θ_a = Φ_0^* (dz - λ)`. -/
+/-- The splitting of $`d + a` and the one-jet form $`\theta_a` give the same form on
+$`J^1(M \times \mathbb{R})` for every connection: $`\Phi_a^* \theta_a = \Phi_0^* (dz - \lambda)`. -/
 private theorem mpullback_trivialLineDiffeomorph_connectionOneJetForm (a : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback (trivialLineDiffeomorph I a) (trivialLineDiffeomorph I a).contMDiff
         (CotangentBundle.connectionOneJetForm a) =
@@ -274,10 +288,11 @@ private theorem mpullback_trivialLineDiffeomorph_connectionOneJetForm (a : Smoot
     CotangentBundle.mpullback_connectionShift_connectionOneJetForm, add_neg_cancel,
     CotangentBundle.connectionOneJetForm_zero]
 
-/-- **The Cartan form is the one-jet form of a connection.** For the connection `d + a` on the
-trivial line bundle, the splitting `Φ_a : J¹(M × ℝ) ≃ T*M × ℝ` pulls the one-jet form
-`θ_a = dz + z a - λ` back to the Cartan form of `J¹(M × ℝ)`: at a first jet with derivative `A`,
-`dz + z a(dq) - (A + z a)(dq) = dz - A dq`. -/
+/-- *The Cartan form is the one-jet form of a connection.* For the connection $`d + a` on the
+trivial line bundle, the splitting
+$`\Phi_a : J^1(M \times \mathbb{R}) \simeq T\cdot M \times \mathbb{R}` pulls the one-jet form
+$`\theta_a = dz + z a - \lambda` back to the Cartan form of $`J^1(M \times \mathbb{R})`: at a first
+jet with derivative $`A`, $`dz + z a(dq) - (A + z a)(dq) = dz - A\, dq`. -/
 theorem mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply (a : SmoothForm I M ℝ 1)
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ)))
     (v : TangentSpace (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) j) :
@@ -287,9 +302,9 @@ theorem mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply (a : SmoothF
   rw [mpullback_trivialLineDiffeomorph_connectionOneJetForm,
     mpullback_trivialLineFlatDiffeomorph_apply]
 
-/-- **The flat model.** The splitting of the flat connection `d`,
-`(q, z, A) ↦ (q, A, z)`, pulls the standard contact form `dz - λ` of the one-jet space `T*M × ℝ`,
-which is `dz - Σ pᵢ dqᵢ` in coordinates, back to the Cartan form. -/
+/-- *The flat model.* The splitting of the flat connection $`d`, $`(q, z, A) \mapsto (q, A, z)`,
+pulls the standard contact form $`dz - \lambda` of the one-jet space $`T\cdot M \times \mathbb{R}`,
+which is $`dz - \Sigma p_i dq_i` in coordinates, back to the Cartan form. -/
 theorem mpullback_trivialLineDiffeomorph_zero_contactization_apply
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ)))
     (v : TangentSpace (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) j) :
@@ -299,9 +314,10 @@ theorem mpullback_trivialLineDiffeomorph_zero_contactization_apply
   rw [← CotangentBundle.connectionOneJetForm_zero,
     mpullback_trivialLineDiffeomorph_connectionOneJetForm_apply]
 
-/-- **The Cartan distribution is the kernel of the one-jet form of a connection.** The
-differential of the splitting `Φ_a` of the connection `d + a` identifies the Cartan distribution
-of `J¹(M × ℝ)` at `j` with the kernel of `θ_a = dz + z a - λ` at `Φ_a j`. -/
+/-- *The Cartan distribution is the kernel of the one-jet form of a connection.* The differential of
+the splitting $`\Phi_a` of the connection $`d + a` identifies the Cartan distribution of
+$`J^1(M \times \mathbb{R})` at {lean}`j` with the kernel of $`\theta_a = dz + z a - \lambda` at
+$`\Phi_a j`. -/
 theorem cartanDistribution_eq_comap_kerDistribution_connectionOneJetForm
     (a : SmoothForm I M ℝ 1)
     (j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ (Trivial M ℝ))) :

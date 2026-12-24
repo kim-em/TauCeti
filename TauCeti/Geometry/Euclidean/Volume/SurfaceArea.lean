@@ -22,62 +22,74 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.DiamFrontier
 import TauCeti.MeasureTheory.Function.Coarea.Lipschitz
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The surface area of convex bodies and the derivative of parallel volume
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, and measure surfaces
-with the normalized Euclidean Hausdorff measure `Hⁿ⁻¹ = μHE[n - 1]`. This file identifies the
-surface area `Hⁿ⁻¹(frontier K)` of a bounded convex set `K` with nonempty interior as the right
-derivative at `t = 0` of its outer parallel volume:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, and measure surfaces
+with the normalized Euclidean Hausdorff measure $`H^{n-1} = \mu\mathrm{HE}[n - 1]`. This file
+identifies the surface area $`H^{n-1}(\operatorname{frontier}(K))` of a bounded convex set $`K` with
+nonempty interior as the right derivative at $`t = 0` of its outer parallel volume:
 
-`d/dt|_{t = 0⁺} |K + t • closedBall 0 1| = Hⁿ⁻¹(frontier K)`
+$`\frac{d}{dt}\Big|_{t = 0^+} |K + t \cdot \operatorname{closedBall}(0, 1)| = H^{n-1}(\operatorname{frontier}(K))`
 
-(`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`).
+({forward}`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`).
 
-This is the classical definition of the surface area of a convex body as the first variation of
-its volume under outer parallel enlargement. The De Giorgi perimeter `P(K)` has the same right
-derivative (`Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`), so uniqueness of the
-derivative identifies the perimeter of a convex body with the Hausdorff measure of its frontier
-(`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier` in
-`TauCeti.Analysis.BoundedVariation.ParallelVolume`). Isoperimetric and Brunn–Minkowski arguments
-phrased with perimeter thus apply to Hausdorff surface area on convex bodies, and conversely.
+This is the classical definition of the surface area of a convex body as the first variation of its
+volume under outer parallel enlargement. The De Giorgi perimeter $`P(K)` has the same right
+derivative
+({name (scope := "TauCeti.Analysis.BoundedVariation.ParallelVolume")}`Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`),
+so uniqueness of the derivative identifies the perimeter of a convex body with the Hausdorff measure
+of its frontier
+({name (scope := "TauCeti.Analysis.BoundedVariation.ParallelVolume")}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier`
+in {module -checked}`TauCeti.Analysis.BoundedVariation.ParallelVolume`). Isoperimetric and
+Brunn–Minkowski arguments phrased with perimeter thus apply to Hausdorff surface area on convex
+bodies, and conversely.
 
 ## Main results
 
-* `Convex.hausdorffMeasure_frontier_le` and `Convex.euclideanHausdorffMeasure_frontier_le`: the
-  Hausdorff measure of the frontier is monotone under inclusion of a convex set in a bounded set.
-  The nearest-point map onto the closure of the convex set is `1`-Lipschitz, and the image of the
-  frontier of the larger set under it contains the frontier of the smaller one.
-* `TauCeti.volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure`: for every
-  set `s`, the volume of the closed shell `cthickening r s \ closure s` is the integral over
-  `0 < t ≤ r` of the `Hⁿ⁻¹` measure of the level set `{x | infDist x s = t}`. This is the coarea
-  formula for the distance function, whose gradient has norm one off the closure of `s`.
-* `Convex.euclideanHausdorffMeasure_frontier_lt_top`: a bounded convex set has finite surface
-  area.
-* `Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`: the first variation of the parallel
-  volume of a convex body is its surface area.
+* {forward}`Convex.hausdorffMeasure_frontier_le` and
+  {forward}`Convex.euclideanHausdorffMeasure_frontier_le`: the Hausdorff measure of the frontier is
+  monotone under inclusion of a convex set in a bounded set. The nearest-point map onto the closure
+  of the convex set is $`1`-Lipschitz, and the image of the frontier of the larger set under it
+  contains the frontier of the smaller one.
+* {forward}`TauCeti.volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure`: for
+  every set $`s`, the volume of the closed shell
+  $`\operatorname{cthickening}(r, s) \setminus \operatorname{closure}(s)` is the integral over
+  $`0 < t \le r` of the $`H^{n-1}` measure of the level set
+  $`\{x \mid \operatorname{infDist}(x, s) = t\}`. This is the coarea formula for the distance
+  function, whose gradient has norm one off the closure of $`s`.
+* {forward}`Convex.euclideanHausdorffMeasure_frontier_lt_top`: a bounded convex set has finite
+  surface area.
+* {forward}`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall`: the first variation of the
+  parallel volume of a convex body is its surface area.
 
 ## The argument
 
-For a convex set `K` and `t > 0`, the level set `{x | infDist x K = t}` is the frontier of the
-convex parallel set `K_t = cthickening t K`. Monotonicity gives `Hⁿ⁻¹(frontier K) ≤
-Hⁿ⁻¹(frontier K_t)`. If `K` contains the closed ball of radius `ρ` about `x₀`, then `K_t` lies in
-the dilate of `K` about `x₀` by `(ρ + t) / ρ`, so monotonicity and scaling give
-`Hⁿ⁻¹(frontier K_t) ≤ ((ρ + t) / ρ) ^ (n - 1) Hⁿ⁻¹(frontier K)`. The shell formula then squeezes
-`|K_t \ K| / t` between `Hⁿ⁻¹(frontier K)` and `((ρ + t) / ρ) ^ (n - 1) Hⁿ⁻¹(frontier K)`. A
-bounded convex set has the same frontier as its compact closure (`Convex.frontier_closure`), and
-the same parallel volumes, since the frontiers of convex sets are null.
+For a convex set $`K` and $`t > 0`, the level set $`\{x \mid \operatorname{infDist}(x, K) = t\}` is
+the frontier of the convex parallel set $`K_t = \operatorname{cthickening}(t, K)`. Monotonicity
+gives $`H^{n-1}(\operatorname{frontier}(K)) \le H^{n-1}(\operatorname{frontier}(K_t))`. If $`K`
+contains the closed ball of radius $`\rho` about $`x_0`, then $`K_t` lies in the dilate of $`K`
+about $`x_0` by $`(\rho + t) / \rho`, so monotonicity and scaling give
+$`H^{n-1}(\operatorname{frontier}(K_t)) \le ((\rho + t) / \rho)^{n - 1} H^{n-1}(\operatorname{frontier}(K))`.
+The shell formula then squeezes $`|K_t \setminus K| / t` between
+$`H^{n-1}(\operatorname{frontier}(K))` and
+$`((\rho + t) / \rho)^{n - 1} H^{n-1}(\operatorname{frontier}(K))`. A bounded convex set has the
+same frontier as its compact closure ({name}`Convex.frontier_closure`), and the same parallel
+volumes, since the frontiers of convex sets are null.
 
 The interior hypothesis cannot be dropped: a segment in the plane has surface area equal to its
 length, while the right derivative of its parallel area is twice its length (see
-`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`).
+{name (scope := "TauCeti.Geometry.Euclidean.Volume.Parallel")}`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`).
 
 ## References
 
-* J. A. Tropp, *Lectures on Convex Geometry*, Lecture 8, for outer parallel volumes and surface
+* J. A. Tropp, _Lectures on Convex Geometry_, Lecture 8, for outer parallel volumes and surface
   area of convex bodies.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4, for the coarea formula.
 -/
 
@@ -89,7 +101,7 @@ open scoped ENNReal NNReal Pointwise Topology RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The case of `Convex.hausdorffMeasure_frontier_le` for a closed convex set `A`. -/
+/-- The case of {forward}`Convex.hausdorffMeasure_frontier_le` for a closed convex set {lean}`A`. -/
 private theorem Convex.hausdorffMeasure_frontier_le_of_isClosed {A B : Set E} (hA : Convex ℝ A)
     (hAc : IsClosed A) (hAB : A ⊆ B) (hB : Bornology.IsBounded B) {d : ℝ} (hd : 0 ≤ d) :
     μH[d] (frontier A) ≤ μH[d] (frontier B) := by
@@ -130,9 +142,9 @@ private theorem Convex.hausdorffMeasure_frontier_le_of_isClosed {A B : Set E} (h
     _ ≤ ((1 : ℝ≥0) : ℝ≥0∞) ^ d * μH[d] (frontier B) := hPL.hausdorffMeasure_image_le hd _
     _ = μH[d] (frontier B) := by simp
 
-/-- **Monotonicity of the Hausdorff measure of the frontier for convex sets.** If a convex set `A`
-lies in a bounded set `B`, then the frontier of `A` has `d`-dimensional Hausdorff measure at most
-that of the frontier of `B`. -/
+/-- *Monotonicity of the Hausdorff measure of the frontier for convex sets.* If a convex set
+{lean}`A` lies in a bounded set {lean}`B`, then the frontier of {lean}`A` has {lean}`d`-dimensional
+Hausdorff measure at most that of the frontier of {lean}`B`. -/
 theorem Convex.hausdorffMeasure_frontier_le {A B : Set E} (hA : Convex ℝ A) (hAB : A ⊆ B)
     (hB : Bornology.IsBounded B) {d : ℝ} (hd : 0 ≤ d) :
     μH[d] (frontier A) ≤ μH[d] (frontier B) := by
@@ -140,9 +152,9 @@ theorem Convex.hausdorffMeasure_frontier_le {A B : Set E} (hA : Convex ℝ A) (h
   exact (hA.closure.hausdorffMeasure_frontier_le_of_isClosed isClosed_closure (closure_mono hAB)
     hB.closure hd).trans (measure_mono frontier_closure_subset)
 
-/-- **Monotonicity of the surface area of convex sets.** If a convex set `A` lies in a bounded set
-`B`, then the frontier of `A` has `k`-dimensional Euclidean Hausdorff measure at most that of the
-frontier of `B`. -/
+/-- *Monotonicity of the surface area of convex sets.* If a convex set {lean}`A` lies in a bounded
+set {lean}`B`, then the frontier of {lean}`A` has {lean}`k`-dimensional Euclidean Hausdorff measure
+at most that of the frontier of {lean}`B`. -/
 theorem Convex.euclideanHausdorffMeasure_frontier_le {A B : Set E} (hA : Convex ℝ A)
     (hAB : A ⊆ B) (hB : Bornology.IsBounded B) (k : ℕ) :
     μHE[k] (frontier A) ≤ μHE[k] (frontier B) := by
@@ -151,10 +163,11 @@ theorem Convex.euclideanHausdorffMeasure_frontier_le {A B : Set E} (hA : Convex 
 
 namespace TauCeti
 
-/-- **The volume of a closed parallel shell is the integral of the areas of the level sets of the
-distance.** For every set `s` and every `r`, the volume of the shell `cthickening r s \ closure s`
-is the integral over `0 < t ≤ r` of the `(n - 1)`-dimensional Euclidean Hausdorff measure of the
-level set `{x | infDist x s = t}`. -/
+/-- *The volume of a closed parallel shell is the integral of the areas of the level sets of the
+distance.* For every set {lean}`s` and every {lean}`r`, the volume of the shell
+{lean}`cthickening r s \ closure s` is the integral over $`0 < t \le r` of the
+$`(n - 1)`-dimensional Euclidean Hausdorff measure of the level set
+$`\{x \mid \operatorname{infDist}(x, s) = t\}`. -/
 theorem volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure
     (s : Set E) (r : ℝ) :
     volume (cthickening r s \ closure s) =
@@ -194,22 +207,23 @@ theorem volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasu
   rw [hshell, ← setLIntegral_one, ← lintegral_congr_ae hjac, ← hcoarea,
     lintegral_congr hfiber, lintegral_indicator measurableSet_Ioc]
 
-/-- The case of `TauCeti.volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure`
-for a closed set `K`. -/
+/-- The case of
+{name}`TauCeti.volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure` for a
+closed set {lean}`K`. -/
 private theorem volume_cthickening_sdiff_eq_setLIntegral {K : Set E} (hK : IsClosed K) (t : ℝ) :
     volume (cthickening t K \ K) =
       ∫⁻ τ in Ioc 0 t, μHE[finrank ℝ E - 1] {x | infDist x K = τ} := by
   have hshell := volume_cthickening_sdiff_closure_eq_setLIntegral_euclideanHausdorffMeasure K t
   rwa [hK.closure_eq] at hshell
 
-/-- The shell `cthickening t K \ K` around a compact set `K` has finite volume. -/
+/-- The shell {lean}`cthickening t K \ K` around a compact set {lean}`K` has finite volume. -/
 private theorem volume_cthickening_sdiff_lt_top {K : Set E} (hK : IsCompact K) (t : ℝ) :
     volume (cthickening t K \ K) < ∞ :=
   (measure_mono sdiff_subset).trans_lt hK.cthickening.measure_lt_top
 
-/-- For a compact convex set `K`, the surface area of `K` times `t` is at most the volume of the
-shell `cthickening t K \ K`, since every level set of the distance to `K` at a positive level is
-the frontier of a convex set containing `K`. -/
+/-- For a compact convex set {lean}`K`, the surface area of {lean}`K` times {lean}`t` is at most the
+volume of the shell {lean}`cthickening t K \ K`, since every level set of the distance to {lean}`K`
+at a positive level is the frontier of a convex set containing {lean}`K`. -/
 private theorem euclideanHausdorffMeasure_frontier_mul_le_volume_cthickening_sdiff {K : Set E}
     (hKc : Convex ℝ K) (hK : IsCompact K) (t : ℝ) :
     μHE[finrank ℝ E - 1] (frontier K) * ENNReal.ofReal t ≤ volume (cthickening t K \ K) := by
@@ -223,10 +237,11 @@ private theorem euclideanHausdorffMeasure_frontier_mul_le_volume_cthickening_sdi
       exact hKc.euclideanHausdorffMeasure_frontier_le (self_subset_cthickening K)
         hK.isBounded.cthickening _
 
-/-- If a compact convex set `K` contains the closed ball of radius `ρ > 0` about `x₀`, then for
-`t > 0` the level set of the distance to `K` at level `t` has surface area at most
-`((ρ + t) / ρ) ^ (n - 1)` times that of `K`: it is the frontier of the parallel set
-`cthickening t K`, which lies in the dilate of `K` about `x₀` by `(ρ + t) / ρ`. -/
+/-- If a compact convex set {lean}`K` contains the closed ball of radius $`\rho > 0` about
+{lean}`x₀`, then for $`t > 0` the level set of the distance to {lean}`K` at level {lean}`t` has
+surface area at most $`((\rho + t) / \rho)^{n - 1}` times that of {lean}`K`: it is the frontier of
+the parallel set {lean}`cthickening t K`, which lies in the dilate of {lean}`K` about {lean}`x₀` by
+$`(\rho + t) / \rho`. -/
 private theorem euclideanHausdorffMeasure_setOf_infDist_eq_le {K : Set E} (hKc : Convex ℝ K)
     (hK : IsCompact K) {x₀ : E} {ρ t : ℝ} (hρ : 0 < ρ) (hρK : closedBall x₀ ρ ⊆ K) (ht : 0 < t) :
     μHE[finrank ℝ E - 1] {x | infDist x K = t} ≤
@@ -254,9 +269,9 @@ private theorem euclideanHausdorffMeasure_setOf_infDist_eq_le {K : Set E} (hKc :
         simp [ENNReal.smul_def, ENNReal.ofReal_pow hc.le, Real.nnNorm_of_nonneg hc.le,
           ENNReal.ofReal_eq_coe_nnreal hc.le]
 
-/-- If a compact convex set `K` contains the closed ball of radius `ρ > 0` about `x₀`, then the
-volume of the shell `cthickening t K \ K` is at most `((ρ + t) / ρ) ^ (n - 1) t` times the
-surface area of `K`. -/
+/-- If a compact convex set {lean}`K` contains the closed ball of radius $`\rho > 0` about
+{lean}`x₀`, then the volume of the shell {lean}`cthickening t K \ K` is at most
+$`((\rho + t) / \rho)^{n - 1} t` times the surface area of {lean}`K`. -/
 private theorem volume_cthickening_sdiff_le {K : Set E} (hKc : Convex ℝ K) (hK : IsCompact K)
     {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ) (hρK : closedBall x₀ ρ ⊆ K) (t : ℝ) :
     volume (cthickening t K \ K) ≤ ENNReal.ofReal (((ρ + t) / ρ) ^ (finrank ℝ E - 1)) *
@@ -272,8 +287,8 @@ private theorem volume_cthickening_sdiff_le {K : Set E} (hKc : Convex ℝ K) (hK
         · exact hτ.2
     _ = _ := by rw [setLIntegral_const, Real.volume_Ioc, sub_zero]
 
-/-- **Bounded convex sets have finite surface area.** The frontier of a bounded convex set has
-finite `(n - 1)`-dimensional Euclidean Hausdorff measure. -/
+/-- *Bounded convex sets have finite surface area.* The frontier of a bounded convex set has
+finite $`(n - 1)`-dimensional Euclidean Hausdorff measure. -/
 theorem _root_.Convex.euclideanHausdorffMeasure_frontier_lt_top {K : Set E} (hKc : Convex ℝ K)
     (hK : Bornology.IsBounded K) : μHE[finrank ℝ E - 1] (frontier K) < ∞ := by
   have h := euclideanHausdorffMeasure_frontier_mul_le_volume_cthickening_sdiff hKc.closure
@@ -281,8 +296,8 @@ theorem _root_.Convex.euclideanHausdorffMeasure_frontier_lt_top {K : Set E} (hKc
   rw [ENNReal.ofReal_one, mul_one, hKc.frontier_closure] at h
   exact h.trans_lt (volume_cthickening_sdiff_lt_top hK.isCompact_closure 1)
 
-/-- The case of `Convex.hasDerivWithinAt_volume_real_add_smul_closedBall` for a compact convex
-set `K`. -/
+/-- The case of {forward}`Convex.hasDerivWithinAt_volume_real_add_smul_closedBall` for a compact
+convex set {lean}`K`. -/
 private theorem hasDerivWithinAt_volume_real_add_smul_closedBall_of_isCompact {K : Set E}
     (hKc : Convex ℝ K) (hK : IsCompact K) (hKi : (interior K).Nonempty) :
     HasDerivWithinAt (fun t : ℝ => volume.real (K + t • closedBall (0 : E) 1))
@@ -325,11 +340,12 @@ private theorem hasDerivWithinAt_volume_real_add_smul_closedBall_of_isCompact {K
     (eventually_nhdsWithin_of_forall fun t ht => (hslope t ht).1)
     (eventually_nhdsWithin_of_forall fun t ht => (hslope t ht).2)
 
-/-- **The first variation of the parallel volume of a convex body is its surface area.** A bounded
-convex set `K` with nonempty interior has outer parallel volume `t ↦ |K + t • closedBall 0 1|` with
-right derivative `Hⁿ⁻¹(frontier K)` at `t = 0`, where `Hⁿ⁻¹ = μHE[n - 1]` is the normalized
-Euclidean Hausdorff measure. The interior hypothesis cannot be dropped: for a segment in the plane
-the right derivative is twice its length. -/
+/-- *The first variation of the parallel volume of a convex body is its surface area.* A bounded
+convex set {lean}`K` with nonempty interior has outer parallel volume
+$`t \mapsto |K + t \cdot \operatorname{closedBall}(0, 1)|` with right derivative
+$`H^{n-1}(\operatorname{frontier}(K))` at $`t = 0`, where $`H^{n-1} = \mu\mathrm{HE}[n - 1]` is the
+normalized Euclidean Hausdorff measure. The interior hypothesis cannot be dropped: for a segment in
+the plane the right derivative is twice its length. -/
 theorem _root_.Convex.hasDerivWithinAt_volume_real_add_smul_closedBall {K : Set E}
     (hKc : Convex ℝ K) (hK : Bornology.IsBounded K) (hKi : (interior K).Nonempty) :
     HasDerivWithinAt (fun t : ℝ => volume.real (K + t • closedBall (0 : E) 1))

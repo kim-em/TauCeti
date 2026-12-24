@@ -12,59 +12,64 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.Localization.Integer
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theorems of the alternative for nonnegative vectors
 
 This file proves the classical theorems of the alternative of Gordan, Stiemke and Tucker over an
-arbitrary linearly ordered field, and Tucker's theorem for free `ℤ`-modules.
+arbitrary linearly ordered field, and Tucker's theorem for free $`\mathbb{Z}`-modules.
 
-For a finite family of vectors `a j` in a vector space over a linearly ordered field `K`,
-*Gordan's theorem* says that either some linear functional is strictly positive on every `a j`,
-or the family admits a nontrivial linear relation with nonnegative coefficients, and not both.
-Applied to the images of the coordinate vectors in a quotient `(ι → K) ⧸ S`, it becomes
-*Stiemke's theorem*: a subspace `S` contains no nonzero nonnegative vector exactly when some
-strictly positive vector is orthogonal to all of `S`. Both are consequences of *Tucker's key
-lemma*, which for each index `k` produces a nonnegative relation `x` and a functional `y` that is
-nonnegative on the family, one of them strictly positive at `k`. Summing these over all `k` gives
-*Tucker's theorem*: a single nonnegative relation `x` and a single functional `y`, nonnegative on
-the family, such that `x j + y (a j) > 0` for every `j`. Unlike Mathlib's separation-based Farkas
-lemma `ProperCone.hyperplane_separation`, these results apply over `ℚ`.
+For a finite family of vectors $`a(j)` in a vector space over a linearly ordered field $`K`,
+_Gordan's theorem_ says that either some linear functional is strictly positive on every $`a(j)`, or
+the family admits a nontrivial linear relation with nonnegative coefficients, and not both. Applied
+to the images of the coordinate vectors in a quotient $`(\iota \to K) / S`, it becomes _Stiemke's
+theorem_: a subspace $`S` contains no nonzero nonnegative vector exactly when some strictly positive
+vector is orthogonal to all of $`S`. Both are consequences of *Tucker's key lemma*, which for each
+index $`k` produces a nonnegative relation $`x` and a functional $`y` that is nonnegative on the
+family, one of them strictly positive at $`k`. Summing these over all $`k` gives _Tucker's theorem_:
+a single nonnegative relation $`x` and a single functional $`y`, nonnegative on the family, such
+that $`x(j) + y(a(j)) > 0` for every $`j`. Unlike Mathlib's separation-based Farkas lemma
+{name (scope := "Mathlib.Analysis.Convex.Cone.Dual")}`ProperCone.hyperplane_separation`, these
+results apply over $`\mathbb{Q}`.
 
-Clearing denominators in rational coordinates turns Tucker's theorem into a statement about a
-finite family in a free `ℤ`-module, with a relation with natural-number coefficients and an
+Clearing denominators in rational coordinates turns Tucker's theorem into a statement about a finite
+family in a free $`\mathbb{Z}`-module, with a relation with natural-number coefficients and an
 integer-valued functional. In toric geometry this integral form produces the character separating
 two cones along their common face.
 
 The integer-lattice form of Stiemke's theorem is proved in
-`TauCeti.Algebra.Group.AddSubgroup.PositiveWeights`. The equivalent finiteness condition for
-nonnegative vectors in cosets is proved in `TauCeti.Algebra.Group.AddSubgroup.NonnegativeCoset`.
+{module -checked}`TauCeti.Algebra.Group.AddSubgroup.PositiveWeights`. The equivalent finiteness
+condition for nonnegative vectors in cosets is proved in
+{module -checked}`TauCeti.Algebra.Group.AddSubgroup.NonnegativeCoset`.
 
 These results supply the field-level alternative needed for the integer-lattice admissibility
 lemmas of Heegaard Floer theory.
 
 ## Main declarations
 
-* `TauCeti.exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at`: Tucker's key lemma.
-* `TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`: Tucker's theorem.
-* `TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_apply_pos`: Tucker's theorem for
-  a finite family of linear functionals, with the functional on the dual realized as evaluation
+* {forward}`TauCeti.exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at`: Tucker's key lemma.
+* {forward}`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`: Tucker's theorem.
+* {forward}`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_apply_pos`: Tucker's theorem
+  for a finite family of linear functionals, with the functional on the dual realized as evaluation
   at a vector.
-* `TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`: Tucker's theorem for a
-  finite family in a free `ℤ`-module.
-* `TauCeti.exists_forall_dual_pos_iff`: Gordan's theorem.
-* `Submodule.exists_pos_dotProduct_eq_zero_iff`: Stiemke's theorem for a subspace of
-  `ι → K`.
+* {forward}`TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`: Tucker's theorem
+  for a finite family in a free $`\mathbb{Z}`-module.
+* {forward}`TauCeti.exists_forall_dual_pos_iff`: Gordan's theorem.
+* {forward}`Submodule.exists_pos_dotProduct_eq_zero_iff`: Stiemke's theorem for a subspace of
+  $`\iota \to K`.
 
 ## References
 
-* A. W. Tucker, *Dual systems of homogeneous linear relations*, in *Linear Inequalities and
+* A. W. Tucker, _Dual systems of homogeneous linear relations_, in *Linear Inequalities and
   Related Systems*, Annals of Mathematics Studies 38, 1956, Lemma 1.
-* C. G. Broyden, *A simple algebraic proof of Farkas's lemma and related theorems*, Optimization
+* C. G. Broyden, _A simple algebraic proof of Farkas's lemma and related theorems_, Optimization
   Methods and Software 8 (1998).
-* P. Ozsváth, Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. 159 (2004), [arXiv:math/0101206](https://arxiv.org/abs/math/0101206),
-  Lemmas 4.12 and 4.13.
+* P. Ozsváth, Z. Szabó, *Holomorphic disks and topological invariants for closed three-manifolds*,
+  Ann. of Math. 159 (2004), [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Lemmas 4.12
+  and 4.13.
 -/
 
 public section
@@ -77,7 +82,7 @@ section Field
 
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup V] [Module K V]
 
-/-- Tucker's key lemma for the vectors indexed by `insert k s`. -/
+/-- Tucker's key lemma for the vectors indexed by {lean}`insert k s`. -/
 private theorem exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at_of_finset [DecidableEq ι]
     (k : ι)
     (s : Finset ι) (a : ι → V) :
@@ -130,10 +135,10 @@ private theorem exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at_of_fins
         · exact Finset.sum_congr rfl fun j _ => by rw [mul_comm]
       · simpa only [Function.update_of_ne (Ne.symm hnk), hw] using hpos'
 
-/-- **Tucker's key lemma.** For a finite family of vectors `a j` and an index `k`, there are a
-nonnegative linear relation `x` among the `a j` and a linear functional `y` that is nonnegative on
-every `a j`, such that `x k + y (a k) > 0`: either `a k` occurs in a nonnegative relation, or some
-functional nonnegative on the family is strictly positive on `a k`. -/
+/-- *Tucker's key lemma.* For a finite family of vectors $`a(j)` and an index {lean}`k`, there are a
+nonnegative linear relation $`x` among the $`a(j)` and a linear functional $`y` that is nonnegative
+on every $`a(j)`, such that $`x(k) + y(a(k)) > 0`: either {lean}`a k` occurs in a nonnegative
+relation, or some functional nonnegative on the family is strictly positive on {lean}`a k`. -/
 theorem exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at [Fintype ι] (a : ι → V) (k : ι) :
     ∃ x : ι → K, ∃ y : Module.Dual K V, 0 ≤ x ∧ ∑ j, x j • a j = 0 ∧ (∀ j, 0 ≤ y (a j)) ∧
       0 < x k + y (a k) := by
@@ -145,10 +150,10 @@ theorem exists_nonneg_sum_smul_eq_zero_and_coeff_add_dual_pos_at [Fintype ι] (a
   exact ⟨x, y, fun j => (hxy j (Finset.mem_univ j)).1, hsum,
     fun j => (hxy j (Finset.mem_univ j)).2, hpos⟩
 
-/-- **Tucker's theorem.** For a finite family of vectors `a j` there are a nonnegative linear
-relation `x` among the `a j` and a linear functional `y` that is nonnegative on every `a j`, such
-that `x j + y (a j) > 0` for every `j`: each vector either occurs in the relation or is strictly
-positive under `y`. -/
+/-- *Tucker's theorem.* For a finite family of vectors $`a(j)` there are a nonnegative linear
+relation $`x` among the $`a(j)` and a linear functional $`y` that is nonnegative on every $`a(j)`,
+such that $`x(j) + y(a(j)) > 0` for every $`j`: each vector either occurs in the relation or is
+strictly positive under $`y`. -/
 theorem exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos [Fintype ι] (a : ι → V) :
     ∃ x : ι → K, ∃ y : Module.Dual K V, 0 ≤ x ∧ ∑ j, x j • a j = 0 ∧ (∀ j, 0 ≤ y (a j)) ∧
       ∀ j, 0 < x j + y (a j) := by
@@ -164,11 +169,11 @@ theorem exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos [Fintype ι
   · rw [Finset.sum_apply, LinearMap.sum_apply, ← Finset.sum_add_distrib]
     exact Finset.sum_pos' (fun k _ ↦ add_nonneg (hx k j) (hy k j)) ⟨j, Finset.mem_univ j, hpos j⟩
 
-/-- **Tucker's theorem for linear functionals.** For a finite family of linear functionals `a j`
-on `V` there are a nonnegative linear relation `x` among the `a j` and a vector `v` at which every
-`a j` is nonnegative, such that `x j + a j v > 0` for every `j`. This is Tucker's theorem in the
-dual of `V`, whose functional on the dual is realized as evaluation at a vector; `V` need not be
-finite-dimensional. -/
+/-- *Tucker's theorem for linear functionals.* For a finite family of linear functionals $`a(j)` on
+{lean}`V` there are a nonnegative linear relation $`x` among the $`a(j)` and a vector $`v` at which
+every $`a(j)` is nonnegative, such that $`x(j) + a(j)(v) > 0` for every $`j`. This is Tucker's
+theorem in the dual of {lean}`V`, whose functional on the dual is realized as evaluation at a
+vector; {lean}`V` need not be finite-dimensional. -/
 theorem exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_apply_pos [Fintype ι]
     (a : ι → Module.Dual K V) :
     ∃ x : ι → K, ∃ v : V, 0 ≤ x ∧ ∑ j, x j • a j = 0 ∧ (∀ j, 0 ≤ a j v) ∧
@@ -187,7 +192,7 @@ theorem exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_apply_pos [Fintype �
   refine ⟨x, v, hx, ?_, fun j ↦ hyv j ▸ hy j, fun j ↦ hyv j ▸ hpos j⟩
   simpa [a'] using congrArg Subtype.val hsum
 
-/-- **Gordan's theorem.** Some linear functional is strictly positive on every vector of a finite
+/-- *Gordan's theorem.* Some linear functional is strictly positive on every vector of a finite
 family exactly when the only nonnegative linear relation among the vectors is the trivial one. -/
 theorem exists_forall_dual_pos_iff [Fintype ι] (a : ι → V) :
     (∃ y : Module.Dual K V, ∀ j, 0 < y (a j)) ↔
@@ -207,8 +212,9 @@ section Field
 
 variable {ι K : Type*} [Fintype ι] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Stiemke's theorem.** A subspace `S` of `ι → K` contains no nonzero nonnegative vector
-exactly when some vector with strictly positive coordinates is orthogonal to all of `S`. -/
+/-- *Stiemke's theorem.* A subspace {lean}`S` of $`\iota \to K` contains no nonzero nonnegative
+vector exactly when some vector with strictly positive coordinates is orthogonal to all of
+{lean}`S`. -/
 theorem _root_.Submodule.exists_pos_dotProduct_eq_zero_iff (S : Submodule K (ι → K)) :
     (∃ c : ι → K, (∀ i, 0 < c i) ∧ ∀ x ∈ S, c ⬝ᵥ x = 0) ↔ ∀ x ∈ S, 0 ≤ x → x = 0 := by
   classical
@@ -234,10 +240,10 @@ section Int
 
 variable {N : Type*} [AddCommGroup N] [Module.Free ℤ N]
 
-/-- **Tucker's theorem over the integers.** For a finite family of vectors `a j` in a free
-`ℤ`-module there are a linear relation `∑ j, x j • a j = 0` with natural-number coefficients and an
-integer-valued additive functional `m` that is nonnegative on every `a j`, such that
-`x j + m (a j) > 0` for every `j`. -/
+/-- *Tucker's theorem over the integers.* For a finite family of vectors $`a(j)` in a free
+$`\mathbb{Z}`-module there are a linear relation $`\sum_j x(j) \cdot a(j) = 0` with natural-number
+coefficients and an integer-valued additive functional $`m` that is nonnegative on every $`a(j)`,
+such that $`x(j) + m(a(j)) > 0` for every $`j`. -/
 theorem exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos [Fintype ι]
     (a : ι → N) :
     ∃ (x : ι → ℕ) (m : N →+ ℤ), ∑ j, x j • a j = 0 ∧ (∀ j, 0 ≤ m (a j)) ∧

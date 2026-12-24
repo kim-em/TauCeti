@@ -11,46 +11,55 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Pow
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume form of the standard contact form
 
-Let `V` be a real inner product space with an orthonormal basis `b₀, …, bₙ₋₁`, and let
-`α = dz - ⟪p, dq⟫` be the standard contact form `TauCeti.innerProductContactForm` on `V × V × ℝ`,
-with coordinates `(q, p, z)`. Reading `q` and `p` in the basis gives coordinates
-`qᵢ = ⟪bᵢ, q⟫` and `pᵢ = ⟪bᵢ, p⟫`, with coordinate one-forms `dz, dq₀, dp₀, …, dqₙ₋₁, dpₙ₋₁`
-(`TauCeti.innerProductContactCoordForm b`). In these coordinates the contact volume form is
+Let $`V` be a real inner product space with an orthonormal basis $`b_0, \ldots, b_{n-1}`, and let
+$`\alpha = dz - \langle p, dq \rangle` be the standard contact form
+{name}`TauCeti.innerProductContactForm` on $`V \times V \times \mathbb{R}`, with coordinates
+$`(q, p, z)`. Reading $`q` and $`p` in the basis gives coordinates $`q_i = \langle b_i, q \rangle`
+and $`p_i = \langle b_i, p \rangle`, with coordinate one-forms
+$`dz, dq_0, dp_0, \ldots, dq_{n-1}, dp_{n-1}` ({forward}`TauCeti.innerProductContactCoordForm`
+$`b`). In these coordinates the contact volume form is
 
-`α ∧ (dα)ⁿ = n! dz ∧ dq₀ ∧ dp₀ ∧ ⋯ ∧ dqₙ₋₁ ∧ dpₙ₋₁`
+$`\alpha \wedge (d\alpha)^n = n!\, dz \wedge dq_0 \wedge dp_0 \wedge \cdots \wedge dq_{n-1} \wedge dp_{n-1}`
 
-(`TauCeti.wedge_innerProductContactForm_wedgePow_mextDerivₗ`). For
-`V = EuclideanSpace ℝ (Fin n)` and its standard basis this is the volume form of
-`dz - Σᵢ pᵢ dqᵢ` on `ℝ²ⁿ⁺¹`. It is nowhere zero, as the contact volume criterion
-`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero` requires of a contact form,
-and its coefficient `n!` is positive.
+({forward}`TauCeti.wedge_innerProductContactForm_wedgePow_mextDerivₗ`). For
+{forward_lean}`V = EuclideanSpace ℝ (Fin n)` and its standard basis this is the volume form of
+$`dz - \Sigma_i p_i dq_i` on $`\mathbb{R}^{2n+1}`. It is nowhere zero, as the contact volume
+criterion
+{name (scope := "TauCeti.Geometry.Contact.Volume")}`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`
+requires of a contact form, and its coefficient $`n!` is positive.
 
 Both sides are top-degree forms, so they agree once they agree on the coordinate frame
-`(∂_z, ∂_{q₀}, ∂_{p₀}, …)`, which is dual to the coordinate one-forms. There the right side takes
-the value `n!`. On the left, `∂_z` lies in the kernel of `dα = Σᵢ dqᵢ ∧ dpᵢ` and `α(∂_z) = 1`, so
-inserting `∂_z` gives `(dα)ⁿ` on the remaining vectors
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_vecCons_of_forall`), and `(dα)ⁿ` takes the
-value `n!` on the standard pairs `(∂_{qᵢ}, ∂_{pᵢ})`
-(`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`).
+$`(\partial_z, \partial_{q_0}, \partial_{p_0}, \ldots)`, which is dual to the coordinate one-forms.
+There the right side takes the value $`n!`. On the left, $`\partial_z` lies in the kernel of
+$`d\alpha = \Sigma_i dq_i \wedge dp_i` and $`\alpha(\partial_z) = 1`, so inserting $`\partial_z`
+gives $`(d\alpha)^n` on the remaining vectors
+({name}`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_vecCons_of_forall`), and $`(d\alpha)^n`
+takes the value $`n!` on the standard pairs $`(\partial_{q_i}, \partial_{p_i})`
+({name}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`).
 
 ## Main definitions
 
-* `TauCeti.innerProductContactCoordForm b`: the coordinate one-forms
-  `dz, dq₀, dp₀, …, dqₙ₋₁, dpₙ₋₁` on `V × V × ℝ` for an orthonormal basis `b` of `V`.
+* {forward}`TauCeti.innerProductContactCoordForm` $`b`: the coordinate one-forms
+  $`dz, dq_0, dp_0, \ldots, dq_{n-1}, dp_{n-1}` on $`V \times V \times \mathbb{R}` for an
+  orthonormal basis $`b` of $`V`.
 
 ## Main results
 
-* `TauCeti.wedge_innerProductContactForm_wedgePow_mextDerivₗ`: the standard contact form satisfies
-  `α ∧ (dα)ⁿ = n! dz ∧ dq₀ ∧ dp₀ ∧ ⋯ ∧ dqₙ₋₁ ∧ dpₙ₋₁`.
+* {forward}`TauCeti.wedge_innerProductContactForm_wedgePow_mextDerivₗ`: the standard contact form
+  satisfies
+  $`\alpha \wedge (d\alpha)^n = n!\, dz \wedge dq_0 \wedge dp_0 \wedge \cdots \wedge dq_{n-1} \wedge dp_{n-1}`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Chapter 2
-  (the standard contact structure on `ℝ²ⁿ⁺¹`).
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Chapter 2
+  (the standard contact structure on $`\mathbb{R}^{2n+1}`).
 -/
 
 public section
@@ -64,14 +73,14 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
 
-/-- The index `1 + 2 i + j` (after the `dz` slot) of the pair slot `(i, j)`, with `j = 0` for `dqᵢ`
-and `j = 1` for `dpᵢ`. -/
+/-- The index $`1 + 2i + j` (after the $`dz` slot) of the pair slot $`(i, j)`, with $`j = 0` for
+$`dq_i` and $`j = 1` for $`dp_i`. -/
 private def innerProductContactIndex (n : ℕ) : Fin n × Fin 2 ≃ Fin (2 * n) :=
   finProdFinEquiv.trans (finCongr (Nat.mul_comm n 2))
 
-/-- The coordinate covectors `dz, dq₀, dp₀, …` on `V × V × ℝ` of an orthonormal basis `b` of
-`V`: `dz` reads the last coordinate, and `dqᵢ`, `dpᵢ` pair the first and second coordinates with
-`bᵢ`. -/
+/-- The coordinate covectors $`dz, dq_0, dp_0, \ldots` on $`V \times V \times \mathbb{R}` of an
+orthonormal basis {lean}`b` of {lean}`V`: $`dz` reads the last coordinate, and $`dq_i`, $`dp_i` pair
+the first and second coordinates with $`b_i`. -/
 private def innerProductContactCoord (b : OrthonormalBasis (Fin n) ℝ V) :
     Fin (1 + 2 * n) → (V × V × ℝ →L[ℝ] ℝ) :=
   Fin.append ![(ContinuousLinearMap.snd ℝ V ℝ).comp (ContinuousLinearMap.snd ℝ V (V × ℝ))]
@@ -80,14 +89,14 @@ private def innerProductContactCoord (b : OrthonormalBasis (Fin n) ℝ V) :
         (ContinuousLinearMap.fst ℝ V ℝ).comp (ContinuousLinearMap.snd ℝ V (V × ℝ))]
           ((innerProductContactIndex n).symm s).2)
 
-/-- The coordinate vectors `∂_{qᵢ} = (bᵢ, 0, 0)` and `∂_{pᵢ} = (0, bᵢ, 0)`, indexed by `(i, 0)` and
-`(i, 1)`. -/
+/-- The coordinate vectors $`\partial_{q_i} = (b_i, 0, 0)` and $`\partial_{p_i} = (0, b_i, 0)`,
+indexed by $`(i, 0)` and $`(i, 1)`. -/
 private def innerProductContactPair (b : OrthonormalBasis (Fin n) ℝ V) (x : V × V × ℝ)
     (p : Fin n × Fin 2) : TangentSpace 𝓘(ℝ, V × V × ℝ) x :=
   ![(b p.1, 0, 0), (0, b p.1, 0)] p.2
 
-/-- The coordinate frame `(∂_z, ∂_{q₀}, ∂_{p₀}, …)` of `V × V × ℝ`, dual to the coordinate
-covectors. -/
+/-- The coordinate frame $`(\partial_z, \partial_{q_0}, \partial_{p_0}, \ldots)` of
+$`V \times V \times \mathbb{R}`, dual to the coordinate covectors. -/
 private def innerProductContactFrame (b : OrthonormalBasis (Fin n) ℝ V) (x : V × V × ℝ) :
     Fin (1 + 2 * n) → TangentSpace 𝓘(ℝ, V × V × ℝ) x :=
   Fin.append ![((0 : V), (0 : V), (1 : ℝ))]
@@ -118,7 +127,7 @@ private theorem innerProductContactCoord_frame (b : OrthonormalBasis (Fin n) ℝ
       orthonormal_iff_ite.1 b.orthonormal]
 
 /-- The coordinate frame is linearly independent: the coordinate covectors map it to the standard
-basis of `Fin (1 + 2 * n) → ℝ`. -/
+basis of {lean}`Fin (1 + 2 * n) → ℝ`. -/
 private theorem linearIndependent_innerProductContactFrame (b : OrthonormalBasis (Fin n) ℝ V)
     (x : V × V × ℝ) : LinearIndependent ℝ (innerProductContactFrame b x) := by
   refine LinearIndependent.of_comp
@@ -128,10 +137,11 @@ private theorem linearIndependent_innerProductContactFrame (b : OrthonormalBasis
   refine (innerProductContactCoord_frame b x r s).trans ?_
   rw [Pi.basisFun_apply, Pi.single_apply]
 
-/-- The **coordinate one-forms** `dz, dq₀, dp₀, …, dqₙ₋₁, dpₙ₋₁` on `V × V × ℝ`, for an orthonormal
-basis `b` of `V`: the coordinates of a point `(q, p, z)` are `z`, `qᵢ = ⟪bᵢ, q⟫` and
-`pᵢ = ⟪bᵢ, p⟫`. The index `0` is `dz`, and the pair `(dqᵢ, dpᵢ)` follows at the indices
-`1 + 2 i` and `2 + 2 i`. -/
+/-- The *coordinate one-forms* $`dz, dq_0, dp_0, \ldots, dq_{n-1}, dp_{n-1}` on
+$`V \times V \times \mathbb{R}`, for an orthonormal basis {lean}`b` of {lean}`V`: the coordinates of
+a point $`(q, p, z)` are $`z`, $`q_i = \langle b_i, q \rangle` and $`p_i = \langle b_i, p \rangle`.
+The index $`0` is $`dz`, and the pair $`(dq_i, dp_i)` follows at the indices $`1 + 2i` and
+$`2 + 2i`. -/
 def innerProductContactCoordForm (b : OrthonormalBasis (Fin n) ℝ V) (r : Fin (1 + 2 * n)) :
     SmoothForm 𝓘(ℝ, V × V × ℝ) (V × V × ℝ) ℝ 1 :=
   SmoothForm.const (ContinuousAlternatingMap.ofSubsingleton ℝ (V × V × ℝ) ℝ 0
@@ -144,7 +154,7 @@ private theorem innerProductContactCoordForm_apply (b : OrthonormalBasis (Fin n)
   -- On the model space `NormedSpace.fromTangentSpace` is the identity.
   rfl
 
-/-- The coordinate one-form `dz` reads the last coordinate of a tangent vector. -/
+/-- The coordinate one-form $`dz` reads the last coordinate of a tangent vector. -/
 @[simp]
 theorem innerProductContactCoordForm_castAdd_apply (b : OrthonormalBasis (Fin n) ℝ V)
     (x : V × V × ℝ) (v : TangentSpace 𝓘(ℝ, V × V × ℝ) x) :
@@ -154,7 +164,7 @@ theorem innerProductContactCoordForm_castAdd_apply (b : OrthonormalBasis (Fin n)
   -- by the projections.
   rfl
 
-/-- The coordinate one-form `dqᵢ` pairs the first coordinate of a tangent vector with `bᵢ`. -/
+/-- The coordinate one-form $`dq_i` pairs the first coordinate of a tangent vector with $`b_i`. -/
 @[simp]
 theorem innerProductContactCoordForm_natAdd_zero_apply (b : OrthonormalBasis (Fin n) ℝ V)
     (i : Fin n) (x : V × V × ℝ) (v : TangentSpace 𝓘(ℝ, V × V × ℝ) x) :
@@ -168,7 +178,7 @@ theorem innerProductContactCoordForm_natAdd_zero_apply (b : OrthonormalBasis (Fi
   -- by the projections.
   rfl
 
-/-- The coordinate one-form `dpᵢ` pairs the second coordinate of a tangent vector with `bᵢ`. -/
+/-- The coordinate one-form $`dp_i` pairs the second coordinate of a tangent vector with $`b_i`. -/
 @[simp]
 theorem innerProductContactCoordForm_natAdd_one_apply (b : OrthonormalBasis (Fin n) ℝ V)
     (i : Fin n) (x : V × V × ℝ) (v : TangentSpace 𝓘(ℝ, V × V × ℝ) x) :
@@ -182,7 +192,7 @@ theorem innerProductContactCoordForm_natAdd_one_apply (b : OrthonormalBasis (Fin
   -- by the projections.
   rfl
 
-/-- The wedge product of the coordinate one-forms takes the value `1` on the coordinate frame. -/
+/-- The wedge product of the coordinate one-forms takes the value $`1` on the coordinate frame. -/
 private theorem wedgeFamily_innerProductContactCoordForm_apply_frame [FiniteDimensional ℝ V]
     (b : OrthonormalBasis (Fin n) ℝ V) (x : V × V × ℝ) :
     (SmoothForm.wedgeFamily (innerProductContactCoordForm b)).val x
@@ -193,7 +203,7 @@ private theorem wedgeFamily_innerProductContactCoordForm_apply_frame [FiniteDime
   rw [Matrix.of_apply, innerProductContactCoordForm_apply, innerProductContactCoord_frame,
     Matrix.one_apply]
 
-/-- The volume form of the standard contact form takes the value `n!` on the coordinate frame. -/
+/-- The volume form of the standard contact form takes the value $`n!` on the coordinate frame. -/
 private theorem wedge_innerProductContactForm_apply_frame (b : OrthonormalBasis (Fin n) ℝ V)
     (x : V × V × ℝ) :
     (SmoothForm.wedge (innerProductContactForm V)
@@ -220,12 +230,13 @@ private theorem wedge_innerProductContactForm_apply_frame (b : OrthonormalBasis 
       (innerProductContactPair b x (i, 0)) (innerProductContactPair b x (j, 1))).trans ?_
     simp [innerProductContactPair, orthonormal_iff_ite.1 b.orthonormal]
 
-/-- **The volume form of the standard contact form.** For an orthonormal basis `b` of `V`, the
-standard contact form `α = dz - ⟪p, dq⟫` on `V × V × ℝ` satisfies
+/-- *The volume form of the standard contact form.* For an orthonormal basis {lean}`b` of {lean}`V`,
+the standard contact form $`\alpha = dz - \langle p, dq \rangle` on $`V \times V \times \mathbb{R}`
+satisfies
 
-`α ∧ (dα)ⁿ = n! dz ∧ dq₀ ∧ dp₀ ∧ ⋯ ∧ dqₙ₋₁ ∧ dpₙ₋₁`
+$`\alpha \wedge (d\alpha)^n = n!\, dz \wedge dq_0 \wedge dp_0 \wedge \cdots \wedge dq_{n-1} \wedge dp_{n-1}`
 
-in the coordinates `qᵢ = ⟪bᵢ, q⟫`, `pᵢ = ⟪bᵢ, p⟫` and `z`. -/
+in the coordinates $`q_i = \langle b_i, q \rangle`, $`p_i = \langle b_i, p \rangle` and $`z`. -/
 theorem wedge_innerProductContactForm_wedgePow_mextDerivₗ [FiniteDimensional ℝ V]
     (b : OrthonormalBasis (Fin n) ℝ V) :
     SmoothForm.wedge (innerProductContactForm V)

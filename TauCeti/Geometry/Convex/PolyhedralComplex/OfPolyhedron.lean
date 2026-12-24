@@ -7,28 +7,37 @@ module
 
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex of a polyhedron and its faces
 
-The complex `FinitePolyhedralComplex.ofPolyhedron` of a rational-normal polyhedron `P` has as cells
-the nonempty exposed faces of `P`; in particular `P` is a cell exactly when it is nonempty. No
-boundedness, salience or rationality of the offsets is assumed, so `P` may be unbounded, have
-lineality, or be a point with irrational coordinates.
+The complex
+{forward (full := TauCeti.FinitePolyhedralComplex.ofPolyhedron)}`FinitePolyhedralComplex.ofPolyhedron`
+of a rational-normal polyhedron $`P` has as cells the nonempty exposed faces of $`P`; in particular
+$`P` is a cell exactly when it is nonempty. No boundedness, salience or rationality of the offsets
+is assumed, so $`P` may be unbounded, have lineality, or be a point with irrational coordinates.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/OfPolyhedron/Basic.lean` at
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/OfPolyhedron/Basic.lean][Basic] at
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
 
-The cells of the complex are exactly the nonempty exposed faces of `P`
-(`FinitePolyhedralComplex.mem_cells_ofPolyhedron`), and its support is `P`
-(`FinitePolyhedralComplex.support_ofPolyhedron`). For a polyhedron, exposed faces of exposed
-faces are exposed faces, and the intersection of two faces is a face of each of them; this is
-what makes the cells a complex. If `P` is a cell of a complex `C`, then the complex of `P` is a
-subcomplex of `C` (`FinitePolyhedralComplex.ofPolyhedron_isSubcomplex`). A subdivision of the
-face complex is characterized by equality of supports; a weak refinement into it only requires
-containment of the support. Inclusion of two face complexes is equivalent to exposure of the
-first polyhedron as a face of the second.
+The cells of the complex are exactly the nonempty exposed faces of $`P`
+({forward (full := TauCeti.FinitePolyhedralComplex.mem_cells_ofPolyhedron)}`FinitePolyhedralComplex.mem_cells_ofPolyhedron`),
+and its support is $`P`
+({forward (full := TauCeti.FinitePolyhedralComplex.support_ofPolyhedron)}`FinitePolyhedralComplex.support_ofPolyhedron`).
+For a polyhedron, exposed faces of exposed faces are exposed faces, and the intersection of two
+faces is a face of each of them; this is what makes the cells a complex. If $`P` is a cell of a
+complex $`C`, then the complex of $`P` is a subcomplex of $`C`
+({forward (full := TauCeti.FinitePolyhedralComplex.ofPolyhedron_isSubcomplex)}`FinitePolyhedralComplex.ofPolyhedron_isSubcomplex`).
+A subdivision of the face complex is characterized by equality of supports; a weak refinement into
+it only requires containment of the support. Inclusion of two face complexes is equivalent to
+exposure of the first polyhedron as a face of the second.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralComplex/OfPolyhedron/Basic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -42,8 +51,8 @@ namespace FinitePolyhedralComplex
 
 variable (h)
 
-/-- The complex of a rational-normal polyhedron `P`: its cells are the nonempty exposed faces of
-`P`. -/
+/-- The complex of a rational-normal polyhedron {lean}`P`: its cells are the nonempty exposed faces
+of {lean}`P`. -/
 noncomputable def ofPolyhedron (P : Set V) (hP : IsRationalNormalPolyhedron h P) :
     FinitePolyhedralComplex h :=
   have hfin : {F : Set V | IsPolyhedralFace P F}.Finite :=
@@ -107,7 +116,8 @@ theorem cells_ofPolyhedron_eq_empty : (ofPolyhedron h P hP).cells = ∅ ↔ P = 
   rw [← Finset.not_nonempty_iff_eq_empty, cells_ofPolyhedron_nonempty,
     Set.not_nonempty_iff_eq_empty]
 
-/-- A complex weakly refines the face complex of `P` exactly when its support lies in `P`. -/
+/-- A complex weakly refines the face complex of {lean}`P` exactly when its support lies in
+{lean}`P`. -/
 @[simp]
 theorem isWeakRefinement_ofPolyhedron (C : FinitePolyhedralComplex h) :
     C.IsWeakRefinement (ofPolyhedron h P hP) ↔ C.support ⊆ P := by
@@ -123,8 +133,8 @@ theorem isSubdivision_ofPolyhedron (C : FinitePolyhedralComplex h) :
   rw [isSubdivision_iff, isWeakRefinement_ofPolyhedron, support_ofPolyhedron]
   exact ⟨And.right, fun e => ⟨e.subset, e⟩⟩
 
-/-- The face complex of `P` weakly refines `C` exactly when `P`, if nonempty, lies in a cell of
-`C`. -/
+/-- The face complex of {lean}`P` weakly refines {lean}`C` exactly when {lean}`P`, if nonempty, lies
+in a cell of {lean}`C`. -/
 theorem ofPolyhedron_isWeakRefinement_iff (C : FinitePolyhedralComplex h) :
     (ofPolyhedron h P hP).IsWeakRefinement C ↔ P.Nonempty → ∃ Q ∈ C.cells, P ⊆ Q := by
   refine ⟨fun href hne => isWeakRefinement_iff.mp href P (self_mem_cells_ofPolyhedron hP hne),
@@ -139,8 +149,8 @@ theorem ofPolyhedron_isSubcomplex (C : FinitePolyhedralComplex h) (hPC : P ∈ C
   isSubcomplex_iff.mpr fun F hF =>
     C.face_closed P hPC F ((mem_cells_ofPolyhedron (C.rational P hPC)).mp hF)
 
-/-- The face complex of `P` is a subcomplex of `C` exactly when `P`, if nonempty, is a cell of
-`C`. -/
+/-- The face complex of {lean}`P` is a subcomplex of {lean}`C` exactly when {lean}`P`, if nonempty,
+is a cell of {lean}`C`. -/
 theorem ofPolyhedron_isSubcomplex_iff (C : FinitePolyhedralComplex h) :
     (ofPolyhedron h P hP).IsSubcomplex C ↔ P.Nonempty → P ∈ C.cells := by
   refine ⟨fun hsub hne => isSubcomplex_iff.mp hsub (self_mem_cells_ofPolyhedron hP hne),
@@ -156,7 +166,7 @@ theorem ofPolyhedron_isSubcomplex_ofPolyhedron {Q : Set V}
   rw [ofPolyhedron_isSubcomplex_iff, mem_cells_ofPolyhedron]
   exact ⟨fun hface hne => (hface hne).isExposed hne, fun hexp hne => ⟨hne, hexp⟩⟩
 
-/-- The face complex of the whole space is the complex with the single cell `Set.univ`. -/
+/-- The face complex of the whole space is the complex with the single cell {name}`Set.univ`. -/
 @[simp]
 theorem ofPolyhedron_univ (hU : IsRationalNormalPolyhedron h (Set.univ : Set V)) :
     ofPolyhedron h Set.univ hU = univ h := by

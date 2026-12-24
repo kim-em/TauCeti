@@ -11,6 +11,8 @@ import TauCeti.Analysis.Convex.Polyhedron.SignCell.Interior
 import TauCeti.LinearAlgebra.AffineSpace.Codimension
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Local signs at an arrangement wall
 
@@ -22,11 +24,14 @@ the sign of the wall equation. In scattering diagram reconstruction, this rule d
 the sign factors change across the wall once a common positive direction is supplied.
 The same sign rule describes which closed sign cells meet the relative interior of the wall.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/KS/LocalSigns.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/KS/LocalSigns.lean][LocalSigns] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0). See Bridgeland,
-*Scattering diagrams, Hall algebras and stability conditions*,
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). See Bridgeland,
+_Scattering diagrams, Hall algebras and stability conditions_,
 [§3.4](https://arxiv.org/html/1603.00416v4#S3.SS4).
+
+[LocalSigns]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/LocalSigns.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

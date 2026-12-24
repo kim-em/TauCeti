@@ -14,76 +14,87 @@ import Mathlib.Topology.Algebra.Star.Unitary
 import TauCeti.Topology.Algebra.GroupAction.EquivariantSplitting
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal retraction of the diffeomorphism group of a sphere
 
-Let `Sⁿ` be the unit sphere of `ℝⁿ⁺¹ = EuclideanSpace ℝ (Fin (n + 1))`, fix a point `p` of it, and
-let `1 ≤ m`. This file builds a continuous retraction of the weak Whitney space `Diff(Sⁿ)` of
-`C^m` diffeomorphisms onto the reference copy of the orthogonal group `O(n + 1)`, the image of
-`TauCeti.orthogonalToDiffSphere n m`, and deduces that `Diff(Sⁿ)` is homeomorphic to `O(n + 1)`
-times the fibre of the retraction over the identity.
+Let $`S^n` be the unit sphere of $`\mathbb{R}^{n+1}`, that is
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, fix a point $`p` of it, and let $`1 \le m`. This
+file builds a continuous retraction of the weak Whitney space $`\operatorname{Diff}(S^n)` of $`C^m`
+diffeomorphisms onto the reference copy of the orthogonal group $`O(n + 1)`, the image of
+{forward_lean}`TauCeti.orthogonalToDiffSphere n m`, and deduces that $`\operatorname{Diff}(S^n)` is
+homeomorphic to $`O(n + 1)` times the fibre of the retraction over the identity.
 
-The construction starts from the frame `TauCeti.sphereFrame p f` of a diffeomorphism `f` at `p`:
-the point `f p` followed by the derivative of `f` at `p` applied to the standard basis of the
-tangent model. It is a basis (`TauCeti.linearIndependent_sphereFrame_diffeomorph`), each of its
-vectors depends continuously on `f` (`TauCeti.continuous_sphereFrame_diffeomorph`), and
-postcomposing `f` with an orthogonal transformation `A`, that is, passing to `A ∘ f`, applies `A` to
-every frame vector (`TauCeti.sphereFrame_unitSphereEquiv_comp`). The orthogonal factor of the
-Iwasawa decomposition `TauCeti.iwasawaHomeomorph` of the matrix of this frame
-(`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor`), that is, its Gram–Schmidt
-orthonormalisation, therefore depends continuously and `O(n + 1)`-equivariantly on `f`.
-Normalised to be `1` at the identity, it is the retraction
-`r := TauCeti.diffSphereToOrthogonal p hm`, with
+The construction starts from the frame {forward_lean}`TauCeti.sphereFrame p f` of a diffeomorphism
+$`f` at $`p`: the point $`f(p)` followed by the derivative of $`f` at $`p` applied to the standard
+basis of the tangent model. It is a basis
+({name}`TauCeti.linearIndependent_sphereFrame_diffeomorph`), each of its vectors depends
+continuously on $`f` ({name}`TauCeti.continuous_sphereFrame_diffeomorph`), and postcomposing $`f`
+with an orthogonal transformation $`A`, that is, passing to $`A \circ f`, applies $`A` to every
+frame vector ({name}`TauCeti.sphereFrame_unitSphereEquiv_comp`). The orthogonal factor of the
+Iwasawa decomposition {name}`TauCeti.iwasawaHomeomorph` of the matrix of this frame
+({name}`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor`), that is, its Gram–Schmidt
+orthonormalisation, therefore depends continuously and $`O(n + 1)`-equivariantly on $`f`. Normalised
+to be $`1` at the identity, it is the retraction $`r`, defined as
+{forward_lean}`TauCeti.diffSphereToOrthogonal p hm`, with
 
-* `r (orthogonalToDiffSphere n m A * f) = A * r f`, so `r (orthogonalToDiffSphere n m A) = A`;
-* `orthogonalToDiffSphere n m (r f) p = f p`: the orthogonal map it produces agrees with `f` at
-  the base point.
+* $`r(\operatorname{orthogonalToDiffSphere}(n, m, A) \cdot f) = A \cdot r(f)`, so
+  $`r(\operatorname{orthogonalToDiffSphere}(n, m, A)) = A`;
+* $`\operatorname{orthogonalToDiffSphere}(n, m, r(f), p) = f(p)`: the orthogonal map it produces
+  agrees with $`f` at the base point.
 
-Equivariance splits `Diff(Sⁿ)` as a product, `f ↦ (r f, (orthogonalToDiffSphere n m (r f))⁻¹ * f)`
-(`TauCeti.diffSphereHomeomorphProd`, an instance of the general splitting
-`TauCeti.homeomorphProdFiber` along an equivariant map to the acting group), the second factor
-being the fibre `{f | r f = 1}`: the diffeomorphisms fixing `p` whose frame there has the same
-Gram–Schmidt orthonormalisation as the frame of the identity
-(`TauCeti.diffSphereToOrthogonal_eq_one_iff`). Consequently, if that fibre is contractible, then
-the reference inclusion is a homotopy equivalence with homotopy inverse `r`
-(`TauCeti.orthogonalToDiffSphereHomotopyEquiv`), since the inclusion of a slice of a product with a
-contractible factor is a homotopy equivalence, with homotopy inverse the projection
-(`ContinuousMap.HomotopyEquiv.prodContractibleAt`). For `n = 3` this reduces
-the Smale conjecture to the contractibility of the fibre
-(`TauCeti.smaleConjecture_of_contractibleSpace`, in
-`TauCeti.Geometry.Diffeomorphism.Smale.OrthogonalRetraction`); for `n = 2` the same reduction
-applies to Smale's theorem `Diff(S²) ≃ O(3)`. This is the first step of the arguments of Smale and
-Hatcher, which identify the fibre, up to homotopy, with the diffeomorphisms of the disc `Dⁿ`
-fixing a neighbourhood of its boundary.
+Equivariance splits $`\operatorname{Diff}(S^n)` as a product,
+$`f \mapsto (r(f), \operatorname{orthogonalToDiffSphere}(n, m, r(f))^{-1} \cdot f)`
+({forward}`TauCeti.diffSphereHomeomorphProd`, an instance of the general splitting
+{name}`TauCeti.homeomorphProdFiber` along an equivariant map to the acting group), the second factor
+being the fibre $`\{f \mid r(f) = 1\}`: the diffeomorphisms fixing $`p` whose frame there has the
+same Gram–Schmidt orthonormalisation as the frame of the identity
+({forward}`TauCeti.diffSphereToOrthogonal_eq_one_iff`). Consequently, if that fibre is contractible,
+then the reference inclusion is a homotopy equivalence with homotopy inverse $`r`
+({forward}`TauCeti.orthogonalToDiffSphereHomotopyEquiv`), since the inclusion of a slice of a
+product with a contractible factor is a homotopy equivalence, with homotopy inverse the projection
+({name}`ContinuousMap.HomotopyEquiv.prodContractibleAt`). For $`n = 3` this reduces the Smale
+conjecture to the contractibility of the fibre
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Smale.OrthogonalRetraction")}`TauCeti.smaleConjecture_of_contractibleSpace`,
+in {module -checked}`TauCeti.Geometry.Diffeomorphism.Smale.OrthogonalRetraction`); for $`n = 2` the
+same reduction applies to Smale's theorem $`\operatorname{Diff}(S^2) \simeq O(3)`. This is the first
+step of the arguments of Smale and Hatcher, which identify the fibre, up to homotopy, with the
+diffeomorphisms of the disc $`D^n` fixing a neighbourhood of its boundary.
 
 ## Main definitions
 
-* `TauCeti.diffSphereToOrthogonal p hm`: the orthogonal retraction `Diff(Sⁿ) → O(n + 1)`.
-* `TauCeti.diffSphereHomeomorphProd p hm`: the homeomorphism of `Diff(Sⁿ)` with `O(n + 1)` times
-  the fibre of the retraction over `1`.
-* `TauCeti.orthogonalToDiffSphereHomotopyEquiv p hm`: for a contractible fibre, the reference
-  inclusion as a homotopy equivalence.
+* {forward}`TauCeti.diffSphereToOrthogonal` applied to $`p` and $`hm`: the orthogonal retraction
+  $`\operatorname{Diff}(S^n) \to O(n + 1)`.
+* {forward}`TauCeti.diffSphereHomeomorphProd` applied to $`p` and $`hm`: the homeomorphism of
+  $`\operatorname{Diff}(S^n)` with $`O(n + 1)` times the fibre of the retraction over $`1`.
+* {forward}`TauCeti.orthogonalToDiffSphereHomotopyEquiv` applied to $`p` and $`hm`: for a
+  contractible fibre, the reference inclusion as a homotopy equivalence.
 
 ## Main results
 
-* `TauCeti.continuous_diffSphereToOrthogonal`: the retraction is continuous.
-* `TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere_mul`,
-  `TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere`: it is `O(n + 1)`-equivariant and a
-  left inverse of the reference inclusion.
-* `TauCeti.orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self`: it agrees with `f` at `p`.
-* `TauCeti.diffSphereToOrthogonal_eq_iff`: `r f = A` exactly when the frame of `f` is the frame of
-  `orthogonalToDiffSphere n m A` times an upper triangular matrix with positive diagonal.
-* `TauCeti.diffSphereToOrthogonal_eq_one_iff`: `f` lies in the fibre over `1` exactly when its
-  frame is the frame of the identity times an upper triangular matrix with positive diagonal; in
-  particular it fixes `p` (`TauCeti.apply_eq_self_of_diffSphereToOrthogonal_eq_one`), and every
-  diffeomorphism equal to the identity near `p` lies in it
-  (`TauCeti.diffSphereToOrthogonal_eq_one_of_eventuallyEq_id`).
+* {forward}`TauCeti.continuous_diffSphereToOrthogonal`: the retraction is continuous.
+* {forward}`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere_mul`,
+  {forward}`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere`: it is $`O(n + 1)`-equivariant
+  and a left inverse of the reference inclusion.
+* {forward}`TauCeti.orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self`: it agrees with $`f`
+  at $`p`.
+* {forward}`TauCeti.diffSphereToOrthogonal_eq_iff`: $`r(f) = A` exactly when the frame of $`f` is
+  the frame of {forward_lean (ns := TauCeti)}`orthogonalToDiffSphere n m A` times an upper
+  triangular matrix with positive diagonal.
+* {forward}`TauCeti.diffSphereToOrthogonal_eq_one_iff`: $`f` lies in the fibre over $`1` exactly
+  when its frame is the frame of the identity times an upper triangular matrix with positive
+  diagonal; in particular it fixes $`p`
+  ({forward}`TauCeti.apply_eq_self_of_diffSphereToOrthogonal_eq_one`), and every diffeomorphism
+  equal to the identity near $`p` lies in it
+  ({forward}`TauCeti.diffSphereToOrthogonal_eq_one_of_eventuallyEq_id`).
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626.
-* A. Hatcher, *A proof of the Smale conjecture, Diff(S³) ≃ O(4)*, Ann. of Math. 117 (1983),
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626.
+* A. Hatcher, _A proof of the Smale conjecture, Diff(S³) ≃ O(4)_, Ann. of Math. 117 (1983),
   553–607.
 -/
 
@@ -101,7 +112,7 @@ section Retraction
 
 variable (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
-/-- The matrix whose columns are the frame of `f` at `p`. -/
+/-- The matrix whose columns are the frame of {lean}`f` at {lean}`p`. -/
 private noncomputable def frameMatrix (f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   Matrix.of fun i j ↦ (sphereFrame p f j).ofLp i
@@ -158,7 +169,7 @@ private theorem frameGL_orthogonalToDiffSphere_mul (hm : 1 ≤ m)
     sphereFrame_unitSphereEquiv_comp, Function.comp_apply,
     UnitaryGroup.toLinearIsometryEquiv_apply, WithLp.ofLp_toLp]
 
-/-- The first column of the orthogonal factor of the frame matrix is `f p`. -/
+/-- The first column of the orthogonal factor of the frame matrix is {lean}`f p`. -/
 private theorem col_zero_iwasawaUnitaryFactor_frameGL (hm : 1 ≤ m)
     (f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :
     ((frameGL p hm f).iwasawaUnitaryFactor : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ).col 0 =
@@ -172,21 +183,22 @@ private theorem col_zero_iwasawaUnitaryFactor_frameGL (hm : 1 ≤ m)
   rw [star_trivial, real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere, one_pow] at h
   rw [hcol, star_trivial, ← h]
 
-/-- **The orthogonal retraction of the diffeomorphism group of a sphere.** For `1 ≤ m` and a point
-`p` of `Sⁿ`, it sends a `C^m` diffeomorphism `f` to the orthogonal factor of the frame of `f` at `p`
-(the Gram–Schmidt orthonormalisation of `f p` and of the derivative of `f` at `p`), corrected by
-that of the identity so that the identity goes to `1`. It is continuous
-(`TauCeti.continuous_diffSphereToOrthogonal`), equivariant
-(`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere_mul`), a left inverse of the reference
-inclusion (`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere`), and its value agrees with `f`
-at `p` (`TauCeti.orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self`). -/
+/-- *The orthogonal retraction of the diffeomorphism group of a sphere.* For $`1 \le m` and a point
+{lean}`p` of $`S^n`, it sends a $`C^m` diffeomorphism {lean}`f` to the orthogonal factor of the
+frame of {lean}`f` at {lean}`p` (the Gram–Schmidt orthonormalisation of {lean}`f p` and of the
+derivative of {lean}`f` at {lean}`p`), corrected by that of the identity so that the identity goes
+to $`1`. It is continuous ({forward}`TauCeti.continuous_diffSphereToOrthogonal`), equivariant
+({forward}`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere_mul`), a left inverse of the
+reference inclusion ({forward}`TauCeti.diffSphereToOrthogonal_orthogonalToDiffSphere`), and its
+value agrees with {lean}`f` at {lean}`p`
+({forward}`TauCeti.orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self`). -/
 noncomputable def diffSphereToOrthogonal (hm : 1 ≤ m)
     (f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :
     Matrix.orthogonalGroup (Fin (n + 1)) ℝ :=
   (frameGL p hm f).iwasawaUnitaryFactor * (frameGL p hm 1).iwasawaUnitaryFactor⁻¹
 
-/-- The matrix of frame coordinates `v` against the frame of `g` gives the corresponding linear
-combination of the frame vectors. -/
+/-- The matrix of frame coordinates {lean}`v` against the frame of {lean}`g` gives the corresponding
+linear combination of the frame vectors. -/
 private theorem frameMatrix_mulVec
     (g : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (v : Fin (n + 1) → ℝ) :
@@ -213,13 +225,13 @@ theorem diffSphereToOrthogonal_orthogonalToDiffSphere_mul
   simp only [diffSphereToOrthogonal, frameGL_orthogonalToDiffSphere_mul,
     GeneralLinearGroup.iwasawaUnitaryFactor_toUnits_mul, mul_assoc]
 
-/-- The orthogonal retraction sends the identity to `1`. -/
+/-- The orthogonal retraction sends the identity to $`1`. -/
 @[simp]
 theorem diffSphereToOrthogonal_one : diffSphereToOrthogonal (n := n) (m := m) p hm 1 = 1 :=
   mul_inv_cancel _
 
 /-- The orthogonal retraction is a left inverse of the reference inclusion
-`O(n + 1) → Diff(Sⁿ)`. -/
+$`O(n + 1) \to \operatorname{Diff}(S^n)`. -/
 @[simp]
 theorem diffSphereToOrthogonal_orthogonalToDiffSphere (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) :
     diffSphereToOrthogonal p hm (orthogonalToDiffSphere n m A) = A := by
@@ -252,14 +264,14 @@ theorem orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self
     _ = (f p : EuclideanSpace ℝ (Fin (n + 1))).ofLp := by
         rw [hK, mulVec_single_one, col_zero_iwasawaUnitaryFactor_frameGL]
 
-/-- A diffeomorphism in the fibre of the orthogonal retraction over `1` fixes the base point. -/
+/-- A diffeomorphism in the fibre of the orthogonal retraction over $`1` fixes the base point. -/
 theorem apply_eq_self_of_diffSphereToOrthogonal_eq_one
     {f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m}
     (hf : diffSphereToOrthogonal p hm f = 1) : f p = p := by
   rw [← orthogonalToDiffSphere_diffSphereToOrthogonal_apply_self p hm f, hf, map_one,
     Diffeomorph.one_apply]
 
-/-- Two frames are related by a matrix `B` exactly when the frame matrices are. -/
+/-- Two frames are related by a matrix {lean}`B` exactly when the frame matrices are. -/
 private theorem frameMatrix_eq_mul_iff
     (f g : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
@@ -273,10 +285,10 @@ private theorem frameMatrix_eq_mul_iff
     (WithLp.ofLp_injective 2).eq_iff]
   simp only [col_apply]
 
-/-- **The values of the orthogonal retraction.** A diffeomorphism `f` is sent to the orthogonal
-matrix `A` exactly when its frame at `p` is obtained from the frame of
-`orthogonalToDiffSphere n m A` by an upper triangular matrix with positive diagonal, that is, when
-the two frames have the same Gram–Schmidt orthonormalisation. -/
+/-- *The values of the orthogonal retraction.* A diffeomorphism {lean}`f` is sent to the orthogonal
+matrix {lean}`A` exactly when its frame at {lean}`p` is obtained from the frame of
+{lean}`orthogonalToDiffSphere n m A` by an upper triangular matrix with positive diagonal, that is,
+when the two frames have the same Gram–Schmidt orthonormalisation. -/
 theorem diffSphereToOrthogonal_eq_iff
     (f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m)
     (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) :
@@ -298,10 +310,10 @@ theorem diffSphereToOrthogonal_eq_iff
   rintro ⟨b, hb, hfb⟩
   rwa [(hframe b).mpr hfb, inv_mul_cancel_left]
 
-/-- **The fibre of the orthogonal retraction.** A diffeomorphism `f` is sent to `1` exactly when
-its frame at `p` is obtained from the frame of the identity by an upper triangular matrix with
-positive diagonal, that is, when the two frames have the same Gram–Schmidt orthonormalisation.
-In particular `f p = p` (`TauCeti.apply_eq_self_of_diffSphereToOrthogonal_eq_one`). -/
+/-- *The fibre of the orthogonal retraction.* A diffeomorphism {lean}`f` is sent to $`1` exactly
+when its frame at {lean}`p` is obtained from the frame of the identity by an upper triangular matrix
+with positive diagonal, that is, when the two frames have the same Gram–Schmidt orthonormalisation.
+In particular {lean}`f p = p` ({name}`TauCeti.apply_eq_self_of_diffSphereToOrthogonal_eq_one`). -/
 theorem diffSphereToOrthogonal_eq_one_iff
     (f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :
     diffSphereToOrthogonal p hm f = 1 ↔
@@ -310,8 +322,8 @@ theorem diffSphereToOrthogonal_eq_one_iff
           ∑ i, (b : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) i j • sphereFrame p id i := by
   rw [diffSphereToOrthogonal_eq_iff, map_one, Diffeomorph.coe_one]
 
-/-- A diffeomorphism equal to the identity near `p` lies in the fibre of the orthogonal retraction
-over `1`: its frame at `p` is the frame of the identity. -/
+/-- A diffeomorphism equal to the identity near {lean}`p` lies in the fibre of the orthogonal
+retraction over $`1`: its frame at {lean}`p` is the frame of the identity. -/
 theorem diffSphereToOrthogonal_eq_one_of_eventuallyEq_id
     {f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m} (hf : ⇑f =ᶠ[𝓝 p] id) :
     diffSphereToOrthogonal p hm f = 1 :=
@@ -324,8 +336,8 @@ section Product
 
 variable (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (hm : 1 ≤ m)
 
-/-- The action of `O(n + 1)` on `Diff(Sⁿ)` by left multiplication through the reference
-inclusion. -/
+/-- The action of $`O(n + 1)` on $`\operatorname{Diff}(S^n)` by left multiplication through the
+reference inclusion. -/
 private noncomputable abbrev orthogonalMulAction :
     MulAction (Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
       (Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :=
@@ -333,7 +345,8 @@ private noncomputable abbrev orthogonalMulAction :
 
 attribute [local instance] orthogonalMulAction
 
-/-- An orthogonal matrix acts on `Diff(Sⁿ)` by left multiplication with its diffeomorphism. -/
+/-- An orthogonal matrix acts on $`\operatorname{Diff}(S^n)` by left multiplication with its
+diffeomorphism. -/
 private theorem orthogonal_smul_def (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
     (f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :
     A • f = orthogonalToDiffSphere n m A * f :=
@@ -347,11 +360,12 @@ private theorem continuousSMul_orthogonalMulAction :
 
 attribute [local instance] continuousSMul_orthogonalMulAction
 
-/-- **`Diff(Sⁿ)` is `O(n + 1)` times the fibre of the orthogonal retraction.** The homeomorphism
-sends `f` to `(r f, A⁻¹ f)`, where `r f = diffSphereToOrthogonal p hm f` and `A` is the
-diffeomorphism induced by `r f`; its inverse multiplies the two factors. It is the splitting
-`TauCeti.homeomorphProdFiber` for the action of `O(n + 1)` on `Diff(Sⁿ)` by left multiplication
-through the reference inclusion, along the equivariant retraction. -/
+/-- *$`\operatorname{Diff}(S^n)` is $`O(n + 1)` times the fibre of the orthogonal retraction.* The
+homeomorphism sends $`f` to $`(r f, A^{-1} f)`, where $`r(f)` is {lean}`diffSphereToOrthogonal p hm`
+applied to $`f` and $`A` is the diffeomorphism induced by $`r(f)`; its inverse multiplies the two
+factors. It is the splitting {name}`TauCeti.homeomorphProdFiber` for the action of $`O(n + 1)` on
+$`\operatorname{Diff}(S^n)` by left multiplication through the reference inclusion, along the
+equivariant retraction. -/
 noncomputable def diffSphereHomeomorphProd :
     Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m ≃ₜ
       Matrix.orthogonalGroup (Fin (n + 1)) ℝ ×
@@ -381,12 +395,12 @@ theorem diffSphereHomeomorphProd_symm_apply
     (diffSphereHomeomorphProd p hm).symm x = orthogonalToDiffSphere n m x.1 * x.2 := by
   rw [diffSphereHomeomorphProd, homeomorphProdFiber_symm_apply, orthogonal_smul_def]
 
-/-- **The reference inclusion is a homotopy equivalence if the fibre is contractible.** If the
-fibre over `1` of the orthogonal retraction is contractible, then the reference inclusion
-`O(n + 1) → Diff(Sⁿ)` is a homotopy equivalence, with homotopy inverse the retraction: it is the
-slice of `O(n + 1)` at the identity of the fibre
-(`ContinuousMap.HomotopyEquiv.prodContractibleAt`), followed by the product decomposition
-`TauCeti.diffSphereHomeomorphProd`. -/
+/-- *The reference inclusion is a homotopy equivalence if the fibre is contractible.* If the fibre
+over $`1` of the orthogonal retraction is contractible, then the reference inclusion
+$`O(n + 1) \to \operatorname{Diff}(S^n)` is a homotopy equivalence, with homotopy inverse the
+retraction: it is the slice of $`O(n + 1)` at the identity of the fibre
+({name}`ContinuousMap.HomotopyEquiv.prodContractibleAt`), followed by the product decomposition
+{name}`TauCeti.diffSphereHomeomorphProd`. -/
 noncomputable def orthogonalToDiffSphereHomotopyEquiv
     [ContractibleSpace {f : Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m //
       diffSphereToOrthogonal p hm f = 1}] :
@@ -395,7 +409,7 @@ noncomputable def orthogonalToDiffSphereHomotopyEquiv
   (ContinuousMap.HomotopyEquiv.prodContractibleAt _ ⟨1, diffSphereToOrthogonal_one p hm⟩).trans
     (diffSphereHomeomorphProd p hm).symm.toHomotopyEquiv
 
-/-- The homotopy equivalence `TauCeti.orthogonalToDiffSphereHomotopyEquiv` is the reference
+/-- The homotopy equivalence {name}`TauCeti.orthogonalToDiffSphereHomotopyEquiv` is the reference
 inclusion. -/
 @[simp]
 theorem orthogonalToDiffSphereHomotopyEquiv_toFun
@@ -408,7 +422,7 @@ theorem orthogonalToDiffSphereHomotopyEquiv_toFun
       ContinuousMap.HomotopyEquiv.prodContractibleAt_apply, diffSphereHomeomorphProd_symm_apply,
       continuousOrthogonalToDiffSphere_apply, mul_one]
 
-/-- The homotopy inverse in `TauCeti.orthogonalToDiffSphereHomotopyEquiv` is the orthogonal
+/-- The homotopy inverse in {name}`TauCeti.orthogonalToDiffSphereHomotopyEquiv` is the orthogonal
 retraction. -/
 @[simp]
 theorem coe_orthogonalToDiffSphereHomotopyEquiv_symm

@@ -12,53 +12,75 @@ import Mathlib.Data.Finset.Sort
 import TauCeti.Data.Finsupp.MapDomain
 import TauCeti.Data.Set.Function
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of the standard simplex
 
-Complements to Mathlib's `Convexity.StdSimplex`, mostly about the maps `StdSimplex.map f`.  A point
-is determined by its weight function (`StdSimplex.toFun_comp_weights_injective`), and
-`StdSimplex.extendWeights p` inverts the weight function on its range, sending every other
-function to the fallback point `p`.  An arbitrary map adds weights over its fibres.  An injective
-map embeds a standard simplex as a face of a larger one and keeps the weights of a point, so it is
-injective; a point `y` can be pulled back along any map `f` restricting to a bijection from the
-full preimage of `y`'s support onto `y`'s support (`StdSimplex.comap`).  Over strict ordered
-semirings, `StdSimplex.map_comap` recovers `y` under that bijection hypothesis on `y`'s support,
-and `StdSimplex.comap_map` recovers `x` from `x.map f` when `f` restricts to a bijection from the
-full preimage of `(x.map f)`'s support onto `(x.map f)`'s support.  For `f = j.succAbove` its image
-is the facet on which the `j`-th weight vanishes; for the last vertex this facet is the smaller
-simplex with a zero last weight appended.  A function taking a constant value on every facet
-takes that value wherever some weight vanishes.  Two facets, opposite `j < k`, meet in the
-codimension-two face opposite both: a common point of the two facets comes from that face through
-both composites of face maps, the two sides of the simplicial identity
-`SimplexCategory.δ_comp_δ`. Reversing the vertices of a point of `StdSimplex R (Fin n)` is an
-involution (`StdSimplex.map_finRev_map_finRev`).
+Complements to Mathlib's {name}`Convexity.StdSimplex`, mostly about the maps
+{name (full := Convexity.StdSimplex.map)}`StdSimplex.map` $`f`. A point is determined by its weight
+function
+({forward (full := Convexity.StdSimplex.toFun_comp_weights_injective)}`StdSimplex.toFun_comp_weights_injective`),
+and {forward (full := Convexity.StdSimplex.extendWeights)}`StdSimplex.extendWeights` $`p` inverts
+the weight function on its range, sending every other function to the fallback point $`p`. An
+arbitrary map adds weights over its fibres. An injective map embeds a standard simplex as a face of
+a larger one and keeps the weights of a point, so it is injective; a point $`y` can be pulled back
+along any map $`f` restricting to a bijection from the full preimage of $`y`'s support onto $`y`'s
+support ({forward (full := Convexity.StdSimplex.comap)}`StdSimplex.comap`). Over strict ordered
+semirings, {forward (full := Convexity.StdSimplex.map_comap)}`StdSimplex.map_comap` recovers $`y`
+under that bijection hypothesis on $`y`'s support, and
+{forward (full := Convexity.StdSimplex.comap_map)}`StdSimplex.comap_map` recovers $`x` from the
+pushforward {name}`Convexity.StdSimplex.map` of $`x` along $`f` when $`f` restricts to a bijection
+from the full preimage of the support of the pushforward {name}`Convexity.StdSimplex.map` of $`x`
+along $`f` onto that support. For
+$`f = \operatorname{succAbove}(j)` its image is the facet on which the $`j`-th weight vanishes; for
+the last vertex this facet is the smaller simplex with a zero last weight appended. A function
+taking a constant value on every facet takes that value wherever some weight vanishes. Two facets,
+opposite $`j < k`, meet in the codimension-two face opposite both: a common point of the two facets
+comes from that face through both composites of face maps, the two sides of the simplicial identity
+{name (scope := "Mathlib.AlgebraicTopology.SimplexCategory.Basic")}`SimplexCategory.δ_comp_δ`.
+Reversing the vertices of a point of {name (full := Convexity.StdSimplex)}`StdSimplex` $`R`
+({name}`Fin` $`n`) is an involution
+({forward (full := Convexity.StdSimplex.map_finRev_map_finRev)}`StdSimplex.map_finRev_map_finRev`).
 
 The weight vectors of the standard simplex are the vectors with nonnegative coordinates summing to
-one (`StdSimplex.mem_range_toFun_comp_weights_iff`), include the vertices `Pi.single x 1`, and form
-the empty set on an empty index type (`StdSimplex.range_toFun_comp_weights_of_isEmpty`) and a
-singleton on a one-element index type (`StdSimplex.range_toFun_comp_weights_of_unique`). A
-coordinate of a weight vector is less than one when another coordinate is positive, and a point
-with no weight away from `x` is the vertex `x`. A linear map carrying the standard simplex into a
+one
+({forward (full := Convexity.StdSimplex.mem_range_toFun_comp_weights_iff)}`StdSimplex.mem_range_toFun_comp_weights_iff`),
+include the vertices {name}`Pi.single` $`x` $`1`, and form the empty set on an empty index type
+({forward (full := Convexity.StdSimplex.range_toFun_comp_weights_of_isEmpty)}`StdSimplex.range_toFun_comp_weights_of_isEmpty`)
+and a singleton on a one-element index type
+({forward (full := Convexity.StdSimplex.range_toFun_comp_weights_of_unique)}`StdSimplex.range_toFun_comp_weights_of_unique`).
+A coordinate of a weight vector is less than one when another coordinate is positive, and a point
+with no weight away from $`x` is the vertex $`x`. A linear map carrying the standard simplex into a
 standard simplex preserves coordinate sums.
 
-The prefix sums `TauCeti.prefixSum N x.weights` of the weights of a point `x` of
-`StdSimplex R (Fin n)` lie between `0` and `1`. Scalar pushforward `StdSimplex.mapRange` along an
-additive homomorphism sending `1` to `1` and nonnegative elements to nonnegative elements applies
+The prefix sums {name}`TauCeti.prefixSum` $`N` of the weights of a point $`x` of
+{name (full := Convexity.StdSimplex)}`StdSimplex` $`R` ({name}`Fin` $`n`) lie between $`0` and $`1`.
+Scalar pushforward {forward (full := Convexity.StdSimplex.mapRange)}`StdSimplex.mapRange` along an
+additive homomorphism sending $`1` to $`1` and nonnegative elements to nonnegative elements applies
 the homomorphism to each weight, and over strict ordered semirings on both scalar types it commutes
-with `StdSimplex.map` (`StdSimplex.mapRange_map`).
+with {name (full := Convexity.StdSimplex.map)}`StdSimplex.map`
+({forward (full := Convexity.StdSimplex.mapRange_map)}`StdSimplex.mapRange_map`).
 
-Pushing a point forward along `f` maps the support of its weights by `f`
-(`StdSimplex.support_weights_map`) and extends weights by zero along injections
-(`StdSimplex.weights_map_eq_extend`), so every point of `StdSimplex R X` on a linear order `X`
-strips uniquely along a strictly monotone map from `Fin (k + 1)` to an interior point with
-nowhere-vanishing coordinates (`StdSimplex.exists_strictMono_map_eq`,
-`StdSimplex.equivOfInjectiveMapEq`, `StdSimplex.eq_of_strictMono_map_eq`), and monotone maps out of
-a linear order are determined by the pushforward of any interior point
-(`StdSimplex.eq_of_monotone_map_eq_of_weights_ne_zero`).
-`StdSimplex.normalize` packages nonnegative weights of nonzero total as a simplex point.
-`StdSimplex.weights_normalize` computes its coordinates. Normalization commutes with zero
-extension along injections (`StdSimplex.map_normalize_extend`).
+Pushing a point forward along $`f` maps the support of its weights by $`f`
+({forward (full := Convexity.StdSimplex.support_weights_map)}`StdSimplex.support_weights_map`) and
+extends weights by zero along injections
+({forward (full := Convexity.StdSimplex.weights_map_eq_extend)}`StdSimplex.weights_map_eq_extend`),
+so every point of {name (full := Convexity.StdSimplex)}`StdSimplex` $`R` $`X` on a linear order $`X`
+strips uniquely along a strictly monotone map from {forward_lean}`Fin (k + 1)` to an interior point
+with nowhere-vanishing coordinates
+({forward (full := Convexity.StdSimplex.exists_strictMono_map_eq)}`StdSimplex.exists_strictMono_map_eq`,
+{forward (full := Convexity.StdSimplex.equivOfInjectiveMapEq)}`StdSimplex.equivOfInjectiveMapEq`,
+{forward (full := Convexity.StdSimplex.eq_of_strictMono_map_eq)}`StdSimplex.eq_of_strictMono_map_eq`),
+and monotone maps out of a linear order are determined by the pushforward of any interior point
+({forward (full := Convexity.StdSimplex.eq_of_monotone_map_eq_of_weights_ne_zero)}`StdSimplex.eq_of_monotone_map_eq_of_weights_ne_zero`).
+{forward (full := Convexity.StdSimplex.normalize)}`StdSimplex.normalize` packages nonnegative
+weights of nonzero total as a simplex point.
+{forward (full := Convexity.StdSimplex.weights_normalize)}`StdSimplex.weights_normalize` computes
+its coordinates. Normalization commutes with zero extension along injections
+({forward (full := Convexity.StdSimplex.map_normalize_extend)}`StdSimplex.map_normalize_extend`).
 -/
 
 public section
@@ -78,12 +100,12 @@ theorem toFun_comp_weights_injective {X : Type*} :
 
 variable {ι : Type*}
 
-/-- Read a weight vector as a simplex point when it lies in the simplex, using `p` elsewhere.
+/-- Read a weight vector as a simplex point when it lies in the simplex, using {lean}`p` elsewhere.
 This supplies probability parameters for mixtures supported on a simplex. -/
 noncomputable def extendWeights (p : StdSimplex R ι) (w : ι → R) : StdSimplex R ι :=
   Function.extend (fun q : StdSimplex R ι ↦ (q.weights : ι → R)) id (fun _ ↦ p) w
 
-/-- The inverse weight map is extended with constant fallback value `p`. -/
+/-- The inverse weight map is extended with constant fallback value {lean}`p`. -/
 theorem extendWeights_def (p : StdSimplex R ι) :
     p.extendWeights =
       Function.extend (fun q : StdSimplex R ι ↦ (q.weights : ι → R)) id (fun _ ↦ p) := (rfl)
@@ -109,19 +131,19 @@ theorem extendWeights_of_notMem_range (p : StdSimplex R ι) {w : ι → R}
     p.extendWeights w = p :=
   Function.extend_apply' _ _ _ hw
 
-/-- A point of the triangle `StdSimplex R (Fin 3)` is determined by its three weights. -/
+/-- A point of the triangle {lean}`StdSimplex R (Fin 3)` is determined by its three weights. -/
 theorem ext_fin_three {x y : StdSimplex R (Fin 3)} (h0 : x.weights 0 = y.weights 0)
     (h1 : x.weights 1 = y.weights 1) (h2 : x.weights 2 = y.weights 2) : x = y :=
   toFun_comp_weights_injective <| funext fun | 0 => h0 | 1 => h1 | 2 => h2
 
-/-- The three weights of a point of the standard `2`-simplex add up to `1`. -/
+/-- The three weights of a point of the standard $`2`-simplex add up to $`1`. -/
 @[simp]
 theorem total_fin_three (x : StdSimplex R (Fin 3)) :
     x.weights 0 + x.weights 1 + x.weights 2 = 1 := by
   simpa [Finsupp.sum_fintype, Fin.sum_univ_three] using x.total
 
-/-- The weights of the last two vertices of a point of the standard `2`-simplex add up to at
-most `1`. -/
+/-- The weights of the last two vertices of a point of the standard $`2`-simplex add up to at
+most $`1`. -/
 theorem weights_one_add_weights_two_le_one [AddRightMono R] (x : StdSimplex R (Fin 3)) :
     x.weights 1 + x.weights 2 ≤ 1 := by
   rw [← x.total_fin_three, add_assoc]
@@ -129,11 +151,13 @@ theorem weights_one_add_weights_two_le_one [AddRightMono R] (x : StdSimplex R (F
 
 variable {X Y : Type*}
 
-/-- A point `y` of `StdSimplex R Y` pulled back to `StdSimplex R X` along a map `f : X → Y` that
-restricts to a bijection from the full preimage of `y`'s support onto `y`'s support. When `R` is a
-strict ordered semiring, `StdSimplex.map_comap` recovers `y` under this bijection hypothesis on
-`y`'s support, and `StdSimplex.comap_map` recovers `x` from `x.map f` when `f` restricts to a
-bijection from the full preimage of `(x.map f)`'s support onto `(x.map f)`'s support. -/
+/-- A point {lean}`y` of {lean}`StdSimplex R Y` pulled back to {lean}`StdSimplex R X` along a map
+$`f : X \to Y` that restricts to a bijection from the full preimage of {lean}`y`'s support onto
+{lean}`y`'s support. When {lean}`R` is a strict ordered semiring, {forward}`StdSimplex.map_comap`
+recovers {lean}`y` under this bijection hypothesis on {lean}`y`'s support, and
+{forward}`StdSimplex.comap_map` recovers $`x` from the pushforward {name}`Convexity.StdSimplex.map`
+of $`x` along $`f` when {lean}`f` restricts to a bijection from the full preimage of the support of
+the pushforward {name}`Convexity.StdSimplex.map` of $`x` along $`f` onto that support. -/
 noncomputable def comap {f : X → Y} (y : StdSimplex R Y)
     (hf : Set.BijOn f (f ⁻¹' ↑y.weights.support) ↑y.weights.support) : StdSimplex R X where
   weights := Finsupp.comapDomain f y.weights hf.injOn
@@ -146,7 +170,7 @@ theorem weights_comap {f : X → Y} (y : StdSimplex R Y)
     (comap y hf).weights = Finsupp.comapDomain f y.weights hf.injOn :=
   (rfl)
 
-/-- The weight of a pulled back point at `a` is the weight of the point at `f a`. -/
+/-- The weight of a pulled back point at {lean}`a` is the weight of the point at {lean}`f a`. -/
 @[simp]
 theorem weights_comap_apply {f : X → Y} (y : StdSimplex R Y)
     (hf : Set.BijOn f (f ⁻¹' ↑y.weights.support) ↑y.weights.support) (a : X) :
@@ -177,7 +201,8 @@ theorem weights_map_eq_extend {f : X → Y} (hf : f.Injective) (x : StdSimplex R
   rw [weights_map]
   exact congrFun (Finsupp.coe_mapDomain_eq_extend hf x.weights) y
 
-/-- Along an equivalence of vertex types, `w₁.map e = w₂` iff `w₂` pulls back to `w₁`. -/
+/-- Along an equivalence of vertex types, {lean}`w₁.map e = w₂` iff {lean}`w₂` pulls back to
+{lean}`w₁`. -/
 theorem map_equiv_eq_iff (e : X ≃ Y) (w₁ : StdSimplex R X) (w₂ : StdSimplex R Y) :
     w₁.map e = w₂ ↔ ∀ a, w₂.weights (e a) = w₁.weights a := by
   refine ⟨fun h a ↦ h ▸ weights_map_apply_of_injective e.injective w₁ a, fun h ↦ ?_⟩
@@ -212,17 +237,18 @@ theorem sum_filter_weights_map [Fintype X] [Fintype Y] (f : X → Y) (x : StdSim
     ← Finsupp.sum_fintype x.weights (fun a r ↦ if P (f a) then r else 0) (by simp)]
   simpa only [Finsupp.sum, ← Finset.sum_filter] using sum_filter_support_weights_map f x P
 
-/-- Pulling back a point `y` along a map `f` that restricts to a bijection from the full preimage
-of `y`'s support onto `y`'s support, and then mapping forward along `f`, recovers `y`. -/
+/-- Pulling back a point {lean}`y` along a map {lean}`f` that restricts to a bijection from the full
+preimage of {lean}`y`'s support onto {lean}`y`'s support, and then mapping forward along {lean}`f`,
+recovers {lean}`y`. -/
 @[simp]
 theorem map_comap {f : X → Y} (y : StdSimplex R Y)
     (hf : Set.BijOn f (f ⁻¹' ↑y.weights.support) ↑y.weights.support) : (comap y hf).map f = y := by
   rw [← weights_inj, weights_map, weights_comap, Finsupp.mapDomain]
   exact (Finsupp.sum_comapDomain f y.weights Finsupp.single hf).trans (Finsupp.sum_single y.weights)
 
-/-- Mapping a point `x` forward along a map `f` that restricts to a bijection from the full
-preimage of `(x.map f)`'s support onto `(x.map f)`'s support, and pulling back again, recovers
-`x`. -/
+/-- Mapping a point {lean}`x` forward along a map {lean}`f` that restricts to a bijection from the
+full preimage of {lean}`(x.map f)`'s support onto {lean}`(x.map f)`'s support, and pulling back
+again, recovers {lean}`x`. -/
 @[simp]
 theorem comap_map {f : X → Y} (x : StdSimplex R X)
     (hf : Set.BijOn f (f ⁻¹' ↑(x.map f).weights.support) ↑(x.map f).weights.support) :
@@ -237,34 +263,36 @@ theorem comap_map {f : X → Y} (x : StdSimplex R X)
   · rw [weights_map, Finsupp.mapDomain_apply' _ _ hS hf.injOn ha]
   · rw [Finsupp.notMem_support_iff.mp ha, Finsupp.notMem_support_iff.mp fun h ↦ ha (hS h)]
 
-/-- A point of a standard simplex lies on the facet opposite `j` exactly when its `j`-th weight
-vanishes. -/
+/-- A point of a standard simplex lies on the facet opposite {lean}`j` exactly when its {lean}`j`-th
+weight vanishes. -/
 theorem mem_range_map_succAbove_iff {n : ℕ} (j : Fin (n + 1)) (x : StdSimplex R (Fin (n + 1))) :
     x ∈ Set.range (map (R := R) j.succAbove) ↔ x.weights j = 0 := by
   rw [mem_range_map_iff, Fin.range_succAbove]
   simp
 
-/-- The `j`-th weight vanishes on the facet opposite `j`. -/
+/-- The {lean}`j`-th weight vanishes on the facet opposite {lean}`j`. -/
 theorem weights_map_succAbove_self {n : ℕ} (j : Fin (n + 1)) (x : StdSimplex R (Fin n)) :
     (x.map j.succAbove).weights j = 0 :=
   (mem_range_map_succAbove_iff j _).1 ⟨x, rfl⟩
 
-/-- On the facet opposite `j`, the weight at `j.succAbove i` is the `i`-th weight of the facet. -/
+/-- On the facet opposite {lean}`j`, the weight at {lean}`j.succAbove i` is the {lean}`i`-th weight
+of the facet. -/
 theorem weights_map_succAbove_of_eq {n : ℕ} {j k : Fin (n + 1)} {i : Fin n}
     (h : j.succAbove i = k) (x : StdSimplex R (Fin n)) :
     (x.map j.succAbove).weights k = x.weights i :=
   h ▸ weights_map_apply_of_injective Fin.succAbove_right_injective x i
 
-/-- On the face of the standard `2`-simplex opposite the vertex `0`, the weights `w₁` and `w₂`
-sum to `1`. -/
+/-- On the face of the standard $`2`-simplex opposite the vertex $`0`, the weights $`w_1` and $`w_2`
+sum to $`1`. -/
 theorem weights_one_add_weights_two_map_succAbove_zero (z : StdSimplex R (Fin 2)) :
     (z.map (Fin.succAbove 0)).weights 1 + (z.map (Fin.succAbove 0)).weights 2 = 1 := by
   rw [weights_map_succAbove_of_eq (j := 0) (i := 0) (k := 1) rfl,
     weights_map_succAbove_of_eq (j := 0) (i := 1) (k := 2) rfl, total_fin_two]
 
 omit [IsStrictOrderedRing R] in
-/-- The facet of the standard simplex on `Fin (n + 1)` opposite its last vertex, the points with
-vanishing last weight, is the standard simplex on `Fin n` with a zero last weight appended. -/
+/-- The facet of the standard simplex on {lean}`Fin (n + 1)` opposite its last vertex, the points
+with vanishing last weight, is the standard simplex on {lean}`Fin n` with a zero last weight
+appended. -/
 theorem range_snoc_weights_zero (n : ℕ) :
     (Set.range fun s : StdSimplex R (Fin n) => (Fin.snoc ⇑s.weights 0 : Fin (n + 1) → R)) =
       {y ∈ Set.range fun s : StdSimplex R (Fin (n + 1)) => ⇑s.weights | y (Fin.last n) = 0} := by
@@ -288,17 +316,17 @@ theorem range_snoc_weights_zero (n : ℕ) :
     · simpa [Fin.sum_univ_castSucc, Fin.init, ht] using h₂
     · simpa [ht] using Fin.snoc_init_self y
 
-/-- A function on a standard simplex which takes the value `z` on every facet takes the value `z`
-at every point with a vanishing weight. -/
+/-- A function on a standard simplex which takes the value {lean}`z` on every facet takes the value
+{lean}`z` at every point with a vanishing weight. -/
 theorem apply_eq_of_weights_eq_zero {n : ℕ} {Z : Type*} {φ : StdSimplex R (Fin (n + 1)) → Z}
     {z : Z} (hφ : ∀ (i : Fin (n + 1)) (w : StdSimplex R (Fin n)), φ (w.map i.succAbove) = z)
     {b : StdSimplex R (Fin (n + 1))} {k : Fin (n + 1)} (hb : b.weights k = 0) : φ b = z := by
   obtain ⟨w, rfl⟩ := (mem_range_map_succAbove_iff k b).2 hb
   exact hφ k w
 
-/-- The facets of a standard simplex opposite `j < k` meet in the codimension-two face opposite
-both: a common point is the image of a point `w` of that face, and the corresponding points of
-the two facets are the images of `w` under the face maps given by the simplicial identity. -/
+/-- The facets of a standard simplex opposite $`j < k` meet in the codimension-two face opposite
+both: a common point is the image of a point $`w` of that face, and the corresponding points of
+the two facets are the images of $`w` under the face maps given by the simplicial identity. -/
 theorem exists_map_succAbove_of_map_succAbove_eq {n : ℕ} {j k : Fin (n + 2)} (hjk : j < k)
     {y z : StdSimplex R (Fin (n + 1))} (h : y.map j.succAbove = z.map k.succAbove) :
     ∃ w : StdSimplex R (Fin n),
@@ -334,7 +362,7 @@ section WeightVectors
 variable {R : Type*} [AddCommMonoid R] [One R]
 
 /-- A vector is a weight vector of the standard simplex if and only if its coordinates are
-nonnegative and sum to one. Mathlib's `StdSimplex.range_toFun_comp_weights` states this over
+nonnegative and sum to one. Mathlib's {name}`StdSimplex.range_toFun_comp_weights` states this over
 semirings. -/
 theorem mem_range_toFun_comp_weights_iff [LE R] {X : Type*} [Fintype X] {x : X → R} :
     x ∈ (Set.range fun t : StdSimplex R X => ⇑t.weights) ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1 := by
@@ -343,13 +371,13 @@ theorem mem_range_toFun_comp_weights_iff [LE R] {X : Type*} [Fintype X] {x : X �
     exact ⟨t.nonneg, by simpa [Finsupp.sum_fintype] using t.total⟩
   · simpa [Finsupp.sum_fintype] using h1
 
-/-- The vertex `Pi.single x 1` is a weight vector of the standard simplex. -/
+/-- The vertex {lean}`(Pi.single x 1 : X → R)` is a weight vector of the standard simplex. -/
 theorem pi_single_mem_range_toFun_comp_weights [Preorder R] [ZeroLEOneClass R] {X : Type*}
     [DecidableEq X] (x : X) :
     Pi.single x (1 : R) ∈ Set.range fun t : StdSimplex R X => ⇑t.weights :=
   ⟨⟨.single x 1, by simp, by simp⟩, Finsupp.coe_single x 1⟩
 
-/-- When `1 ≠ 0`, the standard simplex on an empty index type is empty. -/
+/-- When $`1 \ne 0`, the standard simplex on an empty index type is empty. -/
 @[simp]
 theorem range_toFun_comp_weights_of_isEmpty [LE R] [NeZero (1 : R)] {X : Type*} [IsEmpty X] :
     (Set.range fun s : StdSimplex R X => ⇑s.weights) = ∅ := by
@@ -358,7 +386,7 @@ theorem range_toFun_comp_weights_of_isEmpty [LE R] [NeZero (1 : R)] {X : Type*} 
   rw [mem_range_toFun_comp_weights_iff]
   simp
 
-/-- On a one-element index type, when `0 ≤ 1`, the standard simplex consists of the single
+/-- On a one-element index type, when $`0 \le 1`, the standard simplex consists of the single
 constant-one weight vector. -/
 @[simp]
 theorem range_toFun_comp_weights_of_unique [Preorder R] [ZeroLEOneClass R] {X : Type*} [Unique X] :
@@ -391,16 +419,16 @@ theorem apply_lt_one_of_mem_range_weights [PartialOrder R] [AddLeftStrictMono R]
 
 end WeightVectors
 
-/-- A point of the standard simplex with no weight away from `x` is the vertex `x`. -/
+/-- A point of the standard simplex with no weight away from {lean}`x` is the vertex {lean}`x`. -/
 theorem eq_single_of_forall_ne_weights_eq_zero {R : Type*} [Semiring R] [PartialOrder R]
     [IsStrictOrderedRing R] {ι : Type*} {w : StdSimplex R ι} {x : ι}
     (h : ∀ y ≠ x, w.weights y = 0) : w = single x :=
   support_weights_eq_singleton.mp <| w.support_weights_nonempty.subset_singleton_iff.mp <|
     Finset.coe_subset.mp <| (Finset.coe_singleton x).symm ▸ Finsupp.support_subset_iff.mpr h
 
-/-- A linear map carrying the weight vectors of the standard simplex on `α` into those of the
-standard simplex on `β` preserves coordinate sums: it sends every vertex to a vector of coordinate
-sum one. -/
+/-- A linear map carrying the weight vectors of the standard simplex on {lean}`α` into those of the
+standard simplex on {lean}`β` preserves coordinate sums: it sends every vertex to a vector of
+coordinate sum one. -/
 theorem _root_.LinearMap.sum_apply_eq_of_mapsTo_range_weights {R : Type*} [Semiring R]
     [Preorder R] [ZeroLEOneClass R] {α β : Type*} [Fintype α] [Fintype β]
     (L : (α → R) →ₗ[R] (β → R))
@@ -419,14 +447,15 @@ section PrefixSum
 
 variable {R : Type*} [Preorder R] [AddCommMonoid R] [IsOrderedAddMonoid R] [One R]
 
-/-- The prefix sums of the weights of a point of a standard simplex on `Fin n` are
+/-- The prefix sums of the weights of a point of a standard simplex on {lean}`Fin n` are
 nonnegative. -/
 theorem prefixSum_weights_nonneg {n : ℕ} (x : StdSimplex R (Fin n)) (N : ℕ) :
     0 ≤ TauCeti.prefixSum N x.weights := by
   rw [TauCeti.prefixSum_def]
   exact Finset.sum_nonneg fun j _ ↦ x.nonneg j
 
-/-- The prefix sums of the weights of a point of a standard simplex on `Fin n` are at most `1`. -/
+/-- The prefix sums of the weights of a point of a standard simplex on {lean}`Fin n` are at most
+$`1`. -/
 theorem prefixSum_weights_le_one {n : ℕ} (x : StdSimplex R (Fin n)) (N : ℕ) :
     TauCeti.prefixSum N x.weights ≤ 1 := by
   have : TauCeti.prefixSum N x.weights ≤ TauCeti.prefixSum (max N n) x.weights :=
@@ -442,7 +471,7 @@ variable {R S T X Y : Type*} [LE R] [AddCommMonoid R] [One R] [LE S] [AddCommMon
   [LE T] [AddCommMonoid T] [One T]
 
 /-- Push a point of a standard simplex forward along an additive homomorphism on its weights which
-sends `1` to `1` and nonnegative elements to nonnegative elements, such as casting rational
+sends $`1` to $`1` and nonnegative elements to nonnegative elements, such as casting rational
 barycentric coordinates into an ordered field. -/
 noncomputable def mapRange (f : R →+ S) (hf₁ : f 1 = 1) (hf : ∀ r, 0 ≤ r → 0 ≤ f r)
     (w : StdSimplex R X) : StdSimplex S X where
@@ -452,7 +481,7 @@ noncomputable def mapRange (f : R →+ S) (hf₁ : f 1 = 1) (hf : ∀ r, 0 ≤ r
     rw [Finsupp.sum_mapRange_index (by simp), ← map_finsuppSum f w.weights fun _ r ↦ r,
       w.total, hf₁]
 
-/-- Scalar pushforward applies `Finsupp.mapRange` to the weight vector. -/
+/-- Scalar pushforward applies {name}`Finsupp.mapRange` to the weight vector. -/
 theorem weights_mapRange (f : R →+ S) (hf₁ : f 1 = 1) (hf : ∀ r, 0 ≤ r → 0 ≤ f r)
     (w : StdSimplex R X) : (w.mapRange f hf₁ hf).weights = w.weights.mapRange f (map_zero f) :=
   (rfl)
@@ -471,7 +500,7 @@ theorem mapRange_injective {f : R →+ S} (hf₁ : f 1 = 1) (hf : ∀ r, 0 ≤ r
   toFun_comp_weights_injective <| funext fun x ↦
     hfinj (w₁.nonneg x) (w₂.nonneg x) <| by simpa using congr(($h).weights x)
 
-/-- Scalar pushforward along a homomorphism which sends no nonzero nonnegative element to `0`
+/-- Scalar pushforward along a homomorphism which sends no nonzero nonnegative element to $`0`
 preserves the support of weights. -/
 @[simp]
 theorem support_weights_mapRange {f : R →+ S} (hf₁ : f 1 = 1) (hf : ∀ r, 0 ≤ r → 0 ≤ f r)
@@ -521,12 +550,14 @@ section Semiring
 
 variable {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R] {X Y : Type*}
 
-/-- Pushing a point of a standard simplex forward along `f` maps the support of its weights. -/
+/-- Pushing a point of a standard simplex forward along {lean}`f` maps the support of its weights.
+-/
 theorem support_weights_map [DecidableEq Y] (f : X → Y) (x : StdSimplex R X) :
     (x.map f).weights.support = x.weights.support.image f := by
   rw [weights_map, Finsupp.support_mapDomain_of_nonneg x.nonneg]
 
-/-- When every coordinate of `x` is nonzero, the nonzero coordinates of `x.map f` are `range f`. -/
+/-- When every coordinate of {lean}`x` is nonzero, the nonzero coordinates of {lean}`x.map f` are
+{lean}`Set.range f`. -/
 theorem weights_map_ne_zero_iff (f : X → Y) {x : StdSimplex R X}
     (hx : ∀ i, x.weights i ≠ 0) (y : Y) :
     (x.map f).weights y ≠ 0 ↔ y ∈ Set.range f := by
@@ -544,8 +575,9 @@ theorem range_eq_of_map_eq {Z : Type*} {f₁ : X → Z} {x₁ : StdSimplex R X}
     (hx₂ : ∀ j, x₂.weights j ≠ 0) (h : x₁.map f₁ = x₂.map f₂) : Set.range f₁ = Set.range f₂ :=
   Set.ext fun z ↦ by rw [← weights_map_ne_zero_iff f₁ hx₁, ← weights_map_ne_zero_iff f₂ hx₂, h]
 
-/-- Every point of `StdSimplex R X` on a linear order `X` is the pushforward along a strictly
-monotone map `Fin (k + 1) → X` of an interior point of `StdSimplex R (Fin (k + 1))`. -/
+/-- Every point of {lean}`StdSimplex R X` on a linear order {lean}`X` is the pushforward along a
+strictly monotone map {forward_lean}`Fin (k + 1) → X` of an interior point of
+{name (full := Convexity.StdSimplex)}`StdSimplex` {lean}`R` ({name}`Fin` $`k + 1`). -/
 theorem exists_strictMono_map_eq [LinearOrder X] (w : StdSimplex R X) :
     ∃ (k : ℕ) (f : Fin (k + 1) → X) (w₀ : StdSimplex R (Fin (k + 1))),
       StrictMono f ∧ (∀ j, w₀.weights j ≠ 0) ∧ w = w₀.map f := by
@@ -567,7 +599,7 @@ noncomputable def equivOfInjectiveMapEq {Z : Type*} {f₁ : X → Z} (hf₁ : f�
   ((Equiv.ofInjective f₁ hf₁).trans (Set.equivOfEq (range_eq_of_map_eq hw₁ hw₂ h))).trans
     (Equiv.ofInjective f₂ hf₂).symm
 
-/-- `equivOfInjectiveMapEq` intertwines `f₂` with `f₁`. -/
+/-- {name}`equivOfInjectiveMapEq` intertwines {lean}`f₂` with {lean}`f₁`. -/
 -- Not `@[simp]`: LHS has free variable `f₂` as head symbol (`warning.simp.varHead`).
 theorem apply_equivOfInjectiveMapEq {Z : Type*} {f₁ : X → Z} (hf₁ : f₁.Injective)
     {w₁ : StdSimplex R X} (hw₁ : ∀ i, w₁.weights i ≠ 0) {f₂ : Y → Z} (hf₂ : f₂.Injective)
@@ -575,7 +607,7 @@ theorem apply_equivOfInjectiveMapEq {Z : Type*} {f₁ : X → Z} (hf₁ : f₁.I
     f₂ (equivOfInjectiveMapEq hf₁ hw₁ hf₂ hw₂ h x) = f₁ x := by
   simp [equivOfInjectiveMapEq, Equiv.apply_ofInjective_symm]
 
-/-- The inverse of `equivOfInjectiveMapEq` intertwines `f₁` with `f₂`. -/
+/-- The inverse of {name}`equivOfInjectiveMapEq` intertwines {lean}`f₁` with {lean}`f₂`. -/
 -- Not `@[simp]`: LHS has free variable `f₁` as head symbol (`warning.simp.varHead`).
 theorem apply_equivOfInjectiveMapEq_symm {Z : Type*} {f₁ : X → Z} (hf₁ : f₁.Injective)
     {w₁ : StdSimplex R X} (hw₁ : ∀ i, w₁.weights i ≠ 0) {f₂ : Y → Z} (hf₂ : f₂.Injective)
@@ -583,8 +615,8 @@ theorem apply_equivOfInjectiveMapEq_symm {Z : Type*} {f₁ : X → Z} (hf₁ : f
     f₁ ((equivOfInjectiveMapEq hf₁ hw₁ hf₂ hw₂ h).symm y) = f₂ y := by
   simp [equivOfInjectiveMapEq, Equiv.apply_ofInjective_symm]
 
-/-- Two injective maps out of `Fin (k₁ + 1)` and `Fin (k₂ + 1)` pushing interior points of
-standard simplices to the same point have equal domain dimensions `k₁ = k₂`. -/
+/-- Two injective maps out of {lean}`Fin (k₁ + 1)` and {lean}`Fin (k₂ + 1)` pushing interior points
+of standard simplices to the same point have equal domain dimensions $`k_1 = k_2`. -/
 theorem eq_of_injective_map_eq_fin {Z : Type*} {k₁ k₂ : ℕ}
     {f₁ : Fin (k₁ + 1) → Z} (hf₁ : f₁.Injective)
     {w₁ : StdSimplex R (Fin (k₁ + 1))} (hw₁ : ∀ i, w₁.weights i ≠ 0)
@@ -604,7 +636,7 @@ theorem eq_of_strictMono_map_eq [LinearOrder X] [Preorder Y]
   exact ⟨rfl, map_injective hf₁.injective h⟩
 
 /-- Monotone maps from a linear order into a partial order are determined by the pushforward
-of any interior point of `StdSimplex R X`. -/
+of any interior point of {lean}`StdSimplex R X`. -/
 theorem eq_of_monotone_map_eq_of_weights_ne_zero [LinearOrder X] [PartialOrder Y]
     {f₁ f₂ : X → Y} (hf₁ : Monotone f₁) (hf₂ : Monotone f₂)
     {w : StdSimplex R X} (hw : ∀ a, w.weights a ≠ 0) (h : w.map f₁ = w.map f₂) : f₁ = f₂ := by

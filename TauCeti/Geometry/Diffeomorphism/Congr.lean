@@ -9,59 +9,72 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Diffeomorphism.Topology
 public import TauCeti.Topology.Homeomorph.Congr
 import TauCeti.Geometry.Diffeomorphism.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the self-diffeomorphism group along a diffeomorphism
 
-A diffeomorphism `e : M ≃ₘ^n⟮I, J⟯ N` conjugates self-diffeomorphisms of `M` into
-self-diffeomorphisms of `N` by `φ ↦ e ∘ φ ∘ e⁻¹`. Because this preserves composition, it is a
-group isomorphism `Diff I M n ≃* Diff J N n` between the self-diffeomorphism groups built in
-`TauCeti.Geometry.Diffeomorphism.Group`. This file records that isomorphism,
-`Diffeomorph.diffCongr`, its pointwise action, and its functoriality: it is the identity on
-`Diffeomorph.refl`, respects `Diffeomorph.trans` and `Diffeomorph.symm`, and commutes with the
-forgetful homomorphism to the permutation group (`Diffeomorph.toPerm`) through Mathlib's
-`Equiv.permCongr`.
+A $`C^n` diffeomorphism $`e \colon M \to N` (for the models $`I` and $`J`) conjugates
+self-diffeomorphisms of $`M` into self-diffeomorphisms of $`N` by
+$`\varphi \mapsto e \circ \varphi \circ e^{-1}`. Because this preserves composition, it is a group
+isomorphism
+$`\operatorname{Diff}(I, M, n) \simeq_{*} \operatorname{Diff}(J, N, n)` between the
+self-diffeomorphism groups built in {module}`TauCeti.Geometry.Diffeomorphism.Group`. This file
+records that isomorphism, {forward}`Diffeomorph.diffCongr`, its pointwise action, and its
+functoriality: it is the identity on {name}`Diffeomorph.refl`, respects {name}`Diffeomorph.trans`
+and {name}`Diffeomorph.symm`, and commutes with the forgetful homomorphism to the permutation group
+({name}`Diffeomorph.toPerm`) through Mathlib's {name}`Equiv.permCongr`.
 
 For compact manifolds with locally compact model spaces, conjugation is continuous in the weak
-Whitney topology: composition on either side by the fixed diffeomorphisms `e` and `e.symm` is
-continuous. Thus `Diffeomorph.diffCongrContinuousMulEquiv` upgrades the algebraic isomorphism to
-a homeomorphic group isomorphism. In particular, homotopy invariants of diffeomorphism groups do
-not depend on replacing a manifold by a diffeomorphic model. The construction works for every
-smoothness exponent `n`; when the manifolds are Hausdorff, the existing instances make its source
-and target topological groups.
+Whitney topology: composition on either side by the fixed diffeomorphisms $`e` and
+{name}`Diffeomorph.symm` applied to $`e` is continuous. Thus
+{forward}`Diffeomorph.diffCongrContinuousMulEquiv` upgrades the algebraic isomorphism to a
+homeomorphic group isomorphism. In particular, homotopy invariants of diffeomorphism groups do not
+depend on replacing a manifold by a diffeomorphic model. The construction works for every smoothness
+exponent $`n`; when the manifolds are Hausdorff, the existing instances make its source and target
+topological groups.
 
-The construction is the diffeomorphism analogue of `Equiv.permCongr`
-(`Mathlib/Logic/Equiv/Defs.lean`), the conjugation isomorphism of permutation groups, and reuses it
-for the naturality statement.
+The construction is the diffeomorphism analogue of {name}`Equiv.permCongr`
+({module}`Mathlib.Logic.Equiv.Defs`), the conjugation isomorphism of permutation groups, and reuses
+it for the naturality statement.
 
 ## Main definitions
 
-* `Diffeomorph.diffCongr e`: the group isomorphism `Diff I M n ≃* Diff J N n` conjugating by
-  a diffeomorphism `e : M ≃ₘ^n⟮I, J⟯ N`.
-* `Diffeomorph.diffCongrContinuousMulEquiv e`: the same conjugation as a homeomorphic group
-  isomorphism for the weak Whitney topologies, when the manifolds are compact and their models
+* {forward}`Diffeomorph.diffCongr` $`e`: the group isomorphism
+  $`\operatorname{Diff}(I, M, n) \simeq_{*} \operatorname{Diff}(J, N, n)` conjugating by a
+  $`C^n` diffeomorphism $`e \colon M \to N` for the models $`I` and $`J`.
+* {forward}`Diffeomorph.diffCongrContinuousMulEquiv` $`e`: the same conjugation as a homeomorphic
+  group isomorphism for the weak Whitney topologies, when the manifolds are compact and their models
   locally compact.
 
-The analogous self-homeomorphism-group isomorphism `Homeomorph.homeoCongr`, the target of
-the forgetful naturality below, lives in `TauCeti.Topology.Homeomorph.Congr`.
+The analogous self-homeomorphism-group isomorphism {name}`Homeomorph.homeoCongr`, the target of
+the forgetful naturality below, lives in {module}`TauCeti.Topology.Homeomorph.Congr`.
 
 ## Main results
 
-* `Diffeomorph.diffCongr_apply_apply`: the pointwise action
-  `diffCongr e φ x = e (φ (e.symm x))`.
-* `Diffeomorph.diffCongr_refl`: conjugating by the identity is the identity isomorphism.
-* `Diffeomorph.diffCongr_trans`: `diffCongr` turns `Diffeomorph.trans` into
-  `MulEquiv.trans`, so it is functorial on the groupoid of diffeomorphisms.
-* `Diffeomorph.diffCongr_symm`: the inverse isomorphism conjugates by `e.symm`, so conjugating
-  by `e` and by `e.symm` cancel (`Diffeomorph.diffCongr_diffCongr_symm`,
-  `Diffeomorph.diffCongr_symm_diffCongr`).
-* `Diffeomorph.toHomeomorphHom_comp_diffCongr` and
-  `Diffeomorph.toPerm_comp_diffCongr`: naturality of `diffCongr` against the forgetful
-  homomorphisms `toHomeomorphHom` and `toPerm`, as commutative squares of group homomorphisms
-  intertwining `diffCongr` with `Homeomorph.homeoCongr` and `Equiv.permCongrHom` respectively.
-* `Diffeomorph.toHomeomorph_diffCongr` and `Diffeomorph.toPerm_diffCongr`: the
+* {forward}`Diffeomorph.diffCongr_apply_apply`: the pointwise action
+  $`\operatorname{diffCongr}(e, \varphi)(x) = e(\varphi(e^{-1}(x)))`.
+* {forward}`Diffeomorph.diffCongr_refl`: conjugating by the identity is the identity isomorphism.
+* {forward}`Diffeomorph.diffCongr_trans`: {forward (full := Diffeomorph.diffCongr)}`diffCongr` turns
+  {name}`Diffeomorph.trans` into {name}`MulEquiv.trans`, so it is functorial on the groupoid of
+  diffeomorphisms.
+* {forward}`Diffeomorph.diffCongr_symm`: the inverse isomorphism conjugates by
+  {name}`Diffeomorph.symm` applied to $`e`, so conjugating by $`e` and by {name}`Diffeomorph.symm`
+  applied to $`e` cancel ({forward}`Diffeomorph.diffCongr_diffCongr_symm`,
+  {forward}`Diffeomorph.diffCongr_symm_diffCongr`).
+* {forward}`Diffeomorph.toHomeomorphHom_comp_diffCongr` and
+  {forward}`Diffeomorph.toPerm_comp_diffCongr`: naturality of
+  {forward (full := Diffeomorph.diffCongr)}`diffCongr` against the forgetful homomorphisms
+  {name (full := Diffeomorph.toHomeomorphHom)}`toHomeomorphHom` and
+  {name (full := Diffeomorph.toPerm)}`toPerm`, as commutative squares of group homomorphisms
+  intertwining {forward (full := Diffeomorph.diffCongr)}`diffCongr` with
+  {name}`Homeomorph.homeoCongr` and {name}`Equiv.permCongrHom` respectively.
+* {forward}`Diffeomorph.toHomeomorph_diffCongr` and {forward}`Diffeomorph.toPerm_diffCongr`: the
   elementwise shadows of those squares.
-* `Diffeomorph.continuous_diffCongr`: conjugation is continuous in the weak Whitney topology.
+* {forward}`Diffeomorph.continuous_diffCongr`: conjugation is continuous in the weak Whitney
+  topology.
 -/
 
 public section
@@ -82,10 +95,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Diffeomorph
 
-/-- Conjugation by a diffeomorphism `e : M ≃ₘ^n⟮I, J⟯ N` as a group isomorphism between the
-self-diffeomorphism groups: `diffCongr e φ = e ∘ φ ∘ e⁻¹`. This is the diffeomorphism analogue of
-`Equiv.permCongr` and expresses that diffeomorphic manifolds have isomorphic self-diffeomorphism
-groups. -/
+/-- Conjugation by a diffeomorphism {lean}`e : M ≃ₘ^n⟮I, J⟯ N` as a group isomorphism between the
+self-diffeomorphism groups: $`\operatorname{diffCongr}(e, \varphi) = e \circ \varphi \circ e^{-1}`.
+This is the diffeomorphism analogue of {name}`Equiv.permCongr` and expresses that diffeomorphic
+manifolds have isomorphic self-diffeomorphism groups. -/
 def diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) : (M ≃ₘ^n⟮I, I⟯ M) ≃* (N ≃ₘ^n⟮J, J⟯ N) where
   toFun φ := (e.symm.trans φ).trans e
   invFun ψ := (e.trans ψ).trans e.symm
@@ -99,16 +112,17 @@ def diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) : (M ≃ₘ^n⟮I, I⟯ M) ≃* (N �
     ext x
     simp [mul_def, Diffeomorph.coe_trans]
 
-/-- The conjugating isomorphism acts pointwise by `diffCongr e φ x = e (φ (e.symm x))`. -/
+/-- The conjugating isomorphism acts pointwise by {lean}`diffCongr e φ x = e (φ (e.symm x))`. -/
 @[simp, grind =]
 theorem diffCongr_apply_apply (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) (x : N) :
     diffCongr e φ x = e (φ (e.symm x)) := (rfl)
 
-/-- The underlying diffeomorphism of `diffCongr e φ` is `e ∘ φ ∘ e⁻¹`. -/
+/-- The underlying diffeomorphism of {lean}`diffCongr e φ` is $`e \circ \varphi \circ e^{-1}`. -/
 theorem diffCongr_apply (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) :
     diffCongr e φ = (e.symm.trans φ).trans e := (rfl)
 
-/-- The inverse of `diffCongr e φ` is `diffCongr e φ⁻¹`, since conjugation is a homomorphism. -/
+/-- The inverse of {lean}`diffCongr e φ` is {lean}`diffCongr e φ⁻¹`, since conjugation is a
+homomorphism. -/
 theorem diffCongr_inv (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) :
     (diffCongr e φ)⁻¹ = diffCongr e φ⁻¹ := (map_inv (diffCongr e) φ).symm
 
@@ -127,53 +141,58 @@ theorem diffCongr_trans (e : M ≃ₘ^n⟮I, J⟯ N) (e' : N ≃ₘ^n⟮J, K⟯ 
   ext φ x
   simp [Diffeomorph.coe_trans, Diffeomorph.symm_trans']
 
-/-- The isomorphism conjugating by `e.symm` is the inverse of the one conjugating by `e`. -/
+/-- The isomorphism conjugating by {lean}`e.symm` is the inverse of the one conjugating by
+{lean}`e`. -/
 @[simp, grind =]
 theorem diffCongr_symm (e : M ≃ₘ^n⟮I, J⟯ N) : (diffCongr e).symm = diffCongr e.symm := by
   ext ψ x
   rfl
 
-/-- Conjugating by `e.symm` and then by `e` cancels: `e ∘ (e⁻¹ ∘ ψ ∘ e) ∘ e⁻¹ = ψ`. -/
+/-- Conjugating by {lean}`e.symm` and then by {lean}`e` cancels:
+$`e \circ (e^{-1} \circ \psi \circ e) \circ e^{-1} = \psi`. -/
 @[simp]
 theorem diffCongr_diffCongr_symm (e : M ≃ₘ^n⟮I, J⟯ N) (ψ : N ≃ₘ^n⟮J, J⟯ N) :
     diffCongr e (diffCongr e.symm ψ) = ψ := by
   rw [← diffCongr_symm, MulEquiv.apply_symm_apply]
 
-/-- Conjugating by `e` and then by `e.symm` cancels: `e⁻¹ ∘ (e ∘ φ ∘ e⁻¹) ∘ e = φ`. -/
+/-- Conjugating by {lean}`e` and then by {lean}`e.symm` cancels:
+$`e^{-1} \circ (e \circ \varphi \circ e^{-1}) \circ e = \varphi`. -/
 @[simp]
 theorem diffCongr_symm_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) :
     diffCongr e.symm (diffCongr e φ) = φ := by
   rw [← diffCongr_symm, MulEquiv.symm_apply_apply]
 
-/-- Naturality of `diffCongr` against the forgetful homomorphism to self-homeomorphisms, as a
-commutative square of group homomorphisms: conjugating diffeomorphisms by `e` and then forgetting
-smoothness equals forgetting smoothness and then conjugating homeomorphisms by `e` through
-`Homeomorph.homeoCongr`. This is the naturality of `diffCongr` against the stronger forgetful
-homomorphism `Diffeomorph.toHomeomorphHom`, refining `toPerm_comp_diffCongr`. -/
+/-- Naturality of {name}`diffCongr` against the forgetful homomorphism to self-homeomorphisms, as a
+commutative square of group homomorphisms: conjugating diffeomorphisms by {lean}`e` and then
+forgetting smoothness equals forgetting smoothness and then conjugating homeomorphisms by {lean}`e`
+through {name}`Homeomorph.homeoCongr`. This is the naturality of {name}`diffCongr` against the
+stronger forgetful homomorphism {name}`Diffeomorph.toHomeomorphHom`, refining
+{forward}`toPerm_comp_diffCongr`. -/
 theorem toHomeomorphHom_comp_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) :
     toHomeomorphHom.comp (diffCongr e).toMonoidHom =
       (Homeomorph.homeoCongr e.toHomeomorph).toMonoidHom.comp toHomeomorphHom := by
   ext φ x
   simp [toHomeomorphHom_apply]
 
-/-- Naturality of `diffCongr` against the forgetful homomorphism to permutations, as a commutative
-square of group homomorphisms intertwining `diffCongr` with `Equiv.permCongrHom`; this is the
-`toPerm`-level shadow of `toHomeomorphHom_comp_diffCongr`. -/
+/-- Naturality of {name}`diffCongr` against the forgetful homomorphism to permutations, as a
+commutative square of group homomorphisms intertwining {name}`diffCongr` with
+{name}`Equiv.permCongrHom`; this is the {name}`toPerm`-level shadow of
+{name}`toHomeomorphHom_comp_diffCongr`. -/
 theorem toPerm_comp_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) :
     toPerm.comp (diffCongr e).toMonoidHom = e.toEquiv.permCongrHom.toMonoidHom.comp toPerm := by
   ext φ x
   simp [Equiv.permCongr_apply]
 
-/-- Forgetting only smoothness (keeping the topology) sends `diffCongr e φ` to the conjugate
-`homeoCongr` of the underlying self-homeomorphisms; the elementwise shadow of
-`toHomeomorphHom_comp_diffCongr`. -/
+/-- Forgetting only smoothness (keeping the topology) sends {lean}`diffCongr e φ` to the conjugate
+{name (full := Homeomorph.homeoCongr)}`homeoCongr` of the underlying self-homeomorphisms; the
+elementwise shadow of {name}`toHomeomorphHom_comp_diffCongr`. -/
 theorem toHomeomorph_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) :
     (diffCongr e φ).toHomeomorph = e.toHomeomorph.homeoCongr φ.toHomeomorph := by
   have h := DFunLike.congr_fun (toHomeomorphHom_comp_diffCongr e) φ
   simpa using h
 
-/-- Forgetting all topology intertwines `diffCongr` with `Equiv.permCongr` on the permutation
-groups; the elementwise shadow of `toPerm_comp_diffCongr`. -/
+/-- Forgetting all topology intertwines {name}`diffCongr` with {name}`Equiv.permCongr` on the
+permutation groups; the elementwise shadow of {name}`toPerm_comp_diffCongr`. -/
 theorem toPerm_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (φ : M ≃ₘ^n⟮I, I⟯ M) :
     toPerm (diffCongr e φ) = e.toEquiv.permCongr (toPerm φ) := by
   have h := DFunLike.congr_fun (toPerm_comp_diffCongr e) φ

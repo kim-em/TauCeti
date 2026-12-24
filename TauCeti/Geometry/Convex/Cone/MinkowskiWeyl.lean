@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Convex.Cone.FiniteGeneration
 public import TauCeti.Geometry.Convex.Cone.FiniteDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski–Weyl duality for pointed cones
@@ -18,16 +21,20 @@ separation theorem for finitely generated cones. No topological closedness is
 assumed in this argument, and cones with lineality are allowed.
 
 Consequently finitely generated cones are closed under intersection
-(`Submodule.FG.cone_inf`) and under preimages by linear maps
-(`Submodule.FG.cone_comap`). Farkas' lemma for an intersection with a preimage,
-`PointedCone.dual_flip_inf_comap`, describes the dual of `σ ⊓ τ.comap f` as
-`dual σ ⊔ f.dualMap (dual τ)`.
+({forward}`Submodule.FG.cone_inf`) and under preimages by linear maps
+({forward}`Submodule.FG.cone_comap`). Farkas' lemma for an intersection with a preimage,
+{forward}`PointedCone.dual_flip_inf_comap`, describes the dual of
+$`\sigma \sqcap \operatorname{comap}_f(\tau)` as
+$`\operatorname{dual}(\sigma) \sqcup \operatorname{dualMap}_f(\operatorname{dual}(\tau))`.
 
 ## Provenance
 
-Adapted from `Mei/Geometry/Convex/Cone/MinkowskiWeyl.lean` in
+Adapted from [Mei/Geometry/Convex/Cone/MinkowskiWeyl.lean][MinkowskiWeyl] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`, licensed under Apache 2.0.
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612], licensed under Apache 2.0.
+
+[MinkowskiWeyl]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Convex/Cone/MinkowskiWeyl.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace PointedCone
 variable {K V : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup V] [Module K V] [Module.Finite K V] {C : PointedCone K V}
 
-/-- **Minkowski–Weyl:** a pointed cone is finitely generated exactly when it is
+/-- *Minkowski–Weyl:* a pointed cone is finitely generated exactly when it is
 cut out by finitely many linear halfspaces, including when it has lineality. -/
 theorem fg_iff_dualFG :
     C.FG ↔ C.DualFG (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V) :=
@@ -91,10 +98,10 @@ variable {K V W : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup V] [Module K V] [Module.Finite K V] [AddCommGroup W] [Module K W]
   [Module.Finite K W] {σ : PointedCone K V} {τ : PointedCone K W}
 
-/-- **Farkas' lemma for an intersection with a preimage.** For finitely generated cones `σ ⊆ V`
-and `τ ⊆ W` and a linear map `f : V → W`, a linear functional is nonnegative on
-`σ ⊓ τ.comap f` exactly when it is the sum of a functional nonnegative on `σ` and the pullback
-along `f` of a functional nonnegative on `τ`. -/
+/-- *Farkas' lemma for an intersection with a preimage.* For finitely generated cones
+$`\sigma \subseteq V` and $`\tau \subseteq W` and a linear map $`f : V \to W`, a linear functional
+is nonnegative on {lean}`σ ⊓ τ.comap f` exactly when it is the sum of a functional nonnegative on
+{lean}`σ` and the pullback along {lean}`f` of a functional nonnegative on {lean}`τ`. -/
 theorem dual_flip_inf_comap (hσ : σ.FG) (hτ : τ.FG) (f : V →ₗ[K] W) :
     dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V).flip (σ ⊓ τ.comap f) =
       dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V).flip σ ⊔

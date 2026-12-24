@@ -12,6 +12,9 @@ public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard simplices as quotients of the cube and the prism
@@ -21,45 +24,55 @@ boundary points, so that maps out of the simplex that are constant on (part of) 
 the same as maps out of the cube or the prism that are constant on the corresponding part of
 their boundary.
 
-* `Convexity.StdSimplex.ofCube n : Iⁿ → Δⁿ` sends `t` to the point with barycentric coordinates
-  `(1 - t₀, t₀ (1 - t₁), t₀ t₁ (1 - t₂), …, t₀ t₁ ⋯ tₙ₋₁)`. A point of the cube lies on its
-  boundary exactly when its image has a vanishing coordinate, and two points of the cube with the
-  same image are equal unless both lie on the boundary. So `ofCube n` identifies `Iⁿ / ∂Iⁿ` with
-  `Δⁿ / ∂Δⁿ`.
-* `Convexity.StdSimplex.prism s w` maps `I × Δⁿ` onto `Δⁿ⁺¹` by splitting the vertex `0` of `Δⁿ`
-  into the vertices `0` and `1` of `Δⁿ⁺¹` in the ratio `s : 1 - s`. Its ends `s = 0` and
-  `s = 1` are the face maps `δ 0` and `δ 1`, and it only collapses the segments `I × {w}` with
-  `w₀ = 0`.
-* `Convexity.StdSimplex.splitLast c w` maps `Δⁿ × Δᵐ` to `Δⁿ⁺ᵐ` by splitting the last vertex of
-  `Δⁿ` into the vertices of `Δᵐ`. It commutes with the face maps of `Δᵐ`, and it isolates the last
-  coordinate of the cube: `ofCube (n + 1) t` is `ofCube n` of the first `n` coordinates of `t`,
-  with its last vertex split into the edge point `ofCube 1` of the last coordinate; splitting it
-  into an arbitrary edge point `ofCube 1 a` instead replaces the last coordinate of the cube by `a`.
+* {forward_lean}`Convexity.StdSimplex.ofCube n`, a map $`I^n \to \Delta^n`, sends $`t` to the point
+  with barycentric coordinates
+  $`(1 - t_0, t_0 (1 - t_1), t_0 t_1 (1 - t_2), \ldots, t_0 t_1 \cdots t_{n-1})`. A point of the
+  cube lies on its boundary exactly when its image has a vanishing coordinate, and two points of the
+  cube with the same image are equal unless both lie on the boundary. So
+  {forward_lean (ns := Convexity.StdSimplex)}`ofCube n` identifies $`I^n / \partial I^n` with
+  $`\Delta^n / \partial\Delta^n`.
+* {forward_lean}`Convexity.StdSimplex.prism s w` maps $`I \times \Delta^n` onto $`\Delta^{n+1}` by
+  splitting the vertex $`0` of $`\Delta^n` into the vertices $`0` and $`1` of $`\Delta^{n+1}` in the
+  ratio $`s : 1 - s`. Its ends $`s = 0` and $`s = 1` are the face maps $`\delta 0` and $`\delta 1`,
+  and it only collapses the segments $`I \times \{w\}` with $`w_0 = 0`.
+* {forward_lean}`Convexity.StdSimplex.splitLast c w` maps $`\Delta^n \times \Delta^m` to
+  $`\Delta^{n+m}` by splitting the last vertex of $`\Delta^n` into the vertices of $`\Delta^m`. It
+  commutes with the face maps of $`\Delta^m`, and it isolates the last coordinate of the cube:
+  {forward_lean (ns := Convexity.StdSimplex)}`ofCube (n + 1) t` is
+  {forward_lean (ns := Convexity.StdSimplex)}`ofCube n` of the first $`n` coordinates of $`t`, with
+  its last vertex split into the edge point {forward_lean (ns := Convexity.StdSimplex)}`ofCube 1` of
+  the last coordinate; splitting it into an arbitrary edge point
+  {forward_lean (ns := Convexity.StdSimplex)}`ofCube 1 a` instead replaces the last coordinate of
+  the cube by $`a`.
 
 These are the geometric inputs for comparing homotopy groups of a space defined with cubes, as in
-Mathlib's `HomotopyGroup`, with those of its singular simplicial set.
+Mathlib's {name}`HomotopyGroup`, with those of its singular simplicial set.
 
 ## Main declarations
 
-* `Convexity.StdSimplex.ofCube`, with `Convexity.StdSimplex.continuous_ofCube`,
-  `Convexity.StdSimplex.surjective_ofCube`, `Convexity.StdSimplex.injOn_ofCube`,
-  `Convexity.StdSimplex.eq_or_mem_boundary_of_ofCube_eq` and
-  `Convexity.StdSimplex.exists_weights_ofCube_eq_zero_iff`.
-* `Convexity.StdSimplex.prism`, with `Convexity.StdSimplex.prism_zero`,
-  `Convexity.StdSimplex.prism_one`, `Convexity.StdSimplex.continuous_prism`,
-  `Convexity.StdSimplex.surjective_prism` and `Convexity.StdSimplex.prism_eq_prism_iff`.
-* `Convexity.StdSimplex.splitLast`, with `Convexity.StdSimplex.continuous_splitLast`,
-  `Convexity.StdSimplex.splitLast_map_succAbove`, `Convexity.StdSimplex.splitLast_ofCube_init` and
-  `Convexity.StdSimplex.splitLast_ofCube_init_ofCube_one`.
+* {forward}`Convexity.StdSimplex.ofCube`, with {forward}`Convexity.StdSimplex.continuous_ofCube`,
+  {forward}`Convexity.StdSimplex.surjective_ofCube`, {forward}`Convexity.StdSimplex.injOn_ofCube`,
+  {forward}`Convexity.StdSimplex.eq_or_mem_boundary_of_ofCube_eq` and
+  {forward}`Convexity.StdSimplex.exists_weights_ofCube_eq_zero_iff`.
+* {forward}`Convexity.StdSimplex.prism`, with {forward}`Convexity.StdSimplex.prism_zero`,
+  {forward}`Convexity.StdSimplex.prism_one`, {forward}`Convexity.StdSimplex.continuous_prism`,
+  {forward}`Convexity.StdSimplex.surjective_prism` and
+  {forward}`Convexity.StdSimplex.prism_eq_prism_iff`.
+* {forward}`Convexity.StdSimplex.splitLast`, with
+  {forward}`Convexity.StdSimplex.continuous_splitLast`,
+  {forward}`Convexity.StdSimplex.splitLast_map_succAbove`,
+  {forward}`Convexity.StdSimplex.splitLast_ofCube_init` and
+  {forward}`Convexity.StdSimplex.splitLast_ofCube_init_ofCube_one`.
 
-The barycentric coordinates also exhibit each nonempty finite simplex as a retract
-of the cube indexed by its vertices (`cubeRetraction_cubeCoordinates`).
+The barycentric coordinates also exhibit each nonempty finite simplex as a retract of the cube
+indexed by its vertices
+({forward (full := Convexity.StdSimplex.cubeRetraction_cubeCoordinates)}`cubeRetraction_cubeCoordinates`).
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   §16, for the comparison of simplicial and topological homotopy groups through the realization
-  of `Δⁿ / ∂Δⁿ` as a sphere.
+  of $`\Delta^n / \partial\Delta^n` as a sphere.
 -/
 
 public noncomputable section
@@ -69,10 +82,10 @@ open scoped Topology
 
 namespace Convexity.StdSimplex
 
-/-- The map `Iⁿ → Δⁿ` sending `t` to the point with barycentric coordinates
-`(1 - t₀, t₀ (1 - t₁), t₀ t₁ (1 - t₂), …, t₀ t₁ ⋯ tₙ₋₁)`, defined by recursion on `n`: the
-coordinate `0` is `1 - t₀`, and the remaining coordinates are `t₀` times those of the image of
-`(t₁, …, tₙ₋₁)`. -/
+/-- The map $`I^n \to \Delta^n` sending $`t` to the point with barycentric coordinates
+$`(1 - t_0, t_0 (1 - t_1), t_0 t_1 (1 - t_2), \ldots, t_0 t_1 \cdots t_{n-1})`, defined by recursion
+on {lean}`n`: the coordinate $`0` is $`1 - t_0`, and the remaining coordinates are $`t_0` times
+those of the image of $`(t_1, \ldots, t_{n-1})`. -/
 def ofCube : (n : ℕ) → (I^(Fin n)) → StdSimplex ℝ (Fin (n + 1))
   | 0, _ => single 0
   | n + 1, t =>
@@ -95,7 +108,7 @@ lemma ofCube_weights_succ {n : ℕ} (t : I^(Fin (n + 1))) (k : Fin (n + 1)) :
     (ofCube (n + 1) t).weights k.succ = t 0 * (ofCube n (Fin.tail t)).weights k :=
   (rfl)
 
-/-- On the cube `I¹`, the coordinate `1` of `ofCube 1 t` is `t₀`. -/
+/-- On the cube $`I^1`, the coordinate $`1` of {lean}`ofCube 1 t` is $`t_0`. -/
 @[simp]
 lemma ofCube_one_weights_one (t : I^(Fin 1)) : (ofCube 1 t).weights 1 = t 0 := by
   simpa using ofCube_weights_succ t 0
@@ -217,9 +230,9 @@ lemma surjective_ofCube (n : ℕ) : Function.Surjective (ofCube n) := by
       simp only [ofCube_weights_succ, Fin.cons_zero, Fin.tail_cons, ht']
       simp [w', mul_div_cancel₀ _ hpos.ne']
 
-/-- The map `I × Δⁿ → Δⁿ⁺¹` which splits the vertex `0` of `Δⁿ` into the vertices `0` and `1` in
-the ratio `s : 1 - s`: the barycentric coordinates of `prism s w` are
-`(s w₀, (1 - s) w₀, w₁, …, wₙ)`. -/
+/-- The map $`I \times \Delta^n \to \Delta^{n+1}` which splits the vertex $`0` of $`\Delta^n` into
+the vertices $`0` and $`1` in the ratio $`s : 1 - s`: the barycentric coordinates of
+{lean}`prism s w` are $`(s w_0, (1 - s) w_0, w_1, \ldots, w_n)`. -/
 def prism {n : ℕ} (s : I) (w : StdSimplex ℝ (Fin (n + 1))) : StdSimplex ℝ (Fin (n + 2)) where
   weights := Finsupp.equivFunOnFinite.symm
     (Fin.cons (s * w.weights 0) (Fin.cons ((1 - s) * w.weights 0) fun k => w.weights k.succ))
@@ -253,7 +266,7 @@ lemma prism_weights_succ_succ (s : I) (w : StdSimplex ℝ (Fin (n + 1))) (k : Fi
     (prism s w).weights k.succ.succ = w.weights k.succ :=
   (rfl)
 
-/-- The end `s = 0` of `prism` is the face map `δ 0`. -/
+/-- The end $`s = 0` of {name}`prism` is the face map $`\delta 0`. -/
 @[simp]
 lemma prism_zero (w : StdSimplex ℝ (Fin (n + 1))) :
     prism 0 w = w.map (0 : Fin (n + 2)).succAbove := by
@@ -264,7 +277,7 @@ lemma prism_zero (w : StdSimplex ℝ (Fin (n + 1))) :
     refine Fin.cases (by simp) (fun k => ?_) k
     rfl
 
-/-- The end `s = 1` of `prism` is the face map `δ 1`. -/
+/-- The end $`s = 1` of {name}`prism` is the face map $`\delta 1`. -/
 @[simp]
 lemma prism_one (w : StdSimplex ℝ (Fin (n + 1))) :
     prism 1 w = w.map (1 : Fin (n + 2)).succAbove := by
@@ -333,8 +346,8 @@ lemma surjective_prism :
       ring
     · rfl
 
-/-- Two points of the prism have the same image in `Δⁿ⁺¹` exactly when they lie on the same
-segment `I × {w}` and either coincide or that segment is collapsed, because `w₀ = 0`. -/
+/-- Two points of the prism have the same image in $`\Delta^{n+1}` exactly when they lie on the same
+segment $`I \times \{w\}` and either coincide or that segment is collapsed, because $`w_0 = 0`. -/
 lemma prism_eq_prism_iff {s s' : I} {w w' : StdSimplex ℝ (Fin (n + 1))} :
     prism s w = prism s' w' ↔ w = w' ∧ (s = s' ∨ w.weights 0 = 0) := by
   constructor
@@ -358,17 +371,18 @@ lemma prism_eq_prism_iff {s s' : I} {w w' : StdSimplex ℝ (Fin (n + 1))} :
         simp [h]
       · rfl
 
-/-- The map `Δⁿ × Δᵐ → Δⁿ⁺ᵐ` which splits the last vertex of `Δⁿ` into the vertices of `Δᵐ`: the
-barycentric coordinates of `splitLast c w` are `(c₀, …, cₙ₋₁, cₙ w₀, …, cₙ wₘ)`. It is the convex
-combination, with weights `c`, of the first `n` vertices of `Δⁿ⁺ᵐ` and of the copy of `w` on the
-last `m + 1` vertices. -/
+/-- The map $`\Delta^n \times \Delta^m \to \Delta^{n+m}` which splits the last vertex of $`\Delta^n`
+into the vertices of $`\Delta^m`: the barycentric coordinates of {lean}`splitLast c w` are
+$`(c_0, \ldots, c_{n-1}, c_n w_0, \ldots, c_n w_m)`. It is the convex combination, with weights
+{lean}`c`, of the first {lean}`n` vertices of $`\Delta^{n+m}` and of the copy of {lean}`w` on the
+last $`m + 1` vertices. -/
 def splitLast {m : ℕ} (c : StdSimplex ℝ (Fin (n + 1))) (w : StdSimplex ℝ (Fin (m + 1))) :
     StdSimplex ℝ (Fin (n + m + 1)) :=
   c.iConvexComb (Fin.lastCases (w.map (Fin.natAdd n)) fun k => .single (Fin.castAdd (m + 1) k))
 
 variable {m : ℕ}
 
-/-- The coordinates of `splitLast c w`, read off the convex combination defining it. -/
+/-- The coordinates of {lean}`splitLast c w`, read off the convex combination defining it. -/
 private lemma splitLast_weights (c : StdSimplex ℝ (Fin (n + 1))) (w : StdSimplex ℝ (Fin (m + 1)))
     (k : Fin (n + m + 1)) :
     (splitLast c w).weights k = c.weights (Fin.last n) * (w.map (Fin.natAdd n)).weights k +
@@ -393,7 +407,7 @@ lemma splitLast_weights_natAdd (c : StdSimplex ℝ (Fin (n + 1))) (w : StdSimple
   rw [splitLast_weights, weights_map_apply_of_injective (Fin.natAdd_injective _ _)]
   exact add_eq_left.2 <| Finset.sum_eq_zero fun i _ => by simp [Fin.ext_iff]; omega
 
-/-- `splitLast` is jointly continuous in the two simplices. -/
+/-- {name}`splitLast` is jointly continuous in the two simplices. -/
 @[fun_prop]
 lemma continuous_splitLast :
     Continuous fun p : StdSimplex ℝ (Fin (n + 1)) × StdSimplex ℝ (Fin (m + 1)) =>
@@ -421,8 +435,8 @@ lemma splitLast_map_succAbove (c : StdSimplex ℝ (Fin (n + 1))) (w : StdSimplex
         ← Fin.natAdd_succAbove_natAdd,
         weights_map_apply_of_injective Fin.succAbove_right_injective, splitLast_weights_natAdd]
 
-/-- If the coordinates of `c` after the first are `a` times those of `c'`, then the same holds for
-`splitLast c w` and `splitLast c' w`, for `w` an edge. -/
+/-- If the coordinates of {lean}`c` after the first are {lean}`a` times those of {lean}`c'`, then
+the same holds for {lean}`splitLast c w` and {lean}`splitLast c' w`, for {lean}`w` an edge. -/
 private lemma splitLast_weights_succ {c : StdSimplex ℝ (Fin (n + 2))}
     {c' : StdSimplex ℝ (Fin (n + 1))} {a : ℝ} (hc : ∀ k, c.weights k.succ = a * c'.weights k)
     (w : StdSimplex ℝ (Fin 2)) (k : Fin (n + 2)) :
@@ -437,8 +451,8 @@ private lemma splitLast_weights_succ {c : StdSimplex ℝ (Fin (n + 2))}
       splitLast_weights_natAdd, splitLast_weights_natAdd, ← Fin.succ_last, hc, mul_assoc]
 
 /-- The last coordinate of the cube is the coordinate of an edge replacing the last vertex of the
-image of the other coordinates: `ofCube (n + 1) t` is `ofCube n` of the first `n` coordinates of
-`t`, with its last vertex split by `ofCube 1` of the last coordinate. -/
+image of the other coordinates: {lean}`ofCube (n + 1) t` is {lean}`ofCube n` of the first {lean}`n`
+coordinates of {lean}`t`, with its last vertex split by {lean}`ofCube 1` of the last coordinate. -/
 @[simp]
 lemma splitLast_ofCube_init (t : I^(Fin (n + 1))) :
     splitLast (ofCube n (Fin.init t)) (ofCube 1 fun _ => t (Fin.last n)) = ofCube (n + 1) t := by
@@ -461,8 +475,9 @@ lemma splitLast_ofCube_init (t : I^(Fin (n + 1))) :
         ofCube_weights_succ, ← ih (Fin.tail t)]
       simp [Fin.tail]
 
-/-- Replacing the last vertex of `ofCube n` of the first `n` coordinates of `t` by the point
-`(1 - a, a)` of an edge gives `ofCube (n + 1)` of `t` with its last coordinate replaced by `a`. -/
+/-- Replacing the last vertex of {lean}`ofCube n` of the first {lean}`n` coordinates of {lean}`t` by
+the point $`(1 - a, a)` of an edge gives {lean}`ofCube (n + 1)` of {lean}`t` with its last
+coordinate replaced by {lean}`a`. -/
 lemma splitLast_ofCube_init_ofCube_one (t : I^(Fin (n + 1))) (a : I) :
     splitLast (ofCube n (Fin.init t)) (ofCube 1 fun _ => a) =
       ofCube (n + 1) (Function.update t (Fin.last n) a) := by

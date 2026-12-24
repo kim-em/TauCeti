@@ -6,25 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Diffeology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic D-topology and subsingleton lemmas for diffeological spaces
 
-This file provides foundational lemmas depending only on `Mathlib.Geometry.Diffeology.Basic`:
+This file provides foundational lemmas depending only on
+{module}`Mathlib.Geometry.Diffeology.Basic`:
 
-* Plotwise characterization of continuity out of the D-topology (`continuous_dTopology_dom_iff`)
-  and out of spaces carrying a compatible topology (`continuous_dom_iff_of_isDTopologyCompatible`).
+* Plotwise characterization of continuity out of the D-topology
+  ({forward (full := TauCeti.Diffeology.continuous_dTopology_dom_iff)}`continuous_dTopology_dom_iff`)
+  and out of spaces carrying a compatible topology
+  ({forward (full := TauCeti.Diffeology.continuous_dom_iff_of_isDTopologyCompatible)}`continuous_dom_iff_of_isDTopologyCompatible`).
 * Smoothness, plot membership, and compatibility instances for subsingleton spaces
-  (`isPlot_of_subsingleton`, `dSmooth_of_subsingleton`,
-  `instIsDTopologyCompatibleOfSubsingleton`, `instIsContDiffCompatibleOfSubsingleton`), together
-  with the canonical point diffeology on `PUnit` (`instDiffeologicalSpacePUnit`).
+  ({forward (full := TauCeti.Diffeology.isPlot_of_subsingleton)}`isPlot_of_subsingleton`,
+  {forward (full := TauCeti.Diffeology.dSmooth_of_subsingleton)}`dSmooth_of_subsingleton`,
+  {forward (full := TauCeti.Diffeology.instIsDTopologyCompatibleOfSubsingleton)}`instIsDTopologyCompatibleOfSubsingleton`,
+  {forward (full := TauCeti.Diffeology.instIsContDiffCompatibleOfSubsingleton)}`instIsContDiffCompatibleOfSubsingleton`),
+  together with the canonical point diffeology on {name}`PUnit`
+  ({forward (full := TauCeti.Diffeology.instDiffeologicalSpacePUnit)}`instDiffeologicalSpacePUnit`).
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), §1.12 and Chapter 2.
-* J. D. Christensen, G. Sinnamon, and E. Wu, *The D-topology for diffeological spaces*, Pacific J.
-  Math. **272** (2014), 87–110, §3.
+* J. D. Christensen, G. Sinnamon, and E. Wu, _The D-topology for diffeological spaces_, Pacific J.
+  Math. *272* (2014), 87–110, §3.
 -/
 
 public noncomputable section
@@ -59,7 +68,7 @@ theorem continuous_dom_iff_of_isDTopologyCompatible {X T : Type*} [TopologicalSp
   rw [← _root_.Diffeology.IsDTopologyCompatible.dTop_eq X]
   exact continuous_dTopology_dom_iff
 
-/-! ### Subsingleton spaces and `PUnit` -/
+/-! ### Subsingleton spaces and {name}`PUnit` -/
 
 /-- Every parametrization into a subsingleton diffeological space is a plot. -/
 @[nontriviality, fun_prop]
@@ -86,7 +95,7 @@ instance (priority := 100) instIsContDiffCompatibleOfSubsingleton {E : Type*}
     _root_.Diffeology.IsContDiffCompatible E where
   isPlot_iff := ⟨fun _ ↦ contDiff_of_subsingleton, fun _ ↦ isPlot_of_subsingleton⟩
 
-/-- The canonical diffeology on `PUnit`, in which every parametrization is a plot and the
+/-- The canonical diffeology on {name}`PUnit`, in which every parametrization is a plot and the
 D-topology is definitionally the standard topology. -/
 instance instDiffeologicalSpacePUnit : DiffeologicalSpace PUnit where
   plots _ := univ

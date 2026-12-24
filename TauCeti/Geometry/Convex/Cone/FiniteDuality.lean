@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Convex.Cone.Alternative
 public import Mathlib.Geometry.Convex.Cone.DualFinite
 public import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic separation and bipolarity for finitely generated cones
@@ -21,18 +24,21 @@ evaluation pairing. The statements hold over an arbitrary linearly ordered field
 and in arbitrary dimension; no topology or salience is required.
 
 In the same generality, Farkas' lemma for finitely many linear functionals
-(`TauCeti.forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq`) says that a
-functional `c` is nonpositive on `{d | ∀ i, a i d ≤ 0, ∀ j, b j d = 0}` exactly when
-`c = ∑ i, μ i • a i + ∑ j, ν j • b j` with `μ ≥ 0`. It follows by separation in the
-finite-dimensional span of the functionals, where every functional is evaluation at a
-vector.
+({forward}`TauCeti.forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq`) says that a functional
+$`c` is nonpositive on $`\{d \mid \forall i,\ a(i)(d) \le 0,\ \forall j,\ b(j)(d) = 0\}` exactly
+when $`c = \sum_i \mu(i) \cdot a(i) + \sum_j \nu(j) \cdot b(j)` with $`\mu \ge 0`. It follows by
+separation in the finite-dimensional span of the functionals, where every functional is evaluation
+at a vector.
 
 ## Provenance
 
-Adapted from `Mei/Geometry/Convex/Cone/FiniteDuality.lean` in
+Adapted from [Mei/Geometry/Convex/Cone/FiniteDuality.lean][FiniteDuality] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`, licensed under Apache 2.0. The Farkas lemma for
-finitely many linear functionals was added in Tau Ceti.
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612], licensed under Apache 2.0. The Farkas lemma
+for finitely many linear functionals was added in Tau Ceti.
+
+[FiniteDuality]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Convex/Cone/FiniteDuality.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -100,9 +106,10 @@ open Set
 variable {K V ι κ : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup V] [Module K V] [Fintype ι] [Fintype κ]
 
-/-- **Farkas' lemma for finitely many linear functionals.** A linear functional `c` is
-nonpositive on the cone `{d | ∀ i, a i d ≤ 0, ∀ j, b j d = 0}` if and only if
-`c = ∑ i, μ i • a i + ∑ j, ν j • b j` with `μ ≥ 0`. No finite dimensionality is assumed. -/
+/-- *Farkas' lemma for finitely many linear functionals.* A linear functional {lean}`c` is
+nonpositive on the cone $`\{d \mid \forall i,\ a(i)(d) \le 0,\ \forall j,\ b(j)(d) = 0\}` if and
+only if $`c = \sum_i \mu(i) \cdot a(i) + \sum_j \nu(j) \cdot b(j)` with $`\mu \ge 0`. No finite
+dimensionality is assumed. -/
 theorem forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq (a : ι → Module.Dual K V)
     (b : κ → Module.Dual K V) (c : Module.Dual K V) :
     (∀ d, (∀ i, a i d ≤ 0) → (∀ j, b j d = 0) → c d ≤ 0) ↔

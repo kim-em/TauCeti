@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Convex.ConvexSpace.SimplexHorn
 import Mathlib.Algebra.BigOperators.Field
 
+set_option doc.verso true
+
 /-!
 # The bottom of a cubical cylinder as a retract of a horn inclusion
 
-The bottom inclusion `{0} × Iⁿ → I × Iⁿ` is a retract of the inclusion of the horn
-at zero into the `(n + 1)`-simplex. This reduces cube homotopy lifting to a single
+The bottom inclusion $`\{0\} \times I^n \to I \times I^n` is a retract of the inclusion of the horn
+at zero into the $`(n + 1)`-simplex. This reduces cube homotopy lifting to a single
 horn lifting problem in the Kan-to-Serre comparison. The minimum non-apex weight
 recovers the rescaled time coordinate and vanishes on the whole horn.
 
 ## References
 
-* M. Hovey, *Model Categories*, pp. 79–80, for the identification of the simplex
+* M. Hovey, _Model Categories_, pp. 79–80, for the identification of the simplex
   and horn with a cylinder and its bottom face. Here explicit retracts suffice.
 -/
 
@@ -67,7 +69,7 @@ private lemma cylinderWeights_sum_le (z : I × (Fin n → I)) :
   simpa only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add, Nat.cast_one,
     mul_comm] using he
 
-/-- An inclusion of the cylinder over the `n`-cube into the `(n + 1)`-simplex. -/
+/-- An inclusion of the cylinder over the {lean}`n`-cube into the $`(n + 1)`-simplex. -/
 def cylinderInclusion (n : ℕ) : C(I × (Fin n → I), StdSimplex ℝ (Fin (n + 2))) := by
   let w (z : I × (Fin n → I)) : Fin (n + 2) → ℝ :=
     Fin.cases (1 - ∑ i, cylinderWeights z i) (cylinderWeights z)

@@ -7,67 +7,74 @@ module
 
 public import TauCeti.Geometry.Contact.ConformalSymplecticNormal.Bundle
 public import TauCeti.Geometry.Manifold.Distribution.Horizontal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conformal symplectic normal bundle under contactomorphisms
 
-Let `D` and `D₁` be smooth contact structures on Hausdorff manifolds `M` and `M₁`, and let
-`Φ : M ≃ M₁` be a contactomorphism: a smooth diffeomorphism whose differential carries `D` onto
-`D₁`, `v ∈ D x ↔ dΦ_x v ∈ D₁ (Φ x)`. For a contactomorphism between open neighbourhoods of two
-isotropic submanifolds, take `M` and `M₁` to be these open subsets. Let `f : N → M` be a smooth
-isotropic immersion of a nonempty manifold. Then `Φ ∘ f` is again a smooth isotropic immersion,
-and this file shows that `Φ` induces an isomorphism of smooth vector bundles over `N` between their
-conformal symplectic normal bundles (`TauCeti.conformalSymplecticNormalPrebundle`):
+Let $`D` and $`D_1` be smooth contact structures on Hausdorff manifolds $`M` and $`M_1`, and let
+$`\Phi : M \simeq M_1` be a contactomorphism: a smooth diffeomorphism whose differential carries
+$`D` onto $`D_1`, $`v \in D(x) \iff d\Phi_x(v) \in D_1(\Phi(x))`. For a contactomorphism between
+open neighbourhoods of two isotropic submanifolds, take $`M` and $`M_1` to be these open subsets.
+Let $`f : N \to M` be a smooth isotropic immersion of a nonempty manifold. Then $`\Phi \circ f` is
+again a smooth isotropic immersion, and this file shows that $`\Phi` induces an isomorphism of
+smooth vector bundles over $`N` between their conformal symplectic normal bundles
+({name}`TauCeti.conformalSymplecticNormalPrebundle`):
 
-`CSN(f) ≃ CSN(Φ ∘ f)`, `[u] ↦ [dΦ u]`
+$`\operatorname{CSN}(f) \simeq \operatorname{CSN}(\Phi \circ f)`, $`[u] \mapsto [d\Phi(u)]`
 
-(`TauCeti.conformalSymplecticNormalDiffeomorph`), a smooth diffeomorphism of total spaces covering
-the identity of `N` and linear on each fibre. Its fibre maps are the isomorphisms
-`TauCeti.conformalSymplecticNormalEquiv` of conformal symplectic normal spaces
-(`TauCeti.conformalSymplecticNormalDiffeomorph_apply`), which are conformally symplectic for the
-line-valued forms induced by the Levi forms, up to the isomorphism of contact lines induced by
-`dΦ` (`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`), and compatible with
-composition (`TauCeti.conformalSymplecticNormalEquiv_trans`). The bundle isomorphisms themselves
-are functorial (`TauCeti.conformalSymplecticNormalDiffeomorph_refl`,
-`TauCeti.conformalSymplecticNormalDiffeomorph_trans`). These are the normal data that the
+({forward}`TauCeti.conformalSymplecticNormalDiffeomorph`), a smooth diffeomorphism of total spaces
+covering the identity of $`N` and linear on each fibre. Its fibre maps are the isomorphisms
+{name}`TauCeti.conformalSymplecticNormalEquiv` of conformal symplectic normal spaces
+({forward}`TauCeti.conformalSymplecticNormalDiffeomorph_apply`), which are conformally symplectic
+for the line-valued forms induced by the Levi forms, up to the isomorphism of contact lines induced
+by $`d\Phi` ({name}`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`), and
+compatible with composition ({name}`TauCeti.conformalSymplecticNormalEquiv_trans`). The bundle
+isomorphisms themselves are functorial
+({forward}`TauCeti.conformalSymplecticNormalDiffeomorph_refl`,
+{forward}`TauCeti.conformalSymplecticNormalDiffeomorph_trans`). These are the normal data that the
 isotropic neighbourhood theorem compares.
 
-**Smoothness.** The conformal symplectic normal bundle of `f` is the quotient of the bundle of
-Levi orthogonals of the tangent images, a smooth subbundle of `f^* D`, by the tangent images
-(`TauCeti.conformalSymplecticNormalPrebundle_eq`). The differential of `Φ` maps Levi orthogonals
-into Levi orthogonals (`TauCeti.mfderiv_mem_leviOrthogonal`) and tangent images of `f` into tangent
-images of `Φ ∘ f`. Read in `TM` and `TM₁`, the induced map of Levi orthogonal bundles is the tangent
-map of `Φ`, hence smooth, and the map of quotient bundles is smooth by functoriality of quotient
-bundles (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`). Its inverse is
-smooth because the fibres have finite rank (`TauCeti.bundleDiffeomorph`).
+*Smoothness.* The conformal symplectic normal bundle of $`f` is the quotient of the bundle of Levi
+orthogonals of the tangent images, a smooth subbundle of $`f^* D`, by the tangent images
+({name}`TauCeti.conformalSymplecticNormalPrebundle_eq`). The differential of $`\Phi` maps Levi
+orthogonals into Levi orthogonals ({name}`TauCeti.mfderiv_mem_leviOrthogonal`) and tangent images of
+$`f` into tangent images of $`\Phi \circ f`. Read in $`TM` and $`TM_1`, the induced map of Levi
+orthogonal bundles is the tangent map of $`\Phi`, hence smooth, and the map of quotient bundles is
+smooth by functoriality of quotient bundles
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`). Its inverse is smooth
+because the fibres have finite rank ({name}`TauCeti.bundleDiffeomorph`).
 
 No contact form or coorientation is chosen, so the construction applies to contact structures that
 are not the kernel of any global one-form.
 
 ## Main definitions
 
-* `TauCeti.conformalSymplecticNormalDiffeomorph`: the smooth bundle isomorphism
-  `CSN(f) ≃ CSN(Φ ∘ f)` induced by a contactomorphism `Φ`.
+* {forward}`TauCeti.conformalSymplecticNormalDiffeomorph`: the smooth bundle isomorphism
+  $`\operatorname{CSN}(f) \simeq \operatorname{CSN}(\Phi \circ f)` induced by a contactomorphism
+  $`\Phi`.
 
 ## Main results
 
-* `TauCeti.conformalSymplecticNormalDiffeomorph_mk`: it sends the class of `u` to the class of
-  `dΦ u`.
-* `TauCeti.conformalSymplecticNormalDiffeomorph_apply`,
-  `TauCeti.conformalSymplecticNormalDiffeomorph_symm_apply`: its fibre maps and their inverses are
-  the isomorphisms `TauCeti.conformalSymplecticNormalEquiv` and their inverses.
-* `TauCeti.proj_conformalSymplecticNormalDiffeomorph`,
-  `TauCeti.proj_conformalSymplecticNormalDiffeomorph_symm`: it and its inverse cover the identity
-  of `N`.
-* `TauCeti.conformalSymplecticNormalDiffeomorph_refl`,
-  `TauCeti.conformalSymplecticNormalDiffeomorph_trans`: functoriality in `Φ`.
+* {forward}`TauCeti.conformalSymplecticNormalDiffeomorph_mk`: it sends the class of $`u` to the
+  class of $`d\Phi(u)`.
+* {forward}`TauCeti.conformalSymplecticNormalDiffeomorph_apply`,
+  {forward}`TauCeti.conformalSymplecticNormalDiffeomorph_symm_apply`: its fibre maps and their
+  inverses are the isomorphisms {name}`TauCeti.conformalSymplecticNormalEquiv` and their inverses.
+* {forward}`TauCeti.proj_conformalSymplecticNormalDiffeomorph`,
+  {forward}`TauCeti.proj_conformalSymplecticNormalDiffeomorph_symm`: it and its inverse cover the
+  identity of $`N`.
+* {forward}`TauCeti.conformalSymplecticNormalDiffeomorph_refl`,
+  {forward}`TauCeti.conformalSymplecticNormalDiffeomorph_trans`: functoriality in $`\Phi`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the conformal symplectic normal bundle and the isotropic neighbourhood
   theorem).
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Proposition 3.5, p. 35 (the conformal symplectic normal bundle
   with values in the contact line).
 -/
@@ -93,18 +100,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {D₁ : Π x : M₁, Submodule ℝ (TangentSpace I₁ x)}
   {K : Type*} [FunLike K N M] [ContinuousMapClass K N M]
 
-/-- `C^(∞ + 1)` charts on `M`, needed by the smooth vector bundle structure of a smooth
-distribution (`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`M`, needed by the smooth vector bundle structure of a smooth
+distribution ({name}`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness
+$`\infty`. -/
 local instance instIsManifoldConformalSymplecticNormalDiffeomorphSource :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on `M₁`, as for `M`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`M₁`, as for $`M`. -/
 local instance instIsManifoldConformalSymplecticNormalDiffeomorphTarget :
     IsManifold I₁ ((∞ : WithTop ℕ∞) + 1) M₁ :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on `N`, as for `M`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`N`, as for $`M`. -/
 local instance instIsManifoldConformalSymplecticNormalDiffeomorphBase :
     IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
@@ -112,8 +120,8 @@ local instance instIsManifoldConformalSymplecticNormalDiffeomorphBase :
 /-! ### The map of Levi orthogonal bundles -/
 
 variable (J) in
-/-- The restriction of the differential of `Φ` to the Levi orthogonals of the tangent images of
-`f` and of `Φ ∘ f`, read in the pullbacks of the contact structures. -/
+/-- The restriction of the differential of {lean}`Φ` to the Levi orthogonals of the tangent images
+of {lean}`f` and of $`\Phi \circ f`, read in the pullbacks of the contact structures. -/
 private def leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) {f : K} (hf : ContMDiff J I ∞ f)
@@ -131,8 +139,8 @@ private def leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
           mem_leviOrthogonalPullback_iff.1 u.property
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ N] [T2Space M] [T2Space M₁] in
-/-- Read in the tangent spaces, the map of Levi orthogonals induced by `Φ` is the differential
-of `Φ`. -/
+/-- Read in the tangent spaces, the map of Levi orthogonals induced by {lean}`Φ` is the differential
+of {lean}`Φ`. -/
 private theorem coe_leviOrthogonalPullbackMap_apply (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) {f : K} (hf : ContMDiff J I ∞ f)
@@ -142,8 +150,8 @@ private theorem coe_leviOrthogonalPullbackMap_apply (hD : IsContactDistribution 
   (rfl)
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ N] [T2Space M] [T2Space M₁] in
-/-- The map of Levi orthogonals induced by `Φ` carries the tangent images of `f` into those of
-`Φ ∘ f`. -/
+/-- The map of Levi orthogonals induced by {lean}`Φ` carries the tangent images of {lean}`f` into
+those of $`\Phi \circ f`. -/
 private theorem comap_range_le_comap_leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) {f : K} (hf : ContMDiff J I ∞ f)
@@ -162,8 +170,8 @@ private theorem comap_range_le_comap_leviOrthogonalPullbackMap (hD : IsContactDi
     a).trans
     ((congrArg _ ha).trans (coe_leviOrthogonalPullbackMap_apply hD hD₁ Φ hΦD hf y u).symm)
 
-/-- The map of Levi orthogonal bundles induced by `Φ` is `C^∞`: read in the tangent bundles, it is
-the tangent map of `Φ`. -/
+/-- The map of Levi orthogonal bundles induced by {lean}`Φ` is $`C^{\infty}`: read in the tangent
+bundles, it is the tangent map of {lean}`Φ`. -/
 private theorem contMDiff_totalSpace_leviOrthogonalPullbackMap
     (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
@@ -228,9 +236,9 @@ private theorem contMDiff_totalSpace_leviOrthogonalPullbackMap
 /-! ### The bundle isomorphism of conformal symplectic normal bundles -/
 
 variable (J) in
-/-- The isomorphism `[u] ↦ [dΦ u]` of conformal symplectic normal spaces of `f` and `Φ ∘ f` induced
-by a diffeomorphism `Φ` carrying `D` onto `D₁`: the fibre maps of
-`TauCeti.conformalSymplecticNormalDiffeomorph`. -/
+/-- The isomorphism $`[u] \mapsto [d\Phi(u)]` of conformal symplectic normal spaces of {lean}`f` and
+$`\Phi \circ f` induced by a diffeomorphism {lean}`Φ` carrying {lean}`D` onto {lean}`D₁`: the fibre
+maps of {forward}`TauCeti.conformalSymplecticNormalDiffeomorph`. -/
 private def csnEquiv (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDistribution I₁ ∞ D₁)
     (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁) (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) (f : K)
     (hf : ContMDiff J I ∞ f) (y : N) :
@@ -244,7 +252,7 @@ private def csnEquiv (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDist
     (hf.mdifferentiableAt (by simp))
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ N] [T2Space M] [T2Space M₁] in
-/-- The fibre maps send the class of `u` to the class of its image under `dΦ`. -/
+/-- The fibre maps send the class of {lean}`u` to the class of its image under $`d\Phi`. -/
 private theorem csnEquiv_mk (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) (f : K) (hf : ContMDiff J I ∞ f)
@@ -255,8 +263,8 @@ private theorem csnEquiv_mk (hD : IsContactDistribution I ∞ D)
     (coe_leviOrthogonalPullbackMap_apply hD hD₁ Φ hΦD hf y u)
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ N] [T2Space M] [T2Space M₁] in
-/-- The fibre maps are the isomorphisms `TauCeti.conformalSymplecticNormalEquiv`, for any choice of
-the hypotheses of the latter. -/
+/-- The fibre maps are the isomorphisms {name}`TauCeti.conformalSymplecticNormalEquiv`, for any
+choice of the hypotheses of the latter. -/
 private theorem csnEquiv_eq (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) (f : K) (hf : ContMDiff J I ∞ f)
@@ -335,15 +343,16 @@ private theorem contMDiff_totalSpace_csnEquiv [Nonempty N] (hD : IsContactDistri
   | H u => exact congrArg (TotalSpace.mk y) (csnEquiv_mk hD hD₁ Φ hΦD f hf y u)
 
 variable (J) in
-/-- **The conformal symplectic normal bundle under a contactomorphism.** Let `f : N → M` be a
-smooth isotropic immersion of a nonempty manifold into a smooth contact manifold `(M, D)`, and let
-`Φ : M ≃ M₁` be a smooth diffeomorphism onto a smooth contact manifold `(M₁, D₁)` whose
-differential carries `D` onto `D₁`. Then `[u] ↦ [dΦ u]` is a smooth diffeomorphism from the total
-space of the conformal symplectic normal bundle of `f` onto that of `Φ ∘ f`, covering the identity
-of `N` (`TauCeti.proj_conformalSymplecticNormalDiffeomorph`) and acting on the fibres by the
-conformally symplectic isomorphisms `TauCeti.conformalSymplecticNormalEquiv`
-(`TauCeti.conformalSymplecticNormalDiffeomorph_apply`): a smooth isomorphism of vector bundles
-over `N`. -/
+/-- *The conformal symplectic normal bundle under a contactomorphism.* Let $`f : N \to M` be a
+smooth isotropic immersion of a nonempty manifold into a smooth contact manifold $`(M, D)`, and let
+$`\Phi : M \simeq M_1` be a smooth diffeomorphism onto a smooth contact manifold $`(M_1, D_1)` whose
+differential carries {lean}`D` onto {lean}`D₁`. Then $`[u] \mapsto [d\Phi(u)]` is a smooth
+diffeomorphism from the total space of the conformal symplectic normal bundle of {lean}`f` onto that
+of $`\Phi \circ f`, covering the identity of {lean}`N`
+({forward}`TauCeti.proj_conformalSymplecticNormalDiffeomorph`) and acting on the fibres by the
+conformally symplectic isomorphisms {name}`TauCeti.conformalSymplecticNormalEquiv`
+({forward}`TauCeti.conformalSymplecticNormalDiffeomorph_apply`): a smooth isomorphism of vector
+bundles over {lean}`N`. -/
 def conformalSymplecticNormalDiffeomorph [Nonempty N] (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁)
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) {f : K} (hf : ContMDiff J I ∞ f)
@@ -398,7 +407,7 @@ variable [Nonempty N] (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDis
   (Φ : M ≃ₘ^∞⟮I, I₁⟯ M₁) (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I I₁ Φ x v ∈ D₁ (Φ x)) {f : K}
   (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f) (hinj : ∀ y, Injective (mfderiv J I f y))
 
-/-- The bundle isomorphism induced by `Φ` acts on each fibre by `csnEquiv`. -/
+/-- The bundle isomorphism induced by {lean}`Φ` acts on each fibre by {name}`csnEquiv`. -/
 private theorem conformalSymplecticNormalDiffeomorph_eq
     (p : TotalSpace (Fin (finrank ℝ E - 2 * finrank ℝ E' - 1) → ℝ)
       (fun y ↦ ConformalSymplecticNormal J D f y)) :
@@ -430,8 +439,8 @@ private theorem conformalSymplecticNormalDiffeomorph_eq
   let := P₁.toVectorBundle
   exact bundleDiffeomorph_apply _ _ p
 
-/-- The bundle isomorphism of conformal symplectic normal bundles induced by `Φ` covers the
-identity of `N`. -/
+/-- The bundle isomorphism of conformal symplectic normal bundles induced by {lean}`Φ` covers the
+identity of {lean}`N`. -/
 @[simp]
 theorem proj_conformalSymplecticNormalDiffeomorph
     (p : TotalSpace (Fin (finrank ℝ E - 2 * finrank ℝ E' - 1) → ℝ)
@@ -449,8 +458,8 @@ theorem proj_conformalSymplecticNormalDiffeomorph
     (conformalSymplecticNormalDiffeomorph J hD hD₁ Φ hΦD hf hfD hinj p).proj = p.proj :=
   congrArg TotalSpace.proj (conformalSymplecticNormalDiffeomorph_eq hD hD₁ Φ hΦD hf hfD hinj p)
 
-/-- The inverse of the bundle isomorphism of conformal symplectic normal bundles induced by `Φ`
-covers the identity of `N`. -/
+/-- The inverse of the bundle isomorphism of conformal symplectic normal bundles induced by
+{lean}`Φ` covers the identity of {lean}`N`. -/
 @[simp]
 theorem proj_conformalSymplecticNormalDiffeomorph_symm
     (q : TotalSpace (Fin (finrank ℝ E₁ - 2 * finrank ℝ E' - 1) → ℝ)
@@ -480,8 +489,8 @@ theorem proj_conformalSymplecticNormalDiffeomorph_symm
   let := P₁.toVectorBundle
   exact congrArg TotalSpace.proj (bundleDiffeomorph_symm_apply _ _ q)
 
-/-- The bundle isomorphism of conformal symplectic normal bundles induced by `Φ` sends the class
-of `u` over `y` to the class of `dΦ u`. -/
+/-- The bundle isomorphism of conformal symplectic normal bundles induced by {lean}`Φ` sends the
+class of {lean}`u` over {lean}`y` to the class of $`d\Phi(u)`. -/
 theorem conformalSymplecticNormalDiffeomorph_mk (y : N)
     (u : ((LinearMap.range (mfderiv J I f y).toLinearMap).comap (D (f y)).subtype).orthogonalBilin
       (distributionLeviForm D (f y)))
@@ -508,8 +517,9 @@ theorem conformalSymplecticNormalDiffeomorph_mk (y : N)
   (conformalSymplecticNormalDiffeomorph_eq hD hD₁ Φ hΦD hf hfD hinj _).trans
     (congrArg (TotalSpace.mk y) (conformalSymplecticNormalEquiv_mk _ _ _ _ _ _ _ _ _ _ hu))
 
-/-- The fibre maps of the bundle isomorphism induced by `Φ` are the conformally symplectic
-isomorphisms `TauCeti.conformalSymplecticNormalEquiv` of conformal symplectic normal spaces. -/
+/-- The fibre maps of the bundle isomorphism induced by {lean}`Φ` are the conformally symplectic
+isomorphisms {name}`TauCeti.conformalSymplecticNormalEquiv` of conformal symplectic normal spaces.
+-/
 theorem conformalSymplecticNormalDiffeomorph_apply (y : N) (a : ConformalSymplecticNormal J D f y)
     {k k₁ : ℕ} (hDk : IsContMDiffDistribution I 1 k D) (hD₁k : IsContMDiffDistribution I₁ 1 k₁ D₁)
     {n : ℕ∞ω} (hΦ : ContMDiffAt I I₁ n Φ (f y)) (hn : 2 ≤ n)
@@ -536,8 +546,8 @@ theorem conformalSymplecticNormalDiffeomorph_apply (y : N) (a : ConformalSymplec
     congrArg (TotalSpace.mk y) <| LinearEquiv.congr_fun
       (csnEquiv_eq hD hD₁ Φ hΦD f hf y hDk hD₁k hΦ hn hΦx hΦD₁ hΦD' hfy) a
 
-/-- The inverse of the bundle isomorphism induced by `Φ` acts on the fibres by the inverses of the
-isomorphisms `TauCeti.conformalSymplecticNormalEquiv`. -/
+/-- The inverse of the bundle isomorphism induced by {lean}`Φ` acts on the fibres by the inverses of
+the isomorphisms {name}`TauCeti.conformalSymplecticNormalEquiv`. -/
 theorem conformalSymplecticNormalDiffeomorph_symm_apply (y : N)
     (b : ConformalSymplecticNormal J D₁
       (⟨Φ ∘ f, Φ.continuous.comp (map_continuous f)⟩ : C(N, M₁)) y)
@@ -579,7 +589,8 @@ theorem conformalSymplecticNormalDiffeomorph_symm_apply (y : N)
 
 end conformalSymplecticNormalDiffeomorph
 
-/-- The identity of `M` induces the identity of the conformal symplectic normal bundle of `f`. -/
+/-- The identity of {lean}`M` induces the identity of the conformal symplectic normal bundle of
+{lean}`f`. -/
 @[simp]
 theorem conformalSymplecticNormalDiffeomorph_refl [Nonempty N] (hD : IsContactDistribution I ∞ D)
     (h : ∀ x v, v ∈ D x ↔
@@ -613,7 +624,7 @@ variable [Nonempty N] {E₂ H₂ M₂ : Type*} [NormedAddCommGroup E₂] [Normed
   [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂] [T2Space M₂]
   {D₂ : Π x : M₂, Submodule ℝ (TangentSpace I₂ x)}
 
-/-- **Functoriality.** The bundle isomorphism of conformal symplectic normal bundles induced by a
+/-- *Functoriality.* The bundle isomorphism of conformal symplectic normal bundles induced by a
 composite of contactomorphisms is the composite of the induced bundle isomorphisms. -/
 theorem conformalSymplecticNormalDiffeomorph_trans (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (hD₂ : IsContactDistribution I₂ ∞ D₂)

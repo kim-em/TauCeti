@@ -8,51 +8,59 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Congr
 public import TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Basic
 public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting relative diffeomorphism groups
 
-A diffeomorphism `e : M ≃ₘ^n⟮I, J⟯ N` identifies the relative diffeomorphism group fixing a
-subset `s : Set M` pointwise with the relative diffeomorphism group fixing any named target
-subset `t : Set N` known to be `e '' s`. This file records that restriction of
-`Diffeomorph.diffCongr` to pointwise fixing subgroups.
+A diffeomorphism $`e : M \simeq_{m}^{n}\langle I, J\rangle N` identifies the relative
+diffeomorphism group fixing a subset $`s \subseteq M` pointwise with the relative diffeomorphism
+group fixing any named target subset $`t \subseteq N` known to be $`e '' s`. This file
+records that restriction of {name}`Diffeomorph.diffCongr` to pointwise fixing subgroups.
 
-For compact manifolds with locally compact model spaces, this identification is a homeomorphic
-group isomorphism in the weak Whitney topology. This makes relative groups such as `Diff(M, ∂M)`
-independent of the chosen diffeomorphic model as spaces as well as abstract groups.
+For compact manifolds with locally compact model spaces, this identification is a homeomorphic group
+isomorphism in the weak Whitney topology. This makes relative groups such as
+$`\operatorname{Diff}(M, \partial M)` independent of the chosen diffeomorphic model as spaces as
+well as abstract groups.
 
 The main subgroup-map statement and relative equivalence are the diffeomorphism-specialized
 analogues of Mathlib's pointwise-fixer conjugation API
-`Set.conj_mem_fixingSubgroup`, `fixingSubgroup_map_conj_eq`, and
-`fixingSubgroupEquivFixingSubgroup` from
-`Mathlib/GroupTheory/GroupAction/SubMulAction/OfFixingSubgroup.lean`, using
-`Diffeomorph.diffCongr` for conjugation by a diffeomorphism.
+{name (scope := "Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup")}`Set.conj_mem_fixingSubgroup`,
+{name (scope := "Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup")}`SubMulAction.fixingSubgroup_map_conj_eq`,
+and
+{name (scope := "Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup")}`SubMulAction.fixingSubgroupEquivFixingSubgroup`
+from {module}`Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup`, using
+{name}`Diffeomorph.diffCongr` for conjugation by a diffeomorphism.
 
 ## Main definitions
 
-* `Diffeomorph.relativeDiffCongrOfImageEq e hst`: the group isomorphism
-  `Diff(M, s) ≃* Diff(N, t)` induced by conjugation with `e`, when `hst : e '' s = t`.
-* `Diffeomorph.relativeDiffCongr e s`: the specialization
-  `Diff(M, s) ≃* Diff(N, e '' s)` induced by conjugation with `e`.
-* `Diffeomorph.relativeDiffCongrContinuousMulEquivOfImageEq e hst` and
-  `Diffeomorph.relativeDiffCongrContinuousMulEquiv e s`: the corresponding homeomorphic group
-  isomorphisms for the weak Whitney topologies.
+* {forward}`Diffeomorph.relativeDiffCongrOfImageEq` applied to $`e` and $`hst`: the group
+  isomorphism $`\operatorname{Diff}(M, s) \simeq_{*} \operatorname{Diff}(N, t)` induced by
+  conjugation with $`e`, when $`hst : e '' s = t`.
+* {forward}`Diffeomorph.relativeDiffCongr` applied to $`e` and $`s`: the specialization
+  $`\operatorname{Diff}(M, s) \simeq_{*} \operatorname{Diff}(N, e '' s)` induced by conjugation with
+  $`e`.
+* {forward}`Diffeomorph.relativeDiffCongrContinuousMulEquivOfImageEq` applied to $`e` and
+  $`hst`, and {forward}`Diffeomorph.relativeDiffCongrContinuousMulEquiv` applied to $`e` and
+  $`s`: the corresponding homeomorphic group isomorphisms for the weak Whitney topologies.
 
 ## Main results
 
-* `Diffeomorph.map_fixingSubgroup_diffCongr_of_image_eq`: conjugation maps the pointwise
-  fixer of `s` onto the pointwise fixer of `t`, when `e '' s = t`.
-* `Diffeomorph.map_fixingSubgroup_diffCongr`: conjugation maps the pointwise fixer of
-  `s` onto the pointwise fixer of `e '' s`.
-* `Diffeomorph.diffCongr_mem_fixingSubgroup_image`: conjugating a diffeomorphism fixing
-  `s` gives one fixing `e '' s`.
-* `Diffeomorph.relativeDiffCongr_apply`: the underlying diffeomorphism is
-  `Diffeomorph.diffCongr e`.
-* `Diffeomorph.relativeDiffCongr_apply_apply`: pointwise,
-  `relativeDiffCongr e s φ y = e (φ (e.symm y))`.
-* `Diffeomorph.infinite_fixingSubgroup_empty`: a manifold diffeomorphic to an infinite additive
-  group with `C^n` translations has infinitely many diffeomorphisms fixing the empty set, namely
-  the translations transported along the diffeomorphism.
+* {forward}`Diffeomorph.map_fixingSubgroup_diffCongr_of_image_eq`: conjugation maps the pointwise
+  fixer of $`s` onto the pointwise fixer of $`t`, when $`e '' s = t`.
+* {forward}`Diffeomorph.map_fixingSubgroup_diffCongr`: conjugation maps the pointwise fixer of
+  $`s` onto the pointwise fixer of $`e '' s`.
+* {forward}`Diffeomorph.diffCongr_mem_fixingSubgroup_image`: conjugating a diffeomorphism fixing
+  $`s` gives one fixing $`e '' s`.
+* {forward}`Diffeomorph.relativeDiffCongr_apply`: the underlying diffeomorphism is
+  {name}`Diffeomorph.diffCongr` applied to $`e`.
+* {forward}`Diffeomorph.relativeDiffCongr_apply_apply`: pointwise,
+  $`\operatorname{relativeDiffCongr}(e, s, \varphi, y) = e(\varphi(e^{-1}(y)))`.
+* {forward}`Diffeomorph.infinite_fixingSubgroup_empty`: a manifold diffeomorphic to an infinite
+  additive group with $`C^n` translations has infinitely many diffeomorphisms fixing the empty set,
+  namely the translations transported along the diffeomorphism.
 -/
 
 public section
@@ -70,8 +78,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Diffeomorph
 
-/-- Conjugation by `e` maps the subgroup fixing `s` pointwise onto the subgroup fixing `e '' s`
-pointwise. -/
+/-- Conjugation by {lean}`e` maps the subgroup fixing {lean}`s` pointwise onto the subgroup fixing
+$`e '' s` pointwise. -/
 theorem map_fixingSubgroup_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M) :
     (fixingSubgroup (I := I) (n := n) s).map (diffCongr e).toMonoidHom =
       fixingSubgroup (I := J) (n := n) (e '' s) := by
@@ -95,24 +103,24 @@ theorem map_fixingSubgroup_diffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M) :
         _ = x := by simpa using congrArg e.symm hfix
     · simp
 
-/-- Conjugation by `e` maps the subgroup fixing `s` pointwise onto the subgroup fixing a named
-target `t` pointwise, when `t` is the image of `s`. -/
+/-- Conjugation by {lean}`e` maps the subgroup fixing {lean}`s` pointwise onto the subgroup fixing a
+named target {lean}`t` pointwise, when {lean}`t` is the image of {lean}`s`. -/
 theorem map_fixingSubgroup_diffCongr_of_image_eq (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M} {t : Set N}
     (hst : e '' s = t) : (fixingSubgroup (I := I) (n := n) s).map (diffCongr e).toMonoidHom =
       fixingSubgroup (I := J) (n := n) t := by
   rw [← hst]
   exact map_fixingSubgroup_diffCongr e s
 
-/-- Conjugating by `e` sends diffeomorphisms fixing `s` pointwise to diffeomorphisms fixing
-`e '' s` pointwise. -/
+/-- Conjugating by {lean}`e` sends diffeomorphisms fixing {lean}`s` pointwise to diffeomorphisms
+fixing $`e '' s` pointwise. -/
 theorem diffCongr_mem_fixingSubgroup_image (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M}
     {φ : M ≃ₘ^n⟮I, I⟯ M} (hφ : φ ∈ fixingSubgroup (I := I) (n := n) s) :
     diffCongr e φ ∈ fixingSubgroup (I := J) (n := n) (e '' s) := by
   rw [← map_fixingSubgroup_diffCongr e s]
   exact ⟨φ, hφ, rfl⟩
 
-/-- Conjugating by `e.symm` sends diffeomorphisms fixing `e '' s` pointwise back to
-diffeomorphisms fixing `s` pointwise. -/
+/-- Conjugating by {lean}`e.symm` sends diffeomorphisms fixing $`e '' s` pointwise back to
+diffeomorphisms fixing {lean}`s` pointwise. -/
 theorem diffCongr_symm_mem_fixingSubgroup (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M}
     {ψ : N ≃ₘ^n⟮J, J⟯ N} (hψ : ψ ∈ fixingSubgroup (I := J) (n := n) (e '' s)) :
     diffCongr e.symm ψ ∈ fixingSubgroup (I := I) (n := n) s := by
@@ -122,24 +130,24 @@ theorem diffCongr_symm_mem_fixingSubgroup (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set 
   rcases hmap with ⟨φ, hφ, rfl⟩
   simpa [diffCongr_symm] using hφ
 
-/-- Conjugation by a diffeomorphism identifies the relative diffeomorphism group fixing `s`
-pointwise with the relative diffeomorphism group fixing a named target `t` pointwise, when `t` is
-the image of `s`. -/
+/-- Conjugation by a diffeomorphism identifies the relative diffeomorphism group fixing {lean}`s`
+pointwise with the relative diffeomorphism group fixing a named target {lean}`t` pointwise, when
+{lean}`t` is the image of {lean}`s`. -/
 def relativeDiffCongrOfImageEq (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M} {t : Set N} (hst : e '' s = t) :
     fixingSubgroup (I := I) (n := n) s ≃*
       fixingSubgroup (I := J) (n := n) t :=
   ((diffCongr e).subgroupMap (fixingSubgroup (I := I) (n := n) s)).trans
     (MulEquiv.subgroupCongr (map_fixingSubgroup_diffCongr_of_image_eq e hst))
 
-/-- Conjugation by a diffeomorphism identifies the relative diffeomorphism group fixing `s`
-pointwise with the relative diffeomorphism group fixing the image subset `e '' s` pointwise. -/
+/-- Conjugation by a diffeomorphism identifies the relative diffeomorphism group fixing {lean}`s`
+pointwise with the relative diffeomorphism group fixing the image subset $`e '' s` pointwise. -/
 def relativeDiffCongr (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M) :
     fixingSubgroup (I := I) (n := n) s ≃*
       fixingSubgroup (I := J) (n := n) (e '' s) :=
   relativeDiffCongrOfImageEq e (s := s) rfl
 
-/-- Applying `relativeDiffCongrOfImageEq` and then forgetting the subgroup is
-`Diffeomorph.diffCongr`. -/
+/-- Applying {name}`relativeDiffCongrOfImageEq` and then forgetting the subgroup is
+{name}`Diffeomorph.diffCongr`. -/
 @[simp]
 theorem relativeDiffCongrOfImageEq_apply (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M} {t : Set N}
     (hst : e '' s = t) (φ : fixingSubgroup (I := I) (n := n) s) :
@@ -147,7 +155,8 @@ theorem relativeDiffCongrOfImageEq_apply (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M
   ext y
   rfl
 
-/-- Applying `relativeDiffCongr` and then forgetting the subgroup is `Diffeomorph.diffCongr`. -/
+/-- Applying {name}`relativeDiffCongr` and then forgetting the subgroup is
+{name}`Diffeomorph.diffCongr`. -/
 @[simp]
 theorem relativeDiffCongr_apply (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M)
     (φ : fixingSubgroup (I := I) (n := n) s) :
@@ -172,8 +181,8 @@ theorem relativeDiffCongr_apply_apply (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M)
   rw [relativeDiffCongr_apply]
   exact diffCongr_apply_apply e φ y
 
-/-- Applying the inverse of `relativeDiffCongrOfImageEq` and then forgetting the subgroup is
-conjugation by `e.symm`. -/
+/-- Applying the inverse of {name}`relativeDiffCongrOfImageEq` and then forgetting the subgroup is
+conjugation by {lean}`e.symm`. -/
 @[simp]
 theorem relativeDiffCongrOfImageEq_symm_apply (e : M ≃ₘ^n⟮I, J⟯ N) {s : Set M} {t : Set N}
     (hst : e '' s = t) (ψ : fixingSubgroup (I := J) (n := n) t) :
@@ -182,8 +191,8 @@ theorem relativeDiffCongrOfImageEq_symm_apply (e : M ≃ₘ^n⟮I, J⟯ N) {s : 
   rw [MulEquiv.apply_symm_apply] at h
   rw [h, ← diffCongr_symm, MulEquiv.symm_apply_apply]
 
-/-- Applying the inverse of `relativeDiffCongr` and then forgetting the subgroup is conjugation by
-`e.symm`. -/
+/-- Applying the inverse of {name}`relativeDiffCongr` and then forgetting the subgroup is
+conjugation by {lean}`e.symm`. -/
 @[simp]
 theorem relativeDiffCongr_symm_apply (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M)
     (ψ : fixingSubgroup (I := J) (n := n) (e '' s)) :
@@ -208,9 +217,9 @@ theorem relativeDiffCongr_symm_apply_apply (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set
   rw [relativeDiffCongr_symm_apply]
   exact diffCongr_apply_apply e.symm ψ x
 
-/-- A manifold diffeomorphic to an infinite additive group `G` whose translations are `C^n`, such
-as a complex torus, has infinitely many diffeomorphisms fixing the empty set: the translations of
-`G`, transported along `e`. -/
+/-- A manifold diffeomorphic to an infinite additive group {lean}`G` whose translations are $`C^n`,
+such as a complex torus, has infinitely many diffeomorphisms fixing the empty set: the translations
+of {lean}`G`, transported along {lean}`e`. -/
 theorem infinite_fixingSubgroup_empty {G : Type*} [AddGroup G] [TopologicalSpace G]
     [ChartedSpace H' G] [ContMDiffConstVAdd J n G G] [Infinite G] (e : M ≃ₘ^n⟮I, J⟯ G) :
     Infinite (fixingSubgroup (I := I) (n := n) (∅ : Set M)) := by
@@ -226,8 +235,9 @@ open scoped TauCeti.DiffeomorphWeakWhitney
 variable [CompactSpace M] [CompactSpace N] [LocallyCompactSpace E] [LocallyCompactSpace E']
   [IsManifold I n M] [IsManifold J n N]
 
-/-- Conjugation gives a homeomorphic group isomorphism between the weak-Whitney spaces fixing `s`
-and `t` pointwise when the conjugating diffeomorphism carries `s` onto `t`. -/
+/-- Conjugation gives a homeomorphic group isomorphism between the weak-Whitney spaces fixing
+{lean}`s` and {lean}`t` pointwise when the conjugating diffeomorphism carries {lean}`s` onto
+{lean}`t`. -/
 def relativeDiffCongrContinuousMulEquivOfImageEq (e : M ≃ₘ^n⟮I, J⟯ N)
     {s : Set M} {t : Set N} (hst : e '' s = t) :
     fixingSubgroup (I := I) (n := n) s ≃ₜ* fixingSubgroup (I := J) (n := n) t where
@@ -239,8 +249,8 @@ def relativeDiffCongrContinuousMulEquivOfImageEq (e : M ≃ₘ^n⟮I, J⟯ N)
     exact ((continuous_diffCongr e.symm).comp continuous_subtypeVal).congr fun ψ ↦
       (relativeDiffCongrOfImageEq_symm_apply e hst ψ).symm
 
-/-- Conjugation gives a homeomorphic group isomorphism between the weak-Whitney spaces fixing `s`
-and its image pointwise. -/
+/-- Conjugation gives a homeomorphic group isomorphism between the weak-Whitney spaces fixing
+{lean}`s` and its image pointwise. -/
 def relativeDiffCongrContinuousMulEquiv (e : M ≃ₘ^n⟮I, J⟯ N) (s : Set M) :
     fixingSubgroup (I := I) (n := n) s ≃ₜ*
       fixingSubgroup (I := J) (n := n) (e '' s) :=

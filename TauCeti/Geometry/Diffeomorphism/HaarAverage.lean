@@ -9,44 +9,51 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Geometry.Diffeomorphism.PushforwardOperator
 public import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averages of operators over a group of diffeomorphisms
 
-Let `ρ : G →* (M ≃ₘ M)` be an action of a group `G` on a manifold `M` by diffeomorphisms, and let
-`ν` be a measure on `G`, such as a Haar measure. The **Haar average** of an operator `P` on the
-complex-valued `C^n` functions on `M` is the operator
+Let $`\rho`, a monoid homomorphism from $`G` to the group of diffeomorphisms of $`M`, be an action
+of a group $`G` on a manifold $`M` by diffeomorphisms, and let $`\nu` be a measure on $`G`, such as
+a Haar measure. The *Haar average* of an operator $`P` on the complex-valued $`C^n` functions on
+$`M` is the operator
 
-`avg(P) u (x) = ∫ ((ρ g)_* P) u (x) dν(g)`,
+$`\operatorname{avg}(P) u (x) = \int ((\rho g)_* P) u (x) \, d\nu(g)`,
 
-where `(ρ g)_* P : u ↦ P (u ∘ ρ g) ∘ (ρ g)⁻¹` is the pushforward
-(`Diffeomorph.pushforwardOperator`). It is the analogue for infinite groups of the finite average
-`|G|⁻¹ ∑_g (ρ g)_* P` of `TauCeti.Geometry.Diffeomorphism.PushforwardOperator`. This file proves
-its basic properties:
+where $`(\rho g)_* P : u \mapsto P (u \circ \rho g) \circ (\rho g)^{-1}` is the pushforward
+({name}`Diffeomorph.pushforwardOperator`). It is the analogue for infinite groups of the finite
+average $`|G|^{-1} \sum_g (\rho g)_* P` of
+{module}`TauCeti.Geometry.Diffeomorphism.PushforwardOperator`. This file proves its basic
+properties:
 
-* `TauCeti.pushforwardOperator_eq_of_forall_apply_eq_integral`: for a left-invariant measure `ν`,
-  the Haar average of any operator commutes with the action, `(ρ h)_* avg(P) = avg(P)`.
-* `TauCeti.integral_pushforwardOperator_apply_of_forall_eq`: for a probability measure `ν`, the
-  Haar average of an invariant operator is the operator itself; in particular, for the trivial
-  action, averaging does nothing.
-* `TauCeti.integral_pushforwardOperator_apply_eq_integral`: on a compact manifold `M` with a finite
-  measure `μ` preserved by the action of a compact space `G`, the Haar average of the integral
-  operator with a continuous kernel `K` is the integral operator with the averaged kernel
-  `K_ν(x, y) = ∫ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) dν(g)`; its integrand is integrable
-  (`TauCeti.integrable_pushforwardOperator_apply`). Each `(ρ g)_* P` is the integral operator
-  with kernel `K((ρ g)⁻¹ x, (ρ g)⁻¹ y)`
-  (`Diffeomorph.pushforwardOperator_apply_eq_integral_of_measurePreserving`).
-* `TauCeti.contMDiff_integral_symm_symm`: if `G` is a compact manifold whose inverse action
-  `(g, x) ↦ (ρ g)⁻¹ x` is `C^m`, the averaged kernel of a `C^m` kernel is `C^m`.
+* {forward}`TauCeti.pushforwardOperator_eq_of_forall_apply_eq_integral`: for a left-invariant
+  measure $`\nu`, the Haar average of any operator commutes with the action,
+  $`(\rho h)_* \operatorname{avg}(P) = \operatorname{avg}(P)`.
+* {forward}`TauCeti.integral_pushforwardOperator_apply_of_forall_eq`: for a probability measure
+  $`\nu`, the Haar average of an invariant operator is the operator itself; in particular, for the
+  trivial action, averaging does nothing.
+* {forward}`TauCeti.integral_pushforwardOperator_apply_eq_integral`: on a compact manifold $`M` with
+  a finite measure $`\mu` preserved by the action of a compact space $`G`, the Haar average of the
+  integral operator with a continuous kernel $`K` is the integral operator with the averaged kernel
+  $`K_\nu(x, y) = \int K((\rho g)^{-1} x, (\rho g)^{-1} y) \, d\nu(g)`; its integrand is integrable
+  ({forward}`TauCeti.integrable_pushforwardOperator_apply`). Each $`(\rho g)_* P` is the integral
+  operator with kernel $`K((\rho g)^{-1} x, (\rho g)^{-1} y)`
+  ({forward}`Diffeomorph.pushforwardOperator_apply_eq_integral_of_measurePreserving`).
+* {forward}`TauCeti.contMDiff_integral_symm_symm`: if $`G` is a compact manifold whose inverse
+  action $`(g, x) \mapsto (\rho g)^{-1} x` is $`C^m`, the averaged kernel of a $`C^m` kernel is
+  $`C^m`.
 
-The invariance is the left invariance of `ν`, through `(ρ h)_* (ρ g)_* = (ρ (h g))_*`. The kernel
-formula changes variables along the measure-preserving `ρ g` and applies Fubini's theorem on the
-compact space `G × M`; the smoothness of the averaged kernel is differentiation under the integral
-over the compact parameter manifold `G` (`ContMDiff.parametric_integral`).
+The invariance is the left invariance of $`\nu`, through $`(\rho h)_* (\rho g)_* = (\rho (h g))_*`.
+The kernel formula changes variables along the measure-preserving $`\rho g` and applies Fubini's
+theorem on the compact space $`G \times M`; the smoothness of the averaged kernel is differentiation
+under the integral over the compact parameter manifold $`G` ({name}`ContMDiff.parametric_integral`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging operators over a compact group).
 -/
 
@@ -65,9 +72,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [Group G] [MeasurableSpace G] {ν : Measure G} {ρ : G →* (M ≃ₘ^n⟮I, I⟯ M)}
   {P Q : Module.End ℂ C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
 
-/-- **The Haar average is invariant.** If `ν` is left-invariant and `Q` is the Haar average of
-`P`, that is `Q u (x) = ∫ ((ρ g)_* P) u (x) dν(g)` for all `u` and `x`, then `Q` commutes with the
-action: `(ρ h)_* Q = Q` for every `h ∈ G`. -/
+/-- *The Haar average is invariant.* If {lean}`ν` is left-invariant and {lean}`Q` is the Haar
+average of {lean}`P`, that is $`Q u (x) = \int ((\rho g)_* P) u (x) \, d\nu(g)` for all $`u` and
+$`x`, then {lean}`Q` commutes with the action: $`(\rho h)_* Q = Q` for every $`h \in G`. -/
 theorem pushforwardOperator_eq_of_forall_apply_eq_integral [MeasurableMul G]
     [ν.IsMulLeftInvariant]
     (hQ : ∀ u x, Q u x = ∫ g, (ρ g).pushforwardOperator P u x ∂ν) (h : G) :
@@ -83,9 +90,9 @@ theorem pushforwardOperator_eq_of_forall_apply_eq_integral [MeasurableMul G]
     simpa using DFunLike.congr_fun (map_mul (pushforwardOperatorHom I M n) (ρ h) (ρ g)) P
   rw [map_mul, hmul, pushforwardOperator_apply_apply (ρ h)]
 
-/-- **Averaging fixes invariant operators.** For a probability measure `ν`, the Haar average
-`u ↦ ∫ ((ρ g)_* P) u dν(g)` of an operator `P` with `(ρ g)_* P = P` for every `g` is `P`. In
-particular averaging over the trivial action does nothing. -/
+/-- *Averaging fixes invariant operators.* For a probability measure {lean}`ν`, the Haar average
+$`u \mapsto \int ((\rho g)_* P) u \, d\nu(g)` of an operator {lean}`P` with $`(\rho g)_* P = P` for
+every $`g` is {lean}`P`. In particular averaging over the trivial action does nothing. -/
 theorem integral_pushforwardOperator_apply_of_forall_eq [IsProbabilityMeasure ν]
     (hP : ∀ g, (ρ g).pushforwardOperator P = P) (u : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M) :
     ∫ g, (ρ g).pushforwardOperator P u x ∂ν = P u x := by
@@ -97,9 +104,10 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace G] [CompactSpace G] [OpensMeasurableSpace G]
   (ν) [IsFiniteMeasure ν] {K : M × M → ℂ}
 
-/-- **The averaged kernel is smooth.** If `K` is a `C^m` function on `M × M` and the inverse
-action `(g, x) ↦ (ρ g)⁻¹ x` of a compact manifold `G` on `M` is `C^m`, then the average
-`(x, y) ↦ ∫ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) dν(g)` is `C^m`, for every finite measure `ν` on `G`. -/
+/-- *The averaged kernel is smooth.* If {lean}`K` is a $`C^m` function on $`M \times M` and the
+inverse action $`(g, x) \mapsto (\rho g)^{-1} x` of a compact manifold {lean}`G` on {lean}`M` is
+$`C^m`, then the average $`(x, y) \mapsto \int K((\rho g)^{-1} x, (\rho g)^{-1} y) \, d\nu(g)` is
+$`C^m`, for every finite measure {lean}`ν` on {lean}`G`. -/
 theorem contMDiff_integral_symm_symm {m : ℕ∞} [IsManifold I m M] [ChartedSpace H' G]
     [IsManifold J m G] [T2Space G] (hK : ContMDiff (I.prod I) 𝓘(ℝ, ℂ) m K)
     (hρ : ContMDiff (J.prod I) I m fun p : G × M ↦ (ρ p.1).symm p.2) :
@@ -112,9 +120,9 @@ theorem contMDiff_integral_symm_symm {m : ℕ∞} [IsManifold I m M] [ChartedSpa
 
 variable [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
 
-/-- **The kernel of a pushforward.** If the diffeomorphism `Φ` preserves `μ`, the pushforward
-`Φ_* P` of the integral operator `P u (x) = ∫ K(x, y) u(y) dμ(y)` is the integral operator with
-kernel `K(Φ⁻¹ x, Φ⁻¹ y)`. -/
+/-- *The kernel of a pushforward.* If the diffeomorphism {lean}`Φ` preserves {lean}`μ`, the
+pushforward $`\Phi_* P` of the integral operator $`P u (x) = \int K(x, y) u(y) \, d\mu(y)` is the
+integral operator with kernel $`K(\Phi^{-1} x, \Phi^{-1} y)`. -/
 theorem _root_.Diffeomorph.pushforwardOperator_apply_eq_integral_of_measurePreserving
     (Φ : M ≃ₘ^n⟮I, I⟯ M) (hΦ : MeasurePreserving Φ μ μ)
     (hP : ∀ u x, P u x = ∫ y, K (x, y) * u y ∂μ) (u : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M) :
@@ -123,8 +131,8 @@ theorem _root_.Diffeomorph.pushforwardOperator_apply_eq_integral_of_measurePrese
   simpa using hΦ.integral_comp Φ.toHomeomorph.measurableEmbedding
     fun y ↦ K (Φ.symm x, Φ.symm y) * u y
 
-/-- The integrand `(g, y) ↦ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) u(y)` of the Haar average of an integral
-operator is continuous on the compact space `G × M`, hence integrable. -/
+/-- The integrand $`(g, y) \mapsto K((\rho g)^{-1} x, (\rho g)^{-1} y) u(y)` of the Haar average of
+an integral operator is continuous on the compact space $`G \times M`, hence integrable. -/
 private theorem integrable_kernel_symm_symm_mul [CompactSpace M] [SecondCountableTopology M]
     [IsFiniteMeasure μ] (hK : Continuous K) (hρ : Continuous fun p : G × M ↦ (ρ p.1).symm p.2)
     (u : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M) :
@@ -133,10 +141,10 @@ private theorem integrable_kernel_symm_symm_mul [CompactSpace M] [SecondCountabl
     (u.contMDiff.continuous.comp continuous_snd)).integrable_of_hasCompactSupport
       (.of_compactSpace _)
 
-/-- **The Haar average of an integral operator is well defined.** Under the hypotheses of
-`TauCeti.integral_pushforwardOperator_apply_eq_integral`, the integrand
-`g ↦ ((ρ g)_* P) u (x)` of the Haar average of the integral operator `P` with a continuous kernel
-is integrable for the finite measure `ν`. -/
+/-- *The Haar average of an integral operator is well defined.* Under the hypotheses of
+{forward}`TauCeti.integral_pushforwardOperator_apply_eq_integral`, the integrand
+$`g \mapsto ((\rho g)_* P) u (x)` of the Haar average of the integral operator {lean}`P` with a
+continuous kernel is integrable for the finite measure {lean}`ν`. -/
 theorem integrable_pushforwardOperator_apply [CompactSpace M] [SecondCountableTopology M]
     [IsFiniteMeasure μ] (hμρ : ∀ g, MeasurePreserving (ρ g) μ μ) (hK : Continuous K)
     (hρ : Continuous fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -146,13 +154,15 @@ theorem integrable_pushforwardOperator_apply [CompactSpace M] [SecondCountableTo
     (.of_forall fun g ↦
       ((ρ g).pushforwardOperator_apply_eq_integral_of_measurePreserving (hμρ g) hP u x).symm)
 
-/-- **The kernel of the Haar average.** Let `P u (x) = ∫ K(x, y) u(y) dμ(y)` be an integral
-operator with a continuous kernel on a compact second-countable manifold `M` with a finite measure
-`μ`. Let a compact space `G` act on `M` by diffeomorphisms `ρ g` preserving `μ`, with continuous
-inverse action `(g, x) ↦ (ρ g)⁻¹ x` on `G × M`, and let `ν` be a finite measure on `G`. Then the
-Haar average of `P` is the integral operator with the averaged kernel:
+/-- *The kernel of the Haar average.* Let $`P u (x) = \int K(x, y) u(y) \, d\mu(y)` be an integral
+operator with a continuous kernel on a compact second-countable manifold {lean}`M` with a finite
+measure {lean}`μ`. Let a compact space {lean}`G` act on {lean}`M` by diffeomorphisms $`\rho g`
+preserving {lean}`μ`, with continuous inverse action $`(g, x) \mapsto (\rho g)^{-1} x` on
+$`G \times M`, and let {lean}`ν` be a finite measure on {lean}`G`. Then the Haar average of
+{lean}`P` is the integral operator with the averaged kernel:
 
-`∫ ((ρ g)_* P) u (x) dν(g) = ∫ (∫ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) dν(g)) u(y) dμ(y)`. -/
+$`\int ((\rho g)_* P) u (x) \, d\nu(g) = \int \left(\int K((\rho g)^{-1} x, (\rho g)^{-1} y) \, d\nu(g)\right) u(y) \, d\mu(y)`.
+-/
 theorem integral_pushforwardOperator_apply_eq_integral [CompactSpace M]
     [SecondCountableTopology M] [IsFiniteMeasure μ]
     (hμρ : ∀ g, MeasurePreserving (ρ g) μ μ) (hK : Continuous K)

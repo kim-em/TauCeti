@@ -8,21 +8,26 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.LinearAlgebra.AffineSpace.Centroid
 public import TauCeti.Geometry.Convex.ConvexSpace.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of affine simplices in a standard simplex
 
-A point `w` of a standard simplex on a finite type `N` is determined by its weight vector
-`⇑w.weights : N → ℝ`, and Mathlib's topology on `StdSimplex ℝ N` is the one induced by this
-embedding (`Convexity.StdSimplex.isEmbedding_toFun_comp_weights`). This file computes the weight
-vectors of the points of the affine simplex `Convexity.StdSimplex.affineMapMk v` with vertices
-`v m`:
+A point $`w` of a standard simplex on a finite type $`N` is determined by its weight vector
+{forward_lean (ns := Convexity.StdSimplex)}`(⇑(w : StdSimplex ℝ N).weights : N → ℝ)`, and Mathlib's
+topology on {forward_lean (ns := Convexity.StdSimplex)}`StdSimplex ℝ N` is the one induced by this
+embedding ({name}`Convexity.StdSimplex.isEmbedding_toFun_comp_weights`). This file computes the
+weight vectors of the points of the affine simplex
+{forward_lean (ns := Convexity.StdSimplex)}`affineMapMk (R := ℝ) (v : M → StdSimplex ℝ N)` with
+vertices $`v(m)`:
 
-* `Convexity.StdSimplex.weights_affineMapMk_subBarycenter`: the image of the barycenter of the
-  face spanned by `S` has as weight vector the centroid of the weight vectors of the vertices
-  `v m`, `m ∈ S`;
-* `Convexity.StdSimplex.dist_weights_affineMapMk_le`: every point of the affine simplex lies in
-  each closed ball, for the sup metric on weight vectors, containing all of its vertices.
+* {forward}`Convexity.StdSimplex.weights_affineMapMk_subBarycenter`: the image of the barycenter of
+  the face spanned by $`S` has as weight vector the centroid of the weight vectors of the vertices
+  $`v(m)`, $`m \in S`;
+* {forward}`Convexity.StdSimplex.dist_weights_affineMapMk_le`: every point of the affine simplex
+  lies in each closed ball, for the sup metric on weight vectors, containing all of its vertices.
 
 These are the metric facts about affine simplices used to show that iterated barycentric
 subdivision produces arbitrarily small simplices.
@@ -34,8 +39,10 @@ namespace Convexity.StdSimplex
 
 variable {M N : Type*} [Finite M]
 
-/-- The image under the affine map with vertices `v` of the barycenter of the face spanned by
-`S` has as weight vector the centroid of the weight vectors of the vertices `v m`, `m ∈ S`. -/
+/-- The image under the affine map with vertices {lean}`v` of the barycenter of the face spanned by
+{lean}`S` has as weight vector the centroid of the weight vectors of the vertices $`v(m)`,
+$`m \in S`.
+-/
 lemma weights_affineMapMk_subBarycenter (v : M → StdSimplex ℝ N) (S : Finset M)
     (hS : S.Nonempty) :
     ⇑(affineMapMk (R := ℝ) v (subBarycenter S hS)).weights =

@@ -8,48 +8,55 @@ module
 public import TauCeti.Geometry.Contact.Flow
 import TauCeti.Geometry.Manifold.Flow.NormedSpace
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact Hamiltonian vector fields and flows of the standard contact form
 
-On `ℝ³ = ℝ × ℝ × ℝ` with coordinates `p = (x, y, z)`, let `α = dz - x dy` be the standard contact
-form (`TauCeti.standardContactForm`), with `dα = -dx ∧ dy` and Reeb vector field `R_α = ∂_z`. This
-file computes its contact Hamiltonian vector fields `X_f`, defined by `α(X_f) = f` and
-`ι_(X_f) dα = (R_α f) α - df`, and the flows of two of them.
+On $`\mathbb{R}^3 = \mathbb{R} \times \mathbb{R} \times \mathbb{R}` with coordinates
+$`p = (x, y, z)`, let $`\alpha = dz - x dy` be the standard contact form
+({name}`TauCeti.standardContactForm`), with $`d\alpha = -dx \wedge dy` and Reeb vector field
+$`R_{\alpha} = \partial_z`. This file computes its contact Hamiltonian vector fields $`X_f`, defined
+by $`\alpha(X_f) = f` and $`\iota_{X_f} d\alpha = (R_{\alpha} f) \alpha - df`, and the flows of two
+of them.
 
-Writing `f_x`, `f_y`, `f_z` for the partial derivatives of `f`,
+Writing $`f_x`, $`f_y`, $`f_z` for the partial derivatives of $`f`,
 
-`X_f = (x f_z + f_y) ∂_x - f_x ∂_y + (f - x f_x) ∂_z`
+$`X_f = (x f_z + f_y) \partial_x - f_x \partial_y + (f - x f_x) \partial_z`
 
-(`TauCeti.contactHamiltonianVectorField_standardContactForm`). Indeed the `∂_z`-component makes
-`α(X_f) = f`, and for a tangent vector `v` the two sides of the contraction equation are
-`ι_(X_f) dα (v) = -f_x v_x - (x f_z + f_y) v_y` and `f_z (v_z - x v_y) - df(v)`. The formula holds
-for every function `f`, with the Fréchet derivative of `f` read as zero where `f` is not
-differentiable, as in the definition of `X_f`. For the coordinate functions it gives
+({forward}`TauCeti.contactHamiltonianVectorField_standardContactForm`). Indeed the
+$`\partial_z`-component makes $`\alpha(X_f) = f`, and for a tangent vector $`v` the two sides of the
+contraction equation are $`\iota_{X_f} d\alpha (v) = -f_x v_x - (x f_z + f_y) v_y` and
+$`f_z (v_z - x v_y) - df(v)`. The formula holds for every function $`f`, with the Fréchet derivative
+of $`f` read as zero where $`f` is not differentiable, as in the definition of $`X_f`. For the
+coordinate functions it gives
 
-`X_x = -∂_y`,  `X_y = ∂_x + y ∂_z`,  `X_z = x ∂_x + z ∂_z`,
+$`X_x = -\partial_y`,  $`X_y = \partial_x + y \partial_z`,  $`X_z = x \partial_x + z \partial_z`,
 
-and for the constant `1` the Reeb field `∂_z`, as for every contact form
-(`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_one`).
+and for the constant $`1` the Reeb field $`\partial_z`, as for every contact form
+({name}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_one`).
 
-The flow of `X_z` is the dilation `φₜ(x, y, z) = (eᵗ x, y, eᵗ z)`: its orbits are the integral
-curves of `X_z` (`TauCeti.isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z`),
-so `X_z` is complete and `φₜ` is its maximal flow
-(`TauCeti.flowOf_contactHamiltonianVectorField_standardContactForm_z`). It rescales the contact
-form, `φₜ^* α = eᵗ α`
-(`TauCeti.mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z`), which is the
-factor `exp (∫₀ᵗ (R_α z)(φₛ p) ds) = eᵗ` of the general rescaling law
-`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mpullback_flowOf_apply`, as `R_α z = 1`. So
-`φₜ` preserves the coorientation, and it is strict only for `t = 0`
-(`TauCeti.mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z_eq_self_iff`).
+The flow of $`X_z` is the dilation $`\varphi_t(x, y, z) = (e^t x, y, e^t z)`: its orbits are the
+integral curves of $`X_z`
+({forward}`TauCeti.isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z`), so $`X_z`
+is complete and $`\varphi_t` is its maximal flow
+({forward}`TauCeti.flowOf_contactHamiltonianVectorField_standardContactForm_z`). It rescales the
+contact form, $`\varphi_t^* \alpha = e^t \alpha`
+({forward}`TauCeti.mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z`), which is
+the factor $`\exp\left(\int_0^t (R_{\alpha} z)(\varphi_s(p)) \, ds\right) = e^t` of the general
+rescaling law {name}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mpullback_flowOf_apply`, as
+$`R_{\alpha} z = 1`. So $`\varphi_t` preserves the coorientation, and it is strict only for $`t = 0`
+({forward}`TauCeti.mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z_eq_self_iff`).
 
-The Reeb flow of `α` is the translation `(x, y, z) ↦ (x, y, z + t)`
-(`TauCeti.flowOf_reebVectorField_standardContactForm`), which is complete and, as for every Reeb
-flow, consists of strict contactomorphisms.
+The Reeb flow of $`\alpha` is the translation $`(x, y, z) \mapsto (x, y, z + t)`
+({forward}`TauCeti.flowOf_reebVectorField_standardContactForm`), which is complete and, as for every
+Reeb flow, consists of strict contactomorphisms.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3 (contact Hamiltonians and their flows).
 -/
 
@@ -63,10 +70,10 @@ namespace TauCeti
 
 /-! ### Contact Hamiltonian vector fields -/
 
-/-- **Contact Hamiltonian vector fields of `dz - x dy`.** For every function `f` on `ℝ³`, the
-contact Hamiltonian vector field of `f` for the standard contact form is
-`X_f = (x f_z + f_y) ∂_x - f_x ∂_y + (f - x f_x) ∂_z`, where `f_x = df(∂_x)`, `f_y = df(∂_y)` and
-`f_z = df(∂_z)`. -/
+/-- *Contact Hamiltonian vector fields of $`dz - x dy`.* For every function {lean}`f` on
+$`\mathbb{R}^3`, the contact Hamiltonian vector field of {lean}`f` for the standard contact form is
+$`X_f = (x f_z + f_y) \partial_x - f_x \partial_y + (f - x f_x) \partial_z`, where
+$`f_x = df(\partial_x)`, $`f_y = df(\partial_y)` and $`f_z = df(\partial_z)`. -/
 theorem contactHamiltonianVectorField_standardContactForm (f : ℝ × ℝ × ℝ → ℝ)
     (p : ℝ × ℝ × ℝ) :
     (standardContactForm.contactHamiltonianVectorField f p : ℝ × ℝ × ℝ) =
@@ -90,7 +97,8 @@ theorem contactHamiltonianVectorField_standardContactForm (f : ℝ × ℝ × ℝ
   exact congrFun ((isContactForm_standardContactForm.isContactHamiltonianVectorField_iff_eq).1
     hX).symm p
 
-/-- The contact Hamiltonian vector field of the coordinate `x` for `dz - x dy` is `-∂_y`. -/
+/-- The contact Hamiltonian vector field of the coordinate $`x` for $`dz - x dy` is $`-\partial_y`.
+-/
 @[simp]
 theorem contactHamiltonianVectorField_standardContactForm_x (p : ℝ × ℝ × ℝ) :
     (standardContactForm.contactHamiltonianVectorField (fun q ↦ q.1) p : ℝ × ℝ × ℝ) =
@@ -98,8 +106,8 @@ theorem contactHamiltonianVectorField_standardContactForm_x (p : ℝ × ℝ × �
   rw [contactHamiltonianVectorField_standardContactForm, fderiv_fst]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp
 
-/-- The contact Hamiltonian vector field of the coordinate `y` for `dz - x dy` is
-`∂_x + y ∂_z`. -/
+/-- The contact Hamiltonian vector field of the coordinate $`y` for $`dz - x dy` is
+$`\partial_x + y \partial_z`. -/
 @[simp]
 theorem contactHamiltonianVectorField_standardContactForm_y (p : ℝ × ℝ × ℝ) :
     (standardContactForm.contactHamiltonianVectorField (fun q ↦ q.2.1) p : ℝ × ℝ × ℝ) =
@@ -110,8 +118,8 @@ theorem contactHamiltonianVectorField_standardContactForm_y (p : ℝ × ℝ × �
   rw [contactHamiltonianVectorField_standardContactForm, hd.fderiv]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp
 
-/-- The contact Hamiltonian vector field of the coordinate `z` for `dz - x dy` is
-`x ∂_x + z ∂_z`. -/
+/-- The contact Hamiltonian vector field of the coordinate $`z` for $`dz - x dy` is
+$`x \partial_x + z \partial_z`. -/
 @[simp]
 theorem contactHamiltonianVectorField_standardContactForm_z (p : ℝ × ℝ × ℝ) :
     (standardContactForm.contactHamiltonianVectorField (fun q ↦ q.2.2) p : ℝ × ℝ × ℝ) =
@@ -122,9 +130,10 @@ theorem contactHamiltonianVectorField_standardContactForm_z (p : ℝ × ℝ × �
   rw [contactHamiltonianVectorField_standardContactForm, hd.fderiv]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp
 
-/-! ### The flow of `X_z` -/
+/-! ### The flow of $`X_z` -/
 
-/-- The contact Hamiltonian vector field `X_z = x ∂_x + z ∂_z` of `dz - x dy` is `C¹`. -/
+/-- The contact Hamiltonian vector field $`X_z = x \partial_x + z \partial_z` of $`dz - x dy` is
+$`C^1`. -/
 private theorem contMDiff_contactHamiltonianVectorField_standardContactForm_z :
     ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ).tangent 1
       (fun q ↦ (⟨q, standardContactForm.contactHamiltonianVectorField (fun q ↦ q.2.2) q⟩ :
@@ -132,8 +141,8 @@ private theorem contMDiff_contactHamiltonianVectorField_standardContactForm_z :
   isContactForm_standardContactForm.contMDiff_contactHamiltonianVectorField (n := 1) (by simp)
     (contDiff_snd.snd).contMDiff
 
-/-- The orbits `t ↦ (eᵗ x, y, eᵗ z)` of the dilation are the integral curves of the contact
-Hamiltonian vector field `X_z = x ∂_x + z ∂_z` of `dz - x dy`. -/
+/-- The orbits $`t \mapsto (e^t x, y, e^t z)` of the dilation are the integral curves of the contact
+Hamiltonian vector field $`X_z = x \partial_x + z \partial_z` of $`dz - x dy`. -/
 theorem isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z
     (p : ℝ × ℝ × ℝ) :
     IsMIntegralCurve (fun t ↦ (Real.exp t * p.1, p.2.1, Real.exp t * p.2.2))
@@ -147,14 +156,16 @@ theorem isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z
   rw [contactHamiltonianVectorField_standardContactForm_z]
   exact hd.hasFDerivAt
 
-/-- The contact Hamiltonian vector field `X_z = x ∂_x + z ∂_z` of `dz - x dy` is complete. -/
+/-- The contact Hamiltonian vector field $`X_z = x \partial_x + z \partial_z` of $`dz - x dy` is
+complete. -/
 theorem isCompleteVectorField_contactHamiltonianVectorField_standardContactForm_z :
     IsCompleteVectorField (standardContactForm.contactHamiltonianVectorField fun q ↦ q.2.2) :=
   isCompleteVectorField_of_forall_exists_isMIntegralCurve fun p ↦
     ⟨_, by simp, isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z p⟩
 
-/-- **The flow of `X_z` is the dilation.** The maximal flow of the contact Hamiltonian vector field
-`X_z = x ∂_x + z ∂_z` of `dz - x dy` is `φₜ(x, y, z) = (eᵗ x, y, eᵗ z)`. -/
+/-- *The flow of $`X_z` is the dilation.* The maximal flow of the contact Hamiltonian vector field
+$`X_z = x \partial_x + z \partial_z` of $`dz - x dy` is $`\varphi_t(x, y, z) = (e^t x, y, e^t z)`.
+-/
 theorem flowOf_contactHamiltonianVectorField_standardContactForm_z (t : ℝ) (p : ℝ × ℝ × ℝ) :
     flowOf (standardContactForm.contactHamiltonianVectorField fun q ↦ q.2.2) t p =
       (Real.exp t * p.1, p.2.1, Real.exp t * p.2.2) := by
@@ -163,9 +174,9 @@ theorem flowOf_contactHamiltonianVectorField_standardContactForm_z (t : ℝ) (p 
     (isMIntegralCurve_contactHamiltonianVectorField_standardContactForm_z p) t
   simpa using h
 
-/-- **The flow of `X_z` rescales the contact form by `eᵗ`.** The time-`t` map
-`φₜ(x, y, z) = (eᵗ x, y, eᵗ z)` of the contact Hamiltonian vector field of `z` pulls `dz - x dy`
-back to `eᵗ (dz - x dy)`. -/
+/-- *The flow of $`X_z` rescales the contact form by $`e^t`.* The time-{lean}`t` map
+$`\varphi_t(x, y, z) = (e^t x, y, e^t z)` of the contact Hamiltonian vector field of $`z` pulls
+$`dz - x dy` back to $`e^t (dz - x dy)`. -/
 theorem mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z (t : ℝ) :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ)
         (flowOf (standardContactForm.contactHamiltonianVectorField fun q ↦ q.2.2) t)
@@ -194,7 +205,9 @@ theorem mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z (t 
     mpullback_comp hσ hS, mpullback_innerProductContactForm_smul, SmoothForm.smul_toRoughForm,
     mpullback_smul]
 
-/-- The time-`t` map of the flow of `X_z` pulls `dz - x dy` back to itself only for `t = 0`. -/
+/-- The time-{lean}`t` map of the flow of $`X_z` pulls $`dz - x dy` back to itself only for
+$`t = 0`.
+-/
 theorem mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z_eq_self_iff (t : ℝ) :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ)
         (flowOf (standardContactForm.contactHamiltonianVectorField fun q ↦ q.2.2) t)
@@ -209,8 +222,8 @@ theorem mpullback_flowOf_contactHamiltonianVectorField_standardContactForm_z_eq_
 
 /-! ### The Reeb flow -/
 
-/-- The orbits `t ↦ (x, y, z + t)` of the translation are the integral curves of the Reeb vector
-field `∂_z` of `dz - x dy`. -/
+/-- The orbits $`t \mapsto (x, y, z + t)` of the translation are the integral curves of the Reeb
+vector field $`\partial_z` of $`dz - x dy`. -/
 theorem isMIntegralCurve_reebVectorField_standardContactForm (p : ℝ × ℝ × ℝ) :
     IsMIntegralCurve (fun t ↦ (p.1, p.2.1, p.2.2 + t)) standardContactForm.reebVectorField := by
   have h : (fun t : ℝ ↦ p + t • ((0, 0, 1) : ℝ × ℝ × ℝ)) = fun t ↦ (p.1, p.2.1, p.2.2 + t) := by
@@ -219,16 +232,16 @@ theorem isMIntegralCurve_reebVectorField_standardContactForm (p : ℝ × ℝ × 
   rw [funext reebVectorField_standardContactForm, funext standardReebField_apply, ← h]
   exact isMIntegralCurve_translation _ p
 
-/-- The Reeb vector field `∂_z` of `dz - x dy` is complete. -/
+/-- The Reeb vector field $`\partial_z` of $`dz - x dy` is complete. -/
 theorem isCompleteVectorField_reebVectorField_standardContactForm :
     IsCompleteVectorField standardContactForm.reebVectorField := by
   rw [funext reebVectorField_standardContactForm, funext standardReebField_apply]
   exact isCompleteVectorField_const _
 
-/-- **The Reeb flow of `dz - x dy` is the translation** `(x, y, z) ↦ (x, y, z + t)`. Its time-`t`
-maps are strict contactomorphisms
-(`TauCeti.SmoothForm.IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField`
-with `TauCeti.isCompleteVectorField_reebVectorField_standardContactForm`). -/
+/-- *The Reeb flow of $`dz - x dy` is the translation* $`(x, y, z) \mapsto (x, y, z + t)`. Its
+time-{lean}`t` maps are strict contactomorphisms
+({name}`TauCeti.SmoothForm.IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField`
+with {name}`TauCeti.isCompleteVectorField_reebVectorField_standardContactForm`). -/
 theorem flowOf_reebVectorField_standardContactForm (t : ℝ) (p : ℝ × ℝ × ℝ) :
     flowOf standardContactForm.reebVectorField t p = (p.1, p.2.1, p.2.2 + t) := by
   rw [funext reebVectorField_standardContactForm, funext standardReebField_apply, flowOf_const]

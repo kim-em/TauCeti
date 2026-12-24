@@ -13,57 +13,71 @@ import TauCeti.Geometry.Contact.Standard.Legendrian
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-jet space of an inner product space is the standard contact space
 
-Let `V` be a real inner product space, complete so that the Riesz map
-`InnerProductSpace.toDual ℝ V : V ≃ V →L[ℝ] ℝ` is available. Its space of one-jets
-`J¹V = T*V × ℝ` carries the contact form `dz - λ`, the contactization of the Liouville form `λ` of
-`T*V` (`TauCeti.SmoothForm.contactization`). This file identifies it with the standard contact
-space `(V × V × ℝ, dz - ⟪p, dq⟫)` (`TauCeti.innerProductContactForm`).
+Let $`V` be a real inner product space, complete so that the Riesz map
+{name}`InnerProductSpace.toDual` $`V \simeq (V \to_{L[\mathbb{R}]} \mathbb{R})` is available.
+Its space of one-jets
+$`J^1V = T^*V \times \mathbb{R}` carries the contact form $`dz - \lambda`, the contactization of the
+Liouville form $`\lambda` of $`T\cdot V` ({name}`TauCeti.SmoothForm.contactization`). This file
+identifies it with the standard contact space
+$`(V \times V \times \mathbb{R}, dz - \langle p, dq\rangle)`
+({name}`TauCeti.innerProductContactForm`).
 
 The diffeomorphism
 
-`J¹V ≃ V × V × ℝ`,  `(p ∈ T*_q V, z) ↦ (q, p♯, z)`
+$`J^1V \simeq V \times V \times \mathbb{R}`,  $`(p \in T^*_q V, z) \mapsto (q, p^\sharp, z)`
 
-(`TauCeti.CotangentBundle.oneJetModelSpaceDiffeomorph V`) reads a covector `p` at `q` through the
-global coordinates `T*V ≃ V × (V →L[ℝ] ℝ)` (`TauCeti.CotangentBundle.modelSpaceDiffeomorph`) and
-replaces it by the vector `p♯` with `⟪p♯, u⟫ = p u`. Its differential sends a tangent vector
-`((δq, δp), δz)` to `(δq, δp♯, δz)`
-(`TauCeti.CotangentBundle.mfderiv_oneJetModelSpaceDiffeomorph_apply`). Since the Liouville form
-evaluates `((δq, δp), δz)` at `(p, z)` to `p δq = ⟪p♯, δq⟫`, the diffeomorphism pulls the standard
-contact form back to `dz - λ`
-(`TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`): it is a
-strict contactomorphism. In particular its differential carries the contact structure
-`ker (dz - λ)` onto `ker (dz - ⟪p, dq⟫)`, by `TauCeti.SmoothForm.kerDistribution_mpullback`.
+({forward}`TauCeti.CotangentBundle.oneJetModelSpaceDiffeomorph` applied to $`V`) reads a covector
+$`p` at $`q` through the global coordinates
+$`T^*V \simeq V \times (V \to_{L[\mathbb{R}]} \mathbb{R})`
+({name}`TauCeti.CotangentBundle.modelSpaceDiffeomorph`) and replaces it by the vector $`p^\sharp`
+with $`\langle p^\sharp, u\rangle = p(u)`. Its differential sends a tangent vector
+$`((\delta q, \delta p), \delta z)` to $`(\delta q, \delta p^\sharp, \delta z)`
+({forward}`TauCeti.CotangentBundle.mfderiv_oneJetModelSpaceDiffeomorph_apply`). Since the Liouville
+form evaluates $`((\delta q, \delta p), \delta z)` at $`(p, z)` to
+$`p(\delta q) = \langle p^\sharp, \delta q\rangle`, the diffeomorphism pulls the standard contact
+form back to $`dz - \lambda`
+({forward}`TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`):
+it is a strict contactomorphism. In particular its differential carries the contact structure
+$`\ker(dz - \lambda)` onto $`\ker(dz - \langle p, dq\rangle)`, by
+{name (scope := "TauCeti.Geometry.Contact.Pullback")}`TauCeti.SmoothForm.kerDistribution_mpullback`.
 
-For the line `V = ℝ`, where `p♯ = p 1`, reordering the coordinates to `(p 1, q, z)` gives the
-diffeomorphism `J¹ℝ ≃ ℝ³` (`TauCeti.CotangentBundle.oneJetLineDiffeomorph`), which pulls the
-standard contact form `dz - x dy` of `ℝ³` (`TauCeti.standardContactForm`) back to `dz - λ`
-(`TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`). So `J¹ℝ`, with
-`dz - p dq`, is `(ℝ³, dz - x dy)` in the coordinates `(x, y, z) = (p, q, z)`.
+For the line $`V = \mathbb{R}`, where $`p^\sharp = p(1)`, reordering the coordinates to
+$`(p(1), q, z)` gives the diffeomorphism $`J^1\mathbb{R} \simeq \mathbb{R}^3`
+({forward}`TauCeti.CotangentBundle.oneJetLineDiffeomorph`), which pulls the standard contact form
+$`dz - x\,dy` of $`\mathbb{R}^3` ({name}`TauCeti.standardContactForm`) back to $`dz - \lambda`
+({forward}`TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`). So
+$`J^1\mathbb{R}`, with $`dz - p\,dq`, is $`(\mathbb{R}^3, dz - x dy)` in the coordinates
+$`(x, y, z) = (p, q, z)`.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.oneJetModelSpaceDiffeomorph V`: the diffeomorphism
-  `T*V × ℝ ≃ V × V × ℝ`, `(p, z) ↦ (q, p♯, z)`.
-* `TauCeti.CotangentBundle.oneJetLineDiffeomorph`: the diffeomorphism `T*ℝ × ℝ ≃ ℝ³`,
-  `(p, z) ↦ (p 1, q, z)`.
+* {forward}`TauCeti.CotangentBundle.oneJetModelSpaceDiffeomorph` applied to $`V`: the diffeomorphism
+  $`T\cdot V \times \mathbb{R} \simeq V \times V \times \mathbb{R}`,
+  $`(p, z) \mapsto (q, p^\sharp, z)`.
+* {forward}`TauCeti.CotangentBundle.oneJetLineDiffeomorph`: the diffeomorphism
+  $`T\cdot\mathbb{R} \times \mathbb{R} \simeq \mathbb{R}^3`, $`(p, z) \mapsto (p 1, q, z)`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`: the
-  one-jet space of `V` is strictly contactomorphic to `(V × V × ℝ, dz - ⟪p, dq⟫)`.
-* `TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`: the one-jet
-  space of the line is strictly contactomorphic to `(ℝ³, dz - x dy)`.
+* {forward}`TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`:
+  the one-jet space of $`V` is strictly contactomorphic to
+  $`(V \times V \times \mathbb{R}, dz - \langle p, dq\rangle)`.
+* {forward}`TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`: the
+  one-jet space of the line is strictly contactomorphic to $`(\mathbb{R}^3, dz - x dy)`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Example 2.1.3 and Section 2.8 (the standard contact structure and the space of
   one-jets).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer (1989), Appendix 4.
 -/
 
@@ -82,14 +96,14 @@ section NormedSpace
 
 variable [NormedSpace ℝ V]
 
-/-- The global coordinates `(q, p)` of the covector of a one-jet depend smoothly on the one-jet. -/
+/-- The global coordinates $`(q, p)` of the covector of a one-jet depend smoothly on the one-jet. -/
 private theorem contMDiff_modelSpaceDiffeomorph_fst :
     ContMDiff ((𝓘(ℝ, V).prod 𝓘(ℝ, V →L[ℝ] ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, V × (V →L[ℝ] ℝ)) ∞
       (fun x : CotangentBundle 𝓘(ℝ, V) V × ℝ ↦ modelSpaceDiffeomorph V x.1) :=
   (modelSpaceDiffeomorph V).contMDiff.comp contMDiff_fst
 
-/-- The derivative of the global coordinates `(q, p)` of the covector of a one-jet is the
-covector component `(δq, δp)` of a tangent vector `((δq, δp), δz)`. -/
+/-- The derivative of the global coordinates $`(q, p)` of the covector of a one-jet is the covector
+component $`(\delta q, \delta p)` of a tangent vector $`((\delta q, \delta p), \delta z)`. -/
 private theorem mfderiv_modelSpaceDiffeomorph_fst_apply (x : CotangentBundle 𝓘(ℝ, V) V × ℝ)
     (v : TangentSpace ((𝓘(ℝ, V).prod 𝓘(ℝ, V →L[ℝ] ℝ)).prod 𝓘(ℝ)) x) :
     mfderiv ((𝓘(ℝ, V).prod 𝓘(ℝ, V →L[ℝ] ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, V × (V →L[ℝ] ℝ))
@@ -104,7 +118,8 @@ end NormedSpace
 
 variable [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- The map `(p, z) ↦ (q, p♯, z)`, written through the global coordinates of `T*V`. -/
+/-- The map $`(p, z) \mapsto (q, p^\sharp, z)`, written through the global coordinates of
+$`T\cdot V`. -/
 private theorem oneJetModelSpaceFun_eq :
     (fun x : CotangentBundle 𝓘(ℝ, V) V × ℝ ↦ (x.1.proj, (toDual ℝ V).symm x.1.snd, x.2)) =
       fun x ↦ ((modelSpaceDiffeomorph V x.1).1,
@@ -112,11 +127,13 @@ private theorem oneJetModelSpaceFun_eq :
   funext x
   simp
 
-/-- **The one-jet space of an inner product space.** The diffeomorphism
-`J¹V = T*V × ℝ ≃ V × V × ℝ` sending a one-jet `(p, z)`, with `p` a covector at `q`, to
-`(q, p♯, z)`, where `p♯` is the vector with `⟪p♯, u⟫ = p u`. It pulls the standard contact form
-`dz - ⟪p, dq⟫` back to the contact form `dz - λ` of the one-jet space
-(`TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`). -/
+/-- *The one-jet space of an inner product space.* The diffeomorphism
+$`J^1V = T^*V \times \mathbb{R} \simeq V \times V \times \mathbb{R}` sending a one-jet $`(p, z)`,
+with $`p` a covector at $`q`, to $`(q, p^\sharp, z)`, where $`p^\sharp` is the vector with
+$`\langle p^\sharp, u\rangle = p(u)`. It pulls the standard contact form
+$`dz - \langle p, dq\rangle` back to the contact form $`dz - \lambda` of the one-jet space
+({forward}`TauCeti.CotangentBundle.mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm`).
+-/
 def oneJetModelSpaceDiffeomorph :
     (CotangentBundle 𝓘(ℝ, V) V × ℝ) ≃ₘ⟮(𝓘(ℝ, V).prod 𝓘(ℝ, V →L[ℝ] ℝ)).prod 𝓘(ℝ),
       𝓘(ℝ, V × V × ℝ)⟯ (V × V × ℝ) where
@@ -146,22 +163,22 @@ def oneJetModelSpaceDiffeomorph :
       (contDiff_snd.comp contDiff_snd).contMDiff
     simpa [Function.comp_def] using h'
 
-/-- `oneJetModelSpaceDiffeomorph` sends a one-jet `(p, z)` at `q` to `(q, p♯, z)`. -/
+/-- {name}`oneJetModelSpaceDiffeomorph` sends a one-jet $`(p, z)` at $`q` to $`(q, p^\sharp, z)`. -/
 @[simp]
 theorem oneJetModelSpaceDiffeomorph_apply (x : CotangentBundle 𝓘(ℝ, V) V × ℝ) :
     oneJetModelSpaceDiffeomorph V x = (x.1.proj, (toDual ℝ V).symm x.1.snd, x.2) :=
   (rfl)
 
-/-- The inverse of `oneJetModelSpaceDiffeomorph` sends `(q, u, z)` to the one-jet `(⟪u, ·⟫, z)`
-at `q`. -/
+/-- The inverse of {name}`oneJetModelSpaceDiffeomorph` sends $`(q, u, z)` to the one-jet
+$`(\langle u, \cdot\rangle, z)` at $`q`. -/
 @[simp]
 theorem oneJetModelSpaceDiffeomorph_symm_apply (y : V × V × ℝ) :
     (oneJetModelSpaceDiffeomorph V).symm y =
       ((TotalSpace.mk' (V →L[ℝ] ℝ) y.1 (toDual ℝ V y.2.1) : CotangentBundle 𝓘(ℝ, V) V), y.2.2) :=
   (rfl)
 
-/-- The differential of `oneJetModelSpaceDiffeomorph` sends a tangent vector `((δq, δp), δz)` to
-`(δq, δp♯, δz)`. -/
+/-- The differential of {name}`oneJetModelSpaceDiffeomorph` sends a tangent vector
+$`((\delta q, \delta p), \delta z)` to $`(\delta q, \delta p^\sharp, \delta z)`. -/
 @[simp]
 theorem mfderiv_oneJetModelSpaceDiffeomorph_apply (x : CotangentBundle 𝓘(ℝ, V) V × ℝ)
     (v : TangentSpace ((𝓘(ℝ, V).prod 𝓘(ℝ, V →L[ℝ] ℝ)).prod 𝓘(ℝ)) x) :
@@ -193,10 +210,10 @@ theorem mfderiv_oneJetModelSpaceDiffeomorph_apply (x : CotangentBundle 𝓘(ℝ,
   rw [mfderiv_modelSpaceDiffeomorph_fst_apply, mfderiv_snd_apply,
     LinearIsometryEquiv.coe_toContinuousLinearEquiv]
 
-/-- **The one-jet space of an inner product space is the standard contact space.** The
-diffeomorphism `J¹V ≃ V × V × ℝ`, `(p, z) ↦ (q, p♯, z)`, pulls the standard contact form
-`dz - ⟪p, dq⟫` back to the contact form `dz - λ` of the one-jet space `J¹V = T*V × ℝ`: it is a
-strict contactomorphism. -/
+/-- *The one-jet space of an inner product space is the standard contact space.* The diffeomorphism
+$`J^1V \simeq V \times V \times \mathbb{R}`, $`(p, z) \mapsto (q, p^\sharp, z)`, pulls the standard
+contact form $`dz - \langle p, dq\rangle` back to the contact form $`dz - \lambda` of the one-jet
+space $`J^1V = T^*V \times \mathbb{R}`: it is a strict contactomorphism. -/
 theorem mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm :
     SmoothForm.mpullback (oneJetModelSpaceDiffeomorph V) (oneJetModelSpaceDiffeomorph V).contMDiff
         (innerProductContactForm V) =
@@ -211,7 +228,7 @@ theorem mpullback_oneJetModelSpaceDiffeomorph_innerProductContactForm :
   -- The `z`-components agree on the nose; the Riesz identity compares the other terms.
   exact congrArg (v.2 - ·) (toDual_symm_apply (x := v.1.1) (y := (x.1.snd : V →L[ℝ] ℝ)))
 
-/-- The coordinate swap `(a, b, c) ↦ (b, a, c)` of `ℝ³`. -/
+/-- The coordinate swap $`(a, b, c) \mapsto (b, a, c)` of $`\mathbb{R}^3`. -/
 private def swapFstSnd : (ℝ × ℝ × ℝ) ≃L[ℝ] ℝ × ℝ × ℝ where
   toFun p := (p.2.1, p.1, p.2.2)
   invFun p := (p.2.1, p.1, p.2.2)
@@ -222,16 +239,18 @@ private def swapFstSnd : (ℝ × ℝ × ℝ) ≃L[ℝ] ℝ × ℝ × ℝ where
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- **The one-jet space of the line is `ℝ³`.** The diffeomorphism `J¹ℝ = T*ℝ × ℝ ≃ ℝ × ℝ × ℝ`
-sending a one-jet `(p, z)`, with `p` a covector at `q`, to `(p 1, q, z)`. It pulls the standard
-contact form `dz - x dy` of `ℝ³` back to the contact form `dz - λ` of the one-jet space
-(`TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`). -/
+/-- *The one-jet space of the line is $`\mathbb{R}^3`.* The diffeomorphism
+$`J^1\mathbb{R} = T^*\mathbb{R} \times \mathbb{R} \simeq \mathbb{R} \times \mathbb{R} \times \mathbb{R}`
+sending a one-jet $`(p, z)`, with $`p` a covector at $`q`, to $`(p(1), q, z)`. It pulls the standard
+contact form $`dz - x\,dy` of $`\mathbb{R}^3` back to the contact form $`dz - \lambda` of the
+one-jet space
+({forward}`TauCeti.CotangentBundle.mpullback_oneJetLineDiffeomorph_standardContactForm`). -/
 def oneJetLineDiffeomorph :
     (CotangentBundle 𝓘(ℝ) ℝ × ℝ) ≃ₘ⟮(𝓘(ℝ).prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)).prod 𝓘(ℝ),
       𝓘(ℝ, ℝ × ℝ × ℝ)⟯ (ℝ × ℝ × ℝ) :=
   (oneJetModelSpaceDiffeomorph ℝ).trans swapFstSnd.toDiffeomorph
 
-/-- `oneJetLineDiffeomorph` sends a one-jet `(p, z)` at `q` to `(p 1, q, z)`. -/
+/-- {name}`oneJetLineDiffeomorph` sends a one-jet $`(p, z)` at $`q` to $`(p(1), q, z)`. -/
 @[simp]
 theorem oneJetLineDiffeomorph_apply (x : CotangentBundle 𝓘(ℝ) ℝ × ℝ) :
     oneJetLineDiffeomorph x = (x.1.snd (1 : ℝ), x.1.proj, x.2) := by
@@ -239,8 +258,8 @@ theorem oneJetLineDiffeomorph_apply (x : CotangentBundle 𝓘(ℝ) ℝ × ℝ) :
     ContinuousLinearEquiv.coe_toDiffeomorph, oneJetModelSpaceDiffeomorph_apply]
   exact congrArg (fun a ↦ (a, x.1.proj, x.2)) ((toDual_self_symm_apply _).trans (conj_trivial _))
 
-/-- The inverse of `oneJetLineDiffeomorph` sends `(a, q, z)` to the one-jet `(u ↦ u a, z)` at
-`q`. -/
+/-- The inverse of {name}`oneJetLineDiffeomorph` sends $`(a, q, z)` to the one-jet
+$`(u \mapsto u a, z)` at $`q`. -/
 @[simp]
 theorem oneJetLineDiffeomorph_symm_apply (y : ℝ × ℝ × ℝ) :
     oneJetLineDiffeomorph.symm y =
@@ -255,10 +274,11 @@ theorem oneJetLineDiffeomorph_symm_apply (y : ℝ × ℝ × ℝ) :
   exact congrArg (fun p : ℝ →L[ℝ] ℝ ↦
     ((TotalSpace.mk' (ℝ →L[ℝ] ℝ) y.2.1 p : CotangentBundle 𝓘(ℝ) ℝ), y.2.2)) h
 
-/-- **The one-jet space of the line is the standard contact `ℝ³`.** The diffeomorphism
-`J¹ℝ ≃ ℝ³`, `(p, z) ↦ (p 1, q, z)`, pulls the standard contact form `dz - x dy` of `ℝ³` back to
-the contact form `dz - λ = dz - p dq` of the one-jet space `J¹ℝ = T*ℝ × ℝ`: it is a strict
-contactomorphism. -/
+/-- *The one-jet space of the line is the standard contact $`\mathbb{R}^3`.* The diffeomorphism
+$`J^1\mathbb{R} \simeq \mathbb{R}^3`, $`(p, z) \mapsto (p 1, q, z)`, pulls the standard contact form
+$`dz - x\,dy` of $`\mathbb{R}^3` back to the contact form $`dz - \lambda = dz - p\,dq` of the
+one-jet space $`J^1\mathbb{R} = T^*\mathbb{R} \times \mathbb{R}`: it is a strict contactomorphism.
+-/
 theorem mpullback_oneJetLineDiffeomorph_standardContactForm :
     SmoothForm.mpullback oneJetLineDiffeomorph oneJetLineDiffeomorph.contMDiff
         standardContactForm =

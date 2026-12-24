@@ -15,6 +15,8 @@ import TauCeti.Geometry.Convex.PolyhedralComplex.Subcomplex
 import TauCeti.Geometry.Convex.PolyhedralComplex.Subdivision
 import TauCeti.LinearAlgebra.AffineSpace.Codimension
 
+set_option doc.verso true
+
 /-!
 # Ambient subdivisions by affine arrangements
 
@@ -33,12 +35,16 @@ The construction uses the existing realized sign-cell closure family and its
 closure under faces. It is therefore extensional in the actual closed cell
 carriers rather than retaining duplicate sign assignments as cells.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/AmbientSubdivision.lean` at commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` of
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) (Apache 2.0).
-The conical and wall-covering statements follow the same file at
-`b8e87a259d4a511370e5f8365cc9bc604614d979`, as do the relative-interior and
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/AmbientSubdivision.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/PolyhedralComplex/AmbientSubdivision.lean)
+at commit [bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] of
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) (Apache 2.0). The conical and
+wall-covering statements follow the same file at
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2], as do the relative-interior and
 same-affine-span coverage statements.
+
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

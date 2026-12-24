@@ -7,25 +7,29 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import TauCeti.Geometry.Hodge.Mixed.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of mixed Hodge structures
 
-A morphism in the category of mixed Hodge structures is an isomorphism exactly when its
-underlying rational map is bijective. This is Deligne's strictness: the inverse of a bijective
-morphism preserves both filtrations (`TauCeti.Hodge.MixedHodgeStructure.Hom.invOfBijective`), so
-the rational realization reflects isomorphisms.
+A morphism in the category of mixed Hodge structures is an isomorphism exactly when its underlying
+rational map is bijective. This is Deligne's strictness: the inverse of a bijective morphism
+preserves both filtrations ({name}`TauCeti.Hodge.MixedHodgeStructure.Hom.invOfBijective`), so the
+rational realization reflects isomorphisms.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructureCat.isIso_iff_bijective`: isomorphisms are detected
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.isIso_iff_bijective`: isomorphisms are detected
   rationally.
-* the instance `ReflectsIsomorphisms TauCeti.Hodge.MixedHodgeStructureCat.rational`: the rational
-  realization reflects isomorphisms.
+* the instance
+  {lean}`CategoryTheory.Functor.ReflectsIsomorphisms TauCeti.Hodge.MixedHodgeStructureCat.rational`:
+  the rational realization reflects isomorphisms.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 2.3.5; Peters--Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, 2.3.5; Peters--Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 public section
 
@@ -37,7 +41,7 @@ universe u
 
 variable {X Y : MixedHodgeStructureCat.{u}}
 
-/-- **A bijective morphism of mixed Hodge structures is an isomorphism.** Its inverse is a
+/-- *A bijective morphism of mixed Hodge structures is an isomorphism.* Its inverse is a
 morphism of mixed Hodge structures by strictness. -/
 theorem isIso_of_bijective (f : X ⟶ Y) (hf : Function.Bijective f.toRatLinearMap) : IsIso f :=
   ⟨⟨f.invOfBijective hf, MixedHodgeStructure.Hom.invOfBijective_comp f hf,

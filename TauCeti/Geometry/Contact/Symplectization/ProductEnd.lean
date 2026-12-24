@@ -7,65 +7,77 @@ module
 
 public import TauCeti.Geometry.Contact.Symplectization.Cylindrical
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product end `ℝ × Σ` of cylindrical Heegaard Floer homology
+# The product end $`\mathbb{R} \times \Sigma` of cylindrical Heegaard Floer homology
 
 In Lipshitz's cylindrical reformulation of Heegaard Floer homology the holomorphic curves live in
-`(ℝ_s × ℝ_t) × Σ`, for almost complex structures `J` with `J ∂ₛ = ∂ₜ` that are tamed by
-`ds ∧ dt + τ`, where `τ` is an area form on the surface `Σ`
-(`TauCeti.SmoothAlmostComplexStructure.IsCylindrical`). The compactness theorem of
-Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder is stated instead for the cylinder `ℝ_a × V` over a
-manifold `V` with a stable Hamiltonian structure `(λ, ω)`, for almost complex structures with
-`J ∂_a = R`, the characteristic vector field, that preserve `ker λ` and are compatible with `ω`
-there (`Module.Dual.IsCylindricalComplexStructure`). This file sets up the dictionary between the
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times \Sigma`, for almost complex structures $`J` with
+$`J \partial_s = \partial_t` that are tamed by $`ds \land dt + \tau`, where $`\tau` is an area form
+on the surface $`\Sigma`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cylindrical")}`TauCeti.SmoothAlmostComplexStructure.IsCylindrical`).
+The compactness theorem of Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder is stated instead for the
+cylinder $`\mathbb{R}_a \times V` over a manifold $`V` with a stable Hamiltonian structure
+$`(\lambda, \omega)`, for almost complex structures with $`J \partial_a = R`, the characteristic
+vector field, that preserve $`\ker \lambda` and are compatible with $`\omega` there
+({name}`Module.Dual.IsCylindricalComplexStructure`). This file sets up the dictionary between the
 two conventions:
 
-`V = ℝ_s × Σ`, `λ = ds`, `ω = τ`, `R = ∂ₛ`, `a = -t`.
+$`V = \mathbb{R}_s \times \Sigma`, $`\lambda = ds`, $`\omega = \tau`, $`R = \partial_s`, $`a = -t`.
 
-**The stable Hamiltonian structure.** On `ℝ × Σ`, the pair `(ds, τ)` of the coordinate one-form
-and an area form `τ` on `Σ` is a stable Hamiltonian structure, the closed-`λ` (Levi-flat) case,
-with characteristic vector field `∂ₛ`; see `TauCeti.Geometry.Contact.StableHamiltonian.Product`.
+*The stable Hamiltonian structure.* On $`\mathbb{R} \times \Sigma`, the pair $`(ds, \tau)` of the
+coordinate one-form and an area form $`\tau` on $`\Sigma` is a stable Hamiltonian structure, the
+closed-$`\lambda` (Levi-flat) case, with characteristic vector field $`\partial_s`; see
+{module -checked}`TauCeti.Geometry.Contact.StableHamiltonian.Product`.
 
-**The linear dictionary.** Pointwise, the tangent space of `ℝ × Σ` is `ℝ × F` for the tangent
-plane `F` of `Σ`, the covector `ds` is the first projection, and `ω` is `τ` read on the second
-components (`Module.Dual.isContact_fst_compl₁₂_snd_iff`,
-`Module.Dual.reebVector_fst_compl₁₂_snd`). The coordinate change
-`(a, (s, w)) ↦ ((s, -a), w)` (`TauCeti.heegaardEndEquiv`) identifies `ℝ_a × (ℝ_s × F)` with
-`(ℝ_s × ℝ_t) × F`, and:
+*The linear dictionary.* Pointwise, the tangent space of $`\mathbb{R} \times \Sigma` is
+$`\mathbb{R} \times F` for the tangent plane $`F` of $`\Sigma`, the covector $`ds` is the first
+projection, and $`\omega` is $`\tau` read on the second components
+({name}`Module.Dual.isContact_fst_compl₁₂_snd_iff`, {name}`Module.Dual.reebVector_fst_compl₁₂_snd`).
+The coordinate change $`(a, (s, w)) \mapsto ((s, -a), w)` ({forward}`TauCeti.heegaardEndEquiv`)
+identifies $`\mathbb{R}_a \times (\mathbb{R}_s \times F)` with
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times F`, and:
 
-* it carries the symplectization form `da ∧ ds + τ` of `(ds, τ)` to the split form
-  `ds ∧ dt + τ` of Lipshitz (`TauCeti.symplectizationForm_heegaardEndEquiv_symm_apply`);
-* a complex structure `J` on `(ℝ × ℝ) × F` corresponds to a cylindrical one for `(ds, τ)` exactly
-  when `J ∂ₛ = ∂ₜ`, `J` preserves `{0} × F`, and its restriction to `F` is compatible with `τ`
-  (`TauCeti.isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff`); such a `J` is
-  then tamed by `ds ∧ dt + τ`
-  (`TauCeti.mul_sub_mul_add_apply_pos_of_isCylindricalComplexStructure_transport`).
+* it carries the symplectization form $`da \land ds + \tau` of $`(ds, \tau)` to the split form
+  $`ds \land dt + \tau` of Lipshitz
+  ({forward}`TauCeti.symplectizationForm_heegaardEndEquiv_symm_apply`);
+* a complex structure $`J` on $`(\mathbb{R} \times \mathbb{R}) \times F` corresponds to a
+  cylindrical one for $`(ds, \tau)` exactly when $`J \partial_s = \partial_t`, $`J` preserves
+  $`\{0\} \times F`, and its restriction to $`F` is compatible with $`\tau`
+  ({forward}`TauCeti.isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff`); such a
+  $`J` is then tamed by $`ds \land dt + \tau`
+  ({forward}`TauCeti.mul_sub_mul_add_apply_pos_of_isCylindricalComplexStructure_transport`).
 
-The sign of `a = -t` is forced: under the orientation-reversing identification `a = t`, no
-structure with `J ∂ₛ = ∂ₜ` is cylindrical, since it sends `∂_a = ∂ₜ` to `-∂ₛ = -R`
-(`TauCeti.not_isCylindricalComplexStructure_transport_symm_of_apply_eq`).
+The sign of $`a = -t` is forced: under the orientation-reversing identification $`a = t`, no
+structure with $`J \partial_s = \partial_t` is cylindrical, since it sends
+$`\partial_a = \partial_t` to $`-\partial_s = -R`
+({forward}`TauCeti.not_isCylindricalComplexStructure_transport_symm_of_apply_eq`).
 
 The vertical preservation in the dictionary is Lipshitz's condition that the projection to
-`ℝ_s × ℝ_t` is holomorphic
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`). The
-cylinder `ℝ_s × Σ` here has no boundary; the strip `[0, 1]_s × Σ` of Heegaard Floer homology, with
-its Lagrangian boundary conditions, needs a separate boundary adapter.
+$`\mathbb{R}_s \times \mathbb{R}_t` is holomorphic
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cylindrical")}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`).
+The cylinder $`\mathbb{R}_s \times \Sigma` here has no boundary; the strip $`[0, 1]_s \times \Sigma`
+of Heegaard Floer homology, with its Lagrangian boundary conditions, needs a separate boundary
+adapter.
 
 ## Main declarations
 
-* `TauCeti.heegaardEndEquiv`: the coordinate change `(a, (s, w)) ↦ ((s, -a), w)`.
-* `TauCeti.isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff`: the dictionary
-  between cylindrical complex structures in the two conventions.
-* `TauCeti.symplectizationForm_heegaardEndEquiv_symm_apply`: the symplectization form is the
-  split form of Lipshitz.
-* `TauCeti.not_isCylindricalComplexStructure_transport_symm_of_apply_eq`: the sign of `a = -t` is
-  forced.
+* {forward}`TauCeti.heegaardEndEquiv`: the coordinate change $`(a, (s, w)) \mapsto ((s, -a), w)`.
+* {forward}`TauCeti.isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff`: the
+  dictionary between cylindrical complex structures in the two conventions.
+* {forward}`TauCeti.symplectizationForm_heegaardEndEquiv_symm_apply`: the symplectization form is
+  the split form of Lipshitz.
+* {forward}`TauCeti.not_isCylindricalComplexStructure_transport_symm_of_apply_eq`: the sign of
+  $`a = -t` is forced.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. 10 (2006),
-  955–1097, arXiv:math/0502404, Section 1 (the almost complex structures on `Σ × [0, 1] × ℝ`).
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. 10 (2006),
+  955–1097, arXiv:math/0502404, Section 1 (the almost complex structures on
+  $`\Sigma \times [0, 1] \times \mathbb{R}`).
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, E. Zehnder, *Compactness results in
   symplectic field theory*, Geom. Topol. 7 (2003), 799–888, arXiv:math/0308183, §2.1 and §2.2
   (stable Hamiltonian structures and the almost complex structures on their cylinders).
@@ -79,15 +91,16 @@ open Module
 
 namespace TauCeti
 
-/-! ### The coordinate change `a = -t` -/
+/-! ### The coordinate change $`a = -t` -/
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
 variable (F) in
-/-- The **coordinate change of the Heegaard Floer end**: the linear equivalence
-`(a, (s, w)) ↦ ((s, -a), w)` from `ℝ_a × (ℝ_s × F)` to `(ℝ_s × ℝ_t) × F`. It reads the
-symplectization coordinate `a` of a cylinder `ℝ_a × V` over `V = ℝ_s × Σ` as `-t`, where `t` is
-the translation coordinate of Lipshitz's cylindrical reformulation. -/
+/-- The *coordinate change of the Heegaard Floer end*: the linear equivalence
+$`(a, (s, w)) \mapsto ((s, -a), w)` from $`\mathbb{R}_a \times (\mathbb{R}_s \times F)` to
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times F`. It reads the symplectization coordinate $`a` of a
+cylinder $`\mathbb{R}_a \times V` over $`V = \mathbb{R}_s \times \Sigma` as $`-t`, where $`t` is the
+translation coordinate of Lipshitz's cylindrical reformulation. -/
 def heegaardEndEquiv : (ℝ × (ℝ × F)) ≃ₗ[ℝ] ((ℝ × ℝ) × F) where
   toFun x := ((x.2.1, -x.1), x.2.2)
   invFun y := (-y.1.2, (y.1.1, y.2))
@@ -108,9 +121,10 @@ theorem heegaardEndEquiv_symm_apply (y : (ℝ × ℝ) × F) :
 
 variable {τ : LinearMap.BilinForm ℝ F}
 
-/-- **The symplectization form is the split form of Lipshitz.** Read through the coordinate change
-`a = -t`, the symplectization form `da ∧ ds + τ` of the first projection of `ℝ_s × F` and of `τ`
-on the second components is `ds ∧ dt + τ`, the form taming Lipshitz's almost complex structures. -/
+/-- *The symplectization form is the split form of Lipshitz.* Read through the coordinate change
+$`a = -t`, the symplectization form $`da \land ds + \tau` of the first projection of
+$`\mathbb{R}_s \times F` and of {lean}`τ` on the second components is $`ds \land dt + \tau`, the
+form taming Lipshitz's almost complex structures. -/
 theorem symplectizationForm_heegaardEndEquiv_symm_apply (x y : (ℝ × ℝ) × F) :
     Module.Dual.symplectizationForm (LinearMap.fst ℝ ℝ F)
         (τ.compl₁₂ (LinearMap.snd ℝ ℝ F) (LinearMap.snd ℝ ℝ F))
@@ -122,7 +136,7 @@ theorem symplectizationForm_heegaardEndEquiv_symm_apply (x y : (ℝ × ℝ) × F
 
 /-! ### Cylindrical complex structures in the two conventions -/
 
-/-- `J ∂ₜ = -∂ₛ` exactly when `J ∂ₛ = ∂ₜ`. -/
+/-- $`J \partial_t = -\partial_s` exactly when $`J \partial_s = \partial_t`. -/
 private theorem apply_zero_neg_one_eq_iff {J : AlmostComplexStructure ((ℝ × ℝ) × F)} :
     J ((0, -1), 0) = ((1, 0), 0) ↔ J ((1, 0), 0) = ((0, 1), 0) := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -131,8 +145,9 @@ private theorem apply_zero_neg_one_eq_iff {J : AlmostComplexStructure ((ℝ × �
   · rw [show (((0 : ℝ), (-1 : ℝ)), (0 : F)) = -(((0 : ℝ), (1 : ℝ)), (0 : F)) by ext <;> simp,
       J.toLinearMap.map_neg, J.apply_eq_neg_of_apply_eq h, neg_neg]
 
-/-- A complex structure on `ℝ × (ℝ × F)` that is cylindrical for the first projection of `ℝ × F`
-and for `τ` on the second components forces `τ` to be left-separating, by its positivity. -/
+/-- A complex structure on $`\mathbb{R} \times (\mathbb{R} \times F)` that is cylindrical for the
+first projection of $`\mathbb{R} \times F` and for {lean}`τ` on the second components forces
+{lean}`τ` to be left-separating, by its positivity. -/
 private theorem separatingLeft_of_isCylindricalComplexStructure
     {J : AlmostComplexStructure (ℝ × (ℝ × F))}
     (hJ : Module.Dual.IsCylindricalComplexStructure (LinearMap.fst ℝ ℝ F)
@@ -143,15 +158,16 @@ private theorem separatingLeft_of_isCylindricalComplexStructure
   rw [LinearMap.compl₁₂_apply, LinearMap.snd_apply, hw] at h
   exact lt_irrefl 0 h
 
-/-- **The dictionary between cylindrical complex structures.** Let `J` be a complex structure on
-`(ℝ_s × ℝ_t) × F`. Read through the coordinate change `a = -t`, `J` is cylindrical for the first
-projection of `ℝ_s × F` and for `τ` on the second components, that is `J ∂_a = ∂ₛ`, `J` preserves
-`{0} × F` and is compatible with `τ` there, exactly when
+/-- *The dictionary between cylindrical complex structures.* Let {lean}`J` be a complex structure on
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times F`. Read through the coordinate change $`a = -t`,
+{lean}`J` is cylindrical for the first projection of $`\mathbb{R}_s \times F` and for {lean}`τ` on
+the second components, that is $`J \partial_a = \partial_s`, {lean}`J` preserves $`\{0\} \times F`
+and is compatible with {lean}`τ` there, exactly when
 
-* `J ∂ₛ = ∂ₜ`, as for Lipshitz's almost complex structures;
-* `J` preserves the vertical subspace `{0} × F`;
-* `τ (w, J w) > 0` for every nonzero vertical `w`, and `τ` is invariant under `J` on vertical
-  vectors. -/
+* $`J \partial_s = \partial_t`, as for Lipshitz's almost complex structures;
+* {lean}`J` preserves the vertical subspace $`\{0\} \times F`;
+* $`\tau(w, J w) > 0` for every nonzero vertical $`w`, and {lean}`τ` is invariant under {lean}`J` on
+  vertical vectors. -/
 theorem isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff
     (J : AlmostComplexStructure ((ℝ × ℝ) × F)) :
     Module.Dual.IsCylindricalComplexStructure (LinearMap.fst ℝ ℝ F)
@@ -203,11 +219,12 @@ theorem isCylindricalComplexStructure_transport_heegaardEndEquiv_symm_iff
     · rw [(hker v).1 hv, (hker w).1 hw, hvert, hvert]
       exact h₄ v.2 w.2
 
-/-- **The sign of `a = -t` is forced.** Under an identification of `ℝ_a × (ℝ_s × F)` with
-`(ℝ_s × ℝ_t) × F` reading `a` as `t`, that is `(a, (s, w)) ↦ ((s, a), w)`, no complex structure `J`
-on `(ℝ_s × ℝ_t) × F` with `J ∂ₛ = ∂ₜ` is cylindrical for the first projection of `ℝ_s × F` and any
-form `τ` on the second components: it sends `∂_a = ∂ₜ` to `-∂ₛ`, the negative of the Reeb
-vector. -/
+/-- *The sign of $`a = -t` is forced.* Under an identification of
+$`\mathbb{R}_a \times (\mathbb{R}_s \times F)` with $`(\mathbb{R}_s \times \mathbb{R}_t) \times F`
+reading $`a` as $`t`, that is $`(a, (s, w)) \mapsto ((s, a), w)`, no complex structure {lean}`J` on
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times F` with $`J \partial_s = \partial_t` is cylindrical for
+the first projection of $`\mathbb{R}_s \times F` and any form {lean}`τ` on the second components: it
+sends $`\partial_a = \partial_t` to $`-\partial_s`, the negative of the Reeb vector. -/
 theorem not_isCylindricalComplexStructure_transport_symm_of_apply_eq
     {e : (ℝ × (ℝ × F)) ≃ₗ[ℝ] ((ℝ × ℝ) × F)}
     (he : ∀ x, e x = ((x.2.1, x.1), x.2.2)) {J : AlmostComplexStructure ((ℝ × ℝ) × F)}
@@ -229,10 +246,12 @@ theorem not_isCylindricalComplexStructure_transport_symm_of_apply_eq
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The dictionary produces tame structures.** If `J` on `(ℝ_s × ℝ_t) × F` is cylindrical for
-the first projection of `ℝ_s × F` and for an alternating form `τ` on the second components, read
-through the coordinate change `a = -t`, then `J` is tamed by the split form `ds ∧ dt + τ`. This is
-the tameness condition of Lipshitz's cylindrical almost complex structures. -/
+/-- *The dictionary produces tame structures.* If {lean}`J` on
+$`(\mathbb{R}_s \times \mathbb{R}_t) \times F` is cylindrical for the first projection of
+$`\mathbb{R}_s \times F` and for an alternating form {lean}`τ` on the second components, read
+through the coordinate change $`a = -t`, then {lean}`J` is tamed by the split form
+$`ds \land dt + \tau`. This is the tameness condition of Lipshitz's cylindrical almost complex
+structures. -/
 theorem mul_sub_mul_add_apply_pos_of_isCylindricalComplexStructure_transport
     (hτ : τ.IsAlt) {J : AlmostComplexStructure ((ℝ × ℝ) × F)}
     (hJ : Module.Dual.IsCylindricalComplexStructure (LinearMap.fst ℝ ℝ F)

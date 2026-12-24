@@ -12,17 +12,19 @@ public import TauCeti.Analysis.Complex.Coordinates
 public import TauCeti.Analysis.SpecialFunctions.Complex.Log.Deriv
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # A local logarithmic angle branch for the helicoid
 
-The logarithm is taken after rotating the chosen polar basepoint to the positive real axis.
-This gives a smooth Cartesian angle germ at every point of the polar cover, agreeing with
-the unrestricted polar angle on the open sector of half-width `π` centered at the basepoint’s angle.
+The logarithm is taken after rotating the chosen polar basepoint to the positive real axis. This
+gives a smooth Cartesian angle germ at every point of the polar cover, agreeing with the
+unrestricted polar angle on the open sector of half-width $`\pi` centered at the basepoint’s angle.
 
 We compute the first derivative, Hessian, Cartesian coordinate entries and gradient throughout
 the rotated slit plane. The Laplacian and the Hessian on two copies of the gradient vanish
 there. The minimal graph equation for real multiples of this branch is established in
-`TauCeti.Geometry.Euclidean.MinimalGraph.Equation.Helicoid`.
+{module -checked}`TauCeti.Geometry.Euclidean.MinimalGraph.Equation.Helicoid`.
 -/
 
 public noncomputable section
@@ -53,7 +55,8 @@ theorem angleBranch_def (p : PolarPoint) (x : Plane) :
   simp only [angleBranch_def, projection_deckShift, angle_deckShift]
   ring
 
-/-- On the sector centered at `p`, the Cartesian branch recovers the unrestricted polar angle. -/
+/-- On the sector centered at {lean}`p`, the Cartesian branch recovers the unrestricted polar angle.
+-/
 @[grind =] theorem angleBranch_repr_projection_of_abs_lt (p q : PolarPoint)
     (h : |angle q - angle p| < Real.pi) :
     angleBranch p (Complex.orthonormalBasisOneI.repr (projection q)) = angle q := by
@@ -150,7 +153,7 @@ theorem fderiv_fderiv_angleBranch_apply (p : PolarPoint) (x : Plane) (v w : Plan
   rw [hscalar] at hderiv
   exact hderiv.symm
 
-/-- The `x` partial derivative of the angle on its slit domain. -/
+/-- The {lean}`x` partial derivative of the angle on its slit domain. -/
 theorem fderiv_angleBranch_x (p : PolarPoint) (x : Plane)
     (hx : Complex.orthonormalBasisOneI.repr.symm x / projection p ∈ Complex.slitPlane) :
     fderiv ℝ (angleBranch p)
@@ -161,7 +164,7 @@ theorem fderiv_angleBranch_x (p : PolarPoint) (x : Plane)
   simpa [Complex.div_im] using
     fderiv_angleBranch_apply p x (EuclideanSpace.single 0 1) hx
 
-/-- The `y` partial derivative of the angle on its slit domain. -/
+/-- The $`y` partial derivative of the angle on its slit domain. -/
 theorem fderiv_angleBranch_y (p : PolarPoint) (x : Plane)
     (hx : Complex.orthonormalBasisOneI.repr.symm x / projection p ∈ Complex.slitPlane) :
     fderiv ℝ (angleBranch p)
@@ -172,7 +175,7 @@ theorem fderiv_angleBranch_y (p : PolarPoint) (x : Plane)
   simpa [Complex.div_im] using
     fderiv_angleBranch_apply p x (EuclideanSpace.single 1 1) hx
 
-/-- The `xx` Hessian entry of the angle on its slit domain. -/
+/-- The $`xx` Hessian entry of the angle on its slit domain. -/
 theorem fderiv_fderiv_angleBranch_xx (p : PolarPoint) (x : Plane)
     (hx : Complex.orthonormalBasisOneI.repr.symm x / projection p ∈ Complex.slitPlane) :
     fderiv ℝ (fderiv ℝ (angleBranch p))
@@ -188,7 +191,7 @@ theorem fderiv_fderiv_angleBranch_xx (p : PolarPoint) (x : Plane)
       simpa using h
     _ = _ := Complex.neg_im_one_div_sq (Complex.orthonormalBasisOneI.repr.symm x)
 
-/-- The `xy` Hessian entry of the angle on its slit domain. -/
+/-- The $`xy` Hessian entry of the angle on its slit domain. -/
 theorem fderiv_fderiv_angleBranch_xy (p : PolarPoint) (x : Plane)
     (hx : Complex.orthonormalBasisOneI.repr.symm x / projection p ∈ Complex.slitPlane) :
     fderiv ℝ (fderiv ℝ (angleBranch p))
@@ -204,7 +207,7 @@ theorem fderiv_fderiv_angleBranch_xy (p : PolarPoint) (x : Plane)
       simpa using h
     _ = _ := Complex.neg_im_I_div_sq (Complex.orthonormalBasisOneI.repr.symm x)
 
-/-- The `yy` Hessian entry of the angle on its slit domain. -/
+/-- The $`yy` Hessian entry of the angle on its slit domain. -/
 theorem fderiv_fderiv_angleBranch_yy (p : PolarPoint) (x : Plane)
     (hx : Complex.orthonormalBasisOneI.repr.symm x / projection p ∈ Complex.slitPlane) :
     fderiv ℝ (fderiv ℝ (angleBranch p))

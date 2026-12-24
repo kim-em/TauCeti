@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Face.Lattice
 public import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face generation and finiteness of the face lattice
@@ -17,16 +20,17 @@ determined by a subset of any fixed finite generating set.
 
 ## Main declarations
 
-* `PointedCone.IsFaceOf.eq_hull_inter_of_eq_hull`: a face of the hull of a set is the hull of the
-  generators lying in that face.
-* `PointedCone.IsFaceOf.eq_bot_or_eq_of_hull_singleton`: a face of a singly generated cone is
-  either the zero cone or the whole cone.
-* `PointedCone.FG.finite_face`: the face lattice of a finitely generated pointed cone is finite.
+* {forward}`PointedCone.IsFaceOf.eq_hull_inter_of_eq_hull`: a face of the hull of a set is the hull
+  of the generators lying in that face.
+* {forward}`PointedCone.IsFaceOf.eq_bot_or_eq_of_hull_singleton`: a face of a singly generated cone
+  is either the zero cone or the whole cone.
+* {forward}`PointedCone.FG.finite_face`: the face lattice of a finitely generated pointed cone is
+  finite.
 
 ## References
 
 This is the elementary face description for polyhedral cones; see D. Cox, J. Little and
-H. Schenck, *Toric Varieties*, Proposition 1.2.2.
+H. Schenck, _Toric Varieties_, Proposition 1.2.2.
 -/
 
 public section

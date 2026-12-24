@@ -36,7 +36,8 @@ isomorphism is given by a coordinate chart.
   range is the chart source ({forward}`TauCeti.holomorphicStructureSheaf.range_chartImmersion`),
   which contains $`x` ({forward}`TauCeti.holomorphicStructureSheaf.mem_range_chartImmersion`).
 * {forward}`TauCeti.holomorphicStructureSheaf.chartImmersionOver` of $`I`, $`X` and $`x`: the
-  universe lift of `chartImmersion I x` as a morphism over
+  universe lift of {forward}`TauCeti.holomorphicStructureSheaf.chartImmersion` of $`I` and $`x`
+  as a morphism over
   $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`
   ({forward}`TauCeti.holomorphicStructureSheaf.uliftMap_chartImmersion_comp_hom`).
 * {forward}`TauCeti.holomorphicStructureSheaf.isComplexAnalyticSpace_toOver`: the local-model
@@ -62,7 +63,8 @@ isomorphism is given by a coordinate chart.
 * {forward}`TauCeti.closedAnalyticSubspace.isComplexAnalyticSpace_toOver`: more generally, the
   closed analytic subspace of $`X` cut out by a finitely generated ideal $`J` of holomorphic
   functions satisfies the local-model condition, and
-  `TauCeti.ComplexAnalyticSpace.ofClosedAnalyticSubspace J hJ` is this complex analytic space. For
+  {forward}`TauCeti.ComplexAnalyticSpace.ofClosedAnalyticSubspace` of $`J` and the finite
+  generation hypothesis hJ is this complex analytic space. For
   an open subset of $`\mathbb{C}^n` these are the local models themselves.
 
 For a point $`x`, the inverse of the chart at $`x`, read in linear coordinates

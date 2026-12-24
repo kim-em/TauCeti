@@ -9,33 +9,38 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.Geometry.Hodge.BilinearForm
 public import TauCeti.Geometry.Hodge.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification of an integral module
 
-The realification of an integral module `V` is the scalar extension `ℝ ⊗[ℤ] V`.  If an
-abstract complexification `Vℂ` of the same module is given through `IsBaseChange`, associativity
-of scalar extension identifies `ℂ ⊗[ℝ] (ℝ ⊗[ℤ] V)` with `Vℂ`.  This equivalence
-intertwines ordinary conjugation on the left with the lattice-induced conjugation on the right.
+The realification of an integral module $`V` is the scalar extension
+$`\mathbb{R} \otimes_{\mathbb{Z}} V`. If an abstract complexification $`V_{\mathbb{C}}` of the same
+module is given through {name}`IsBaseChange`, associativity of scalar extension identifies
+$`\mathbb{C} \otimes_{\mathbb{R}} (\mathbb{R} \otimes_{\mathbb{Z}} V)` with $`V_{\mathbb{C}}`. This
+equivalence intertwines ordinary conjugation on the left with the lattice-induced conjugation on the
+right.
 
 The comparison is the base-change bridge needed to transfer real linear data on an integral module,
 such as an almost complex structure or the real scalar extension of an integral bilinear form, to
-its chosen abstract complexification.  Under it the real points of the lattice-induced conjugation
-are exactly the image of the realification, `1 ⊗ₜ x`, and a complexified integral form takes on
-them the values of its real scalar extension.
+its chosen abstract complexification. Under it the real points of the lattice-induced conjugation
+are exactly the image of the realification, $`1 \otimes x`, and a complexified integral form takes
+on them the values of its real scalar extension.
 
 ## Main declarations
 
-* `TauCeti.Hodge.Realification`: the real scalar extension of an integral module.
-* `TauCeti.Hodge.realificationComplexEquiv`: the canonical comparison between its complexification
-  and an abstract complexification of the original integral module.
-* `TauCeti.Hodge.realificationComplexEquiv_conj`: compatibility of that comparison with
+* {forward}`TauCeti.Hodge.Realification`: the real scalar extension of an integral module.
+* {forward}`TauCeti.Hodge.realificationComplexEquiv`: the canonical comparison between its
+  complexification and an abstract complexification of the original integral module.
+* {forward}`TauCeti.Hodge.realificationComplexEquiv_conj`: compatibility of that comparison with
   conjugation.
-* `TauCeti.Hodge.integralMapToComplex_realificationComplexEquiv`: complexifying an integral map
-  is the same as extending its realification to `ℂ`.
-* `TauCeti.Hodge.exists_eq_realificationComplexEquiv_one_tmul`: every real point of the abstract
-  complexification comes from the realification.
-* `TauCeti.Hodge.bilinForm_realificationComplexEquiv_one_tmul`: on such points a
+* {forward}`TauCeti.Hodge.integralMapToComplex_realificationComplexEquiv`: complexifying an integral
+  map is the same as extending its realification to $`\mathbb{C}`.
+* {forward}`TauCeti.Hodge.exists_eq_realificationComplexEquiv_one_tmul`: every real point of the
+  abstract complexification comes from the realification.
+* {forward}`TauCeti.Hodge.bilinForm_realificationComplexEquiv_one_tmul`: on such points a
   complexified integral form is the real scalar extension of that form.
 -/
 
@@ -53,7 +58,7 @@ variable {V : Type u} {Vℂ : Type v}
 variable [AddCommGroup V] [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℂ : V →ₗ[ℤ] Vℂ}
 
-/-- The realification `ℝ ⊗[ℤ] V` of an integral module. -/
+/-- The realification $`\mathbb{R} \otimes_{\mathbb{Z}} V` of an integral module. -/
 abbrev Realification (V : Type u) [AddCommGroup V] :=
   ℝ ⊗[ℤ] V
 
@@ -134,9 +139,9 @@ theorem realificationComplexEquiv_symm_conj (hℂ : IsBaseChange ℂ ιℂ) (x :
 variable {V' Vℂ' : Type*} [AddCommGroup V'] [AddCommGroup Vℂ'] [Module ℂ Vℂ']
   {ιℂ' : V' →ₗ[ℤ] Vℂ'}
 
-/-- **Complexification through the realification.** The complexification of an integral linear map
-`f : V → V'` agrees, under the realification comparisons, with the complex extension of its real
-extension `ℝ ⊗ f`. -/
+/-- *Complexification through the realification.* The complexification of an integral linear map
+$`f : V \to V'` agrees, under the realification comparisons, with the complex extension of its real
+extension $`\mathbb{R} \otimes f`. -/
 theorem integralMapToComplex_realificationComplexEquiv (hℂ : IsBaseChange ℂ ιℂ)
     (hℂ' : IsBaseChange ℂ ιℂ') (f : V →ₗ[ℤ] V') (x : ℂ ⊗[ℝ] Realification V) :
     integralMapToComplex hℂ ιℂ' f (realificationComplexEquiv hℂ x) =
@@ -159,7 +164,7 @@ theorem latticeConj_realificationComplexEquiv_one_tmul (hℂ : IsBaseChange ℂ 
       realificationComplexEquiv hℂ (1 ⊗ₜ[ℝ] x) := by
   rw [← realificationComplexEquiv_conj, tmulConj_tmul, map_one]
 
-/-- **The real points of the abstract complexification are the realification.** Every vector
+/-- *The real points of the abstract complexification are the realification.* Every vector
 fixed by the lattice-induced conjugation is the image of a real vector under the realification
 comparison. -/
 theorem exists_eq_realificationComplexEquiv_one_tmul (hℂ : IsBaseChange ℂ ιℂ) {y : Vℂ}
@@ -171,7 +176,7 @@ theorem exists_eq_realificationComplexEquiv_one_tmul (hℂ : IsBaseChange ℂ ι
   obtain ⟨x, hx⟩ := (tmulConj_eq_self_iff _ _).mp hfix
   exact ⟨x, by rw [← hx, LinearEquiv.apply_symm_apply]⟩
 
-/-- **On real points a complexified integral form is the real scalar extension of the form.**
+/-- *On real points a complexified integral form is the real scalar extension of the form.*
 The complexification of an integral bilinear form, evaluated on the images of two real vectors
 under the realification comparison, is the real scalar extension of the form evaluated on those
 vectors. -/

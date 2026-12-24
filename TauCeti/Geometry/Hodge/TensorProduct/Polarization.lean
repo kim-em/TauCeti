@@ -10,37 +10,42 @@ public import TauCeti.Geometry.Hodge.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of polarized Hodge structures
 
-If `Q` polarizes an integral pure Hodge structure `V` of weight `n` and `Q'` polarizes `V'` of
-weight `n'`, then the tensor product form `Q ⊗ Q'` polarizes the tensor product `V ⊗ V'` of weight
-`n + n'` (`TauCeti.Hodge.HodgeStructure.tensorProduct`, carried by the tensor product of the
-lattices).
+If $`Q` polarizes an integral pure Hodge structure $`V` of weight $`n` and $`Q'` polarizes $`V'` of
+weight $`n'`, then the tensor product form $`Q \otimes Q'` polarizes the tensor product
+$`V \otimes V'` of weight $`n + n'` ({name}`TauCeti.Hodge.HodgeStructure.tensorProduct`, carried by
+the tensor product of the lattices).
 
 The Weil operator of the tensor product is the tensor product of the Weil operators, so the Hodge
-form of `Q ⊗ Q'` is the tensor product of the Hodge forms of `Q` and `Q'`; as a tensor product of
-positive definite Hermitian forms it is positive definite, which is the second Hodge–Riemann
-relation. The first Hodge–Riemann relation holds because the Hodge component `H^{p,q}` of the
-tensor product is spanned by the products of the components of `V` and `V'` whose bidegrees add
-up to `(p,q)`. Positivity also gives nondegeneracy, which descends to the integral form because a
-lattice carrying a nondegenerate form is torsion-free, hence flat over `ℤ`.
+form of $`Q \otimes Q'` is the tensor product of the Hodge forms of $`Q` and $`Q'`; as a tensor
+product of positive definite Hermitian forms it is positive definite, which is the second
+Hodge–Riemann relation. The first Hodge–Riemann relation holds because the Hodge component
+$`H^{p,q}` of the tensor product is spanned by the products of the components of $`V` and $`V'`
+whose bidegrees add up to $`(p,q)`. Positivity also gives nondegeneracy, which descends to the
+integral form because a lattice carrying a nondegenerate form is torsion-free, hence flat over
+$`\mathbb{Z}`.
 
 Consequently polarizable Hodge structures are closed under tensor products.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsPolarization.tensorProduct`: the tensor product of two polarizing forms
+* {forward}`TauCeti.Hodge.IsPolarization.tensorProduct`: the tensor product of two polarizing forms
   polarizes the tensor product.
-* `TauCeti.Hodge.Polarization.tensorProduct`: the tensor product of two polarizations.
-* `TauCeti.Hodge.Polarization.tensorProduct_hodgeForm_tmul_tmul`: the Hodge form on pure tensors.
-* `TauCeti.Hodge.IsPolarizable.tensorProduct`: a tensor product of polarizable pure Hodge
+* {forward}`TauCeti.Hodge.Polarization.tensorProduct`: the tensor product of two polarizations.
+* {forward}`TauCeti.Hodge.Polarization.tensorProduct_hodgeForm_tmul_tmul`: the Hodge form on pure
+  tensors.
+* {forward}`TauCeti.Hodge.IsPolarizable.tensorProduct`: a tensor product of polarizable pure Hodge
   structures is polarizable.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.1; Peters–Steenbrink, *Mixed Hodge Structures*, §2.1.
+Deligne, _Théorie de Hodge II_, §2.1; Peters–Steenbrink, _Mixed Hodge Structures_, §2.1.
 -/
 
 public section
@@ -91,7 +96,7 @@ namespace IsPolarization
 variable {hs : HodgeStructure hℂ n} {hs' : HodgeStructure h'ℂ n'}
 variable {Q : LinearMap.BilinForm ℤ V} {Q' : LinearMap.BilinForm ℤ V'}
 
-/-- The complexified tensor product form has the weight symmetry of weight `n + n'`. -/
+/-- The complexified tensor product form has the weight symmetry of weight $`n + n'`. -/
 private theorem tmul_symm_weight (h : IsPolarization hℂ hs Q) (h' : IsPolarization h'ℂ hs' Q')
     (x y : Vℂ ⊗[ℂ] V'ℂ) :
     (bilinForm hℂ Q).tmul (bilinForm h'ℂ Q') y x =
@@ -154,9 +159,9 @@ private theorem tmul_weilOperator_conj_self_pos (h : IsPolarization hℂ hs Q)
     TensorProduct.map_tmul, LinearMap.BilinForm.tensorDistrib_tmul, smul_eq_mul,
     latticeConjugation_toEquiv_apply, latticeConjugation_toEquiv_apply, mul_comm]
 
-/-- **The tensor product of two polarizing forms polarizes the tensor product.** If `Q`
-polarizes a Hodge structure of weight `n` and `Q'` one of weight `n'`, then `Q ⊗ Q'` polarizes
-their tensor product, of weight `n + n'`. -/
+/-- *The tensor product of two polarizing forms polarizes the tensor product.* If {lean}`Q`
+polarizes a Hodge structure of weight {lean}`n` and {lean}`Q'` one of weight {lean}`n'`, then
+$`Q \otimes Q'` polarizes their tensor product, of weight $`n + n'`. -/
 theorem tensorProduct (h : IsPolarization hℂ hs Q) (h' : IsPolarization h'ℂ hs' Q') :
     IsPolarization (isBaseChange_tensorLatticeMap hℂ h'ℂ) (hs.tensorProduct hs') (Q.tmul Q') := by
   -- Read `Q ⊗ Q'` through the canonical `ℤ`-module structure of `V ⊗[ℤ] V'`, the one the fields of
@@ -250,7 +255,7 @@ theorem Polarization.tensorProduct_hodgeForm_tmul_tmul (P : Polarization hℂ hs
     TensorProduct.map_tmul, LinearMap.BilinForm.tensorDistrib_tmul, smul_eq_mul]
   exact mul_comm _ _
 
-/-- **Polarizable Hodge structures are closed under tensor products.** -/
+/-- *Polarizable Hodge structures are closed under tensor products.* -/
 theorem IsPolarizable.tensorProduct (h : IsPolarizable hℂ hs) (h' : IsPolarizable h'ℂ hs') :
     IsPolarizable (isBaseChange_tensorLatticeMap hℂ h'ℂ) (hs.tensorProduct hs') := by
   obtain ⟨P⟩ := isPolarizable_iff_nonempty.1 h

@@ -13,69 +13,79 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import TauCeti.Topology.Algebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal group acts on the sphere by diffeomorphisms
 
-A linear isometry equivalence of a real inner product space `E` preserves norms, so it restricts
-to a self-map of the unit sphere; this file shows that restriction is a diffeomorphism of the
-sphere as an analytic manifold, and assembles the restrictions into a group homomorphism
-`(E ≃ₗᵢ[ℝ] E) →* Diff (𝓡 n) (sphere (0 : E) 1) m` into the self-diffeomorphism group of
-`TauCeti.Geometry.Diffeomorphism.Group`. Taking `E = EuclideanSpace ℝ (Fin (n + 1))`, whose
-linear isometry group is the orthogonal group `O(n + 1)`, this is the reference inclusion
-`O(n + 1) → Diff(Sⁿ)`.
+A linear isometry equivalence of a real inner product space $`E` preserves norms, so it restricts to
+a self-map of the unit sphere; this file shows that restriction is a diffeomorphism of the sphere as
+an analytic manifold, and assembles the restrictions into a group homomorphism from the group of
+linear isometry equivalences of $`E` to the group $`\operatorname{Diff}(S)` of $`C^m`
+self-diffeomorphisms of the unit sphere $`S` of $`E`, modelled on $`\mathcal{R} n`, into the
+self-diffeomorphism group of {module}`TauCeti.Geometry.Diffeomorphism.Group`. Taking
+{forward_lean}`E = EuclideanSpace ℝ (Fin (n + 1))`, whose linear isometry group is the orthogonal
+group $`O(n + 1)`, this is the reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)`.
 
-The inclusion is continuous for the subspace topology on `O(n + 1)` and the weak Whitney `C^m`
-topology on the diffeomorphism group, from `TauCeti.Geometry.Diffeomorphism.Topology`. More
-generally, restricting a continuous family of linear isometry equivalences to the unit sphere
-gives a continuous family of `C^m` maps. This is the map whose source and target the Smale
-conjecture `Diff(S³) ≃ O(4)` (`[Kir97, Problem 4.34]`, Hatcher) compares: the conjecture asserts
-that `TauCeti.orthogonalToDiffSphere 3 ω` is a homotopy equivalence, a statement that needs the
-continuity proved here.
+The inclusion is continuous for the subspace topology on $`O(n + 1)` and the weak Whitney $`C^m`
+topology on the diffeomorphism group, from {module}`TauCeti.Geometry.Diffeomorphism.Topology`. More
+generally, restricting a continuous family of linear isometry equivalences to the unit sphere gives
+a continuous family of $`C^m` maps. This is the map whose source and target the Smale conjecture
+$`\operatorname{Diff}(S^3) \simeq O(4)` (Kir97, Problem 4.34, Hatcher) compares: the conjecture
+asserts that {forward_lean}`TauCeti.orthogonalToDiffSphere 3 ω` is a homotopy equivalence, a
+statement that needs the continuity proved here.
 
 ## Main definitions
 
-* `LinearIsometryEquiv.unitSphereEquiv`: the self-equivalence of the unit sphere
+* {name}`LinearIsometryEquiv.unitSphereEquiv`: the self-equivalence of the unit sphere
   obtained by restricting a linear isometry equivalence.
-* `LinearIsometryEquiv.unitSphereDiffeomorph`: that restriction as a `C^m`
-  diffeomorphism of the unit sphere, viewed as a manifold modelled on `𝓡 n`.
-* `LinearIsometryEquiv.unitSphereDiffHom`: the group homomorphism
-  `(E ≃ₗᵢ[ℝ] E) →* Diff (𝓡 n) (sphere (0 : E) 1) m`.
-* `TauCeti.orthogonalToDiffSphere`: the reference inclusion `O(n + 1) → Diff(Sⁿ)`, the case
-  `E = EuclideanSpace ℝ (Fin (n + 1))` of `unitSphereDiffHom`.
+* {forward}`LinearIsometryEquiv.unitSphereDiffeomorph`: that restriction as a $`C^m`
+  diffeomorphism of the unit sphere, viewed as a manifold modelled on $`\mathcal{R} n`.
+* {forward}`LinearIsometryEquiv.unitSphereDiffHom`: the group homomorphism
+  $`(E \simeq_{\ell i}[\mathbb{R}] E) \to^{*} \operatorname{Diff}^{m}_{\mathcal{R} n}(S(E))` from
+  the linear isometry equivalences of $`E` to the $`C^m` diffeomorphisms of its unit sphere $`S(E)`.
+* {forward}`TauCeti.orthogonalToDiffSphere`: the reference inclusion
+  $`O(n + 1) \to \operatorname{Diff}(S^n)`, the case
+  {forward_lean}`E = EuclideanSpace ℝ (Fin (n + 1))` of
+  {forward (full := LinearIsometryEquiv.unitSphereDiffHom)}`unitSphereDiffHom`.
 
 ## Main results
 
-* `LinearIsometryEquiv.contMDiff_unitSphereEquiv`: the restriction to the unit sphere is
-  `C^m` for every smoothness exponent, so the linear isometry group acts on the unit sphere by
-  `C^m` maps (a `ContMDiffConstSMul` instance). So does the group of linear isometries over any
-  scalar ring, such as the unitary group of a complex inner product space, since by the
+* {forward}`LinearIsometryEquiv.contMDiff_unitSphereEquiv`: the restriction to the unit sphere is
+  $`C^m` for every smoothness exponent, so the linear isometry group acts on the unit sphere by
+  $`C^m` maps (a {name}`ContMDiffConstSMul` instance). So does the group of linear isometries over
+  any scalar ring, such as the unitary group of a complex inner product space, since by the
   Mazur–Ulam theorem they are real linear.
-* `LinearIsometryEquiv.mvfderiv_coe_sphere_unitSphereEquiv`: the differential of the restriction,
-  read in the ambient spaces through the sphere inclusions, is the linear isometry itself.
-* `LinearIsometryEquiv.isometry_unitSphereEquiv`: it is an isometry for the distance the
-  sphere inherits from `E`, so the action is by isometries of the round sphere.
-* `LinearIsometryEquiv.unitSphereDiffeomorph_neg_apply`: the diffeomorphism induced by
-  `-1 ∈ O(n + 1)` is the antipodal map.
-* `TauCeti.LinearMap.eq_of_eqOn_unitSphere`: a linear map is
+* {forward}`LinearIsometryEquiv.mvfderiv_coe_sphere_unitSphereEquiv`: the differential of the
+  restriction, read in the ambient spaces through the sphere inclusions, is the linear isometry
+  itself.
+* {name}`LinearIsometryEquiv.isometry_unitSphereEquiv`: it is an isometry for the distance the
+  sphere inherits from $`E`, so the action is by isometries of the round sphere.
+* {forward}`LinearIsometryEquiv.unitSphereDiffeomorph_neg_apply`: the diffeomorphism induced by
+  $`-1 \in O(n + 1)` is the antipodal map.
+* {name}`TauCeti.LinearMap.eq_of_eqOn_unitSphere`: a linear map is
   determined by its values on the unit sphere, whence
-  `LinearIsometryEquiv.unitSphereDiffHom_injective` and
-  `TauCeti.orthogonalToDiffSphere_injective`: the inclusion is injective, so `O(n + 1)` is
-  realised as a subgroup of `Diff(Sⁿ)`.
-* `Continuous.toContMDiffMap_unitSphereDiffeomorph`: the restriction to the unit sphere of a
-  continuous family of linear isometry equivalences is continuous in the weak Whitney topology.
-* `TauCeti.continuous_orthogonalToDiffSphere`: the reference inclusion `O(n + 1) → Diff(Sⁿ)` is
-  continuous, and `TauCeti.isClosedEmbedding_orthogonalToDiffSphere`: it is a closed embedding.
-* `TauCeti.continuousOrthogonalToDiffSphere`: the reference inclusion packaged as a continuous
-  map.
+  {forward}`LinearIsometryEquiv.unitSphereDiffHom_injective` and
+  {forward}`TauCeti.orthogonalToDiffSphere_injective`: the inclusion is injective, so $`O(n + 1)` is
+  realised as a subgroup of $`\operatorname{Diff}(S^n)`.
+* {forward}`Continuous.toContMDiffMap_unitSphereDiffeomorph`: the restriction to the unit sphere of
+  a continuous family of linear isometry equivalences is continuous in the weak Whitney topology.
+* {forward}`TauCeti.continuous_orthogonalToDiffSphere`: the reference inclusion
+  $`O(n + 1) \to \operatorname{Diff}(S^n)` is continuous, and
+  {forward}`TauCeti.isClosedEmbedding_orthogonalToDiffSphere`: it is a closed embedding.
+* {forward}`TauCeti.continuousOrthogonalToDiffSphere`: the reference inclusion packaged as a
+  continuous map.
 
 ## Implementation notes
 
-The declarations extending `LinearIsometryEquiv` here and in
-`TauCeti.Geometry.Sphere.LinearIsometry` live in the root-level `LinearIsometryEquiv` namespace,
-allowing receiver notation. The reference inclusion remains project-owned top-level API in
-`TauCeti`; the auxiliary linear-map lemma remains in `TauCeti.LinearMap` as explained in the
-generic file.
+The declarations extending {name}`LinearIsometryEquiv` here and in
+{module}`TauCeti.Geometry.Sphere.LinearIsometry` live in the root-level {name}`LinearIsometryEquiv`
+namespace, allowing receiver notation. The reference inclusion remains project-owned top-level API
+as {forward}`TauCeti.orthogonalToDiffSphere`; the
+auxiliary linear-map lemma remains in the TauCeti.LinearMap namespace as explained
+in the generic file.
 -/
 
 public section
@@ -91,8 +101,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 variable {n k : ℕ} [Fact (finrank ℝ E = n + 1)] [Fact (finrank ℝ F = k + 1)] {m : ℕ∞ω}
 
-/-- The restriction of a linear isometry equivalence to the unit sphere is `C^m`, for every
-smoothness exponent `m`. -/
+/-- The restriction of a linear isometry equivalence to the unit sphere is $`C^m`, for every
+smoothness exponent {lean}`m`. -/
 theorem contMDiff_unitSphereEquiv (e : E ≃ₗᵢ[ℝ] F) :
     ContMDiff (𝓡 n) (𝓡 k) m (unitSphereEquiv e) := by
   have h : ContMDiff (𝓡 n) 𝓘(ℝ, F) m fun x : sphere (0 : E) 1 => e (x : E) :=
@@ -134,8 +144,9 @@ theorem coe_unitSphereDiffeomorph_apply (e : E ≃ₗᵢ[ℝ] F) (x : sphere (0 
     ((unitSphereDiffeomorph (n := n) (k := k) e m x : sphere (0 : F) 1) : F) = e x :=
   coe_unitSphereEquiv_apply e x
 
-/-- The underlying function of `unitSphereDiffeomorph e m` is the restriction of `e` to the unit
-spheres. Not a simp lemma: `coe_unitSphereDiffeomorph_apply` already evaluates the coordinates. -/
+/-- The underlying function of {lean}`unitSphereDiffeomorph (n := n) (k := k) e m` is the
+restriction of {lean}`e` to the unit spheres. Not a simp lemma:
+{name}`coe_unitSphereDiffeomorph_apply` already evaluates the coordinates. -/
 theorem coe_unitSphereDiffeomorph (e : E ≃ₗᵢ[ℝ] F) :
     ⇑(unitSphereDiffeomorph (n := n) (k := k) e m) = unitSphereEquiv e :=
   (rfl)
@@ -154,17 +165,18 @@ theorem unitSphereDiffeomorph_symm (e : E ≃ₗᵢ[ℝ] F) :
       unitSphereDiffeomorph_toEquiv,
       unitSphereEquiv_symm]) x
 
-/-- The antipodal map of the unit sphere is the diffeomorphism induced by `-1`, the element of
-`O(n + 1)` given by `LinearIsometryEquiv.neg`. In particular Mathlib's `contMDiff_neg_sphere` is
-the case `e = -1` of `contMDiff_unitSphereEquiv`. -/
+/-- The antipodal map of the unit sphere is the diffeomorphism induced by $`-1`, the element of
+$`O(n + 1)` given by {name}`LinearIsometryEquiv.neg`. In particular Mathlib's
+{name}`contMDiff_neg_sphere` is the case $`e = -1` of {name}`contMDiff_unitSphereEquiv`. -/
 theorem unitSphereDiffeomorph_neg_apply (x : sphere (0 : E) 1) :
     unitSphereDiffeomorph (n := n) (k := n) (_root_.LinearIsometryEquiv.neg ℝ) m x = -x := by
   ext
   simp
 
-/-- The inclusion of the linear isometry group of `E` into the group of self-diffeomorphisms of
-its unit sphere. For `E = EuclideanSpace ℝ (Fin (n + 1))` this is the reference inclusion
-`O(n + 1) → Diff(Sⁿ)`; see `TauCeti.orthogonalToDiffSphere`. -/
+/-- The inclusion of the linear isometry group of {lean}`E` into the group of self-diffeomorphisms
+of its unit sphere. For {forward_lean}`E = EuclideanSpace ℝ (Fin (n + 1))` this is the reference
+inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)`; see {forward}`TauCeti.orthogonalToDiffSphere`.
+-/
 def unitSphereDiffHom (m : ℕ∞ω) :
     (E ≃ₗᵢ[ℝ] E) →* TauCeti.Diff (𝓡 n) (sphere (0 : E) 1) m where
   toFun e := unitSphereDiffeomorph e m
@@ -181,7 +193,7 @@ theorem unitSphereDiffHom_apply (e : E ≃ₗᵢ[ℝ] E) :
   _root_.Diffeomorph.ext fun _ => rfl
 
 /-- The inclusion of the linear isometry group into the diffeomorphism group of the unit sphere is
-injective, so `O(n + 1)` is realised as a subgroup of `Diff(Sⁿ)`. -/
+injective, so $`O(n + 1)` is realised as a subgroup of $`\operatorname{Diff}(S^n)`. -/
 theorem unitSphereDiffHom_injective :
     Function.Injective (unitSphereDiffHom (E := E) (n := n) m) := by
   intro e e' h
@@ -191,10 +203,10 @@ theorem unitSphereDiffHom_injective :
   refine TauCeti.LinearMap.eq_of_eqOn_unitSphere fun x hx => ?_
   simpa using congrArg Subtype.val (DFunLike.congr_fun h ⟨x, hx⟩)
 
-/-- The linear isometry group of `E` over any scalar ring `R`, for instance the unitary group of a
-complex inner product space, acts on the unit sphere by `C^m` maps, for every smoothness exponent
-`m`. By the Mazur–Ulam theorem a linear isometry is real linear, so its restriction to the sphere
-is that of a real linear isometry. -/
+/-- The linear isometry group of {lean}`E` over any scalar ring {lean}`R`, for instance the unitary
+group of a complex inner product space, acts on the unit sphere by $`C^m` maps, for every smoothness
+exponent {lean}`m`. By the Mazur–Ulam theorem a linear isometry is real linear, so its restriction
+to the sphere is that of a real linear isometry. -/
 instance {R : Type*} [Semiring R] [Module R E] :
     ContMDiffConstSMul (𝓡 n) m (E ≃ₗᵢ[R] E) (sphere (0 : E) 1) :=
   ⟨fun e ↦ (contMDiff_unitSphereEquiv e.toIsometryEquiv.toRealLinearIsometryEquiv).congr
@@ -207,7 +219,7 @@ section Continuity
 /-! ### Continuity in the linear isometry
 
 The restriction of a linear isometry to the unit sphere depends continuously on the isometry,
-for the weak Whitney topology on the `C^m` maps between the spheres.
+for the weak Whitney topology on the $`C^m` maps between the spheres.
 -/
 
 open TopologicalSpace
@@ -218,13 +230,14 @@ variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 variable {n k : ℕ} [Fact (finrank ℝ E = n + 1)] [Fact (finrank ℝ F = k + 1)] {m : ℕ∞ω}
 
 variable (n) in
-/-- The invertible continuous linear maps from `E` to `F`, an open subset of `E →L[ℝ] F`. -/
+/-- The invertible continuous linear maps from {lean}`E` to {lean}`F`, an open subset of
+{lean}`E →L[ℝ] F`. -/
 private def invertibleOpens : Opens (E →L[ℝ] F) :=
   haveI := FiniteDimensional.of_fact_finrank_eq_succ (K := ℝ) (V := E) n
   haveI := FiniteDimensional.completeSpace ℝ E
   ⟨{T | T.IsInvertible}, ContinuousLinearMap.isOpen_setOfPred_isInvertible⟩
 
-/-- Membership in `invertibleOpens` is invertibility. -/
+/-- Membership in {name}`invertibleOpens` is invertibility. -/
 private theorem mem_invertibleOpens_iff {T : E →L[ℝ] F} :
     T ∈ invertibleOpens n ↔ T.IsInvertible :=
   Iff.rfl
@@ -244,7 +257,7 @@ private noncomputable def normalizedApply
     rw [mem_sphere_zero_iff_norm]
     exact norm_smul_inv_norm (apply_ne_zero_of_mem_invertibleOpens z.1 z.2)⟩
 
-/-- The renormalised action is jointly `C^m` in the invertible linear map and the point. -/
+/-- The renormalised action is jointly $`C^m` in the invertible linear map and the point. -/
 private theorem contMDiff_normalizedApply :
     ContMDiff (𝓘(ℝ, E →L[ℝ] F).prod (𝓡 n)) (𝓡 k) m
       (normalizedApply (n := n) (E := E) (F := F)) := by
@@ -265,7 +278,7 @@ private theorem contMDiff_normalizedApply :
   exact hval.codRestrict_sphere fun z ↦ (normalizedApply z).property
 
 /-- The restriction to the unit sphere of a continuous family of linear isometry equivalences is
-a continuous family of `C^m` maps between the spheres, for the weak Whitney topology. Continuity of
+a continuous family of $`C^m` maps between the spheres, for the weak Whitney topology. Continuity of
 the family is asked for in the operator-norm topology. -/
 theorem _root_.Continuous.toContMDiffMap_unitSphereDiffeomorph {X : Type*} [TopologicalSpace X]
     {e : X → E ≃ₗᵢ[ℝ] F} (he : Continuous fun x ↦ ((e x).toContinuousLinearEquiv : E →L[ℝ] F)) :
@@ -291,28 +304,28 @@ namespace TauCeti
 
 open scoped EuclideanSpace TauCeti.DiffeomorphWeakWhitney
 
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)`: an orthogonal transformation of `ℝⁿ⁺¹`
-restricts to a diffeomorphism of the unit sphere `Sⁿ`, and this restriction is a group
-homomorphism. It is injective by `TauCeti.orthogonalToDiffSphere_injective`. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)`: an orthogonal transformation
+of $`\mathbb{R}^{n+1}` restricts to a diffeomorphism of the unit sphere $`S^n`, and this restriction
+is a group homomorphism. It is injective by {forward}`TauCeti.orthogonalToDiffSphere_injective`. -/
 noncomputable def orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω) :
     Matrix.orthogonalGroup (Fin (n + 1)) ℝ →*
       Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m :=
   (LinearIsometryEquiv.unitSphereDiffHom m).comp
     Matrix.UnitaryGroup.toLinearIsometryEquiv.toMonoidHom
 
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)` sends an orthogonal transformation to its
-restriction to the unit sphere. Not a simp lemma, so that `simp` keeps the reference inclusion
-folded and can apply its equations, such as those with the orthogonal retraction in
-`TauCeti.Geometry.Diffeomorphism.Sphere.OrthogonalRetraction`. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)` sends an orthogonal
+transformation to its restriction to the unit sphere. Not a simp lemma, so that {tactic}`simp` keeps
+the reference inclusion folded and can apply its equations, such as those with the orthogonal
+retraction in {module -checked}`TauCeti.Geometry.Diffeomorphism.Sphere.OrthogonalRetraction`. -/
 theorem orthogonalToDiffSphere_apply (n : ℕ) (m : ℕ∞ω)
     (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) :
     orthogonalToDiffSphere n m A =
       LinearIsometryEquiv.unitSphereDiffHom m (Matrix.UnitaryGroup.toLinearIsometryEquiv A) :=
   (rfl)
 
-/-- The diffeomorphism induced by an orthogonal matrix `A` is the restriction of the linear
-isometry of `A` to the unit sphere. Not a simp lemma, for the same reason as
-`TauCeti.orthogonalToDiffSphere_apply`. -/
+/-- The diffeomorphism induced by an orthogonal matrix {lean}`A` is the restriction of the linear
+isometry of {lean}`A` to the unit sphere. Not a simp lemma, for the same reason as
+{name}`TauCeti.orthogonalToDiffSphere_apply`. -/
 theorem coe_orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω)
     (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) :
     ⇑(orthogonalToDiffSphere n m A) =
@@ -320,8 +333,8 @@ theorem coe_orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω)
   rw [orthogonalToDiffSphere_apply, LinearIsometryEquiv.unitSphereDiffHom_apply,
     LinearIsometryEquiv.coe_unitSphereDiffeomorph]
 
-/-- The diffeomorphism induced by an orthogonal matrix `A` acts on a point of the sphere, read in
-`ℝⁿ⁺¹`, by the linear isometry of `A`. -/
+/-- The diffeomorphism induced by an orthogonal matrix {lean}`A` acts on a point of the sphere, read
+in $`\mathbb{R}^{n+1}`, by the linear isometry of {lean}`A`. -/
 @[simp]
 theorem coe_orthogonalToDiffSphere_apply (n : ℕ) (m : ℕ∞ω)
     (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
@@ -331,8 +344,8 @@ theorem coe_orthogonalToDiffSphere_apply (n : ℕ) (m : ℕ∞ω)
   rw [coe_orthogonalToDiffSphere, LinearIsometryEquiv.coe_unitSphereEquiv_apply]
 
 open _root_.Matrix in
-/-- In Euclidean coordinates, the diffeomorphism induced by an orthogonal matrix `A` multiplies a
-point of the sphere by `A`. -/
+/-- In Euclidean coordinates, the diffeomorphism induced by an orthogonal matrix {lean}`A`
+multiplies a point of the sphere by {lean}`A`. -/
 theorem ofLp_orthogonalToDiffSphere_apply (n : ℕ) (m : ℕ∞ω)
     (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
@@ -341,16 +354,17 @@ theorem ofLp_orthogonalToDiffSphere_apply (n : ℕ) (m : ℕ∞ω)
   rw [coe_orthogonalToDiffSphere, LinearIsometryEquiv.coe_unitSphereEquiv_apply,
     Matrix.UnitaryGroup.toLinearIsometryEquiv_apply, WithLp.ofLp_toLp]
 
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)` is injective, so `O(n + 1)` is realised as a
-subgroup of `Diff(Sⁿ)`. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)` is injective, so $`O(n + 1)` is
+realised as a subgroup of $`\operatorname{Diff}(S^n)`. -/
 theorem orthogonalToDiffSphere_injective (n : ℕ) (m : ℕ∞ω) :
     Function.Injective (orthogonalToDiffSphere n m) := by
   exact LinearIsometryEquiv.unitSphereDiffHom_injective.comp
     Matrix.UnitaryGroup.toLinearIsometryEquiv.injective
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)` is continuous, for the subspace topology on
-the orthogonal group and the weak Whitney `C^m` topology on the diffeomorphism group. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)` is continuous, for the subspace
+topology on the orthogonal group and the weak Whitney $`C^m` topology on the diffeomorphism group.
+-/
 theorem continuous_orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω) :
     Continuous (orthogonalToDiffSphere n m) := by
   refine Diffeomorph.continuous_weakWhitney_iff.mpr ?_
@@ -358,15 +372,16 @@ theorem continuous_orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω) :
     Matrix.UnitaryGroup.continuous_toLinearIsometryEquiv.toContMDiffMap_unitSphereDiffeomorph
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)` is a closed embedding for the weak Whitney
-`C^m` topology: it is a continuous injection of the compact group `O(n + 1)` into a Hausdorff
-space. So `O(n + 1)` is homeomorphic to its image in `Diff(Sⁿ)`. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)` is a closed embedding for the
+weak Whitney $`C^m` topology: it is a continuous injection of the compact group $`O(n + 1)` into a
+Hausdorff space. So $`O(n + 1)` is homeomorphic to its image in $`\operatorname{Diff}(S^n)`. -/
 theorem isClosedEmbedding_orthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω) :
     Topology.IsClosedEmbedding (orthogonalToDiffSphere n m) :=
   (continuous_orthogonalToDiffSphere n m).isClosedEmbedding
     (orthogonalToDiffSphere_injective n m)
 
-/-- The reference inclusion `O(n + 1) → Diff(Sⁿ)`, packaged as a continuous map. -/
+/-- The reference inclusion $`O(n + 1) \to \operatorname{Diff}(S^n)`, packaged as a continuous map.
+-/
 noncomputable def continuousOrthogonalToDiffSphere (n : ℕ) (m : ℕ∞ω) :
     ContinuousMap (Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
       (Diff (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) m) :=

@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted averages over the standard simplex
 
-`Convexity.StdSimplex.sum_weights_mul_le` bounds the average `∑ a, P.weights a * g a` of a function
-over a point `P` of the standard simplex by any bound on `g` over the support of `P`.
+{forward}`Convexity.StdSimplex.sum_weights_mul_le` bounds the average
+$`\sum_a \operatorname{weights}_P(a) \cdot g(a)` of a function over a point $`P` of the standard
+simplex by any bound on $`g` over the support of $`P`.
 -/
 
 public section

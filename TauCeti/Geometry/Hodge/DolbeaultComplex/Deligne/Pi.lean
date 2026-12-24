@@ -11,35 +11,40 @@ public import TauCeti.Algebra.DirectSum.DecompositionPi
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Cone
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Pi
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deligne complexes of finite direct sums
 
-For a finite family of real Dolbeault complexes `Aᵢ` and an integer `p`, the Deligne complex
-`D(⨁ᵢ Aᵢ, p)` of their direct sum `TauCeti.Hodge.DolbeaultComplex.pi` is the biproduct of the
-Deligne complexes `D(Aᵢ, p)`: the maps induced by the projections onto the summands and the
-inclusions of the summands form a bilimit bicone. The same holds for the Deligne cones.
+For a finite family of real Dolbeault complexes $`A_i` and an integer $`p`, the Deligne complex
+$`D(\bigoplus_i A_i, p)` of their direct sum {name}`TauCeti.Hodge.DolbeaultComplex.pi` is the
+biproduct of the Deligne complexes $`D(A_i, p)`: the maps induced by the projections onto the
+summands and the inclusions of the summands form a bilimit bicone. The same holds for the Deligne
+cones.
 
 The projections and inclusions of these bicones are induced by morphisms of real Dolbeault
 complexes, so the comparison between the Deligne complex and the Deligne cone of the direct sum
 commutes with them: this is the naturality of the inclusion, of the projection and of the homotopy
-(`TauCeti.Hodge.DolbeaultComplex.deligneMap_comp_deligneToCone`,
-`TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_coneToDeligne` and
-`TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy_hom_comp_deligneConeMap_f`). In this sense
+({name}`TauCeti.Hodge.DolbeaultComplex.deligneMap_comp_deligneToCone`,
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_coneToDeligne` and
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConeHomotopy_hom_comp_deligneConeMap_f`). In this sense
 the comparison of the direct sum is the direct sum of the comparisons.
 
 ## Main definitions
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneComplexBicone`: the bicone on the Deligne complexes of
-  the summands with apex the Deligne complex of the direct sum.
-* `TauCeti.Hodge.DolbeaultComplex.deligneComplexBiconeIsBilimit`: it is a bilimit, so the Deligne
-  complex of a finite direct sum is the biproduct of the Deligne complexes.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeBicone` and
-  `TauCeti.Hodge.DolbeaultComplex.deligneConeBiconeIsBilimit`: the same for the Deligne cones.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneComplexBicone`: the bicone on the Deligne
+  complexes of the summands with apex the Deligne complex of the direct sum.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneComplexBiconeIsBilimit`: it is a bilimit, so the
+  Deligne complex of a finite direct sum is the biproduct of the Deligne complexes.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeBicone` and
+  {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeBiconeIsBilimit`: the same for the Deligne
+  cones.
 
 ## References
 
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Remark 5.11 and Proposition 5.12.
 -/
 
@@ -60,7 +65,7 @@ section Complex
 
 variable [Finite ι] [∀ i, DirectSum.Decomposition (𝒜 i)]
 
-/-- The bicone on the Deligne complexes `D(Aᵢ, p)` of a finite family of real Dolbeault complexes
+/-- The bicone on the Deligne complexes $`D(A_i, p)` of a finite family of real Dolbeault complexes
 with apex the Deligne complex of their direct sum, whose projections and inclusions are induced by
 the projections onto the summands and the inclusions of the summands. -/
 -- Expose the apex so that the types of the projections and inclusions reduce to the Deligne

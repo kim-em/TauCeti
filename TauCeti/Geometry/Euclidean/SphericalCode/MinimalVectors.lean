@@ -8,27 +8,30 @@ module
 public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.Geometry.Euclidean.SphericalCode.Basic
 public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal vectors of a lattice form a spherical code
 
-Let `L` be a positive definite integral lattice on a rational vector space `V` of dimension `n`,
-with minimum `m = min L`. Two distinct minimal vectors `x, y` have difference a nonzero lattice
-vector, so `m ≤ B(x - y, x - y) = 2m - 2B(x, y)`, that is `B(x, y) ≤ m / 2`
-(`TauCeti.IntegralLattice.IsPosSemidef.two_mul_form_le_minimum`). Realised in `ℝⁿ` through the
-real model of `L` and rescaled by `1 / √m`, the minimal vectors therefore form a spherical code
-with inner-product bound `1 / 2`, with as many points as the kissing number of `L`. In rank zero
-the kissing number is `0` and the code is empty.
+Let $`L` be a positive definite integral lattice on a rational vector space $`V` of dimension $`n`,
+with minimum $`m = \min L`. Two distinct minimal vectors $`x, y` have difference a nonzero lattice
+vector, so $`m \le B(x - y, x - y) = 2m - 2B(x, y)`, that is $`B(x, y) \le m / 2`
+({name}`TauCeti.IntegralLattice.IsPosSemidef.two_mul_form_le_minimum`). Realised in $`\mathbb{R}^n`
+through the real model of $`L` and rescaled by $`1 / \sqrt{m}`, the minimal vectors therefore form a
+spherical code with inner-product bound $`1 / 2`, with as many points as the kissing number of $`L`.
+In rank zero the kissing number is $`0` and the code is empty.
 
 ## Main statements
 
-* `TauCeti.IntegralLattice.exists_isSphericalCode_card_eq_kissingNumber`: a positive definite
-  integral lattice of rank `n` gives a spherical code in `ℝⁿ` with bound `1 / 2` and
-  `L.kissingNumber` points.
+* {forward}`TauCeti.IntegralLattice.exists_isSphericalCode_card_eq_kissingNumber`: a positive
+  definite integral lattice of rank $`n` gives a spherical code in $`\mathbb{R}^n` with bound
+  $`1 / 2` and {name}`TauCeti.IntegralLattice.kissingNumber` of $`L` points.
 
 ## References
 
-* Henry Cohn, *Packing, coding, and ground states*, lecture notes (PCMI 2014), arXiv:1603.05202.
+* Henry Cohn, _Packing, coding, and ground states_, lecture notes (PCMI 2014), arXiv:1603.05202.
 -/
 
 public section
@@ -40,10 +43,11 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V]
 
-/-- **The minimal vectors of a lattice form a spherical code.** For a positive definite integral
-lattice `L` of rank `n` there is a spherical code in `ℝⁿ` with inner-product bound `1 / 2` whose
-size is the kissing number of `L`: the nonzero minimal vectors of `L`, realised isometrically in
-`ℝⁿ` and rescaled to unit length. The statement asserts only the existence of such a code. -/
+/-- *The minimal vectors of a lattice form a spherical code.* For a positive definite integral
+lattice {lean}`L` of rank {lean}`n` there is a spherical code in $`\mathbb{R}^n` with inner-product
+bound $`1 / 2` whose size is the kissing number of {lean}`L`: the nonzero minimal vectors of
+{lean}`L`, realised isometrically in $`\mathbb{R}^n` and rescaled to unit length. The statement
+asserts only the existence of such a code. -/
 theorem exists_isSphericalCode_card_eq_kissingNumber (L : IntegralLattice V) (hL : L.IsPosDef)
     {n : ℕ} (hn : finrank ℚ V = n) :
     ∃ C : Finset (EuclideanSpace ℝ (Fin n)), IsSphericalCode C (1 / 2) ∧

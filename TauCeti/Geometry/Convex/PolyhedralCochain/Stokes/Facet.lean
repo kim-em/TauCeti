@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.AffineSpace.Simplex.Ray
 import TauCeti.Analysis.Convex.Polyhedron.Facet
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Stokes in a transverse triangle at a facet
 
@@ -17,10 +19,13 @@ Near a relative interior point of a facet, the wall cuts a complementary triangl
 an inward ray. If the vertices avoid the wall, all three edges are transverse to the wall,
 and the ray leaves through a unique edge. The oriented facet index equals that edge's signed index.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean][Facet] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright: Mei contributors.
+
+[Facet]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -9,21 +9,27 @@ public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Cone
 public import TauCeti.Geometry.Convex.Cone.Face.Exposed
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Subdivision.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conical polyhedral complexes and toric fans
 
-A toric fan can be studied within the geometry of polyhedral complexes, which also allows
-affine cells and lineality. `TauCeti.Toric.Fan.toFinitePolyhedralComplex` takes the cone carriers
+A toric fan can be studied within the geometry of polyhedral complexes, which also allows affine
+cells and lineality. {forward}`TauCeti.Toric.Fan.toFinitePolyhedralComplex` takes the cone carriers
 as cells and preserves support. For a finite polyhedral complex whose cone cells are salient,
-`TauCeti.FinitePolyhedralComplex.toFan` extracts precisely those cone cells. When the complex is
-conical, this recovers every cell, preserves the support and inverts the fan-to-complex
+{forward}`TauCeti.FinitePolyhedralComplex.toFan` extracts precisely those cone cells. When the
+complex is conical, this recovers every cell, preserves the support and inverts the fan-to-complex
 construction. Subdivision of conical complexes with salient cone cells then agrees with fan
 subdivision.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Fan.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Fan.lean][Fan] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
+
+[Fan]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralComplex/Fan.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section

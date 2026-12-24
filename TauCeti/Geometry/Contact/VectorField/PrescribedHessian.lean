@@ -21,67 +21,76 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Symplectic.Manifold.Flat.Apply
 import TauCeti.Topology.VectorBundle.Coordinates.Apply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the contact line with prescribed Hessians along an isotropic submanifold
 
-Let `D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional manifold
-`M` without boundary, given by its hyperplanes alone, so that its contact line `TM ⧸ D` may be
-nontrivial and `D` need not be the kernel of any global one-form. Let `i : Q → M` be a closed
-embedding which is isotropic, `d i (T Q) ⊆ D`. A section of the contact line is represented by a
-vector field `V`, through its classes `[V x] ∈ T_x M ⧸ D x`; in a local contact form `α` with
-kernel `D` it is the function `α(V)`, the contact Hamiltonian of the contact vector field of `V`
-(`TauCeti.contactVectorField`). Where `α(V)` vanishes together with its differential, the
-linearization of that contact vector field is determined by the critical Hessian of `α(V)`
-(`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`, in the namespace
-`TauCeti.SmoothForm.IsContactForm`): it is the map `L` into `D` with
-`dα(L v, w) = -Hess α(V) (v, w)` for `w ∈ D`.
+Let $`D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional manifold
+$`M` without boundary, given by its hyperplanes alone, so that its contact line $`TM / D` may be
+nontrivial and $`D` need not be the kernel of any global one-form. Let $`i : Q \to M` be a closed
+embedding which is isotropic, $`d i(T Q) \subseteq D`. A section of the contact line is represented
+by a vector field $`V`, through its classes $`[V x] \in T_x M / D x`; in a local contact form
+$`\alpha` with kernel $`D` it is the function $`\alpha(V)`, the contact Hamiltonian of the contact
+vector field of $`V`
+({name (scope := "TauCeti.Geometry.Contact.VectorField.ContactLine")}`TauCeti.contactVectorField`).
+Where $`\alpha(V)` vanishes together with its differential, the linearization of that contact vector
+field is determined by the critical Hessian of $`\alpha(V)`
+({name (scope := "TauCeti.Geometry.Contact.Hamiltonian.Linearization")}`TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`,
+in the namespace {name}`TauCeti.SmoothForm.IsContactForm`): it is the map $`L` into $`D` with
+$`d\alpha(L(v), w) = -\operatorname{Hess} \alpha(V)(v, w)` for $`w \in D`.
 
-This file constructs sections with prescribed such Hessians along `i(Q)`, smoothly in a parameter
-`t` of a manifold `T`
-(`TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`). Let
-`L t q` be endomorphisms of `T_{i q} M`, jointly smooth in tangent coordinates, with values in the
-Levi orthogonal of the tangent image of `i` (`TauCeti.leviOrthogonal`) and symmetric for the Levi
-form on `D (i q)`: `L_D(L a, b) = L_D(L b, a)`, that is, infinitesimally symplectic on `D (i q)`.
-Then there is a jointly smooth time-dependent vector field `V` vanishing along `i(Q)` such that,
-for **every** one-form `α` with kernel `D` near `i q`, the function `α(V t)` has a critical point
-at `i q` with
+This file constructs sections with prescribed such Hessians along $`i(Q)`, smoothly in a parameter
+$`t` of a manifold $`T`
+({forward}`TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`).
+Let $`L(t, q)` be endomorphisms of $`T_{i q} M`, jointly smooth in tangent coordinates, with values
+in the Levi orthogonal of the tangent image of $`i` ({name}`TauCeti.leviOrthogonal`) and symmetric
+for the Levi form on $`D(i(q))`: $`L_D(L a, b) = L_D(L b, a)`, that is, infinitesimally symplectic
+on $`D(i(q))`. Then there is a jointly smooth time-dependent vector field $`V` vanishing along
+$`i(Q)` such that, for *every* one-form $`\alpha` with kernel $`D` near $`i(q)`, the function
+$`\alpha(V t)` has a critical point at $`i(q)` with
 
-`Hess α(V t) (i q) (v, w) = -dα(L t q v, w)` for `w ∈ D (i q)`.
+$`\operatorname{Hess} \alpha(V(t))(i(q))(v, w) = -d\alpha(L(t, q, v), w)` for $`w \in D(i(q))`.
 
 No contact form, coorientation or compactness is assumed. In the isotropic neighbourhood theorem of
-contact geometry, such a section, with `L` the generator of the path of conformal symplectic normal
+contact geometry, such a section, with $`L` the generator of the path of conformal symplectic normal
 maps to be undone, is the line-valued quadratic Hamiltonian whose contact flow realizes a
-prescribed normal map; over a contact line which is nontrivial along `i(Q)` it cannot be read in a
+prescribed normal map; over a contact line which is nontrivial along $`i(Q)` it cannot be read in a
 single contact form.
 
-**Construction.** Near each point, `D` is the kernel of a one-form `β` which is a contact form
-there (`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), with Reeb vector
-field `R_β`. In the trivialization of the contact line by `β` the prescribed Hessian is
-`(v, w) ↦ -dβ(L v, w)` on `T M × D`; it is extended to a symmetric form on `T M × T M` by
-`(v, w) ↦ dβ(v, L w) - β(v) dβ(L R_β, w)`, using the Levi symmetry of `L`, and it vanishes on the
-tangent vectors of `Q` because `L` takes values in the Levi orthogonal. Cut off by a bump function,
-these forms are the critical Hessians of a jointly smooth `G : T → M → ℝ` vanishing to first order
-along `i` (`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`). The vector
-fields `G t • R_β` represent the local sections, and they are glued by a smooth partition of unity
-`ρ`: `V t = ∑ₖ ρₖ Gₖ t • R_{βₖ}`. In any local defining form `α`, near `i q` this reads
-`α(V t) = ∑ₖ ρₖ α(R_{βₖ}) Gₖ t`, a finite sum of products with second-order zeros, whose critical
-Hessian at `i q` is `∑ₖ ρₖ(i q) α(R_{βₖ}) Hess Gₖ t`
-(`TauCeti.criticalHessian_sum_mul_of_eq_zero`): the partition functions enter only through their
-values. On `T M × D` each term is `ρₖ(i q) α(R_{βₖ}) (-dβₖ(L v, w)) = -ρₖ(i q) dα(L v, w)`, since
-`α = α(R_{βₖ}) βₖ` on the contact line, and the weights `ρₖ(i q)` sum to one.
+*Construction.* Near each point, $`D` is the kernel of a one-form $`\beta` which is a contact form
+there ({name}`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), with Reeb
+vector field $`R_{\beta}`. In the trivialization of the contact line by $`\beta` the prescribed
+Hessian is $`(v, w) \mapsto -d\beta(L(v), w)` on $`T M \times D`; it is extended to a symmetric form
+on $`T M \times T M` by $`(v, w) \mapsto d\beta(v, L(w)) - \beta(v)\, d\beta(L(R_{\beta}), w)`,
+using the Levi symmetry of $`L`, and it vanishes on the tangent vectors of $`Q` because $`L` takes
+values in the Levi orthogonal. Cut off by a bump function, these forms are the critical Hessians of
+a jointly smooth $`G : T \to M \to \mathbb{R}` vanishing to first order along $`i`
+({name}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`). The vector fields
+$`G t \cdot R_{\beta}` represent the local sections, and they are glued by a smooth partition of
+unity $`\rho`: $`V(t) = \sum_k \rho_k G_k(t) \cdot R_{\beta_k}`. In any local defining form
+$`\alpha`, near $`i(q)` this reads $`\alpha(V(t)) = \sum_k \rho_k \alpha(R_{\beta_k}) G_k(t)`, a
+finite sum of products with second-order zeros, whose critical Hessian at $`i(q)` is
+$`\sum_k \rho_k(i(q)) \alpha(R_{\beta_k}) \operatorname{Hess} G_k(t)`
+({name}`TauCeti.criticalHessian_sum_mul_of_eq_zero`): the partition functions enter only through
+their values. On $`T M \times D` each term is
+$`\rho_k(i(q)) \alpha(R_{\beta_k}) (-d\beta_k(L(v), w)) = -\rho_k(i(q))\, d\alpha(L(v), w)`, since
+$`\alpha = \alpha(R_{\beta_k}) \beta_k` on the contact line, and the weights $`\rho_k(i q)` sum to
+one.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`: a
-  jointly smooth time-dependent section of the contact line, vanishing along a closed isotropic
+* {forward}`TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`:
+  a jointly smooth time-dependent section of the contact line, vanishing along a closed isotropic
   submanifold, with prescribed Hessians there in every local contact form.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Sections 2.3 (contact Hamiltonians) and 2.5 (the isotropic neighbourhood theorem).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -103,16 +112,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {IT : ModelWithCorners ℝ F HT}
   {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-! ### The symmetric extension of `-dα(L ·, ·)` -/
+/-! ### The symmetric extension of $`-d\alpha(L \cdot, \cdot)` -/
 
 section Algebra
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (Ω : X →L[ℝ] X →L[ℝ] ℝ)
   (θ : X →L[ℝ] ℝ) (R : X) (A : X →L[ℝ] X)
 
-/-- The bilinear form `(v, w) ↦ Ω(v, A w) - θ(v) Ω(A R, w)`. For the exterior derivative `Ω` of a
-contact form `θ` with Reeb vector `R`, and an endomorphism `A` that is symmetric for `Ω` on
-`ker θ`, it is the symmetric extension of `(v, w) ↦ -Ω(A v, w)` from `X × ker θ` to `X × X`. -/
+/-- The bilinear form $`(v, w) \mapsto \Omega(v, A w) - \theta(v) \Omega(A R, w)`. For the exterior
+derivative {lean}`Ω` of a contact form {lean}`θ` with Reeb vector {lean}`R`, and an endomorphism
+{lean}`A` that is symmetric for {lean}`Ω` on $`\ker \theta`, it is the symmetric extension of
+$`(v, w) \mapsto -\Omega(A v, w)` from $`X \times \ker \theta` to $`X \times X`. -/
 private def symmetricExtension : X →L[ℝ] X →L[ℝ] ℝ :=
   (A.precomp ℝ).comp Ω - θ.smulRight (Ω (A R))
 
@@ -133,7 +143,7 @@ private theorem symmetricExtension_apply_symm (v w : X) :
   rw [symmetricExtension_apply, symmetricExtension_apply, hΩ v, hΩ w]
   linear_combination h
 
-/-- On `X × ker θ` the extension is `(v, w) ↦ -Ω(A v, w)`. -/
+/-- On $`X \times \ker \theta` the extension is $`(v, w) \mapsto -\Omega(A v, w)`. -/
 private theorem symmetricExtension_apply_of_eq_zero (v : X) {w : X} (hw : θ w = 0) :
     symmetricExtension Ω θ R A v w = -Ω (A v) w := by
   have h := hsymm (v - θ v • R) w (by simp [hR]) hw
@@ -150,8 +160,10 @@ section LocalHessian
 variable (i : SmoothEmbedding J I ∞ Q M)
   (L : T → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q))
 
-/-- The Hessian prescribed in the trivialization of the contact line by a local contact form `α`:
-the symmetric extension of `(v, w) ↦ -dα(L t q v, w)` along the Reeb vector of `α`. -/
+/-- The Hessian prescribed in the trivialization of the contact line by a local contact form
+{lean}`α`: the symmetric extension of $`(v, w) \mapsto -d\alpha(L(t, q, v), w)` along the Reeb
+vector of {lean}`α`.
+-/
 private def localHessian (α : SmoothForm I M ℝ 1) (t : T) (q : Q) :
     TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) →L[ℝ] ℝ :=
   -- The tangent space `T_{i q} M` is the model space `E`, where the algebra is stated.
@@ -167,9 +179,10 @@ variable (hD : IsContactDistribution I ∞ D) (hiD : IsHorizontalMap J D i)
       distributionLeviForm D (i q) ⟨L t q b, leviOrthogonal_le (hLD t q b)⟩ a)
 include hD hiD hLsymm
 
-/-- **The local Hessian is the prescribed one.** At a point `i q` where `α` is a contact form with
-kernel `D` nearby, the local Hessian is symmetric, it is `(v, w) ↦ -dα(L t q v, w)` on
-`T_{i q} M × D (i q)`, and it vanishes on the tangent vectors of `Q`. -/
+/-- *The local Hessian is the prescribed one.* At a point {lean}`i q` where {lean}`α` is a contact
+form with kernel {lean}`D` nearby, the local Hessian is symmetric, it is
+$`(v, w) \mapsto -d\alpha(L(t, q, v), w)` on $`T_{i(q)} M \times D(i(q))`, and it vanishes on the
+tangent vectors of {lean}`Q`. -/
 private theorem localHessian_spec {α : SmoothForm I M ℝ 1} {q : Q}
     (hc : IsContactFormAt α.val (i q)) (hα : ∀ᶠ z in 𝓝 (i q), RoughForm.ker α.val z = D z)
     (t : T) :
@@ -214,9 +227,10 @@ private theorem localHessian_spec {α : SmoothForm I M ℝ 1} {q : Q}
     SmoothTwoForm.flat_mextDerivₗ_apply,
     ((mem_leviOrthogonal_iff_of_ker_eq hD₁ hiD hα).1 (hLD t q w)).2 u, neg_zero, neg_zero]
 
-/-- **The local Hessians read in another local defining form.** If `β` is a contact form at `i q`
-and both `α` and `β` have kernel `D` near `i q`, then on `T_{i q} M × D (i q)` the local Hessian of
-`β`, weighted by `α(R_β)`, is `-dα(L t q v, w)`. -/
+/-- *The local Hessians read in another local defining form.* If {lean}`β` is a contact form at
+{lean}`i q` and both {lean}`α` and {lean}`β` have kernel {lean}`D` near {lean}`i q`, then on
+$`T_{i(q)} M \times D(i(q))` the local Hessian of {lean}`β`, weighted by $`\alpha(R_{\beta})`, is
+$`-d\alpha(L(t, q, v), w)`. -/
 private theorem apply_reebVectorField_mul_localHessian {α β : SmoothForm I M ℝ 1} {q : Q}
     (hβc : IsContactFormAt β.val (i q)) (hβ : ∀ᶠ z in 𝓝 (i q), RoughForm.ker β.val z = D z)
     (hα : ∀ᶠ z in 𝓝 (i q), RoughForm.ker α.val z = D z) (t : T) (v : TangentSpace I (i q))
@@ -242,11 +256,12 @@ private theorem apply_reebVectorField_mul_localHessian {α β : SmoothForm I M �
   rw [hdα]
   ring
 
-/-- **Gluing local Hessians.** Let `ρ k` and `G k` be `C²` functions near `i q`, for `k` in a
-finite set `s`, with `∑ₖ ρₖ(i q) = 1`, where each `G k` vanishes to first order at `i q` with
-critical Hessian the local Hessian of a contact form `β k` with kernel `D` near `i q`. Then for
-every one-form `α` with kernel `D` near `i q`, the function `∑ₖ ρₖ α(R_{βₖ}) Gₖ` has a critical
-point at `i q`, with critical Hessian `-dα(L t q v, w)` on `T_{i q} M × D (i q)`. -/
+/-- *Gluing local Hessians.* Let $`\rho k` and $`G k` be $`C^2` functions near {lean}`i q`, for $`k`
+in a finite set {lean}`s`, with $`\sum_k \rho_k(i(q)) = 1`, where each $`G k` vanishes to first
+order at {lean}`i q` with critical Hessian the local Hessian of a contact form $`\beta k` with
+kernel {lean}`D` near {lean}`i q`. Then for every one-form {lean}`α` with kernel {lean}`D` near
+{lean}`i q`, the function $`\sum_k \rho_k \alpha(R_{\beta_k}) G_k` has a critical point at
+{lean}`i q`, with critical Hessian $`-d\alpha(L(t, q, v), w)` on $`T_{i(q)} M \times D(i(q))`. -/
 private theorem criticalHessian_sum_apply [I.Boundaryless] {ι : Type*} (s : Finset ι)
     {β : ι → SmoothForm I M ℝ 1} {ρ G : ι → M → ℝ} {α : SmoothForm I M ℝ 1} {q : Q} {t : T}
     (hβ : ∀ k ∈ s, ∀ᶠ z in 𝓝 (i q), RoughForm.ker (β k).val z = D z ∧
@@ -292,9 +307,10 @@ variable {i : SmoothEmbedding J I ∞ Q M}
   {L : T → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q)}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The symmetric extension in tangent coordinates.** In the tangent coordinates at `x₀`, the
-symmetric extension of `-dα(A ·, ·)` at `x` is the symmetric extension built from the coordinate
-expressions of `dα`, `α`, the Reeb vector of `α` and `A`. -/
+/-- *The symmetric extension in tangent coordinates.* In the tangent coordinates at {lean}`x₀`, the
+symmetric extension of $`-d\alpha(A \cdot, \cdot)` at {lean}`x` is the symmetric extension built
+from the coordinate expressions of $`d\alpha`, {lean}`α`, the Reeb vector of {lean}`α` and
+{lean}`A`. -/
 private theorem symmetricExtension_inCoordinates (α : SmoothForm I M ℝ 1) {x₀ x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (A : TangentSpace I x →L[ℝ] TangentSpace I x) (a b : E) :
@@ -341,11 +357,11 @@ private theorem symmetricExtension_inCoordinates (α : SmoothForm I M ℝ 1) {x�
 
 variable [TopologicalSpace T] [ChartedSpace HT T]
 
-/-- **The cut-off local Hessians are smooth in tangent coordinates.** Let `α` be a contact form at
-every point of an open set `W`, and let `c` be a smooth function with `tsupport c ⊆ W`. If the
-endomorphisms `L t q` are jointly smooth in tangent coordinates, so are the bilinear forms
-`c (i q) • localHessian i L α t q`, in the form required by
-`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
+/-- *The cut-off local Hessians are smooth in tangent coordinates.* Let {lean}`α` be a contact form
+at every point of an open set {lean}`W`, and let {lean}`c` be a smooth function with
+{lean}`tsupport c ⊆ W`. If the endomorphisms $`L(t, q)` are jointly smooth in tangent coordinates,
+so are the bilinear forms $`c(i(q)) \cdot \operatorname{localHessian}(i, L, \alpha, t, q)`, in the
+form required by {name}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
 private theorem exists_contMDiffAt_smul_localHessian {α : SmoothForm I M ℝ 1} {W : Set M}
     (hW : IsOpen W) (hc : ∀ y ∈ W, IsContactFormAt α.val y) {c : M → ℝ}
     (hcs : ContMDiff I 𝓘(ℝ) ∞ c) (hcW : tsupport c ⊆ W)
@@ -418,10 +434,11 @@ variable [TopologicalSpace T] [ChartedSpace HT T] [I.Boundaryless] [T2Space M]
     (inTangentCoordinates I I (fun p : T × Q ↦ i p.2) (fun p ↦ i p.2) (fun p ↦ L p.1 p.2) p₀) p₀)
 include hD hiD hLsymm hi hL
 
-/-- **A local Hamiltonian near a point.** Near every point `x₀` there are an open set `W`, on which
-a one-form `α` is a contact form with kernel `D`, an open set `x₀ ∈ O ⊆ W`, and a jointly smooth
-`G : T → M → ℝ` vanishing to first order along `i` whose critical Hessian at the points of `i(Q)`
-in `O` is the local Hessian of `α`. -/
+/-- *A local Hamiltonian near a point.* Near every point {lean}`x₀` there are an open set $`W`, on
+which a one-form $`\alpha` is a contact form with kernel {lean}`D`, an open set
+$`x_0 \in O \subseteq W`, and a jointly smooth $`G : T \to M \to \mathbb{R}` vanishing to first
+order along {lean}`i` whose critical Hessian at the points of $`i(Q)` in $`O` is the local Hessian
+of $`\alpha`. -/
 private theorem exists_local (x₀ : M) :
     ∃ (W O : Set M) (α : SmoothForm I M ℝ 1) (G : T → M → ℝ), IsOpen W ∧ IsOpen O ∧ x₀ ∈ O ∧
       O ⊆ W ∧ (∀ y ∈ W, RoughForm.ker α.val y = D y ∧ IsContactFormAt α.val y) ∧
@@ -463,16 +480,17 @@ end Glue
 variable [TopologicalSpace T] [ChartedSpace HT T] [I.Boundaryless] [T2Space M]
   [SecondCountableTopology M] [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q]
 
-/-- **Sections of the contact line with prescribed Hessians along an isotropic submanifold.** Let
-`D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional manifold
-without boundary, and `i : Q → M` an isotropic embedding with closed image of a
-finite-dimensional boundaryless manifold. Let `L t q` be endomorphisms of `T_{i q} M`, depending on
-a parameter `t` in a manifold `T`, jointly smooth in tangent coordinates, with values in the Levi
-orthogonal of the tangent image of `i` and symmetric for the Levi form on `D (i q)`. Then there is
-a jointly smooth time-dependent vector field `V` vanishing along `i(Q)` such that for every one-form
-`α` with kernel `D` near `i q`, the function `α(V t)` has a critical point at `i q` whose critical
-Hessian is `(v, w) ↦ -dα(L t q v, w)` on `T_{i q} M × D (i q)`. No contact form, coorientation or
-compactness is needed: the contact line may be nontrivial along `i(Q)`. -/
+/-- *Sections of the contact line with prescribed Hessians along an isotropic submanifold.* Let
+{lean}`D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional
+manifold without boundary, and $`i : Q \to M` an isotropic embedding with closed image of a
+finite-dimensional boundaryless manifold. Let $`L(t, q)` be endomorphisms of $`T_{i q} M`, depending
+on a parameter $`t` in a manifold {lean}`T`, jointly smooth in tangent coordinates, with values in
+the Levi orthogonal of the tangent image of {lean}`i` and symmetric for the Levi form on $`D(i(q))`.
+Then there is a jointly smooth time-dependent vector field $`V` vanishing along $`i(Q)` such that
+for every one-form $`\alpha` with kernel {lean}`D` near $`i(q)`, the function $`\alpha(V t)` has a
+critical point at $`i(q)` whose critical Hessian is $`(v, w) \mapsto -d\alpha(L(t, q, v), w)` on
+$`T_{i(q)} M \times D(i(q))`. No contact form, coorientation or compactness is needed: the contact
+line may be nontrivial along $`i(Q)`. -/
 theorem IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv
     (hD : IsContactDistribution I ∞ D) (i : SmoothEmbedding J I ∞ Q M) (hi : IsClosed (range i))
     (hiD : IsHorizontalMap J D i)

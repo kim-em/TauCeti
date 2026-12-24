@@ -13,6 +13,8 @@ import TauCeti.Geometry.Convex.PolyhedralComplex.Subdivision
 import TauCeti.Geometry.Convex.PolyhedralComplex.Subcomplex
 import TauCeti.LinearAlgebra.AffineSpace.Span
 
+set_option doc.verso true
+
 /-!
 # Chambers of ambient polyhedral complexes
 
@@ -21,14 +23,17 @@ point. Off the walls there is a unique such cell whose interior contains the poi
 preconnected set off the walls stays in one chamber, and a wall has at most one incident
 chamber on each side.
 
-The chamber argument adapts `Mei/Geometry/Convex/PolyhedralComplex/Chamber.lean`
+The chamber argument adapts [Mei/Geometry/Convex/PolyhedralComplex/Chamber.lean][Chamber]
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors. Original author Codex.
 
-The local geometry of incident chambers is adapted from
-[Mei's chamber incidence construction](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Incidence.lean)
+The local geometry of incident chambers is adapted from [Mei's chamber incidence
+construction](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Incidence.lean)
 (Apache-2.0, copyright 2026 Mei contributors, original author Codex).
+
+[Chamber]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Chamber.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -116,7 +121,7 @@ theorem subset_interior_of_isPreconnected_of_forall_notMem_walls
     (closure_minimal interior_subset (C.isConvexPolyhedron hPC).isClosed hxP) (havoid x hxS)
 
 /-- Two full cells containing a wall are equal if their interiors meet the strict half-space
-`{z | ν p < ν z}`, where `p` lies on the wall and `ν` is constant along it. -/
+{lean}`{z | ν p < ν z}`, where {lean}`p` lies on the wall and {lean}`ν` is constant along it. -/
 theorem eq_of_wall_subset_of_pos {W P Q : Set V}
     (hW : W ∈ C.walls) (hP : P ∈ C.cellsOfCodimension 0) (hQ : Q ∈ C.cellsOfCodimension 0)
     (hWP : W ⊆ P) (hWQ : W ⊆ Q) {p a b : V} (hp : p ∈ W)

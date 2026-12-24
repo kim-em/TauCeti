@@ -7,61 +7,68 @@ module
 
 public import TauCeti.Geometry.Contact.Distribution
 public import TauCeti.Geometry.Contact.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume criterion for contact structures
 
-A one-form `α` on a manifold of dimension `2 n + 1` is a contact form exactly when `α ∧ (dα)ⁿ`
-vanishes nowhere (`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`). A contact
-structure `D` (`TauCeti.IsContactDistribution`) is defined instead by the nondegeneracy of its
-line-valued Levi form `L_D : D × D → TM ⧸ D`, with no defining form chosen, and in general it is the
-kernel of no global one-form. This file states the volume criterion for contact structures, through
-their local defining forms.
+A one-form $`\alpha` on a manifold of dimension $`2 n + 1` is a contact form exactly when
+$`\alpha \wedge (d\alpha)^n` vanishes nowhere
+({name}`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`). A contact structure
+$`D` ({name}`TauCeti.IsContactDistribution`) is defined instead by the nondegeneracy of its
+line-valued Levi form $`L_D : D \times D \to TM / D`, with no defining form chosen, and in general
+it is the kernel of no global one-form. This file states the volume criterion for contact
+structures, through their local defining forms.
 
-* **The pointwise criterion.** Let `D` be a `C¹` distribution and `α` a smooth one-form whose
-  kernel is `D` near `x`. The Levi form of `D` is nondegenerate at `x`, that is,
-  `u ↦ L_D (u, ·)` is an isomorphism `D_x ≃ Hom(D_x, T_x M ⧸ D_x)`, exactly when
-  `(α ∧ (dα)ⁿ)ₓ ≠ 0`
-  (`TauCeti.bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero`). So the volume
-  criterion and the Levi nondegeneracy are the same condition, read through any local defining
-  form. Both are equivalent to `α` being a contact form at `x`: `α_x` identifies the contact line
-  `T_x M ⧸ D_x` with `ℝ` and carries `L_D` to `dα_x` on `D_x`
-  (`TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`), and
-  `α ∧ (dα)ⁿ ≠ 0` at `x` exactly when `dα_x` is nondegenerate on `ker α_x`
-  (`TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`).
-* **Local defining forms.** Every smooth one-form defining a contact structure near `x` satisfies
-  `(α ∧ (dα)ⁿ)ₓ ≠ 0` (`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`). In
-  particular a local contact form, a smooth one-form on an open subset `U` with kernel `D` there,
-  satisfies the volume criterion on all of its domain
-  (`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero_of_kerDistribution_eq`).
-* **The criterion for hyperplane fields.** A `C^k` hyperplane field, `1 ≤ k`, which near every
-  point `x` is the kernel of a smooth one-form `α` with `(α ∧ (dα)ⁿ)ₓ ≠ 0` is a contact structure
-  (`TauCeti.IsContactDistribution.of_forall_exists_wedge_wedgePow_apply_ne_zero`). On a Hausdorff
-  manifold every smooth contact structure is near each point the kernel of a smooth one-form, so
-  for smooth hyperplane fields this is a characterization
-  (`TauCeti.isContactDistribution_iff_forall_exists_wedge_wedgePow_apply_ne_zero`).
+* *The pointwise criterion.* Let $`D` be a $`C^1` distribution and $`\alpha` a smooth one-form whose
+  kernel is $`D` near $`x`. The Levi form of $`D` is nondegenerate at $`x`, that is,
+  $`u \mapsto L_D (u, \cdot)` is an isomorphism $`D_x \simeq \operatorname{Hom}(D_x, T_x M / D_x)`,
+  exactly when $`(\alpha \wedge (d\alpha)^n)_x \ne 0`
+  ({forward}`TauCeti.bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero`). So the
+  volume criterion and the Levi nondegeneracy are the same condition, read through any local
+  defining form. Both are equivalent to $`\alpha` being a contact form at $`x`: $`\alpha_x`
+  identifies the contact line $`T_x M / D_x` with $`\mathbb{R}` and carries $`L_D` to $`d\alpha_x`
+  on $`D_x` ({name}`TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`), and
+  $`\alpha \wedge (d\alpha)^n \ne 0` at $`x` exactly when $`d\alpha_x` is nondegenerate on
+  $`\ker \alpha_x` ({name}`TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`).
+* *Local defining forms.* Every smooth one-form defining a contact structure near $`x` satisfies
+  $`(\alpha \wedge (d\alpha)^n)_x \ne 0`
+  ({forward}`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`). In particular a local
+  contact form, a smooth one-form on an open subset $`U` with kernel $`D` there, satisfies the
+  volume criterion on all of its domain
+  ({forward}`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero_of_kerDistribution_eq`).
+* *The criterion for hyperplane fields.* A $`C^k` hyperplane field, $`1 \le k`, which near every
+  point $`x` is the kernel of a smooth one-form $`\alpha` with
+  $`(\alpha \wedge (d\alpha)^n)_x \ne 0` is a contact structure
+  ({forward}`TauCeti.IsContactDistribution.of_forall_exists_wedge_wedgePow_apply_ne_zero`). On a
+  Hausdorff manifold every smooth contact structure is near each point the kernel of a smooth
+  one-form, so for smooth hyperplane fields this is a characterization
+  ({forward}`TauCeti.isContactDistribution_iff_forall_exists_wedge_wedgePow_apply_ne_zero`).
 
 For instance, the hyperplane field of contact elements of the plane is a contact structure, the
-kernel of no global one-form (`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`),
+kernel of no global one-form
+({name (scope := "TauCeti.Geometry.Contact.ContactElements")}`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`),
 and the criterion applies to it through its local defining forms.
 
 ## Main results
 
-* `TauCeti.bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero`: the Levi form of a
-  `C¹` distribution is nondegenerate at `x` exactly when a local defining form satisfies
-  `(α ∧ (dα)ⁿ)ₓ ≠ 0`.
-* `TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`,
-  `TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero_of_kerDistribution_eq`: local
+* {forward}`TauCeti.bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero`: the Levi form
+  of a $`C^1` distribution is nondegenerate at $`x` exactly when a local defining form satisfies
+  $`(\alpha \wedge (d\alpha)^n)_x \ne 0`.
+* {forward}`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`,
+  {forward}`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero_of_kerDistribution_eq`: local
   defining forms of a contact structure satisfy the volume criterion.
-* `TauCeti.IsContactDistribution.of_forall_exists_wedge_wedgePow_apply_ne_zero`,
-  `TauCeti.isContactDistribution_iff_forall_exists_wedge_wedgePow_apply_ne_zero`: a hyperplane
-  field is a contact structure exactly when it is locally the kernel of one-forms satisfying the
-  volume criterion.
+* {forward}`TauCeti.IsContactDistribution.of_forall_exists_wedge_wedgePow_apply_ne_zero`,
+  {forward}`TauCeti.isContactDistribution_iff_forall_exists_wedge_wedgePow_apply_ne_zero`: a
+  hyperplane field is a contact structure exactly when it is locally the kernel of one-forms
+  satisfying the volume criterion.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
-  Section 1.1 (the condition `α ∧ (dα)ⁿ ≠ 0` for local defining forms, Lemma 1.1.3).
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
+  (the condition $`\alpha \wedge (d\alpha)^n \ne 0` for local defining forms, Lemma 1.1.3).
 -/
 
 public section
@@ -77,10 +84,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 2 M] {n : ℕ} {k : ℕ∞ω} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- **The volume criterion for the Levi form.** Let `D` be a `C¹` distribution on a manifold of
-dimension `2 n + 1`, and let `α` be a smooth one-form whose kernel is `D` near `x`. The Levi form of
-`D` is nondegenerate at `x`, that is, `u ↦ L_D (u, ·)` is an isomorphism from `D x` onto
-`Hom(D x, T_x M ⧸ D x)`, exactly when `(α ∧ (dα)ⁿ)ₓ ≠ 0`. -/
+/-- *The volume criterion for the Levi form.* Let {lean}`D` be a $`C^1` distribution on a manifold
+of dimension $`2 n + 1`, and let {lean}`α` be a smooth one-form whose kernel is {lean}`D` near
+{lean}`x`. The Levi form of {lean}`D` is nondegenerate at {lean}`x`, that is,
+$`u \mapsto L_D (u, \cdot)` is an isomorphism from {lean}`D x` onto
+$`\operatorname{Hom}(D x, T_x M / D x)`, exactly when $`(\alpha \wedge (d\alpha)^n)_x \ne 0`. -/
 theorem bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero {r : ℕ}
     (hD : IsContMDiffDistribution I 1 r D) (hn : finrank ℝ E = 2 * n + 1)
     {α : SmoothForm I M ℝ 1} {x : M} (hαD : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y) :
@@ -107,9 +115,9 @@ theorem bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero {r : ℕ
 
 namespace IsContactDistribution
 
-/-- **Local defining forms of a contact structure satisfy the volume criterion.** On a manifold of
-dimension `2 n + 1`, if the kernel of a smooth one-form `α` is the `C^k` contact structure `D`
-near `x`, with `1 ≤ k`, then `(α ∧ (dα)ⁿ)ₓ ≠ 0`. -/
+/-- *Local defining forms of a contact structure satisfy the volume criterion.* On a manifold of
+dimension $`2 n + 1`, if the kernel of a smooth one-form {lean}`α` is the $`C^k` contact structure
+{lean}`D` near {lean}`x`, with $`1 \le k`, then $`(\alpha \wedge (d\alpha)^n)_x \ne 0`. -/
 theorem wedge_wedgePow_apply_ne_zero (hD : IsContactDistribution I k D) (hk : 1 ≤ k)
     (hn : finrank ℝ E = 2 * n + 1) {α : SmoothForm I M ℝ 1} {x : M}
     (hαD : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y) :
@@ -117,19 +125,19 @@ theorem wedge_wedgePow_apply_ne_zero (hD : IsContactDistribution I k D) (hk : 1 
   (bijective_distributionLeviForm_iff_wedge_wedgePow_apply_ne_zero
     (hD.isContMDiffDistribution.of_le hk) hn hαD).1 (hD.bijective_distributionLeviForm x)
 
-/-- **Local contact forms satisfy the volume criterion on their domain.** Let `D` be a `C^k`
-contact structure, with `1 ≤ k`, on a manifold of dimension `2 n + 1`, and let `α` be a smooth
-one-form on an open subset `U` whose kernel is `D` at every point of `U`. Then `α ∧ (dα)ⁿ` vanishes
-nowhere on `U`. -/
+/-- *Local contact forms satisfy the volume criterion on their domain.* Let {lean}`D` be a $`C^k`
+contact structure, with $`1 \le k`, on a manifold of dimension $`2 n + 1`, and let {lean}`α` be a
+smooth one-form on an open subset {lean}`U` whose kernel is {lean}`D` at every point of {lean}`U`.
+Then $`\alpha \wedge (d\alpha)^n` vanishes nowhere on {lean}`U`. -/
 theorem wedge_wedgePow_apply_ne_zero_of_kerDistribution_eq (hD : IsContactDistribution I k D)
     (hk : 1 ≤ k) (hn : finrank ℝ E = 2 * n + 1) {U : TopologicalSpace.Opens M}
     {α : SmoothForm I U ℝ 1} (hαD : α.kerDistribution = fun y : U ↦ D y) (y : U) :
     (SmoothForm.wedge α ((mextDerivₗ I 1 α).wedgePow n)).val y ≠ 0 :=
   (hD.comp_subtypeVal hk U).wedge_wedgePow_apply_ne_zero hk hn (.of_forall (congrFun hαD))
 
-/-- **The volume criterion detects contact structures.** On a manifold of dimension `2 n + 1`, a
-`C^k` hyperplane field `D`, with `1 ≤ k`, which near every point `x` is the kernel of a smooth
-one-form `α` with `(α ∧ (dα)ⁿ)ₓ ≠ 0` is a contact structure. -/
+/-- *The volume criterion detects contact structures.* On a manifold of dimension $`2 n + 1`, a
+$`C^k` hyperplane field {lean}`D`, with $`1 \le k`, which near every point $`x` is the kernel of a
+smooth one-form $`\alpha` with $`(\alpha \wedge (d\alpha)^n)_x \ne 0` is a contact structure. -/
 theorem of_forall_exists_wedge_wedgePow_apply_ne_zero
     (hD : IsContMDiffDistribution I k (finrank ℝ E - 1) D) (hk : 1 ≤ k)
     (hn : finrank ℝ E = 2 * n + 1)
@@ -148,11 +156,11 @@ theorem of_forall_exists_wedge_wedgePow_apply_ne_zero
 
 end IsContactDistribution
 
-/-- **The volume criterion for contact structures.** On a Hausdorff manifold of dimension
-`2 n + 1`, a smooth hyperplane field `D` is a contact structure exactly when near every point `x`
-it is the kernel of a smooth one-form `α` with `(α ∧ (dα)ⁿ)ₓ ≠ 0`. Every smooth one-form defining
-a contact structure near `x` then has this property
-(`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`). -/
+/-- *The volume criterion for contact structures.* On a Hausdorff manifold of dimension $`2 n + 1`,
+a smooth hyperplane field {lean}`D` is a contact structure exactly when near every point $`x` it is
+the kernel of a smooth one-form $`\alpha` with $`(\alpha \wedge (d\alpha)^n)_x \ne 0`. Every smooth
+one-form defining a contact structure near $`x` then has this property
+({name}`TauCeti.IsContactDistribution.wedge_wedgePow_apply_ne_zero`). -/
 theorem isContactDistribution_iff_forall_exists_wedge_wedgePow_apply_ne_zero [T2Space M]
     [IsManifold I ∞ M] (hD : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) D)
     (hn : finrank ℝ E = 2 * n + 1) :

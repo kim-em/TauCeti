@@ -8,13 +8,16 @@ module
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineMap
 public import Mathlib.Geometry.Convex.ConvexSpace.Prod
 import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate maps between convex spaces
 
-`Convexity.ConvexSpace.AffineMap.piPrecomp` reindexes a family of convex-space coordinates.
-`Convexity.ConvexSpace.AffineMap.finInsertNth` inserts a fixed coordinate. Neither construction
-requires vector-space or topological structure.
+{forward}`Convexity.ConvexSpace.AffineMap.piPrecomp` reindexes a family of convex-space coordinates.
+{forward}`Convexity.ConvexSpace.AffineMap.finInsertNth` inserts a fixed coordinate. Neither
+construction requires vector-space or topological structure.
 -/
 
 public section

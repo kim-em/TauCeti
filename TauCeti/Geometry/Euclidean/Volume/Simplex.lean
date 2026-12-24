@@ -10,18 +10,22 @@ public import TauCeti.LinearAlgebra.AffineSpace.Simplex.AffineBasis
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import TauCeti.LinearAlgebra.AffineSpace.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface-null faces of a simplex
 
-For an `n`-simplex spanning a real normed space and distinct indices `i ≠ j`, the points whose
-`i`-th and `j`-th barycentric coordinates both vanish form the affine span of the other `n - 1`
-vertices. This affine subspace has dimension at most `n - 2`, so it is null for the
-`(n - 1)`-dimensional Euclidean Hausdorff measure `Hⁿ⁻¹ = μHE[n - 1]`
-(`Affine.Simplex.euclideanHausdorffMeasure_setOf_coord_eq_zero_and_coord_eq_zero`). Since the
-closed facet opposite a vertex `vᵢ` lies where the `i`-th coordinate vanishes, two distinct closed
-facets meet in an `Hⁿ⁻¹`-null set, which is what makes the boundary integral over a simplex the sum
-of its facet integrals.
+For an $`n`-simplex spanning a real normed space and distinct indices $`i \ne j`, the points whose
+$`i`-th and $`j`-th barycentric coordinates both vanish form the affine span of the other $`n - 1`
+vertices. This affine subspace has dimension at most $`n - 2`, so it is null for the
+$`(n - 1)`-dimensional Euclidean Hausdorff measure $`H^{n-1}` =
+{forward_lean (ns := Affine.Simplex)}`μHE[n - 1]`
+({forward}`Affine.Simplex.euclideanHausdorffMeasure_setOf_coord_eq_zero_and_coord_eq_zero`). Since
+the closed facet opposite a vertex $`v_i` lies where the $`i`-th coordinate vanishes, two distinct
+closed facets meet in an $`H^{n-1}`-null set, which is what makes the boundary integral over a
+simplex the sum of its facet integrals.
 -/
 
 public section
@@ -34,11 +38,11 @@ namespace Affine.Simplex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {n : ℕ} (K : Simplex ℝ E n) (hK : affineSpan ℝ (range K.points) = ⊤)
 
-/-- **Faces of codimension two are surface-null.** For an `n`-simplex spanning the space and
-distinct indices `i ≠ j`, the points whose `i`-th and `j`-th barycentric coordinates vanish form the
-affine span of the other `n - 1` vertices, of dimension `n - 2`, which is `Hⁿ⁻¹`-null. Since the
-closed facet opposite `vᵢ` lies where the `i`-th coordinate vanishes, two distinct closed facets
-meet in an `Hⁿ⁻¹`-null set. -/
+/-- *Faces of codimension two are surface-null.* For an {lean}`n`-simplex spanning the space and
+distinct indices $`i \ne j`, the points whose {lean}`i`-th and {lean}`j`-th barycentric coordinates
+vanish form the affine span of the other $`n - 1` vertices, of dimension $`n - 2`, which is
+$`H^{n-1}`-null. Since the closed facet opposite $`v_i` lies where the {lean}`i`-th coordinate
+vanishes, two distinct closed facets meet in an $`H^{n-1}`-null set. -/
 theorem euclideanHausdorffMeasure_setOf_coord_eq_zero_and_coord_eq_zero {i j : Fin (n + 1)}
     (hij : i ≠ j) :
     μHE[n - 1] {x | (K.affineBasis hK).coord i x = 0 ∧ (K.affineBasis hK).coord j x = 0} = 0 := by

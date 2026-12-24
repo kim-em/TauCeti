@@ -10,65 +10,80 @@ public import TauCeti.Geometry.Contact.StableHamiltonian.Flow
 public import TauCeti.Geometry.Manifold.Flow.ClosedOrbit
 import TauCeti.Dynamics.Flow.PeriodBound
 import TauCeti.Geometry.Manifold.Flow.NondegenerateOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed orbits of the characteristic flow of a stable Hamiltonian structure
 
-Let `(α, ω)` be a stable Hamiltonian structure on a boundaryless smooth manifold `M`
-(`TauCeti.SmoothForm.IsStableHamiltonian`), with characteristic vector field `R`
-(`TauCeti.SmoothForm.characteristicVectorField`), hyperplane field `ξ = ker α` and complete
-characteristic flow `IsStableHamiltonian.characteristicFlow`. The closed orbits of `R` are the
-asymptotic limits of the holomorphic curves in the cylinder `ℝ × M` of the compactness theorem of
-Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder, which assumes them nondegenerate (or Morse–Bott). This
-file develops their periodic trajectories and nondegeneracy, culminating in finiteness below any
-action bound. For a contact form `α` and `ω = dα` this is the theory of closed Reeb orbits; the
-closed-`α` (Levi-flat) case is the one used by cylindrical Heegaard Floer homology.
+Let $`(\alpha, \omega)` be a stable Hamiltonian structure on a boundaryless smooth manifold $`M`
+({name}`TauCeti.SmoothForm.IsStableHamiltonian`), with characteristic vector field $`R`
+({name}`TauCeti.SmoothForm.characteristicVectorField`), hyperplane field $`\xi = \ker \alpha` and
+complete characteristic flow
+{name (full := TauCeti.SmoothForm.IsStableHamiltonian.characteristicFlow)}`IsStableHamiltonian.characteristicFlow`.
+The closed orbits of $`R` are the asymptotic limits of the holomorphic curves in the cylinder
+$`\mathbb{R} \times M` of the compactness theorem of Bourgeois–Eliashberg–Hofer–Wysocki–Zehnder,
+which assumes them nondegenerate (or Morse–Bott). This file develops their periodic trajectories and
+nondegeneracy, culminating in finiteness below any action bound. For a contact form $`\alpha` and
+$`\omega = d\alpha` this is the theory of closed Reeb orbits; the closed-$`\alpha` (Levi-flat) case
+is the one used by cylindrical Heegaard Floer homology.
 
-Because the characteristic flow is a `Flow ℝ M` without rest points
-(`IsStableHamiltonian.exists_characteristicFlow_ne`), periodic trajectories, unparametrized closed
-orbits, primitive orbits, covering multiplicities, circle parametrizations and asymptotic markers
-are inherited directly from `TauCeti.Dynamics.Flow.ClosedOrbit`.
+Because the characteristic flow is a $`\operatorname{Flow}(\mathbb{R}, M)` without rest points
+({name (full := TauCeti.SmoothForm.IsStableHamiltonian.exists_characteristicFlow_ne)}`IsStableHamiltonian.exists_characteristicFlow_ne`),
+periodic trajectories, unparametrized closed orbits, primitive orbits, covering multiplicities,
+circle parametrizations and asymptotic markers are inherited directly from
+{module}`TauCeti.Dynamics.Flow.ClosedOrbit`.
 
-* **Action equals period** (`IsStableHamiltonian.pathIntegral_periodicTrajectory`): since
-  `α(R) = 1`, the action `∫_0^T γ^* α` of a periodic trajectory `γ` of period `T` is `T`.
-* **Linearized return map of a periodic trajectory**
-  (`IsStableHamiltonian.periodicLinearizedReturn`): the linearized return map
-  `IsStableHamiltonian.linearizedReturn` on `ξ` at the period of a periodic trajectory. Its
-  characteristic polynomial and eigenvalues only depend on the unparametrized closed orbit
-  (`IsStableHamiltonian.charpoly_periodicLinearizedReturn_eq_of_mk_eq`,
-  `IsStableHamiltonian.hasEigenvalue_periodicLinearizedReturn_iff_of_mk_eq`), and the return map of
-  the `k`-fold iterate has the characteristic polynomial of the `k`-th power
-  (`IsStableHamiltonian.charpoly_periodicLinearizedReturn_iterate`).
-* **Nondegeneracy** (`IsStableHamiltonian.IsNondegenerateOrbit`): a closed orbit is nondegenerate
-  when `1` is not an eigenvalue of the linearized return map of its representatives on `ξ`
-  (`IsStableHamiltonian.isNondegenerateOrbit_mk_iff`), equivalently when some transverse local
-  section has a return derivative without eigenvalue `1`
-  (`IsStableHamiltonian.isNondegenerateOrbit_mk_iff_exists_not_hasEigenvalue_returnDerivative`).
-  The `k`-fold iterate is nondegenerate iff `1` is not an eigenvalue of the `k`-th power
-  (`IsStableHamiltonian.isNondegenerateOrbit_iterate_mk_iff`); so an orbit with a nondegenerate
-  iterate is nondegenerate (`IsStableHamiltonian.isNondegenerateOrbit_of_iterate`), and the double
-  cover of an orbit whose return map has eigenvalue `-1` is degenerate
-  (`IsStableHamiltonian.not_isNondegenerateOrbit_iterate_two_of_hasEigenvalue_neg_one`).
-* **Finiteness below an action bound**
-  (`IsStableHamiltonian.finite_closedOrbit_inter_nonempty_and_period_le`,
-  `IsStableHamiltonian.finite_closedOrbit_period_le`,
-  `IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le`): if every closed orbit
-  meeting a compact set `K` of period (equivalently, action) at most `A` is nondegenerate, there
-  are only finitely many of them, multiply covered ones included; on a compact manifold this holds
-  with `K` the whole manifold.
+* *Action equals period*
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.pathIntegral_periodicTrajectory)}`IsStableHamiltonian.pathIntegral_periodicTrajectory`):
+  since $`\alpha(R) = 1`, the action $`\int_0^T \gamma^* \alpha` of a periodic trajectory $`\gamma`
+  of period $`T` is $`T`.
+* *Linearized return map of a periodic trajectory*
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.periodicLinearizedReturn)}`IsStableHamiltonian.periodicLinearizedReturn`):
+  the linearized return map
+  {name (full := TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn)}`IsStableHamiltonian.linearizedReturn`
+  on $`\xi` at the period of a periodic trajectory. Its characteristic polynomial and eigenvalues
+  only depend on the unparametrized closed orbit
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.charpoly_periodicLinearizedReturn_eq_of_mk_eq)}`IsStableHamiltonian.charpoly_periodicLinearizedReturn_eq_of_mk_eq`,
+  {forward (full := TauCeti.SmoothForm.IsStableHamiltonian.hasEigenvalue_periodicLinearizedReturn_iff_of_mk_eq)}`IsStableHamiltonian.hasEigenvalue_periodicLinearizedReturn_iff_of_mk_eq`),
+  and the return map of the $`k`-fold iterate has the characteristic polynomial of the $`k`-th power
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.charpoly_periodicLinearizedReturn_iterate)}`IsStableHamiltonian.charpoly_periodicLinearizedReturn_iterate`).
+* *Nondegeneracy*
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit)}`IsStableHamiltonian.IsNondegenerateOrbit`):
+  a closed orbit is nondegenerate when $`1` is not an eigenvalue of the linearized return map of its
+  representatives on $`\xi`
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff)}`IsStableHamiltonian.isNondegenerateOrbit_mk_iff`),
+  equivalently when some transverse local section has a return derivative without eigenvalue $`1`
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_mk_iff_exists_not_hasEigenvalue_returnDerivative)}`IsStableHamiltonian.isNondegenerateOrbit_mk_iff_exists_not_hasEigenvalue_returnDerivative`).
+  The $`k`-fold iterate is nondegenerate iff $`1` is not an eigenvalue of the $`k`-th power
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_iterate_mk_iff)}`IsStableHamiltonian.isNondegenerateOrbit_iterate_mk_iff`);
+  so an orbit with a nondegenerate iterate is nondegenerate
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.isNondegenerateOrbit_of_iterate)}`IsStableHamiltonian.isNondegenerateOrbit_of_iterate`),
+  and the double cover of an orbit whose return map has eigenvalue $`-1` is degenerate
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.not_isNondegenerateOrbit_iterate_two_of_hasEigenvalue_neg_one)}`IsStableHamiltonian.not_isNondegenerateOrbit_iterate_two_of_hasEigenvalue_neg_one`).
+* *Finiteness below an action bound*
+  ({forward (full := TauCeti.SmoothForm.IsStableHamiltonian.finite_closedOrbit_inter_nonempty_and_period_le)}`IsStableHamiltonian.finite_closedOrbit_inter_nonempty_and_period_le`,
+  {forward (full := TauCeti.SmoothForm.IsStableHamiltonian.finite_closedOrbit_period_le)}`IsStableHamiltonian.finite_closedOrbit_period_le`,
+  {forward (full := TauCeti.SmoothForm.IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le)}`IsStableHamiltonian.finite_setOf_closedOrbit_isPrimitive_and_period_le`):
+  if every closed orbit meeting a compact set $`K` of period (equivalently, action) at most $`A` is
+  nondegenerate, there are only finitely many of them, multiply covered ones included; on a compact
+  manifold this holds with $`K` the whole manifold.
 
-The parity of a closed orbit, the sign of `det (1 - A)` for its linearized return map `A`, and
-the even-cover criterion are in `TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Parity`.
-The contact form `dt` on a circle, with `ω = d(dt) = 0`, is a stable Hamiltonian structure all of
-whose closed orbits are nondegenerate (`AddCircle.isNondegenerateOrbit_timeForm`, in
-`TauCeti.Geometry.Contact.ClosedOrbit.Basic`).
+The parity of a closed orbit, the sign of $`\det (1 - A)` for its linearized return map $`A`, and
+the even-cover criterion are in
+{module -checked}`TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Parity`. The contact form
+$`dt` on a circle, with $`\omega = d(dt) = 0`, is a stable Hamiltonian structure all of whose closed
+orbits are nondegenerate
+({name (scope := "TauCeti.Geometry.Contact.ClosedOrbit.Basic")}`AddCircle.isNondegenerateOrbit_timeForm`,
+in {module -checked}`TauCeti.Geometry.Contact.ClosedOrbit.Basic`).
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, and E. Zehnder,
-  *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 799–888,
+  _Compactness results in Symplectic Field Theory_, Geom. Topol. 7 (2003), 799–888,
   arXiv:math/0308183, §§2.1 and 2.3.
-* K. Cieliebak, K. Mohnke, *Compactness for punctured holomorphic curves*, J. Symplectic Geom. 3
+* K. Cieliebak, K. Mohnke, _Compactness for punctured holomorphic curves_, J. Symplectic Geom. 3
   (2005), 589–654, §2.
 -/
 
@@ -91,9 +106,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 section PeriodicTrajectories
 
-/-- The periodic trajectory of the characteristic flow with base point `x` and a positive return
-time `T` with `h.characteristicFlow hc T x = x`. It is not stationary because `R` vanishes
-nowhere. -/
+/-- The periodic trajectory of the characteristic flow with base point {lean}`x` and a positive
+return time {lean}`T` with {lean}`h.characteristicFlow hc T x = x`. It is not stationary because
+$`R` vanishes nowhere. -/
 def characteristicTrajectory (x : M) {T : ℝ} (hT : 0 < T)
     (hfix : h.characteristicFlow hc T x = x) :
     Flow.PeriodicTrajectory (h.characteristicFlow hc) where
@@ -122,8 +137,8 @@ theorem flowOf_period_point (γ : Flow.PeriodicTrajectory (h.characteristicFlow 
   rw [← h.characteristicFlow_apply hc]
   exact γ.apply_period
 
-/-- The periodic trajectory of the characteristic flow traced by a periodic integral curve `γ`
-of the characteristic vector field, based at `γ 0`. -/
+/-- The periodic trajectory of the characteristic flow traced by a periodic integral curve {lean}`γ`
+of the characteristic vector field, based at {lean}`γ 0`. -/
 def characteristicTrajectoryOfIntegralCurve {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ (α.characteristicVectorField ω)) {T : ℝ} (hT : 0 < T)
     (hper : Function.Periodic γ T) :
@@ -146,8 +161,8 @@ theorem period_characteristicTrajectoryOfIntegralCurve {γ : ℝ → M}
     (h.characteristicTrajectoryOfIntegralCurve hc hγ hT hper).period = T :=
   (rfl)
 
-/-- The circle parametrization of `characteristicTrajectoryOfIntegralCurve` is the integral
-curve. (`Flow.PeriodicTrajectory.circleMap_coe` already simplifies the left-hand side.) -/
+/-- The circle parametrization of {name}`characteristicTrajectoryOfIntegralCurve` is the integral
+curve. ({name}`Flow.PeriodicTrajectory.circleMap_coe` already simplifies the left-hand side.) -/
 theorem circleMap_characteristicTrajectoryOfIntegralCurve_coe {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ (α.characteristicVectorField ω)) {T : ℝ} (hT : 0 < T)
     (hper : Function.Periodic γ T) (t : ℝ) :
@@ -155,7 +170,7 @@ theorem circleMap_characteristicTrajectoryOfIntegralCurve_coe {γ : ℝ → M}
   rw [Flow.PeriodicTrajectory.circleMap_coe, point_characteristicTrajectoryOfIntegralCurve,
     h.characteristicFlow_eq_of_isMIntegralCurve hc hγ t]
 
-/-- The circle parametrization `AddCircle c.period → M` of a periodic trajectory of the
+/-- The circle parametrization {lean}`AddCircle c.period → M` of a periodic trajectory of the
 characteristic flow is smooth. -/
 theorem contMDiff_circleMap (c : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     ContMDiff 𝓘(ℝ) I (⊤ : ℕ∞) c.circleMap := by
@@ -163,8 +178,8 @@ theorem contMDiff_circleMap (c : Flow.PeriodicTrajectory (h.characteristicFlow h
   rw [h.characteristicFlow_def hc]
   exact contMDiff_circleMap_globalFlow hc le_top h.contMDiff_characteristicVectorField
 
-/-- The circle parametrization `AddCircle c.period → M` of a periodic trajectory of the
-characteristic flow has velocity `R` at every point. -/
+/-- The circle parametrization {lean}`AddCircle c.period → M` of a periodic trajectory of the
+characteristic flow has velocity $`R` at every point. -/
 theorem hasMFDerivAt_circleMap (c : Flow.PeriodicTrajectory (h.characteristicFlow hc))
     (θ : AddCircle c.period) :
     HasMFDerivAt 𝓘(ℝ) I c.circleMap θ
@@ -173,7 +188,7 @@ theorem hasMFDerivAt_circleMap (c : Flow.PeriodicTrajectory (h.characteristicFlo
   rw [h.characteristicFlow_def hc]
   exact hasMFDerivAt_circleMap_globalFlow _ hc
 
-/-- **The action of a periodic trajectory is its period.** -/
+/-- *The action of a periodic trajectory is its period.* -/
 theorem pathIntegral_periodicTrajectory (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     pathIntegral α.val (fun t ↦ h.characteristicFlow hc t γ.point) 0 γ.period = γ.period :=
   h.pathIntegral_zero_of_isMIntegralCurve (h.isMIntegralCurve_characteristicFlow hc γ.point)
@@ -185,22 +200,22 @@ end PeriodicTrajectories
 
 section ReturnMap
 
-/-- The linearized return map of a periodic trajectory `γ` of the characteristic flow, acting on
-the hyperplane `ξ_(γ.point)`: the linearized return map `IsStableHamiltonian.linearizedReturn` at
-the period of `γ`. -/
+/-- The linearized return map of a periodic trajectory {lean}`γ` of the characteristic flow, acting
+on the hyperplane $`\xi` at {lean}`γ.point`: the linearized return map
+{name}`IsStableHamiltonian.linearizedReturn` at the period of {lean}`γ`. -/
 def periodicLinearizedReturn (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     Module.End ℝ (α.kerDistribution γ.point) :=
   h.linearizedReturn (hc.mem_flowDomain γ.period γ.point) (h.flowOf_period_point hc γ)
 
-/-- `periodicLinearizedReturn` is `linearizedReturn` at the period and base point of the
+/-- {name}`periodicLinearizedReturn` is {name}`linearizedReturn` at the period and base point of the
 trajectory. -/
 theorem periodicLinearizedReturn_def (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     h.periodicLinearizedReturn hc γ =
       h.linearizedReturn (hc.mem_flowDomain γ.period γ.point) (h.flowOf_period_point hc γ) :=
   (rfl)
 
-/-- Evaluating `periodicLinearizedReturn` is applying the differential of the time-period map of
-the flow. -/
+/-- Evaluating {name}`periodicLinearizedReturn` is applying the differential of the time-period map
+of the flow. -/
 @[simp]
 theorem coe_periodicLinearizedReturn_apply
     (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) (v : α.kerDistribution γ.point) :
@@ -208,8 +223,8 @@ theorem coe_periodicLinearizedReturn_apply
       mfderiv I I (flowOf (α.characteristicVectorField ω) γ.period) γ.point v := by
   rw [periodicLinearizedReturn_def, coe_linearizedReturn_apply]
 
-/-- The linearized return map of the `k`-fold iterate `γ.iterate k` has the characteristic
-polynomial of the `k`-th power of that of `γ`. -/
+/-- The linearized return map of the {lean}`k`-fold iterate {lean}`γ.iterate k` has the
+characteristic polynomial of the {lean}`k`-th power of that of {lean}`γ`. -/
 theorem charpoly_periodicLinearizedReturn_iterate
     (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) (k : ℕ+) :
     (h.periodicLinearizedReturn hc (γ.iterate k)).charpoly =
@@ -230,8 +245,8 @@ theorem charpoly_periodicLinearizedReturn_iterate
   exact h.linearizedReturn_natCast_mul (hc.mem_flowDomain γ.period γ.point)
     (h.flowOf_period_point hc γ) (k : ℕ) _ hk₂
 
-/-- The eigenvalues of the linearized return map of the `k`-fold iterate `γ.iterate k` are those
-of the `k`-th power of the linearized return map of `γ`. -/
+/-- The eigenvalues of the linearized return map of the {lean}`k`-fold iterate {lean}`γ.iterate k`
+are those of the {lean}`k`-th power of the linearized return map of {lean}`γ`. -/
 theorem hasEigenvalue_periodicLinearizedReturn_iterate_iff
     (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) (k : ℕ+) (μ : ℝ) :
     (h.periodicLinearizedReturn hc (γ.iterate k)).HasEigenvalue μ ↔
@@ -278,14 +293,14 @@ end ReturnMap
 
 section Nondegenerate
 
-/-- An unparametrized closed orbit of the characteristic flow is **nondegenerate** when `1` is not
-an eigenvalue of the linearized return map of its representatives on `ξ = ker α`. -/
+/-- An unparametrized closed orbit of the characteristic flow is *nondegenerate* when $`1` is not
+an eigenvalue of the linearized return map of its representatives on $`\xi = \ker \alpha`. -/
 def IsNondegenerateOrbit (γ : Flow.ClosedOrbit (h.characteristicFlow hc)) : Prop :=
   ∀ δ : Flow.PeriodicTrajectory (h.characteristicFlow hc), Flow.ClosedOrbit.mk δ = γ →
     ¬(h.periodicLinearizedReturn hc δ).HasEigenvalue 1
 
-/-- The closed orbit of `γ` is nondegenerate iff `1` is not an eigenvalue of the linearized return
-map of `γ`. -/
+/-- The closed orbit of {lean}`γ` is nondegenerate iff $`1` is not an eigenvalue of the linearized
+return map of {lean}`γ`. -/
 @[simp]
 theorem isNondegenerateOrbit_mk_iff (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     h.IsNondegenerateOrbit hc (Flow.ClosedOrbit.mk γ) ↔
@@ -293,9 +308,9 @@ theorem isNondegenerateOrbit_mk_iff (γ : Flow.PeriodicTrajectory (h.characteris
   ⟨fun hnd ↦ hnd γ rfl, fun hnd _ hδ ↦
     mt (h.hasEigenvalue_periodicLinearizedReturn_iff_of_mk_eq hc hδ 1).1 hnd⟩
 
-/-- The closed orbit of a periodic trajectory `δ` is nondegenerate iff some transverse local
-section at its base point has a return derivative without eigenvalue `1` for the branch at the
-period of `δ`, including when `δ` is multiply covered. -/
+/-- The closed orbit of a periodic trajectory {lean}`δ` is nondegenerate iff some transverse local
+section at its base point has a return derivative without eigenvalue $`1` for the branch at the
+period of {lean}`δ`, including when {lean}`δ` is multiply covered. -/
 theorem isNondegenerateOrbit_mk_iff_exists_not_hasEigenvalue_returnDerivative
     (δ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) :
     h.IsNondegenerateOrbit hc (Flow.ClosedOrbit.mk δ) ↔
@@ -305,9 +320,9 @@ theorem isNondegenerateOrbit_mk_iff_exists_not_hasEigenvalue_returnDerivative
   rw [isNondegenerateOrbit_mk_iff, periodicLinearizedReturn_def,
     not_hasEigenvalue_one_linearizedReturn_iff_exists_not_hasEigenvalue_returnDerivative]
 
-/-- **Nondegeneracy of an iterate.** The `k`-fold iterate of the closed orbit of `γ` is
-nondegenerate iff `1` is not an eigenvalue of the `k`-th power of the linearized return map of
-`γ`. -/
+/-- *Nondegeneracy of an iterate.* The {lean}`k`-fold iterate of the closed orbit of {lean}`γ` is
+nondegenerate iff $`1` is not an eigenvalue of the {lean}`k`-th power of the linearized return map
+of {lean}`γ`. -/
 theorem isNondegenerateOrbit_iterate_mk_iff
     (γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)) (k : ℕ+) :
     h.IsNondegenerateOrbit hc ((Flow.ClosedOrbit.mk γ).iterate k) ↔
@@ -315,9 +330,9 @@ theorem isNondegenerateOrbit_iterate_mk_iff
   rw [Flow.ClosedOrbit.iterate_mk, isNondegenerateOrbit_mk_iff,
     hasEigenvalue_periodicLinearizedReturn_iterate_iff]
 
-/-- **Double covers at eigenvalue `-1` are degenerate.** If `-1` is an eigenvalue of the
-linearized return map of `γ`, the double cover of its closed orbit is degenerate, even when the
-orbit itself is nondegenerate. -/
+/-- *Double covers at eigenvalue $`-1` are degenerate.* If $`-1` is an eigenvalue of the linearized
+return map of {lean}`γ`, the double cover of its closed orbit is degenerate, even when the orbit
+itself is nondegenerate. -/
 theorem not_isNondegenerateOrbit_iterate_two_of_hasEigenvalue_neg_one
     {γ : Flow.PeriodicTrajectory (h.characteristicFlow hc)}
     (hneg : (h.periodicLinearizedReturn hc γ).HasEigenvalue (-1)) :
@@ -340,10 +355,10 @@ end Nondegenerate
 
 section Finite
 
-/-- **Finiteness of nondegenerate closed orbits meeting a compact set below an action bound.**
-If every closed orbit of the characteristic flow meeting a compact set `K` of period
-(equivalently, action) at most `A` is nondegenerate, then there are only finitely many closed
-orbits meeting `K` of period at most `A`, multiply covered ones included. -/
+/-- *Finiteness of nondegenerate closed orbits meeting a compact set below an action bound.*
+If every closed orbit of the characteristic flow meeting a compact set {lean}`K` of period
+(equivalently, action) at most {lean}`A` is nondegenerate, then there are only finitely many closed
+orbits meeting {lean}`K` of period at most {lean}`A`, multiply covered ones included. -/
 theorem finite_closedOrbit_inter_nonempty_and_period_le {K : Set M} (hK : IsCompact K) (A : ℝ)
     (hnd : ∀ γ : Flow.ClosedOrbit (h.characteristicFlow hc),
       (γ.support ∩ K).Nonempty → γ.period ≤ A → h.IsNondegenerateOrbit hc γ) :
@@ -400,10 +415,10 @@ theorem finite_closedOrbit_inter_nonempty_and_period_le {K : Set M} (hK : IsComp
   have hsy' : h.characteristicFlow hc s y.2 = γ'.point := by rwa [h.characteristicFlow_apply]
   rw [← hsy', ← Flow.map_add, neg_add_cancel, Flow.map_zero_apply]
 
-/-- **Finiteness of nondegenerate closed orbits below an action bound.** On a compact manifold,
-if every closed orbit of the characteristic flow of period (equivalently, action) at most `A` is
-nondegenerate, there are only finitely many closed orbits of period at most `A`, multiply covered
-ones included. -/
+/-- *Finiteness of nondegenerate closed orbits below an action bound.* On a compact manifold, if
+every closed orbit of the characteristic flow of period (equivalently, action) at most {lean}`A` is
+nondegenerate, there are only finitely many closed orbits of period at most {lean}`A`, multiply
+covered ones included. -/
 theorem finite_closedOrbit_period_le [CompactSpace M] (A : ℝ)
     (hnd : ∀ γ : Flow.ClosedOrbit (h.characteristicFlow hc), γ.period ≤ A →
       h.IsNondegenerateOrbit hc γ) :
@@ -413,10 +428,10 @@ theorem finite_closedOrbit_period_le [CompactSpace M] (A : ℝ)
   induction γ using Flow.ClosedOrbit.ind with | h γ => ?_
   exact ⟨γ.point, Flow.ClosedOrbit.point_mem_support γ, mem_univ _⟩
 
-/-- **Finiteness of primitive closed orbits below an action bound.** On a compact manifold, if
+/-- *Finiteness of primitive closed orbits below an action bound.* On a compact manifold, if
 every closed orbit of the characteristic flow (multiply covered ones included) of period at most
-`A` is nondegenerate, there are only finitely many primitive closed orbits of period at most
-`A`. -/
+{lean}`A` is nondegenerate, there are only finitely many primitive closed orbits of period at most
+{lean}`A`. -/
 theorem finite_setOf_closedOrbit_isPrimitive_and_period_le [CompactSpace M] (A : ℝ)
     (hnd : ∀ γ : Flow.ClosedOrbit (h.characteristicFlow hc), γ.period ≤ A →
       h.IsNondegenerateOrbit hc γ) :

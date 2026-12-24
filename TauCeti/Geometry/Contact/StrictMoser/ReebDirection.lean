@@ -10,63 +10,70 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 public import TauCeti.Geometry.Manifold.Flow.Integral
 public import TauCeti.Geometry.Manifold.Flow.Parametric
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Reeb-direction equation with zero values on a transverse slice
 
-Let `α_t = ι_t^* α` be a smooth family of contact forms on a manifold `M`, represented by a
-one-form `α` on `ℝ × M`, with Reeb vector fields `R_t` and velocities `∂_t α_t`. The strict Moser
-method (`TauCeti.Geometry.Contact.StrictMoser`) produces an isotopy pulling `α_t` back to `α_s`
-exactly, once it is given a smooth function `h` on `ℝ × M` solving the **Reeb-direction
-equation**
+Let $`\alpha_t = \iota_t^* \alpha` be a smooth family of contact forms on a manifold $`M`,
+represented by a one-form $`\alpha` on $`\mathbb{R} \times M`, with Reeb vector fields $`R_t` and
+velocities $`\partial_t \alpha_t`. The strict Moser method
+({module -checked}`TauCeti.Geometry.Contact.StrictMoser`) produces an isotopy pulling $`\alpha_t`
+back to $`\alpha_s` exactly, once it is given a smooth function $`h` on $`\mathbb{R} \times M`
+solving the *Reeb-direction equation*
 
-`R_t h_t = -(∂_t α_t)(R_t)`, where `h_t = h (t, ·)`,
+$`R_t h_t = -(\partial_t \alpha_t)(R_t)`, where $`h_t = h (t, \cdot)`,
 
-on an open set `U ⊆ ℝ × M`; this is the hypothesis `hR` of
-`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`. This file solves the equation near a
-hypersurface transverse to the Reeb fields, with zero values on the hypersurface. The solution is
-smooth only on that neighbourhood, the target of a flow-out chart, so it gives `hR` there but not
-the global smoothness of `h` that the strict Moser theorem also requires. Before it is fed to that
-theorem it still has to be cut off or extended to a smooth function on all of `ℝ × M` which agrees
-with it on a smaller open set, and that set is then used as `U`.
+on an open set $`U \subseteq \mathbb{R} \times M`; this is the Reeb-direction hypothesis of
+{name (scope := "TauCeti.Geometry.Contact.StrictMoser")}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`.
+This file solves the equation near a hypersurface transverse to the Reeb fields, with zero values on
+the hypersurface. The solution is smooth only on that neighbourhood, the target of a flow-out chart,
+so it gives the hypothesis on the Reeb-direction equation there but not the global smoothness of
+$`h` that the strict Moser theorem also requires. Before it is fed to that theorem it still has to
+be cut off or extended to a smooth function on all of $`\mathbb{R} \times M` which agrees with it on
+a smaller open set, and that set is then used as $`U`.
 
 The equation is an ordinary differential equation along the trajectories of the Reeb fields, so it
-is solved by integration along them. On `ℝ × M` the Reeb fields form the vertical field
-`(t, x) ↦ (0, R_t x)` (`TauCeti.verticalField`), whose flow is `(t, x) ↦ (t, φ^{R_t}_σ x)`. Let
-`ι : S → M` be a map, typically the inclusion of a hypersurface, and let `e` be a partial
-diffeomorphism from `ℝ × (ℝ × S)` to `ℝ × M` that agrees on its source with the flow-out
-`(σ, (t, s)) ↦ (t, φ^{R_t}_σ(ι s))`. Then the function
+is solved by integration along them. On $`\mathbb{R} \times M` the Reeb fields form the vertical
+field $`(t, x) \mapsto (0, R_t x)` ({name}`TauCeti.verticalField`), whose flow is
+$`(t, x) \mapsto (t, \varphi^{R_t}_{\sigma} x)`. Let $`\iota : S \to M` be a map, typically the
+inclusion of a hypersurface, and let $`e` be a partial diffeomorphism from
+$`\mathbb{R} \times (\mathbb{R} \times S)` to $`\mathbb{R} \times M` that agrees on its source with
+the flow-out $`(\sigma, (t, s)) \mapsto (t, \varphi^{R_t}_{\sigma}(\iota s))`. Then the function
 
-`h(t, φ^{R_t}_σ(ι s)) = -∫₀^σ (∂_t α_t)(R_t)(φ^{R_t}_u(ι s)) du`
+$`h(t, \varphi^{R_t}_{\sigma}(\iota s)) = -\int_0^{\sigma} (\partial_t \alpha_t)(R_t)(\varphi^{R_t}_u(\iota s))\, du`
 
-is smooth on the target of `e`, vanishes at the points `(t, ι s)` with `(0, (t, s))` in the source
-of `e`, and solves the Reeb-direction equation there
-(`TauCeti.SmoothForm.exists_mvfderiv_apply_reebVectorField_eq_of_flowOut`). It is the trajectory
-integral solving the transport equation along the flow-out
-(`TauCeti.exists_mvfderiv_apply_eq_of_flowOut`), applied to the vertical Reeb field.
+is smooth on the target of $`e`, vanishes at the points $`(t, \iota s)` with $`(0, (t, s))` in the
+source of $`e`, and solves the Reeb-direction equation there
+({forward}`TauCeti.SmoothForm.exists_mvfderiv_apply_reebVectorField_eq_of_flowOut`). It is the
+trajectory integral solving the transport equation along the flow-out
+({name}`TauCeti.exists_mvfderiv_apply_eq_of_flowOut`), applied to the vertical Reeb field.
 
-In the strict neighbourhood theorem for a Legendrian submanifold `Λ` (Kriegl–Michor,
-`TauCeti.Geometry.Contact.Legendrian.Neighborhood`), `α_t` is the linear interpolation between the
-model form `dz - λ` on `J¹Λ = T^* Λ × ℝ` and a pulled-back contact form, which agree along the zero
-section and all of whose interpolations are contact there. The hypersurface `ι` is the slice
-`T^* Λ × {0}`, which contains the zero section; the one-form `β = dz` vanishes on the slice and
-equals every `α_t` along the zero section, so `β(R_t) = 1` there and the Reeb fields are transverse
-to the slice near the zero section. Near the zero section, a globally smooth extension of the
-solution `h` of this file serves as the function `h_t = α_t(X_t)` of the strict Moser vector field
-`X_t` there.
+In the strict neighbourhood theorem for a Legendrian submanifold $`\Lambda` (Kriegl–Michor,
+{module -checked}`TauCeti.Geometry.Contact.Legendrian.Neighborhood`), $`\alpha_t` is the linear
+interpolation between the model form $`dz - \lambda` on
+$`J^1\Lambda = T^* \Lambda \times \mathbb{R}` and a pulled-back contact form, which agree along the
+zero section and all of whose interpolations are contact there. The hypersurface $`\iota` is the
+slice $`T^* \Lambda \times \{0\}`, which contains the zero section; the one-form $`\beta = dz`
+vanishes on the slice and equals every $`\alpha_t` along the zero section, so $`\beta(R_t) = 1`
+there and the Reeb fields are transverse to the slice near the zero section. Near the zero section,
+a globally smooth extension of the solution $`h` of this file serves as the function
+$`h_t = \alpha_t(X_t)` of the strict Moser vector field $`X_t` there.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_mvfderiv_apply_reebVectorField_eq_of_flowOut`: a smooth solution of
-  the Reeb-direction equation on the target of a flow-out chart, vanishing on the slice, given by
-  the integral of `-(∂_t α_t)(R_t)` along the Reeb trajectories.
+* {forward}`TauCeti.SmoothForm.exists_mvfderiv_apply_reebVectorField_eq_of_flowOut`: a smooth
+  solution of the Reeb-direction equation on the target of a flow-out chart, vanishing on the slice,
+  given by the integral of $`-(\partial_t \alpha_t)(R_t)` along the Reeb trajectories.
 
 ## References
 
-* Andreas Kriegl and Peter W. Michor, *The Convenient Setting of Global Analysis*, Mathematical
+* Andreas Kriegl and Peter W. Michor, _The Convenient Setting of Global Analysis_, Mathematical
   Surveys and Monographs 53, American Mathematical Society, 1997, Proposition 43.18 (the
   Reeb-direction equation in the strict Moser argument for Legendrian neighbourhoods).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 9 (first-order partial differential equations solved along a flow-out).
 -/
 
@@ -84,14 +91,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S]
 
-/-- **The Reeb-direction equation along a flow-out.** Let `α_t` be a smooth family of contact
-forms on `M`, with Reeb fields `R_t`, and let `e` be a smooth partial diffeomorphism from
-`ℝ × (ℝ × S)` to `ℝ × M` which on its source is the flow-out
-`(σ, (t, s)) ↦ (t, φ^{R_t}_σ(ι s))` of a smooth map `ι : S → M`. Then there is a function `h`
-on `ℝ × M`, smooth on the target of `e`, given on it by
-`h(t, φ^{R_t}_σ(ι s)) = ∫₀^σ -(∂_t α_t)(R_t)(φ^{R_t}_u(ι s)) du`, which vanishes at `(t, ι s)`
-whenever `(0, (t, s))` lies in the source of `e`, and which solves the Reeb-direction equation
-`R_t h_t = -(∂_t α_t)(R_t)` at every point of the target of `e`. -/
+/-- *The Reeb-direction equation along a flow-out.* Let $`\alpha_t` be a smooth family of contact
+forms on {lean}`M`, with Reeb fields $`R_t`, and let {lean}`e` be a smooth partial diffeomorphism
+from $`\mathbb{R} \times (\mathbb{R} \times S)` to $`\mathbb{R} \times M` which on its source is the
+flow-out $`(\sigma, (t, s)) \mapsto (t, \varphi^{R_t}_{\sigma}(\iota s))` of a smooth map
+$`\iota : S \to M`. Then there is a function $`h` on $`\mathbb{R} \times M`, smooth on the target of
+{lean}`e`, given on it by
+$`h(t, \varphi^{R_t}_{\sigma}(\iota s)) = \int_0^{\sigma} -(\partial_t \alpha_t)(R_t)(\varphi^{R_t}_u(\iota s))\, du`,
+which vanishes at $`(t, \iota s)` whenever $`(0, (t, s))` lies in the source of {lean}`e`, and which
+solves the Reeb-direction equation $`R_t h_t = -(\partial_t \alpha_t)(R_t)` at every point of the
+target of {lean}`e`. -/
 theorem exists_mvfderiv_apply_reebVectorField_eq_of_flowOut
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (hc : ∀ t, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)

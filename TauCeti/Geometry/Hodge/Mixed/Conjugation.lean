@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Hodge.Mixed.Decomposition
 public import Mathlib.LinearAlgebra.SModEq.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of Deligne's bigrading
@@ -14,17 +17,17 @@ public import Mathlib.LinearAlgebra.SModEq.Basic
 For a mixed Hodge structure, complex conjugation exchanges the Deligne bigrading pieces up to
 strictly lower bidegrees. This file first proves the coarser weight-filtered form
 
-`conj I^{p,q} + W_{p+q-2} = I^{q,p} + W_{p+q-2}`.
+$`\operatorname{conj}(I)^{p,q} + W_{p+q-2} = I^{q,p} + W_{p+q-2}`.
 
 The two-step weight bound follows directly from the current API. Deligne's closed formula puts a
-vector of `conj I^{p,q}` in `F^q` modulo `W_{p+q-2}`, while it lies in `conj F^p` exactly. A
-representative of the same class in `I^{q,p}` initially agrees only modulo `W_{p+q-1}`. On the
-intervening graded piece, however, their difference lies in the opposed steps `F^q` and
-`conj F^p` of a pure Hodge
-structure of weight `p+q-1`, so it vanishes and the difference drops one step further.
+vector of $`\operatorname{conj}(I)^{p,q}` in $`F^q` modulo $`W_{p+q-2}`, while it lies in
+$`\operatorname{conj}(F)^p` exactly. A representative of the same class in $`I^{q,p}` initially
+agrees only modulo $`W_{p+q-1}`. On the intervening graded piece, however, their difference lies in
+the opposed steps $`F^q` and $`\operatorname{conj}(F)^p` of a pure Hodge structure of weight
+$`p+q-1`, so it vanishes and the difference drops one step further.
 
-The full relation then refines the error term to the sum of the pieces `I^{r,s}` with `r < q`
-and `s < p`. The Hodge-filtration recovery theorem identifies every intersection `F^a ∩ W_b`
+The full relation then refines the error term to the sum of the pieces $`I^{r,s}` with $`r < q`
+and $`s < p`. The Hodge-filtration recovery theorem identifies every intersection $`F^a \cap W_b`
 as the sum of the Deligne components satisfying both bounds. It follows that the tail in
 Deligne's formula, after adjoining its leading filtration step, is precisely saturation by the
 lower-bidegree components. Induction on total degree gives the same statement for the conjugate
@@ -33,22 +36,22 @@ subspaces.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_le_sup_WC`: conjugating
-  `I^{p,q}` lands in `I^{q,p} + W_{p+q-2}`.
-* `TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_sup_WC`: the symmetric
-  equality modulo `W_{p+q-2}`.
-* `TauCeti.Hodge.MixedHodgeStructure.exists_mem_deligneSplitting_smodEq_latticeConj`: the
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_le_sup_WC`:
+  conjugating $`I^{p,q}` lands in $`I^{q,p} + W_{p+q-2}`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_sup_WC`: the
+  symmetric equality modulo $`W_{p+q-2}`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.exists_mem_deligneSplitting_smodEq_latticeConj`: the
   elementwise modular-congruence form.
-* `TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_sup_below`: the full
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_sup_below`: the full
   Deligne relation, with the error supported in strictly lower bidegrees.
-* `TauCeti.Hodge.MixedHodgeStructure.map_deligneSplittingBelow`: conjugation exchanges the
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_deligneSplittingBelow`: conjugation exchanges the
   corresponding lower-bidegree sums.
-* `TauCeti.Hodge.MixedHodgeStructure.exists_mem_deligneSplitting_smodEq_latticeConj_below`:
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.exists_mem_deligneSplitting_smodEq_latticeConj_below`:
   the elementwise form of the full relation.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 1.2.10; Peters--Steenbrink, *Mixed Hodge Structures*,
+Deligne, _Théorie de Hodge II_, 1.2.10; Peters--Steenbrink, _Mixed Hodge Structures_,
 Lemma-Definition 3.4.
 -/
 
@@ -137,7 +140,7 @@ private theorem mem_WC_sub_one_of_mem_F_sup_and_mem_conjF_sup (k p : ℤ) {x : V
   rw [← hfw]
   exact Submodule.add_mem _ hfLower hwf
 
-/-- Conjugating `I^{p,q}` lands in the swapped Deligne piece modulo `W_{p+q-2}`. -/
+/-- Conjugating $`I^{p,q}` lands in the swapped Deligne piece modulo $`W_{p+q-2}`. -/
 theorem map_latticeConj_deligneSplitting_le_sup_WC (p q : ℤ) :
     (mhs.deligneSplitting p q).map (latticeConj hℂ) ≤
       mhs.deligneSplitting q p ⊔ mhs.WC (p + q - 2) := by
@@ -181,10 +184,10 @@ theorem map_latticeConj_deligneSplitting_le_sup_WC (p q : ℤ) :
   convert Submodule.add_mem_sup hyI' hdrop using 1
   abel
 
-/-- The swapped Deligne piece lands in the conjugate of `I^{p,q}` modulo `W_{p+q-2}`.
+/-- The swapped Deligne piece lands in the conjugate of $`I^{p,q}` modulo $`W_{p+q-2}`.
 
 This is the reverse containment to
-`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_le_sup_WC`. It follows by
+{name}`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting_le_sup_WC`. It follows by
 applying that containment with the indices exchanged and conjugating once more. -/
 theorem deligneSplitting_le_map_latticeConj_sup_WC (p q : ℤ) :
     mhs.deligneSplitting q p ≤
@@ -207,9 +210,9 @@ theorem deligneSplitting_le_map_latticeConj_sup_WC (p q : ℤ) :
   rw [← hsum]
   exact Submodule.add_mem_sup hconjA hconjB
 
-/-- **Conjugation exchanges Deligne's bigrading modulo two lower weight steps:**
+/-- *Conjugation exchanges Deligne's bigrading modulo two lower weight steps:*
 
-`conj I^{p,q} + W_{p+q-2} = I^{q,p} + W_{p+q-2}`.
+$`\operatorname{conj}(I)^{p,q} + W_{p+q-2} = I^{q,p} + W_{p+q-2}`.
 
 The two containments are symmetric because lattice conjugation is an involution and preserves the
 weight filtration. -/
@@ -220,14 +223,15 @@ theorem map_latticeConj_deligneSplitting_sup_WC (p q : ℤ) :
   · exact sup_le (mhs.map_latticeConj_deligneSplitting_le_sup_WC p q) le_sup_right
   · exact sup_le (mhs.deligneSplitting_le_map_latticeConj_sup_WC p q) le_sup_right
 
-/-- If the weight filtration already vanishes two steps below `p+q`, conjugation exchanges the
-Deligne pieces `I^{p,q}` and `I^{q,p}` exactly. -/
+/-- If the weight filtration already vanishes two steps below $`p+q`, conjugation exchanges the
+Deligne pieces $`I^{p,q}` and $`I^{q,p}` exactly. -/
 theorem map_latticeConj_deligneSplitting_eq_of_WC_eq_bot {p q : ℤ}
     (hW : mhs.WC (p + q - 2) = ⊥) :
     (mhs.deligneSplitting p q).map (latticeConj hℂ) = mhs.deligneSplitting q p := by
   simpa only [hW, sup_bot_eq] using mhs.map_latticeConj_deligneSplitting_sup_WC p q
 
-/-- The images of `conj I^{p,q}` and `I^{q,p}` in the quotient by `W_{p+q-2}` agree. -/
+/-- The images of $`\operatorname{conj}(I)^{p,q}` and $`I^{q,p}` in the quotient by $`W_{p+q-2}`
+agree. -/
 theorem map_mkQ_map_latticeConj_deligneSplitting_eq (p q : ℤ) :
     ((mhs.deligneSplitting p q).map (latticeConj hℂ)).map
         (mhs.WC (p + q - 2)).mkQ =
@@ -236,8 +240,8 @@ theorem map_mkQ_map_latticeConj_deligneSplitting_eq (p q : ℤ) :
   rw [Submodule.comap_map_mkQ, Submodule.comap_map_mkQ]
   simpa only [sup_comm] using mhs.map_latticeConj_deligneSplitting_sup_WC p q
 
-/-- Elementwise form of conjugation symmetry modulo `W_{p+q-2}`: every vector in `I^{p,q}` has
-a conjugate congruent to a vector in `I^{q,p}`. -/
+/-- Elementwise form of conjugation symmetry modulo $`W_{p+q-2}`: every vector in $`I^{p,q}` has
+a conjugate congruent to a vector in $`I^{q,p}`. -/
 theorem exists_mem_deligneSplitting_smodEq_latticeConj (p q : ℤ) {x : Vℂ}
     (hx : x ∈ mhs.deligneSplitting p q) :
     ∃ y ∈ mhs.deligneSplitting q p,
@@ -258,7 +262,8 @@ private abbrev FineConjugationAt (p q : ℤ) : Prop :=
       mhs.deligneSplittingBelow q p =
     mhs.deligneSplitting q p ⊔ mhs.deligneSplittingBelow q p
 
-/-- Conjugating the Hodge-filtration tail in Deligne's formula replaces `F` by `conj F`. -/
+/-- Conjugating the Hodge-filtration tail in Deligne's formula replaces {name}`F` by
+$`\operatorname{conj}(F)`. -/
 private theorem map_hodgeTail (p q : ℤ) :
     (mhs.hodgeTail p q).map (latticeConj hℂ) =
       ⨆ j : ℕ, mhs.conjF (q - (j : ℤ) - 1) ⊓
@@ -344,8 +349,8 @@ private theorem map_latticeConj_deligneSplitting_sup_below_of_lower (p q : ℤ)
     _ = E ⊔ (F ⊓ (C ⊔ E)) := sup_inf_assoc_of_le F le_sup_right
     _ = (F ⊓ (C ⊔ E)) ⊔ E := sup_comm _ _
 
-/-- **Deligne's fine conjugation relation.** Conjugation exchanges `I^{p,q}` and `I^{q,p}`
-modulo the sum of the components `I^{r,s}` with `r < q` and `s < p`. -/
+/-- *Deligne's fine conjugation relation.* Conjugation exchanges $`I^{p,q}` and $`I^{q,p}`
+modulo the sum of the components $`I^{r,s}` with $`r < q` and $`s < p`. -/
 theorem map_latticeConj_deligneSplitting_sup_below (p q : ℤ) :
     (mhs.deligneSplitting p q).map (latticeConj hℂ) ⊔
         mhs.deligneSplittingBelow q p =

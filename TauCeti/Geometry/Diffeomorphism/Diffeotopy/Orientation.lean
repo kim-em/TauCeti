@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Family
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Diffeotopies preserve orientation
 
@@ -17,12 +19,12 @@ In particular the final diffeomorphism does. This lets a diffeotopy move the cen
 oriented embedded disc while retaining its orientation, before applying the disc theorem
 at a common centre. The manifold may have boundary or corners and need not be connected.
 
-The result uses local constancy of orientation behavior in a `C¹` family with invertible
+The result uses local constancy of orientation behavior in a $`C^1` family with invertible
 slice derivatives, and the identity slice at time zero.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, §6 (the disc theorem).
+* M. W. Hirsch, _Differential Topology_, Chapter 4, §6 (the disc theorem).
 -/
 
 public section

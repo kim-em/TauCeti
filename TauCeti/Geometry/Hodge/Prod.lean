@@ -10,20 +10,23 @@ public import TauCeti.Geometry.Hodge.Zero
 public import TauCeti.LinearAlgebra.Submodule.Compl
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of polarizable pure Hodge structures
 
-The direct sum of two pure Hodge structures of the same weight `n` carries the product filtration
-`F^p ⊕ F'^p` on the product space, and its Hodge components are the products of the Hodge
+The direct sum of two pure Hodge structures of the same weight $`n` carries the product filtration
+$`F^p \oplus F'^p` on the product space, and its Hodge components are the products of the Hodge
 components. Opposedness is inherited factor by factor because a conjugation acting componentwise
 turns a product of subspaces into the product of their conjugates.
 
-A polarization of the direct sum is the block-diagonal form `Q ⊕ Q'`: the two summands are
-orthogonal to each other, and the Hodge–Riemann positivity of a nonzero vector `(x, y)` is the sum
+A polarization of the direct sum is the block-diagonal form $`Q \oplus Q'`: the two summands are
+orthogonal to each other, and the Hodge–Riemann positivity of a nonzero vector $`(x, y)` is the sum
 of the two contributions, of which one is positive and the other nonnegative.
 
-Consequently the category of polarizable rational Hodge structures of weight `n` has binary
+Consequently the category of polarizable rational Hodge structures of weight $`n` has binary
 biproducts, and with the zero object it has all finite biproducts: a finite family of polarizable
 Hodge structures has a direct sum which is again one. This is the ambient structure in which the
 decomposition of a polarizable Hodge structure into simple ones is an isomorphism onto a direct
@@ -31,20 +34,22 @@ sum of objects.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.prod`: the direct sum of two pure Hodge structures of the same
-  weight, with `TauCeti.Hodge.HodgeStructureOn.prod_piece` describing its Hodge components.
-* `TauCeti.Hodge.IsPolarization.prod`: the block-diagonal form polarizes the direct sum.
-* `TauCeti.Hodge.Polarization.prod`: the direct sum of two polarizations.
-* `TauCeti.Hodge.IsPolarizable.prod`: a direct sum of polarizable structures is polarizable.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.hasFiniteBiproducts`: the resulting finite
+* {forward}`TauCeti.Hodge.HodgeStructureOn.prod`: the direct sum of two pure Hodge structures of the
+  same weight, with {forward}`TauCeti.Hodge.HodgeStructureOn.prod_piece` describing its Hodge
+  components.
+* {forward}`TauCeti.Hodge.IsPolarization.prod`: the block-diagonal form polarizes the direct sum.
+* {forward}`TauCeti.Hodge.Polarization.prod`: the direct sum of two polarizations.
+* {forward}`TauCeti.Hodge.IsPolarizable.prod`: a direct sum of polarizable structures is
+  polarizable.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.hasFiniteBiproducts`: the resulting finite
   biproducts in the category of polarizable rational Hodge structures.
 
 ## References
 
-Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2; Peters--Steenbrink, *Mixed Hodge
+Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2; Peters--Steenbrink, *Mixed Hodge
 Structures*, §2.
 
-The categorical bicone construction follows `TauCeti.Geometry.Hodge.Mixed.Prod`.
+The categorical bicone construction follows {module -checked}`TauCeti.Geometry.Hodge.Mixed.Prod`.
 -/
 
 public section
@@ -70,9 +75,9 @@ variable (hΩ : ∀ x : W × W', Ω.toEquiv x = (ω.toEquiv x.1, ω'.toEquiv x.2
 /-- The direct sum of two Hodge structures of the same weight, filtered by the products of the
 two filtrations.
 
-The conjugation `Ω` of the product space is required to act componentwise; for the canonical
+The conjugation {lean}`Ω` of the product space is required to act componentwise; for the canonical
 conjugation of a product of complexifications this is
-`TauCeti.Hodge.latticeConjugation_prodMap_toEquiv_apply`. -/
+{name}`TauCeti.Hodge.latticeConjugation_prodMap_toEquiv_apply`. -/
 def prod : HodgeStructureOn (W × W') Ω n where
   F p := (hs.F p).prod (hs'.F p)
   F_antitone _ _ hpq := Submodule.prod_mono (hs.F_antitone hpq) (hs'.F_antitone hpq)
@@ -237,8 +242,8 @@ noncomputable instance hasBinaryBiproducts :
   has_binary_biproduct X Y :=
     HasBinaryBiproduct.mk ⟨binaryBicone X Y, binaryBiconeIsBilimit X Y⟩
 
-/-- A finite family of polarizable rational Hodge structures of weight `n` has a direct sum,
-which is again a polarizable rational Hodge structure of weight `n`. -/
+/-- A finite family of polarizable rational Hodge structures of weight {lean}`n` has a direct sum,
+which is again a polarizable rational Hodge structure of weight {lean}`n`. -/
 noncomputable instance hasFiniteBiproducts :
     HasFiniteBiproducts (PolarizableHodgeStructureCat.{u} n) :=
   have : HasFiniteProducts (PolarizableHodgeStructureCat.{u} n) :=

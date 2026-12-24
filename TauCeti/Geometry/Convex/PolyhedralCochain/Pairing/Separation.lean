@@ -11,6 +11,8 @@ import TauCeti.Analysis.Convex.OpenSimplex
 import TauCeti.Analysis.Normed.Affine.TransverseSimplex
 import TauCeti.Geometry.Convex.PolyhedralCochain.Complex
 
+set_option doc.verso true
+
 /-!
 # Detecting polyhedral cochains on a finite complex
 
@@ -20,9 +22,14 @@ cell, the coefficient in the chosen orientation minus the coefficient in the rev
 Consequently these local tests detect equality of cochains presented on a common complex, even
 when a presentation uses both orientations of a cell.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/{Separation,NormalForm}.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Geometry/Convex/PolyhedralCochain/Separation.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Separation.lean)
+and
+[Mei/Geometry/Convex/PolyhedralCochain/NormalForm.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/NormalForm.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -162,7 +169,7 @@ theorem intersectionPairing_eq_sum_sub_reverse (v : Fin (k + 1) → V) :
   simp only [map_sum, map_add, OrientedCell.intersectionPairing_single,
     OrientedCell.intersectionIndex_reverse, neg_smul, sub_eq_add_neg, smul_add, smul_neg]
 
-/-- At each codimension-`k` cell there are arbitrarily small tests on which the pairing
+/-- At each codimension-{lean}`k` cell there are arbitrarily small tests on which the pairing
 is the signed coefficient of that cell, up to the test's orientation sign. -/
 theorem exists_intersectionPairing_eq_sub_reverse_or_neg (Q : C.cellsOfCodimension k)
     {p : V} (hp : p ∈ intrinsicInterior ℝ (Q : Set V)) {ε : ℝ} (hε : 0 < ε) :

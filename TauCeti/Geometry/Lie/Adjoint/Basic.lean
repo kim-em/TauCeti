@@ -15,6 +15,9 @@ public import TauCeti.Geometry.Lie.Tangent.Differential
 import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent-space adjoint action of a Lie group
@@ -26,43 +29,47 @@ gives the representation law. A subsequent file transports this construction to 
 of left-invariant derivations.
 
 The construction works over any nontrivially normed field. Its differential only requires a
-`C¹` Lie group; preservation of the bracket uses Mathlib's regularity threshold
-`minSmoothness 𝕜 3`, which is `3` over the real and complex numbers.
+$`C^1` Lie group; preservation of the bracket uses Mathlib's regularity threshold
+$`\operatorname{minSmoothness}(\mathbb{k}, 3)`, which is $`3` over the real and complex numbers.
 
 ## Main definitions
 
-* `TauCeti.Lie.tangentAd`: the resulting tangent adjoint action, as a monoid homomorphism into
-  the Lie automorphisms.
+* {forward}`TauCeti.Lie.tangentAd`: the resulting tangent adjoint action, as a monoid homomorphism
+  into the Lie automorphisms.
 
 ## Main results
 
-* `TauCeti.Lie.mfderiv_mul_right_mulInvariantVectorField`: right translation by `g` carries the
-  left-invariant vector field of `X` to that of `Ad_{g⁻¹} X`.
-* `TauCeti.Lie.mulInvariantVectorField_eq_mulRightInvariantVectorField_adjoint`: the
-  left-invariant vector field of `X` at `g` is the right-invariant vector field of `Ad_g X` at `g`.
-* `TauCeti.Lie.mfderiv_mul_left_mfderiv_inv`: translated back to the identity, the derivative of
-  inversion at `g` is `-Ad_g`.
-* `TauCeti.Lie.adjointContinuousLinearMap_lie`: the differential preserves the Lie bracket.
-* `TauCeti.Lie.skew_of_eq_lie`, `TauCeti.Lie.adjointContinuousLinearMap_apply_of_eq_lie`: the
-  bracket, read as a continuous bilinear map `β`, is skew-symmetric and preserved by `Ad(g)`.
-* `TauCeti.Lie.adjointContinuousLinearMap_eq_id_of_mem_center`: the adjoint action of a central
-  element is trivial; `TauCeti.Lie.adjointContinuousLinearMap_eq_id` is the case of a commutative
-  Lie group, and `TauCeti.Lie.adjointContinuousLinearMap_apply_of_isMulCommutative` its pointwise
-  form.
-* `MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`: a homomorphism intertwines the
+* {forward}`TauCeti.Lie.mfderiv_mul_right_mulInvariantVectorField`: right translation by $`g`
+  carries the left-invariant vector field of $`X` to that of `Ad_{g⁻¹} X`.
+* {forward}`TauCeti.Lie.mulInvariantVectorField_eq_mulRightInvariantVectorField_adjoint`: the
+  left-invariant vector field of $`X` at $`g` is the right-invariant vector field of `Ad_g X` at
+  $`g`.
+* {forward}`TauCeti.Lie.mfderiv_mul_left_mfderiv_inv`: translated back to the identity, the
+  derivative of inversion at $`g` is `-Ad_g`.
+* {forward}`TauCeti.Lie.adjointContinuousLinearMap_lie`: the differential preserves the Lie bracket.
+* {forward}`TauCeti.Lie.skew_of_eq_lie`,
+  {forward}`TauCeti.Lie.adjointContinuousLinearMap_apply_of_eq_lie`: the bracket, read as a
+  continuous bilinear map $`\beta`, is skew-symmetric and preserved by `Ad(g)`.
+* {forward}`TauCeti.Lie.adjointContinuousLinearMap_eq_id_of_mem_center`: the adjoint action of a
+  central element is trivial; {forward}`TauCeti.Lie.adjointContinuousLinearMap_eq_id` is the case of
+  a commutative Lie group, and
+  {forward}`TauCeti.Lie.adjointContinuousLinearMap_apply_of_isMulCommutative` its pointwise form.
+* {forward}`MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`: a homomorphism intertwines the
   adjoint actions of its differential at the identity, `dφ (Ad_k ξ) = Ad_{φ k} (dφ ξ)`.
-* `MonoidHom.symm_adjointContinuousLinearMap_of_groupLieAlgebraMap_eq`: when that differential is
-  a linear equivalence `e`, its inverse intertwines the adjoint actions the other way.
-* `MonoidHom.mvfderiv_adjointContinuousLinearMap`: for a homomorphism `φ` into a normed algebra,
-  the differential of `φ` at the identity carries `Ad_g X` to `φ g * dφ X * φ g⁻¹`.
-* `MonoidHom.adjointContinuousLinearMap_eq_id_of_mem_ker`: when that differential is injective,
-  the kernel of the homomorphism acts trivially on the Lie algebra.
+* {forward}`MonoidHom.symm_adjointContinuousLinearMap_of_groupLieAlgebraMap_eq`: when that
+  differential is a linear equivalence $`e`, its inverse intertwines the adjoint actions the other
+  way.
+* {forward}`MonoidHom.mvfderiv_adjointContinuousLinearMap`: for a homomorphism $`\varphi` into a
+  normed algebra, the differential of $`\varphi` at the identity carries `Ad_g X` to
+  `φ g * dφ X * φ g⁻¹`.
+* {forward}`MonoidHom.adjointContinuousLinearMap_eq_id_of_mem_ker`: when that differential is
+  injective, the kernel of the homomorphism acts trivially on the Lie algebra.
 
 ## References
 
-* Sébastien Gouëzel's `Mathlib.Geometry.Manifold.GroupLieAlgebra`, especially
-  `inverse_mfderiv_mul_left`, `mpullback_mulInvariantVectorField`, and
-  `mulInvariantVector_mlieBracket`; the corresponding conjugation arguments below adapt the
+* Sébastien Gouëzel's {module}`Mathlib.Geometry.Manifold.GroupLieAlgebra`, especially
+  {name}`inverse_mfderiv_mul_left`, {name}`mpullback_mulInvariantVectorField`, and
+  {name}`mulInvariantVector_mlieBracket`; the corresponding conjugation arguments below adapt the
   derivative-inverse and pullback/bracket proof patterns developed there.
 -/
 
@@ -129,7 +136,7 @@ theorem adjointContinuousLinearMap_one :
     (map_one (conj (I := I) (n := 1)))
   simpa only [conj_apply, Diffeomorph.coe_one] using h
 
-/-- **The adjoint action of a central element is trivial.** Conjugation by an element `g` of the
+/-- *The adjoint action of a central element is trivial.* Conjugation by an element {lean}`g` of the
 centre is the identity map, so its differential `Ad_g` at the identity is the identity. -/
 theorem adjointContinuousLinearMap_eq_id_of_mem_center {g : G} (hg : g ∈ Subgroup.center G) :
     adjointContinuousLinearMap (I := I) g = ContinuousLinearMap.id 𝕜 (GroupLieAlgebra I G) := by
@@ -142,7 +149,7 @@ theorem adjointContinuousLinearMap_eq_id_of_mem_center {g : G} (hg : g ∈ Subgr
   ext x
   simp [(Subgroup.mem_center_iff.mp hg x).symm]
 
-/-- **The adjoint action of a commutative Lie group is trivial.** Conjugation by `g` is the
+/-- *The adjoint action of a commutative Lie group is trivial.* Conjugation by {lean}`g` is the
 identity map of a commutative group, so its differential `Ad_g` at the identity is the identity. -/
 @[simp]
 theorem adjointContinuousLinearMap_eq_id [IsMulCommutative G] (g : G) :
@@ -181,22 +188,22 @@ theorem adjointContinuousLinearMap_mul (g h : G) :
     (by simp)]
   rfl
 
-/-- The adjoint action of `g` undoes that of `g⁻¹`: `Ad_g (Ad_{g⁻¹} X) = X`. -/
+/-- The adjoint action of {lean}`g` undoes that of $`g^{-1}`: `Ad_g (Ad_{g⁻¹} X) = X`. -/
 theorem adjointContinuousLinearMap_adjointContinuousLinearMap_inv (g : G)
     (X : GroupLieAlgebra I G) :
     adjointContinuousLinearMap (I := I) g (adjointContinuousLinearMap (I := I) g⁻¹ X) = X := by
   rw [← ContinuousLinearMap.comp_apply, ← adjointContinuousLinearMap_mul, mul_inv_cancel,
     adjointContinuousLinearMap_one, ContinuousLinearMap.id_apply]
 
-/-- The adjoint action of `g⁻¹` undoes that of `g`: `Ad_{g⁻¹} (Ad_g X) = X`. -/
+/-- The adjoint action of $`g^{-1}` undoes that of {lean}`g`: `Ad_{g⁻¹} (Ad_g X) = X`. -/
 theorem adjointContinuousLinearMap_inv_adjointContinuousLinearMap (g : G)
     (X : GroupLieAlgebra I G) :
     adjointContinuousLinearMap (I := I) g⁻¹ (adjointContinuousLinearMap (I := I) g X) = X := by
   simpa only [inv_inv] using adjointContinuousLinearMap_adjointContinuousLinearMap_inv g⁻¹ X
 
-/-- **Naturality of the adjoint action.** A group homomorphism `φ : K →* G` intertwines the adjoint
-actions: `dφ (Ad_k ξ) = Ad_{φ k} (dφ ξ)`, where `dφ` is the differential of `φ` at the identity
-(zero if `φ` is not differentiable there, in which case both sides vanish). -/
+/-- *Naturality of the adjoint action.* A group homomorphism {lean}`φ : K →* G` intertwines the
+adjoint actions: `dφ (Ad_k ξ) = Ad_{φ k} (dφ ξ)`, where `dφ` is the differential of {lean}`φ` at the
+identity (zero if {lean}`φ` is not differentiable there, in which case both sides vanish). -/
 theorem _root_.MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap
     {F HK : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace HK]
     {J : ModelWithCorners 𝕜 F HK} {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K]
@@ -227,8 +234,8 @@ theorem _root_.MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap
   exact (DFunLike.congr_fun (mfderiv_congr (I := J) (I' := I) hfun) ξ).trans <|
     hcomp'.trans (adjointContinuousLinearMap_apply (I := I) (φ k) _).symm
 
-/-- **The inverse of an invertible differential intertwines the adjoint actions.** If the
-differential at the identity of a homomorphism `φ : K →* G` is a continuous linear equivalence `e`,
+/-- *The inverse of an invertible differential intertwines the adjoint actions.* If the differential
+at the identity of a homomorphism {lean}`φ : K →* G` is a continuous linear equivalence {lean}`e`,
 then `e⁻¹ (Ad_{φ k} η) = Ad_k (e⁻¹ η)`. -/
 theorem _root_.MonoidHom.symm_adjointContinuousLinearMap_of_groupLieAlgebraMap_eq
     {F HK : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace HK]
@@ -246,9 +253,9 @@ theorem _root_.MonoidHom.symm_adjointContinuousLinearMap_of_groupLieAlgebraMap_e
   rw [e.apply_symm_apply, e.symm_apply_apply, hd, hd,
     φ.groupLieAlgebraMap_adjointContinuousLinearMap]
 
-/-- **The adjoint action is conjugation in a normed algebra.** For a homomorphism `φ : G →* R`
-into a normed algebra, the differential `dφ` of `φ` at the identity carries `Ad_g X` to
-`φ g * dφ X * φ g⁻¹` (both sides vanish if `φ` is not differentiable at the identity). -/
+/-- *The adjoint action is conjugation in a normed algebra.* For a homomorphism {lean}`φ : G →* R`
+into a normed algebra, the differential `dφ` of {lean}`φ` at the identity carries `Ad_g X` to
+`φ g * dφ X * φ g⁻¹` (both sides vanish if {lean}`φ` is not differentiable at the identity). -/
 theorem _root_.MonoidHom.mvfderiv_adjointContinuousLinearMap {R : Type*} [NormedRing R]
     [NormedAlgebra 𝕜 R] (φ : G →* R) (g : G) (X : GroupLieAlgebra I G) :
     mvfderiv I φ 1 (adjointContinuousLinearMap (I := I) g X) =
@@ -266,9 +273,10 @@ theorem _root_.MonoidHom.mvfderiv_adjointContinuousLinearMap {R : Type*} [Normed
     ((conjDiffeomorph (I := I) (n := 1) g).mdifferentiable one_ne_zero 1) (by simp), hfun,
     ContinuousLinearMap.mvfderiv_comp_apply _ hφ, ContinuousLinearMap.mulLeftRight_apply]
 
-/-- **The kernel of a homomorphism with injective differential acts trivially on the Lie
-algebra.** If the differential `dφ` at the identity of `φ : K →* G` is injective, then every
-`k ∈ ker φ` has trivial adjoint action, `Ad_k = id`, since `dφ (Ad_k ξ) = Ad_1 (dφ ξ) = dφ ξ`. -/
+/-- *The kernel of a homomorphism with injective differential acts trivially on the Lie algebra.* If
+the differential `dφ` at the identity of {lean}`φ : K →* G` is injective, then every
+$`k \in \ker \varphi` has trivial adjoint action, `Ad_k = id`, since
+`dφ (Ad_k ξ) = Ad_1 (dφ ξ) = dφ ξ`. -/
 theorem _root_.MonoidHom.adjointContinuousLinearMap_eq_id_of_mem_ker
     {F HK : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace HK]
     {J : ModelWithCorners 𝕜 F HK} {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K]
@@ -286,8 +294,8 @@ private theorem conjDiffeomorph_inv (g : G) :
   have h := map_inv (conj (I := I) (n := 1)) g
   simpa only [conj_apply, Diffeomorph.inv_def] using h
 
-/-- The inverse of the derivative of conjugation by `g` is the derivative of conjugation by
-`g⁻¹` at the conjugated point. -/
+/-- The inverse of the derivative of conjugation by {lean}`g` is the derivative of conjugation by
+$`g^{-1}` at the conjugated point. -/
 theorem inverse_mfderiv_conjugation (g x : G) :
     (mfderiv I I (conjDiffeomorph (I := I) (n := 1) g) x).inverse =
       mfderiv I I (conjDiffeomorph (I := I) (n := 1) g⁻¹)
@@ -307,7 +315,7 @@ theorem inverse_mfderiv_conjugation (g x : G) :
   change mfderiv I I hΦ.localInverse (Φ x) = mfderiv I I Φ.symm (Φ x)
   exact Filter.EventuallyEq.mfderiv_eq (I := I) (I' := I) heq
 
-/-- The derivative of conjugation by `g` transports a left-invariant vector field to the field
+/-- The derivative of conjugation by {lean}`g` transports a left-invariant vector field to the field
 whose value at the identity is the adjoint image. -/
 theorem mfderiv_conjugation_mulInvariantVectorField (g x : G)
     (X : GroupLieAlgebra I G) :
@@ -341,8 +349,8 @@ theorem mfderiv_conjugation_mulInvariantVectorField (g x : G)
   · exact ((conjDiffeomorph (I := I) (n := 1) g).mdifferentiable (by simp)) _
   · exact contMDiffAt_mul_left.mdifferentiableAt hreg
 
-/-- The derivative of right translation by `g` transports the left-invariant vector field
-generated by `X` to the one generated by its adjoint image `Ad_{g⁻¹} X`. -/
+/-- The derivative of right translation by {lean}`g` transports the left-invariant vector field
+generated by {lean}`X` to the one generated by its adjoint image `Ad_{g⁻¹} X`. -/
 theorem mfderiv_mul_right_mulInvariantVectorField (g x : G) (X : GroupLieAlgebra I G) :
     mfderiv I I (· * g) x (mulInvariantVectorField X x) =
       mulInvariantVectorField (adjointContinuousLinearMap (I := I) g⁻¹ X) (x * g) := by
@@ -367,9 +375,9 @@ theorem mfderiv_mul_right_mulInvariantVectorField (g x : G) (X : GroupLieAlgebra
   change mfderiv I I (g * ·) (C x) (mfderiv I I C x (mulInvariantVectorField X x)) = _
   rw [mfderiv_conjugation_mulInvariantVectorField, mfderiv_mul_left_mulInvariantVectorField, hpt]
 
-/-- **Left-invariant fields through the adjoint action**: the left-invariant vector field of `X`
-at `g` is the right-invariant vector field of `Ad_g X` at `g`, `X^L(g) = (Ad_g X)^R(g)`, since
-`(g x g⁻¹) g = g x`. -/
+/-- *Left-invariant fields through the adjoint action*: the left-invariant vector field of {lean}`X`
+at {lean}`g` is the right-invariant vector field of `Ad_g X` at {lean}`g`, `X^L(g) = (Ad_g X)^R(g)`,
+since $`(g x g^{-1}) g = g x`. -/
 theorem mulInvariantVectorField_eq_mulRightInvariantVectorField_adjoint
     (X : GroupLieAlgebra I G) (g : G) :
     mulInvariantVectorField X g =
@@ -401,8 +409,8 @@ theorem mpullback_conjugation (g x : G) (V : ∀ y : G, TangentSpace I y) :
     (f' := conjDiffeomorph (I := I) (n := 1) g) (by simp)]
   rfl
 
-/-- Pullback by conjugation by `g⁻¹` sends the left-invariant field of `X` to the
-left-invariant field of the adjoint image of `X`. -/
+/-- Pullback by conjugation by $`g^{-1}` sends the left-invariant field of {lean}`X` to the
+left-invariant field of the adjoint image of {lean}`X`. -/
 theorem mpullback_conjugation_mulInvariantVectorField (g : G)
     (X : GroupLieAlgebra I G) :
     VectorField.mpullback I I (conjDiffeomorph (I := I) (n := 1) g⁻¹)
@@ -419,7 +427,8 @@ theorem mpullback_conjugation_mulInvariantVectorField (g : G)
   rw [hpoint] at hpush
   exact hpush
 
-/-- At the identity, pullback by conjugation by `g⁻¹` is the adjoint differential of `g`. -/
+/-- At the identity, pullback by conjugation by $`g^{-1}` is the adjoint differential of {lean}`g`.
+-/
 theorem mpullback_conjugation_one (g : G) (V : ∀ x : G, TangentSpace I x) :
     VectorField.mpullback I I (conjDiffeomorph (I := I) (n := 1) g⁻¹) V 1 =
       adjointContinuousLinearMap (I := I) g (V 1) := by
@@ -434,10 +443,10 @@ theorem mpullback_conjugation_one (g : G) (V : ∀ x : G, TangentSpace I x) :
   exact congrArg (fun y : G ↦ mfderiv I I
     (conjDiffeomorph (I := I) (n := 1) g) 1 (V y)) hpoint
 
-/-- **The derivative of inversion through the adjoint action.** Translated back to the identity,
-the derivative of inversion at `g` is minus `Ad_g` of the translate: `θ_{g⁻¹}(d(inv)_g v) =
--Ad_g (θ_g v)`, where `θ_x = d(L_{x⁻¹})_x` is the left Maurer–Cartan form, so that
-`θ_{g⁻¹} = d(L_g)_{g⁻¹}`. -/
+/-- *The derivative of inversion through the adjoint action.* Translated back to the identity, the
+derivative of inversion at {lean}`g` is minus `Ad_g` of the translate:
+`θ_{g⁻¹}(d(inv)_g v) = -Ad_g (θ_g v)`, where $`\theta_x = d(L_{x^{-1}})_x` is the left Maurer–Cartan
+form, so that $`\theta_{g^{-1}} = d(L_g)_{g^{-1}}`. -/
 theorem mfderiv_mul_left_mfderiv_inv (g : G) (v : TangentSpace I g) :
     mfderiv I I (g * ·) g⁻¹ (mfderiv I I (fun h : G ↦ h⁻¹) g v) =
       -adjointContinuousLinearMap (I := I) g (mfderiv I I (g⁻¹ * ·) g v) := by
@@ -498,7 +507,7 @@ theorem skew_of_eq_lie [CompleteSpace E] {β : E →L[𝕜] E →L[𝕜] E}
     β a b = -β b a :=
   (hβ a b).trans ((lie_skew a b).symm.trans (congrArg Neg.neg (hβ b a).symm))
 
-/-- `Ad(g)` preserves the bracket of the Lie algebra, read as the bilinear map `β`. -/
+/-- `Ad(g)` preserves the bracket of the Lie algebra, read as the bilinear map {lean}`β`. -/
 theorem adjointContinuousLinearMap_apply_of_eq_lie [CompleteSpace E] {β : E →L[𝕜] E →L[𝕜] E}
     (hβ : ∀ a b : GroupLieAlgebra I G, β a b = ⁅a, b⁆) (g : G) (a b : E) :
     adjointContinuousLinearMap (I := I) g (β a b) =
@@ -506,8 +515,8 @@ theorem adjointContinuousLinearMap_apply_of_eq_lie [CompleteSpace E] {β : E →
   (congrArg _ (hβ a b)).trans ((adjointContinuousLinearMap_lie (I := I) g a b).trans
     (hβ _ _).symm)
 
-/-- The group adjoint action: `g` goes to the Lie automorphism given by the differential at the
-identity of conjugation by `g`. -/
+/-- The group adjoint action: $`g` goes to the Lie automorphism given by the differential at the
+identity of conjugation by $`g`. -/
 def tangentAd [CompleteSpace E] : G →* (GroupLieAlgebra I G ≃ₗ⁅𝕜⁆ GroupLieAlgebra I G) where
   toFun g :=
     { (adjointContinuousLinearEquiv (I := I) g).toLinearEquiv with

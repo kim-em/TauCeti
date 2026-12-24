@@ -11,66 +11,72 @@ import TauCeti.Geometry.Contact.Levi
 import TauCeti.Geometry.Manifold.PartitionOfUnity.TangentCoordinates
 import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing first-order data along an isotropic submanifold
 
-Let `ξ` be a smooth contact structure and `ξ'` a smooth hyperplane field on manifolds `M` and `N` of
-the same dimension, given by their hyperplanes alone, so that the contact lines `TM ⧸ ξ` and
-`TN ⧸ ξ'` may be nontrivial. Let `i : Q → M` be a smooth embedding and `g : Q → N` a smooth map
-inducing the topology of `Q` and isotropic for `ξ'`. Fix injective linear maps
-`c q : T_{i q} M ⧸ ξ (i q) → T_{g q} N ⧸ ξ' (g q)` of contact lines and linear maps
-`B q : T_{i q} M → T_{g q} N`. This file proves a local-to-global principle for contact
-neighbourhood germs of `i(Q)`
-(`exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`, in the namespace
-`TauCeti.SmoothEmbedding`): if every point of `Q` has an open neighbourhood `U` over which there
-are admissible first-order data `A q : T_{i q} M → T_{g q} N`, smooth in tangent coordinates, which
-agree with `B q` on the Levi orthogonal `L_q` of the tangent image `d i_q (T_q Q)`
-(`TauCeti.leviOrthogonal`), then `g` extends to one partial diffeomorphism `φ` from a
-neighbourhood of all of `i(Q)` whose differential carries `ξ` onto `ξ'` and which induces `c q`
-on contact lines at each point `i q`. The data are
-*admissible* when `A q ∘ d i_q = d g_q`, `A q` induces `c q` on contact lines, and `A q` carries
-the Levi form of `ξ` to that of `ξ'` through `c q`. Such data force `i` to be isotropic, since
-`A q` carries `d i_q (T_q Q)` onto `d g_q (T_q Q) ⊆ ξ' (g q)` and `c q` is injective. Neither `Q`
-nor the neighbourhoods need be compact. Such data come from local contact forms over open sets
-where the contact lines are trivial; they are built there, compatibly with a common `B`, in
-`TauCeti.Geometry.Contact.Isotropic.Distribution`, which proves the isotropic neighbourhood theorem
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`).
+Let $`\xi` be a smooth contact structure and $`\xi'` a smooth hyperplane field on manifolds $`M` and
+$`N` of the same dimension, given by their hyperplanes alone, so that the contact lines $`TM / \xi`
+and $`TN / \xi'` may be nontrivial. Let $`i : Q \to M` be a smooth embedding and $`g : Q \to N` a
+smooth map inducing the topology of $`Q` and isotropic for $`\xi'`. Fix injective linear maps
+$`c q : T_{i q} M / \xi (i q) \to T_{g q} N / \xi' (g q)` of contact lines and linear maps
+$`B q : T_{i q} M \to T_{g q} N`. This file proves a local-to-global principle for contact
+neighbourhood germs of $`i(Q)`
+({forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal)}`exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`,
+in the namespace {name}`TauCeti.SmoothEmbedding`): if every point of $`Q` has an open neighbourhood
+$`U` over which there are admissible first-order data $`A q : T_{i q} M \to T_{g q} N`, smooth in
+tangent coordinates, which agree with $`B q` on the Levi orthogonal $`L_q` of the tangent image
+$`d i_q (T_q Q)` ({name}`TauCeti.leviOrthogonal`), then $`g` extends to one partial diffeomorphism
+$`\varphi` from a neighbourhood of all of $`i(Q)` whose differential carries $`\xi` onto $`\xi'` and
+which induces $`c q` on contact lines at each point $`i q`. The data are _admissible_ when
+$`A q \circ d i_q = d g_q`, $`A q` induces $`c q` on contact lines, and $`A q` carries the Levi form
+of $`\xi` to that of $`\xi'` through $`c q`. Such data force $`i` to be isotropic, since $`A q`
+carries $`d i_q (T_q Q)` onto $`d g_q (T_q Q) \subseteq \xi' (g q)` and $`c q` is injective. Neither
+$`Q` nor the neighbourhoods need be compact. Such data come from local contact forms over open sets
+where the contact lines are trivial; they are built there, compatibly with a common $`B`, in
+{module -checked}`TauCeti.Geometry.Contact.Isotropic.Distribution`, which proves the isotropic
+neighbourhood theorem
+({name (scope := "TauCeti.Geometry.Contact.Isotropic.Distribution")}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`).
 
-**Admissible data agreeing on the Levi orthogonal form a convex set.** By the neighbourhood
-theorem with prescribed first-order data
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`), it suffices to glue
-the local data into global admissible data. Admissible data are invertible: a vector killed by
-`A q` lies in `ξ (i q)`, as `c q` is injective, and is Levi-orthogonal to all of `ξ (i q)`, so it
-vanishes. Let `A₀` and `A₁` be admissible at `q` and equal on `L_q`, and let `w ∈ ξ (i q)`. Then
-`A₁ w - A₀ w = A₀ x` for some `x ∈ ξ (i q)`, and for `l ∈ L_q`, where `A₀ l = A₁ l`, the Levi
-condition gives `c q (L_ξ (l, x)) = L_ξ' (A₁ l, A₁ w) - L_ξ' (A₀ l, A₀ w) = 0`. So `x` is
-Levi-orthogonal to `L_q`, hence lies in the tangent image of `i`
-(`TauCeti.IsContactDistribution.mem_range_mfderiv_of_forall_mem_leviOrthogonal`), and
-`A₁ w - A₀ w` lies in the tangent image of `g`, on which the Levi form of `ξ'` vanishes because `g`
-is isotropic. Expanding the Levi form of `ξ'` on `A₀ + t (A₁ - A₀)`, the quadratic term in `t`
-therefore vanishes, and the linear term vanishes because it does at `t = 1`
-(`TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`). Without the agreement
-on `L_q` the quadratic term need not vanish when `i` is not Legendrian. The local data are glued by
-a smooth partition of unity on `Q`
-(`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`). For a Legendrian
-`i` the Levi orthogonal is the tangent image itself, on which all admissible data equal `d g_q`;
-this is the gluing of `TauCeti.Geometry.Contact.Legendrian.Glue`.
+*Admissible data agreeing on the Levi orthogonal form a convex set.* By the neighbourhood theorem
+with prescribed first-order data
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`), it suffices to
+glue the local data into global admissible data. Admissible data are invertible: a vector killed by
+$`A q` lies in $`\xi (i q)`, as $`c q` is injective, and is Levi-orthogonal to all of $`\xi (i q)`,
+so it vanishes. Let $`A_0` and $`A_1` be admissible at $`q` and equal on $`L_q`, and let
+$`w \in \xi (i q)`. Then $`A_1 w - A_0 w = A_0 x` for some $`x \in \xi (i q)`, and for $`l \in L_q`,
+where $`A_0 l = A_1 l`, the Levi condition gives
+$`c q (L_\xi (l, x)) = L_{\xi'} (A_1 l, A_1 w) - L_{\xi'} (A_0 l, A_0 w) = 0`. So $`x` is
+Levi-orthogonal to $`L_q`, hence lies in the tangent image of $`i`
+({name}`TauCeti.IsContactDistribution.mem_range_mfderiv_of_forall_mem_leviOrthogonal`), and
+$`A_1 w - A_0 w` lies in the tangent image of $`g`, on which the Levi form of $`\xi'` vanishes
+because $`g` is isotropic. Expanding the Levi form of $`\xi'` on $`A_0 + t (A_1 - A_0)`, the
+quadratic term in $`t` therefore vanishes, and the linear term vanishes because it does at $`t = 1`
+({name}`TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`). Without the agreement on $`L_q`
+the quadratic term need not vanish when $`i` is not Legendrian. The local data are glued by a smooth
+partition of unity on $`Q`
+({name}`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`). For a
+Legendrian $`i` the Levi orthogonal is the tangent image itself, on which all admissible data equal
+$`d g_q`; this is the gluing of {module -checked}`TauCeti.Geometry.Contact.Legendrian.Glue`.
 
-The neighbourhood theorem with prescribed first-order data makes the differential of `φ` at each
-point `i q` agree with the glued data modulo `ξ'`, so `φ` induces `c` on contact lines along
-`i(Q)`. It is not claimed to induce any prescribed map of conformal symplectic normal spaces.
+The neighbourhood theorem with prescribed first-order data makes the differential of $`\varphi` at
+each point $`i q` agree with the glued data modulo $`\xi'`, so $`\varphi` induces $`c` on contact
+lines along $`i(Q)`. It is not claimed to induce any prescribed map of conformal symplectic normal
+spaces.
 
 ## Main results
 
-* `exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`, in the namespace
-  `TauCeti.SmoothEmbedding`: first-order data along an isotropic embedding which induce the same
-  map of contact lines and agree on the Levi orthogonal of the tangent image glue to a global
-  contact neighbourhood germ inducing that map of contact lines.
+* {forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal)}`exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`,
+  in the namespace {name}`TauCeti.SmoothEmbedding`: first-order data along an isotropic embedding
+  which induce the same map of contact lines and agree on the Levi orthogonal of the tangent image
+  glue to a global contact neighbourhood germ inducing that map of contact lines.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem).
 -/
 
@@ -96,10 +102,11 @@ variable {E F E' H G H' M N Q : Type*}
   {i : Q → M} {g : Q → N}
 
 variable (J ξ ξ' i g) in
-/-- The admissible first-order data at `q` along `i` and `g` for the map of contact lines `c q`,
-with prescribed values `B q` on the Levi orthogonal of the tangent image of `i`: the linear maps
-`A : T_{i q} M → T_{g q} N` with `A ∘ d i_q = d g_q`, inducing `c q` on contact lines, carrying the
-Levi form of `ξ` to that of `ξ'` through `c q`, and equal to `B q` on the Levi orthogonal. -/
+/-- The admissible first-order data at {lean}`q` along {lean}`i` and {lean}`g` for the map of
+contact lines {lean}`c q`, with prescribed values {lean}`B q` on the Levi orthogonal of the tangent
+image of {lean}`i`: the linear maps $`A : T_{i q} M \to T_{g q} N` with $`A \circ d i_q = d g_q`,
+inducing {lean}`c q` on contact lines, carrying the Levi form of {lean}`ξ` to that of {lean}`ξ'`
+through {lean}`c q`, and equal to {lean}`B q` on the Levi orthogonal. -/
 private def isotropicDataSet
     (c : ∀ q, (TangentSpace I (i q) ⧸ ξ (i q)) →ₗ[ℝ] TangentSpace K (g q) ⧸ ξ' (g q))
     (B : ∀ q, TangentSpace I (i q) →L[ℝ] TangentSpace K (g q)) (q : Q) :
@@ -115,19 +122,20 @@ variable {c : ∀ q, (TangentSpace I (i q) ⧸ ξ (i q)) →ₗ[ℝ] TangentSpac
   {q : Q} {A : TangentSpace I (i q) →L[ℝ] TangentSpace K (g q)}
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` satisfies `A ∘ d i_q = d g_q`. -/
+/-- An admissible {lean}`A` at {lean}`q` satisfies $`A \circ d i_q = d g_q`. -/
 private theorem comp_mfderiv_of_mem_isotropicDataSet (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q) :
     A.comp (mfderiv J I i q) = mfderiv J K g q :=
   hA.1
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` induces `c q` on contact lines. -/
+/-- An admissible {lean}`A` at {lean}`q` induces {lean}`c q` on contact lines. -/
 private theorem mkQ_apply_of_mem_isotropicDataSet (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q)
     (v : TangentSpace I (i q)) : (ξ' (g q)).mkQ (A v) = c q ((ξ (i q)).mkQ v) :=
   hA.2.1 v
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` carries the Levi form of `ξ` to that of `ξ'` through `c q`. -/
+/-- An admissible {lean}`A` at {lean}`q` carries the Levi form of {lean}`ξ` to that of {lean}`ξ'`
+through {lean}`c q`. -/
 private theorem distributionLeviForm_mk_of_mem_isotropicDataSet
     (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q) (u v : ξ (i q)) (hu : A u ∈ ξ' (g q))
     (hv : A v ∈ ξ' (g q)) :
@@ -135,29 +143,32 @@ private theorem distributionLeviForm_mk_of_mem_isotropicDataSet
   hA.2.2.1 u v hu hv
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` equals `B q` on the Levi orthogonal of the tangent image of `i`. -/
+/-- An admissible {lean}`A` at {lean}`q` equals {lean}`B q` on the Levi orthogonal of the tangent
+image of {lean}`i`. -/
 private theorem apply_eq_of_mem_isotropicDataSet (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q)
     {v : TangentSpace I (i q)} (hv : v ∈ leviOrthogonal J ξ i q) : A v = B q v :=
   hA.2.2.2 v hv
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` maps the contact hyperplane `ξ (i q)` into `ξ' (g q)`. -/
+/-- An admissible {lean}`A` at {lean}`q` maps the contact hyperplane {lean}`ξ (i q)` into
+{lean}`ξ' (g q)`. -/
 private theorem apply_mem_of_mem_isotropicDataSet (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q)
     {w : TangentSpace I (i q)} (hw : w ∈ ξ (i q)) : A w ∈ ξ' (g q) :=
   Submodule.le_comap_of_mkQ_apply_eq (mkQ_apply_of_mem_isotropicDataSet hA) hw
 
 omit [IsManifold J ∞ Q] in
-/-- If `c q` is injective, an admissible `A` at `q` has `ξ (i q)` as the preimage of
-`ξ' (g q)`. -/
+/-- If {lean}`c q` is injective, an admissible {lean}`A` at {lean}`q` has {lean}`ξ (i q)` as the
+preimage of {lean}`ξ' (g q)`. -/
 private theorem eq_comap_of_mem_isotropicDataSet (hc : Injective (c q))
     (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q) :
     ξ (i q) = (ξ' (g q)).comap A.toLinearMap :=
   Submodule.eq_comap_of_mkQ_apply_eq_of_injective (mkQ_apply_of_mem_isotropicDataSet hA) hc
 
 omit [IsManifold J ∞ Q] in
-/-- **Admissible data are invertible.** For a contact structure `ξ` and an injective `c q`, every
-admissible `A` at `q` is a linear isomorphism, when `M` and `N` have the same dimension: a vector
-killed by `A` lies in the contact hyperplane and is Levi-orthogonal to all of it. -/
+/-- *Admissible data are invertible.* For a contact structure {lean}`ξ` and an injective
+{lean}`c q`, every admissible {lean}`A` at {lean}`q` is a linear isomorphism, when {lean}`M` and
+{lean}`N` have the same dimension: a vector killed by {lean}`A` lies in the contact hyperplane and
+is Levi-orthogonal to all of it. -/
 private theorem isInvertible_of_mem_isotropicDataSet (hξ : IsContactDistribution I ∞ ξ)
     (hdim : finrank ℝ E = finrank ℝ F) (hc : Injective (c q))
     (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q) : A.IsInvertible := by
@@ -178,9 +189,9 @@ private theorem isInvertible_of_mem_isotropicDataSet (hξ : IsContactDistributio
   have h0 := (hξ.bijective_distributionLeviForm (i q)).injective (hL.trans (map_zero _).symm)
   exact congrArg Subtype.val h0
 
-/-- **The difference of two admissible data agreeing on the Levi orthogonal is tangential.** If
-`A₀` and `A₁` are admissible at `q`, then `A₁ - A₀` maps the contact hyperplane `ξ (i q)` into the
-tangent image `d g_q (T_q Q)`. -/
+/-- *The difference of two admissible data agreeing on the Levi orthogonal is tangential.* If
+{lean}`A₀` and {lean}`A₁` are admissible at {lean}`q`, then $`A_1 - A_0` maps the contact hyperplane
+{lean}`ξ (i q)` into the tangent image $`d g_q (T_q Q)`. -/
 private theorem sub_apply_mem_range_mfderiv (hξ : IsContactDistribution I ∞ ξ)
     (hdim : finrank ℝ E = finrank ℝ F) (hc : Injective (c q))
     {A₀ A₁ : TangentSpace I (i q) →L[ℝ] TangentSpace K (g q)}
@@ -220,11 +231,11 @@ private theorem sub_apply_mem_range_mfderiv (hξ : IsContactDistribution I ∞ �
   rw [ContinuousLinearMap.coe_coe, ← comp_mfderiv_of_mem_isotropicDataSet hA₀,
     ContinuousLinearMap.comp_apply, ht, hAx]
 
-/-- **Admissible data agreeing on the Levi orthogonal form a convex set.** Along an isotropic map
-`i` into a contact manifold and an isotropic map `g` of class `C²`, the conditions on first-order
-data are affine once their values on the Levi orthogonal are fixed: the quadratic term of the Levi
-condition vanishes, because the difference of two admissible data takes values in the isotropic
-tangent image of `g`. -/
+/-- *Admissible data agreeing on the Levi orthogonal form a convex set.* Along an isotropic map
+{lean}`i` into a contact manifold and an isotropic map {lean}`g` of class $`C^2`, the conditions on
+first-order data are affine once their values on the Levi orthogonal are fixed: the quadratic term
+of the Levi condition vanishes, because the difference of two admissible data takes values in the
+isotropic tangent image of {lean}`g`. -/
 private theorem convex_isotropicDataSet (hξ : IsContactDistribution I ∞ ξ)
     (hξ' : IsContMDiffDistribution K ∞ (finrank ℝ F - 1) ξ')
     (hF : finrank ℝ F - 1 + 1 = finrank ℝ F)
@@ -259,8 +270,8 @@ private theorem convex_isotropicDataSet (hξ : IsContactDistribution I ∞ ξ)
     hgh.distributionLeviForm_eq_zero (hξ'.of_le (by simp)) hF le_rfl (hg q) k k'
 
 omit [IsManifold J ∞ Q] in
-/-- An admissible `A` at `q` carries the Levi form of `ξ` to that of `ξ'` through the map of contact
-lines it induces, which is `c q`. -/
+/-- An admissible {lean}`A` at {lean}`q` carries the Levi form of {lean}`ξ` to that of {lean}`ξ'`
+through the map of contact lines it induces, which is {lean}`c q`. -/
 private theorem distributionLeviForm_restrict_of_mem_isotropicDataSet
     (hA : A ∈ isotropicDataSet J ξ ξ' i g c B q)
     (hAξ : ξ (i q) = (ξ' (g q)).comap A.toLinearMap) (u v : ξ (i q)) :
@@ -274,21 +285,22 @@ private theorem distributionLeviForm_restrict_of_mem_isotropicDataSet
 
 namespace SmoothEmbedding
 
-/-- **Contact neighbourhood germs of an isotropic submanifold from local first-order data.** Let
-`ξ` be a smooth contact structure and `ξ'` a smooth hyperplane field on Hausdorff second-countable
-boundaryless manifolds `M` and `N` of the same dimension, let `i : Q → M` be a smooth embedding of
-a nonempty boundaryless manifold, and let `g : Q → N` be a smooth map horizontal (isotropic) for
-`ξ'` inducing the topology of `Q`. Fix injective linear maps
-`c q : T_{i q} M ⧸ ξ (i q) → T_{g q} N ⧸ ξ' (g q)` of contact lines and linear maps
-`B q : T_{i q} M → T_{g q} N`. Suppose that every point of `Q` has an open neighbourhood `U` with
-linear maps `A q : T_{i q} M → T_{g q} N`, smooth in tangent coordinates at the points of `U`, such
-that for `q ∈ U`: `A q ∘ d i_q = d g_q`, `A q` induces `c q` on contact lines, `A q` carries the
-Levi form of `ξ` to that of `ξ'` through `c q`, and `A q` equals `B q` on the Levi orthogonal of
-the tangent image of `i`. Then there is a partial diffeomorphism `φ` from `M` to `N` whose source
-contains `i(Q)`, with `φ ∘ i = g`, whose differential carries `ξ` onto `ξ'` at every point of its
-source, and which induces `c` on contact lines along `i(Q)`: `dφ_(i q) v = c q [v]` modulo
-`ξ' (g q)`. No contact form, coorientation or compactness is needed. The local data force `i` to be
-isotropic for `ξ`, as `c q` is injective. -/
+/-- *Contact neighbourhood germs of an isotropic submanifold from local first-order data.* Let
+{lean}`ξ` be a smooth contact structure and {lean}`ξ'` a smooth hyperplane field on Hausdorff
+second-countable boundaryless manifolds {lean}`M` and {lean}`N` of the same dimension, let
+$`i : Q \to M` be a smooth embedding of a nonempty boundaryless manifold, and let $`g : Q \to N` be
+a smooth map horizontal (isotropic) for {lean}`ξ'` inducing the topology of {lean}`Q`. Fix injective
+linear maps $`c q : T_{i q} M / \xi (i q) \to T_{g q} N / \xi' (g q)` of contact lines and linear
+maps $`B q : T_{i q} M \to T_{g q} N`. Suppose that every point of {lean}`Q` has an open
+neighbourhood $`U` with linear maps $`A q : T_{i q} M \to T_{g q} N`, smooth in tangent coordinates
+at the points of $`U`, such that for $`q \in U`: $`A q \circ d i_q = d g_q`, $`A q` induces $`c q`
+on contact lines, $`A q` carries the Levi form of {lean}`ξ` to that of {lean}`ξ'` through $`c q`,
+and $`A q` equals $`B q` on the Levi orthogonal of the tangent image of {lean}`i`. Then there is a
+partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains $`i(Q)`, with
+$`\varphi \circ i = g`, whose differential carries {lean}`ξ` onto {lean}`ξ'` at every point of its
+source, and which induces {lean}`c` on contact lines along $`i(Q)`: $`d\varphi_{i q} v = c q [v]`
+modulo $`\xi' (g q)`. No contact form, coorientation or compactness is needed. The local data force
+{lean}`i` to be isotropic for {lean}`ξ`, as $`c q` is injective. -/
 theorem exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal
     [FiniteDimensional ℝ E'] [I.Boundaryless] [T2Space M] [SecondCountableTopology M]
     [J.Boundaryless] [K.Boundaryless] [T2Space N] [SecondCountableTopology N] [Nonempty Q]

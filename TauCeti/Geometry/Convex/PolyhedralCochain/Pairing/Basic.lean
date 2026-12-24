@@ -13,36 +13,46 @@ import TauCeti.LinearAlgebra.AffineSpace.Simplex.Conormal
 import TauCeti.LinearAlgebra.AffineSpace.Span
 import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersection pairing with affine test simplices
 
-An affine test simplex of dimension `k` is given by its vertices `v : Fin (k + 1) → V`. It is
-the image `convexHull ℝ (range v)` of the standard simplex under the affine map sending the
-standard vertices to `v`, and its linear part sends the positively oriented standard frame to the
-edge frame `(v 1 - v 0, …, v k - v 0)`. The test is weakly transverse
-(`OrientedCell.IsWeaklyTransverse`) to a codimension-`k` cell `σ` when its image avoids the relative
-boundary of `σ` and, if it meets `σ`, its edge frame maps to a basis of the normal quotient by the
-direction of `σ`. In that case the test
-meets the affine span of `σ` in a single point in the relative interior of `σ`. Disjoint tests
-may be degenerate.
+An affine test simplex of dimension $`k` is given by its vertices
+{forward_lean}`(v : Fin (k + 1) → V)`. It is the image
+$`\operatorname{convexHull}_{\mathbb{R}}(\operatorname{range}(v))` of the standard simplex under the
+affine map sending the standard vertices to $`v`, and its linear part sends the positively oriented
+standard frame to the edge frame $`(v 1 - v 0, \ldots, v k - v 0)`. The test is weakly transverse
+({forward (full := TauCeti.OrientedCell.IsWeaklyTransverse)}`OrientedCell.IsWeaklyTransverse`) to a
+codimension-$`k` cell $`\sigma` when its image avoids the relative boundary of $`\sigma` and, if it
+meets $`\sigma`, its edge frame maps to a basis of the normal quotient by the direction of
+$`\sigma`. In that case the test meets the affine span of $`\sigma` in a single point in the
+relative interior of $`\sigma`. Disjoint tests may be degenerate.
 
-The local intersection index is the sign of the conormal orientation of `σ` on the edge frame
-when the test meets `σ`, and zero otherwise. For a weakly transverse test, it vanishes
-exactly when the test misses `σ`. Extending linearly gives the intersection pairing with finite
-formal sums of oriented cells, natural in the coefficients.
+The local intersection index is the sign of the conormal orientation of $`\sigma` on the edge frame
+when the test meets $`\sigma`, and zero otherwise. For a weakly transverse test, it vanishes exactly
+when the test misses $`\sigma`. Extending linearly gives the intersection pairing with finite formal
+sums of oriented cells, natural in the coefficients.
 
-The cochain relations preserve the pairing whenever the test is weakly transverse to the cells
-of both representatives (`PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq`).
+The cochain relations preserve the pairing whenever the test is weakly transverse to the cells of
+both representatives
+({forward (full := TauCeti.PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq)}`PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq`).
 The intersection point may lie on a parameter face of the test simplex.
 
-`OrientedCell.IsTransverse` also requires every proper parameter face to avoid the cell. This
-condition prevents counting the same intersection in multiple pieces of a test subdivision.
+{forward (full := TauCeti.OrientedCell.IsTransverse)}`OrientedCell.IsTransverse` also requires every
+proper parameter face to avoid the cell. This condition prevents counting the same intersection in
+multiple pieces of a test subdivision.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Pairing.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commits `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` and
-`20afa0bb23652286da5d0967710a055aca2736e1` (Apache 2.0).
+Adapted from
+[Mei/Geometry/Convex/PolyhedralCochain/Pairing.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/PolyhedralCochain/Pairing.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] and
+[20afa0bb23652286da5d0967710a055aca2736e1][Mei-20afa0b] (Apache 2.0).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-20afa0b]: https://github.com/yuma-mizuno-lean/Mei/tree/20afa0bb23652286da5d0967710a055aca2736e1
 -/
 
 public section
@@ -58,7 +68,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 namespace OrientedCell
 
-/-- A test of dimension `k` is weakly transverse to a codimension-`k` cell if
+/-- A test of dimension {lean}`k` is weakly transverse to a codimension-{lean}`k` cell if
 it avoids the cell's relative frontier and, whenever it meets the cell, its
 edge vectors project to a basis of the normal quotient. The test may meet the cell
 on a proper parameter face. -/
@@ -427,9 +437,9 @@ theorem IsWeaklyTransverse.mem_intrinsicInterior (hv : σ.IsWeaklyTransverse v) 
   exact ⟨subset_intrinsicClosure hxσ, hv.disjoint_intrinsicFrontier.notMem_of_mem_left hxv⟩
 
 open Classical in
-/-- The local intersection index of the affine test simplex with vertices `v` at the cell `σ`:
-the sign of the conormal orientation of `σ` on the edge frame `(v 1 - v 0, …, v k - v 0)` if the
-test meets `σ`, and zero otherwise. -/
+/-- The local intersection index of the affine test simplex with vertices {lean}`v` at the cell
+{lean}`σ`: the sign of the conormal orientation of {lean}`σ` on the edge frame
+$`(v 1 - v 0, \ldots, v k - v 0)` if the test meets {lean}`σ`, and zero otherwise. -/
 def intersectionIndex (σ : OrientedCell h k) (v : Fin (k + 1) → V) : ℤ :=
   if (convexHull ℝ (range v) ∩ σ.carrier).Nonempty then
     σ.orientation.evalSign (fun j : Fin k => v j.succ - v 0)
@@ -533,7 +543,7 @@ theorem IsWeaklyTransverse.intersectionIndex_eq_zero_iff (hv : σ.IsWeaklyTransv
   generalize σ.orientation.evalSign _ = s at hzero hne
   cases s <;> simp_all
 
-/-- A weakly transverse test that meets the cell has intersection index `1` or `-1`. -/
+/-- A weakly transverse test that meets the cell has intersection index $`1` or $`-1`. -/
 theorem IsWeaklyTransverse.intersectionIndex_eq_one_or_neg_one (hv : σ.IsWeaklyTransverse v)
     (hmeet : (convexHull ℝ (range v) ∩ σ.carrier).Nonempty) :
     σ.intersectionIndex v = 1 ∨ σ.intersectionIndex v = -1 := by
@@ -548,8 +558,8 @@ section pairing
 
 variable {R : Type*} [Semiring R] {E : Type*} [AddCommGroup E] [Module R E]
 
-/-- The intersection pairing of the affine test simplex with vertices `v` with finite formal sums
-of oriented cells: the sum of the coefficients weighted by the local intersection indices. -/
+/-- The intersection pairing of the affine test simplex with vertices {lean}`v` with finite formal
+sums of oriented cells: the sum of the coefficients weighted by the local intersection indices. -/
 def intersectionPairing (v : Fin (k + 1) → V) : (OrientedCell h k →₀ E) →ₗ[R] E :=
   Finsupp.lsum ℕ fun σ => σ.intersectionIndex v • LinearMap.id
 
@@ -600,11 +610,11 @@ variable {R : Type*} [Ring R] {E : Type*} [AddCommGroup E] [Module R E]
 
 section relations
 
-/-! ### Local coefficients and the cochain relations -/
+/-! ## Local coefficients and the cochain relations -/
 
 open Classical in
-/-- The coefficient of a formal sum at the point `q` along the affine subspace `A`, measured
-against the frame `f`. -/
+/-- The coefficient of a formal sum at the point {lean}`q` along the affine subspace {lean}`A`,
+measured against the frame {lean}`f`. -/
 private def localCoeff (A : AffineSubspace ℝ V) (f : Fin k → V) (q : V) :
     (OrientedCell h k →₀ E) →ₗ[R] E :=
   Finsupp.lsum ℕ fun σ => if affineSpan ℝ σ.carrier = A ∧ q ∈ σ.carrier then
@@ -629,8 +639,8 @@ private theorem localCoeff_apply (A : AffineSubspace ℝ V) (f : Fin k → V) (q
   refine Finset.sum_congr rfl fun σ _ => ?_
   split_ifs <;> simp only [LinearMap.smul_apply, LinearMap.id_apply, LinearMap.zero_apply]
 
-/-- The formal sums whose local coefficient along `A` vanishes off a nowhere dense subset
-of `A`. -/
+/-- The formal sums whose local coefficient along {lean}`A` vanishes off a nowhere dense subset
+of {lean}`A`. -/
 private def locallyNull (A : AffineSubspace ℝ V) (f : Fin k → V) :
     Submodule R (OrientedCell h k →₀ E) where
   carrier := {z | ∃ S : Set A, IsNowhereDense S ∧ ∀ q : A, q ∉ S → localCoeff A f q z = 0}
@@ -699,8 +709,8 @@ private theorem cochainRelations_le_locallyNull (A : AffineSubspace ℝ V) (f : 
     exact Finset.sum_eq_zero fun τ hτ =>
       localCoeff_single_of_not (fun hc => hσA ((hQ.affineSpan_eq hτ).symm.trans hc.1)) c
 
-/-- A cochain relation has zero local coefficient at every point `q` of `A` off the relative
-boundaries of its cells. -/
+/-- A cochain relation has zero local coefficient at every point {lean}`q` of {lean}`A` off the
+relative boundaries of its cells. -/
 private theorem localCoeff_eq_zero {z : OrientedCell h k →₀ E}
     (hz : z ∈ cochainRelations R h E k) (A : AffineSubspace ℝ V) (f : Fin k → V) (q : A)
     (hq : ∀ σ ∈ z.support, (q : V) ∉ intrinsicFrontier ℝ σ.carrier) :

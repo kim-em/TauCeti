@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Euclidean.Volume.Sphere
 public import TauCeti.Geometry.Euclidean.Volume.Measure
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 
+set_option doc.verso true
+
 /-!
 # Sphere points outside Hausdorff-null sets
 

@@ -8,28 +8,29 @@ module
 public import TauCeti.Geometry.Contact.Symplectization.Basic
 import Mathlib.Geometry.Manifold.Algebra.Structures
 
+set_option doc.verso true
+
 /-!
 # Diffeomorphic lifts to symplectizations
 
-The lift of a diffeomorphism `F` with conformal multiplier `f` is
-`(t, x) ↦ (t - log f(x), F(x))`. We bundle the existing `TauCeti.symplectizationLift`
-as a diffeomorphism and prove its identity, composition and inverse laws. For a positive
-multiplier with `F*α' = f α`, the lift preserves the tautological one-form `eᵗ α`,
-and hence its exterior derivative.
+The lift of a diffeomorphism $`F` with conformal multiplier $`f` is
+$`(t, x) \mapsto (t - \log f(x), F(x))`. We bundle the existing {name}`TauCeti.symplectizationLift`
+as a diffeomorphism and prove its identity, composition and inverse laws. For a positive multiplier
+with $`F\cdot\alpha' = f(\alpha)`, the lift preserves the tautological one-form $`e^t \alpha`, and
+hence its exterior derivative.
 
-If `α` vanishes nowhere, preservation of the tautological form determines this lift uniquely
-among all smooth maps covering `F`. In particular, no arbitrary translation in `t` is allowed.
+If $`\alpha` vanishes nowhere, preservation of the tautological form determines this lift uniquely
+among all smooth maps covering $`F`. In particular, no arbitrary translation in $`t` is allowed.
 Homogeneity need not be assumed in the uniqueness theorem; it follows from the formula.
 Contactness and finite dimensionality are unnecessary for these form identities.
 
-The uniqueness theorem uses
-`TauCeti.SmoothForm.mpullback_symplectization_apply_of_snd_eq` in
-`TauCeti/Geometry/Contact/Symplectization/Basic.lean`, which computes the pullback of `eᵗ β`
-along any smooth map covering `F` with `F*β = f α`.
+The uniqueness theorem uses {name}`TauCeti.SmoothForm.mpullback_symplectization_apply_of_snd_eq` in
+{module}`TauCeti.Geometry.Contact.Symplectization.Basic`, which computes the pullback of
+$`e^t \beta` along any smooth map covering $`F` with $`F\cdot\beta = f(\alpha)`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization and lifted contactomorphisms).
 -/
 
@@ -51,7 +52,7 @@ variable {E H M E' H' N E'' H'' P : Type*}
 
 namespace Diffeomorph
 
-/-- The diffeomorphism `(t, x) ↦ (t - log f(x), e(x))`.
+/-- The diffeomorphism $`(t, x) \mapsto (t - \log f(x), e(x))`.
 For a positive conformal multiplier this is the lift to symplectizations. -/
 def symplectizationLift (e : M ≃ₘ⟮I, J⟯ N) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, f x ≠ 0) :
@@ -103,7 +104,7 @@ theorem symplectizationLift_trans (e : M ≃ₘ⟮I, J⟯ N) (e' : N ≃ₘ⟮J,
         (by exact hf.mul (hg.comp e.contMDiff)) (fun x ↦ mul_ne_zero (hf₀ x) (hg₀ (e x))) := by
   ext p <;> simp [Real.log_mul (hf₀ p.2) (hg₀ (e p.2)), sub_sub]
 
-/-- The inverse lift has multiplier `1 / f` transported by the inverse base map. -/
+/-- The inverse lift has multiplier $`1 / f` transported by the inverse base map. -/
 theorem symplectizationLift_symm (e : M ≃ₘ⟮I, J⟯ N) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, f x ≠ 0) :
     (e.symplectizationLift f hf hf₀).symm =
@@ -119,10 +120,10 @@ namespace TauCeti.SmoothForm
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
   {α : SmoothForm I M ℝ 1} {β : SmoothForm J N ℝ 1}
 
-/-- **Uniqueness of the tautological-form-preserving lift.** For a nowhere vanishing `α` and
-`F*β = f α`, every smooth map covering `F` and preserving `eᵗ α` is the canonical lift.
-Positivity of `f` follows from preservation. Neither invertibility of `F` nor homogeneity
-of the map is assumed. -/
+/-- *Uniqueness of the tautological-form-preserving lift.* For a nowhere vanishing {lean}`α` and
+$`F\cdot\beta = f(\alpha)`, every smooth map covering {lean}`F` and preserving $`e^t \alpha` is the
+canonical lift. Positivity of {lean}`f` follows from preservation. Neither invertibility of
+{lean}`F` nor homogeneity of the map is assumed. -/
 theorem eq_symplectizationLift_of_mpullback_eq {F : M → N}
     (hF : ContMDiff I J ∞ F) {f : M → ℝ} (hα₀ : ∀ x, α.val x ≠ 0)
     (hα : ∀ x, (mpullback F hF β).val x = f x • α.val x)
@@ -173,8 +174,8 @@ theorem mpullback_symplectizationLift_symplectization (e : M ≃ₘ⟮I, J⟯ N)
   simp only [coe_symplectizationLift]
   exact TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization e.contMDiff hf hf₀ hα
 
-/-- Consequently the lifted diffeomorphism preserves `d(eᵗ α)`, the symplectic form when `α`
-is contact. -/
+/-- Consequently the lifted diffeomorphism preserves $`d(e^t \alpha)`, the symplectic form when
+{lean}`α` is contact. -/
 theorem mpullback_symplectizationLift_mextDerivₗ_symplectization (e : M ≃ₘ⟮I, J⟯ N)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, 0 < f x)
     (hα : ∀ x, (mpullback e e.contMDiff β).val x = f x • α.val x) :
@@ -184,9 +185,9 @@ theorem mpullback_symplectizationLift_mextDerivₗ_symplectization (e : M ≃ₘ
       mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization := by
   rw [← mextDerivₗ_mpullback, mpullback_symplectizationLift_symplectization e hf hf₀ hα]
 
-/-- **Existence and uniqueness of the lifted diffeomorphism.** A diffeomorphism pulling back
-`β` to a positive multiple of the nowhere vanishing form `α` has exactly one lift preserving
-the tautological forms. -/
+/-- *Existence and uniqueness of the lifted diffeomorphism.* A diffeomorphism pulling back {lean}`β`
+to a positive multiple of the nowhere vanishing form {lean}`α` has exactly one lift preserving the
+tautological forms. -/
 theorem existsUnique_mpullback_symplectization_eq (e : M ≃ₘ⟮I, J⟯ N) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, 0 < f x) (hα₀ : ∀ x, α.val x ≠ 0)
     (hα : ∀ x, (mpullback e e.contMDiff β).val x = f x • α.val x) :

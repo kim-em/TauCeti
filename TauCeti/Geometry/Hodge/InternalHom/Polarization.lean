@@ -8,30 +8,33 @@ module
 public import TauCeti.Geometry.Hodge.InternalHom.Basic
 public import TauCeti.Geometry.Hodge.SelfDuality
 public import TauCeti.Geometry.Hodge.TensorProduct.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarizability of internal homs
 
-The integral internal hom of two polarizable pure Hodge structures is polarizable.
-Its lattice `Hom_ℤ(V, W)` is identified with `V* ⊗ W` by Mathlib's `dualTensorHomEquiv`;
-the complexification of this identification respects the Hodge filtrations, by
-`TauCeti.Hodge.HodgeStructureOn.internalHom_F_eq_comap`.
+The integral internal hom of two polarizable pure Hodge structures is polarizable. Its lattice
+$`\operatorname{Hom}_{\mathbb{Z}}(V, W)` is identified with $`V^* \otimes W` by Mathlib's
+{name}`dualTensorHomEquiv`; the complexification of this identification respects the Hodge
+filtrations, by {name}`TauCeti.Hodge.HodgeStructureOn.internalHom_F_eq_comap`.
 
-A polarizing form on the dual of `V` and a polarizing form on `W` therefore give a polarizing
+A polarizing form on the dual of $`V` and a polarizing form on $`W` therefore give a polarizing
 form on the internal hom: pull their tensor product back along the inverse contraction.
 The dual polarization exists without unimodularity of the original integral form, by
-`TauCeti.Hodge.IsPolarizable.dual`.
+{name}`TauCeti.Hodge.IsPolarizable.dual`.
 
 ## Main results
 
-* `TauCeti.Hodge.IsPolarization.internalHom`: the pullback of the tensor product of polarizing
-  forms on `V*` and `W` polarizes their internal hom.
-* `TauCeti.Hodge.IsPolarizable.internalHom`: polarizable pure Hodge structures are closed
+* {forward}`TauCeti.Hodge.IsPolarization.internalHom`: the pullback of the tensor product of
+  polarizing forms on $`V^*` and $`W` polarizes their internal hom.
+* {forward}`TauCeti.Hodge.IsPolarizable.internalHom`: polarizable pure Hodge structures are closed
   under internal homs.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.1; Peters--Steenbrink, *Mixed Hodge Structures*, §2.1.
+Deligne, _Théorie de Hodge II_, §2.1; Peters--Steenbrink, _Mixed Hodge Structures_, §2.1.
 -/
 
 public section
@@ -87,8 +90,8 @@ theorem IsPolarization.internalHom {Q₁ : LinearMap.BilinForm ℤ (Module.Dual 
   refine ((hQ₁.tensorProduct hQ₂).comp f hf).of_F_eq_F_add 0 (by omega) ?_
   exact fun p ↦ by simpa only [add_zero] using (hF p).symm
 
-/-- **Polarizable pure Hodge structures are closed under internal homs.** The internal hom of
-weights `n₁` and `n₂` is polarizable of weight `n₂ - n₁`. -/
+/-- *Polarizable pure Hodge structures are closed under internal homs.* The internal hom of
+weights {lean}`n₁` and {lean}`n₂` is polarizable of weight $`n_2 - n_1`. -/
 theorem IsPolarizable.internalHom (h : IsPolarizable h₁ hs₁) (h' : IsPolarizable h₂ hs₂) :
     IsPolarizable (isBaseChange_homLatticeMap h₁ h₂) (hs₁.internalHom hs₂) := by
   obtain ⟨P₁⟩ := isPolarizable_iff_nonempty.mp h.dual

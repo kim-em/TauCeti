@@ -8,58 +8,66 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Deligne complex of a real Dolbeault complex
 
-For a real Dolbeault complex `A` and an integer `p`, the Deligne complex `D(A, p)` is the real
+For a real Dolbeault complex $`A` and an integer $`p`, the Deligne complex $`D(A, p)` is the real
 cochain complex with terms
 
-* `Dᵃ(A, p) = A_ℝ(p - 1) ∩ ⨁ {Aʳˢ | r + s = a - 1, r < p, s < p}` for `a < 2p`, and
-* `Dᵃ(A, p) = A_ℝ(p) ∩ ⨁ {Aʳˢ | r + s = a, p ≤ r, p ≤ s}` for `2p ≤ a`,
+* $`D^a(A, p) = A_{\mathbb{R}}(p - 1) \cap \bigoplus \{A^{r,s} \mid r + s = a - 1,\ r < p,\ s < p\}`
+  for $`a < 2p`, and
+* $`D^a(A, p) = A_{\mathbb{R}}(p) \cap \bigoplus \{A^{r,s} \mid r + s = a,\ p \le r,\ p \le s\}` for
+  $`2p \le a`,
 
-where `A_ℝ(p) = (2πi)ᵖ A_ℝ` is the twisted real structure `TauCeti.Hodge.Conjugation.twist`. In
-the notation of the Hodge filtrations, the first family is `A_ℝ(p - 1) ∩ F^{a-p, a-p}` in total
-degree `a - 1`, and the second is `A_ℝ(p) ∩ F^{p, p}` in total degree `a`. The differential is
+where $`A_{\mathbb{R}}(p) = (2\pi i)^p A_{\mathbb{R}}` is the twisted real structure
+{name}`TauCeti.Hodge.Conjugation.twist`. In the notation of the Hodge filtrations, the first family
+is $`A_{\mathbb{R}}(p - 1) \cap F^{a-p, a-p}` in total degree $`a - 1`, and the second is
+$`A_{\mathbb{R}}(p) \cap F^{p, p}` in total degree $`a`. The differential is
 
-* `x ↦ -π(d x)` for `a < 2p - 1`, where `π` projects onto the types `(r, s)` with `r < p` and
-  `s < p`,
-* `x ↦ -2 ∂∂bar x` for `a = 2p - 1`, and
-* `x ↦ d x` for `2p ≤ a`.
+* $`x \mapsto -\pi(d x)` for $`a < 2p - 1`, where $`\pi` projects onto the types $`(r, s)` with
+  $`r < p` and $`s < p`,
+* $`x \mapsto -2 \partial\bar{\partial} x` for $`a = 2p - 1`, and
+* $`x \mapsto d x` for $`2p \le a`.
 
-In the critical degree `2p - 1` the term is the part of type `(p - 1, p - 1)` in
-`A_ℝ(p - 1)`, and the differential raises the degree of the underlying vectors by two. Burgos
-showed that this complex is homotopy equivalent to the Deligne cone
-`fib(A_ℝ(p) ⊕ FᵖA → A)`, so that for the logarithmic Dolbeault algebra of a smooth complex variety
-it computes real Deligne–Beilinson cohomology; that comparison is not part of this file.
+In the critical degree $`2p - 1` the term is the part of type $`(p - 1, p - 1)` in
+$`A_{\mathbb{R}}(p - 1)`, and the differential raises the degree of the underlying vectors by two.
+Burgos showed that this complex is homotopy equivalent to the Deligne cone
+$`\operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)`, so that for the logarithmic Dolbeault
+algebra of a smooth complex variety it computes real Deligne–Beilinson cohomology; that comparison
+is not part of this file.
 
-The terms are real subspaces of the single ambient space `A`, and the differential in each degree
-is the restriction of a complex-linear endomorphism of `A`,
-`TauCeti.Hodge.DolbeaultComplex.deligneDiff`. That endomorphism squares to zero on the whole of
-`A`, not only on the terms.
+The terms are real subspaces of the single ambient space $`A`, and the differential in each degree
+is the restriction of a complex-linear endomorphism of $`A`,
+{forward}`TauCeti.Hodge.DolbeaultComplex.deligneDiff`. That endomorphism squares to zero on the
+whole of $`A`, not only on the terms.
 
 ## Main definitions
 
-* `TauCeti.Hodge.DolbeaultComplex.delignePiece`: the term `Dᵃ(A, p)`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneDiff`: the endomorphism of `A` restricting to the
-  differential out of degree `a`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneComplex`: the Deligne complex `D(A, p)`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneMap`: the map of Deligne complexes induced by a morphism
-  of real Dolbeault complexes, compatible with identities and composition.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.delignePiece`: the term $`D^a(A, p)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneDiff`: the endomorphism of $`A` restricting to the
+  differential out of degree $`a`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneComplex`: the Deligne complex $`D(A, p)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneMap`: the map of Deligne complexes induced by a
+  morphism of real Dolbeault complexes, compatible with identities and composition.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneDiff_mem`: the differential carries `Dᵃ(A, p)` into
-  `Dᵃ⁺¹(A, p)`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneDiff_deligneDiff`: the differential squares to zero.
-* `TauCeti.Hodge.DolbeaultComplex.mem_delignePiece_two_mul_sub_one_iff`: the critical term
-  `D²ᵖ⁻¹(A, p)` is the twisted real part of type `(p - 1, p - 1)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneDiff_mem`: the differential carries $`D^a(A, p)`
+  into $`D^{a+1}(A, p)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneDiff_deligneDiff`: the differential squares to
+  zero.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.mem_delignePiece_two_mul_sub_one_iff`: the critical term
+  $`D^{2p-1}(A, p)` is the twisted real part of type $`(p - 1, p - 1)`.
 
 ## References
 
-* J. I. Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, J. Algebraic Geom.
+* J. I. Burgos Gil, _Arithmetic Chow rings and Deligne–Beilinson cohomology_, J. Algebraic Geom.
   6 (1997), 335–377.
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Definitions 5.7–5.10 and Proposition 5.12.
 -/
 
@@ -76,9 +84,10 @@ namespace DolbeaultComplex
 variable {A : Type u} [AddCommGroup A] [Module ℂ A] {𝒜 : ℤ × ℤ → Submodule ℂ A}
   (X : DolbeaultComplex 𝒜)
 
-/-- The term `Dᵃ(A, p)` of the Deligne complex: for `a < 2p` the vectors of `A_ℝ(p - 1)` with
-types `(r, s)` satisfying `r + s = a - 1`, `r < p` and `s < p`, and for `2p ≤ a` the vectors of
-`A_ℝ(p)` with types satisfying `r + s = a`, `p ≤ r` and `p ≤ s`. -/
+/-- The term $`D^a(A, p)` of the Deligne complex: for $`a < 2p` the vectors of
+$`A_{\mathbb{R}}(p - 1)` with types $`(r, s)` satisfying $`r + s = a - 1`, $`r < p` and $`s < p`,
+and for $`2p \le a` the vectors of $`A_{\mathbb{R}}(p)` with types satisfying $`r + s = a`,
+$`p \le r` and $`p \le s`. -/
 def delignePiece (p a : ℤ) : Submodule ℝ A :=
   if a < 2 * p then
     (⨆ i : {i : ℤ × ℤ | i.1 + i.2 = a - 1 ∧ i.1 < p ∧ i.2 < p}, 𝒜 i).restrictScalars ℝ ⊓
@@ -103,8 +112,8 @@ theorem mem_delignePiece_of_le {p a : ℤ} (h : 2 * p ≤ a) {x : A} :
         x ∈ X.conj.twist p := by
   rw [delignePiece, ite_eq_right (not_lt.2 h), Submodule.mem_inf, Submodule.restrictScalars_mem]
 
-/-- The term of the Deligne complex in the critical degree `2p - 1` consists of the vectors of
-type `(p - 1, p - 1)` in the real twist `A_ℝ(p - 1)`. -/
+/-- The term of the Deligne complex in the critical degree $`2p - 1` consists of the vectors of
+type $`(p - 1, p - 1)` in the real twist $`A_{\mathbb{R}}(p - 1)`. -/
 theorem mem_delignePiece_two_mul_sub_one_iff {p : ℤ} {x : A} :
     x ∈ X.delignePiece p (2 * p - 1) ↔ x ∈ 𝒜 (p - 1, p - 1) ∧ x ∈ X.conj.twist (p - 1) := by
   rw [mem_delignePiece_of_lt (by omega)]
@@ -118,10 +127,10 @@ theorem mem_delignePiece_two_mul_sub_one_iff {p : ℤ} {x : A} :
 
 variable (X) [DirectSum.Decomposition 𝒜]
 
-/-- The complex-linear endomorphism of `A` whose restriction to `Dᵃ(A, p)` is the differential
-of the Deligne complex: `-π ∘ d` below the critical degree, where `π` projects onto the types
-`(r, s)` with `r < p` and `s < p`; `-2 ∂∂bar` in the critical degree `2p - 1`; and `d` from
-degree `2p` on. -/
+/-- The complex-linear endomorphism of {lean}`A` whose restriction to $`D^a(A, p)` is the
+differential of the Deligne complex: $`-\pi \circ d` below the critical degree, where $`\pi`
+projects onto the types $`(r, s)` with $`r < p` and $`s < p`; $`-2 \partial\bar{\partial}` in the
+critical degree $`2p - 1`; and {name}`d` from degree $`2p` on. -/
 noncomputable def deligneDiff (p a : ℤ) : A →ₗ[ℂ] A :=
   if a + 1 < 2 * p then -(supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} ∘ₗ X.d)
   else if a + 1 = 2 * p then -(2 • (X.del ∘ₗ X.delBar))
@@ -129,24 +138,24 @@ noncomputable def deligneDiff (p a : ℤ) : A →ₗ[ℂ] A :=
 
 variable {X}
 
-/-- Below the critical degree the Deligne differential is minus the projection of `d` onto the
-types `(r, s)` with `r < p` and `s < p`. -/
+/-- Below the critical degree the Deligne differential is minus the projection of {name}`d` onto the
+types $`(r, s)` with $`r < p` and $`s < p`. -/
 theorem deligneDiff_of_lt {p a : ℤ} (h : a + 1 < 2 * p) (x : A) :
     X.deligneDiff p a x = -supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} (X.d x) := by
   rw [deligneDiff, ite_eq_left h, LinearMap.neg_apply, LinearMap.comp_apply]
 
-/-- In the critical degree `2p - 1` the Deligne differential is `-2 ∂∂bar`. -/
+/-- In the critical degree $`2p - 1` the Deligne differential is $`-2 \partial\bar{\partial}`. -/
 theorem deligneDiff_of_eq {p a : ℤ} (h : a + 1 = 2 * p) (x : A) :
     X.deligneDiff p a x = -(2 • X.del (X.delBar x)) := by
   rw [deligneDiff, ite_eq_right h.not_lt, ite_eq_left h, LinearMap.neg_apply,
     LinearMap.smul_apply, LinearMap.comp_apply]
 
-/-- From degree `2p` on the Deligne differential is the total differential `d`. -/
+/-- From degree $`2p` on the Deligne differential is the total differential {name}`d`. -/
 theorem deligneDiff_of_le {p a : ℤ} (h : 2 * p ≤ a) (x : A) :
     X.deligneDiff p a x = X.d x := by
   rw [deligneDiff, ite_eq_right (by omega), ite_eq_right (by omega)]
 
-/-- Conjugation commutes with the projection onto the types `(r, s)` with `r < p` and `s < p`, a
+/-- Conjugation commutes with the projection onto the types $`(r, s)` with $`r < p` and $`s < p`, a
 set of types stable under exchanging indices. -/
 theorem conj_supportedProj_low (p : ℤ) (y : A) :
     X.conj.toEquiv (supportedProj 𝒜 {i | i.1 < p ∧ i.2 < p} y) =
@@ -154,7 +163,7 @@ theorem conj_supportedProj_low (p : ℤ) (y : A) :
   X.conj_supportedProj (fun i ↦ by simp only [Set.mem_ofPred_eq, Prod.fst_swap, Prod.snd_swap,
     and_comm]) y
 
-/-- `∂∂bar` kills every projection of `d` onto a set of types. -/
+/-- $`\partial\bar{\partial}` kills every projection of {name}`d` onto a set of types. -/
 private theorem del_delBar_supportedProj_d (S : Set (ℤ × ℤ)) (y : A) :
     X.del (X.delBar (supportedProj 𝒜 S (X.d y))) = 0 := by
   induction y using DirectSum.Decomposition.inductionOn 𝒜 with
@@ -194,7 +203,7 @@ theorem deligneDiff_deligneDiff (p a : ℤ) (x : A) :
         d_del_delBar, smul_zero, neg_zero]
     · rw [deligneDiff_of_le (by omega), deligneDiff_of_le (by omega), d_d]
 
-/-- The Deligne differential carries `Dᵃ(A, p)` into `Dᵃ⁺¹(A, p)`. -/
+/-- The Deligne differential carries $`D^a(A, p)` into $`D^{a+1}(A, p)`. -/
 theorem deligneDiff_mem {p a : ℤ} {x : A} (hx : x ∈ X.delignePiece p a) :
     X.deligneDiff p a x ∈ X.delignePiece p (a + 1) := by
   rcases lt_trichotomy (a + 1) (2 * p) with h | h | h
@@ -231,12 +240,13 @@ theorem deligneDiff_mem {p a : ℤ} {x : A} (hx : x ∈ X.delignePiece p a) :
 
 variable (X)
 
-/-- The Deligne complex `D(A, p)` of a real Dolbeault complex: the real cochain complex whose
-term in degree `a` is `TauCeti.Hodge.DolbeaultComplex.delignePiece` and whose differential is the
-restriction of `TauCeti.Hodge.DolbeaultComplex.deligneDiff`.
+/-- The Deligne complex $`D(A, p)` of a real Dolbeault complex: the real cochain complex whose term
+in degree $`a` is {name}`TauCeti.Hodge.DolbeaultComplex.delignePiece` and whose differential is the
+restriction of {name}`TauCeti.Hodge.DolbeaultComplex.deligneDiff`.
 
 The body is exposed so that the terms of the complex are the real subspaces
-`TauCeti.Hodge.DolbeaultComplex.delignePiece` of `A` and their elements are vectors of `A`. -/
+{name}`TauCeti.Hodge.DolbeaultComplex.delignePiece` of {lean}`A` and their elements are vectors of
+{lean}`A`. -/
 @[expose]
 noncomputable def deligneComplex (p : ℤ) : CochainComplex (ModuleCat.{u} ℝ) ℤ :=
   CochainComplex.of (fun a ↦ ModuleCat.of ℝ (X.delignePiece p a))
@@ -246,14 +256,14 @@ noncomputable def deligneComplex (p : ℤ) : CochainComplex (ModuleCat.{u} ℝ) 
     fun a ↦ ModuleCat.hom_ext
       (LinearMap.ext fun x ↦ Subtype.ext (deligneDiff_deligneDiff p a x.val))
 
-/-- The term of the Deligne complex in degree `a` is `Dᵃ(A, p)`. -/
+/-- The term of the Deligne complex in degree {lean}`a` is $`D^a(A, p)`. -/
 @[simp]
 theorem deligneComplex_X (p a : ℤ) :
     (X.deligneComplex p).X a = ModuleCat.of ℝ (X.delignePiece p a) :=
   (rfl)
 
-/-- The differential of the Deligne complex out of degree `a` is the restriction of
-`TauCeti.Hodge.DolbeaultComplex.deligneDiff`. -/
+/-- The differential of the Deligne complex out of degree {lean}`a` is the restriction of
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneDiff`. -/
 @[simp]
 theorem deligneComplex_d_apply (p a : ℤ) (x : X.delignePiece p a) :
     Subtype.val (p := (· ∈ X.delignePiece p (a + 1))) ((X.deligneComplex p).d a (a + 1) x) =
@@ -298,8 +308,8 @@ theorem Hom.map_deligneDiff (f : Hom X Y) (p a : ℤ) (x : A) :
   · rw [deligneDiff_of_eq h, deligneDiff_of_eq h, map_neg, map_nsmul, f.map_del, f.map_delBar]
   · rw [deligneDiff_of_le (by omega), deligneDiff_of_le (by omega), f.map_d]
 
-/-- The map of Deligne complexes `D(A, p) ⟶ D(B, p)` induced by a morphism of real Dolbeault
-complexes: in each degree, the restriction of the underlying linear map. -/
+/-- The map of Deligne complexes $`D(A, p) \longrightarrow D(B, p)` induced by a morphism of real
+Dolbeault complexes: in each degree, the restriction of the underlying linear map. -/
 noncomputable def deligneMap (f : Hom X Y) (p : ℤ) : X.deligneComplex p ⟶ Y.deligneComplex p :=
   CochainComplex.ofHom
     (fun a ↦ ModuleCat.ofHom (LinearMap.restrict (p := X.delignePiece p a)

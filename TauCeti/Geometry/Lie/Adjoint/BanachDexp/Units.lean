@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.BanachDexp.Derivative
 public import TauCeti.Geometry.Lie.Exponential.Units.Compatibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the exponential on a finite-dimensional algebra's units
@@ -17,7 +20,8 @@ the canonical identification of the abstract Lie algebra with the ambient algebr
 
 ## Main result
 
-* `TauCeti.Lie.fderiv_lieExp_units_coe_eq_exp_mul_banachDexpFactor`: the bundled derivative formula.
+* {forward}`TauCeti.Lie.fderiv_lieExp_units_coe_eq_exp_mul_banachDexpFactor`: the bundled derivative
+  formula.
 -/
 
 public section

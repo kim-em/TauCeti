@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Boundary
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Subdivision.Basic
 import TauCeti.Analysis.Convex.Exposed.Separation
 
+set_option doc.verso true
+
 /-!
 # Signed facet incidences in subdivisions
 
@@ -16,10 +18,15 @@ In a finite polyhedral complex, two distinct coplanar cells with the same orient
 induce opposite signs on a common facet. At a facet inside the subdivided support, there
 is exactly one other incident subdivision piece, with the opposite sign.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/{Incidence,InternalFacet}.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+Adapted from
+[Mei/Geometry/Convex/PolyhedralCochain/Incidence.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Incidence.lean)
+and
+[Mei/Geometry/Convex/PolyhedralCochain/InternalFacet.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/InternalFacet.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -9,20 +9,24 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Geometry.Convex.ConvexSpace.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite simplex of nonnegative real weights
 
-The finite simplex `Convexity.StdSimplex ℝ≥0 ι` carries the topology induced by its weight
-vector, for which the weight map is a closed embedding. This makes continuity of probability
-vectors equivalent to continuity of their weights, including at zero weights. The weights also
-sum to one after casting them to `ℝ`, and `Convexity.StdSimplex.toNNReal` regards a real
-probability vector as one with weights in `ℝ≥0`; for the barycenter every weight is
-`(card X)⁻¹`.
+The finite simplex {name}`Convexity.StdSimplex` over $`\mathbb{R}\ge0` on a finite index type
+$`\iota` carries the topology induced by its weight vector, for which the weight map is a closed
+embedding. This makes continuity of probability vectors
+equivalent to continuity of their weights, including at zero weights. The weights also sum to one
+after casting them to $`\mathbb{R}`, and {forward}`Convexity.StdSimplex.toNNReal` regards a real
+probability vector as one with weights in $`\mathbb{R}\ge0`; for the barycenter every weight is
+$`(\operatorname{card} X)^{-1}`.
 
 This is the finite-coordinate construction of Mathlib's
-`Convexity.StdSimplex.topologicalSpaceInduced`. That construction requires a coefficient ring
-and therefore does not apply to `ℝ≥0`.
+{name (scope := "Mathlib.Geometry.Convex.ConvexSpace.Topology")}`Convexity.StdSimplex.topologicalSpaceInduced`.
+That construction requires a coefficient ring and therefore does not apply to $`\mathbb{R}\ge0`.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace Convexity.StdSimplex
 
 variable {X : Type*}
 
-/-- Regard the nonnegative weights of a real probability vector as elements of `ℝ≥0`. -/
+/-- Regard the nonnegative weights of a real probability vector as elements of $`\mathbb{R}\ge0`. -/
 noncomputable def toNNReal (p : StdSimplex ℝ X) : StdSimplex ℝ≥0 X where
   weights := p.weights.mapRange Real.toNNReal Real.toNNReal_zero
   nonneg _ := bot_le
@@ -50,12 +54,13 @@ theorem coe_weights_toNNReal (p : StdSimplex ℝ X) (i : X) :
     (p.toNNReal.weights i : ℝ) = p.weights i := by
   simp [toNNReal, Real.toNNReal_of_nonneg (p.weights_nonneg _)]
 
-/-- The weights of a point of a standard simplex over `ℝ≥0`, cast to `ℝ`, sum to `1`. -/
+/-- The weights of a point of a standard simplex over $`\mathbb{R}\ge0`, cast to $`\mathbb{R}`, sum
+to $`1`. -/
 theorem sum_coe_weights [Fintype X] (p : StdSimplex ℝ≥0 X) : ∑ i, (p.weights i : ℝ) = 1 := by
   exact_mod_cast p.total_of_fintype
 
-/-- Scaling the real weights of a point of a standard simplex over `ℝ≥0` by `c` gives weights
-summing to `c`. -/
+/-- Scaling the real weights of a point of a standard simplex over $`\mathbb{R}\ge0` by {lean}`c`
+gives weights summing to {lean}`c`. -/
 theorem sum_mul_coe_weights [Fintype X] (p : StdSimplex ℝ≥0 X) (c : ℝ) :
     ∑ i, c * (p.weights i : ℝ) = c := by
   rw [← Finset.mul_sum, sum_coe_weights, mul_one]
@@ -69,8 +74,9 @@ noncomputable instance instTopologicalSpaceNNReal (ι : Type*) [Finite ι] :
   .induced (fun (p : StdSimplex ℝ≥0 ι) i ↦ Finsupp.equivFunOnFinite p.weights i) inferInstance
 
 /-- The finite nonnegative-real simplex is a closed subspace of its space of weight vectors: the
-`ℝ≥0` counterpart of Mathlib's `Convexity.StdSimplex.isClosedEmbedding_toFun_comp_weights`, which
-assumes a coefficient ring. -/
+$`\mathbb{R}\ge0` counterpart of Mathlib's
+{name}`Convexity.StdSimplex.isClosedEmbedding_toFun_comp_weights`, which assumes a coefficient ring.
+-/
 theorem isClosedEmbedding_toFun_comp_weights_nnreal :
     IsClosedEmbedding (fun p : StdSimplex ℝ≥0 ι ↦ (p.weights : ι → ℝ≥0)) where
   eq_induced := by simp only [instTopologicalSpaceNNReal, Finsupp.equivFunOnFinite_apply]
@@ -95,8 +101,8 @@ namespace TauCeti
 
 open Convexity
 
-/-- The barycenter of the standard simplex, with weights in `ℝ≥0`, has every weight equal to
-`(card X)⁻¹`. -/
+/-- The barycenter of the standard simplex, with weights in $`\mathbb{R}\ge0`, has every weight
+equal to $`(\operatorname{card} X)^{-1}`. -/
 @[simp]
 theorem weights_toNNReal_barycenter_apply {X : Type*} [Fintype X] [Nonempty X] (i : X) :
     (StdSimplex.barycenter : StdSimplex ℝ X).toNNReal.weights i = (Fintype.card X : ℝ≥0)⁻¹ :=

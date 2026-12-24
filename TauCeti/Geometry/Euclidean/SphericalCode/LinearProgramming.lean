@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Zonal.Fischer
 public import TauCeti.Geometry.Euclidean.SphericalCode.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear programming bound for spherical codes
@@ -14,20 +17,23 @@ public import TauCeti.Geometry.Euclidean.SphericalCode.Basic
 A polynomial with nonnegative zonal coefficients, a strictly positive degree-zero
 coefficient, and nonpositive values on the allowed inner products of distinct points bounds
 the size of every spherical code. This is the linear programming bound of Delsarte, Goethals
-and Seidel, *Spherical codes and designs* (1977).
-See also Henry Cohn, *Packing, coding, and ground states*, Lecture 4, Theorem 4.1.
+and Seidel, _Spherical codes and designs_ (1977).
+See also Henry Cohn, _Packing, coding, and ground states_, Lecture 4, Theorem 4.1.
 
-For a code attaining the bound, `IsSphericalCode.eval_eq_zero_of_card_eq` shows that
-the inner products of distinct points are roots of the polynomial. In each positive degree
-with positive coefficient in the expansion, the zonal sum over the code vanishes at every
+For a code attaining the bound,
+{forward (full := TauCeti.IsSphericalCode.eval_eq_zero_of_card_eq)}`IsSphericalCode.eval_eq_zero_of_card_eq`
+shows that the inner products of distinct points are roots of the polynomial. In each positive
+degree with positive coefficient in the expansion, the zonal sum over the code vanishes at every
 unit vector, even one outside the code. More generally,
-`eval_eq_zero_of_offDiag_nonpos_of_card_eq` only requires nonpositivity at the inner
-products of distinct points of the given set of unit vectors.
+{forward (full := TauCeti.eval_eq_zero_of_offDiag_nonpos_of_card_eq)}`eval_eq_zero_of_offDiag_nonpos_of_card_eq`
+only requires nonpositivity at the inner products of distinct points of the given set of unit
+vectors.
 
-For expansions of the form `(t + 1) g(t)² (t - 1 / 2)` and codes with bound at most
-`1 / 2`, `IsSphericalCode.card_le_of_zonalPolynomial_factorization` and
-`IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq` specialize the bound
-and its equality case, respectively.
+For expansions of the form $`(t + 1) g(t)^2 (t - 1 / 2)` and codes with bound at most $`1 / 2`,
+{forward (full := TauCeti.IsSphericalCode.card_le_of_zonalPolynomial_factorization)}`IsSphericalCode.card_le_of_zonalPolynomial_factorization`
+and
+{forward (full := TauCeti.IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq)}`IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq`
+specialize the bound and its equality case, respectively.
 -/
 
 public section
@@ -40,9 +46,9 @@ namespace TauCeti
 variable {n d : ℕ} {s : ℝ} {c : ℕ → ℝ} {h : ℝ[X]}
   {S : Finset (EuclideanSpace ℝ (Fin n))}
 
-/-- **Delsarte–Goethals–Seidel linear programming bound.** If `h` has nonnegative
-zonal coefficients with positive degree-zero coefficient and is nonpositive on `[-1, s]`,
-a spherical code with bound `s` has at most `h(1) / c 0` points. -/
+/-- *Delsarte–Goethals–Seidel linear programming bound.* If {lean}`h` has nonnegative
+zonal coefficients with positive degree-zero coefficient and is nonpositive on $`[-1, s]`,
+a spherical code with bound {lean}`s` has at most {lean}`h.eval 1 / c 0` points. -/
 theorem IsSphericalCode.card_le_eval_one_div (hS : IsSphericalCode S s)
     (hh : h = ∑ k ∈ range (d + 1), C (c k) * zonalPolynomial n k)
     (hc : ∀ k, 0 < k → k ≤ d → 0 ≤ c k) (hc0 : 0 < c 0)
@@ -61,11 +67,11 @@ theorem IsSphericalCode.card_le_eval_one_div (hS : IsSphericalCode S s)
   apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr hne.card_pos : (0 : ℝ) < S.card)
   linear_combination hle
 
-/-- Let `S` be a finite set of unit vectors and let `h` have a zonal expansion through
-degree `d` with nonnegative coefficients in positive degrees. Suppose `h` is nonpositive
-at the inner products of distinct points of `S`. If `S` has `h(1) / c 0` points, then
-`h` vanishes at all these inner products and the zonal sum at every unit axis vanishes
-in each degree `1 ≤ k ≤ d` with `c k > 0`. -/
+/-- Let {lean}`S` be a finite set of unit vectors and let {lean}`h` have a zonal expansion through
+degree {lean}`d` with nonnegative coefficients in positive degrees. Suppose {lean}`h` is nonpositive
+at the inner products of distinct points of {lean}`S`. If {lean}`S` has {lean}`h.eval 1 / c 0`
+points, then {lean}`h` vanishes at all these inner products and the zonal sum at every unit axis
+vanishes in each degree $`1 \le k \le d` with $`c(k) > 0`. -/
 theorem eval_eq_zero_of_offDiag_nonpos_of_card_eq (hunit : ∀ x ∈ S, ‖x‖ = 1)
     (hh : h = ∑ k ∈ range (d + 1), C (c k) * zonalPolynomial n k)
     (hc : ∀ k, 0 < k → k ≤ d → 0 ≤ c k)
@@ -101,12 +107,12 @@ theorem eval_eq_zero_of_offDiag_nonpos_of_card_eq (hunit : ∀ x ∈ S, ‖x‖ 
     exact sum_zonalPolynomial_eq_zero_of_sum_sum_eq_zero hunit
       ((mul_eq_zero_iff_left hck.ne').mp hj) hz
 
-/-- **Equality in the linear programming bound.** Let `h` have a zonal expansion through
-degree `d` with coefficients `c k` nonnegative for `1 ≤ k ≤ d`, and suppose `h ≤ 0` on
-`[-1, s]`. If a spherical code with bound `s` has `h(1) / c 0` points, then `h` vanishes
-at all inner products of distinct code points. In every degree `1 ≤ k ≤ d` with `c k > 0`,
-the zonal sum over the code vanishes at every unit axis. The equality statement requires
-no sign assumption on `c 0`. -/
+/-- *Equality in the linear programming bound.* Let {lean}`h` have a zonal expansion through degree
+{lean}`d` with coefficients $`c(k)` nonnegative for $`1 \le k \le d`, and suppose $`h \le 0` on
+$`[-1, s]`. If a spherical code with bound {lean}`s` has {lean}`h.eval 1 / c 0` points, then
+{lean}`h` vanishes at all inner products of distinct code points. In every degree $`1 \le k \le d`
+with $`c(k) > 0`, the zonal sum over the code vanishes at every unit axis. The equality statement
+requires no sign assumption on {lean}`c 0`. -/
 theorem IsSphericalCode.eval_eq_zero_of_card_eq (hS : IsSphericalCode S s)
     (hh : h = ∑ k ∈ range (d + 1), C (c k) * zonalPolynomial n k)
     (hc : ∀ k, 0 < k → k ≤ d → 0 ≤ c k)
@@ -136,9 +142,9 @@ private theorem exists_polynomial_of_zonalPolynomial_factorization {g : ℝ → 
   rw [he]
   ring
 
-/-- For a code with bound at most `1 / 2`, a zonal expansion of
-`(t + 1) g(t)² (t - 1 / 2)` with nonnegative coefficients and positive constant
-zonal coefficient `c 0` bounds the size of the code by `g(1)² / c 0`. -/
+/-- For a code with bound at most $`1 / 2`, a zonal expansion of
+$`(t + 1) g(t)^2 (t - 1 / 2)` with nonnegative coefficients and positive constant
+zonal coefficient {lean}`c 0` bounds the size of the code by $`g(1)^2 / c 0`. -/
 theorem IsSphericalCode.card_le_of_zonalPolynomial_factorization {g : ℝ → ℝ}
     (hS : IsSphericalCode S s) (hs : s ≤ 1 / 2)
     (hf : ∀ t, ∑ k ∈ range (d + 1), c k * (zonalPolynomial n k).eval t =
@@ -149,10 +155,10 @@ theorem IsSphericalCode.card_le_of_zonalPolynomial_factorization {g : ℝ → �
   rw [← h1]
   exact hS.card_le_eval_one_div hh hc hc0 hneg
 
-/-- Suppose `(t + 1) g(t)² (t - 1 / 2)` has a zonal expansion through degree `d` with
-nonnegative coefficients in positive degrees. If a spherical code with bound at most
-`1 / 2` has `g(1)² / c 0` points, this product vanishes at every inner product of distinct
-points. In each degree `1 ≤ k ≤ d` with `c k > 0`, the zonal sum vanishes at every unit axis. -/
+/-- Suppose $`(t + 1) g(t)^2 (t - 1 / 2)` has a zonal expansion through degree {lean}`d` with
+nonnegative coefficients in positive degrees. If a spherical code with bound at most $`1 / 2` has
+$`g(1)^2 / c 0` points, this product vanishes at every inner product of distinct points. In each
+degree $`1 \le k \le d` with $`c(k) > 0`, the zonal sum vanishes at every unit axis. -/
 theorem IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq {g : ℝ → ℝ}
     (hS : IsSphericalCode S s) (hs : s ≤ 1 / 2)
     (hf : ∀ t, ∑ k ∈ range (d + 1), c k * (zonalPolynomial n k).eval t =

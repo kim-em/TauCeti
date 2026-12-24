@@ -10,36 +10,43 @@ public import TauCeti.Geometry.Hyperbolic.AbelTransform.Basic
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Geometry.Euclidean.Volume.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of the Abel transform of real hyperbolic space
 
-Read in the variable `u = cosh s`, the Abel transform `TauCeti.abelTransform m F` of
-`ℍ^{m+1}` is a Weyl fractional integral: with `G(u) = F(arcosh u)` and
-`W^a G(c) = Γ(a)⁻¹ ∫_c^∞ (w - c)^{a-1} G(w) dw` (`TauCeti.weylFractionalIntegral`),
-`𝒜F(s) = (2π)^{m/2} W^{m/2} G(cosh s)`, since `ω_{m-1} Γ(m/2) = 2π^{m/2}` for the area
-`ω_{m-1}` of the unit sphere `S^{m-1}`.
+Read in the variable $`u = \operatorname{cosh}(s)`, the Abel transform {name}`TauCeti.abelTransform`
+applied to $`m` and $`F` of $`\mathbb{H}^{m+1}` is a Weyl fractional integral: with
+$`G(u) = F(\operatorname{arcosh}(u))` and
+$`W^a G(c) = \Gamma(a)^{-1} \int_c^{\infty} (w - c)^{a-1} G(w) dw`
+({name}`TauCeti.weylFractionalIntegral`),
+$`\mathcal{A}F(s) = (2\pi)^{m/2} W^{m/2} G(\operatorname{cosh}(s))`, since
+$`\omega_{m-1} \Gamma(m/2) = 2\pi^{m/2}` for the area $`\omega_{m-1}` of the unit sphere $`S^{m-1}`.
 
-The semigroup law `W^a W^b = W^{a+b}` and the inversion `(-d/du)^k W^k = id` of `W^k` for a
-natural number `k` then invert the Abel transform without the Paley–Wiener theorem. For even
-`m = 2k` (odd dimension `n = m + 1`), `k` derivatives invert `𝒜`; for odd `m = 2k + 1` (even
-dimension), one further Weyl integral of order `1/2` and `k + 1` derivatives invert it, which for
-`m = 1` is Abel's inversion formula.
+The semigroup law $`W^a W^b = W^{a+b}` and the inversion $`(-d/du)^k W^k = id` of $`W^k` for a
+natural number $`k` then invert the Abel transform without the Paley–Wiener theorem. For even
+$`m = 2k` (odd dimension $`n = m + 1`), $`k` derivatives invert $`\mathcal{A}`; for odd
+$`m = 2k + 1` (even dimension), one further Weyl integral of order $`1/2` and $`k + 1` derivatives
+invert it, which for $`m = 1` is Abel's inversion formula.
 
 ## Main results
 
-* `TauCeti.abelTransform_eq_weylFractionalIntegral`: `𝒜F(s) = (2π)^{m/2} W^{m/2} G(cosh s)`.
-* `TauCeti.abelTransform_inversion_even`: `F(t) = (-1)^k (2π)^{-k} (d/du)^k 𝒜F` at `u = cosh t`
-  for `m = 2k`.
-* `TauCeti.abelTransform_inversion_odd`:
-  `F(t) = (-1)^{k+1} (2π)^{-m/2} (d/du)^{k+1} W^{1/2} 𝒜F` at `u = cosh t` for `m = 2k + 1`.
+* {forward}`TauCeti.abelTransform_eq_weylFractionalIntegral`:
+  $`\mathcal{A}F(s) = (2\pi)^{m/2} W^{m/2} G(\operatorname{cosh}(s))`.
+* {forward}`TauCeti.abelTransform_inversion_even`:
+  $`F(t) = (-1)^k (2\pi)^{-k} (d/du)^k \mathcal{A}F` at $`u = \operatorname{cosh}(t)` for $`m = 2k`.
+* {forward}`TauCeti.abelTransform_inversion_odd`:
+  $`F(t) = (-1)^{k+1} (2\pi)^{-m/2} (d/du)^{k+1} W^{1/2} \mathcal{A}F` at
+  $`u = \operatorname{cosh}(t)` for $`m = 2k + 1`.
 
-Here `𝒜F` is read as a function of `u = cosh s` on `[1, ∞)`, and `F` is continuous on `[0, ∞)`
-and vanishes beyond some `R`.
+Here $`\mathcal{A}F` is read as a function of $`u = \operatorname{cosh}(s)` on $`[1, \infty)`, and
+$`F` is continuous on $`[0, \infty)` and vanishes beyond some $`R`.
 
 ## References
 
-* G. Heckman, H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric Spaces*,
+* G. Heckman, H. Schlichtkrull, _Harmonic Analysis and Special Functions on Symmetric Spaces_,
   Academic Press, 1994, Part I §5.4, (5.4.2)–(5.4.5), Theorem 5.4.2 and Proposition 5.4.3,
   pp. 83–84.
 -/
@@ -54,8 +61,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The Abel transform is a Weyl fractional integral**: for `m ≥ 1`, in the variable
-`u = cosh s`, `𝒜F(s) = (2π)^{m/2} W^{m/2} G(cosh s)` with `G(u) = F(arcosh u)`. -/
+/-- *The Abel transform is a Weyl fractional integral*: for $`m \ge 1`, in the variable
+{forward_lean}`u = cosh s`, $`\mathcal{A}F(s) = (2\pi)^{m/2} W^{m/2} G(\operatorname{cosh}(s))` with
+$`G(u) = F(\operatorname{arcosh}(u))`. -/
 theorem abelTransform_eq_weylFractionalIntegral {m : ℕ} (hm : m ≠ 0) (F : ℝ → E) (s : ℝ) :
     abelTransform m F s = (2 * π) ^ ((m : ℝ) / 2) •
       weylFractionalIntegral ((m : ℝ) / 2) (fun u ↦ F (arcosh u)) (cosh s) := by
@@ -70,17 +78,20 @@ theorem abelTransform_eq_weylFractionalIntegral {m : ℕ} (hm : m ≠ 0) (F : �
   rw [mul_rpow zero_le_two pi_pos.le, rpow_sub zero_lt_two, rpow_one]
   field_simp
 
-/-- `G(u) = F(arcosh u)` is continuous on `[1, ∞)` for `F` continuous on `[0, ∞)`. -/
+/-- $`G(u) = F(\operatorname{arcosh}(u))` is continuous on $`[1, \infty)` for {lean}`F` continuous
+on $`[0, \infty)`. -/
 private theorem continuousOn_comp_arcosh {X : Type*} [TopologicalSpace X] {F : ℝ → X}
     (hF : ContinuousOn F (Ici 0)) : ContinuousOn (fun u ↦ F (arcosh u)) (Ici 1) :=
   hF.comp continuousOn_arcosh fun _ hu ↦ arcosh_nonneg hu
 
-/-- `G(u) = F(arcosh u)` vanishes beyond `cosh R` when `F` vanishes beyond `R`. -/
+/-- $`G(u) = F(\operatorname{arcosh}(u))` vanishes beyond {lean}`cosh R` when {lean}`F` vanishes
+beyond {lean}`R`. -/
 private theorem comp_arcosh_eq_zero {X : Type*} [Zero X] {F : ℝ → X} {R : ℝ}
     (hFR : ∀ t, R < t → F t = 0) (w : ℝ) (hw : cosh R < w) : F (arcosh w) = 0 :=
   hFR _ ((le_abs_self R).trans_lt ((abs_lt_arcosh_iff ((one_le_cosh R).trans hw.le)).2 hw))
 
-/-- On `[1, ∞)`, the Abel transform read in `u = cosh s` is `(2π)^{m/2} W^{m/2} G`. -/
+/-- On $`[1, \infty)`, the Abel transform read in {forward_lean}`u = cosh s` is
+$`(2\pi)^{m/2} W^{m/2} G`. -/
 private theorem eqOn_abelTransform_arcosh {m : ℕ} (hm : m ≠ 0) (F : ℝ → E) :
     EqOn (fun u ↦ abelTransform m F (arcosh u))
       ((2 * π) ^ ((m : ℝ) / 2) • weylFractionalIntegral ((m : ℝ) / 2) (fun u ↦ F (arcosh u)))
@@ -88,15 +99,16 @@ private theorem eqOn_abelTransform_arcosh {m : ℕ} (hm : m ≠ 0) (F : ℝ → 
   simp only [Pi.smul_apply, abelTransform_eq_weylFractionalIntegral hm, cosh_arcosh hu]
 
 /-- The scalar factors of the Abel transform and of its inversion cancel:
-`(-1)^n (2π)^{-a} (2π)^a (-1)^n = 1`. -/
+$`(-1)^n (2\pi)^{-a} (2\pi)^a (-1)^n = 1`. -/
 private theorem abelTransform_inversion_factor (n : ℕ) (a : ℝ) :
     (-1 : ℝ) ^ n * (2 * π) ^ (-a) * (2 * π) ^ a * (-1) ^ n = 1 := by
   rw [rpow_neg (by positivity), inv_mul_cancel_right₀ (by positivity), neg_one_pow_mul_neg_one_pow]
 
-/-- **Inversion of the Abel transform in odd dimension** `n = m + 1 = 2k + 1` (even `m = 2k`):
-for `F` continuous on `[0, ∞)` and vanishing beyond some `R`,
-`F(t) = (-1)^k (2π)^{-k} (d/du)^k 𝒜F` at `u = cosh t`, with `𝒜F` read as a function of
-`u = cosh s` on `[1, ∞)`. For `k = 0` this is `𝒜F(s) = F(|s|)` on `ℍ¹`. -/
+/-- *Inversion of the Abel transform in odd dimension* $`n = m + 1 = 2k + 1` (even $`m = 2k`): for
+{lean}`F` continuous on $`[0, \infty)` and vanishing beyond some {lean}`R`,
+$`F(t) = (-1)^k (2\pi)^{-k} (d/du)^k \mathcal{A}F` at {forward_lean}`u = cosh t`, with
+$`\mathcal{A}F` read as a function of {forward_lean}`u = cosh s` on $`[1, \infty)`. For $`k = 0`
+this is $`\mathcal{A}F(s) = F(|s|)` on $`\mathbb{H}^1`. -/
 theorem abelTransform_inversion_even [CompleteSpace E] (k : ℕ) {F : ℝ → E} {R : ℝ}
     (hF : ContinuousOn F (Ici 0)) (hFR : ∀ t, R < t → F t = 0) {t : ℝ} (ht : 0 ≤ t) :
     F t = ((-1) ^ k * (2 * π) ^ (-(k : ℝ))) •
@@ -112,11 +124,12 @@ theorem abelTransform_inversion_even [CompleteSpace E] (k : ℕ) {F : ℝ → E}
       (comp_arcosh_eq_zero hFR) hc, arcosh_cosh ht, smul_smul, smul_smul,
     abelTransform_inversion_factor, one_smul]
 
-/-- **Inversion of the Abel transform in even dimension** `n = m + 1 = 2k + 2` (odd
-`m = 2k + 1`): for `F` continuous on `[0, ∞)` and vanishing beyond some `R`, one further Weyl
-integral of order `1/2` and `k + 1` derivatives invert `𝒜`,
-`F(t) = (-1)^{k+1} (2π)^{-m/2} (d/du)^{k+1} W^{1/2} 𝒜F` at `u = cosh t`, with `𝒜F` read as a
-function of `u = cosh s` on `[1, ∞)`. For `m = 1` this is Abel's inversion formula. -/
+/-- *Inversion of the Abel transform in even dimension* $`n = m + 1 = 2k + 2` (odd $`m = 2k + 1`):
+for {lean}`F` continuous on $`[0, \infty)` and vanishing beyond some {lean}`R`, one further Weyl
+integral of order $`1/2` and $`k + 1` derivatives invert $`\mathcal{A}`,
+$`F(t) = (-1)^{k+1} (2\pi)^{-m/2} (d/du)^{k+1} W^{1/2} \mathcal{A}F` at {forward_lean}`u = cosh t`,
+with $`\mathcal{A}F` read as a function of {forward_lean}`u = cosh s` on $`[1, \infty)`. For
+$`m = 1` this is Abel's inversion formula. -/
 theorem abelTransform_inversion_odd [CompleteSpace E] (k : ℕ) {F : ℝ → E} {R : ℝ}
     (hF : ContinuousOn F (Ici 0)) (hFR : ∀ t, R < t → F t = 0) {t : ℝ} (ht : 0 ≤ t) :
     F t = ((-1) ^ (k + 1) * (2 * π) ^ (-(((2 * k + 1 : ℕ) : ℝ) / 2))) •

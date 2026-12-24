@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Basic
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Oriented cells of finite polyhedral complexes
 
@@ -22,8 +24,8 @@ namespace TauCeti
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V}
 
-/-- A cell of codimension `k` in a finite polyhedral complex is the carrier of an oriented cell
-of codimension `k`. -/
+/-- A cell of codimension {lean}`k` in a finite polyhedral complex is the carrier of an oriented
+cell of codimension {lean}`k`. -/
 theorem FinitePolyhedralComplex.exists_orientedCell_of_mem_cellsOfCodimension
     {h : TauCeti.Toric.IsIntegralLattice i} (C : FinitePolyhedralComplex h)
     {Q : Set V} {k : ℕ} (hQ : Q ∈ C.cellsOfCodimension k) :

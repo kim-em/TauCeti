@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Direction
 import TauCeti.Geometry.Toric.Algebraic.Lattice.Dual
 
+set_option doc.verso true
+
 /-!
 # Integral coorientations of oriented wall cells
 
@@ -17,9 +19,12 @@ Its real extension has the cell direction as kernel, and its sign determines the
 positive crossing side of the wall. The cell may have irrational offsets or lineality,
 and it may be unbounded.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Coorientation.lean` at
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Coorientation.lean][Coorientation] at
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
+
+[Coorientation]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralCochain/Coorientation.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section

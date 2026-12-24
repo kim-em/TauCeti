@@ -9,58 +9,66 @@ public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import TauCeti.AlgebraicTopology.Singular.Straightening
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperboloid model and straight simplices
 
-Equip `ℝ × E`, for a real normed space `E`, with the Minkowski square norm
-`TauCeti.minkowskiNormSq (t, x) = t² - ‖x‖²`. The upper sheet of the unit hyperboloid,
-`TauCeti.hyperboloid E = {(t, x) | t > 0, t² - ‖x‖² = 1}`, lies in the open future light cone
-`TauCeti.futureCone E = {(t, x) | ‖x‖ < t}`, which is convex, and the radial projection
-`v ↦ v / √(t² - ‖x‖²)` (`TauCeti.hyperboloidNormalize`) retracts the cone onto the hyperboloid.
-When `E` is an inner product space of dimension `n`, the hyperboloid with the metric induced by
-the Minkowski form is hyperbolic `n`-space, its geodesics are its intersections with planes
-through the origin, and its isometries are the linear maps of `ℝ × E` preserving the Minkowski
-form and the future cone. By `Prod.mem_futureCone_iff_isTimelike_and_minkowskiForm_neg`, the
-future cone consists of the timelike vectors that pair negatively with the standard time vector
-`(1, 0)` under `TauCeti.minkowskiForm`.
+Equip $`\mathbb{R} \times E`, for a real normed space $`E`, with the Minkowski square norm
+$`\operatorname{minkowskiNormSq}(t, x) = t^2 - \|x\|^2`. The upper sheet of the unit hyperboloid,
+$`\operatorname{hyperboloid}(E) = \{(t, x) \mid t > 0,\ t^2 - \|x\|^2 = 1\}`, lies in the open
+future light cone {forward}`TauCeti.futureCone` $`E = \{(t, x) \mid \|x\| < t\}`, which is convex,
+and the radial projection $`v \mapsto v / \sqrt{t^2 - \|x\|^2}`
+({forward}`TauCeti.hyperboloidNormalize`) retracts the cone onto the hyperboloid. When $`E` is an
+inner product space of dimension $`n`, the hyperboloid with the metric induced by the Minkowski form
+is hyperbolic $`n`-space, its geodesics are its intersections with planes through the origin, and
+its isometries are the linear maps of $`\mathbb{R} \times E` preserving the Minkowski form and the
+future cone. By {forward}`Prod.mem_futureCone_iff_isTimelike_and_minkowskiForm_neg`, the future cone
+consists of the timelike vectors that pair negatively with the standard time vector $`(1, 0)` under
+{name}`TauCeti.minkowskiForm`.
 
-Spatial projection is a global homeomorphism from this hyperboloid to `E`, with inverse
-`x ↦ (√(1 + ‖x‖²), x)` (`Hyperboloid.parametrization`). These coordinates use the existing
-subspace topology and allow the Lorentz-orthogonal tangent hyperplanes to be identified with
-the model space when constructing the hyperboloid metric.
+Spatial projection is a global homeomorphism from this hyperboloid to $`E`, with inverse
+$`x \mapsto (\sqrt{1 + \|x\|^2}, x)`
+({forward (full := TauCeti.Hyperboloid.parametrization)}`Hyperboloid.parametrization`). These
+coordinates use the existing subspace topology and allow the Lorentz-orthogonal tangent hyperplanes
+to be identified with the model space when constructing the hyperboloid metric.
 
 This presents the hyperboloid as a retract of a convex set
-(`TauCeti.hyperboloidConvexRetract`), so `TauCeti.ConvexRetract.straighten` straightens its
-singular simplices: a singular simplex with vertices `v₀, …, vₖ` becomes the straight simplex
-`t ↦ (∑ tᵢ vᵢ) / √(minkowskiNormSq (∑ tᵢ vᵢ))`, the radial projection of the linear simplex in the
-cone, whose image is the geodesic simplex spanned by the vertices. The straight-line homotopy
-`TauCeti.ConvexRetract.straightenHomotopy` joins every singular simplex to its straightening.
+({forward}`TauCeti.hyperboloidConvexRetract`), so {name}`TauCeti.ConvexRetract.straighten`
+straightens its singular simplices: a singular simplex with vertices $`v_0, \ldots, v_k` becomes the
+straight simplex $`t \mapsto (\sum t_i v_i) / \sqrt{\operatorname{minkowskiNormSq}(\sum t_i v_i)}`,
+the radial projection of the linear simplex in the cone, whose image is the geodesic simplex spanned
+by the vertices. The straight-line homotopy {name}`TauCeti.ConvexRetract.straightenHomotopy` joins
+every singular simplex to its straightening.
 
-A continuous linear map `L` of `ℝ × E` preserving the Minkowski square norm and the future cone
-restricts to a self-map `TauCeti.hyperboloidMap` of the hyperboloid and commutes with the radial
-projection, so straightening and its homotopy commute with it
-(`TauCeti.straighten_comp_toSSet_map_hyperboloidMap`,
-`TauCeti.cylinderMap_comp_toSSet_map_hyperboloidMap`). This equivariance under isometries is the
-property of straightening that the Gromov–Thurston proportionality theorem uses, to make the
+A continuous linear map $`L` of $`\mathbb{R} \times E` preserving the Minkowski square norm and the
+future cone restricts to a self-map {forward}`TauCeti.hyperboloidMap` of the hyperboloid and
+commutes with the radial projection, so straightening and its homotopy commute with it
+({forward}`TauCeti.straighten_comp_toSSet_map_hyperboloidMap`,
+{forward}`TauCeti.cylinderMap_comp_toSSet_map_hyperboloidMap`). This equivariance under isometries
+is the property of straightening that the Gromov–Thurston proportionality theorem uses, to make the
 straightening descend to singular chains of a closed hyperbolic manifold, the quotient of the
-hyperboloid by a discrete group of isometries; neither that descent nor the identification of
-the hyperboloid with other models of hyperbolic space is carried out here.
+hyperboloid by a discrete group of isometries; neither that descent nor the identification of the
+hyperboloid with other models of hyperbolic space is carried out here.
 
-For inner product spaces, `TauCeti.neg_minkowskiForm_pos_of_mem_futureCone` gives positivity of
-the negative Minkowski pairing on the open future cone, and
-`TauCeti.mem_hyperboloid_iff_neg_minkowskiForm_pos` singles out the upper sheet among the vectors
-of Minkowski square norm `1`.
-`Hyperboloid.one_le_neg_minkowskiForm` and `Hyperboloid.neg_minkowskiForm_eq_one_iff` give the
-reverse Cauchy–Schwarz inequality and its equality criterion.
+For inner product spaces, {forward}`TauCeti.neg_minkowskiForm_pos_of_mem_futureCone` gives
+positivity of the negative Minkowski pairing on the open future cone, and
+{forward}`TauCeti.mem_hyperboloid_iff_neg_minkowskiForm_pos` singles out the upper sheet among the
+vectors of Minkowski square norm $`1`.
+{forward (full := TauCeti.Hyperboloid.one_le_neg_minkowskiForm)}`Hyperboloid.one_le_neg_minkowskiForm`
+and
+{forward (full := TauCeti.Hyperboloid.neg_minkowskiForm_eq_one_iff)}`Hyperboloid.neg_minkowskiForm_eq_one_iff`
+give the reverse Cauchy–Schwarz inequality and its equality criterion.
 
 ## References
 
-* W. P. Thurston, *The Geometry and Topology of Three-Manifolds*, Princeton lecture notes
+* W. P. Thurston, _The Geometry and Topology of Three-Manifolds_, Princeton lecture notes
   (1978–1980), Sections 2.2 (the hyperboloid model) and 6.1 (straight simplices).
-* R. Benedetti, C. Petronio, *Lectures on Hyperbolic Geometry*, Springer Universitext (1992),
+* R. Benedetti, C. Petronio, _Lectures on Hyperbolic Geometry_, Springer Universitext (1992),
   Section A.2 (the hyperboloid model) and Chapter C (straightening).
-* J. Ratcliffe, *Foundations of Hyperbolic Manifolds*, Springer GTM 149, 3rd ed. (2019),
+* J. Ratcliffe, _Foundations of Hyperbolic Manifolds_, Springer GTM 149, 3rd ed. (2019),
   Sections 3.2 (the hyperboloid model) and 4.1 (Lorentz transformations).
 -/
 
@@ -78,7 +86,7 @@ namespace TauCeti
 
 variable {E : Type u} [NormedAddCommGroup E]
 
-/-- The **Minkowski square norm** `t² - ‖x‖²` of a vector `(t, x)` of `ℝ × E`. -/
+/-- The *Minkowski square norm* $`t^2 - \|x\|^2` of a vector $`(t, x)` of $`\mathbb{R} \times E`. -/
 def minkowskiNormSq (v : ℝ × E) : ℝ :=
   v.1 ^ 2 - ‖v.2‖ ^ 2
 
@@ -91,7 +99,7 @@ lemma continuous_minkowskiNormSq : Continuous (minkowskiNormSq : ℝ × E → �
   fun_prop
 
 variable (E) in
-/-- The **open future light cone** `{(t, x) | ‖x‖ < t}` of `ℝ × E`. -/
+/-- The *open future light cone* $`\{(t, x) \mid \|x\| < t\}` of $`\mathbb{R} \times E`. -/
 def futureCone : Set (ℝ × E) :=
   {v | ‖v.2‖ < v.1}
 
@@ -105,8 +113,8 @@ lemma minkowskiNormSq_pos {v : ℝ × E} (hv : v ∈ futureCone E) : 0 < minkows
   exact pow_lt_pow_left₀ hv (norm_nonneg _) two_ne_zero
 
 -- Not a `simp` lemma: `mem_futureCone` already gives the normal form for cone membership.
-/-- A vector belongs to `futureCone` exactly when it is timelike for `minkowskiForm` and pairs
-negatively with the standard time vector `(1, 0)`. -/
+/-- A vector belongs to {name}`futureCone` exactly when it is timelike for {name}`minkowskiForm` and
+pairs negatively with the standard time vector $`(1, 0)`. -/
 theorem _root_.Prod.mem_futureCone_iff_isTimelike_and_minkowskiForm_neg
     [InnerProductSpace ℝ E] (v : ℝ × E) :
     v ∈ futureCone E ↔
@@ -115,8 +123,9 @@ theorem _root_.Prod.mem_futureCone_iff_isTimelike_and_minkowskiForm_neg
   simp
 
 variable (E) in
-/-- The upper sheet `{(t, x) | t > 0, t² - ‖x‖² = 1}` of the unit hyperboloid in `ℝ × E`: for an
-inner product space `E`, the hyperboloid model of hyperbolic space. -/
+/-- The upper sheet $`\{(t, x) \mid t > 0,\ t^2 - \|x\|^2 = 1\}` of the unit hyperboloid in
+$`\mathbb{R} \times E`: for an inner product space {lean}`E`, the hyperboloid model of hyperbolic
+space. -/
 def hyperboloid : Set (ℝ × E) :=
   {v | 0 < v.1 ∧ minkowskiNormSq v = 1}
 
@@ -145,7 +154,7 @@ private theorem graph_mem (x : E) : (Real.sqrt (1 + ‖x‖ ^ 2), x) ∈ hyperbo
   rw [mem_hyperboloid, minkowskiNormSq_def]
   exact ⟨Real.sqrt_pos.mpr (by positivity), by rw [Real.sq_sqrt (by positivity)]; ring⟩
 
-/-- The global graph parametrization `x ↦ (√(1 + ‖x‖²), x)` of the upper hyperboloid,
+/-- The global graph parametrization $`x \mapsto (\sqrt{1 + \|x\|^2}, x)` of the upper hyperboloid,
 with inverse spatial projection. -/
 def parametrization : E ≃ₜ hyperboloid E where
   toFun x := ⟨(Real.sqrt (1 + ‖x‖ ^ 2), x), graph_mem x⟩
@@ -187,9 +196,9 @@ theorem neg_minkowskiForm_pos_of_mem_futureCone (hv : v ∈ futureCone E)
   linarith [real_inner_le_norm v.2 w.2,
     mul_lt_mul'' hvc hwc (norm_nonneg _) (norm_nonneg _)]
 
-/-- A vector is on the upper hyperboloid exactly when it has Minkowski square norm `1` and
+/-- A vector is on the upper hyperboloid exactly when it has Minkowski square norm $`1` and
 strictly negative Minkowski pairing with a given vector of the open future cone, equivalently
-`0 < -minkowskiForm E v w`. -/
+{lean}`0 < -minkowskiForm E v w`. -/
 theorem mem_hyperboloid_iff_neg_minkowskiForm_pos (hv : v ∈ futureCone E) :
     w ∈ hyperboloid E ↔ minkowskiNormSq w = 1 ∧ 0 < -minkowskiForm E v w := by
   refine ⟨fun hw ↦ ⟨(mem_hyperboloid.mp hw).2,
@@ -218,7 +227,7 @@ theorem Hyperboloid.one_le_neg_minkowskiForm (hv : v ∈ hyperboloid E)
   nlinarith [real_inner_le_norm v.2 w.2, mul_pos hv0 hw0, sq_nonneg (‖v.2‖ - ‖w.2‖),
     mul_nonneg (norm_nonneg v.2) (norm_nonneg w.2)]
 
-/-- On the upper hyperboloid, the negative Minkowski pairing is `1` exactly at equal points. -/
+/-- On the upper hyperboloid, the negative Minkowski pairing is $`1` exactly at equal points. -/
 theorem Hyperboloid.neg_minkowskiForm_eq_one_iff (hv : v ∈ hyperboloid E)
     (hw : w ∈ hyperboloid E) : -minkowskiForm E v w = 1 ↔ v = w := by
   obtain ⟨hv0, hv1⟩ := mem_hyperboloid.mp hv
@@ -253,8 +262,8 @@ lemma convex_futureCone : Convex ℝ (futureCone E) := by
     (convexOn_univ_norm (E := E)).convex_strict_epigraph.linear_preimage
       (LinearEquiv.prodComm ℝ ℝ E).toLinearMap
 
-/-- The **radial projection** `v ↦ v / √(minkowskiNormSq v)`, which retracts the future cone onto
-the hyperboloid. -/
+/-- The *radial projection* $`v \mapsto v / \sqrt{\operatorname{minkowskiNormSq}(v)}`, which
+retracts the future cone onto the hyperboloid. -/
 def hyperboloidNormalize (v : ℝ × E) : ℝ × E :=
   (√(minkowskiNormSq v))⁻¹ • v
 
@@ -328,8 +337,8 @@ include hL
 lemma map_mem_hyperboloid {v : ℝ × E} (hv : v ∈ hyperboloid E) : L v ∈ hyperboloid E :=
   ⟨(norm_nonneg _).trans_lt (hL (hyperboloid_subset_futureCone hv)), (hq v).trans hv.2⟩
 
-/-- The self-map of the hyperboloid induced by a continuous linear map of `ℝ × E` preserving the
-Minkowski square norm and the future cone. -/
+/-- The self-map of the hyperboloid induced by a continuous linear map of $`\mathbb{R} \times E`
+preserving the Minkowski square norm and the future cone. -/
 def hyperboloidMap : C(hyperboloid E, hyperboloid E) :=
   ⟨fun v ↦ ⟨L v, map_mem_hyperboloid hq hL v.property⟩,
     (L.continuous.comp continuous_subtypeVal).subtype_mk _⟩
@@ -338,9 +347,9 @@ def hyperboloidMap : C(hyperboloid E, hyperboloid E) :=
 lemma coe_hyperboloidMap_apply (v : hyperboloid E) : (hyperboloidMap hq hL v : ℝ × E) = L v :=
   (rfl)
 
-/-- **Straightening in hyperbolic space commutes with isometries**: a continuous linear map of
-`ℝ × E` preserving the Minkowski square norm and the future cone commutes with straightening of
-singular simplices of the hyperboloid. -/
+/-- *Straightening in hyperbolic space commutes with isometries*: a continuous linear map of
+$`\mathbb{R} \times E` preserving the Minkowski square norm and the future cone commutes with
+straightening of singular simplices of the hyperboloid. -/
 theorem straighten_comp_toSSet_map_hyperboloidMap :
     (hyperboloidConvexRetract E).straighten ≫
         TopCat.toSSet.map (TopCat.ofHom (hyperboloidMap hq hL)) =
@@ -349,9 +358,9 @@ theorem straighten_comp_toSSet_map_hyperboloidMap :
   ConvexRetract.straighten_comp_toSSet_map _ (L := L.toLinearMap.toAffineMap) (fun _ ↦ rfl) hL
     fun v _ ↦ Subtype.ext (hyperboloidNormalize_map hq v)
 
-/-- A continuous linear map of `ℝ × E` preserving the Minkowski square norm and the future cone
-commutes with the straight-line homotopy from singular simplices of the hyperboloid to their
-straightenings. -/
+/-- A continuous linear map of $`\mathbb{R} \times E` preserving the Minkowski square norm and the
+future cone commutes with the straight-line homotopy from singular simplices of the hyperboloid to
+their straightenings. -/
 theorem cylinderMap_comp_toSSet_map_hyperboloidMap :
     (hyperboloidConvexRetract E).cylinderMap ≫
         TopCat.toSSet.map (TopCat.ofHom (hyperboloidMap hq hL)) =

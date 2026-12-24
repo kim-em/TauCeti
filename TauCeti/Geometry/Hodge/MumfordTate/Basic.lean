@@ -15,53 +15,64 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Internal
 public import TauCeti.FieldTheory.Galois.Complex
 public import TauCeti.Geometry.Hodge.BaseChange
 public import TauCeti.Geometry.Hodge.DeligneTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mumford–Tate group of a rational Hodge structure
 
-A pure Hodge structure of weight `n` on a complex vector space `W` with conjugation `ω` determines
-a homomorphism of real algebraic groups `h : S → GL(W_ℝ)` from the Deligne torus
-`S = Res_{ℂ/ℝ} 𝔾ₘ`. In the homology convention a point of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ` with coordinates
-`(z₁, z₂)` acts on the Hodge component `H^{p,q}` by `z₁ ^ (-p) * z₂ ^ (-q)`, so a real point
-`z ∈ S(ℝ) = ℂˣ` acts by `z ^ (-p) * conj z ^ (-q)`. This file constructs `h` on coordinate rings,
-as a morphism of Hopf `ℝ`-algebras `O(GL_d)_ℝ → O(S)` in a basis of `W` fixed by `ω`, and for a
-rational Hodge structure `V` defines its Mumford–Tate group as the Hopf ideal of `O(GL_V)` cutting
-out the smallest closed `ℚ`-subgroup through whose real extension `h` factors.
+A pure Hodge structure of weight $`n` on a complex vector space $`W` with conjugation $`\omega`
+determines a homomorphism of real algebraic groups $`h : S \to \operatorname{GL}(W_{\mathbb{R}})`
+from the Deligne torus $`S = \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m`. In the
+homology convention a point of $`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m` with
+coordinates $`(z_1, z_2)` acts on the Hodge component $`H^{p,q}` by $`z_1^{-p} \cdot z_2^{-q}`, so a
+real point $`z \in S(\mathbb{R}) = \mathbb{C}^x` acts by
+$`z^{-p} \cdot \operatorname{conj}(z)^{-q}`. This file constructs $`h` on coordinate rings, as a
+morphism of Hopf $`\mathbb{R}`-algebras $`O(\operatorname{GL}_d)_{\mathbb{R}} \to O(S)` in a basis
+of $`W` fixed by $`\omega`, and for a rational Hodge structure $`V` defines its Mumford–Tate group
+as the Hopf ideal of $`O(\operatorname{GL}_V)` cutting out the smallest closed
+$`\mathbb{Q}`-subgroup through whose real extension $`h` factors.
 
-The construction goes through `ℂ`. Over `ℂ` the coordinate ring of `S` is the group algebra
-`ℂ[ℤ²]` (`TauCeti.DeligneTorus.splittingBialgEquiv`). Indexing the Hodge decomposition by the
-characters `X^{(-p, p - n)}` of `S_ℂ` makes `W` a comodule over `ℂ[ℤ²]`
-(`DirectSum.IsInternal.monoidAlgebraComodule`), whose coordinate morphism
-`O(GL_d)_ℂ → ℂ[ℤ²]` (`TauCeti.Comodule.coordinateBialgHom`) sends the generic matrix to
-`∑ p, P p * X^{(-p, p - n)}`, where `P p` is the matrix of the projection onto `H^{p,n-p}`.
-Complex conjugation exchanges
-`H^{p,q}` and `H^{q,p}`, which in a basis fixed by `ω` makes the matrix invariant under the
-conjugation `TauCeti.DeligneTorus.conjSwap` of `ℂ[ℤ²]`; this is the real structure of `S`, so the
-morphism descends to `ℝ` (`BialgHom.galoisDescend`).
+The construction goes through $`\mathbb{C}`. Over $`\mathbb{C}` the coordinate ring of $`S` is the
+group algebra $`\mathbb{C}[\mathbb{Z}^2]` ({name}`TauCeti.DeligneTorus.splittingBialgEquiv`).
+Indexing the Hodge decomposition by the characters $`X^{(-p, p - n)}` of $`S_{\mathbb{C}}` makes
+$`W` a comodule over $`\mathbb{C}[\mathbb{Z}^2]`
+({name}`DirectSum.IsInternal.monoidAlgebraComodule`), whose coordinate morphism
+$`O(\operatorname{GL}_d)_{\mathbb{C}} \to \mathbb{C}[\mathbb{Z}^2]`
+({name}`TauCeti.Comodule.coordinateBialgHom`) sends the generic matrix to
+$`\sum_p P_p \, X^{(-p, p - n)}`, where $`P_p` is the matrix of the projection onto $`H^{p,n-p}`.
+Complex conjugation exchanges $`H^{p,q}` and $`H^{q,p}`, which in a basis fixed by $`\omega` makes
+the matrix invariant under the conjugation {name}`TauCeti.DeligneTorus.conjSwap` of
+$`\mathbb{C}[\mathbb{Z}^2]`; this is the real structure of $`S`, so the morphism descends to
+$`\mathbb{R}` ({name}`BialgHom.galoisDescend`).
 
 ## Main definitions
 
-* `TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom`: the homomorphism `h : S → GL_d` over
-  `ℝ` of a Hodge structure in a basis fixed by the conjugation, on coordinate rings.
-* `TauCeti.Hodge.HodgeStructureOn.deligneHom`: for a rational Hodge structure with a basis of its
-  rational structure, the homomorphism `h_V : S → GL_{V,ℝ}`, as a morphism
-  `ℝ ⊗[ℚ] O(GL_d) ⟶ O(S)` of commutative Hopf `ℝ`-algebras.
-* `TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`: the Hopf ideal cutting out the
-  Mumford–Tate group `MT(V)` of a rational Hodge structure, the
-  `TauCeti.DeligneTorus.mumfordTateHopfIdeal` of `h_V`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom`: the homomorphism
+  $`h : S \to \operatorname{GL}_d` over $`\mathbb{R}` of a Hodge structure in a basis fixed by the
+  conjugation, on coordinate rings.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.deligneHom`: for a rational Hodge structure with a basis
+  of its rational structure, the homomorphism $`h_V : S \to \operatorname{GL}_{V,\mathbb{R}}`, as a
+  morphism $`\mathbb{R} \otimes_{\mathbb{Q}} O(\operatorname{GL}_d) \longrightarrow O(S)` of
+  commutative Hopf $`\mathbb{R}`-algebras.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`: the Hopf ideal cutting out the
+  Mumford–Tate group $`\operatorname{MT}(V)` of a rational Hodge structure, the
+  {name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal` of $`h_V`.
 
 ## Main results
 
-* `TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix`: a complex point of `S`
-  acts through `h` by the action `TauCeti.Hodge.HodgeStructureOn.complexDeligneAction` of the
-  Hodge structure.
-* `TauCeti.Hodge.HodgeStructureOn.le_mumfordTateHopfIdeal_iff`: minimality of `MT(V)`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix`: a complex point of
+  $`S` acts through $`h` by the action {name}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction`
+  of the Hodge structure.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.le_mumfordTateHopfIdeal_iff`: minimality of
+  $`\operatorname{MT}(V)`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27, and the aside after Definition 2.16, p. 31.
-* P. Deligne, *Hodge cycles on abelian varieties* (notes by J. S. Milne), §3.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27, and the aside after Definition 2.16, p. 31.
+* P. Deligne, _Hodge cycles on abelian varieties_ (notes by J. S. Milne), §3.
 -/
 
 public section
@@ -74,20 +85,21 @@ namespace TauCeti.Hodge.HodgeStructureOn
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] {ω : Conjugation W} {n : ℤ}
 variable (hs : HodgeStructureOn W ω n)
 
-/-! ### The complexified action as a comodule over `ℂ[ℤ²]` -/
+/-! ### The complexified action as a comodule over $`\mathbb{C}[\mathbb{Z}^2]` -/
 
-/-- The Hodge decomposition indexed by the characters of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ`: the summand of the
-character `X^{(-p,p-n)}` is `H^{p,n-p}`, and the summands of the other characters vanish. -/
+/-- The Hodge decomposition indexed by the characters of
+$`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m`: the summand of the character
+$`X^{(-p,p-n)}` is $`H^{p,n-p}`, and the summands of the other characters vanish. -/
 noncomputable def characterPiece (g : Multiplicative (ℤ × ℤ)) : Submodule ℂ W :=
   if g.toAdd.1 + g.toAdd.2 = -n then hs.piece (-g.toAdd.1) else ⊥
 
-/-- The summand of the character `X^{(-p,p-n)}` is `H^{p,n-p}`. -/
+/-- The summand of the character $`X^{(-p,p-n)}` is $`H^{p,n-p}`. -/
 @[simp]
 theorem characterPiece_ofAdd (p : ℤ) :
     hs.characterPiece (Multiplicative.ofAdd (-p, p - n)) = hs.piece p := by
   simp [characterPiece, show -p + (p - n) = -n by ring]
 
-/-- The summand of a character off the line `a + b = -n` vanishes. -/
+/-- The summand of a character off the line $`a + b = -n` vanishes. -/
 @[simp]
 theorem characterPiece_eq_bot_of_ne {g : Multiplicative (ℤ × ℤ)} (h : g.toAdd.1 + g.toAdd.2 ≠ -n) :
     hs.characterPiece g = ⊥ := by
@@ -116,22 +128,24 @@ theorem isInternal_characterPiece : DirectSum.IsInternal hs.characterPiece := by
 
 variable {d : ℕ} (e : Module.Basis (Fin d) ℂ W)
 
-/-- The matrix, over the coordinate ring `ℂ[ℤ²]` of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ`, of the action of `S_ℂ` on
-`W` in the basis `e`: the sum over `p` of the matrix of the projection onto `H^{p,n-p}` times the
-character `X^{(-p,p-n)}` by which `S_ℂ` acts on that component. -/
+/-- The matrix, over the coordinate ring $`\mathbb{C}[\mathbb{Z}^2]` of
+$`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m`, of the action of $`S_{\mathbb{C}}` on
+{lean}`W` in the basis {lean}`e`: the sum over $`p` of the matrix of the projection onto
+$`H^{p,n-p}` times the character $`X^{(-p,p-n)}` by which $`S_{\mathbb{C}}` acts on that component.
+-/
 noncomputable def splitCoordinateMatrix :
     Matrix (Fin d) (Fin d) (MonoidAlgebra ℂ (Multiplicative (ℤ × ℤ))) :=
   Matrix.of fun i j ↦ ∑ p ∈ hs.hodgeSupport,
     MonoidAlgebra.single (Multiplicative.ofAdd (-p, p - n)) (e.repr (hs.proj p (e j)) i)
 
-/-- The entries of `splitCoordinateMatrix`. -/
+/-- The entries of {name}`splitCoordinateMatrix`. -/
 theorem splitCoordinateMatrix_apply (i j : Fin d) :
     hs.splitCoordinateMatrix e i j = ∑ p ∈ hs.hodgeSupport,
       MonoidAlgebra.single (Multiplicative.ofAdd (-p, p - n)) (e.repr (hs.proj p (e j)) i) :=
   (rfl)
 
-/-- The matrix of the complexified action of `S` in the basis `e`, applied to the coordinates of a
-vector of `H^{p,n-p}`, multiplies them by the character `X^{(-p,p-n)}`. -/
+/-- The matrix of the complexified action of {name}`S` in the basis {lean}`e`, applied to the
+coordinates of a vector of $`H^{p,n-p}`, multiplies them by the character $`X^{(-p,p-n)}`. -/
 theorem splitCoordinateMatrix_mulVec_of_mem {p : ℤ} {v : W} (hv : v ∈ hs.piece p) :
     hs.splitCoordinateMatrix e *ᵥ
         (algebraMap ℂ (MonoidAlgebra ℂ (Multiplicative (ℤ × ℤ))) ∘ e.repr v) =
@@ -158,16 +172,17 @@ theorem splitCoordinateMatrix_mulVec_of_mem {p : ℤ} {v : W} (hv : v ∈ hs.pie
       simpa [hbot] using hv
     simp [hv0]
 
-/-- **The complexified action of `S` on coordinate rings**: the morphism of Hopf `ℂ`-algebras
-`O(GL_d)_ℂ → ℂ[ℤ²]` of the comodule `DirectSum.IsInternal.monoidAlgebraComodule` given by the
-Hodge decomposition indexed by characters, in the basis `e`. It sends the generic matrix to
-`splitCoordinateMatrix` (`TauCeti.Hodge.HodgeStructureOn.splitCoordinateBialgHom_X`). -/
+/-- *The complexified action of {name}`S` on coordinate rings*: the morphism of Hopf
+$`\mathbb{C}`-algebras $`O(\operatorname{GL}_d)_{\mathbb{C}} \to \mathbb{C}[\mathbb{Z}^2]` of the
+comodule {name}`DirectSum.IsInternal.monoidAlgebraComodule` given by the Hodge decomposition indexed
+by characters, in the basis {lean}`e`. It sends the generic matrix to {name}`splitCoordinateMatrix`
+({forward}`TauCeti.Hodge.HodgeStructureOn.splitCoordinateBialgHom_X`). -/
 noncomputable def splitCoordinateBialgHom :
     coordinateHopfAlgebra ℂ d →ₐc[ℂ] MonoidAlgebra ℂ (Multiplicative (ℤ × ℤ)) :=
   letI := hs.isInternal_characterPiece.monoidAlgebraComodule
   TauCeti.Comodule.coordinateBialgHom e
 
-/-- `splitCoordinateBialgHom` sends the generic matrix to `splitCoordinateMatrix`. -/
+/-- {name}`splitCoordinateBialgHom` sends the generic matrix to {name}`splitCoordinateMatrix`. -/
 @[simp]
 theorem splitCoordinateBialgHom_X (i j : Fin d) :
     hs.splitCoordinateBialgHom e
@@ -187,8 +202,9 @@ theorem splitCoordinateBialgHom_X (i j : Fin d) :
     TensorProduct.lid_tmul, Module.Basis.coord_apply, LinearMap.id_apply,
     MonoidAlgebra.smul_single', mul_one]
 
-/-- The complexified action of `S` as a morphism `ℂ ⊗[ℝ] O(GL_d) → ℂ ⊗[ℝ] O(S)` of Hopf
-`ℂ`-algebras. -/
+/-- The complexified action of {name}`S` as a morphism
+$`\mathbb{C} \otimes_{\mathbb{R}} O(\operatorname{GL}_d) \to \mathbb{C} \otimes_{\mathbb{R}} O(S)`
+of Hopf $`\mathbb{C}`-algebras. -/
 noncomputable def complexCoordinateBialgHom :
     ℂ ⊗[ℝ] coordinateHopfAlgebra ℝ d →ₐc[ℂ] ℂ ⊗[ℝ] S :=
   (splittingBialgEquiv.symm :
@@ -196,8 +212,8 @@ noncomputable def complexCoordinateBialgHom :
     ((hs.splitCoordinateBialgHom e).comp
       (coordinateHopfAlgebraBaseChangeBialgEquiv ℝ ℂ d).toBialgHom)
 
-/-- `complexCoordinateBialgHom` sends the generic matrix to `splitCoordinateMatrix`, read in
-`ℂ ⊗[ℝ] S` through the splitting. -/
+/-- {name}`complexCoordinateBialgHom` sends the generic matrix to {name}`splitCoordinateMatrix`,
+read in $`\mathbb{C} \otimes_{\mathbb{R}} S` through the splitting. -/
 @[simp]
 theorem complexCoordinateBialgHom_one_tmul_X (i j : Fin d) :
     hs.complexCoordinateBialgHom e
@@ -207,14 +223,14 @@ theorem complexCoordinateBialgHom_one_tmul_X (i j : Fin d) :
     BialgEquiv.coe_toBialgHom, BialgEquiv.coe_toBialgHom,
     coordinateHopfAlgebraBaseChangeBialgEquiv_one_tmul_X, splitCoordinateBialgHom_X]
 
-/-! ### Descent to `ℝ` -/
+/-! ### Descent to $`\mathbb{R}` -/
 
 section Real
 
 variable {e}
 
 /-- In a basis fixed by the conjugation, the matrix of the complexified action is fixed by
-`conjSwap`. -/
+{name}`conjSwap`. -/
 theorem conjSwap_splitCoordinateMatrix (he : ∀ i, ω.toEquiv (e i) = e i) (i j : Fin d) :
     conjSwap (hs.splitCoordinateMatrix e i j) = hs.splitCoordinateMatrix e i j := by
   rw [splitCoordinateMatrix_apply, map_sum]
@@ -225,9 +241,9 @@ theorem conjSwap_splitCoordinateMatrix (he : ∀ i, ω.toEquiv (e i) = e i) (i j
   congr 2
   ring_nf
 
-/-- The complexified action of `S` on coordinate rings, in a basis fixed by the conjugation,
-takes real values on real coordinates: it commutes with every automorphism of `ℂ` over `ℝ`
-acting on the scalars of `ℂ ⊗[ℝ] S`. -/
+/-- The complexified action of {name}`S` on coordinate rings, in a basis fixed by the conjugation,
+takes real values on real coordinates: it commutes with every automorphism of $`\mathbb{C}` over
+$`\mathbb{R}` acting on the scalars of $`\mathbb{C} \otimes_{\mathbb{R}} S`. -/
 theorem map_complexCoordinateBialgHom_one_tmul (he : ∀ i, ω.toEquiv (e i) = e i)
     (σ : ℂ ≃ₐ[ℝ] ℂ) (a : coordinateHopfAlgebra ℝ d) :
     TensorProduct.map σ.toLinearMap LinearMap.id (hs.complexCoordinateBialgHom e (1 ⊗ₜ a)) =
@@ -257,9 +273,9 @@ theorem map_complexCoordinateBialgHom_one_tmul (he : ∀ i, ω.toEquiv (e i) = e
     AlgHom.restrictScalars_apply, BialgHom.coe_toAlgHom] at ha
   rwa [hmap] at ha
 
-/-- **Galois equivariance of the complexified action.** In a basis fixed by the conjugation, the
-complexified action of `S` on coordinate rings commutes with every automorphism of `ℂ` over `ℝ`
-acting on the scalars. -/
+/-- *Galois equivariance of the complexified action.* In a basis fixed by the conjugation, the
+complexified action of {name}`S` on coordinate rings commutes with every automorphism of
+$`\mathbb{C}` over $`\mathbb{R}` acting on the scalars. -/
 theorem complexCoordinateBialgHom_map (he : ∀ i, ω.toEquiv (e i) = e i) (σ : ℂ ≃ₐ[ℝ] ℂ)
     (x : ℂ ⊗[ℝ] coordinateHopfAlgebra ℝ d) :
     hs.complexCoordinateBialgHom e (TensorProduct.map σ.toLinearMap LinearMap.id x) =
@@ -273,26 +289,28 @@ theorem complexCoordinateBialgHom_map (he : ∀ i, ω.toEquiv (e i) = e i) (σ :
   rwa [BialgHom.coe_toLinearMap, ScalarAut.semilinearMap_apply,
     ← ScalarAut.tensorProductMap_eq_smul, ← ScalarAut.tensorProductMap_eq_smul] at h
 
-/-- **The homomorphism `h : S → GL_{d,ℝ}` of a Hodge structure, on coordinate rings**, in a
-basis `e` fixed by the conjugation: the morphism of Hopf `ℝ`-algebras `O(GL_d)_ℝ → O(S)` whose
-complexification is the action of `S_ℂ` on `W` through the characters of the Hodge components
-(`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix`). It is the Galois descent
-of `complexCoordinateBialgHom`. -/
+/-- *The homomorphism $`h : S \to \operatorname{GL}_{d,\mathbb{R}}` of a Hodge structure, on
+coordinate rings*, in a basis {lean}`e` fixed by the conjugation: the morphism of Hopf
+$`\mathbb{R}`-algebras $`O(\operatorname{GL}_d)_{\mathbb{R}} \to O(S)` whose complexification is the
+action of $`S_{\mathbb{C}}` on {lean}`W` through the characters of the Hodge components
+({forward}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix`). It is the Galois
+descent of {name}`complexCoordinateBialgHom`. -/
 noncomputable def realCoordinateBialgHom (he : ∀ i, ω.toEquiv (e i) = e i) :
     coordinateHopfAlgebra ℝ d →ₐc[ℝ] S :=
   (hs.complexCoordinateBialgHom e).galoisDescend (hs.complexCoordinateBialgHom_map he)
 
-/-- The complexification of `realCoordinateBialgHom` is `complexCoordinateBialgHom`. -/
+/-- The complexification of {name}`realCoordinateBialgHom` is {name}`complexCoordinateBialgHom`. -/
 @[simp]
 theorem one_tmul_realCoordinateBialgHom (he : ∀ i, ω.toEquiv (e i) = e i)
     (a : coordinateHopfAlgebra ℝ d) :
     (1 : ℂ) ⊗ₜ[ℝ] hs.realCoordinateBialgHom he a = hs.complexCoordinateBialgHom e (1 ⊗ₜ a) :=
   BialgHom.one_tmul_galoisDescend _ _ a
 
-/-- **`h` acts on complex points through the Hodge decomposition.** A complex point `g` of `S`
-sends the generic matrix through `h` to the matrix, in the basis `e`, of the action
-`h_ℂ(g)` of `g` on `W` (`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction`), which acts on
-`H^{p,q}` by `z₁ ^ (-p) * z₂ ^ (-q)` for `g` with coordinates `(z₁, z₂)`. -/
+/-- *$`h` acts on complex points through the Hodge decomposition.* A complex point {lean}`g` of
+{name}`S` sends the generic matrix through $`h` to the matrix, in the basis {lean}`e`, of the action
+$`h_{\mathbb{C}}(g)` of {lean}`g` on {lean}`W`
+({name}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction`), which acts on $`H^{p,q}` by
+$`z_1^{-p} \cdot z_2^{-q}` for {lean}`g` with coordinates $`(z_1, z_2)`. -/
 theorem realCoordinateBialgHom_genericMatrix (he : ∀ i, ω.toEquiv (e i) = e i)
     (g : WithConv (S →ₐ[ℝ] ℂ)) (i j : Fin d) :
     g.ofConv (hs.realCoordinateBialgHom he (genericMatrix ℝ d i j)) =
@@ -310,8 +328,8 @@ theorem realCoordinateBialgHom_genericMatrix (he : ∀ i, ω.toEquiv (e i) = e i
   refine Finset.sum_congr rfl fun p _ ↦ ?_
   rw [h2, map_smul, map_smul, liftEquiv_splittingBialgEquiv_symm_single, smul_eq_mul, mul_comm]
 
-/-- The universal point of `S_ℂ ≅ 𝔾ₘ × 𝔾ₘ` acts through `h` by the matrix
-`∑ p, P p * X^{(-p, p - n)}` of the Hodge projections. -/
+/-- The universal point of $`S_{\mathbb{C}} \cong \mathbb{G}_m \times \mathbb{G}_m` acts through
+$`h` by the matrix $`\sum_p P_p \, X^{(-p, p - n)}` of the Hodge projections. -/
 theorem coe_pointToGeneralLinear_splittingPoint_comp_realCoordinateBialgHom
     (he : ∀ i, ω.toEquiv (e i) = e i) :
     (pointToGeneralLinear d (toConv (splittingPoint.ofConv.comp
@@ -335,12 +353,14 @@ variable (hℚ : IsBaseChange ℚ ιℚ) {hℂ : IsBaseChange ℂ ιℂ} (b : Mo
 
 variable (hs : HodgeStructureOn Vℂ (latticeConjugation hℂ) n)
 
-/-- **The homomorphism `h_V : S → GL_{V,ℝ}` of a rational Hodge structure** (Milne,
-*Introduction to Shimura varieties*, §2, pp. 26–27), on coordinate rings, with `GL_V ≅ GL_d`
-through the rational basis `b`: the morphism of Hopf `ℝ`-algebras `ℝ ⊗[ℚ] O(GL_d) → O(S)` through
-which a point `z ∈ S(ℝ) = ℂˣ` acts on `V^{p,q}` by `z ^ (-p) * conj z ^ (-q)`
-(`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix` and
-`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_apply_of_mem`). -/
+/-- *The homomorphism $`h_V : S \to \operatorname{GL}_{V,\mathbb{R}}` of a rational Hodge structure*
+(Milne, _Introduction to Shimura varieties_, §2, pp. 26–27), on coordinate rings, with
+$`\operatorname{GL}_V \cong \operatorname{GL}_d` through the rational basis {lean}`b`: the morphism
+of Hopf $`\mathbb{R}`-algebras $`\mathbb{R} \otimes_{\mathbb{Q}} O(\operatorname{GL}_d) \to O(S)`
+through which a point $`z \in S(\mathbb{R}) = \mathbb{C}^x` acts on $`V^{p,q}` by
+$`z^{-p} \cdot \operatorname{conj}(z)^{-q}`
+({name}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom_genericMatrix` and
+{name}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_apply_of_mem`). -/
 noncomputable def deligneHom :
     CommHopfAlgCat.baseChange (K := ℝ) (coordinateHopfAlgebra ℚ d) ⟶
       _root_.CommHopfAlgCat.of ℝ S :=
@@ -348,7 +368,8 @@ noncomputable def deligneHom :
     _root_.CommHopfAlgCat.ofHom
       (hs.realCoordinateBialgHom (latticeConjugation_toEquiv_rationalBasis hℚ b))
 
-/-- On the generic matrix, `deligneHom` is `realCoordinateBialgHom` in the induced basis. -/
+/-- On the generic matrix, {name}`deligneHom` is {name}`realCoordinateBialgHom` in the induced
+basis. -/
 @[simp]
 theorem deligneHom_one_tmul_X (i j : Fin d) :
     (hs.deligneHom hℚ b).hom
@@ -358,24 +379,28 @@ theorem deligneHom_one_tmul_X (i j : Fin d) :
   rw [deligneHom, _root_.CommHopfAlgCat.hom_comp, BialgHom.comp_apply,
     coordinateHopfAlgebraBaseChangeIso_hom_one_tmul_X, _root_.CommHopfAlgCat.hom_ofHom]
 
-/-- **The Mumford–Tate group `MT(V)` of a rational Hodge structure**, as the Hopf ideal of
-`O(GL_d) = O(GL_V)` cutting it out (Milne, *Introduction to Shimura varieties*, the aside after
-Definition 2.16, p. 31): the largest Hopf ideal whose real extension is killed by `h_V`, that is,
-`TauCeti.DeligneTorus.mumfordTateHopfIdeal` of `h_V`. `MT(V)` is the smallest closed `ℚ`-subgroup
-of `GL_V` through whose real extension `h_V` factors
-(`TauCeti.Hodge.HodgeStructureOn.le_mumfordTateHopfIdeal_iff`). As a supremum of Hopf ideals it
-needs no argument that the kernel of `O(GL_V) → ℝ ⊗[ℚ] O(GL_V) → O(S)` is itself a Hopf ideal. -/
+/-- *The Mumford–Tate group $`\operatorname{MT}(V)` of a rational Hodge structure*, as the Hopf
+ideal of $`O(\operatorname{GL}_d) = O(\operatorname{GL}_V)` cutting it out (Milne, _Introduction to
+Shimura varieties_, the aside after Definition 2.16, p. 31): the largest Hopf ideal whose real
+extension is killed by $`h_V`, that is, {name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal` of $`h_V`.
+$`\operatorname{MT}(V)` is the smallest closed $`\mathbb{Q}`-subgroup of $`\operatorname{GL}_V`
+through whose real extension $`h_V` factors
+({forward}`TauCeti.Hodge.HodgeStructureOn.le_mumfordTateHopfIdeal_iff`). As a supremum of Hopf
+ideals it needs no argument that the kernel of
+$`O(\operatorname{GL}_V) \to \mathbb{R} \otimes_{\mathbb{Q}} O(\operatorname{GL}_V) \to O(S)` is
+itself a Hopf ideal. -/
 noncomputable def mumfordTateHopfIdeal : HopfIdeal ℚ (coordinateHopfAlgebra ℚ d) :=
   TauCeti.DeligneTorus.mumfordTateHopfIdeal (hs.deligneHom hℚ b)
 
-/-- `MT(V)` is the Mumford–Tate group of the homomorphism `h_V : S → GL_{V,ℝ}`. -/
+/-- $`\operatorname{MT}(V)` is the Mumford–Tate group of the homomorphism
+$`h_V : S \to \operatorname{GL}_{V,\mathbb{R}}`. -/
 theorem mumfordTateHopfIdeal_eq_mumfordTateHopfIdeal_deligneHom :
     hs.mumfordTateHopfIdeal hℚ b = TauCeti.DeligneTorus.mumfordTateHopfIdeal (hs.deligneHom hℚ b) :=
   (rfl)
 
-/-- **Minimality of `MT(V)`**: a Hopf ideal `I` of `O(GL_V)` lies below the Mumford–Tate ideal
-exactly when `h_V` kills its real extension, that is, when `h_V` factors through the real
-extension of the closed `ℚ`-subgroup cut out by `I`. -/
+/-- *Minimality of $`\operatorname{MT}(V)`*: a Hopf ideal {lean}`I` of $`O(\operatorname{GL}_V)`
+lies below the Mumford–Tate ideal exactly when $`h_V` kills its real extension, that is, when $`h_V`
+factors through the real extension of the closed $`\mathbb{Q}`-subgroup cut out by {lean}`I`. -/
 theorem le_mumfordTateHopfIdeal_iff {I : HopfIdeal ℚ (coordinateHopfAlgebra ℚ d)} :
     I ≤ hs.mumfordTateHopfIdeal hℚ b ↔
       (CommHopfAlgCat.baseChangeHopfIdeal (K := ℝ) I).toIdeal ≤

@@ -11,12 +11,16 @@ public import TauCeti.LinearAlgebra.End.DiagonalAction
 
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge decomposition
 
 This file proves the equivalence, due to Deligne, between the two descriptions of a pure Hodge
-structure: an `n`-opposed bounded filtration on one side, and a `(p,q)`-decomposition on the other.
+structure: an $`n`-opposed bounded filtration on one side, and a $`(p,q)`-decomposition on the
+other.
 
 In the forward direction the Hodge components of a pure Hodge structure form an internal direct
 sum: every step of the decreasing Hodge filtration is recovered as the supremum of the components
@@ -24,53 +28,54 @@ in that step, and the full family of components is independent.
 
 In the backward direction a family of subspaces that decomposes the space, is exchanged by the
 conjugation in complementary bidegrees, and is bounded below is packaged as
-`TauCeti.Hodge.IsHodgeDecomposition`, and the filtration `F^p = ⨆_{q ≥ p} H^q` it generates is a
-pure Hodge structure whose components are the given family. The two constructions are mutually
-inverse, which is `TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`.
+{forward}`TauCeti.Hodge.IsHodgeDecomposition`, and the filtration $`F^p = \bigsqcup_{q \ge p} H^q`
+it generates is a pure Hodge structure whose components are the given family. The two constructions
+are mutually inverse, which is {forward}`TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`.
 
-The key local calculation uses two adjacent opposedness decompositions. The component
-`H^{p,n-p}` is complementary to the sum of the conjugate step below it and the filtration step
-above it. Consequently every other component lies in this explicit complement. Boundedness then
-turns the one-step identity `F p = H^{p,n-p} ⊔ F (p + 1)` into filtration recovery by descending
+The key local calculation uses two adjacent opposedness decompositions. The component $`H^{p,n-p}`
+is complementary to the sum of the conjugate step below it and the filtration step above it.
+Consequently every other component lies in this explicit complement. Boundedness then turns the
+one-step identity $`F p = H^{p,n-p} \sqcup F (p + 1)` into filtration recovery by descending
 induction.
 
 This is the opposed-filtration description of the Hodge decomposition in Deligne, *Théorie de
-Hodge II*, §1.2.1, and Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §6.
+Hodge II*, §1.2.1, and Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §6.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.F_eq_iSup_piece`: a filtration step is the supremum of the
-  Hodge components it contains.
-* `TauCeti.Hodge.HodgeStructureOn.conjF_eq_iSup_piece`: a conjugate filtration step is the
+* {forward}`TauCeti.Hodge.HodgeStructureOn.F_eq_iSup_piece`: a filtration step is the supremum of
+  the Hodge components it contains.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.conjF_eq_iSup_piece`: a conjugate filtration step is the
   supremum of the Hodge components it contains.
-* `TauCeti.Hodge.HodgeStructureOn.piece_iSupIndep`: the Hodge components are independent.
-* `TauCeti.Hodge.HodgeStructureOn.isInternal_piece`: the Hodge components form an internal direct
-  sum of the ambient complex vector space.
-* `TauCeti.Hodge.HodgeStructureOn.decomposition`: that direct sum as a linear equivalence.
-* `TauCeti.Hodge.HodgeStructureOn.proj`: the projection onto a Hodge component along that
+* {forward}`TauCeti.Hodge.HodgeStructureOn.piece_iSupIndep`: the Hodge components are independent.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isInternal_piece`: the Hodge components form an internal
+  direct sum of the ambient complex vector space.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.decomposition`: that direct sum as a linear equivalence.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.proj`: the projection onto a Hodge component along that
   decomposition.
-* `TauCeti.Hodge.HodgeStructureOn.proj_mem_F` and
-  `TauCeti.Hodge.HodgeStructureOn.proj_eq_zero_of_mem_F_of_lt`: the projections of a vector of
-  `F p` stay in `F p` and vanish below degree `p`.
-* `TauCeti.Hodge.HodgeStructureOn.pieceSMul`: the complex-linear map acting on each Hodge
+* {forward}`TauCeti.Hodge.HodgeStructureOn.proj_mem_F` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.proj_eq_zero_of_mem_F_of_lt`: the projections of a vector
+  of $`F(p)` stay in $`F(p)` and vanish below degree $`p`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.pieceSMul`: the complex-linear map acting on each Hodge
   component by a prescribed scalar.
-* `TauCeti.Hodge.HodgeStructureOn.sum_proj_eq`: a vector is the sum of its Hodge projections over
-  any finite set outside which its projections vanish.
-* `TauCeti.Hodge.HodgeStructureOn.conj_proj`: conjugation exchanges the Hodge projections of
-  degrees `p` and `n - p`.
-* `TauCeti.Hodge.HodgeStructureOn.hodgeSupport`: the finite set of degrees with nonzero Hodge
-  component, stable under `p ↦ n - p`.
-* `TauCeti.Hodge.IsHodgeDecomposition`: a bounded below, conjugation-symmetric internal direct sum
-  decomposition of the ambient complex vector space.
-* `TauCeti.Hodge.HodgeStructureOn.ofDecomposition`: the pure Hodge structure generated by a Hodge
-  decomposition, with `TauCeti.Hodge.HodgeStructureOn.ofDecomposition_piece` recovering the
-  decomposition from it.
-* `TauCeti.Hodge.HodgeStructureOn.isEffective_iff_piece_ne_bot`: a pure Hodge structure of weight
-  `n` is effective exactly when its nonzero Hodge components `H^{p,n-p}` have `0 ≤ p ≤ n`.
-* `TauCeti.Hodge.HodgeStructureOn.piece_injective`: a pure Hodge structure is determined by its
-  Hodge components.
-* `TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`: pure Hodge structures of weight `n` and
-  Hodge decompositions of weight `n` are the same thing.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.sum_proj_eq`: a vector is the sum of its Hodge
+  projections over any finite set outside which its projections vanish.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.conj_proj`: conjugation exchanges the Hodge projections
+  of degrees $`p` and $`n - p`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.hodgeSupport`: the finite set of degrees with nonzero
+  Hodge component, stable under $`p \mapsto n - p`.
+* {forward}`TauCeti.Hodge.IsHodgeDecomposition`: a bounded below, conjugation-symmetric internal
+  direct sum decomposition of the ambient complex vector space.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.ofDecomposition`: the pure Hodge structure generated by a
+  Hodge decomposition, with {forward}`TauCeti.Hodge.HodgeStructureOn.ofDecomposition_piece`
+  recovering the decomposition from it.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isEffective_iff_piece_ne_bot`: a pure Hodge structure of
+  weight $`n` is effective exactly when its nonzero Hodge components $`H^{p,n-p}` have
+  $`0 \le p \le n`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.piece_injective`: a pure Hodge structure is determined by
+  its Hodge components.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`: pure Hodge structures of weight $`n`
+  and Hodge decompositions of weight $`n` are the same thing.
 -/
 
 public section
@@ -101,8 +106,9 @@ theorem F_eq_piece_sup_succ (hs : HodgeStructureOn W ω n) (p : ℤ) :
     _ = hs.piece p ⊔ hs.F (p + 1) := by
       rw [hs.piece_def, inf_comm, sup_comm]
 
-/-- The `p`-th Hodge component is complementary to the sum of the adjacent conjugate and ordinary
-filtration steps. This complement contains every Hodge component of degree different from `p`. -/
+/-- The {lean}`p`-th Hodge component is complementary to the sum of the adjacent conjugate and
+ordinary filtration steps. This complement contains every Hodge component of degree different from
+{lean}`p`. -/
 theorem isCompl_piece_conjF_sup_F (hs : HodgeStructureOn W ω n) (p : ℤ) :
     IsCompl (hs.piece p) (hs.conjF (n + 1 - p) ⊔ hs.F (p + 1)) := by
   have hnext : IsCompl (hs.F (p + 1)) (hs.conjF (n - p)) := by
@@ -115,14 +121,14 @@ theorem isCompl_piece_conjF_sup_F (hs : HodgeStructureOn W ω n) (p : ℤ) :
     exact hs.isCompl_F_conjF p
   simpa only [sup_comm] using hdisjoint.isCompl_sup_right_of_isCompl_sup_left hcomp
 
-/-- Every Hodge component whose degree is smaller than `p` lies in the conjugate filtration step
-complementary to `F p`. -/
+/-- Every Hodge component whose degree is smaller than {lean}`p` lies in the conjugate filtration
+step complementary to $`F(p)`. -/
 theorem piece_le_conjF_of_lt (hs : HodgeStructureOn W ω n) {p q : ℤ} (hqp : q < p) :
     hs.piece q ≤ hs.conjF (n + 1 - p) :=
   (hs.piece_le_conjF q).trans (hs.conjF_antitone (by omega))
 
-/-- Every Hodge component whose degree is larger than `p` lies in the filtration step
-complementary to `conjF (n - p)`. -/
+/-- Every Hodge component whose degree is larger than {lean}`p` lies in the filtration step
+complementary to $`\operatorname{conjF}(n - p)`. -/
 theorem piece_le_F_succ_of_lt (hs : HodgeStructureOn W ω n) {p q : ℤ} (hpq : p < q) :
     hs.piece q ≤ hs.F (p + 1) :=
   (hs.piece_le_F q).trans (hs.F_antitone (by omega))
@@ -137,7 +143,7 @@ theorem piece_iSupIndep (hs : HodgeStructureOn W ω n) : iSupIndep hs.piece := b
   · exact (hs.piece_le_F_succ_of_lt hpq).trans le_sup_right
 
 /-- Every Hodge filtration step is the supremum of the Hodge components in at least that degree:
-`F p = ⨆ q ≥ p, H^{q,n-q}`. -/
+$`F(p) = \bigsqcup_{q \ge p} H^{q,n-q}`. -/
 theorem F_eq_iSup_piece (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.F p = ⨆ q, ⨆ (_ : p ≤ q), hs.piece q := by
   apply le_antisymm
@@ -160,7 +166,7 @@ theorem F_eq_iSup_piece (hs : HodgeStructureOn W ω n) (p : ℤ) :
     exact (hs.piece_le_F q).trans (hs.F_antitone hpq)
 
 /-- Every conjugate Hodge filtration step is the supremum of the Hodge components in at most the
-complementary degree: `conjF p = ⨆ q ≤ n - p, H^{q,n-q}`. -/
+complementary degree: $`\operatorname{conjF}(p) = \bigsqcup_{q \le n - p} H^{q,n-q}`. -/
 theorem conjF_eq_iSup_piece (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.conjF p = ⨆ q, ⨆ (_ : q ≤ n - p), hs.piece q := by
   rw [hs.conjF_def, hs.F_eq_iSup_piece p]
@@ -175,7 +181,7 @@ theorem iSup_piece_eq_top (hs : HodgeStructureOn W ω n) : ⨆ p, hs.piece p = �
   rw [← hp, hs.F_eq_iSup_piece p]
   exact iSup₂_le fun q _ ↦ le_iSup hs.piece q
 
-/-- **The Hodge decomposition.** The Hodge components `H^{p,n-p}` form an internal direct sum of
+/-- *The Hodge decomposition.* The Hodge components $`H^{p,n-p}` form an internal direct sum of
 the ambient complex vector space. -/
 theorem isInternal_piece (hs : HodgeStructureOn W ω n) : DirectSum.IsInternal hs.piece := by
   classical
@@ -214,7 +220,7 @@ theorem addHom_ext_of_piece {F N : Type*} [AddZero N] [FunLike F W N]
 
 /-! ### The Hodge projections -/
 
-/-- The projection of the ambient complex vector space onto the Hodge component `H^{p, n-p}`
+/-- The projection of the ambient complex vector space onto the Hodge component $`H^{p, n-p}`
 along the Hodge decomposition. -/
 noncomputable def proj (hs : HodgeStructureOn W ω n) (p : ℤ) : W →ₗ[ℂ] W :=
   (hs.piece p).subtype ∘ₗ DirectSum.component ℂ ℤ (fun q ↦ hs.piece q) p ∘ₗ
@@ -229,14 +235,14 @@ theorem proj_mem (hs : HodgeStructureOn W ω n) (p : ℤ) (x : W) : hs.proj p x 
   rw [proj_apply]
   exact (hs.decomposition x p).property
 
-/-- The Hodge projection of degree `p` fixes the Hodge component of degree `p`. -/
+/-- The Hodge projection of degree {lean}`p` fixes the Hodge component of degree {lean}`p`. -/
 @[simp]
 theorem proj_apply_of_mem (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W} (hx : x ∈ hs.piece p) :
     hs.proj p x = x := by
   rw [proj_apply, hs.decomposition_apply_of_mem hx]
   simp
 
-/-- The Hodge projection of degree `p` annihilates every other Hodge component. -/
+/-- The Hodge projection of degree {lean}`p` annihilates every other Hodge component. -/
 theorem proj_apply_eq_zero_of_mem_of_ne (hs : HodgeStructureOn W ω n) {p q : ℤ} {x : W}
     (hx : x ∈ hs.piece q) (hqp : q ≠ p) : hs.proj p x = 0 := by
   rw [proj_apply, hs.decomposition_apply_of_mem hx, DirectSum.lof_eq_of,
@@ -257,7 +263,7 @@ theorem sum_proj_eq (hs : HodgeStructureOn W ω n) {S : Finset ℤ} (x : W)
     DFinsupp.sum_of_support_subset hsupport (fun _ _ ↦ rfl)]
   simp only [proj_apply]
 
-/-- **Conjugation exchanges the Hodge projections of degrees `p` and `n - p`.** -/
+/-- *Conjugation exchanges the Hodge projections of degrees {lean}`p` and $`n - p`.* -/
 theorem conj_proj (hs : HodgeStructureOn W ω n) (p : ℤ) (x : W) :
     ω.toEquiv (hs.proj p x) = hs.proj (n - p) (ω.toEquiv x) := by
   refine DirectSum.IsInternal.induction hs.isInternal_piece (motive := fun x ↦
@@ -269,18 +275,18 @@ theorem conj_proj (hs : HodgeStructureOn W ω n) (p : ℤ) (x : W) :
         hs.proj_apply_eq_zero_of_mem_of_ne (hs.conj_mem_piece hy) (by omega)]
   · rw [map_add, map_add, hy, hz, map_add, map_add]
 
-/-- The finite set of degrees `p` whose Hodge component `H^{p,n-p}` is nonzero. It is stable
-under `p ↦ n - p`. -/
+/-- The finite set of degrees $`p` whose Hodge component $`H^{p,n-p}` is nonzero. It is stable
+under $`p \mapsto n - p`. -/
 noncomputable def hodgeSupport (hs : HodgeStructureOn W ω n) : Finset ℤ :=
   hs.finite_setOf_piece_ne_bot.toFinset
 
-/-- A degree lies in `hodgeSupport` exactly when its Hodge component is nonzero. -/
+/-- A degree lies in {name}`hodgeSupport` exactly when its Hodge component is nonzero. -/
 @[simp]
 theorem mem_hodgeSupport (hs : HodgeStructureOn W ω n) {p : ℤ} :
     p ∈ hs.hodgeSupport ↔ hs.piece p ≠ ⊥ :=
   hs.finite_setOf_piece_ne_bot.mem_toFinset
 
-/-- Outside `hodgeSupport` the Hodge projections vanish. -/
+/-- Outside {name}`hodgeSupport` the Hodge projections vanish. -/
 theorem proj_eq_zero_of_notMem_hodgeSupport (hs : HodgeStructureOn W ω n) {p : ℤ}
     (hp : p ∉ hs.hodgeSupport) : hs.proj p = 0 := by
   have hbot : hs.piece p = ⊥ := by simpa using hp
@@ -289,13 +295,13 @@ theorem proj_eq_zero_of_notMem_hodgeSupport (hs : HodgeStructureOn W ω n) {p : 
   rw [hbot, Submodule.mem_bot] at hx
   simp [hx]
 
-/-- `hodgeSupport` is stable under `p ↦ n - p`. -/
+/-- {name}`hodgeSupport` is stable under $`p \mapsto n - p`. -/
 theorem sub_mem_hodgeSupport (hs : HodgeStructureOn W ω n) {p : ℤ} (hp : p ∈ hs.hodgeSupport) :
     n - p ∈ hs.hodgeSupport := by
   rw [mem_hodgeSupport, ← hs.conj_piece, Ne, Submodule.map_eq_bot_iff]
   exact hs.mem_hodgeSupport.mp hp
 
-/-- A vector is the sum of its Hodge projections over `hodgeSupport`. -/
+/-- A vector is the sum of its Hodge projections over {name}`hodgeSupport`. -/
 theorem sum_proj_hodgeSupport (hs : HodgeStructureOn W ω n) (x : W) :
     ∑ p ∈ hs.hodgeSupport, hs.proj p x = x :=
   hs.sum_proj_eq x fun _ hp ↦ by rw [hs.proj_eq_zero_of_notMem_hodgeSupport hp,
@@ -355,7 +361,7 @@ theorem proj_mem_F (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W} (hx : x ∈ 
     hs.proj q x ∈ hs.F p :=
   hs.proj_mem_of_le_iSup_inf (hs.F_le_iSup_inf_piece p) hx q
 
-/-- The Hodge projections of a vector of `F p` vanish in every degree below `p`. -/
+/-- The Hodge projections of a vector of $`F(p)` vanish in every degree below {lean}`p`. -/
 theorem proj_eq_zero_of_mem_F_of_lt (hs : HodgeStructureOn W ω n) {p q : ℤ} {x : W}
     (hx : x ∈ hs.F p) (hqp : q < p) : hs.proj q x = 0 := by
   have hmem : hs.proj q x ∈ hs.piece q ⊓ hs.F p :=
@@ -365,34 +371,34 @@ theorem proj_eq_zero_of_mem_F_of_lt (hs : HodgeStructureOn W ω n) {p q : ℤ} {
 
 /-! ### Scalars on the Hodge components -/
 
-/-- The complex-linear map acting on each Hodge component `H^{p,n-p}` by the scalar `c p`, through
-the Hodge decomposition. -/
+/-- The complex-linear map acting on each Hodge component $`H^{p,n-p}` by the scalar $`c(p)`,
+through the Hodge decomposition. -/
 noncomputable def pieceSMul (hs : HodgeStructureOn W ω n) (c : ℤ → ℂ) : W →ₗ[ℂ] W :=
   hs.isInternal_piece.diagonalAlgHom c
 
-/-- `pieceSMul c` acts on the Hodge component `H^{p,n-p}` by `c p`. -/
+/-- {lean}`hs.pieceSMul c` acts on the Hodge component $`H^{p,n-p}` by {lean}`c p`. -/
 theorem pieceSMul_apply_of_mem (hs : HodgeStructureOn W ω n) (c : ℤ → ℂ) {p : ℤ} {x : W}
     (hx : x ∈ hs.piece p) : hs.pieceSMul c x = c p • x :=
   hs.isInternal_piece.diagonalAlgHom_apply_of_mem c hx
 
-/-- `pieceSMul c` is the only additive map acting on each Hodge component `H^{p,n-p}` by
-`c p`. -/
+/-- {lean}`hs.pieceSMul c` is the only additive map acting on each Hodge component $`H^{p,n-p}` by
+$`c(p)`. -/
 theorem eq_pieceSMul (hs : HodgeStructureOn W ω n) (c : ℤ → ℂ) (f : W →ₗ[ℂ] W)
     (hf : ∀ p, ∀ x ∈ hs.piece p, f x = c p • x) : f = hs.pieceSMul c :=
   hs.addHom_ext_of_piece fun p x hx ↦ by rw [hf p x hx, hs.pieceSMul_apply_of_mem c hx]
 
-/-- `pieceSMul` of the constant scalar `1` is the identity. -/
+/-- {name}`pieceSMul` of the constant scalar $`1` is the identity. -/
 @[simp]
 theorem pieceSMul_one (hs : HodgeStructureOn W ω n) : hs.pieceSMul 1 = 1 :=
   map_one hs.isInternal_piece.diagonalAlgHom
 
-/-- `pieceSMul` turns pointwise products of scalars into composition. -/
+/-- {name}`pieceSMul` turns pointwise products of scalars into composition. -/
 theorem pieceSMul_mul (hs : HodgeStructureOn W ω n) (c d : ℤ → ℂ) :
     hs.pieceSMul (c * d) = hs.pieceSMul c * hs.pieceSMul d :=
   map_mul hs.isInternal_piece.diagonalAlgHom c d
 
-/-- The projection to the Hodge component `H^{q,n-q}` turns `pieceSMul c` into the scalar
-`c q`. -/
+/-- The projection to the Hodge component $`H^{q,n-q}` turns {lean}`hs.pieceSMul c` into the scalar
+{lean}`c q`. -/
 @[simp]
 theorem proj_pieceSMul (hs : HodgeStructureOn W ω n) (c : ℤ → ℂ) (q : ℤ) (x : W) :
     hs.proj q (hs.pieceSMul c x) = c q • hs.proj q x := by
@@ -416,14 +422,16 @@ backwards, generating an opposed filtration from a family of components and iden
 constructions in both directions.
 -/
 
-/-- A **Hodge decomposition** of weight `n` on a complex vector space with conjugation `ω`: a
-family `H` of subspaces that decomposes the space as an internal direct sum, is exchanged by the
-conjugation in complementary bidegrees, and vanishes in all sufficiently small degrees.
+/-- A *Hodge decomposition* of weight {lean}`n` on a complex vector space with conjugation
+{lean}`ω`: a family {lean}`H` of subspaces that decomposes the space as an internal direct sum, is
+exchanged by the conjugation in complementary bidegrees, and vanishes in all sufficiently small
+degrees.
 
 This is the data on the other side of Deligne's equivalence. The Hodge components of a pure Hodge
-structure form such a family, by `TauCeti.Hodge.HodgeStructureOn.isHodgeDecomposition_piece`, and
-every such family arises this way from exactly one Hodge structure, by
-`TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`. -/
+structure form such a family, by
+{forward}`TauCeti.Hodge.HodgeStructureOn.isHodgeDecomposition_piece`, and every such family arises
+this way from exactly one Hodge structure, by
+{forward}`TauCeti.Hodge.HodgeStructureOn.decompositionEquiv`. -/
 structure IsHodgeDecomposition {W : Type u} [AddCommGroup W] [Module ℂ W]
     (ω : Conjugation W) (n : ℤ) (H : ℤ → Submodule ℂ W) : Prop where
   /-- The components form an internal direct sum of the ambient complex vector space. -/
@@ -432,7 +440,7 @@ structure IsHodgeDecomposition {W : Type u} [AddCommGroup W] [Module ℂ W]
   map_conj : ∀ p, (H p).map ω.toEquiv.toLinearMap = H (n - p)
   /-- The decomposition is bounded below: its components vanish in all sufficiently small degrees.
   Boundedness above is then automatic, by
-  `TauCeti.Hodge.IsHodgeDecomposition.exists_forall_gt_eq_bot`. -/
+  {forward}`TauCeti.Hodge.IsHodgeDecomposition.exists_forall_gt_eq_bot`. -/
   exists_forall_lt_eq_bot : ∃ a, ∀ p < a, H p = ⊥
 
 namespace IsHodgeDecomposition
@@ -475,7 +483,7 @@ theorem finite_setOf_ne_bot (h : IsHodgeDecomposition ω n H) : {p | H p ≠ ⊥
     exact hp (hb p (by omega))
 
 /-- Beyond a degree below which all components of a Hodge decomposition vanish, the tail sum
-`⨆_{q ≥ a} H^q` is already the whole space. -/
+$`\bigsqcup_{q \ge a} H^q` is already the whole space. -/
 theorem iSup_ge_eq_top (h : IsHodgeDecomposition ω n H) {a : ℤ} (ha : ∀ p < a, H p = ⊥) :
     ⨆ q, ⨆ (_ : a ≤ q), H q = ⊤ := by
   refine top_unique ?_
@@ -486,8 +494,8 @@ theorem iSup_ge_eq_top (h : IsHodgeDecomposition ω n H) {a : ℤ} (ha : ∀ p <
   · rw [ha q hq]
     exact bot_le
 
-/-- Conjugation carries the tail sum `⨆_{q ≥ p} H^q` of a Hodge decomposition onto the head sum
-`⨆_{q < n + 1 - p} H^q`. -/
+/-- Conjugation carries the tail sum $`\bigsqcup_{q \ge p} H^q` of a Hodge decomposition onto the
+head sum $`\bigsqcup_{q < n + 1 - p} H^q`. -/
 theorem map_iSup_ge (h : IsHodgeDecomposition ω n H) (p : ℤ) :
     (⨆ q, ⨆ (_ : p ≤ q), H q).map ω.toEquiv.toLinearMap =
       ⨆ q, ⨆ (_ : q < n + 1 - p), H q := by
@@ -495,8 +503,8 @@ theorem map_iSup_ge (h : IsHodgeDecomposition ω n H) (p : ℤ) :
   refine le_antisymm (iSup₂_le fun q _ ↦ le_iSup₂_of_le (n - q) (by omega) le_rfl)
     (iSup₂_le fun q _ ↦ le_iSup₂_of_le (n - q) (by omega) (le_of_eq (by rw [sub_sub_cancel])))
 
-/-- The tail sum `⨆_{q ≥ p} H^q` and the head sum `⨆_{q < p} H^q` of a Hodge decomposition are
-disjoint, because the components are independent. -/
+/-- The tail sum $`\bigsqcup_{q \ge p} H^q` and the head sum $`\bigsqcup_{q < p} H^q` of a Hodge
+decomposition are disjoint, because the components are independent. -/
 theorem disjoint_iSup_ge_iSup_lt (h : IsHodgeDecomposition ω n H) (p : ℤ) :
     Disjoint (⨆ q, ⨆ (_ : p ≤ q), H q) (⨆ q, ⨆ (_ : q < p), H q) := by
   have hdisjoint : Disjoint {q : ℤ | p ≤ q} {q : ℤ | q < p} := by
@@ -507,8 +515,9 @@ theorem disjoint_iSup_ge_iSup_lt (h : IsHodgeDecomposition ω n H) (p : ℤ) :
   have key := h.iSupIndep.disjoint_biSup_biSup hdisjoint
   simpa only [Set.mem_ofPred_eq] using key
 
-/-- The tail sum `⨆_{q ≥ p} H^q` and the head sum `⨆_{q < p} H^q` of a Hodge decomposition are
-complementary: this is the opposedness of the filtration the decomposition generates. -/
+/-- The tail sum $`\bigsqcup_{q \ge p} H^q` and the head sum $`\bigsqcup_{q < p} H^q` of a Hodge
+decomposition are complementary: this is the opposedness of the filtration the decomposition
+generates. -/
 theorem isCompl_iSup_ge_iSup_lt (h : IsHodgeDecomposition ω n H) (p : ℤ) :
     IsCompl (⨆ q, ⨆ (_ : p ≤ q), H q) (⨆ q, ⨆ (_ : q < p), H q) := by
   simpa only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] using
@@ -521,11 +530,11 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ} {H : ℤ → Submodule ℂ W}
 
-/-- The pure Hodge structure of weight `n` generated by a Hodge decomposition: its filtration step
-`F^p` is the sum `⨆_{q ≥ p} H^q` of the components of degree at least `p`.
+/-- The pure Hodge structure of weight {lean}`n` generated by a Hodge decomposition: its filtration
+step $`F^p` is the sum $`\bigsqcup_{q \ge p} H^q` of the components of degree at least $`p`.
 
-This is the converse half of Deligne's equivalence between `n`-opposed filtrations and
-`(p,q)`-decompositions, `TauCeti.Hodge.HodgeStructureOn.isInternal_piece` being the forward
+This is the converse half of Deligne's equivalence between {lean}`n`-opposed filtrations and
+$`(p,q)`-decompositions, {name}`TauCeti.Hodge.HodgeStructureOn.isInternal_piece` being the forward
 half. -/
 noncomputable def ofDecomposition (h : IsHodgeDecomposition ω n H) : HodgeStructureOn W ω n where
   F p := ⨆ q, ⨆ (_ : p ≤ q), H q
@@ -552,7 +561,7 @@ theorem ofDecomposition_conjF (h : IsHodgeDecomposition ω n H) (p : ℤ) :
     (ofDecomposition h).conjF p = ⨆ q, ⨆ (_ : q < n + 1 - p), H q := by
   rw [conjF_def, ofDecomposition_F, h.map_iSup_ge]
 
-/-- **The components are recovered.** The Hodge components of the Hodge structure generated by a
+/-- *The components are recovered.* The Hodge components of the Hodge structure generated by a
 Hodge decomposition are the members of that decomposition. -/
 @[simp]
 theorem ofDecomposition_piece (h : IsHodgeDecomposition ω n H) (p : ℤ) :
@@ -580,8 +589,8 @@ theorem ofDecomposition_isEffective_iff (h : IsHodgeDecomposition ω n H) :
   · rw [isEffective_iff, ofDecomposition_F]
     exact h.iSup_ge_eq_top hb
 
-/-- **The decomposition of a pure Hodge structure.** The Hodge components of a pure Hodge
-structure of weight `n` form a Hodge decomposition of weight `n`. -/
+/-- *The decomposition of a pure Hodge structure.* The Hodge components of a pure Hodge
+structure of weight {lean}`n` form a Hodge decomposition of weight {lean}`n`. -/
 theorem isHodgeDecomposition_piece (hs : HodgeStructureOn W ω n) :
     IsHodgeDecomposition ω n hs.piece where
   isInternal := hs.isInternal_piece
@@ -590,7 +599,7 @@ theorem isHodgeDecomposition_piece (hs : HodgeStructureOn W ω n) :
     obtain ⟨a, ha⟩ := hs.F_top
     exact ⟨a, fun p hp ↦ hs.piece_eq_bot_of_F_eq_top ha hp⟩
 
-/-- **The filtration is recovered.** Regenerating a pure Hodge structure from its own Hodge
+/-- *The filtration is recovered.* Regenerating a pure Hodge structure from its own Hodge
 components returns it unchanged. -/
 @[simp]
 theorem ofDecomposition_isHodgeDecomposition_piece (hs : HodgeStructureOn W ω n) :
@@ -605,9 +614,9 @@ theorem isEffective_iff_piece_eq_bot (hs : HodgeStructureOn W ω n) :
   conv_lhs => rw [← hs.ofDecomposition_isHodgeDecomposition_piece]
   exact ofDecomposition_isEffective_iff hs.isHodgeDecomposition_piece
 
-/-- **Effectivity is a support condition on the Hodge components.** A pure Hodge structure of
-weight `n` is effective exactly when each of its nonzero Hodge components `H^{p,n-p}` has
-`0 ≤ p ≤ n`. -/
+/-- *Effectivity is a support condition on the Hodge components.* A pure Hodge structure of
+weight {lean}`n` is effective exactly when each of its nonzero Hodge components $`H^{p,n-p}` has
+$`0 \le p \le n`. -/
 theorem isEffective_iff_piece_ne_bot (hs : HodgeStructureOn W ω n) :
     hs.IsEffective ↔ ∀ p, hs.piece p ≠ ⊥ → p ∈ Set.Icc 0 n := by
   refine ⟨fun h p hp ↦ ⟨not_lt.1 fun hp0 ↦ hp (h.piece_eq_bot_of_neg hp0),
@@ -623,10 +632,10 @@ theorem piece_injective :
   refine HodgeStructureOn.ext (funext fun p ↦ ?_)
   rw [hs.F_eq_iSup_piece p, hs'.F_eq_iSup_piece p, hpiece]
 
-/-- **Deligne's equivalence.** A pure Hodge structure of weight `n` on a complex vector space with
-conjugation is the same thing as a Hodge decomposition of weight `n`: the filtration is generated
-by the components as `F^p = ⨆_{q ≥ p} H^q`, and the components are cut out of the filtration as
-`H^p = F^p ⊓ conj F^{n-p}`. -/
+/-- *Deligne's equivalence.* A pure Hodge structure of weight {lean}`n` on a complex vector space
+with conjugation is the same thing as a Hodge decomposition of weight {lean}`n`: the filtration is
+generated by the components as $`F^p = \bigsqcup_{q \ge p} H^q`, and the components are cut out of
+the filtration as $`H^p = F^p \sqcap \operatorname{conj}(F)^{n-p}`. -/
 noncomputable def decompositionEquiv (ω : Conjugation W) (n : ℤ) :
     HodgeStructureOn W ω n ≃ {H : ℤ → Submodule ℂ W // IsHodgeDecomposition ω n H} where
   toFun hs := ⟨hs.piece, hs.isHodgeDecomposition_piece⟩

@@ -16,72 +16,80 @@ import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.Distribution.Annihilator
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of the kernel of a one-form
 
-Let `α` be a smooth real one-form on a manifold modelled on a finite-dimensional space `E`, and let
-`ξ = ker α` be its kernel distribution (`TauCeti.SmoothForm.kerDistribution`). Near a point where
-`α` does not vanish, `ξ` is a smooth hyperplane field: if `X₁, …, X_m` is a local frame of the
-tangent bundle and `α(X_j) ≠ 0`, the vector fields `X_i - (α(X_i) / α(X_j)) X_j`, `i ≠ j`, form
-a local frame of `ξ` (`TauCeti.SmoothForm.exists_isDistributionFrameOn_kerDistribution`). In
-particular the kernel of a nowhere vanishing one-form, for example of a contact form, is a smooth
-distribution of rank `dim E - 1` (`TauCeti.SmoothForm.isContMDiffDistribution_kerDistribution`).
+Let $`\alpha` be a smooth real one-form on a manifold modelled on a finite-dimensional space $`E`,
+and let $`\xi = \ker \alpha` be its kernel distribution
+({name}`TauCeti.SmoothForm.kerDistribution`). Near a point where $`\alpha` does not vanish, $`\xi`
+is a smooth hyperplane field: if $`X_1, \ldots, X_m` is a local frame of the tangent bundle and
+$`\alpha(X_j) \ne 0`, the vector fields $`X_i - (\alpha(X_i) / \alpha(X_j)) X_j`, $`i \ne j`, form a
+local frame of $`\xi` ({forward}`TauCeti.SmoothForm.exists_isDistributionFrameOn_kerDistribution`).
+In particular the kernel of a nowhere vanishing one-form, for example of a contact form, is a smooth
+distribution of rank $`\dim E - 1`
+({forward}`TauCeti.SmoothForm.isContMDiffDistribution_kerDistribution`).
 
-The covector `α_x` vanishes on `ξ_x`, so it descends to a linear map `T_x M ⧸ ξ_x → ℝ`, an
-isomorphism when `α_x ≠ 0`. This map carries the Levi form `L_ξ (u, v) = -[U, V] mod ξ` of `ξ`
-(`TauCeti.distributionLeviForm`) to the restriction of `dα_x` to `ξ_x`
-(`TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`). This is Cartan's formula
-`dα(U, V) = U(α V) - V(α U) - α([U, V])` for vector fields `U` and `V` tangent to `ξ`, and it is
-the reason for the sign in the definition of the Levi form.
+The covector $`\alpha_x` vanishes on $`\xi_x`, so it descends to a linear map
+$`T_x M / \xi_x \to \mathbb{R}`, an isomorphism when $`\alpha_x \ne 0`. This map carries the Levi
+form $`L_{\xi}(u, v) = -[U, V] \bmod \xi` of $`\xi` ({name}`TauCeti.distributionLeviForm`) to the
+restriction of $`d\alpha_x` to $`\xi_x`
+({forward}`TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`). This is Cartan's formula
+$`d\alpha(U, V) = U(\alpha(V)) - V(\alpha(U)) - \alpha([U, V])` for vector fields $`U` and $`V`
+tangent to $`\xi`, and it is the reason for the sign in the definition of the Levi form.
 
-Consequently a one-form is contact exactly when it vanishes nowhere and the Levi form of its
-kernel is nondegenerate, in the sense that `u ↦ L_ξ (u, ·)` is an isomorphism
-`ξ_x ≃ Hom(ξ_x, T_x M ⧸ ξ_x)` at every point
-(`TauCeti.SmoothForm.isContactForm_iff_forall_bijective_distributionLeviForm`). Unlike the
-condition on `dα`, the Levi form only depends on the hyperplane field `ξ`, so this expresses the
-contact condition intrinsically in terms of the contact distribution and its line
-`T M ⧸ ξ`, without a choice of defining form.
+Consequently a one-form is contact exactly when it vanishes nowhere and the Levi form of its kernel
+is nondegenerate, in the sense that $`u \mapsto L_{\xi} (u, \cdot)` is an isomorphism
+$`\xi_x \simeq \operatorname{Hom}(\xi_x, T_x M / \xi_x)` at every point
+({forward}`TauCeti.SmoothForm.isContactForm_iff_forall_bijective_distributionLeviForm`). Unlike the
+condition on $`d\alpha`, the Levi form only depends on the hyperplane field $`\xi`, so this
+expresses the contact condition intrinsically in terms of the contact distribution and its line
+$`T M / \xi`, without a choice of defining form.
 
-The comparison is local. For any distribution `D` with a `C¹` local frame near `x` and any rough
-one-form `α`, differentiable at `x`, vanishing on `D` near `x`, the value of `α_x` on the Levi form
-of `D` is `dα_x` (`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`). If `D`
-is exactly the kernel of `α` near `x`, then `α` is a contact form at `x` exactly when `α_x ≠ 0` and
-the Levi form of `D` is nondegenerate at `x`
-(`TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`). This applies to local
-defining forms of a hyperplane field, which need not extend to global one-forms.
+The comparison is local. For any distribution $`D` with a $`C^1` local frame near $`x` and any rough
+one-form $`\alpha`, differentiable at $`x`, vanishing on $`D` near $`x`, the value of $`\alpha_x` on
+the Levi form of $`D` is $`d\alpha_x`
+({forward}`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`). If $`D` is exactly
+the kernel of $`\alpha` near $`x`, then $`\alpha` is a contact form at $`x` exactly when
+$`\alpha_x \ne 0` and the Levi form of $`D` is nondegenerate at $`x`
+({forward}`TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`). This applies to
+local defining forms of a hyperplane field, which need not extend to global one-forms.
 
-Consequently the Levi form of a `C¹` hyperplane field vanishes on the tangent images of every `C²`
-map horizontal for it (`TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`). The proof pulls
-back a local defining form `α` of the hyperplane field near `f y`: since `f^* α` vanishes near
-`y`, so does `f^* dα = d(f^* α)`, and `α` carries the Levi form to `dα`.
+Consequently the Levi form of a $`C^1` hyperplane field vanishes on the tangent images of every
+$`C^2` map horizontal for it ({forward}`TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`). The
+proof pulls back a local defining form $`\alpha` of the hyperplane field near $`f(y)`: since
+$`f^* \alpha` vanishes near $`y`, so does $`f^* d\alpha = d(f^* \alpha)`, and $`\alpha` carries the
+Levi form to $`d\alpha`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_isDistributionFrameOn_kerDistribution`: near a point where `α` does
-  not vanish, `ker α` has a `C^n` local frame of `dim E - 1` vector fields.
-* `TauCeti.SmoothForm.isContMDiffDistribution_kerDistribution`: the kernel of a nowhere vanishing
-  one-form is a `C^n` distribution of rank `dim E - 1`.
-* `TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`: `α` carries the Levi form of
-  `ker α` to `dα`.
-* `TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm` and
-  `TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`: the same statements for
-  a local defining form of a distribution.
-* `TauCeti.SmoothForm.isContactFormAt_iff_bijective_distributionLeviForm` and
-  `TauCeti.SmoothForm.isContactForm_iff_forall_bijective_distributionLeviForm`: the contact
+* {forward}`TauCeti.SmoothForm.exists_isDistributionFrameOn_kerDistribution`: near a point where
+  $`\alpha` does not vanish, $`\ker \alpha` has a $`C^n` local frame of $`\dim E - 1` vector fields.
+* {forward}`TauCeti.SmoothForm.isContMDiffDistribution_kerDistribution`: the kernel of a nowhere
+  vanishing one-form is a $`C^n` distribution of rank $`\dim E - 1`.
+* {forward}`TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`: $`\alpha` carries the
+  Levi form of $`\ker \alpha` to $`d\alpha`.
+* {forward}`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm` and
+  {forward}`TauCeti.RoughForm.isContactFormAt_iff_bijective_distributionLeviForm`: the same
+  statements for a local defining form of a distribution.
+* {forward}`TauCeti.SmoothForm.isContactFormAt_iff_bijective_distributionLeviForm` and
+  {forward}`TauCeti.SmoothForm.isContactForm_iff_forall_bijective_distributionLeviForm`: the contact
   condition is Levi nondegeneracy of the kernel.
-* `TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`: the Levi form vanishes on the tangent
-  images of a horizontal map.
-* `TauCeti.distributionLeviForm_eq_iff_mextDeriv_eq`: read through local defining forms `α` and
-  `β`, a linear map relates the Levi forms of two distributions exactly when it relates `dα` and
-  `dβ`.
+* {forward}`TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`: the Levi form vanishes on the
+  tangent images of a horizontal map.
+* {forward}`TauCeti.distributionLeviForm_eq_iff_mextDeriv_eq`: read through local defining forms
+  $`\alpha` and $`\beta`, a linear map relates the Levi forms of two distributions exactly when it
+  relates $`d\alpha` and $`d\beta`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.1 (contact structures as maximally non-integrable hyperplane fields).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19
-  (local frames of distributions) and Proposition 14.29 (the invariant formula for `dα`).
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19
+  (local frames of distributions) and Proposition 14.29 (the invariant formula for $`d\alpha`).
 -/
 
 public section
@@ -100,11 +108,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [IsManifold I 2 M] {α : RoughForm I M ℝ 1} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
   {x : M} {ι : Type*} [Finite ι] {X : ι → Π y : M, TangentSpace I y} {U : Set M}
 
-/-- **A one-form carries the Levi form of a distribution in its kernel to its exterior
-derivative.** Let `D` have a `C¹` local frame on a neighbourhood of `x`, and let the one-form `α`
-be differentiable at `x` and vanish on `D` near `x`. If `w` represents the Levi form
-`L_D (u, v) = -[U, V] mod D` at `x`, then `α_x (w) = dα_x (u, v)`. Only the germ of `α` at `x`
-matters, so `α` may be a local defining form of `D`. -/
+/-- *A one-form carries the Levi form of a distribution in its kernel to its exterior derivative.*
+Let {lean}`D` have a $`C^1` local frame on a neighbourhood of {lean}`x`, and let the one-form
+{lean}`α` be differentiable at {lean}`x` and vanish on {lean}`D` near {lean}`x`. If {lean}`w`
+represents the Levi form $`L_D(u, v) = -[U, V] \bmod D` at {lean}`x`, then
+$`\alpha_x(w) = d\alpha_x(u, v)`. Only the germ of {lean}`α` at {lean}`x` matters, so {lean}`α` may
+be a local defining form of {lean}`D`. -/
 theorem apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm (hX : IsDistributionFrameOn I 1 D X U)
     (hU : U ∈ 𝓝 x)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -136,11 +145,12 @@ theorem apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm (hX : IsDistributionFr
   simp only [ContinuousAlternatingMap.coe_toAlternatingMap] at hadd
   linarith [hadd, h0, hC]
 
-/-- **The contact condition at a point is Levi nondegeneracy of any distribution the form locally
-defines.** Let `D` have a `C¹` local frame on a neighbourhood of `x`, and let the one-form `α` be
-differentiable at `x` with kernel `D` near `x`. Then `α` is a contact form at `x` exactly when
-`α_x ≠ 0` and the Levi form of `D` is nondegenerate at `x`: the map `u ↦ L_D (u, ·)` is an
-isomorphism from `D x` onto `Hom(D x, T_x M ⧸ D x)`. -/
+/-- *The contact condition at a point is Levi nondegeneracy of any distribution the form locally
+defines.* Let {lean}`D` have a $`C^1` local frame on a neighbourhood of {lean}`x`, and let the
+one-form {lean}`α` be differentiable at {lean}`x` with kernel {lean}`D` near {lean}`x`. Then
+{lean}`α` is a contact form at {lean}`x` exactly when $`\alpha_x \ne 0` and the Levi form of
+{lean}`D` is nondegenerate at {lean}`x`: the map $`u \mapsto L_D (u, \cdot)` is an isomorphism from
+{lean}`D x` onto $`\operatorname{Hom}(D x, T_x M / D x)`. -/
 theorem isContactFormAt_iff_bijective_distributionLeviForm
     (hX : IsDistributionFrameOn I 1 D X U) (hU : U ∈ 𝓝 x)
     (hα : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -180,8 +190,8 @@ theorem isContactFormAt_iff_bijective_distributionLeviForm
     Bijective.injective⟩
 
 omit [CompleteSpace E] [IsManifold I 2 M] in
-/-- If `α` has kernel `D` at `x`, two tangent vectors at `x` have the same class modulo `D x`
-exactly when `α_x` takes the same value on them. -/
+/-- If {lean}`α` has kernel {lean}`D` at {lean}`x`, two tangent vectors at {lean}`x` have the same
+class modulo {lean}`D x` exactly when $`\alpha_x` takes the same value on them. -/
 theorem mkQ_eq_mkQ_iff_of_ker_eq (h : α.ker x = D x) {a b : TangentSpace I x} :
     (D x).mkQ a = (D x).mkQ b ↔ α x ![a] = α x ![b] := by
   rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq, ← h, mem_ker,
@@ -195,9 +205,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {α : SmoothForm I M ℝ 1} {x : M}
 
-/-- **The kernel of a one-form is a smooth hyperplane field near a point where the form does not
-vanish.** If `α_x ≠ 0`, then on an open neighbourhood of `x` the distribution `ker α` has a `C^n`
-local frame of `dim E - 1` vector fields. -/
+/-- *The kernel of a one-form is a smooth hyperplane field near a point where the form does not
+vanish.* If $`\alpha_x \ne 0`, then on an open neighbourhood of {lean}`x` the distribution
+$`\ker \alpha` has a $`C^n` local frame of $`\dim E - 1` vector fields. -/
 theorem exists_isDistributionFrameOn_kerDistribution [FiniteDimensional ℝ E] {n : ℕ∞ω}
     [ENat.LEInfty n] [IsManifold I (n + 1) M] (hx : α.val x ≠ 0) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ X : Fin (finrank ℝ E - 1) → Π y : M, TangentSpace I y,
@@ -253,24 +263,25 @@ theorem exists_isDistributionFrameOn_kerDistribution [FiniteDimensional ℝ E] {
     -- `Y i y` is by definition `F i y - (a i y / a j y) • F j y`.
     rfl
 
-/-- **The kernel of a nowhere vanishing one-form is a smooth hyperplane field**: a `C^n`
-distribution of rank `dim E - 1`. -/
+/-- *The kernel of a nowhere vanishing one-form is a smooth hyperplane field*: a $`C^n`
+distribution of rank $`\dim E - 1`. -/
 theorem isContMDiffDistribution_kerDistribution [FiniteDimensional ℝ E] {n : ℕ∞ω}
     [ENat.LEInfty n] [IsManifold I (n + 1) M] (hα : ∀ x, α.val x ≠ 0) :
     IsContMDiffDistribution I n (finrank ℝ E - 1) α.kerDistribution :=
   isContMDiffDistribution_iff.2 fun x ↦ exists_isDistributionFrameOn_kerDistribution (hα x)
 
-/-- The contact distribution `ker α` of a contact form is a `C^n` distribution of rank
-`dim E - 1`. -/
+/-- The contact distribution $`\ker \alpha` of a contact form is a $`C^n` distribution of rank
+$`\dim E - 1`. -/
 theorem IsContactForm.isContMDiffDistribution_kerDistribution [FiniteDimensional ℝ E]
     {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I (n + 1) M] (hα : α.IsContactForm) :
     IsContMDiffDistribution I n (finrank ℝ E - 1) α.kerDistribution :=
   SmoothForm.isContMDiffDistribution_kerDistribution fun x ↦
     (isContactForm_iff_forall_isContactFormAt.1 hα x).ne_zero
 
-/-- **A one-form carries the Levi form of its kernel to its exterior derivative.** If `α_x ≠ 0`,
-the linear map `T_x M ⧸ ker α_x → ℝ` induced by `α_x` sends the Levi form
-`L(u, v) = -[U, V] mod ker α` of the distribution `ker α` to `dα_x (u, v)`. -/
+/-- *A one-form carries the Levi form of its kernel to its exterior derivative.* If
+$`\alpha_x \ne 0`, the linear map $`T_x M / \ker \alpha_x \to \mathbb{R}` induced by $`\alpha_x`
+sends the Levi form $`L(u, v) = -[U, V] \bmod \ker \alpha` of the distribution $`\ker \alpha` to
+$`d\alpha_x(u, v)`. -/
 theorem liftQ_distributionLeviForm_kerDistribution [FiniteDimensional ℝ E] (hx : α.val x ≠ 0)
     (u v : α.kerDistribution x) :
     (α.kerDistribution x).liftQ (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
@@ -285,9 +296,10 @@ theorem liftQ_distributionLeviForm_kerDistribution [FiniteDimensional ℝ E] (hx
     (α.mdifferentiableAt x)
     (Eventually.of_forall fun _ _ hv ↦ RoughForm.mem_ker.2 (mem_kerDistribution.1 hv)) hw
 
-/-- **The contact condition at a point is Levi nondegeneracy.** A smooth one-form `α` is a contact
-form at `x` exactly when `α_x ≠ 0` and the Levi form of `ξ = ker α` is nondegenerate at `x`: the
-map `u ↦ L_ξ (u, ·)` is an isomorphism from `ξ_x` onto `Hom(ξ_x, T_x M ⧸ ξ_x)`. -/
+/-- *The contact condition at a point is Levi nondegeneracy.* A smooth one-form {lean}`α` is a
+contact form at {lean}`x` exactly when $`\alpha_x \ne 0` and the Levi form of $`\xi = \ker \alpha`
+is nondegenerate at {lean}`x`: the map $`u \mapsto L_{\xi} (u, \cdot)` is an isomorphism from
+$`\xi_x` onto $`\operatorname{Hom}(\xi_x, T_x M / \xi_x)`. -/
 theorem isContactFormAt_iff_bijective_distributionLeviForm [FiniteDimensional ℝ E] :
     IsContactFormAt α.val x ↔
       α.val x ≠ 0 ∧ Bijective (distributionLeviForm α.kerDistribution x) := by
@@ -298,9 +310,10 @@ theorem isContactFormAt_iff_bijective_distributionLeviForm [FiniteDimensional �
   exact RoughForm.isContactFormAt_iff_bijective_distributionLeviForm hX (hU.mem_nhds hxU)
     (α.mdifferentiableAt x) (Eventually.of_forall fun _ ↦ by ext; simp)
 
-/-- **A one-form is contact exactly when the Levi form of its kernel is nondegenerate.** A smooth
-one-form `α` is a contact form exactly when it vanishes nowhere and, at every point `x`, the Levi
-form of `ξ = ker α` induces an isomorphism `ξ_x ≃ Hom(ξ_x, T_x M ⧸ ξ_x)`. -/
+/-- *A one-form is contact exactly when the Levi form of its kernel is nondegenerate.* A smooth
+one-form {lean}`α` is a contact form exactly when it vanishes nowhere and, at every point $`x`, the
+Levi form of $`\xi = \ker \alpha` induces an isomorphism
+$`\xi_x \simeq \operatorname{Hom}(\xi_x, T_x M / \xi_x)`. -/
 theorem isContactForm_iff_forall_bijective_distributionLeviForm [FiniteDimensional ℝ E] :
     α.IsContactForm ↔
       ∀ x, α.val x ≠ 0 ∧ Bijective (distributionLeviForm α.kerDistribution x) := by
@@ -320,9 +333,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {f : N → M} {n : ℕ∞ω} {k : ℕ}
 
-/-- **The Levi form vanishes on horizontal tangent images.** Let `D` be a `C^n` hyperplane field,
-with `1 ≤ n`, and let `f` be horizontal for `D` and of class `C²` at `y`. Then the Levi form
-`L_D (u, v) = -[U, V] mod D` vanishes on any two vectors of the tangent image `df_y(T_y N)`. -/
+/-- *The Levi form vanishes on horizontal tangent images.* Let {lean}`D` be a $`C^n` hyperplane
+field, with $`1 \le n`, and let {lean}`f` be horizontal for {lean}`D` and of class $`C^2` at
+{lean}`y`. Then the Levi form $`L_D(u, v) = -[U, V] \bmod D` vanishes on any two vectors of the
+tangent image $`df_y(T_y N)`. -/
 theorem IsHorizontalMap.distributionLeviForm_eq_zero [IsManifold I (n + 1) M]
     (hD : IsContMDiffDistribution I n k D) (hk : k + 1 = finrank ℝ E) (hn : 1 ≤ n)
     (hf : IsHorizontalMap J D f) {y : N} (hfy : ContMDiffAt J I 2 f y) (v w : TangentSpace J y) :
@@ -377,10 +391,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {D' : Π y : N, Submodule ℝ (TangentSpace K y)}
   {x : M} {y : N} {α : SmoothForm I M ℝ 1} {β : SmoothForm K N ℝ 1}
 
-/-- **Levi forms read through local defining forms.** Let `α` and `β` define the `C¹` distributions
-`D` and `D'` near `x` and `y`, and let the linear map `C` induce the map `c` of quotients, so that
-`β ∘ C = k α`. For `u, v ∈ D x` and `a, b ∈ D' y`, the identity of Levi forms
-`L_D'(a, b) = c (L_D(u, v))` holds exactly when `dβ(a, b) = k dα(u, v)`. -/
+/-- *Levi forms read through local defining forms.* Let {lean}`α` and {lean}`β` define the $`C^1`
+distributions {lean}`D` and {lean}`D'` near {lean}`x` and {lean}`y`, and let the linear map
+{lean}`C` induce the map {lean}`c` of quotients, so that $`\beta \circ C = k \alpha`. For
+$`u, v \in D x` and $`a, b \in D' y`, the identity of Levi forms $`L_D'(a, b) = c (L_D(u, v))` holds
+exactly when $`d\beta(a, b) = k \, d\alpha(u, v)`. -/
 theorem distributionLeviForm_eq_iff_mextDeriv_eq {k₁ k₂ : ℕ}
     (hD : IsContMDiffDistribution I 1 k₁ D) (hD' : IsContMDiffDistribution K 1 k₂ D')
     (hαD : ∀ᶠ z in 𝓝 x, RoughForm.ker α.val z = D z)

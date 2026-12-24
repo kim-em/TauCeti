@@ -8,37 +8,40 @@ module
 public import TauCeti.Geometry.Diffeomorphism.InverseJet
 public import TauCeti.Geometry.Diffeomorphism.Composition
 public import TauCeti.Analysis.Calculus.ContDiff.TaylorInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of inversion in the weak Whitney topology
 
 For compact manifolds with a locally compact source model space, the inverse of a
 diffeomorphism depends continuously on the diffeomorphism in the weak Whitney topology
-(`Diffeomorph.continuous_symm`). Together with continuity of composition, this makes the
-self-diffeomorphisms a topological group (`Diffeomorph.isTopologicalGroup`). The result
+({forward}`Diffeomorph.continuous_symm`). Together with continuity of composition, this makes the
+self-diffeomorphisms a topological group ({forward}`Diffeomorph.isTopologicalGroup`). The result
 includes manifolds with boundary and corners and arbitrary differentiability order, including
 smooth maps.
 
-The underlying statement concerns families and needs no compactness of the manifolds: if a
-family of diffeomorphisms `e p` depends continuously on a parameter `p` in the weak Whitney
-topology and its inverse evaluation `(p, y) ↦ (e p)⁻¹ y` is jointly continuous, then the
-inverses `(e p)⁻¹` depend continuously on `p` (`Diffeomorph.continuous_toContMDiffMap_symm`).
+The underlying statement concerns families and needs no compactness of the manifolds: if a family of
+diffeomorphisms $`e(p)` depends continuously on a parameter $`p` in the weak Whitney topology and
+its inverse evaluation $`(p, y) \mapsto (e p)^{-1} y` is jointly continuous, then the inverses
+$`(e p)^{-1}` depend continuously on $`p` ({forward}`Diffeomorph.continuous_toContMDiffMap_symm`).
 For compact sources, inverse evaluation is continuous by a closed-graph argument
-(`TauCeti.continuous_diffeomorph_symm_eval`).
+({name}`TauCeti.continuous_diffeomorph_symm_eval`).
 
 Higher inverse derivatives are recovered recursively from the Faà di Bruno formula for
-`f.symm ∘ f = id`. The singleton-partition term is invertible; every remaining term uses a
-strictly lower derivative of the inverse. Compactness of the chart tests then turns joint
-continuity of inverse jets into openness of the defining chart tests.
+$`f^{-1} \circ f = \operatorname{id}`. The singleton-partition term is invertible; every remaining
+term uses a strictly lower derivative of the inverse. Compactness of the chart tests then turns
+joint continuity of inverse jets into openness of the defining chart tests.
 
 ## Main results
 
-* `Diffeomorph.continuous_toContMDiffMap_symm`: inversion is continuous along families with
+* {forward}`Diffeomorph.continuous_toContMDiffMap_symm`: inversion is continuous along families with
   continuous inverse evaluation.
-* `Diffeomorph.continuous_symm`, `Diffeomorph.isTopologicalGroup`: inversion is continuous, and
-  the self-diffeomorphisms form a topological group, for compact manifolds.
+* {forward}`Diffeomorph.continuous_symm`, {forward}`Diffeomorph.isTopologicalGroup`: inversion is
+  continuous, and the self-diffeomorphisms form a topological group, for compact manifolds.
 
-The topology convention follows M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+The topology convention follows M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -232,11 +235,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable [LocallyCompactSpace E] [IsManifold I n M] [IsManifold J n N]
 
-/-- **Continuity of inversion along families.** Let `e p` be a family of diffeomorphisms over a
-topological space `P`, depending continuously on `p` in the weak Whitney topology, whose inverse
-evaluation `(p, y) ↦ (e p)⁻¹ y` is jointly continuous. Then the inverse diffeomorphisms depend
-continuously on `p` in the weak Whitney topology, at every differentiability order and for
-manifolds with boundary and corners. Neither manifold need be compact. -/
+/-- *Continuity of inversion along families.* Let $`e(p)` be a family of diffeomorphisms over a
+topological space {lean}`P`, depending continuously on $`p` in the weak Whitney topology, whose
+inverse evaluation $`(p, y) \mapsto (e p)^{-1} y` is jointly continuous. Then the inverse
+diffeomorphisms depend continuously on $`p` in the weak Whitney topology, at every differentiability
+order and for manifolds with boundary and corners. Neither manifold need be compact. -/
 theorem continuous_toContMDiffMap_symm {P : Type*} [TopologicalSpace P]
     {e : P → M ≃ₘ^n⟮I, J⟯ N} (hc : Continuous fun p ↦ (e p).toContMDiffMap)
     (he : Continuous fun q : P × N ↦ (e q.1).symm q.2) :

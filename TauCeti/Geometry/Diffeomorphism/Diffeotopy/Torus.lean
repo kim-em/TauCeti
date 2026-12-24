@@ -8,66 +8,73 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Instances.AddCircle.Torus
 public import TauCeti.Geometry.Manifold.MFDeriv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation and shear diffeotopies of a torus
 
-For a finite family of positive periods `p i`, the torus `Tⁿ = ∀ i, AddCircle (p i)` is a smooth
-manifold modelled on `ModelWithCorners.pi fun _ ↦ 𝓘(ℝ)`, with tangent space `ι → ℝ` at every
-point. A real vector `v : ι → ℝ` moves `Tⁿ` by the linear translation flow
+For a finite family of positive periods $`p i`, the torus
+$`T^n = \prod_i \operatorname{AddCircle}(p i)` is a smooth manifold modelled on the product
+{name}`ModelWithCorners.pi` of copies of {lean}`modelWithCornersSelf ℝ ℝ`, with tangent space
+$`\iota \to \mathbb{R}` at every point. A
+real vector $`v : \iota \to \mathbb{R}` moves $`T^n` by the linear translation flow
 
-`φ_t (x) = x + [t v]`,  `t ∈ [0, 1]`,
+$`\varphi_t (x) = x + [t v]`,  $`t \in [0, 1]`,
 
-where `[t v]` is the image of `t v` under the covering map `(ι → ℝ) → Tⁿ`
-(`TauCeti.torusTranslationDiffeotopy p v`). It starts at the identity, its final diffeomorphism is
-translation by `[v]`, and it is a loop, that is its final diffeomorphism is the identity, exactly
-when `v` lies in the period lattice: `v i ∈ p i ℤ` for every `i`
-(`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`).
+where $`[t v]` is the image of $`t v` under the covering map $`(\iota \to \mathbb{R}) \to T^n`
+({forward}`TauCeti.torusTranslationDiffeotopy` of $`p` and $`v`). It starts at the identity, its
+final diffeomorphism is translation by $`[v]`, and it is a loop, that is its final diffeomorphism is
+the identity, exactly when $`v` lies in the period lattice: $`v i \in p i \mathbb{Z}` for every $`i`
+({forward}`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`).
 
-Every translation of `Tⁿ` has derivative the identity of `ι → ℝ`
-(`AddCircle.mfderiv_pi_add_right`). The motion `(x, t) ↦ x + [t v]` on `Tⁿ × [0, 1]` therefore
-has derivative `(w, τ) ↦ w + τ' • v`, where `τ'` is the image of the time vector `τ` under the
-derivative of the inclusion `[0, 1] → ℝ`
-(`TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply`). On the unit time vector this is
-the velocity `v`, at every time including the two ends, and on spatial vectors it is the identity.
-These are the inputs for computing the flux of the translations of a torus.
+Every translation of $`T^n` has derivative the identity of $`\iota \to \mathbb{R}`
+({name}`AddCircle.mfderiv_pi_add_right`). The motion $`(x, t) \mapsto x + [t v]` on
+$`T^n \times [0, 1]` therefore has derivative $`(w, \tau) \mapsto w + \tau' \cdot v`, where $`\tau'`
+is the image of the time vector $`\tau` under the derivative of the inclusion
+$`[0, 1] \to \mathbb{R}` ({forward}`TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply`).
+On the unit time vector this is the velocity $`v`, at every time including the two ends, and on
+spatial vectors it is the identity. These are the inputs for computing the flux of the translations
+of a torus.
 
-A real vector `v` with `v i = 0` and a smooth function `g` on the `i`-th circle give the shear
+A real vector $`v` with $`v i = 0` and a smooth function $`g` on the $`i`-th circle give the shear
 flow
 
-`φ_t (x) = x + [t g(x i) v]`,  `t ∈ [0, 1]`
+$`\varphi_t (x) = x + [t g(x i) v]`,  $`t \in [0, 1]`
 
-(`TauCeti.torusShearDiffeotopy p v hv g`), which translates each level set of the `i`-th coordinate
-along `v` and leaves that coordinate unchanged. On the two-torus with `i = 0` and `v = (0, 1)` it
-is the shear `(x, y) ↦ (x, y + [t g(x)])`. Its motion has derivative
-`(w, τ) ↦ w + (t g'(x i) w i + g(x i) τ') • v`
-(`TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply`): its velocity is `g(x i) • v` and its
-spatial derivative is the shear `w ↦ w + (t g'(x i) w i) • v`.
+({forward}`TauCeti.torusShearDiffeotopy` of $`p`, $`v`, $`hv` and $`g`), which translates each level
+set of the $`i`-th coordinate along $`v` and leaves that coordinate unchanged. On the two-torus with
+$`i = 0` and $`v = (0, 1)` it is the shear $`(x, y) \mapsto (x, y + [t g(x)])`. Its motion has
+derivative $`(w, \tau) \mapsto w + (t g'(x i) w i + g(x i) \tau') \cdot v`
+({forward}`TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply`): its velocity is
+$`g(x i) \cdot v` and its spatial derivative is the shear $`w \mapsto w + (t g'(x i) w i) \cdot v`.
 
 ## Main definitions
 
-* `TauCeti.torusTranslationDiffeotopy p v`: the diffeotopy `t ↦ (x ↦ x + [t v])` of the torus.
-* `TauCeti.torusShearDiffeotopy p v hv g`: the diffeotopy `t ↦ (x ↦ x + [t g(x i) v])` of the
-  torus.
+* {forward}`TauCeti.torusTranslationDiffeotopy` of $`p` and $`v`: the diffeotopy
+  $`t \mapsto (x \mapsto x + [t v])` of the torus.
+* {forward}`TauCeti.torusShearDiffeotopy` of $`p`, $`v`, $`hv` and $`g`: the diffeotopy
+  $`t \mapsto (x \mapsto x + [t g(x i) v])` of the torus.
 
 ## Main results
 
-* `TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`: the translation diffeotopy is a loop
-  exactly when `v` lies in the period lattice.
-* `TauCeti.fixedPoints_final_torusTranslationDiffeotopy_eq_empty_iff`: its final translation has
-  no fixed points exactly when `v` does not lie in the period lattice.
-* `TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply`: the derivative of its motion;
-  `TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply_one` and
-  `TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_comp_inl` are its velocity `v` and its
-  identity spatial derivative.
-* `TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply`: the derivative of the motion of a
-  shear; `TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply_one` and
-  `TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_space` are its velocity and its spatial
+* {forward}`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`: the translation diffeotopy is a
+  loop exactly when $`v` lies in the period lattice.
+* {forward}`TauCeti.fixedPoints_final_torusTranslationDiffeotopy_eq_empty_iff`: its final
+  translation has no fixed points exactly when $`v` does not lie in the period lattice.
+* {forward}`TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply`: the derivative of its
+  motion; {forward}`TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_apply_one` and
+  {forward}`TauCeti.mfderiv_cylinderMap_torusTranslationDiffeotopy_comp_inl` are its velocity $`v`
+  and its identity spatial derivative.
+* {forward}`TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply`: the derivative of the motion of
+  a shear; {forward}`TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_apply_one` and
+  {forward}`TauCeti.mfderiv_cylinderMap_torusShearDiffeotopy_space` are its velocity and its spatial
   derivative.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (translations and shears of the torus as symplectic
   isotopies).
 -/
@@ -82,21 +89,21 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] (p : ι → ℝ) [∀ i, Fact (0 < p i)] (v : ι → ℝ) {n : ℕ∞ω}
 
-/-- The point `[s v]` of the torus, the image of `s v` under the covering map. -/
+/-- The point $`[s v]` of the torus, the image of $`s v` under the covering map. -/
 private def shift (s : ℝ) : ∀ i, AddCircle (p i) := fun i ↦ ((s * v i : ℝ) : AddCircle (p i))
 
-/-- The curve `s ↦ [s v]` of the torus is smooth. -/
+/-- The curve $`s \mapsto [s v]` of the torus is smooth. -/
 private theorem contMDiff_shift :
     ContMDiff 𝓘(ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n (shift p v) :=
   contMDiff_pi_iff.2 fun i ↦
     (AddCircle.contMDiff_coe (p i) n).comp (contDiff_id.mul contDiff_const).contMDiff
 
 omit [Fintype ι] [∀ i, Fact (0 < p i)] in
-/-- Translating by `[s (-v)]` undoes translating by `[s v]`. -/
+/-- Translating by $`[s(-v)]` undoes translating by $`[s v]`. -/
 private theorem shift_neg (s : ℝ) : shift p (-v) s = -shift p v s :=
   funext fun k ↦ by simp [shift]
 
-/-- The map `(x, s) ↦ x + [s v]` of `Tⁿ × ℝ` is smooth. -/
+/-- The map $`(x, s) \mapsto x + [s v]` of $`T^n \times \mathbb{R}` is smooth. -/
 private theorem contMDiff_add_shift_prod :
     ContMDiff ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ))
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n
@@ -104,7 +111,8 @@ private theorem contMDiff_add_shift_prod :
   contMDiff_pi_iff.2 fun _ ↦ (contMDiff_apply.comp contMDiff_fst).add
     (contMDiff_apply.comp ((contMDiff_shift p v).comp contMDiff_snd))
 
-/-- The map `(x, s) ↦ x + [s v]` of `Tⁿ × ℝ` has derivative `(w, σ) ↦ w + σ • v`. -/
+/-- The map $`(x, s) \mapsto x + [s v]` of $`T^n \times \mathbb{R}` has derivative
+$`(w, \sigma) \mapsto w + \sigma \cdot v`. -/
 private theorem hasMFDerivAt_add_shift_prod (y : (∀ i, AddCircle (p i)) × ℝ) :
     HasMFDerivAt ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod 𝓘(ℝ))
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (fun y ↦ y.1 + shift p v y.2) y
@@ -125,7 +133,7 @@ private theorem hasMFDerivAt_add_shift_prod (y : (∀ i, AddCircle (p i)) × ℝ
   -- match the two sides only up to unfolding them, which `rfl` does and `rw` and `simp` do not.
   rfl
 
-/-- The motion `(t, x) ↦ x + [t v]` of `[0, 1] × Tⁿ` is smooth in both variables. -/
+/-- The motion $`(t, x) \mapsto x + [t v]` of $`[0, 1] \times T^n` is smooth in both variables. -/
 private theorem contMDiff_add_shift :
     ContMDiff ((𝓡∂ 1).prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n
@@ -133,9 +141,10 @@ private theorem contMDiff_add_shift :
   (contMDiff_add_shift_prod p v).comp (contMDiff_snd.prodMk
     (contMDiff_subtypeVal_Icc.comp contMDiff_fst))
 
-/-- The **translation diffeotopy** of the torus `Tⁿ = ∀ i, AddCircle (p i)` along a real vector
-`v : ι → ℝ`: at time `t ∈ [0, 1]` it is the translation `x ↦ x + [t v]` by the image of `t v`
-under the covering map `(ι → ℝ) → Tⁿ`. -/
+/-- The *translation diffeotopy* of the torus $`T^n = \prod_i \operatorname{AddCircle}(p i)` along a
+real vector $`v : \iota \to \mathbb{R}`: at time $`t \in [0, 1]` it is the translation
+$`x \mapsto x + [t v]` by the image of $`t v` under the covering map
+$`(\iota \to \mathbb{R}) \to T^n`. -/
 def torusTranslationDiffeotopy :
     Diffeotopy (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n (∀ i, AddCircle (p i)) where
   toDiffeomorph :=
@@ -148,21 +157,21 @@ def torusTranslationDiffeotopy :
   fst_apply _ := rfl
   snd_apply_zero' x := (congrArg (x + ·) (funext fun i ↦ by simp [shift])).trans (add_zero x)
 
-/-- At time `t`, the translation diffeotopy is the translation `x ↦ x + [t v]`. -/
+/-- At time $`t`, the translation diffeotopy is the translation $`x \mapsto x + [t v]`. -/
 @[simp]
 theorem torusTranslationDiffeotopy_apply (q : unitInterval × ∀ i, AddCircle (p i)) :
     torusTranslationDiffeotopy (n := n) p v q =
       q.2 + fun i ↦ (((q.1 : ℝ) * v i : ℝ) : AddCircle (p i)) :=
   (rfl)
 
-/-- The final diffeomorphism of the translation diffeotopy is the translation by `[v]`. -/
+/-- The final diffeomorphism of the translation diffeotopy is the translation by $`[v]`. -/
 theorem final_torusTranslationDiffeotopy_apply (x : ∀ i, AddCircle (p i)) :
     (torusTranslationDiffeotopy (n := n) p v).final x = x + fun i ↦ (v i : AddCircle (p i)) := by
   simp
 
-/-- **Translation loops.** The translation diffeotopy along `v` is a loop, its final
-diffeomorphism being the identity, exactly when `v` lies in the period lattice: every `v i` is an
-integer multiple of `p i`. -/
+/-- *Translation loops.* The translation diffeotopy along {lean}`v` is a loop, its final
+diffeomorphism being the identity, exactly when {lean}`v` lies in the period lattice: every $`v i`
+is an integer multiple of $`p i`. -/
 theorem final_torusTranslationDiffeotopy_eq_refl_iff :
     (torusTranslationDiffeotopy (n := n) p v).final = Diffeomorph.refl _ _ n ↔
       ∀ i, v i ∈ AddSubgroup.zmultiples (p i) := by
@@ -175,10 +184,10 @@ theorem final_torusTranslationDiffeotopy_eq_refl_iff :
     refine Diffeomorph.ext fun x ↦ funext fun i ↦ ?_
     simp [h i]
 
-/-- **Translations without fixed points.** The translation `x ↦ x + [v]` of the torus
-`∀ i, AddCircle (p i)` has no fixed points exactly when `v` is not in the period lattice: some
-`v i` is not an integer multiple of `p i`. Otherwise it is the identity
-(`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`). -/
+/-- *Translations without fixed points.* The translation $`x \mapsto x + [v]` of the torus
+{lean}`∀ i, AddCircle (p i)` has no fixed points exactly when {lean}`v` is not in the period
+lattice: some $`v i` is not an integer multiple of $`p i`. Otherwise it is the identity
+({name}`TauCeti.final_torusTranslationDiffeotopy_eq_refl_iff`). -/
 theorem fixedPoints_final_torusTranslationDiffeotopy_eq_empty_iff :
     Function.fixedPoints (torusTranslationDiffeotopy (n := n) p v).final = ∅ ↔
       ¬ ∀ i, v i ∈ AddSubgroup.zmultiples (p i) := by
@@ -186,9 +195,10 @@ theorem fixedPoints_final_torusTranslationDiffeotopy_eq_empty_iff :
     final_torusTranslationDiffeotopy_apply, add_eq_left, forall_const, funext_iff, Pi.zero_apply,
     AddCircle.coe_eq_zero_iff, AddSubgroup.mem_zmultiples_iff]
 
-/-- **The derivative of the motion of a translation diffeotopy.** The motion
-`(x, t) ↦ x + [t v]` of the torus has derivative `(w, τ) ↦ w + τ' • v`, where `τ'` is the image of
-the time vector `τ` under the derivative of the inclusion `[0, 1] → ℝ`. -/
+/-- *The derivative of the motion of a translation diffeotopy.* The motion
+$`(x, t) \mapsto x + [t v]` of the torus has derivative $`(w, \tau) \mapsto w + \tau' \cdot v`,
+where $`\tau'` is the image of the time vector {lean}`τ` under the derivative of the inclusion
+$`[0, 1] \to \mathbb{R}`. -/
 theorem mfderiv_cylinderMap_torusTranslationDiffeotopy_apply (x : ∀ i, AddCircle (p i))
     (t : unitInterval) (w : ι → ℝ) (τ : TangentSpace (𝓡∂ 1) t) :
     mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod (𝓡∂ 1))
@@ -213,9 +223,9 @@ theorem mfderiv_cylinderMap_torusTranslationDiffeotopy_apply (x : ∀ i, AddCirc
   -- `exact` matches it with the goal by unfolding the synonyms.
   exact DFunLike.congr_fun hΨ.mfderiv (w, τ)
 
-/-- **The velocity of a translation diffeotopy.** On the unit time vector of `[0, 1]`, the
-derivative of the motion `(x, t) ↦ x + [t v]` is `v`: at every time, including the two ends, the
-velocity of the translation diffeotopy is the constant vector `v`. -/
+/-- *The velocity of a translation diffeotopy.* On the unit time vector of $`[0, 1]`, the derivative
+of the motion $`(x, t) \mapsto x + [t v]` is {lean}`v`: at every time, including the two ends, the
+velocity of the translation diffeotopy is the constant vector {lean}`v`. -/
 @[simp]
 theorem mfderiv_cylinderMap_torusTranslationDiffeotopy_apply_one (x : ∀ i, AddCircle (p i))
     (t : unitInterval) :
@@ -227,9 +237,9 @@ theorem mfderiv_cylinderMap_torusTranslationDiffeotopy_apply_one (x : ∀ i, Add
   -- The unit tangent vector of `ℝ` is the real number `1`.
   exact (zero_add _).trans (ContinuousLinearMap.toSpanSingleton_apply_one ℝ v)
 
-/-- **The spatial derivative of a translation diffeotopy.** Restricted to spatial tangent
-vectors, the derivative of the motion `(x, t) ↦ x + [t v]` is the identity: every slice of the
-translation diffeotopy is a translation. -/
+/-- *The spatial derivative of a translation diffeotopy.* Restricted to spatial tangent vectors, the
+derivative of the motion $`(x, t) \mapsto x + [t v]` is the identity: every slice of the translation
+diffeotopy is a translation. -/
 @[simp]
 theorem mfderiv_cylinderMap_torusTranslationDiffeotopy_comp_inl (x : ∀ i, AddCircle (p i))
     (t : unitInterval) :
@@ -251,12 +261,12 @@ section Shear
 variable {v} {i : ι}
 
 omit [Fintype ι] [∀ i, Fact (0 < p i)] in
-/-- Translating by `[s v]` does not move the `i`-th coordinate when `v i = 0`. -/
+/-- Translating by $`[s v]` does not move the {lean}`i`-th coordinate when {lean}`v i = 0`. -/
 private theorem add_shift_apply_of_eq_zero (hv : v i = 0) (x : ∀ k, AddCircle (p k)) (s : ℝ) :
     (x + shift p v s) i = x i := by
   simp [shift, hv]
 
-/-- The motion `(t, x) ↦ x + [t g(x i) v]` of `[0, 1] × Tⁿ` is smooth. -/
+/-- The motion $`(t, x) \mapsto x + [t g(x i) v]` of $`[0, 1] \times T^n` is smooth. -/
 private theorem contMDiff_shearMotion (g : C^∞⟮𝓘(ℝ), AddCircle (p i); ℝ⟯) (w : ι → ℝ) :
     ContMDiff ((𝓡∂ 1).prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞
@@ -266,9 +276,10 @@ private theorem contMDiff_shearMotion (g : C^∞⟮𝓘(ℝ), AddCircle (p i); �
       (g.contMDiff.comp (contMDiff_apply.comp contMDiff_snd))))
 
 variable (v) in
-/-- The **shear diffeotopy** of the torus `Tⁿ = ∀ k, AddCircle (p k)` along a real vector `v` with
-`v i = 0`, by a smooth function `g` of the `i`-th coordinate: at time `t ∈ [0, 1]` it is the shear
-`x ↦ x + [t g(x i) v]`, which translates each level set of the `i`-th coordinate along `v`. -/
+/-- The *shear diffeotopy* of the torus $`T^n` = {lean}`∀ k, AddCircle (p k)` along a real vector
+{lean}`v` with {lean}`v i = 0`, by a smooth function {lean}`g` of the {lean}`i`-th coordinate: at
+time $`t \in [0, 1]` it is the shear $`x \mapsto x + [t g(x i) v]`, which translates each level set
+of the {lean}`i`-th coordinate along {lean}`v`. -/
 def torusShearDiffeotopy (hv : v i = 0) (g : C^∞⟮𝓘(ℝ), AddCircle (p i); ℝ⟯) :
     Diffeotopy (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞ (∀ k, AddCircle (p k)) where
   toDiffeomorph :=
@@ -286,28 +297,29 @@ def torusShearDiffeotopy (hv : v i = 0) (g : C^∞⟮𝓘(ℝ), AddCircle (p i);
 
 variable (hv : v i = 0) (g : C^∞⟮𝓘(ℝ), AddCircle (p i); ℝ⟯)
 
-/-- At time `t`, the shear diffeotopy is the shear `x ↦ x + [t g(x i) v]`. -/
+/-- At time $`t`, the shear diffeotopy is the shear $`x \mapsto x + [t g(x i) v]`. -/
 @[simp]
 theorem torusShearDiffeotopy_apply (q : unitInterval × ∀ k, AddCircle (p k)) :
     torusShearDiffeotopy p v hv g q =
       q.2 + fun k ↦ (((q.1 : ℝ) * g (q.2 i) * v k : ℝ) : AddCircle (p k)) :=
   (rfl)
 
-/-- The shear diffeotopy does not move the `i`-th coordinate. -/
+/-- The shear diffeotopy does not move the {lean}`i`-th coordinate. -/
 theorem torusShearDiffeotopy_apply_self (q : unitInterval × ∀ k, AddCircle (p k)) :
     torusShearDiffeotopy p v hv g q i = q.2 i :=
   add_shift_apply_of_eq_zero p hv q.2 _
 
-/-- The final diffeomorphism of the shear diffeotopy is the shear `x ↦ x + [g(x i) v]`. -/
+/-- The final diffeomorphism of the shear diffeotopy is the shear $`x \mapsto x + [g(x i) v]`. -/
 theorem final_torusShearDiffeotopy_apply (x : ∀ k, AddCircle (p k)) :
     (torusShearDiffeotopy p v hv g).final x =
       x + fun k ↦ ((g (x i) * v k : ℝ) : AddCircle (p k)) := by
   simp
 
-/-- **The derivative of the motion of a shear diffeotopy.** The motion `(x, t) ↦ x + [t g(x i) v]`
-of the torus has derivative `(w, τ) ↦ w + (t g'(x i) w i + g(x i) τ') • v`, where `g'(x i)` is the
-derivative of `g` and `τ'` is the image of the time vector `τ` under the derivative of the
-inclusion `[0, 1] → ℝ`. -/
+/-- *The derivative of the motion of a shear diffeotopy.* The motion
+$`(x, t) \mapsto x + [t g(x i) v]` of the torus has derivative
+$`(w, \tau) \mapsto w + (t g'(x i) w i + g(x i) \tau') \cdot v`, where $`g'(x i)` is the derivative
+of {lean}`g` and $`\tau'` is the image of the time vector {lean}`τ` under the derivative of the
+inclusion $`[0, 1] \to \mathbb{R}`. -/
 theorem mfderiv_cylinderMap_torusShearDiffeotopy_apply (x : ∀ k, AddCircle (p k))
     (t : unitInterval) (w : ι → ℝ) (τ : TangentSpace (𝓡∂ 1) t) :
     mfderiv ((ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)).prod (𝓡∂ 1))
@@ -336,8 +348,8 @@ theorem mfderiv_cylinderMap_torusShearDiffeotopy_apply (x : ∀ k, AddCircle (p 
   -- Both sides evaluate the same composite of continuous linear maps on `(w, τ)`.
   rfl
 
-/-- **The velocity of a shear diffeotopy.** On the unit time vector of `[0, 1]`, the derivative of
-the motion `(x, t) ↦ x + [t g(x i) v]` is `g(x i) • v`, at every time. -/
+/-- *The velocity of a shear diffeotopy.* On the unit time vector of $`[0, 1]`, the derivative of
+the motion $`(x, t) \mapsto x + [t g(x i) v]` is $`g(x i) \cdot v`, at every time. -/
 @[simp]
 theorem mfderiv_cylinderMap_torusShearDiffeotopy_apply_one (x : ∀ k, AddCircle (p k))
     (t : unitInterval) :
@@ -351,8 +363,9 @@ theorem mfderiv_cylinderMap_torusShearDiffeotopy_apply_one (x : ∀ k, AddCircle
   rw [mfderiv_cylinderMap_torusShearDiffeotopy_apply, h0, h1, mul_zero, zero_add, mul_one,
     zero_add]
 
-/-- **The spatial derivative of a shear diffeotopy.** On spatial tangent vectors, the derivative of
-the motion of the shear diffeotopy at time `t` is the shear `w ↦ w + (t g'(x i) w i) • v`. -/
+/-- *The spatial derivative of a shear diffeotopy.* On spatial tangent vectors, the derivative of
+the motion of the shear diffeotopy at time {lean}`t` is the shear
+$`w \mapsto w + (t g'(x i) w i) \cdot v`. -/
 @[simp]
 theorem mfderiv_cylinderMap_torusShearDiffeotopy_space (x : ∀ k, AddCircle (p k))
     (t : unitInterval) (w : ι → ℝ) :

@@ -22,92 +22,104 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact neighbourhood germs of isotropic submanifolds
 
-Let `α` and `β` be one-forms on manifolds `M` and `N`, and let `i : Q → M` and `j : Q → N` be
-smooth embeddings which are isotropic, `i^* α = 0` and `j^* β = 0`, with `α` contact along `i(Q)`
-and `β` contact along `j(Q)`. At `q : Q` the Levi orthogonal of the tangent image of `i` is
+Let $`\alpha` and $`\beta` be one-forms on manifolds $`M` and $`N`, and let $`i : Q \to M` and
+$`j : Q \to N` be smooth embeddings which are isotropic, $`i^* \alpha = 0` and $`j^* \beta = 0`,
+with $`\alpha` contact along $`i(Q)` and $`\beta` contact along $`j(Q)`. At $`q : Q` the Levi
+orthogonal of the tangent image of $`i` is
 
-`L_q = {v ∈ T_(i q) M | α(v) = 0 and dα(di_q t, v) = 0 for all t}`,
+$`L_q = \{v \in T_{i q} M \mid \alpha(v) = 0 \text{ and } d\alpha(di_q t, v) = 0 \text{ for all } t\}`,
 
-and the conformal symplectic normal space of `i` at `q` is `L_q ⧸ di_q(T_q Q)`
-(`TauCeti.ConformalSymplecticNormal`). This file proves the **isotropic neighbourhood theorem** in
-its germ form
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`):
-given linear maps `C q : T_(i q) M → T_(j q) N`, smooth along `Q`, which map `L_q` into the Levi
-orthogonal of `j` and are conformal there, `dβ(C q v, C q w) = c q dα(v, w)` for a smooth
-positive function `c`, there is a partial diffeomorphism `φ` from a neighbourhood of `i(Q)` with
-`φ ∘ i = j` which pulls `β` back to a positive multiple of `α`, equal to `c q • α` at `i q`. Only
-the values of `C` on the Levi orthogonals are used. A lift to the Levi orthogonals of a smooth
-conformally symplectic isomorphism of conformal symplectic normal bundles over the identity of `Q`
-is such a `C`; the factor `c` is the identification of the contact lines `TM ⧸ ker α` and
-`TN ⧸ ker β` read in the trivializations given by `α` and `β`, and `φ` induces exactly this
-identification of the contact lines along `Q`. Neither `Q` nor `M` need be compact. The theorem does
-not claim that `φ` induces the map of `C` on conformal symplectic normal spaces.
+and the conformal symplectic normal space of $`i` at $`q` is $`L_q / di_q(T_q Q)`
+({name (scope := "TauCeti.Geometry.Contact.ConformalSymplecticNormal")}`TauCeti.ConformalSymplecticNormal`).
+This file proves the *isotropic neighbourhood theorem* in its germ form
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`):
+given linear maps $`C q : T_{i q} M \to T_{j q} N`, smooth along $`Q`, which map $`L_q` into the
+Levi orthogonal of $`j` and are conformal there, $`d\beta(C_q v, C_q w) = c(q)\, d\alpha(v, w)` for
+a smooth positive function $`c`, there is a partial diffeomorphism $`\varphi` from a neighbourhood
+of $`i(Q)` with $`\varphi \circ i = j` which pulls $`\beta` back to a positive multiple of
+$`\alpha`, equal to $`c q \cdot \alpha` at $`i(q)`. Only the values of $`C` on the Levi orthogonals
+are used. A lift to the Levi orthogonals of a smooth conformally symplectic isomorphism of conformal
+symplectic normal bundles over the identity of $`Q` is such a $`C`; the factor $`c` is the
+identification of the contact lines $`TM / \ker \alpha` and $`TN / \ker \beta` read in the
+trivializations given by $`\alpha` and $`\beta`, and $`\varphi` induces exactly this identification
+of the contact lines along $`Q`. Neither $`Q` nor $`M` need be compact. The theorem does not claim
+that $`\varphi` induces the map of $`C` on conformal symplectic normal spaces.
 
-**The conformal symplectic normal map.** When `i(Q)` is closed in `M` and `C` maps the tangent
-image `di_q(T_q Q) ⊆ L_q` into `dj_q(T_q Q)`, as a lift of a map of conformal symplectic normal
-bundles does, `φ` can moreover be chosen so that `dφ_(i q) v - C q v` lies in `dj_q(T_q Q)` for
-every `v ∈ L_q`: it induces exactly the map `L_q ⧸ di_q(T_q Q) → L'_q ⧸ dj_q(T_q Q)` of `C q`
-(`exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`,
-in the namespace `TauCeti.SmoothEmbedding`). For this, the neighbourhood theorem with prescribed
-first-order data is replaced by its version along closed isotropic embeddings, whose germ has the
-prescribed differential on the contact hyperplanes
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq`).
-On `L_q` that differential is the value `C s + dj (P l - P' (C s))` of the ambient extension below,
-where `s = l - di_q (P l)`, so it differs from `C l` by a vector of `dj_q(T_q Q)`.
+*The conformal symplectic normal map.* When $`i(Q)` is closed in $`M` and $`C` maps the tangent
+image $`di_q(T_q Q) \subseteq L_q` into $`dj_q(T_q Q)`, as a lift of a map of conformal symplectic
+normal bundles does, $`\varphi` can moreover be chosen so that $`d\varphi_{i(q)} v - C_q v` lies in
+$`dj_q(T_q Q)` for every $`v \in L_q`: it induces exactly the map
+$`L_q / di_q(T_q Q) \to L'_q / dj_q(T_q Q)` of $`C_q`
+({forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap)}`exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). For this, the neighbourhood theorem with
+prescribed first-order data is replaced by its version along closed isotropic embeddings, whose germ
+has the prescribed differential on the contact hyperplanes
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq`).
+On $`L_q` that differential is the value $`C(s) + \operatorname{dj}(P(l) - P'(C(s)))` of the ambient
+extension below, where $`s = l - di_q(P(l))`, so it differs from $`C(l)` by a vector of
+$`dj_q(T_q Q)`.
 
-**The ambient extension.** By the neighbourhood theorem with prescribed first-order data
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`) it suffices to
-build from `C` linear isomorphisms `A q : T_(i q) M → T_(j q) N`, smooth along `Q`, with
-`A q ∘ di_q = dj_q`, `β(A q v) = c q α(v)`, and `dβ(A q v, A q w) = c q dα(v, w)` on `ker α`.
-They are written down by formulas. Fix Riemannian metrics `g_M` and `g_N`, let `h` be the metric
-induced on `Q` along `i`, `P` the `g_M`-tangential part along `i` (`P(di_q t) = t`), `♭` the
-contact flat map `v ↦ ι_v dα + α(v) α`, which is invertible at contact points, `R_α` the Reeb
-vector and `π v = v - α(v) R_α`. The lift `ρ e = ♭⁻¹ (g_M(di_q e, π ·))` of a tangent vector `e`
-of `Q` lies in `ker α`, and `dα(ρ e, w) = h(e, P w)` for `w ∈ ker α`; in particular
-`dα(ρ e, di_q t) = h(e, t)`, so `ρ` spans a complement of `L_q` in `ker α`. Every `v ∈ ker α`
-is `l + ρ a` with `l ∈ L_q`, where `a = h⁻¹ (dα(v, di_q ·))`. On the side of `j`, the lift `ρ'`
-is built in the same way with `g_N` and then normalized so that `dβ(ρ' e, dj_q t) = h(e, t)`, and
-`P'` is the `g_N`-tangential part along `j`. With `s = l - di_q (P l)` the normal part of `l`,
+*The ambient extension.* By the neighbourhood theorem with prescribed first-order data
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`) it suffices to
+build from $`C` linear isomorphisms $`A q : T_{i q} M \to T_{j q} N`, smooth along $`Q`, with
+$`A q \circ di_q = dj_q`, $`\beta(A q v) = c q \alpha(v)`, and
+$`d\beta(A_q v, A_q w) = c(q)\, d\alpha(v, w)` on $`\ker \alpha`. They are written down by formulas.
+Fix Riemannian metrics $`g_M` and $`g_N`, let $`h` be the metric induced on $`Q` along $`i`, $`P`
+the $`g_M`-tangential part along $`i` ($`P(di_q t) = t`), $`\flat` the contact flat map
+$`v \mapsto \iota_v d\alpha + \alpha(v) \alpha`, which is invertible at contact points,
+$`R_{\alpha}` the Reeb vector and $`\pi v = v - \alpha(v) R_{\alpha}`. The lift
+$`\rho(e) = \flat^{-1}(g_M(di_q e, \pi \cdot))` of a tangent vector $`e` of $`Q` lies in
+$`\ker \alpha`, and $`d\alpha(\rho(e), w) = h(e, P(w))` for $`w \in \ker \alpha`; in particular
+$`d\alpha(\rho(e), di_q t) = h(e, t)`, so $`\rho` spans a complement of $`L_q` in $`\ker \alpha`.
+Every $`v \in \ker \alpha` is $`l + \rho a` with $`l \in L_q`, where
+$`a = h^{-1}(d\alpha(v, di_q \cdot))`. On the side of $`j`, the lift $`\rho'` is built in the same
+way with $`g_N` and then normalized so that $`d\beta(\rho'(e), dj_q t) = h(e, t)`, and $`P'` is the
+$`g_N`-tangential part along $`j`. With $`s = l - di_q(P(l))` the normal part of $`l`,
 
-`A v = c α(v) R_β + (C s + dj (P l - P' (C s))) + (c ρ' a + ½ dj (P (ρ a) - c P' (ρ' a)))`.
+$`A v = c\,\alpha(v) R_\beta + (C(s) + dj(P(l) - P'(C(s)))) + (c\,\rho'(a) + \tfrac{1}{2} dj(P(\rho(a)) - c\,P'(\rho'(a))))`.
 
-The tangential corrections give `A^* dβ = c dα` on each pair of blocks: on `L_q × L_q`
-by the hypothesis on `C`, since `dα(s, s') = dα(l, l')`; on `L_q × ρ(T_q Q)` because
-`dβ(dj x, ρ' e) = -h(e, x)`; and on `ρ(T_q Q) × ρ(T_q Q)` because the pairings `h(e, P (ρ e'))`
-and `h(e, P' (ρ' e'))` are antisymmetric in `e` and `e'`. A vector killed by `A` lies in `ker α`
-and is `dα`-orthogonal to it, so it vanishes; hence `A` is invertible when `dim M = dim N`. Every
-ingredient is a composite of smooth bundle data and inverses of smooth invertible families, so `A`
-is smooth along `Q`. The induced metric and the tangential part
-(`TauCeti.SmoothEmbedding.inducedMetric`, `TauCeti.SmoothEmbedding.tangentialPart`) are shared with
-the ambient extension in the coisotropic embedding theorem
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`).
+The tangential corrections give $`A^* d\beta = c\, d\alpha` on each pair of blocks: on
+$`L_q \times L_q` by the hypothesis on $`C`, since $`d\alpha(s, s') = d\alpha(l, l')`; on
+$`L_q \times \rho(T_q Q)` because $`d\beta(dj(x), \rho'(e)) = -h(e, x)`; and on
+$`\rho(T_q Q) \times \rho(T_q Q)` because the pairings $`h(e, P(\rho(e')))` and
+$`h(e, P' (\rho' e'))` are antisymmetric in $`e` and $`e'`. A vector killed by $`A` lies in
+$`\ker \alpha` and is $`d\alpha`-orthogonal to it, so it vanishes; hence $`A` is invertible when
+$`\dim M = \dim N`. Every ingredient is a composite of smooth bundle data and inverses of smooth
+invertible families, so $`A` is smooth along $`Q`. The induced metric and the tangential part
+({name}`TauCeti.SmoothEmbedding.inducedMetric`, {name}`TauCeti.SmoothEmbedding.tangentialPart`) are
+shared with the ambient extension in the coisotropic embedding theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Coisotropic.Neighborhood")}`TauCeti.SmoothEmbedding.exists_diffeomorph_opens_of_isCoisotropicMap`).
 
-The ambient extension is also available on its own, for any smooth factor `c`
-(`TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`). On the Levi orthogonal
-its value `C s + dj (P l - P' (C s))` involves neither `α` nor `β`. So extensions built from
-different contact forms agree there, which is what gluing them along a contact structure without a
-global contact form requires (`TauCeti.Geometry.Contact.Isotropic.Distribution`).
+The ambient extension is also available on its own, for any smooth factor $`c`
+({forward}`TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`). On the Levi
+orthogonal its value $`C(s) + \operatorname{dj}(P(l) - P'(C(s)))` involves neither $`\alpha` nor
+$`\beta`. So extensions built from different contact forms agree there, which is what gluing them
+along a contact structure without a global contact form requires
+({module -checked}`TauCeti.Geometry.Contact.Isotropic.Distribution`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`:
-  smooth first-order data pulling `β` back to `c α` and `dβ` to `c dα` on `ker α`, with values on
-  the Levi orthogonal independent of `α` and `β`.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`:
+* {forward}`TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`: smooth first-order
+  data pulling $`\beta` back to $`c \alpha` and $`d\beta` to $`c\, d\alpha` on $`\ker \alpha`, with
+  values on the Levi orthogonal independent of $`\alpha` and $`\beta`.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`:
   isotropic embeddings whose Levi orthogonals are related by a smooth conformal map have
-  neighbourhood germs related by a partial diffeomorphism pulling `β` back to a
-  positive multiple of `α`, which induces the conformal factor on the contact lines.
-* `exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`:
-  in the namespace `TauCeti.SmoothEmbedding`, for a closed isotropic embedding, the germ can be
-  chosen to induce the map of conformal symplectic normal spaces given by `C` as well.
+  neighbourhood germs related by a partial diffeomorphism pulling $`\beta` back to a positive
+  multiple of $`\alpha`, which induces the conformal factor on the contact lines.
+* {forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap)}`exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`:
+  in the namespace {name}`TauCeti.SmoothEmbedding`, for a closed isotropic embedding, the germ can
+  be chosen to induce the map of conformal symplectic normal spaces given by $`C` as well.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, which compares two contact structures
   after identifying their first-order data along the submanifold).
 -/
@@ -136,9 +148,10 @@ section Lift
 variable (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
   (f : SmoothEmbedding J I ∞ Q M) (α : SmoothForm I M ℝ 1)
 
-/-- The lift `e ↦ ♭⁻¹ (g(df_q e, π ·))` of tangent vectors of `Q` to the contact hyperplane at
-`f q`, where `♭` is the contact flat map of `α` and `π` the projection along the Reeb vector. Its
-`dα`-pairing with `df_q t` is the induced metric of `e` and `t`. -/
+/-- The lift $`e \mapsto \flat^{-1}(g(df_q e, \pi \cdot))` of tangent vectors of {lean}`Q` to the
+contact hyperplane at {lean}`f q`, where $`\flat` is the contact flat map of {lean}`α` and $`\pi`
+the projection along the Reeb vector. Its $`d\alpha`-pairing with $`df_q t` is the induced metric of
+$`e` and $`t`. -/
 private def contactLift (q : Q) : TangentSpace J q →L[ℝ] TangentSpace I (f q) :=
   (α.contactFlat (f q)).inverse.comp
     (((ContinuousLinearMap.compL ℝ E E ℝ).flip (α.reebProj (f q))).comp
@@ -153,8 +166,9 @@ private theorem contactLift_apply (q : Q) (e : TangentSpace J q) :
   -- tangent-space instances do not unify with the model-space instances they expect.
   rfl
 
-/-- The coefficient map `v ↦ h⁻¹ (♭ v ∘ df_q)`, where `h` is the induced metric: the tangent
-vector `e` of `Q` with `h(e, ·) = dα(v, df_q ·)` for `v` in the contact hyperplane. -/
+/-- The coefficient map $`v \mapsto h^{-1}(\flat v \circ df_q)`, where $`h` is the induced metric:
+the tangent vector $`e` of {lean}`Q` with $`h(e, \cdot) = d\alpha(v, df_q \cdot)` for $`v` in the
+contact hyperplane. -/
 private def transverseCoeff (q : Q) : TangentSpace I (f q) →L[ℝ] TangentSpace J q :=
   ((f.inducedMetric g).inner q).inverse.comp
     (((ContinuousLinearMap.compL ℝ E' E ℝ).flip (mfderiv J I f q)).comp (α.contactFlat (f q)))
@@ -189,7 +203,7 @@ private theorem apply_contactLift (q : Q) (e : TangentSpace J q) :
     contactFlat_contactLift hα, ContinuousLinearMap.comp_apply,
     SmoothForm.reebProj_reebVectorField_of_isContactFormAt (hα q), map_zero]
 
-/-- The `dα`-pairing of the lift of `e` with `w` is `g(df_q e, π w)`. -/
+/-- The $`d\alpha`-pairing of the lift of {lean}`e` with {lean}`w` is $`g(df_q e, \pi w)`. -/
 private theorem mextDeriv_contactLift_left (q : Q) (e : TangentSpace J q)
     (w : TangentSpace I (f q)) :
     mextDeriv α.val (f q) ![contactLift g f α q e, w] =
@@ -201,7 +215,7 @@ private theorem mextDeriv_contactLift_left (q : Q) (e : TangentSpace J q)
 end ContactLift
 
 variable (α) in
-/-- The bilinear map `(v, w) ↦ dα(v, w)` at `x`, the flat map of `dα`. -/
+/-- The bilinear map $`(v, w) \mapsto d\alpha(v, w)` at {lean}`x`, the flat map of $`d\alpha`. -/
 private abbrev twoFormL (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   SmoothTwoForm.flat (mextDerivₗ I 1 α) x
 
@@ -217,7 +231,7 @@ variable (hf : IsHorizontalMap J α.kerDistribution f)
 include hf
 
 omit [FiniteDimensional ℝ E'] in
-/-- The tangent images of an isotropic map are isotropic for `dα`. -/
+/-- The tangent images of an isotropic map are isotropic for $`d\alpha`. -/
 private theorem twoFormL_mfderiv_mfderiv (q : Q) (t t' : TangentSpace J q) :
     twoFormL α (f q) (mfderiv J I f q t) (mfderiv J I f q t') = 0 := by
   rw [SmoothTwoForm.flat_mextDerivₗ_apply]
@@ -229,7 +243,7 @@ private theorem contactFlat_mfderiv (q : Q) (v : TangentSpace I (f q)) (t : Tang
   rw [SmoothForm.contactFlat_apply, SmoothTwoForm.flat_mextDerivₗ_apply,
     SmoothForm.apply_mfderiv_of_isHorizontalMap hf, mul_zero, add_zero]
 
-/-- The coefficient of a vector vanishes exactly when the vector is `dα`-orthogonal to the
+/-- The coefficient of a vector vanishes exactly when the vector is $`d\alpha`-orthogonal to the
 tangent image. -/
 private theorem transverseCoeff_eq_zero_iff (q : Q) (v : TangentSpace I (f q)) :
     transverseCoeff g f α q v = 0 ↔ ∀ t, twoFormL α (f q) v (mfderiv J I f q t) = 0 := by
@@ -269,8 +283,8 @@ variable [FiniteDimensional ℝ E] (hα : ∀ q, IsContactFormAt α.val (f q))
 
 include hα
 
-/-- For `w` in the contact hyperplane, the `dα`-pairing of the lift of `e` with `w` is the
-induced metric of `e` and the tangential part of `w`. -/
+/-- For {lean}`w` in the contact hyperplane, the $`d\alpha`-pairing of the lift of {lean}`e` with
+{lean}`w` is the induced metric of {lean}`e` and the tangential part of {lean}`w`. -/
 private theorem twoFormL_contactLift_left (q : Q) (e : TangentSpace J q) {w : TangentSpace I (f q)}
     (hw : α.val (f q) ![w] = 0) :
     twoFormL α (f q) (contactLift g f α q e) w =
@@ -278,7 +292,7 @@ private theorem twoFormL_contactLift_left (q : Q) (e : TangentSpace J q) {w : Ta
   rw [SmoothTwoForm.flat_mextDerivₗ_apply, mextDeriv_contactLift_left hα,
     SmoothForm.reebProj_of_apply_eq_zero hw, inducedMetric_inner_tangentialPart_right]
 
-/-- For `w` in the contact hyperplane, `dα(w, ρ e) = -h(e, P w)`. -/
+/-- For {lean}`w` in the contact hyperplane, $`d\alpha(w, \rho(e)) = -h(e, P(w))`. -/
 private theorem twoFormL_contactLift_right (q : Q) (e : TangentSpace J q)
     {w : TangentSpace I (f q)} (hw : α.val (f q) ![w] = 0) :
     twoFormL α (f q) w (contactLift g f α q e) =
@@ -295,7 +309,7 @@ variable (g f α)
 
 variable [FiniteDimensional ℝ E] in
 omit [FiniteDimensional ℝ E'] in
-/-- **The lift is smooth** on the tangent bundle of `Q`. -/
+/-- *The lift is smooth* on the tangent bundle of {lean}`Q`. -/
 private theorem contMDiff_contactLift (hα : ∀ q, IsContactFormAt α.val (f q)) :
     ContMDiff (J.prod 𝓘(ℝ, E')) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : TangentBundle J Q ↦
@@ -325,7 +339,7 @@ private theorem contMDiff_contactLift (hα : ∀ q, IsContactFormAt α.val (f q)
   exact (hinv.clm_bundle_apply hθ).congr fun p ↦ by
     rw [contactLift_apply, SmoothForm.comp_reebProj]
 
-/-- The coefficient map along `f` is smooth on the pulled-back ambient tangent bundle. -/
+/-- The coefficient map along {lean}`f` is smooth on the pulled-back ambient tangent bundle. -/
 private theorem contMDiff_transverseCoeff :
     ContMDiff (J.prod 𝓘(ℝ, E)) (J.prod 𝓘(ℝ, E')) ∞
       (fun p : TotalSpace E ((f : Q → M) *ᵖ (TangentSpace I)) ↦
@@ -351,33 +365,33 @@ variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   (α : SmoothForm I M ℝ 1) (β : SmoothForm K N ℝ 1) (c : Q → ℝ)
   (C : ∀ q, TangentSpace I (i q) →L[ℝ] TangentSpace K (j q))
 
-/-- The lift on the side of `j`, normalized so that its `dβ`-pairing with `dj_q t` is the metric
-induced along `i`. -/
+/-- The lift on the side of {lean}`j`, normalized so that its $`d\beta`-pairing with $`dj_q t` is
+the metric induced along {lean}`i`. -/
 private def targetLift (q : Q) : TangentSpace J q →L[ℝ] TangentSpace K (j q) :=
   (contactLift gN j β q).comp (((j.inducedMetric gN).inner q).inverse.comp
     ((i.inducedMetric gM).inner q))
 
 /-- The component of an ambient tangent vector in the Levi orthogonal of the tangent image:
-`v ↦ π v - ρ (a v)`, where `ρ` is the lift and `a` the coefficient map. -/
+$`v \mapsto \pi(v) - \rho(a(v))`, where $`\rho` is the lift and $`a` the coefficient map. -/
 private def leviPart (q : Q) : TangentSpace I (i q) →L[ℝ] TangentSpace I (i q) :=
   α.reebProj (i q) - (contactLift gM i α q).comp (transverseCoeff gM i α q)
 
-/-- The extension on the Levi orthogonal: `C` applied to the normal part, corrected along the
-tangent image of `j`. -/
+/-- The extension on the Levi orthogonal: {lean}`C` applied to the normal part, corrected along the
+tangent image of {lean}`j`. -/
 private def leviExtension (q : Q) : TangentSpace I (i q) →L[ℝ] TangentSpace K (j q) :=
   (C q).comp (i.normalPart gM q) + (mfderiv J K j q).comp (i.tangentialPart gM q) -
     (mfderiv J K j q).comp ((j.tangentialPart gN q).comp ((C q).comp (i.normalPart gM q)))
 
-/-- The extension on the coefficients: `c` times the target lift, corrected along the tangent
-image of `j`. -/
+/-- The extension on the coefficients: {lean}`c` times the target lift, corrected along the tangent
+image of {lean}`j`. -/
 private def transverseExtension (q : Q) : TangentSpace J q →L[ℝ] TangentSpace K (j q) :=
   c q • targetLift gM gN i j β q +
     (2⁻¹ : ℝ) • (mfderiv J K j q).comp ((i.tangentialPart gM q).comp (contactLift gM i α q)) -
     (c q / 2) • (mfderiv J K j q).comp ((j.tangentialPart gN q).comp (targetLift gM gN i j β q))
 
-/-- The **ambient extension** `A q : T_(i q) M → T_(j q) N`. It sends the Reeb vector of `α` to
-`c q` times that of `β`, and on the contact hyperplane it is the Levi extension on the Levi
-orthogonal part and the transverse extension on the coefficients. -/
+/-- The *ambient extension* $`A q : T_{i q} M \to T_{j q} N`. It sends the Reeb vector of {lean}`α`
+to {lean}`c q` times that of {lean}`β`, and on the contact hyperplane it is the Levi extension on
+the Levi orthogonal part and the transverse extension on the coefficients. -/
 private def isotropicExtension (q : Q) : TangentSpace I (i q) →L[ℝ] TangentSpace K (j q) :=
   c q • (SmoothForm.degreeOneEquiv α (i q)).smulRight (β.reebVectorField (j q)) +
     (leviExtension gM gN i j C q).comp (leviPart gM i α q) +
@@ -453,8 +467,9 @@ private theorem apply_targetLift (q : Q) (e : TangentSpace J q) :
     β.val (j q) ![targetLift gM gN i j β q e] = 0 :=
   apply_contactLift hβ q _
 
-/-- For `w` in the contact hyperplane of `β`, the `dβ`-pairing of the target lift of `e` with
-`w` is the metric induced along `i` of `e` and the tangential part of `w` along `j`. -/
+/-- For {lean}`w` in the contact hyperplane of {lean}`β`, the $`d\beta`-pairing of the target lift
+of {lean}`e` with {lean}`w` is the metric induced along {lean}`i` of {lean}`e` and the tangential
+part of {lean}`w` along {lean}`j`. -/
 private theorem twoFormL_targetLift_left (q : Q) (e : TangentSpace J q)
     {w : TangentSpace K (j q)} (hw : β.val (j q) ![w] = 0) :
     twoFormL β (j q) (targetLift gM gN i j β q e) w =
@@ -494,7 +509,7 @@ private theorem isotropicExtension_apply_of_mem {q : Q} {v : TangentSpace I (i q
   rw [isotropicExtension_apply, leviPart_apply]
   simp [hv, ht]
 
-/-- On the tangent image of `i`, the ambient extension identifies `di_q t` with `dj_q t`. -/
+/-- On the tangent image of {lean}`i`, the ambient extension identifies $`di_q t` with $`dj_q t`. -/
 private theorem isotropicExtension_mfderiv (q : Q) (t : TangentSpace J q) :
     isotropicExtension gM gN i j α β c C q (mfderiv J I i q t) = mfderiv J K j q t := by
   rw [isotropicExtension_apply_of_mem hi (SmoothForm.apply_mfderiv_of_isHorizontalMap hi q t)
@@ -511,7 +526,7 @@ private theorem normalPart_mem_leviOrthogonal {q : Q} {l : TangentSpace I (i q)}
   · rw [← SmoothTwoForm.flat_mextDerivₗ_apply, normalPart_apply, map_sub, hl',
       twoFormL_mfderiv_mfderiv hi, sub_zero]
 
-/-- Taking normal parts preserves `dα`-pairings on the Levi orthogonal. -/
+/-- Taking normal parts preserves $`d\alpha`-pairings on the Levi orthogonal. -/
 private theorem twoFormL_normalPart {q : Q} {l l' : TangentSpace I (i q)}
     (hl' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l = 0)
     (hm' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l' = 0) :
@@ -523,8 +538,8 @@ private theorem twoFormL_normalPart {q : Q} {l l' : TangentSpace I (i q)}
 
 include hCL
 
-/-- `C` maps the normal part of a vector of the Levi orthogonal into the kernel of `β`, and
-`dβ`-orthogonally to the tangent image of `j` on both sides. -/
+/-- {lean}`C` maps the normal part of a vector of the Levi orthogonal into the kernel of {lean}`β`,
+and $`d\beta`-orthogonally to the tangent image of {lean}`j` on both sides. -/
 private theorem mem_leviOrthogonal_map_normalPart {q : Q} {l : TangentSpace I (i q)}
     (hl : α.val (i q) ![l] = 0) (hl' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l = 0) :
     β.val (j q) ![C q (i.normalPart gM q l)] = 0 ∧
@@ -537,7 +552,8 @@ private theorem mem_leviOrthogonal_map_normalPart {q : Q} {l : TangentSpace I (i
   · rw [twoFormL_swap, SmoothTwoForm.flat_mextDerivₗ_apply, hCl.2 t, neg_zero]
 
 include hj hCω in
-/-- **The Levi block.** On the Levi orthogonal, the extension pulls `dβ` back to `c dα`. -/
+/-- *The Levi block.* On the Levi orthogonal, the extension pulls $`d\beta` back to $`c\, d\alpha`.
+-/
 private theorem twoFormL_leviExtension {q : Q} {l l' : TangentSpace I (i q)}
     (hl : α.val (i q) ![l] = 0) (hl' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l = 0)
     (hm : α.val (i q) ![l'] = 0) (hm' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l' = 0) :
@@ -562,8 +578,8 @@ section Pairings
 include hj hα hβ
 
 include hi hCL in
-/-- **The mixed block.** For a Levi orthogonal vector and a lift, the `dβ`-pairing of the images
-is `c` times the original `dα`-pairing. -/
+/-- *The mixed block.* For a Levi orthogonal vector and a lift, the $`d\beta`-pairing of the images
+is {lean}`c` times the original $`d\alpha`-pairing. -/
 private theorem twoFormL_leviExtension_transverseExtension {q : Q} {l : TangentSpace I (i q)}
     (hl : α.val (i q) ![l] = 0) (hl' : ∀ t, twoFormL α (i q) (mfderiv J I i q t) l = 0)
     (e : TangentSpace J q) :
@@ -581,8 +597,8 @@ private theorem twoFormL_leviExtension_transverseExtension {q : Q} {l : TangentS
     twoFormL_targetLift_right hβ q e hCl, smul_eq_mul, mul_zero, add_zero, sub_zero]
   ring
 
-/-- **The transverse block.** For two lifts, the `dβ`-pairing of the images is `c` times the
-original `dα`-pairing. -/
+/-- *The transverse block.* For two lifts, the $`d\beta`-pairing of the images is {lean}`c` times
+the original $`d\alpha`-pairing. -/
 private theorem twoFormL_transverseExtension (q : Q) (e e' : TangentSpace J q) :
     twoFormL β (j q) (transverseExtension gM gN i j α β c q e)
         (transverseExtension gM gN i j α β c q e') =
@@ -618,7 +634,7 @@ private theorem twoFormL_transverseExtension (q : Q) (e e' : TangentSpace J q) :
 
 include hi hCL
 
-/-- **The ambient extension pulls `β` back to `c α`.** -/
+/-- *The ambient extension pulls {lean}`β` back to $`c \alpha`.* -/
 private theorem apply_isotropicExtension (q : Q) (v : TangentSpace I (i q)) :
     β.val (j q) ![isotropicExtension gM gN i j α β c C q v] = c q * α.val (i q) ![v] := by
   have hl := (mem_leviOrthogonal_map_normalPart (gM := gM) hi hCL (apply_leviPart (gM := gM) hα q v)
@@ -637,7 +653,7 @@ private theorem apply_isotropicExtension (q : Q) (v : TangentSpace I (i q)) :
 
 include hCω
 
-/-- **The ambient extension pulls `dβ` back to `c dα` on the contact hyperplane.** -/
+/-- *The ambient extension pulls $`d\beta` back to $`c\, d\alpha` on the contact hyperplane.* -/
 private theorem twoFormL_isotropicExtension {q : Q} {v w : TangentSpace I (i q)}
     (hv : α.val (i q) ![v] = 0) (hw : α.val (i q) ![w] = 0) :
     twoFormL β (j q) (isotropicExtension gM gN i j α β c C q v)
@@ -677,7 +693,7 @@ section Smooth
 
 variable (i α) in
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E'] [IsManifold J ∞ Q] in
-/-- The values `α(v)` are smooth on the pulled-back ambient tangent bundle. -/
+/-- The values $`\alpha(v)` are smooth on the pulled-back ambient tangent bundle. -/
 private theorem contMDiff_degreeOneEquiv_pullback :
     ContMDiff (J.prod 𝓘(ℝ, E)) 𝓘(ℝ) ∞
       (fun p : TotalSpace E ((i : Q → M) *ᵖ (TangentSpace I)) ↦
@@ -708,7 +724,7 @@ private theorem contMDiff_leviPart :
     fun p ↦ congrArg (TotalSpace.mk (i p.proj)) (leviPart_apply gM i α p.proj p.snd)⟩
 
 omit [FiniteDimensional ℝ F] in
-/-- The Levi extension of the Levi orthogonal part is smooth, when `C` is. -/
+/-- The Levi extension of the Levi orthogonal part is smooth, when {lean}`C` is. -/
 private theorem contMDiff_leviExtension_leviPart
     (hC : ContMDiff (J.prod 𝓘(ℝ, E)) (K.prod 𝓘(ℝ, F)) ∞
       (fun p : TotalSpace E ((i : Q → M) *ᵖ (TangentSpace I)) ↦
@@ -756,7 +772,7 @@ private theorem contMDiff_targetLift_transverseCoeff :
 
 include hβ
 
-/-- The transverse extension of the coefficient is smooth, when `c` is. -/
+/-- The transverse extension of the coefficient is smooth, when {lean}`c` is. -/
 private theorem contMDiff_transverseExtension_transverseCoeff (hc : ContMDiff J 𝓘(ℝ) ∞ c) :
     ContMDiff (J.prod 𝓘(ℝ, E)) (K.prod 𝓘(ℝ, F)) ∞
       (fun p : TotalSpace E ((i : Q → M) *ᵖ (TangentSpace I)) ↦ (⟨j p.proj,
@@ -787,8 +803,8 @@ private theorem contMDiff_transverseExtension_transverseCoeff (hc : ContMDiff J 
   exact ((hA₁.add_sectionAlong hA₂).sub_sectionAlong hA₃).congr fun p ↦
     congrArg (TotalSpace.mk (j p.proj)) (transverseExtension_apply gM gN i j α β c p.proj _)
 
-/-- **The ambient extension is smooth** on the pulled-back ambient tangent bundle, when `c` is
-smooth and `C` is smooth there. -/
+/-- *The ambient extension is smooth* on the pulled-back ambient tangent bundle, when {lean}`c` is
+smooth and {lean}`C` is smooth there. -/
 private theorem contMDiff_isotropicExtension (hc : ContMDiff J 𝓘(ℝ) ∞ c)
     (hC : ContMDiff (J.prod 𝓘(ℝ, E)) (K.prod 𝓘(ℝ, F)) ∞
       (fun p : TotalSpace E ((i : Q → M) *ᵖ (TangentSpace I)) ↦
@@ -818,18 +834,21 @@ end Smooth
 
 variable (gM gN) in
 include hi hj hα hβ hCL hCω in
-/-- **First-order data along isotropic embeddings with conformal Levi orthogonals.** Let `i` and
-`j` be isotropic embeddings, `i^* α = 0` and `j^* β = 0`, with `α` contact along `i(Q)` and `β`
-contact along `j(Q)`, and let `C q : T_(i q) M → T_(j q) N` be smooth linear maps which map the
-Levi orthogonal `L_q = {v | α(v) = 0, dα(di_q ·, v) = 0}` of the tangent image of `i` into that of
-`j`, conformally for a smooth function `c`: `dβ(C q v, C q w) = c q dα(v, w)` on `L_q`. Then there
-are linear maps `A q : T_(i q) M → T_(j q) N`, smooth in tangent coordinates, with
-`A q ∘ di_q = dj_q`, `β(A q v) = c q α(v)`, and `dβ(A q v, A q w) = c q dα(v, w)` on the contact
-hyperplane `ker α`. On `L_q` they are given by a formula in `C` and the metrics `gM` and `gN`
-alone: `A q l = C s + dj_q (P l - P' (C s))`, where `s = l - di_q (P l)` is the `gM`-normal part of
-`l`, and `P` and `P'` are the tangential parts along `i` and `j` for `gM` and `gN`. In particular
-these values do not depend on `α` and `β`, so the maps obtained from different contact forms
-agree on `L_q`. -/
+/-- *First-order data along isotropic embeddings with conformal Levi orthogonals.* Let {lean}`i` and
+{lean}`j` be isotropic embeddings, $`i^* \alpha = 0` and $`j^* \beta = 0`, with {lean}`α` contact
+along $`i(Q)` and {lean}`β` contact along $`j(Q)`, and let $`C q : T_{i q} M \to T_{j q} N` be
+smooth linear maps which map the Levi orthogonal
+$`L_q = \{v \mid \alpha(v) = 0,\ d\alpha(di_q \cdot, v) = 0\}` of the tangent image of {lean}`i`
+into that of {lean}`j`, conformally for a smooth function {lean}`c`:
+$`d\beta(C_q v, C_q w) = c(q)\, d\alpha(v, w)` on $`L_q`. Then there are linear maps
+$`A q : T_{i q} M \to T_{j q} N`, smooth in tangent coordinates, with $`A q \circ di_q = dj_q`,
+$`\beta(A q v) = c q \alpha(v)`, and $`d\beta(A_q v, A_q w) = c(q)\, d\alpha(v, w)` on the contact
+hyperplane $`\ker \alpha`. On $`L_q` they are given by a formula in {lean}`C` and the metrics
+{lean}`gM` and {lean}`gN` alone: $`A_q l = C(s) + dj_q(P(l) - P'(C(s)))`, where
+$`s = l - di_q(P(l))` is the {lean}`gM`-normal part of $`l`, and $`P` and $`P'` are the tangential
+parts along {lean}`i` and {lean}`j` for {lean}`gM` and {lean}`gN`. In particular these values do not
+depend on {lean}`α` and {lean}`β`, so the maps obtained from different contact forms agree on
+$`L_q`. -/
 theorem exists_ambientExtension_of_isHorizontalMap
     (hc : ContMDiff J 𝓘(ℝ) ∞ c)
     (hC : ContMDiff (J.prod 𝓘(ℝ, E)) (K.prod 𝓘(ℝ, F)) ∞
@@ -865,8 +884,9 @@ variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   {α : SmoothForm I M ℝ 1} {β : SmoothForm K N ℝ 1}
 
 omit [I.Boundaryless] [K.Boundaryless] [J.Boundaryless] [Nonempty Q] in
-/-- Auxiliary smooth Riemannian metrics `gM` and `gN` on `M` and `N`, and an ambient extension of
-`C` for them which is invertible and carries the first-order data of the neighbourhood theorems. -/
+/-- Auxiliary smooth Riemannian metrics $`g_M` and $`g_N` on {lean}`M` and {lean}`N`, and an ambient
+extension of {lean}`C` for them which is invertible and carries the first-order data of the
+neighbourhood theorems. -/
 private theorem exists_isInvertible_ambientExtension
     (i : SmoothEmbedding J I ∞ Q M) (j : SmoothEmbedding J K ∞ Q N)
     (hi : IsHorizontalMap J α.kerDistribution i) (hj : IsHorizontalMap J β.kerDistribution j)
@@ -919,19 +939,22 @@ private theorem exists_isInvertible_ambientExtension
   exact ⟨gM, gN, A, hA, hAinv, hAi, hAβ,
     fun q v hv w hw ↦ hAdβ q v w (RoughForm.mem_ker.1 hv) (RoughForm.mem_ker.1 hw), hAL⟩
 
-/-- **Contact neighbourhood germs of isotropic submanifolds.** Let `i : Q → M` and `j : Q → N` be
-smooth embeddings of a nonempty manifold which are isotropic, `i^* α = 0` and `j^* β = 0`, with
-the one-forms `α` contact along `i(Q)` and `β` contact along `j(Q)`, where `M` and `N` are
-finite-dimensional of the same dimension, boundaryless, Hausdorff and second countable. Let
-`C q : T_(i q) M → T_(j q) N` be linear maps, smooth on the pulled-back tangent bundle, which map
-the Levi orthogonal `{v | α(v) = 0, dα(di_q ·, v) = 0}` of the tangent image of `i` into that of
-`j`, conformally for a smooth positive function `c`: `dβ(C q v, C q w) = c q dα(v, w)` there. A
-lift of a smooth conformally symplectic isomorphism of conformal symplectic normal bundles over the
-identity of `Q` is such a `C`, with `c` the factor on the contact lines trivialized by `α` and `β`.
-Then there is a partial diffeomorphism `φ` from `M` to `N` whose
-source contains `i(Q)`, with `φ ∘ i = j`, which pulls `β` back to a positive multiple of `α` at
-every point of its source, and to exactly `c q • α` at `i q`. So `φ` induces the prescribed
-identification `c` of the contact lines along `Q`. Neither `Q` nor `M` need be compact. -/
+/-- *Contact neighbourhood germs of isotropic submanifolds.* Let $`i : Q \to M` and $`j : Q \to N`
+be smooth embeddings of a nonempty manifold which are isotropic, $`i^* \alpha = 0` and
+$`j^* \beta = 0`, with the one-forms {lean}`α` contact along $`i(Q)` and {lean}`β` contact along
+$`j(Q)`, where {lean}`M` and {lean}`N` are finite-dimensional of the same dimension, boundaryless,
+Hausdorff and second countable. Let $`C q : T_{i q} M \to T_{j q} N` be linear maps, smooth on the
+pulled-back tangent bundle, which map the Levi orthogonal
+$`\{v \mid \alpha(v) = 0,\ d\alpha(di_q \cdot, v) = 0\}` of the tangent image of {lean}`i` into that
+of {lean}`j`, conformally for a smooth positive function {lean}`c`:
+$`d\beta(C_q v, C_q w) = c(q)\, d\alpha(v, w)` there. A lift of a smooth conformally symplectic
+isomorphism of conformal symplectic normal bundles over the identity of {lean}`Q` is such a
+{lean}`C`, with {lean}`c` the factor on the contact lines trivialized by {lean}`α` and {lean}`β`.
+Then there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains
+$`i(Q)`, with $`\varphi \circ i = j`, which pulls {lean}`β` back to a positive multiple of {lean}`α`
+at every point of its source, and to exactly $`c q \cdot \alpha` at $`i(q)`. So $`\varphi` induces
+the prescribed identification {lean}`c` of the contact lines along {lean}`Q`. Neither {lean}`Q` nor
+{lean}`M` need be compact. -/
 theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap
     (i : SmoothEmbedding J I ∞ Q M) (j : SmoothEmbedding J K ∞ Q N)
     (hi : IsHorizontalMap J α.kerDistribution i) (hj : IsHorizontalMap J β.kerDistribution j)
@@ -956,23 +979,25 @@ theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap
   exact i.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul j.contMDiff j.isEmbedding.isInducing
     hA hAinv hAi hα hc₀ hAβ hAdβ
 
-/-- **Contact neighbourhood germs of closed isotropic submanifolds realizing a conformal
-symplectic normal map.** Let `i : Q → M` and `j : Q → N` be smooth embeddings of a nonempty
-manifold which are isotropic, `i^* α = 0` and `j^* β = 0`, with the one-forms `α` contact along
-`i(Q)` and `β` contact along `j(Q)`, where `M` and `N` are finite-dimensional of the same
-dimension, boundaryless, Hausdorff and second countable, and where `i(Q)` is closed in `M`. Let
-`C q : T_(i q) M → T_(j q) N` be linear maps, smooth on the pulled-back tangent bundle, which map
-the Levi orthogonal `L_q = {v | α(v) = 0, dα(di_q ·, v) = 0}` of the tangent image of `i` into that
-of `j`, conformally for a smooth positive function `c`: `dβ(C q v, C q w) = c q dα(v, w)` there,
-and which map the tangent image `di_q(T_q Q) ⊆ L_q` into `dj_q(T_q Q)`. A lift of a smooth
-conformally symplectic isomorphism of conformal symplectic normal bundles over the identity of `Q`
-is such a `C`. Then there is a partial diffeomorphism `φ` from `M` to `N` whose source contains
-`i(Q)`, with `φ ∘ i = j`, which pulls `β` back to a positive multiple of `α` at every point of its
-source and to exactly `c q • α` at `i q`, and with `dφ_(i q) v = C q v + dj_q t` for some `t`,
-for every `v ∈ L_q`. So `φ` induces the factor `c` on the contact lines and the map
-`L_q ⧸ di_q(T_q Q) → L'_q ⧸ dj_q(T_q Q)` induced by `C q` on the conformal symplectic normal
-spaces. The condition on the tangent image is necessary, since `φ ∘ i = j` forces
-`dφ_(i q) (di_q t) = dj_q t`. Neither `Q` nor `M` need be compact. -/
+/-- *Contact neighbourhood germs of closed isotropic submanifolds realizing a conformal symplectic
+normal map.* Let $`i : Q \to M` and $`j : Q \to N` be smooth embeddings of a nonempty manifold which
+are isotropic, $`i^* \alpha = 0` and $`j^* \beta = 0`, with the one-forms {lean}`α` contact along
+$`i(Q)` and {lean}`β` contact along $`j(Q)`, where {lean}`M` and {lean}`N` are finite-dimensional of
+the same dimension, boundaryless, Hausdorff and second countable, and where $`i(Q)` is closed in
+{lean}`M`. Let $`C q : T_{i q} M \to T_{j q} N` be linear maps, smooth on the pulled-back tangent
+bundle, which map the Levi orthogonal $`L_q = \{v \mid \alpha(v) = 0,\ d\alpha(di_q \cdot, v) = 0\}`
+of the tangent image of {lean}`i` into that of {lean}`j`, conformally for a smooth positive function
+{lean}`c`: $`d\beta(C_q v, C_q w) = c(q)\, d\alpha(v, w)` there, and which map the tangent image
+$`di_q(T_q Q) \subseteq L_q` into $`dj_q(T_q Q)`. A lift of a smooth conformally symplectic
+isomorphism of conformal symplectic normal bundles over the identity of {lean}`Q` is such a
+{lean}`C`. Then there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose
+source contains $`i(Q)`, with $`\varphi \circ i = j`, which pulls {lean}`β` back to a positive
+multiple of {lean}`α` at every point of its source and to exactly $`c q \cdot \alpha` at $`i(q)`,
+and with $`d\varphi_{i(q)} v = C_q v + dj_q t` for some $`t`, for every $`v \in L_q`. So $`\varphi`
+induces the factor {lean}`c` on the contact lines and the map
+$`L_q / di_q(T_q Q) \to L'_q / dj_q(T_q Q)` induced by $`C_q` on the conformal symplectic normal
+spaces. The condition on the tangent image is necessary, since $`\varphi \circ i = j` forces
+$`d\varphi_{i(q)}(di_q t) = dj_q t`. Neither {lean}`Q` nor {lean}`M` need be compact. -/
 theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap
     (i : SmoothEmbedding J I ∞ Q M) (j : SmoothEmbedding J K ∞ Q N) (hic : IsClosed (range i))
     (hi : IsHorizontalMap J α.kerDistribution i) (hj : IsHorizontalMap J β.kerDistribution j)

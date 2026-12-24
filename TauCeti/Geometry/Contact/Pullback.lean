@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Contact.Reeb
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Geometry.Manifold.Distribution.Horizontal
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of contact forms
@@ -18,36 +21,36 @@ bijective pulls a contact form back to a contact form. Pointwise the converse ho
 global reflection only needs surjectivity of the map. In particular diffeomorphisms preserve
 and reflect contactness. The contact hyperplanes are the inverse images under the differential.
 
-For a contact form, the differential carries the Reeb field of the pulled-back form to the
-original Reeb field. This is a pointwise statement: a map with bijective differential at `x`
-which pulls `β` back to `α` near `x` carries `R_α(x)` to `R_β(f x)`
-(`TauCeti.SmoothForm.mfderiv_reebVectorField_of_mpullback_eventuallyEq`). Thus a strict contact
-diffeomorphism intertwines the Reeb fields, rather than merely preserving the contact
+For a contact form, the differential carries the Reeb field of the pulled-back form to the original
+Reeb field. This is a pointwise statement: a map with bijective differential at $`x` which pulls
+$`\beta` back to $`\alpha` near $`x` carries $`R_{\alpha}(x)` to $`R_{\beta}(f x)`
+({forward}`TauCeti.SmoothForm.mfderiv_reebVectorField_of_mpullback_eventuallyEq`). Thus a strict
+contact diffeomorphism intertwines the Reeb fields, rather than merely preserving the contact
 hyperplanes. No compactness or completeness is needed for these statements, which concern vector
 fields rather than their global flows. Restricting a one-form to an open subset changes neither
-where it is contact (`TauCeti.SmoothForm.isContactFormAt_mpullback_subtype_val_iff`) nor its
-Reeb vectors (`TauCeti.SmoothForm.reebVectorField_mpullback_subtype_val`).
+where it is contact ({forward}`TauCeti.SmoothForm.isContactFormAt_mpullback_subtype_val_iff`) nor
+its Reeb vectors ({forward}`TauCeti.SmoothForm.reebVectorField_mpullback_subtype_val`).
 
-If a smooth map `f` pulls a one-form `θ` back to a contact form `α`, as for a hypersurface of
-contact type, the kernel of the form `f^* dθ = dα` is the line spanned by the Reeb vector of `α`
-(`TauCeti.SmoothForm.ker_bilinFormAt_mpullback_mextDerivₗ`): the characteristic line of the
-hypersurface.
+If a smooth map $`f` pulls a one-form $`\theta` back to a contact form $`\alpha`, as for a
+hypersurface of contact type, the kernel of the form $`f^* d\theta = d\alpha` is the line spanned by
+the Reeb vector of $`\alpha` ({forward}`TauCeti.SmoothForm.ker_bilinFormAt_mpullback_mextDerivₗ`):
+the characteristic line of the hypersurface.
 
 A smooth map is horizontal for the kernel of a one-form exactly when it pulls the form back to
-zero (`TauCeti.SmoothForm.isHorizontalMap_kerDistribution_iff_mpullback_eq_zero`).
+zero ({forward}`TauCeti.SmoothForm.isHorizontalMap_kerDistribution_iff_mpullback_eq_zero`).
 
 Conversely to the invariance under maps with bijective differential, a pulled-back form can only
 be contact where the differential of the map is injective
-(`TauCeti.injective_mfderiv_of_isContactFormAt_mpullback`): a vector killed by the
+({forward}`TauCeti.injective_mfderiv_of_isContactFormAt_mpullback`): a vector killed by the
 differential lies in the kernel of the pullback and in the kernel of its exterior derivative.
 
-The pointwise theorem applies to rough one-forms of class `C¹` at the image point and to
-maps of class `C²` there. All exterior derivatives and pullbacks use the
+The pointwise theorem applies to rough one-forms of class $`C^1` at the image point and to
+maps of class $`C^2` there. All exterior derivatives and pullbacks use the
 existing differential-form calculus.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Sections 1.1 and 2.1.
 -/
 
@@ -67,7 +70,7 @@ variable {E H M F H' N : Type*}
   [IsManifold I 2 M] [IsManifold J 2 N]
 
 /-- A map with bijective differential preserves and reflects the pointwise contact condition.
-Only `C²` regularity of the map and `C¹` regularity of the one-form at the image are needed. -/
+Only $`C^2` regularity of the map and $`C^1` regularity of the one-form at the image are needed. -/
 theorem isContactFormAt_mpullback_iff {f : M → N} {x : M} {α : RoughForm J N ℝ 1}
     (hf : ContMDiffAt I J 2 f x)
     (hα : ContMDiffAt J (J.prod 𝓘(ℝ, F [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -113,12 +116,13 @@ theorem isContactFormAt_mpullback_iff {f : M → N} {x : M} {α : RoughForm J N 
     rw [← hd]
     exact hvw u ((hker u).mpr hw)
 
-/-- If the pullback of a one-form `α` along a map `f` is contact at `x`, then the differential of
-`f` at `x` is injective. A vector killed by the differential lies in the kernel of `f^* α` and
-pairs to zero with every vector under `d(f^* α) = f^* dα`, so it is zero by nondegeneracy. In
-particular a form pulled back along a map with nontrivial fibre directions, such as a projection
-`M × P → M` with `P` of positive dimension, is contact nowhere. Only `C²` regularity of the map
-and `C¹` regularity of the one-form at the image are needed. -/
+/-- If the pullback of a one-form {lean}`α` along a map {lean}`f` is contact at {lean}`x`, then the
+differential of {lean}`f` at {lean}`x` is injective. A vector killed by the differential lies in the
+kernel of $`f^* \alpha` and pairs to zero with every vector under $`d(f^* \alpha) = f^* d\alpha`, so
+it is zero by nondegeneracy. In particular a form pulled back along a map with nontrivial fibre
+directions, such as a projection $`M \times P \to M` with $`P` of positive dimension, is contact
+nowhere. Only $`C^2` regularity of the map and $`C^1` regularity of the one-form at the image are
+needed. -/
 theorem injective_mfderiv_of_isContactFormAt_mpullback {f : M → N} {x : M}
     {α : RoughForm J N ℝ 1} (hf : ContMDiffAt I J 2 f x)
     (hα : ContMDiffAt J (J.prod 𝓘(ℝ, F [⋀^Fin 1]→L[ℝ] ℝ)) 1
@@ -151,8 +155,8 @@ theorem kerDistribution_mpullback (f : M → N) (hf : ContMDiff I J ∞ f)
     rfl
   rw [hv]
 
-/-- **Horizontality is the vanishing of the pullback.** A smooth map is horizontal for the kernel
-of a one-form `α` exactly when it pulls `α` back to zero. -/
+/-- *Horizontality is the vanishing of the pullback.* A smooth map is horizontal for the kernel
+of a one-form {lean}`α` exactly when it pulls {lean}`α` back to zero. -/
 theorem isHorizontalMap_kerDistribution_iff_mpullback_eq_zero {f : M → N}
     (α : SmoothForm J N ℝ 1) (hf : ContMDiff I J ∞ f) :
     IsHorizontalMap I α.kerDistribution f ↔ mpullback f hf α = 0 := by
@@ -163,7 +167,8 @@ theorem isHorizontalMap_kerDistribution_iff_mpullback_eq_zero {f : M → N}
   simp only [isHorizontalMap_iff_range_mfderiv_le, ← h, Subtype.ext_iff, funext_iff,
     ZeroMemClass.coe_zero, Pi.zero_apply]
 
-/-- A smooth map horizontal for the kernel of a one-form `α` also pulls back `dα` to zero. -/
+/-- A smooth map horizontal for the kernel of a one-form {lean}`α` also pulls back $`d\alpha` to
+zero. -/
 theorem mpullback_mextDerivₗ_eq_zero_of_isHorizontalMap {f : M → N}
     {α : SmoothForm J N ℝ 1} (hf : ContMDiff I J ∞ f)
     (hfα : IsHorizontalMap I α.kerDistribution f) :
@@ -172,15 +177,15 @@ theorem mpullback_mextDerivₗ_eq_zero_of_isHorizontalMap {f : M → N}
     map_zero]
 
 omit [IsManifold I 2 M] in
-/-- A map horizontal for the kernel of a one-form `α` sends tangent vectors into the kernel of
-`α`. -/
+/-- A map horizontal for the kernel of a one-form {lean}`α` sends tangent vectors into the kernel of
+{lean}`α`. -/
 theorem apply_mfderiv_of_isHorizontalMap {f : M → N} {α : SmoothForm J N ℝ 1}
     (hfα : IsHorizontalMap I α.kerDistribution f) (x : M) (v : TangentSpace I x) :
     α.val (f x) ![mfderiv I J f x v] = 0 :=
   mem_kerDistribution.1 (hfα.mfderiv_mem x v)
 
-/-- The tangent images of a smooth map horizontal for the kernel of a one-form `α` are isotropic
-for `dα`. -/
+/-- The tangent images of a smooth map horizontal for the kernel of a one-form {lean}`α` are
+isotropic for $`d\alpha`. -/
 theorem mextDeriv_mfderiv_mfderiv_of_isHorizontalMap {f : M → N} {α : SmoothForm J N ℝ 1}
     (hf : ContMDiff I J ∞ f) (hfα : IsHorizontalMap I α.kerDistribution f) (x : M)
     (v w : TangentSpace I x) :
@@ -233,8 +238,9 @@ theorem _root_.Diffeomorph.isContactForm_mpullback_iff (e : M ≃ₘ⟮I, J⟯ N
   SmoothForm.isContactForm_mpullback_iff e.contMDiff
     (fun _ ↦ (e.isInvertible_mfderiv (by simp)).bijective) e.surjective α
 
-/-- If the pullback of a one-form along a smooth map `f : M → N` is a contact form and `M` is
-nonempty, then the model space of `M` is finite-dimensional whenever that of `N` is. -/
+/-- If the pullback of a one-form along a smooth map $`f : M \to N` is a contact form and {lean}`M`
+is nonempty, then the model space of {lean}`M` is finite-dimensional whenever that of {lean}`N` is.
+-/
 theorem finiteDimensional_of_isContactForm_mpullback [FiniteDimensional ℝ F]
     {α : SmoothForm J N ℝ 1} {f : M → N} (hf : ContMDiff I J ∞ f)
     (hα : (mpullback f hf α).IsContactForm) (x : M) : FiniteDimensional ℝ E :=
@@ -243,10 +249,10 @@ theorem finiteDimensional_of_isContactForm_mpullback [FiniteDimensional ℝ F]
       ((α.contMDiff (f x)).of_le (by simp))
       (coe_mpullback f hf α ▸ isContactForm_iff_forall_isContactFormAt.1 hα x))
 
-/-- **Pullbacks carry Reeb vectors to Reeb vectors, pointwise.** Let `f : M → N` be of class `C²`
-at `x` with bijective differential there, and let it pull a one-form `β` back to `α` near `x`. If
-`β` is a contact form at `f x`, then the differential of `f` at `x` carries the Reeb vector
-`R_α(x)` to `R_β(f x)`. -/
+/-- *Pullbacks carry Reeb vectors to Reeb vectors, pointwise.* Let $`f : M \to N` be of class $`C^2`
+at {lean}`x` with bijective differential there, and let it pull a one-form {lean}`β` back to
+{lean}`α` near {lean}`x`. If {lean}`β` is a contact form at {lean}`f x`, then the differential of
+{lean}`f` at {lean}`x` carries the Reeb vector $`R_{\alpha}(x)` to $`R_{\beta}(f x)`. -/
 theorem mfderiv_reebVectorField_of_mpullback_eventuallyEq [FiniteDimensional ℝ F]
     {α : SmoothForm I M ℝ 1} {β : SmoothForm J N ℝ 1} {f : M → N} {x : M}
     (hf : ContMDiffAt I J 2 f x) (hdf : Function.Bijective (mfderiv I J f x))
@@ -288,9 +294,10 @@ theorem IsContactForm.mfderiv_reebVectorField_mpullback
     (Filter.Eventually.of_forall fun y ↦ by rw [coe_mpullback])
     (isContactForm_iff_forall_isContactFormAt.1 hα (f x))
 
-/-- **The characteristic line of a hypersurface of contact type.** If a smooth map `f` pulls a
-one-form `θ` back to a contact form `α = f^* θ`, then at every point the kernel of the form
-`f^* dθ = dα` induced by `dθ` is the line spanned by the Reeb vector of `α`. -/
+/-- *The characteristic line of a hypersurface of contact type.* If a smooth map {lean}`f` pulls a
+one-form {lean}`θ` back to a contact form $`\alpha = f^* \theta`, then at every point the kernel of
+the form $`f^* d\theta = d\alpha` induced by $`d\theta` is the line spanned by the Reeb vector of
+$`\alpha`. -/
 theorem ker_bilinFormAt_mpullback_mextDerivₗ [FiniteDimensional ℝ E] {f : M → N}
     (hf : ContMDiff I J ∞ f) {θ : SmoothForm J N ℝ 1} (hα : (mpullback f hf θ).IsContactForm)
     (x : M) :

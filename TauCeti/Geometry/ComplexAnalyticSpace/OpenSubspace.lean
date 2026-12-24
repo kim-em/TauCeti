@@ -17,10 +17,10 @@ set_option doc.verso true
 An open subset $`V` of a complex analytic space $`X`, with the restriction of the structure sheaf,
 is again a complex analytic space ({forward}`TauCeti.ComplexAnalyticSpace.restrict`), and its
 inclusion is an open immersion. More generally, the source of an open immersion over
-{lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` into a complex analytic space is a complex analytic space
-({forward}`TauCeti.IsComplexAnalyticSpace.of_isOpenImmersion`). Open restrictions are the first of
-the operations on complex analytic spaces from which open gluing, and so the analytification of
-schemes, is built.
+{lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` into a complex analytic space is a complex analytic
+space ({forward}`TauCeti.IsComplexAnalyticSpace.of_isOpenImmersion`). Open restrictions are the
+first of the operations on complex analytic spaces from which open gluing, and so the
+analytification of schemes, is built.
 
 The key point is that an open subset $`O` of a local model $`V(J) \subseteq U` is a local model
 ({forward}`TauCeti.closedAnalyticSubspace.exists_isOpenImmersion_toOver_range_eq`): it is
@@ -39,11 +39,11 @@ that of $`X`, not its reduction.
 * {forward_lean}`TauCeti.ComplexAnalyticSpace.ofRestrict X V`: its inclusion into $`X`, an open
   immersion ({forward}`TauCeti.ComplexAnalyticSpace.isOpenImmersion_ofRestrict`) with image $`V`
   ({forward}`TauCeti.ComplexAnalyticSpace.range_ofRestrict_hom_left_base`).
-* {forward}`TauCeti.ComplexAnalyticSpace.restrictLift` applied to $`g` and $`hg`: the factorisation through {forward_lean}`TauCeti.ComplexAnalyticSpace.restrict X V` of a
-  morphism $`g` into $`X` whose image lies in $`V`
-  ({forward}`TauCeti.ComplexAnalyticSpace.restrictLift_comp_ofRestrict`), unique by
-  {forward}`TauCeti.ComplexAnalyticSpace.eq_restrictLift`. When $`g` is an open immersion with image
-  exactly $`V`, the lift is an isomorphism
+* {forward}`TauCeti.ComplexAnalyticSpace.restrictLift` applied to $`g` and $`hg`: the factorisation
+  through {forward_lean}`TauCeti.ComplexAnalyticSpace.restrict X V` of a morphism $`g` into $`X`
+  whose image lies in $`V` ({forward}`TauCeti.ComplexAnalyticSpace.restrictLift_comp_ofRestrict`),
+  unique by {forward}`TauCeti.ComplexAnalyticSpace.eq_restrictLift`. When $`g` is an open immersion
+  with image exactly $`V`, the lift is an isomorphism
   ({forward}`TauCeti.ComplexAnalyticSpace.isIso_restrictLift`).
 
 ## References
@@ -72,8 +72,8 @@ variable {n : ℕ} {U : Opens (Fin n → ℂ)}
 
 /-- *Open subsets of local models are local models.* Every open subset {lean}`O` of the local model
 cut out by a finitely generated ideal {lean}`J` on $`U \subseteq \mathbb{C}^n` is the image of an
-open immersion over {lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` of the local model cut out by some finitely generated ideal
-$`K` on some open subset $`U'` of $`\mathbb{C}^n`. -/
+open immersion over {lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` of the local model cut out by
+some finitely generated ideal $`K` on some open subset $`U'` of $`\mathbb{C}^n`. -/
 theorem exists_isOpenImmersion_toOver_range_eq (hJ : J.FG) (O : Opens (toOver.{u} J).left) :
     ∃ (U' : Opens (Fin n → ℂ))
       (K : Ideal ((holomorphicStructureSheaf 𝓘(ℂ, Fin n → ℂ) U').presheaf.obj (op ⊤))), K.FG ∧
@@ -119,8 +119,8 @@ end closedAnalyticSubspace
 /-! ### Open immersions and open subspaces -/
 
 /-- *Open immersions into complex analytic spaces.* The source of a morphism over
-{lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` which is an open immersion into a complex analytic space is a complex analytic
-space. -/
+{lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` which is an open immersion into a complex analytic
+space is a complex analytic space. -/
 theorem IsComplexAnalyticSpace.of_isOpenImmersion
     {X Y : Over (Spec (CommRingCat.of (ULift.{u} ℂ))).toLocallyRingedSpace}
     (hX : IsComplexAnalyticSpace X) (f : Y ⟶ X) [LocallyRingedSpace.IsOpenImmersion f.left] :
@@ -160,8 +160,8 @@ namespace ComplexAnalyticSpace
 variable (X : ComplexAnalyticSpace.{u}) (V : Opens X.obj.left)
 
 /-- *Open subspaces of complex analytic spaces.* The restriction of a complex analytic space
-{lean}`X` to an open subset {lean}`V`, with the restricted structure sheaf, over {lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))`
-through {lean}`X`.
+{lean}`X` to an open subset {lean}`V`, with the restricted structure sheaf, over
+{lean}`AlgebraicGeometry.Spec (.of (ULift ℂ))` through {lean}`X`.
 
 The body is exposed so that the underlying locally ringed space of {lean}`X.restrict V` is
 definitionally the restriction of that of {lean}`X` ({forward}`restrict_obj_left`), as the type of

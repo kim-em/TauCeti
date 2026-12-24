@@ -11,62 +11,69 @@ import TauCeti.Geometry.Contact.Symplectization.Contactomorphism
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectizations over open subsets and lifts of local contactomorphisms
 
-Let `ξ` be a contact structure on a finite-dimensional manifold `M`, with annihilator line
-`ξ⁰ ⊂ T*M`, tautological one-form `θ_z(v) = z(dπ v)`
-(`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`) and symplectization `ξ⁰ ∖ 0`
-(`TauCeti.IsContactDistribution.annihilatorPunctured`), on which `dθ` is symplectic. For an open
-subset `U` of `M`, the restriction `ξ|_U : x ↦ (dι_x)⁻¹ (ξ x)` of `ξ` along the inclusion
-`ι : U → M` is a contact structure on `U`
-(`TauCeti.IsContactDistribution.comap_mfderiv_subtypeVal`), with its own annihilator line, form
-`θ_U` and symplectization.
+Let $`\xi` be a contact structure on a finite-dimensional manifold $`M`, with annihilator line
+$`\xi^0 \subset T\cdot M`, tautological one-form $`\theta_z(v) = z(d\pi\, v)`
+({name}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`) and symplectization
+$`\xi^0 \setminus 0` ({name}`TauCeti.IsContactDistribution.annihilatorPunctured`), on which
+$`d\theta` is symplectic. For an open subset $`U` of $`M`, the restriction
+$`\xi|_U : x \mapsto (d\iota_x)^{-1}(\xi(x))` of $`\xi` along the inclusion $`\iota : U \to M` is a
+contact structure on $`U` ({name}`TauCeti.IsContactDistribution.comap_mfderiv_subtypeVal`), with its
+own annihilator line, form $`\theta_U` and symplectization.
 
-The annihilator line of `ξ|_U` is identified with the part of `ξ⁰` over `U` by the diffeomorphism
-`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`. This file shows that this
-identification is compatible with the symplectization:
+The annihilator line of $`\xi|_U` is identified with the part of $`\xi^0` over $`U` by the
+diffeomorphism {name}`TauCeti.IsContMDiffDistribution.annihilatorOpensDiffeomorph`. This file shows
+that this identification is compatible with the symplectization:
 
-* it pulls `θ` back to `θ_U`
-  (`TauCeti.IsContactDistribution.mpullback_annihilatorOpensDiffeomorph_annihilatorLiouvilleForm`),
-  hence `dθ` back to `dθ_U` (`TauCeti.IsContactDistribution` lemma
-  `mpullback_annihilatorOpensDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm`);
-* it maps the symplectization of `ξ|_U` onto the part of the symplectization of `ξ` over `U`
-  (`TauCeti.IsContactDistribution.annihilatorOpensDiffeomorph_mem_annihilatorPunctured_iff`).
+* it pulls $`\theta` back to $`\theta_U`
+  ({forward}`TauCeti.IsContactDistribution.mpullback_annihilatorOpensDiffeomorph_annihilatorLiouvilleForm`),
+  hence $`d\theta` back to $`d\theta_U` ({name}`TauCeti.IsContactDistribution` lemma
+  {forward (full := TauCeti.IsContactDistribution.mpullback_annihilatorOpensDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm)}`mpullback_annihilatorOpensDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm`);
+* it maps the symplectization of $`\xi|_U` onto the part of the symplectization of $`\xi` over $`U`
+  ({forward}`TauCeti.IsContactDistribution.annihilatorOpensDiffeomorph_mem_annihilatorPunctured_iff`).
 
 So the symplectization of the restriction of a contact structure to an open subset is the
-restriction of its symplectization, as an exact symplectic manifold. The proof is the
-corresponding statement for cotangent bundles: the inclusion `T*U → T*M` pulls the Liouville form
-of `T*M` back to that of `T*U` (`TauCeti.CotangentBundle.mpullback_openInclusion_liouvilleForm`),
-and the identification of annihilator lines is that inclusion read in the cotangent bundles
-(`TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`).
+restriction of its symplectization, as an exact symplectic manifold. The proof is the corresponding
+statement for cotangent bundles: the inclusion $`T\cdot U \to T\cdot M` pulls the Liouville form of
+$`T\cdot M` back to that of $`T\cdot U`
+({name}`TauCeti.CotangentBundle.mpullback_openInclusion_liouvilleForm`), and the identification of
+annihilator lines is that inclusion read in the cotangent bundles
+({name}`TauCeti.IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph`).
 
-The same identifications lift **local contactomorphisms** to the symplectizations. Let `Ψ` be a
-diffeomorphism from an open subset `U` of `M` onto an open subset `U'` of `N` whose differential
-carries `ξ` onto a contact structure `ξ'` on `N`, such as a contact Darboux chart or a germ of a
-Gray isotopy. It need not extend to `M`, and no contact form or coorientation is chosen. Its lift
-`Diffeomorph.annihilatorOpensLift` is a diffeomorphism from the part of `ξ⁰` over `U` onto the part
-of `ξ'⁰` over `U'`. It preserves the tautological one-forms and restricts to an exact
-symplectomorphism between the symplectizations `ξ⁰ ∖ 0` and `ξ'⁰ ∖ 0` over `U` and `U'`:
+The same identifications lift *local contactomorphisms* to the symplectizations. Let $`\Psi` be a
+diffeomorphism from an open subset $`U` of $`M` onto an open subset $`U'` of $`N` whose differential
+carries $`\xi` onto a contact structure $`\xi'` on $`N`, such as a contact Darboux chart or a germ
+of a Gray isotopy. It need not extend to $`M`, and no contact form or coorientation is chosen. Its
+lift {name}`Diffeomorph.annihilatorOpensLift` is a diffeomorphism from the part of $`\xi^0` over
+$`U` onto the part of $`\xi'^0` over $`U'`. It preserves the tautological one-forms and restricts to
+an exact symplectomorphism between the symplectizations $`\xi^0 \setminus 0` and
+$`\xi'^0 \setminus 0` over $`U` and $`U'`:
 
-* it pulls `θ'` back to `θ`
-  (`Diffeomorph.mpullback_annihilatorOpensLift_annihilatorLiouvilleForm`), hence `dθ'` back to
-  `dθ` (`Diffeomorph.mpullback_annihilatorOpensLift_mextDerivₗ_annihilatorLiouvilleForm`);
+* it pulls $`\theta'` back to $`\theta`
+  ({forward}`Diffeomorph.mpullback_annihilatorOpensLift_annihilatorLiouvilleForm`), hence
+  $`d\theta'` back to $`d\theta`
+  ({forward}`Diffeomorph.mpullback_annihilatorOpensLift_mextDerivₗ_annihilatorLiouvilleForm`);
 * it maps the symplectization onto the symplectization
-  (`Diffeomorph.annihilatorOpensLift_mem_annihilatorPunctured_iff`), since it sends exactly the
-  zero covectors to zero (`Diffeomorph.annihilatorOpensLift_snd_eq_zero_iff`);
-* it is the only smooth map covering `Ψ` that pulls `θ'` back to `θ`
-  (`Diffeomorph.eq_annihilatorOpensLift_of_mpullback_annihilatorLiouvilleForm`).
+  ({forward}`Diffeomorph.annihilatorOpensLift_mem_annihilatorPunctured_iff`), since it sends exactly
+  the zero covectors to zero ({name}`Diffeomorph.annihilatorOpensLift_snd_eq_zero_iff`);
+* it is the only smooth map covering $`\Psi` that pulls $`\theta'` back to $`\theta`
+  ({forward}`Diffeomorph.eq_annihilatorOpensLift_of_mpullback_annihilatorLiouvilleForm`).
 
-These follow from the corresponding statements for the lift of `Ψ` as a contactomorphism of the
-restrictions `ξ|_U` and `ξ'|_U'` (`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm`
-and `Diffeomorph.eq_annihilatorLift_of_mpullback_annihilatorLiouvilleForm`), transported by the
+These follow from the corresponding statements for the lift of $`\Psi` as a contactomorphism of the
+restrictions $`\xi|_U` and $`\xi'|_U'`
+({name}`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm` and
+{name}`Diffeomorph.eq_annihilatorLift_of_mpullback_annihilatorLiouvilleForm`), transported by the
 identifications above.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization of a contact structure).
 -/
 
@@ -88,14 +95,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [Nonempty M] {ξ : Π x : M, Submodule ℝ (TangentSpace I x)}
   (hξ : IsContactDistribution I ∞ ξ) (U : Opens M)
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldSymplectizationOpens : IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **The symplectization of a restriction is the restriction of the symplectization.** The
-identification of the annihilator line of the restriction `ξ|_U` of `ξ` to an open subset `U` with
-the part of `ξ⁰` over `U` pulls the tautological one-form `θ` of `ξ⁰` back to that of `(ξ|_U)⁰`. -/
+/-- *The symplectization of a restriction is the restriction of the symplectization.* The
+identification of the annihilator line of the restriction $`\xi|_U` of {lean}`ξ` to an open subset
+{lean}`U` with the part of $`\xi^0` over {lean}`U` pulls the tautological one-form $`\theta` of
+$`\xi^0` back to that of $`(\xi|_U)^0`. -/
 theorem mpullback_annihilatorOpensDiffeomorph_annihilatorLiouvilleForm [Nonempty U] :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -136,10 +144,11 @@ theorem mpullback_annihilatorOpensDiffeomorph_annihilatorLiouvilleForm [Nonempty
       (funext IsContMDiffDistribution.annihilatorInclusion_annihilatorOpensDiffeomorph),
     mpullback_openInclusion_liouvilleForm]
 
-/-- **The symplectic form of the symplectization of a restriction is the restriction.** The
-identification of the annihilator line of the restriction `ξ|_U` of `ξ` to an open subset `U` with
-the part of `ξ⁰` over `U` pulls the exterior derivative `dθ` of the tautological one-form of `ξ⁰`,
-the symplectic form of the symplectization of `ξ`, back to `dθ_U`. -/
+/-- *The symplectic form of the symplectization of a restriction is the restriction.* The
+identification of the annihilator line of the restriction $`\xi|_U` of {lean}`ξ` to an open subset
+{lean}`U` with the part of $`\xi^0` over {lean}`U` pulls the exterior derivative $`d\theta` of the
+tautological one-form of $`\xi^0`, the symplectic form of the symplectization of {lean}`ξ`, back to
+$`d\theta_U`. -/
 theorem mpullback_annihilatorOpensDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm [Nonempty U] :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -172,9 +181,9 @@ theorem mpullback_annihilatorOpensDiffeomorph_mextDerivₗ_annihilatorLiouvilleF
   rw [← SmoothForm.mextDerivₗ_mpullback,
     hξ.mpullback_annihilatorOpensDiffeomorph_annihilatorLiouvilleForm U]
 
-/-- **The symplectization of a restriction is the part of the symplectization over the open
-subset.** A covector annihilating the restriction `ξ|_U` of `ξ` to an open subset `U` is nonzero
-exactly when the corresponding covector of `ξ⁰` is. -/
+/-- *The symplectization of a restriction is the part of the symplectization over the open subset.*
+A covector annihilating the restriction $`\xi|_U` of {lean}`ξ` to an open subset {lean}`U` is
+nonzero exactly when the corresponding covector of $`\xi^0` is. -/
 theorem annihilatorOpensDiffeomorph_mem_annihilatorPunctured_iff [Nonempty U]
     {z : TotalSpace (Fin 1 → ℝ) fun x : U ↦ annihilatorSpace I
       (fun y : U ↦ (ξ y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x} :
@@ -206,22 +215,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hΨ : ∀ (x : U) (v : TangentSpace I (x : M)), v ∈ ξ x ↔ mfderiv I J Ψ x v ∈ ξ' (Ψ x))
   (hξ : IsContactDistribution I ∞ ξ) (hξ' : IsContactDistribution J ∞ ξ')
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldSymplectizationOpensLiftSource :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on the target, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the target, as for the source. -/
 local instance instIsManifoldSymplectizationOpensLiftTarget :
     IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **Transporting the tautological one-forms to the restrictions.** Read through the
-identifications `A` of `(ξ|_U)⁰` and `C` of `(ξ'|_U')⁰` with the parts of `ξ⁰` and `ξ'⁰` over `U`
-and `U'`, a smooth map `G'` from `(ξ|_U)⁰` to `(ξ'|_U')⁰` pulls the tautological one-form of
-`(ξ'|_U')⁰` back to that of `(ξ|_U)⁰` exactly when `C ∘ G' ∘ A⁻¹` pulls `θ'` back to the
-restriction of `θ`. -/
+/-- *Transporting the tautological one-forms to the restrictions.* Read through the identifications
+$`A` of $`(\xi|_U)^0` and $`C` of $`(\xi'|_U')^0` with the parts of $`\xi^0` and $`\xi'^0` over
+{lean}`U` and {lean}`U'`, a smooth map {lean}`G'` from $`(\xi|_U)^0` to $`(\xi'|_U')^0` pulls the
+tautological one-form of $`(\xi'|_U')^0` back to that of $`(\xi|_U)^0` exactly when
+$`C \circ G' \circ A^{-1}` pulls $`\theta'` back to the restriction of $`\theta`. -/
 private theorem mpullback_annihilatorOpensDiffeomorph_comp_annihilatorLiouvilleForm_iff
     [Nonempty U'] {G' : (TotalSpace (Fin 1 → ℝ) fun x : U ↦ annihilatorSpace I
       (fun y : U ↦ (ξ y).comap (mfderiv I I (Subtype.val : U → M) y).toLinearMap) x) →
@@ -299,11 +308,12 @@ private theorem mpullback_annihilatorOpensDiffeomorph_comp_annihilatorLiouvilleF
   -- The two sides now differ only in how the composite `Subtype.val ∘ C ∘ G' ∘ A⁻¹` is bracketed.
   simp only [Function.comp_assoc]
 
-/-- **The lift of a local contactomorphism preserves the tautological one-form.** Let `Ψ` be a
-diffeomorphism from an open subset `U` of `M` onto an open subset `U'` of `N` whose differential
-carries the contact structure `ξ` onto `ξ'`. Its lift from the part of `ξ⁰` over `U` to the part
-of `ξ'⁰` over `U'` pulls the tautological one-form `θ'` of `ξ'⁰` back to the tautological one-form
-`θ` of `ξ⁰`, restricted to the part over `U`. -/
+/-- *The lift of a local contactomorphism preserves the tautological one-form.* Let {lean}`Ψ` be a
+diffeomorphism from an open subset {lean}`U` of {lean}`M` onto an open subset {lean}`U'` of
+{lean}`N` whose differential carries the contact structure {lean}`ξ` onto {lean}`ξ'`. Its lift from
+the part of $`\xi^0` over {lean}`U` to the part of $`\xi'^0` over {lean}`U'` pulls the tautological
+one-form $`\theta'` of $`\xi'^0` back to the tautological one-form $`\theta` of $`\xi^0`, restricted
+to the part over {lean}`U`. -/
 theorem mpullback_annihilatorOpensLift_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -350,9 +360,10 @@ theorem mpullback_annihilatorOpensLift_annihilatorLiouvilleForm :
   exact (SmoothForm.mpullback_congr _ _ (by rw [coe_annihilatorOpensLift]) _).trans
     ((mpullback_annihilatorOpensDiffeomorph_comp_annihilatorLiouvilleForm_iff hξ hξ' _).2 hB)
 
-/-- **The lift of a local contactomorphism is symplectic.** The lift of `Ψ` from the part of `ξ⁰`
-over `U` to the part of `ξ'⁰` over `U'` pulls the symplectic form `dθ'` of the symplectization of
-`ξ'` back to `dθ`, restricted to the part over `U`. -/
+/-- *The lift of a local contactomorphism is symplectic.* The lift of {lean}`Ψ` from the part of
+$`\xi^0` over {lean}`U` to the part of $`\xi'^0` over {lean}`U'` pulls the symplectic form
+$`d\theta'` of the symplectization of {lean}`ξ'` back to $`d\theta`, restricted to the part over
+{lean}`U`. -/
 theorem mpullback_annihilatorOpensLift_mextDerivₗ_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -383,8 +394,8 @@ theorem mpullback_annihilatorOpensLift_mextDerivₗ_annihilatorLiouvilleForm :
     Ψ.mpullback_annihilatorOpensLift_annihilatorLiouvilleForm hΨ hξ hξ']
 
 omit [Nonempty U] in
-/-- **The lift of a local contactomorphism maps the symplectization onto the symplectization.** A
-covector of `ξ⁰` over `U` is nonzero exactly when its lift is. -/
+/-- *The lift of a local contactomorphism maps the symplectization onto the symplectization.* A
+covector of $`\xi^0` over {lean}`U` is nonzero exactly when its lift is. -/
 theorem annihilatorOpensLift_mem_annihilatorPunctured_iff :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     letI := hξ'.isContMDiffDistribution.annihilatorFiberBundle hξ'.finrank_sub_one_add_one
@@ -399,9 +410,10 @@ theorem annihilatorOpensLift_mem_annihilatorPunctured_iff :
   simp only [IsContactDistribution.mem_annihilatorPunctured, ne_eq,
     annihilatorOpensLift_snd_eq_zero_iff]
 
-/-- **The lift of a local contactomorphism is the unique lift preserving the tautological
-one-form.** A smooth map `G` from the part of `ξ⁰` over `U` to `ξ'⁰`, covering `Ψ` and pulling the
-tautological one-form `θ'` of `ξ'⁰` back to the restriction of `θ`, is the lift of `Ψ`. -/
+/-- *The lift of a local contactomorphism is the unique lift preserving the tautological one-form.*
+A smooth map {lean}`G` from the part of $`\xi^0` over {lean}`U` to $`\xi'^0`, covering {lean}`Ψ` and
+pulling the tautological one-form $`\theta'` of $`\xi'^0` back to the restriction of $`\theta`, is
+the lift of {lean}`Ψ`. -/
 theorem eq_annihilatorOpensLift_of_mpullback_annihilatorLiouvilleForm
     {G : annihilatorOpens ξ (Fin 1 → ℝ) U → TotalSpace (Fin 1 → ℝ) fun y ↦ annihilatorSpace J ξ' y}
     (hproj : ∀ z, (G z).proj = Ψ ⟨z.val.proj, mem_annihilatorOpens.1 z.property⟩) :

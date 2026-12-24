@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Subdivision.Incidence
 
+set_option doc.verso true
+
 /-!
 # Subdivision invariance of signed polyhedral boundaries
 
@@ -15,10 +17,12 @@ internal facets occur in pairs with opposite signs, while external facets subdiv
 the original signed facets. A further refinement puts arbitrary subdivisions on one complex.
 
 Adapted from the complex refinement, internal and external facet, and subdivision proofs in
-`Mei/Geometry/Convex/PolyhedralCochain/` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+[Mei/Geometry/Convex/PolyhedralCochain/](https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -254,7 +258,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 /-- Refine the entire signed boundary sum into external pieces in a complex
 subdivision. Every summand is a signed facet of a refined parent, by
-`existsUnique_mem_subdivisionPieces_mem_boundaryFacets`. -/
+{name}`existsUnique_mem_subdivisionPieces_mem_boundaryFacets`. -/
 private theorem cellCoboundary_eq_sum_subdivisionPieces (σ : OrientedCell h k)
     {C : FinitePolyhedralComplex h}
     (hQ : IsOrientedSubdivision σ (σ.subdivisionPieces C)) (c : E) :

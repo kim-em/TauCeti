@@ -8,25 +8,30 @@ module
 public import TauCeti.Geometry.Lie.Adjoint.OperatorExponential
 public import TauCeti.Analysis.Normed.Algebra.OneSubExpNegDivSelf.Basic
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach-algebra dexp factor
 
 This file evaluates the regularized exponential quotient at the bounded commutator operator. The
-result is the Banach-algebra realization of `(1 - exp (-ad x)) / ad x`, the left-trivialized
-factor in the differential of a Lie-group exponential.
+result is the Banach-algebra realization of
+$`(1 - \exp(-\operatorname{ad}(x))) / \operatorname{ad}(x)`, the left-trivialized factor in the
+differential of a Lie-group exponential.
 
 ## Main definitions
 
-* `TauCeti.Lie.banachDexpFactor`: the regularized quotient at the bounded commutator.
+* {forward}`TauCeti.Lie.banachDexpFactor`: the regularized quotient at the bounded commutator.
 
 ## Main results
 
-* `TauCeti.Lie.continuousCommutator_mul_banachDexpFactor`: the operator quotient identity.
-* `TauCeti.Lie.banachDexpFactor_mul_continuousCommutator`: the symmetric quotient identity.
-* `TauCeti.Lie.commute_continuousCommutator_banachDexpFactor`: the factor commutes with `ad x`.
-* `TauCeti.Lie.continuousCommutator_banachDexpFactor_apply`: its concrete conjugation form.
-* `TauCeti.Lie.banachDexpFactor_continuousCommutator_apply`: the symmetric pointwise form.
+* {forward}`TauCeti.Lie.continuousCommutator_mul_banachDexpFactor`: the operator quotient identity.
+* {forward}`TauCeti.Lie.banachDexpFactor_mul_continuousCommutator`: the symmetric quotient identity.
+* {forward}`TauCeti.Lie.commute_continuousCommutator_banachDexpFactor`: the factor commutes with
+  $`\operatorname{ad}(x)`.
+* {forward}`TauCeti.Lie.continuousCommutator_banachDexpFactor_apply`: its concrete conjugation form.
+* {forward}`TauCeti.Lie.banachDexpFactor_continuousCommutator_apply`: the symmetric pointwise form.
 -/
 
 public section
@@ -40,7 +45,7 @@ open NormedSpace
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
 /-- The Banach-algebra realization of the regularized operator quotient
-`(1 - exp (-ad x)) / ad x`. -/
+$`(1 - \exp(-\operatorname{ad}(x))) / \operatorname{ad}(x)`. -/
 noncomputable def banachDexpFactor (x : R) : R →L[ℝ] R :=
   oneSubExpNegDivSelf ℝ (continuousCommutator ℝ x)
 

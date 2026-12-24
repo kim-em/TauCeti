@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # Descent of heights from the polar cover
 

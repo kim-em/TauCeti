@@ -13,53 +13,58 @@ public import TauCeti.Geometry.Euclidean.Voronoi.Strict
 
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Voronoi cells
 
-The Voronoi cell of a point `x` with respect to a set `A` of a pseudometric space consists of the
-points that are at least as close to `x` as to every point of `A`. This file develops the closed
-cells of an arbitrary set of nuclei: they are closed, they cover the space when `A` is a nonempty
+The Voronoi cell of a point $`x` with respect to a set $`A` of a pseudometric space consists of the
+points that are at least as close to $`x` as to every point of $`A`. This file develops the closed
+cells of an arbitrary set of nuclei: they are closed, they cover the space when $`A` is a nonempty
 closed subset of a proper space, and distinct nuclei have distinct cells. In a strictly convex
-real normed space the interior of the cell of `x` consists of points strictly closer to `x` than
+real normed space the interior of the cell of $`x` consists of points strictly closer to $`x` than
 to every other nucleus, so the cells of distinct nuclei overlap only in their boundaries. In a
 real inner product space the cells are intersections of closed half-spaces, hence convex; in a
-complete space the cell of a point in the interior of the convex hull of `A` is bounded, by the
+complete space the cell of a point in the interior of the convex hull of $`A` is bounded, by the
 uniform boundedness principle, and in a proper space it is compact.
 
 ## Main definitions
 
-* `TauCeti.voronoiCellSet A x`: the Voronoi cell `{y | ∀ z ∈ A, dist y x ≤ dist y z}`.
-* `TauCeti.voronoiCellNC A x`: the Voronoi cell as a nonempty compact set when it is compact, and
-  `{x}` otherwise.
-* `TauCeti.voronoiTess A`: the set of the nonempty compact sets that are Voronoi cells of points
-  of `A`.
+* {forward}`TauCeti.voronoiCellSet` of $`A` and $`x`: the Voronoi cell
+  $`\{y \mid \forall z \in A, \operatorname{dist}(y, x) \le \operatorname{dist}(y, z)\}`.
+* {forward}`TauCeti.voronoiCellNC` of $`A` and $`x`: the Voronoi cell as a nonempty compact set when
+  it is compact, and $`\{x\}` otherwise.
+* {forward}`TauCeti.voronoiTess` of $`A`: the set of the nonempty compact sets that are Voronoi
+  cells of points of $`A`.
 
 ## Main results
 
-* `TauCeti.isClosed_voronoiCellSet`, `TauCeti.mem_voronoiCellSet_self`,
-  `TauCeti.voronoiCellSet_anti`: the cell is closed, contains its nucleus and decreases in `A`.
-* `TauCeti.iUnion_voronoiCellSet_eq_univ`: the cells of the points of a nonempty closed subset of
-  a proper space cover the space.
-* `TauCeti.voronoiCellSet_injOn`: distinct points of `A` have distinct cells.
-* `TauCeti.dist_lt_dist_of_mem_interior_voronoiCellSet`,
-  `TauCeti.disjoint_interior_voronoiCellSet`: in a strictly convex space, an interior point of the
-  cell of `x` is strictly closer to `x` than to every other point of `A`, and the interior of the
-  cell of `x ∈ A` does not meet the cell of another point of `A`.
-* `TauCeti.interior_voronoiCellSet_range`: for finitely many distinct nuclei the interior of the
-  cell is the strict Voronoi cell `TauCeti.strictVoronoiCell`.
-* `TauCeti.voronoiCellSet_eq_biInter_le_inner`, `TauCeti.convex_voronoiCellSet`: in a real
-  inner product space the cell is an intersection of closed half-spaces, hence convex.
-* `TauCeti.isBounded_voronoiCellSet`, `TauCeti.isCompact_voronoiCellSet`: the cell of a point in
-  the interior of the convex hull of `A` is bounded in a complete space and compact in a proper
-  space, for instance a finite-dimensional one; in particular every cell is then compact when the
-  convex hull of `A` is the whole space.
+* {forward}`TauCeti.isClosed_voronoiCellSet`, {forward}`TauCeti.mem_voronoiCellSet_self`,
+  {forward}`TauCeti.voronoiCellSet_anti`: the cell is closed, contains its nucleus and decreases in
+  $`A`.
+* {forward}`TauCeti.iUnion_voronoiCellSet_eq_univ`: the cells of the points of a nonempty closed
+  subset of a proper space cover the space.
+* {forward}`TauCeti.voronoiCellSet_injOn`: distinct points of $`A` have distinct cells.
+* {forward}`TauCeti.dist_lt_dist_of_mem_interior_voronoiCellSet`,
+  {forward}`TauCeti.disjoint_interior_voronoiCellSet`: in a strictly convex space, an interior point
+  of the cell of $`x` is strictly closer to $`x` than to every other point of $`A`, and the interior
+  of the cell of $`x \in A` does not meet the cell of another point of $`A`.
+* {forward}`TauCeti.interior_voronoiCellSet_range`: for finitely many distinct nuclei the interior
+  of the cell is the strict Voronoi cell {name}`TauCeti.strictVoronoiCell`.
+* {forward}`TauCeti.voronoiCellSet_eq_biInter_le_inner`, {forward}`TauCeti.convex_voronoiCellSet`:
+  in a real inner product space the cell is an intersection of closed half-spaces, hence convex.
+* {forward}`TauCeti.isBounded_voronoiCellSet`, {forward}`TauCeti.isCompact_voronoiCellSet`: the cell
+  of a point in the interior of the convex hull of $`A` is bounded in a complete space and compact
+  in a proper space, for instance a finite-dimensional one; in particular every cell is then compact
+  when the convex hull of $`A` is the whole space.
 
 ## References
 
-* R. Schneider, W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, §10.2, pp. 470–472
+* R. Schneider, W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, §10.2, pp. 470–472
   (the boundedness criterion before Theorem 10.2.1).
-* G. Last, M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last, M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   (9.12), p. 87.
 -/
 
@@ -76,8 +81,8 @@ section PseudoMetric
 
 variable {X : Type*} [PseudoMetricSpace X] {A B : Set X} {x x' y z : X}
 
-/-- The **Voronoi cell** of `x` with respect to `A`: the points at least as close to `x` as to
-every point of `A`. The point `x` need not belong to `A`. -/
+/-- The *Voronoi cell* of {lean}`x` with respect to {lean}`A`: the points at least as close to
+{lean}`x` as to every point of {lean}`A`. The point {lean}`x` need not belong to {lean}`A`. -/
 def voronoiCellSet (A : Set X) (x : X) : Set X :=
   {y | ∀ z ∈ A, dist y x ≤ dist y z}
 
@@ -85,13 +90,13 @@ def voronoiCellSet (A : Set X) (x : X) : Set X :=
 theorem voronoiCellSet_def (A : Set X) (x : X) :
     voronoiCellSet A x = {y | ∀ z ∈ A, dist y x ≤ dist y z} := (rfl)
 
-/-- A point lies in the Voronoi cell of `x` exactly when it is at least as close to `x` as to
-every point of `A`. -/
+/-- A point lies in the Voronoi cell of {lean}`x` exactly when it is at least as close to {lean}`x`
+as to every point of {lean}`A`. -/
 @[simp]
 theorem mem_voronoiCellSet : y ∈ voronoiCellSet A x ↔ ∀ z ∈ A, dist y x ≤ dist y z := Iff.rfl
 
-/-- For a nonempty `A`, a point `y` lies in the Voronoi cell of `x` exactly when its distance to
-`x` is at most its distance to `A`. -/
+/-- For a nonempty {lean}`A`, a point {lean}`y` lies in the Voronoi cell of {lean}`x` exactly when
+its distance to {lean}`x` is at most its distance to {lean}`A`. -/
 theorem mem_voronoiCellSet_iff_le_infDist (hA : A.Nonempty) :
     y ∈ voronoiCellSet A x ↔ dist y x ≤ infDist y A := by
   rw [mem_voronoiCellSet, le_infDist hA]
@@ -101,8 +106,8 @@ theorem mem_voronoiCellSet_self (A : Set X) (x : X) : x ∈ voronoiCellSet A x :
   rw [dist_self]
   exact dist_nonneg
 
-/-- The Voronoi cell is the intersection, over the points `z` of `A`, of the sets of points at
-least as close to `x` as to `z`. -/
+/-- The Voronoi cell is the intersection, over the points $`z` of {lean}`A`, of the sets of points
+at least as close to {lean}`x` as to $`z`. -/
 theorem voronoiCellSet_eq_biInter (A : Set X) (x : X) :
     voronoiCellSet A x = ⋂ z ∈ A, {y | dist y x ≤ dist y z} := by
   ext y
@@ -113,7 +118,7 @@ theorem isClosed_voronoiCellSet (A : Set X) (x : X) : IsClosed (voronoiCellSet A
   rw [voronoiCellSet_eq_biInter]
   exact isClosed_biInter fun z _ ↦ isClosed_le (by fun_prop) (by fun_prop)
 
-/-- The Voronoi cell of `x` decreases when points are added to `A`. -/
+/-- The Voronoi cell of {lean}`x` decreases when points are added to {lean}`A`. -/
 theorem voronoiCellSet_anti (h : A ⊆ B) (x : X) : voronoiCellSet B x ⊆ voronoiCellSet A x :=
   fun _ hy z hz ↦ hy z (h hz)
 
@@ -130,7 +135,7 @@ theorem voronoiCellSet_union (A B : Set X) (x : X) :
   simp only [mem_voronoiCellSet, mem_union, mem_inter_iff, or_imp, forall_and]
 
 /-- Every point of a proper space lies in the Voronoi cell of some point of a nonempty closed
-set `A`: a nearest point of `A`. -/
+set {lean}`A`: a nearest point of {lean}`A`. -/
 theorem exists_mem_voronoiCellSet [ProperSpace X] (hA : IsClosed A) (hne : A.Nonempty) (y : X) :
     ∃ x ∈ A, y ∈ voronoiCellSet A x := by
   obtain ⟨x, hx, hxy⟩ := hA.exists_infDist_eq_dist hne y
@@ -152,25 +157,26 @@ theorem strictVoronoiCell_subset_voronoiCellSet {ι : Type*} (p : ι → X) (i :
   · exact le_rfl
   · exact (mem_strictVoronoiCell.1 hy j hji).le
 
-/-- The Voronoi cell as a nonempty compact set when it is compact, and `{x}` otherwise. -/
+/-- The Voronoi cell as a nonempty compact set when it is compact, and $`\{x\}` otherwise. -/
 def voronoiCellNC (A : Set X) (x : X) : NonemptyCompacts X :=
   open Classical in
   if h : IsCompact (voronoiCellSet A x) then
     ⟨⟨voronoiCellSet A x, h⟩, ⟨x, mem_voronoiCellSet_self A x⟩⟩
   else {x}
 
-/-- When the Voronoi cell is compact, `voronoiCellNC A x` is the Voronoi cell. -/
+/-- When the Voronoi cell is compact, {lean}`voronoiCellNC A x` is the Voronoi cell. -/
 theorem coe_voronoiCellNC (h : IsCompact (voronoiCellSet A x)) :
     (voronoiCellNC A x : Set X) = voronoiCellSet A x := by
   simp only [voronoiCellNC, h, ↓reduceDIte]
   exact (NonemptyCompacts.coe_mk _ _).trans (Compacts.coe_mk _ _)
 
-/-- When the Voronoi cell is not compact, `voronoiCellNC A x` is the singleton `{x}`. -/
+/-- When the Voronoi cell is not compact, {lean}`voronoiCellNC A x` is the singleton $`\{x\}`. -/
 theorem voronoiCellNC_of_not_isCompact (h : ¬ IsCompact (voronoiCellSet A x)) :
     voronoiCellNC A x = {x} := by
   simp only [voronoiCellNC, h, ↓reduceDIte]
 
-/-- The nucleus `x` belongs to `voronoiCellNC A x`, whether or not the cell is compact. -/
+/-- The nucleus {lean}`x` belongs to {lean}`voronoiCellNC A x`, whether or not the cell is compact.
+-/
 theorem mem_voronoiCellNC_self (A : Set X) (x : X) : x ∈ voronoiCellNC A x := by
   by_cases h : IsCompact (voronoiCellSet A x)
   · rw [← SetLike.mem_coe, coe_voronoiCellNC h]
@@ -178,18 +184,18 @@ theorem mem_voronoiCellNC_self (A : Set X) (x : X) : x ∈ voronoiCellNC A x := 
   · rw [voronoiCellNC_of_not_isCompact h]
     exact mem_singleton x
 
-/-- The set of the nonempty compact sets that are Voronoi cells of points of `A`. Points of `A`
-whose cell is not compact contribute nothing. -/
+/-- The set of the nonempty compact sets that are Voronoi cells of points of {lean}`A`. Points of
+{lean}`A` whose cell is not compact contribute nothing. -/
 def voronoiTess (A : Set X) : Set (NonemptyCompacts X) :=
   {K | ∃ x ∈ A, (K : Set X) = voronoiCellSet A x}
 
-/-- A nonempty compact set belongs to `voronoiTess A` exactly when it is the Voronoi cell of a
-point of `A`. -/
+/-- A nonempty compact set belongs to {lean}`voronoiTess A` exactly when it is the Voronoi cell of a
+point of {lean}`A`. -/
 @[simp]
 theorem mem_voronoiTess {K : NonemptyCompacts X} :
     K ∈ voronoiTess A ↔ ∃ x ∈ A, (K : Set X) = voronoiCellSet A x := Iff.rfl
 
-/-- The compact Voronoi cell of a point of `A` belongs to `voronoiTess A`. -/
+/-- The compact Voronoi cell of a point of {lean}`A` belongs to {lean}`voronoiTess A`. -/
 theorem voronoiCellNC_mem_voronoiTess (hx : x ∈ A) (h : IsCompact (voronoiCellSet A x)) :
     voronoiCellNC A x ∈ voronoiTess A :=
   ⟨x, hx, coe_voronoiCellNC h⟩
@@ -200,14 +206,14 @@ section Metric
 
 variable {X : Type*} [MetricSpace X] {A : Set X} {x x' : X}
 
-/-- The only point of `A` in the Voronoi cell of `x` is `x` itself. -/
+/-- The only point of {lean}`A` in the Voronoi cell of {lean}`x` is {lean}`x` itself. -/
 theorem eq_of_mem_of_mem_voronoiCellSet (hx' : x' ∈ A) (h : x' ∈ voronoiCellSet A x) :
     x' = x := by
   have h0 := h x' hx'
   rw [dist_self] at h0
   exact dist_le_zero.1 h0
 
-/-- Distinct points of `A` have distinct Voronoi cells. -/
+/-- Distinct points of {lean}`A` have distinct Voronoi cells. -/
 theorem voronoiCellSet_injOn (A : Set X) : InjOn (voronoiCellSet A) A := fun _ _ x' hx' h ↦
   (eq_of_mem_of_mem_voronoiCellSet hx' (h ▸ mem_voronoiCellSet_self A x')).symm
 
@@ -218,8 +224,8 @@ section StrictConvex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [StrictConvexSpace ℝ E]
   {A : Set E} {x x' y z : E}
 
-/-- In a strictly convex space, an interior point of the Voronoi cell of `x` is strictly closer
-to `x` than to every other point of `A`. -/
+/-- In a strictly convex space, an interior point of the Voronoi cell of {lean}`x` is strictly
+closer to {lean}`x` than to every other point of {lean}`A`. -/
 theorem dist_lt_dist_of_mem_interior_voronoiCellSet (hy : y ∈ interior (voronoiCellSet A x))
     (hz : z ∈ A) (hzx : z ≠ x) : dist y x < dist y z := by
   refine lt_of_le_of_ne (interior_subset hy z hz) fun heq ↦ hzx ?_
@@ -249,9 +255,9 @@ theorem dist_lt_dist_of_mem_interior_voronoiCellSet (hy : y ∈ interior (vorono
   rw [norm_smul, Real.norm_of_nonneg ht0.le, ← dist_eq_norm, ← dist_eq_norm, heq] at h4
   linarith
 
-/-- In a strictly convex space, the interior of the Voronoi cell of a point `x ∈ A` does not meet
-the Voronoi cell of another point of `A`. In particular the interiors of the cells of distinct
-points of `A` are disjoint. -/
+/-- In a strictly convex space, the interior of the Voronoi cell of a point $`x \in A` does not meet
+the Voronoi cell of another point of {lean}`A`. In particular the interiors of the cells of distinct
+points of {lean}`A` are disjoint. -/
 theorem disjoint_interior_voronoiCellSet (hx : x ∈ A) (hx' : x' ∈ A) (hne : x ≠ x') :
     Disjoint (interior (voronoiCellSet A x)) (voronoiCellSet A x') :=
   disjoint_left.2 fun _ hy hy' ↦
@@ -274,9 +280,9 @@ section InnerProduct
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {A : Set E}
   {x y z : E}
 
-/-- The Voronoi cell of `x` is an intersection of closed half-spaces, written relative to an
-arbitrary basepoint `c`: the half-space of `z ∈ A` is bounded by the perpendicular bisector of
-`x` and `z`. -/
+/-- The Voronoi cell of {lean}`x` is an intersection of closed half-spaces, written relative to an
+arbitrary basepoint {lean}`c`: the half-space of $`z \in A` is bounded by the perpendicular bisector
+of {lean}`x` and $`z`. -/
 theorem voronoiCellSet_eq_biInter_le_inner (A : Set E) (x c : E) :
     voronoiCellSet A x =
       ⋂ z ∈ A, {y | (‖x - c‖ ^ 2 - ‖z - c‖ ^ 2) / 2 ≤ ⟪y - c, x - z⟫} := by
@@ -284,8 +290,9 @@ theorem voronoiCellSet_eq_biInter_le_inner (A : Set E) (x c : E) :
   simp only [mem_voronoiCellSet, mem_iInter, mem_ofPred_eq, dist_eq_norm, ← not_lt,
     norm_sub_lt_norm_sub_iff_inner_sub_lt (c := c)]
 
-/-- A point `y` of the Voronoi cell of `x` satisfies `⟪y - x, z - x⟫ ≤ ‖z - x‖ ^ 2 / 2` for every
-`z ∈ A`: it lies on the side of `x` of the perpendicular bisector of `x` and `z`. -/
+/-- A point {lean}`y` of the Voronoi cell of {lean}`x` satisfies
+{lean}`⟪y - x, z - x⟫ ≤ ‖z - x‖ ^ 2 / 2` for every $`z \in A`: it lies on the side of {lean}`x` of
+the perpendicular bisector of {lean}`x` and {lean}`z`. -/
 theorem inner_sub_le_of_mem_voronoiCellSet (hy : y ∈ voronoiCellSet A x) (hz : z ∈ A) :
     ⟪y - x, z - x⟫ ≤ ‖z - x‖ ^ 2 / 2 := by
   rw [voronoiCellSet_eq_biInter_le_inner A x x] at hy
@@ -298,8 +305,8 @@ theorem convex_voronoiCellSet (A : Set E) (x : E) : Convex ℝ (voronoiCellSet A
   simp only [voronoiCellSet_eq_biInter_le_inner A x 0, sub_zero]
   exact convex_iInter₂ fun z _ ↦ convex_setOf_le_inner (x - z) _
 
-/-- For `z` in the convex hull of `A`, the functional `y ↦ ⟪y - x, z - x⟫` is bounded above on the
-Voronoi cell of `x`. -/
+/-- For {lean}`z` in the convex hull of {lean}`A`, the functional {lean}`fun y ↦ ⟪y - x, z - x⟫` is
+bounded above on the Voronoi cell of {lean}`x`. -/
 private theorem exists_forall_inner_sub_le (hz : z ∈ convexHull ℝ A) :
     ∃ C : ℝ, ∀ y ∈ voronoiCellSet A x, ⟪y - x, z - x⟫ ≤ C := by
   refine convexHull_min (t := {z | ∃ C : ℝ, ∀ y ∈ voronoiCellSet A x, ⟪y - x, z - x⟫ ≤ C})
@@ -314,9 +321,9 @@ private theorem exists_forall_inner_sub_le (hz : z ∈ convexHull ℝ A) :
   exact add_le_add (mul_le_mul_of_nonneg_left (h₁ y hy) ha)
     (mul_le_mul_of_nonneg_left (h₂ y hy) hb)
 
-/-- In a complete real inner product space, the Voronoi cell of a point `x` in the interior of
-the convex hull of `A` is bounded. In particular all cells are bounded when the convex hull of
-`A` is the whole space. -/
+/-- In a complete real inner product space, the Voronoi cell of a point {lean}`x` in the interior of
+the convex hull of {lean}`A` is bounded. In particular all cells are bounded when the convex hull of
+{lean}`A` is the whole space. -/
 theorem isBounded_voronoiCellSet [CompleteSpace E] (hx : x ∈ interior (convexHull ℝ A)) :
     Bornology.IsBounded (voronoiCellSet A x) := by
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 hx)
@@ -347,9 +354,9 @@ theorem isBounded_voronoiCellSet [CompleteSpace E] (hx : x ∈ interior (convexH
   rw [mem_closedBall, dist_eq_norm, ← innerSL_apply_norm (𝕜 := ℝ)]
   exact hC ⟨y, hy⟩
 
-/-- In a proper real inner product space, for instance a finite-dimensional one, the Voronoi
-cell of a point `x` in the interior of the convex hull of `A` is compact. In particular all cells
-are compact when the convex hull of `A` is the whole space. -/
+/-- In a proper real inner product space, for instance a finite-dimensional one, the Voronoi cell of
+a point {lean}`x` in the interior of the convex hull of {lean}`A` is compact. In particular all
+cells are compact when the convex hull of {lean}`A` is the whole space. -/
 theorem isCompact_voronoiCellSet [ProperSpace E] (hx : x ∈ interior (convexHull ℝ A)) :
     IsCompact (voronoiCellSet A x) :=
   isCompact_of_isClosed_isBounded (isClosed_voronoiCellSet A x) (isBounded_voronoiCellSet hx)

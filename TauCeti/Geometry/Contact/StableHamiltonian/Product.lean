@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Geometry.Contact.StableHamiltonian
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stable Hamiltonian structure `(ds, τ)` on `ℝ × M`
+# The stable Hamiltonian structure $`(ds, \tau)` on $`\mathbb{R} \times M`
 
-On `ℝ × M`, with real coordinate `s`, the pair `(ds, τ)` of the coordinate one-form and a closed
-two-form `τ` on `M`, both pulled back along the projections, is a stable Hamiltonian structure
-exactly when `τ` is nondegenerate at every point
-(`TauCeti.SmoothForm.isStableHamiltonian_mpullback_fst_realLineCoordForm_iff`). This is the
-closed-`λ` (Levi-flat) case: `ds` is closed, so the stability condition is empty. Its
-characteristic vector field is `∂ₛ`
-(`TauCeti.SmoothForm.characteristicVectorField_mpullback_fst_realLineCoordForm`).
+On $`\mathbb{R} \times M`, with real coordinate $`s`, the pair $`(ds, \tau)` of the coordinate
+one-form and a closed two-form $`\tau` on $`M`, both pulled back along the projections, is a stable
+Hamiltonian structure exactly when $`\tau` is nondegenerate at every point
+({forward}`TauCeti.SmoothForm.isStableHamiltonian_mpullback_fst_realLineCoordForm_iff`). This is the
+closed-$`\lambda` (Levi-flat) case: $`ds` is closed, so the stability condition is empty. Its
+characteristic vector field is $`\partial_s`
+({forward}`TauCeti.SmoothForm.characteristicVectorField_mpullback_fst_realLineCoordForm`).
 
-Pointwise, the tangent space of `ℝ × M` is `ℝ × T_x M`, the covector `ds` is the first projection
-and the pullback of `τ` is `τ` read on the second components, so these statements are the
-manifold forms of `Module.Dual.isContact_fst_compl₁₂_snd_iff` and
-`Module.Dual.reebVector_fst_compl₁₂_snd`.
+Pointwise, the tangent space of $`\mathbb{R} \times M` is $`\mathbb{R} \times T_x M`, the covector
+$`ds` is the first projection and the pullback of $`\tau` is $`\tau` read on the second components,
+so these statements are the manifold forms of {name}`Module.Dual.isContact_fst_compl₁₂_snd_iff` and
+{name}`Module.Dual.reebVector_fst_compl₁₂_snd`.
 
-This is the end datum of the cylinder `ℝ × (ℝ × Σ)` in cylindrical Heegaard Floer homology, where
-`M = Σ` is a surface and `τ` an area form; see `TauCeti.Geometry.Contact.Symplectization.ProductEnd`
-for the comparison with Lipshitz's conventions.
+This is the end datum of the cylinder $`\mathbb{R} \times (\mathbb{R} \times \Sigma)` in cylindrical
+Heegaard Floer homology, where $`M = \Sigma` is a surface and $`\tau` an area form; see
+{module -checked}`TauCeti.Geometry.Contact.Symplectization.ProductEnd` for the comparison with
+Lipshitz's conventions.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.isContact_mpullback_fst_realLineCoordForm_iff`: `ds` is contact for `τ` at
-  `(s, x)` exactly when `τ` is nondegenerate at `x`.
-* `TauCeti.SmoothForm.isStableHamiltonian_mpullback_fst_realLineCoordForm_iff`: `(ds, τ)` is a
-  stable Hamiltonian structure on `ℝ × M` exactly when `τ` is nondegenerate.
-* `TauCeti.SmoothForm.characteristicVectorField_mpullback_fst_realLineCoordForm`: its
-  characteristic vector field is `∂ₛ`.
+* {forward}`TauCeti.SmoothForm.isContact_mpullback_fst_realLineCoordForm_iff`: $`ds` is contact for
+  $`\tau` at $`(s, x)` exactly when $`\tau` is nondegenerate at $`x`.
+* {forward}`TauCeti.SmoothForm.isStableHamiltonian_mpullback_fst_realLineCoordForm_iff`:
+  $`(ds, \tau)` is a stable Hamiltonian structure on $`\mathbb{R} \times M` exactly when $`\tau` is
+  nondegenerate.
+* {forward}`TauCeti.SmoothForm.characteristicVectorField_mpullback_fst_realLineCoordForm`: its
+  characteristic vector field is $`\partial_s`.
 
 ## References
 
@@ -57,9 +62,10 @@ namespace SmoothForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The product end is contact at a point exactly where `τ` is nondegenerate.** At a point
-`(s, x)` of `ℝ × M`, the coordinate one-form `ds` is contact for the pullback of a two-form `τ`
-along the projection to `M` exactly when `τ` is nondegenerate at `x`. -/
+/-- *The product end is contact at a point exactly where {lean}`τ` is nondegenerate.* At a point
+$`(s, x)` of $`\mathbb{R} \times M`, the coordinate one-form $`ds` is contact for the pullback of a
+two-form {lean}`τ` along the projection to {lean}`M` exactly when {lean}`τ` is nondegenerate at
+$`x`. -/
 theorem isContact_mpullback_fst_realLineCoordForm_iff (τ : SmoothForm I M ℝ 2) (p : ℝ × M) :
     Module.Dual.IsContact
         (degreeOneEquiv (mpullback Prod.fst contMDiff_fst realLineCoordForm :
@@ -90,10 +96,11 @@ theorem isContact_mpullback_fst_realLineCoordForm_iff (τ : SmoothForm I M ℝ 2
   rw [ha, hB, Module.Dual.isContact_comp_linearEquiv_compl₁₂_iff,
     Module.Dual.isContact_fst_compl₁₂_snd_iff]
 
-/-- **The product end is a stable Hamiltonian structure.** For a closed two-form `τ` on `M`, the
-coordinate one-form `ds` of `ℝ × M` and the pullback of `τ` along the projection to `M` form a
-stable Hamiltonian structure exactly when `τ` is nondegenerate at every point. Since `ds` is
-closed, this is the closed-`λ` (Levi-flat) case, in which the stability condition is empty. -/
+/-- *The product end is a stable Hamiltonian structure.* For a closed two-form {lean}`τ` on
+{lean}`M`, the coordinate one-form $`ds` of $`\mathbb{R} \times M` and the pullback of {lean}`τ`
+along the projection to {lean}`M` form a stable Hamiltonian structure exactly when {lean}`τ` is
+nondegenerate at every point. Since $`ds` is closed, this is the closed-$`\lambda` (Levi-flat) case,
+in which the stability condition is empty. -/
 theorem isStableHamiltonian_mpullback_fst_realLineCoordForm_iff {τ : SmoothForm I M ℝ 2}
     (hτ : τ.IsClosed) :
     (mpullback Prod.fst contMDiff_fst realLineCoordForm :
@@ -105,10 +112,10 @@ theorem isStableHamiltonian_mpullback_fst_realLineCoordForm_iff {τ : SmoothForm
   exact isStableHamiltonian_of_isClosed (isClosed_realLineCoordForm.mpullback _ _)
     (hτ.mpullback _ _) fun p ↦ (isContact_mpullback_fst_realLineCoordForm_iff τ p).2 (h p.2)
 
-/-- **The characteristic vector field of the product end is `∂ₛ`.** At a point `(s, x)` of
-`ℝ × M` where `τ` is nondegenerate, the characteristic vector field of the coordinate one-form
-`ds` and of the pullback of `τ` along the projection to `M` is the unit vector `∂ₛ` of the `ℝ`
-factor. -/
+/-- *The characteristic vector field of the product end is $`\partial_s`.* At a point $`(s, x)` of
+$`\mathbb{R} \times M` where {lean}`τ` is nondegenerate, the characteristic vector field of the
+coordinate one-form $`ds` and of the pullback of {lean}`τ` along the projection to {lean}`M` is the
+unit vector $`\partial_s` of the $`\mathbb{R}` factor. -/
 theorem characteristicVectorField_mpullback_fst_realLineCoordForm [FiniteDimensional ℝ E]
     {τ : SmoothForm I M ℝ 2} {p : ℝ × M} (hτ : (τ.bilinFormAt p.2).Nondegenerate) :
     (mpullback Prod.fst contMDiff_fst realLineCoordForm :

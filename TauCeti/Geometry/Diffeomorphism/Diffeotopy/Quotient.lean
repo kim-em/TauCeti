@@ -8,17 +8,20 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation diffeotopies of discrete quotients
 
 In the quotient of a locally compact real normed space by a discrete submodule, translation by
-the class of `b` is the final map of the diffeotopy that translates by the class of `t • b` at
-time `t`.
+the class of $`b` is the final map of the diffeotopy that translates by the class of $`t \cdot b` at
+time $`t`.
 
 ## Main declaration
 
-* `Submodule.exists_diffeotopy_final_apply_eq_add`: every translation of such a quotient is
+* {forward}`Submodule.exists_diffeotopy_final_apply_eq_add`: every translation of such a quotient is
   smoothly isotopic to the identity.
 -/
 

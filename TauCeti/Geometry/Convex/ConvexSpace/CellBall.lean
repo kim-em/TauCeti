@@ -14,60 +14,69 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Convex.CoordinateSimplex
 import TauCeti.Geometry.Convex.FullSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit radial homeomorphism from the cell ball to the ordered standard simplex
 
 This file constructs the explicit radial homeomorphism
-`TauCeti.standardCellBallToOrderedSimplex n` from the sup-norm closed unit ball
-`Metric.closedBall (0 : Fin n → ℝ) 1` (the domain of classical CW characteristic maps) onto the
-ordered standard `n`-simplex `Convexity.StdSimplex ℝ (Fin (n + 1))`.
+{forward_lean}`TauCeti.standardCellBallToOrderedSimplex n` from the sup-norm closed unit ball
+{forward_lean}`Metric.closedBall (0 : Fin n → ℝ) 1` (the domain of classical CW characteristic maps)
+onto the ordered standard $`n`-simplex {forward_lean}`Convexity.StdSimplex ℝ (Fin (n + 1))`.
 
-The center `0` is sent to the barycenter `(1 / (n + 1), …, 1 / (n + 1))`. Any point `z` defines the
-zero-sum tangent vector `w = (-∑ j, z j, z 0, …, z (n - 1))` in the ordered tangent basis
-`e_{j + 1} - e_0`, with maximal negative component `m = max_i (-w_i)`; its image has barycentric
-weights `1 / (n + 1) + ‖z‖ * w_i / ((n + 1) * m)` (evaluating to `1 / (n + 1)` at `z = 0`). In
-dimension `0`, every point of the ball is `0` and maps to the unique point of the `0`-simplex.
+The center $`0` is sent to the barycenter $`(1 / (n + 1), \ldots, 1 / (n + 1))`. Any point $`z`
+defines the zero-sum tangent vector $`w = (-\sum_j z_j, z_0, \ldots, z_{n-1})` in the ordered
+tangent basis $`e_{j + 1} - e_0`, with maximal negative component $`m = \max_i (-w_i)`; its image
+has barycentric weights $`1 / (n + 1) + \|z\| \cdot w_i / ((n + 1) \cdot m)` (evaluating to
+$`1 / (n + 1)` at $`z = 0`). In dimension $`0`, every point of the ball is $`0` and maps to the
+unique point of the $`0`-simplex.
 
-Because the smallest weight is `(1 - ‖z‖) / (n + 1)`, attained where `-w_i = m`, the boundary
-sphere `‖z‖ = 1` maps onto the simplicial boundary `{y | ∃ i, y.weights i = 0}`
-(`TauCeti.exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff`,
-`TauCeti.standardCellSphereToOrderedSimplexBoundary`), and the open ball `‖z‖ < 1` maps onto the
-open interior `{y | ∀ i, 0 < y.weights i}`
-(`TauCeti.forall_weights_standardCellBallToOrderedSimplex_pos_iff`).
+Because the smallest weight is $`(1 - \|z\|) / (n + 1)`, attained where $`-w_i = m`, the boundary
+sphere $`\|z\| = 1` maps onto the simplicial boundary
+$`\{y \mid \exists i,\ \operatorname{weights}(y)(i) = 0\}`
+({forward}`TauCeti.exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff`,
+{forward}`TauCeti.standardCellSphereToOrderedSimplexBoundary`), and the open ball $`\|z\| < 1` maps
+onto the open interior $`\{y \mid \forall i,\ 0 < \operatorname{weights}(y)(i)\}`
+({forward}`TauCeti.forall_weights_standardCellBallToOrderedSimplex_pos_iff`).
 
 ## Main definitions
 
-* `TauCeti.standardCellBallToOrderedSimplex`: the explicit radial homeomorphism from the sup-norm
-  closed unit ball of `Fin n → ℝ` onto `Convexity.StdSimplex ℝ (Fin (n + 1))`.
-* `TauCeti.standardCellSphereToOrderedSimplexBoundary`: the induced homeomorphism from the unit
-  sphere onto the simplicial boundary `{y : StdSimplex ℝ (Fin (n + 1)) | ∃ i, y.weights i = 0}`.
-* `Convexity.StdSimplex.barycenterOffset` and `Convexity.StdSimplex.barycenterOffsetTail`: offset
-  coordinates of a standard simplex point relative to the barycenter.
+* {forward}`TauCeti.standardCellBallToOrderedSimplex`: the explicit radial homeomorphism from the
+  sup-norm closed unit ball of {forward_lean}`Fin n → ℝ` onto
+  {forward_lean}`Convexity.StdSimplex ℝ (Fin (n + 1))`.
+* {forward}`TauCeti.standardCellSphereToOrderedSimplexBoundary`: the induced homeomorphism from the
+  unit sphere onto the simplicial boundary
+  {forward_lean (ns := Convexity.StdSimplex)}`{y : StdSimplex ℝ (Fin (n + 1)) | ∃ i, y.weights i = 0}`.
+* {forward}`Convexity.StdSimplex.barycenterOffset` and
+  {forward}`Convexity.StdSimplex.barycenterOffsetTail`: offset coordinates of a standard simplex
+  point relative to the barycenter.
 
 ## Main results
 
-* `TauCeti.weights_standardCellBallToOrderedSimplex` and
-  `TauCeti.weights_standardCellBallToOrderedSimplex_zero`: barycentric weight formulas.
-* `TauCeti.standardCellBallToOrderedSimplex_zero`,
-  `TauCeti.standardCellBallToOrderedSimplex_symm_subBarycenter`, and
-  `TauCeti.coe_standardCellBallToOrderedSimplex_symm_apply`: center-to-barycenter and inverse
-  formulas.
-* `TauCeti.exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff`,
-  `TauCeti.coe_standardCellSphereToOrderedSimplexBoundary_apply`,
-  `TauCeti.norm_standardCellBallToOrderedSimplex_symm_eq_one_iff`, and
-  `TauCeti.forall_weights_standardCellBallToOrderedSimplex_pos_iff`: boundary and interior
+* {forward}`TauCeti.weights_standardCellBallToOrderedSimplex` and
+  {forward}`TauCeti.weights_standardCellBallToOrderedSimplex_zero`: barycentric weight formulas.
+* {forward}`TauCeti.standardCellBallToOrderedSimplex_zero`,
+  {forward}`TauCeti.standardCellBallToOrderedSimplex_symm_subBarycenter`, and
+  {forward}`TauCeti.coe_standardCellBallToOrderedSimplex_symm_apply`: center-to-barycenter and
+  inverse formulas.
+* {forward}`TauCeti.exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff`,
+  {forward}`TauCeti.coe_standardCellSphereToOrderedSimplexBoundary_apply`,
+  {forward}`TauCeti.norm_standardCellBallToOrderedSimplex_symm_eq_one_iff`, and
+  {forward}`TauCeti.forall_weights_standardCellBallToOrderedSimplex_pos_iff`: boundary and interior
   characterizations.
-* `TauCeti.standardCellBallToOrderedSimplex_one_one`,
-  `TauCeti.standardCellBallToOrderedSimplex_one_neg_one`, and
-  `TauCeti.weights_standardCellBallToOrderedSimplex_two_single`: explicit boundary evaluations in
-  dimensions `1` and `2`.
+* {forward}`TauCeti.standardCellBallToOrderedSimplex_one_one`,
+  {forward}`TauCeti.standardCellBallToOrderedSimplex_one_neg_one`, and
+  {forward}`TauCeti.weights_standardCellBallToOrderedSimplex_two_single`: explicit boundary
+  evaluations in dimensions $`1` and $`2`.
 
 ## References
 
-* Yury Kudryashov's `Mathlib.Analysis.Convex.GaugeRescale`, whose `gaugeRescaleHomeomorph` and
-  `image_gaugeRescaleHomeomorph_closure` supply the underlying radial rescaling homeomorphism
-  between the sup-norm unit closed ball and the barycenter-centered coordinate simplex.
+* Yury Kudryashov's {module}`Mathlib.Analysis.Convex.GaugeRescale`, whose
+  {name}`gaugeRescaleHomeomorph` and {name}`image_gaugeRescaleHomeomorph_closure` supply the
+  underlying radial rescaling homeomorphism between the sup-norm unit closed ball and the
+  barycenter-centered coordinate simplex.
 -/
 
 public section
@@ -79,21 +88,21 @@ open scoped Pointwise
 
 namespace Convexity.StdSimplex
 
-/-- The offset of a simplex point from the barycenter of the standard `n`-simplex. -/
+/-- The offset of a simplex point from the barycenter of the standard {lean}`n`-simplex. -/
 def barycenterOffset {n : ℕ} (y : StdSimplex ℝ (Fin (n + 1))) (i : Fin (n + 1)) : ℝ :=
   y.weights i - 1 / (n + 1 : ℝ)
 
-/-- Evaluation of `Convexity.StdSimplex.barycenterOffset` at coordinate `i`. -/
+/-- Evaluation of {name}`Convexity.StdSimplex.barycenterOffset` at coordinate {lean}`i`. -/
 @[simp]
 lemma barycenterOffset_apply {n : ℕ} (y : StdSimplex ℝ (Fin (n + 1))) (i : Fin (n + 1)) :
     y.barycenterOffset i = y.weights i - 1 / (n + 1 : ℝ) :=
   (rfl)
 
-/-- The last `n` components of the offset of a simplex point from the barycenter. -/
+/-- The last {lean}`n` components of the offset of a simplex point from the barycenter. -/
 def barycenterOffsetTail {n : ℕ} (y : StdSimplex ℝ (Fin (n + 1))) (j : Fin n) : ℝ :=
   y.barycenterOffset j.succ
 
-/-- Evaluation of `Convexity.StdSimplex.barycenterOffsetTail` at coordinate `j`. -/
+/-- Evaluation of {name}`Convexity.StdSimplex.barycenterOffsetTail` at coordinate {lean}`j`. -/
 @[simp]
 lemma barycenterOffsetTail_apply {n : ℕ} (y : StdSimplex ℝ (Fin (n + 1))) (j : Fin n) :
     y.barycenterOffsetTail j = y.barycenterOffset j.succ :=
@@ -105,8 +114,9 @@ namespace TauCeti
 
 namespace StandardCellBallToOrderedSimplex
 
-/-- The zero-sum tangent vector `(-∑ j, z j, z 0, …, z (n - 1))` associated to `z : Fin n → ℝ` in
-the ordered tangent basis `e_{j + 1} - e_0` of the standard `n`-simplex. -/
+/-- The zero-sum tangent vector $`(-\sum_j z_j, z_0, \ldots, z_{n-1})` associated to
+{lean}`z : Fin n → ℝ` in the ordered tangent basis $`e_{j + 1} - e_0` of the standard
+{lean}`n`-simplex. -/
 def tangentVec {n : ℕ} (z : Fin n → ℝ) : Fin (n + 1) → ℝ :=
   Fin.cons (α := fun _ ↦ ℝ) (-∑ j, z j) z
 
@@ -120,13 +130,13 @@ lemma tangentVec_succ_coord {n : ℕ} (z : Fin n → ℝ) (j : Fin n) :
     tangentVec z j.succ = z j :=
   (rfl)
 
-/-- The coordinates of `tangentVec z` sum to zero. -/
+/-- The coordinates of {lean}`tangentVec z` sum to zero. -/
 @[simp]
 lemma sum_tangentVec {n : ℕ} (z : Fin n → ℝ) :
     ∑ i, tangentVec z i = 0 := by
   simp [tangentVec, Fin.sum_univ_succ]
 
-/-- `tangentVec z` vanishes if and only if `z = 0`. -/
+/-- {lean}`tangentVec z` vanishes if and only if $`z = 0`. -/
 @[simp]
 lemma tangentVec_eq_zero_iff {n : ℕ} (z : Fin n → ℝ) :
     tangentVec z = 0 ↔ z = 0 := by
@@ -142,7 +152,7 @@ lemma tangentVec_eq_zero_iff {n : ℕ} (z : Fin n → ℝ) :
 lemma tangentVec_zero {n : ℕ} : tangentVec (0 : Fin n → ℝ) = 0 :=
   (tangentVec_eq_zero_iff 0).2 rfl
 
-/-- `tangentVec` commutes with scalar multiplication. -/
+/-- {name}`tangentVec` commutes with scalar multiplication. -/
 lemma tangentVec_smul {n : ℕ} (t : ℝ) (z : Fin n → ℝ) :
     tangentVec (t • z) = t • tangentVec z := by
   ext i
@@ -151,17 +161,17 @@ lemma tangentVec_smul {n : ℕ} (t : ℝ) (z : Fin n → ℝ) :
   · intro j
     simp [tangentVec]
 
-/-- The maximum of `-v i` over `i : Fin (n + 1)`. For a zero-sum vector `v`, this is nonnegative
-and strictly positive precisely when `v ≠ 0`. -/
+/-- The maximum of $`-v(i)` over $`i` in {lean}`Fin (n + 1)`. For a zero-sum vector {lean}`v`, this
+is nonnegative and strictly positive precisely when $`v \ne 0`. -/
 def maxOfNeg {n : ℕ} (v : Fin (n + 1) → ℝ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty fun i ↦ -v i
 
-/-- Unfolding formula for `maxOfNeg`. -/
+/-- Unfolding formula for {name}`maxOfNeg`. -/
 lemma maxOfNeg_def {n : ℕ} (v : Fin (n + 1) → ℝ) :
     maxOfNeg v = Finset.univ.sup' Finset.univ_nonempty fun i ↦ -v i :=
   (rfl)
 
-/-- For a zero-sum vector `v`, `maxOfNeg v` is nonnegative. -/
+/-- For a zero-sum vector {lean}`v`, {lean}`maxOfNeg v` is nonnegative. -/
 lemma maxOfNeg_nonneg_of_sum_eq_zero {n : ℕ} {v : Fin (n + 1) → ℝ} (hv : ∑ i, v i = 0) :
     0 ≤ maxOfNeg v := by
   by_contra h
@@ -172,7 +182,7 @@ lemma maxOfNeg_nonneg_of_sum_eq_zero {n : ℕ} {v : Fin (n + 1) → ℝ} (hv : �
   have hsum : 0 < ∑ i : Fin (n + 1), v i := Finset.sum_pos hpos Finset.univ_nonempty
   linarith
 
-/-- For a nonzero zero-sum vector `v`, `maxOfNeg v` is strictly positive. -/
+/-- For a nonzero zero-sum vector {lean}`v`, {lean}`maxOfNeg v` is strictly positive. -/
 lemma maxOfNeg_pos_of_sum_eq_zero {n : ℕ} {v : Fin (n + 1) → ℝ}
     (hv : ∑ i, v i = 0) (hne : v ≠ 0) : 0 < maxOfNeg v := by
   refine lt_of_le_of_ne (maxOfNeg_nonneg_of_sum_eq_zero hv) (fun h0 ↦ hne ?_)
@@ -187,13 +197,14 @@ private lemma maxOfNeg_tangentVec_pos {n : ℕ} {z : Fin n → ℝ} (hz : z ≠ 
     0 < maxOfNeg (tangentVec z) :=
   maxOfNeg_pos_of_sum_eq_zero (sum_tangentVec z) (mt (tangentVec_eq_zero_iff z).1 hz)
 
-/-- The barycenter offset vector `(1 / (n + 1), …, 1 / (n + 1))` in `Fin n → ℝ`. -/
+/-- The barycenter offset vector $`(1 / (n + 1), \ldots, 1 / (n + 1))` in {lean}`Fin n → ℝ`. -/
 private def barycenterOffset (n : ℕ) : Fin n → ℝ :=
   fun _ ↦ 1 / (n + 1 : ℝ)
 
-/-- The target polytope obtained by translating `TauCeti.coordinateSimplex (Fin n)` by the negative
-barycenter `-barycenterOffset n`. Adding the barycenter to `tangentVec z` identifies `targetSet n`
-affinely with the ordered standard `n`-simplex. -/
+/-- The target polytope obtained by translating {lean}`TauCeti.coordinateSimplex (Fin n)` by the
+negative barycenter {lean}`-barycenterOffset n`. Adding the barycenter to
+{forward_lean}`tangentVec z` identifies {lean}`targetSet n` affinely with the ordered standard
+{lean}`n`-simplex. -/
 private def targetSet (n : ℕ) : Set (Fin n → ℝ) :=
   (-barycenterOffset n) +ᵥ coordinateSimplex (Fin n)
 
@@ -267,7 +278,8 @@ private lemma gauge_targetSet (n : ℕ) (z : Fin n → ℝ) :
         rwa [inv_mul_le_iff₀ hr, mul_one_div]
     rw [hset, csInf_Ici]
 
-/-- Applying `tangentVec` to `y.barycenterOffsetTail` recovers `y.barycenterOffset`. -/
+/-- Applying {name}`tangentVec` to {lean}`y.barycenterOffsetTail` recovers
+{lean}`y.barycenterOffset`. -/
 @[simp]
 lemma tangentVec_barycenterOffsetTail {n : ℕ} (y : StdSimplex ℝ (Fin (n + 1))) :
     tangentVec y.barycenterOffsetTail = y.barycenterOffset := by
@@ -389,10 +401,11 @@ end StandardCellBallToOrderedSimplex
 
 open StandardCellBallToOrderedSimplex
 
-/-- The explicit radial homeomorphism from the sup-norm closed unit `n`-ball onto the ordered
-standard `n`-simplex. It sends `0` to the barycenter `(1 / (n + 1), …, 1 / (n + 1))` and any
-`z` to the barycentric weights `1 / (n + 1) + ‖z‖ * w_i / ((n + 1) * maxOfNeg w)`, where
-`w = (-∑ j, z j, z 0, …, z (n - 1))`. -/
+/-- The explicit radial homeomorphism from the sup-norm closed unit {lean}`n`-ball onto the ordered
+standard {lean}`n`-simplex. It sends $`0` to the barycenter $`(1 / (n + 1), \ldots, 1 / (n + 1))`
+and any $`z` to the barycentric weights
+$`1 / (n + 1) + \|z\| \cdot w_i / ((n + 1) \cdot \operatorname{maxOfNeg}(w))`, where
+$`w = (-\sum_j z_j, z_0, \ldots, z_{n-1})`. -/
 def standardCellBallToOrderedSimplex (n : ℕ) :
     closedBall (0 : Fin n → ℝ) 1 ≃ₜ StdSimplex ℝ (Fin (n + 1)) :=
   (ballToTarget n).trans (targetToSimplex n)
@@ -403,7 +416,7 @@ private lemma weights_standardCellBallToOrderedSimplex_eq (n : ℕ)
       1 / (n + 1 : ℝ) + tangentVec (rescaleHomeomorph n z.val) i :=
   targetToSimplex_weights n (ballToTarget n z) i
 
-/-- The barycentric weight of `standardCellBallToOrderedSimplex n z` at vertex `i`. -/
+/-- The barycentric weight of {lean}`standardCellBallToOrderedSimplex n z` at vertex {lean}`i`. -/
 lemma weights_standardCellBallToOrderedSimplex (n : ℕ)
     (z : closedBall (0 : Fin n → ℝ) 1) (i : Fin (n + 1)) :
     (standardCellBallToOrderedSimplex n z).weights i =
@@ -414,14 +427,15 @@ lemma weights_standardCellBallToOrderedSimplex (n : ℕ)
     smul_eq_mul]
   ring
 
-/-- At `z = 0`, all barycentric weights of `standardCellBallToOrderedSimplex n` equal `1 / (n + 1)`.
+/-- At $`z = 0`, all barycentric weights of {lean}`standardCellBallToOrderedSimplex n` equal
+$`1 / (n + 1)`.
 -/
 lemma weights_standardCellBallToOrderedSimplex_zero (n : ℕ) (i : Fin (n + 1)) :
     (standardCellBallToOrderedSimplex n ⟨0, mem_closedBall_self zero_le_one⟩).weights i =
       1 / (n + 1 : ℝ) := by
   simp [weights_standardCellBallToOrderedSimplex]
 
-/-- The center `0` of the ball maps to the barycenter of the standard simplex. -/
+/-- The center $`0` of the ball maps to the barycenter of the standard simplex. -/
 @[simp]
 lemma standardCellBallToOrderedSimplex_zero (n : ℕ) :
     standardCellBallToOrderedSimplex n ⟨0, mem_closedBall_self zero_le_one⟩ =
@@ -429,8 +443,8 @@ lemma standardCellBallToOrderedSimplex_zero (n : ℕ) :
   ext i
   simp [weights_standardCellBallToOrderedSimplex, StdSimplex.weights_subBarycenter]
 
-/-- The inverse of `standardCellBallToOrderedSimplex n` sends the barycenter of the standard
-simplex to `0`. -/
+/-- The inverse of {lean}`standardCellBallToOrderedSimplex n` sends the barycenter of the standard
+simplex to $`0`. -/
 @[simp]
 lemma standardCellBallToOrderedSimplex_symm_subBarycenter (n : ℕ) :
     (standardCellBallToOrderedSimplex n).symm
@@ -446,7 +460,8 @@ private lemma coe_standardCellBallToOrderedSimplex_symm_eq (n : ℕ)
       (rescaleHomeomorph n).symm y.barycenterOffsetTail := by
   simp [standardCellBallToOrderedSimplex, ballToTarget, coe_targetToSimplex_symm]
 
-/-- Explicit formula for the inverse of `standardCellBallToOrderedSimplex n` in `Fin n → ℝ`. -/
+/-- Explicit formula for the inverse of {lean}`standardCellBallToOrderedSimplex n` in
+{lean}`Fin n → ℝ`. -/
 lemma coe_standardCellBallToOrderedSimplex_symm_apply (n : ℕ)
     (y : StdSimplex ℝ (Fin (n + 1))) :
     (((standardCellBallToOrderedSimplex n).symm y : closedBall (0 : Fin n → ℝ) 1) : Fin n → ℝ) =
@@ -456,7 +471,7 @@ lemma coe_standardCellBallToOrderedSimplex_symm_apply (n : ℕ)
     gauge_targetSet, tangentVec_barycenterOffsetTail, gauge_closedBall zero_le_one, div_one]
 
 /-- A point of the closed unit ball lies on the unit sphere precisely when its image under
-`standardCellBallToOrderedSimplex n` has a vanishing barycentric weight. -/
+{lean}`standardCellBallToOrderedSimplex n` has a vanishing barycentric weight. -/
 @[simp]
 lemma exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff (n : ℕ)
     (z : closedBall (0 : Fin n → ℝ) 1) :
@@ -487,16 +502,18 @@ lemma exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff (n : ℕ)
     have hn : (n + 1 : ℝ) ≠ 0 := by positivity
     constructor <;> intro h <;> field_simp at h ⊢ <;> linarith
 
-/-- A point of the ordered standard `n`-simplex maps to the unit sphere under
-`(standardCellBallToOrderedSimplex n).symm` exactly when it has a vanishing barycentric weight. -/
+/-- A point of the ordered standard {lean}`n`-simplex maps to the unit sphere under
+{lean}`(standardCellBallToOrderedSimplex n).symm` exactly when it has a vanishing barycentric
+weight. -/
 lemma norm_standardCellBallToOrderedSimplex_symm_eq_one_iff (n : ℕ)
     (w : StdSimplex ℝ (Fin (n + 1))) :
     ‖((standardCellBallToOrderedSimplex n).symm w).val‖ = 1 ↔
       ∃ i : Fin (n + 1), w.weights i = 0 := by
   rw [← exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff, Homeomorph.apply_symm_apply]
 
-/-- Restriction of `TauCeti.standardCellBallToOrderedSimplex n` to the unit sphere, identifying it
-homeomorphically with the simplicial boundary `{y | ∃ i, y.weights i = 0}`. -/
+/-- Restriction of {lean}`TauCeti.standardCellBallToOrderedSimplex n` to the unit sphere,
+identifying it homeomorphically with the simplicial boundary
+{forward_lean (ns := TauCeti)}`{y : StdSimplex ℝ (Fin (n + 1)) | ∃ i, y.weights i = 0}`. -/
 def standardCellSphereToOrderedSimplexBoundary (n : ℕ) :
     sphere (0 : Fin n → ℝ) 1 ≃ₜ
       {y : StdSimplex ℝ (Fin (n + 1)) | ∃ i : Fin (n + 1), y.weights i = 0} where
@@ -523,7 +540,7 @@ def standardCellSphereToOrderedSimplexBoundary (n : ℕ) :
       (continuous_subtypeVal.comp
         ((standardCellBallToOrderedSimplex n).symm.continuous.comp continuous_subtypeVal)) _
 
-/-- The boundary homeomorphism `standardCellSphereToOrderedSimplexBoundary` commutes with the
+/-- The boundary homeomorphism {name}`standardCellSphereToOrderedSimplexBoundary` commutes with the
 inclusions into the closed ball and standard simplex. -/
 @[simp]
 lemma coe_standardCellSphereToOrderedSimplexBoundary_apply (n : ℕ)
@@ -532,8 +549,8 @@ lemma coe_standardCellSphereToOrderedSimplexBoundary_apply (n : ℕ)
       standardCellBallToOrderedSimplex n ⟨x.val, sphere_subset_closedBall x.property⟩ :=
   (rfl)
 
-/-- The inverse of `standardCellSphereToOrderedSimplexBoundary` restricts
-`(standardCellBallToOrderedSimplex n).symm`. -/
+/-- The inverse of {name}`standardCellSphereToOrderedSimplexBoundary` restricts
+{lean}`(standardCellBallToOrderedSimplex n).symm`. -/
 @[simp]
 lemma coe_standardCellSphereToOrderedSimplexBoundary_symm_apply (n : ℕ)
     (y : {y : StdSimplex ℝ (Fin (n + 1)) | ∃ i : Fin (n + 1), y.weights i = 0}) :
@@ -541,15 +558,15 @@ lemma coe_standardCellSphereToOrderedSimplexBoundary_symm_apply (n : ℕ)
       (standardCellBallToOrderedSimplex n).symm y.val :=
   (rfl)
 
-/-- The boundary homeomorphism `standardCellSphereToOrderedSimplexBoundary` makes the inclusion
-square with `standardCellBallToOrderedSimplex` commute. -/
+/-- The boundary homeomorphism {name}`standardCellSphereToOrderedSimplexBoundary` makes the
+inclusion square with {name}`standardCellBallToOrderedSimplex` commute. -/
 lemma subtypeVal_comp_standardCellSphereToOrderedSimplexBoundary (n : ℕ) :
     Subtype.val ∘ standardCellSphereToOrderedSimplexBoundary n =
       standardCellBallToOrderedSimplex n ∘ Set.inclusion sphere_subset_closedBall :=
   (rfl)
 
 /-- A point of the closed unit ball lies in the open unit ball precisely when all barycentric
-weights of its image under `standardCellBallToOrderedSimplex n` are strictly positive. -/
+weights of its image under {lean}`standardCellBallToOrderedSimplex n` are strictly positive. -/
 @[simp]
 lemma forall_weights_standardCellBallToOrderedSimplex_pos_iff (n : ℕ)
     (z : closedBall (0 : Fin n → ℝ) 1) :
@@ -561,7 +578,7 @@ lemma forall_weights_standardCellBallToOrderedSimplex_pos_iff (n : ℕ)
   exact ⟨fun h i ↦ (h i).ne',
     fun h i ↦ lt_of_le_of_ne ((standardCellBallToOrderedSimplex n z).weights_nonneg i) (h i).symm⟩
 
-/-- In dimension `1`, `standardCellBallToOrderedSimplex 1` sends `1` to vertex `1`. -/
+/-- In dimension $`1`, {lean}`standardCellBallToOrderedSimplex 1` sends $`1` to vertex $`1`. -/
 lemma standardCellBallToOrderedSimplex_one_one :
     standardCellBallToOrderedSimplex 1 ⟨fun _ ↦ 1, by simp [Pi.norm_def]⟩ =
       StdSimplex.single 1 := by
@@ -577,7 +594,7 @@ lemma standardCellBallToOrderedSimplex_one_one :
   rw [weights_standardCellBallToOrderedSimplex, hnorm, hmax]
   fin_cases i <;> norm_num [tangentVec, StdSimplex.weights_single]
 
-/-- In dimension `1`, `standardCellBallToOrderedSimplex 1` sends `-1` to vertex `0`. -/
+/-- In dimension $`1`, {lean}`standardCellBallToOrderedSimplex 1` sends $`-1` to vertex $`0`. -/
 lemma standardCellBallToOrderedSimplex_one_neg_one :
     standardCellBallToOrderedSimplex 1 ⟨fun _ ↦ -1, by simp [Pi.norm_def]⟩ =
       StdSimplex.single 0 := by
@@ -593,8 +610,8 @@ lemma standardCellBallToOrderedSimplex_one_neg_one :
   rw [weights_standardCellBallToOrderedSimplex, hnorm, hmax]
   fin_cases i <;> norm_num [tangentVec, StdSimplex.weights_single]
 
-/-- In dimension `2`, `standardCellBallToOrderedSimplex 2` sends `(1, 0)` to `(0, 2 / 3, 1 / 3)` on
-the face opposite vertex `0`. -/
+/-- In dimension $`2`, {lean}`standardCellBallToOrderedSimplex 2` sends $`(1, 0)` to
+$`(0, 2 / 3, 1 / 3)` on the face opposite vertex $`0`. -/
 lemma weights_standardCellBallToOrderedSimplex_two_single :
     let z : closedBall (0 : Fin 2 → ℝ) 1 := ⟨![1, 0], by
       rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg zero_le_one]

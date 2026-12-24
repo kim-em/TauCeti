@@ -9,64 +9,73 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion: the punctured space, analyticity, isometries, and orientation
 
 Inversion in a sphere of positive radius exchanges the punctured open ball with the exterior of the
-closed ball (`TauCeti.dist_inversion_center_lt_iff`, `TauCeti.lt_dist_inversion_center_iff`). For a
-nonzero radius it restricts to an involutive self-homeomorphism of the complement of its centre
-(`TauCeti.inversionHomeomorph`). In an `RCLike` field it is given by the conjugate-reciprocal
-formula `c + R ^ 2 / conj (z - c)`, which in `ℂ` is the classical formula for reflection in a
-circle.
+closed ball ({forward}`TauCeti.dist_inversion_center_lt_iff`,
+{forward}`TauCeti.lt_dist_inversion_center_iff`). For a nonzero radius it restricts to an involutive
+self-homeomorphism of the complement of its centre ({forward}`TauCeti.inversionHomeomorph`). In an
+{name}`RCLike` field it is given by the conjugate-reciprocal formula
+$`c + R^2 / \operatorname{conj}(z - c)`, which in $`\mathbb{C}` is the classical formula for
+reflection in a circle.
 
-Inversion is analytic away from its centre (`EuclideanGeometry.contDiffAt_inversion`). This
-extends the smooth regularity provided by Mathlib's `ContDiffAt.inversion` to the analytic order.
+Inversion is analytic away from its centre ({forward}`EuclideanGeometry.contDiffAt_inversion`). This
+extends the smooth regularity provided by Mathlib's {name}`ContDiffAt.inversion` to the analytic
+order.
 
-Inversion in a sphere (`EuclideanGeometry.inversion c R`) is defined from the distance to the
-centre and the vector from the centre, both of which an affine isometry preserves. So an affine
-isometry carries the inversion in a sphere to the inversion in the image sphere, and a linear
-isometry fixing the centre commutes with the inversion. This is the compatibility used to compare
-inversion charts of the closed unit balls of two inner product spaces along a linear isometry.
+Inversion in a sphere ({name}`EuclideanGeometry.inversion` with centre $`c` and radius $`R`) is
+defined from the distance to the centre and the vector from the centre, both of which an affine
+isometry preserves. So an affine isometry carries the inversion in a sphere to the inversion in the
+image sphere, and a linear isometry fixing the centre commutes with the inversion. This is the
+compatibility used to compare inversion charts of the closed unit balls of two inner product spaces
+along a linear isometry.
 
-For a nonzero radius `R`, the derivative of the inversion at a point `x ≠ c` is a positive
-multiple of the reflection in the hyperplane orthogonal to `x - c` (`hasFDerivAt_inversion`). So
-inversion is conformal, and it preserves the metric `⟪u, v⟫ / dist x c ^ 2` on the complement of
-`c`, the product metric of a cylinder in polar coordinates about `c`. In finite positive dimension
-`n` the determinant of the derivative is `-(R / dist x c) ^ (2 * n)`, which is negative away from
-the centre: inversion reverses orientation. A transition
-between two inversion charts whose linear isometries lie in the same orientation class is a
-composite of two inversions and a linear isometry of positive determinant, so it preserves
-orientation. This is how the inversion charts of the closed unit ball attached to the isometries
-of one orientation class give an oriented atlas.
+For a nonzero radius $`R`, the derivative of the inversion at a point $`x \ne c` is a positive
+multiple of the reflection in the hyperplane orthogonal to $`x - c`
+({name (full := EuclideanGeometry.hasFDerivAt_inversion)}`hasFDerivAt_inversion`). So inversion is
+conformal, and it preserves the metric $`\langle u, v\rangle / \operatorname{dist}(x, c)^2` on the
+complement of $`c`, the product metric of a cylinder in polar coordinates about $`c`. In finite
+positive dimension $`n` the determinant of the derivative is
+$`-(R / \operatorname{dist} x c)^{2 \cdot n}`, which is negative away from the centre: inversion
+reverses orientation. A transition between two inversion charts whose linear isometries lie in the
+same orientation class is a composite of two inversions and a linear isometry of positive
+determinant, so it preserves orientation. This is how the inversion charts of the closed unit ball
+attached to the isometries of one orientation class give an oriented atlas.
 
 ## Main results
 
-* `TauCeti.inversionHomeomorph`: inversion as a self-homeomorphism of the complement of its centre.
-* `TauCeti.dist_inversion_right_le_dist`: inversion moves a point outside the closed ball no
-  farther from any point of the closed ball.
-* `TauCeti.lipschitzWith_one_ite_inversion`: fixing the closed ball and inverting the points
-  outside it is `1`-Lipschitz.
-* `TauCeti.inversion_eq_conj_reciprocal`: inversion in an `RCLike` field is
-  `z ↦ c + R ^ 2 / conj (z - c)`.
-* `EuclideanGeometry.contDiffAt_inversion`: inversion is analytic away from its centre.
-* `TauCeti.snd_inversion`: the last coordinate of inversion about a centre in `E × {0}`.
-* `AffineIsometry.map_inversion`: an affine isometry carries inversion in the sphere of centre `c`
-  and radius `R` to inversion in the sphere of centre `f c` and radius `R`.
-* `LinearIsometry.map_inversion`: the same for a linear isometry.
-* `EuclideanGeometry.norm_inversion_zero`, `EuclideanGeometry.norm_inversion_zero_one`: the norm
-  of the inversion about the origin.
-* `EuclideanGeometry.inv_lt_norm_inversion_iff`, `EuclideanGeometry.norm_inversion_lt_inv_iff`:
-  the inversion about the origin in the unit sphere exchanges the regions `‖v‖ < r` and
-  `r⁻¹ < ‖w‖`.
-* `EuclideanGeometry.inner_fderiv_inversion`: inversion is conformal, its derivative scales inner
-  products by `(R / dist x c) ^ 4`.
-* `EuclideanGeometry.inner_fderiv_inversion_div_dist_sq`: inversion preserves the cylinder metric
-  `⟪u, v⟫ / dist x c ^ 2`.
-* `LinearIsometryEquiv.map_inversion_zero`: a linear isometry equivalence commutes with inversion
-  in a sphere about `0`.
-* `EuclideanGeometry.det_fderiv_inversion`: the Jacobian determinant of an inversion.
-* `EuclideanGeometry.det_fderiv_inversion_neg`: the derivative of an inversion has negative
+* {forward}`TauCeti.inversionHomeomorph`: inversion as a self-homeomorphism of the complement of its
+  centre.
+* {forward}`TauCeti.dist_inversion_right_le_dist`: inversion moves a point outside the closed ball
+  no farther from any point of the closed ball.
+* {forward}`TauCeti.lipschitzWith_one_ite_inversion`: fixing the closed ball and inverting the
+  points outside it is $`1`-Lipschitz.
+* {forward}`TauCeti.inversion_eq_conj_reciprocal`: inversion in an {name}`RCLike` field is
+  $`z \mapsto c + R^2 / \overline{(z - c)}`.
+* {forward}`EuclideanGeometry.contDiffAt_inversion`: inversion is analytic away from its centre.
+* {forward}`TauCeti.snd_inversion`: the last coordinate of inversion about a centre in
+  $`E \times \{0\}`.
+* {forward}`AffineIsometry.map_inversion`: an affine isometry carries inversion in the sphere of
+  centre $`c` and radius $`R` to inversion in the sphere of centre $`f(c)` and radius $`R`.
+* {forward}`LinearIsometry.map_inversion`: the same for a linear isometry.
+* {forward}`EuclideanGeometry.norm_inversion_zero`,
+  {forward}`EuclideanGeometry.norm_inversion_zero_one`: the norm of the inversion about the origin.
+* {forward}`EuclideanGeometry.inv_lt_norm_inversion_iff`,
+  {forward}`EuclideanGeometry.norm_inversion_lt_inv_iff`: the inversion about the origin in the unit
+  sphere exchanges the regions $`\|v\| < r` and $`r^{-1} < \|w\|`.
+* {forward}`EuclideanGeometry.inner_fderiv_inversion`: inversion is conformal, its derivative scales
+  inner products by $`(R / \operatorname{dist} x c)^4`.
+* {forward}`EuclideanGeometry.inner_fderiv_inversion_div_dist_sq`: inversion preserves the cylinder
+  metric $`\langle u, v\rangle / \operatorname{dist}(x, c)^2`.
+* {forward}`LinearIsometryEquiv.map_inversion_zero`: a linear isometry equivalence commutes with
+  inversion in a sphere about $`0`.
+* {forward}`EuclideanGeometry.det_fderiv_inversion`: the Jacobian determinant of an inversion.
+* {forward}`EuclideanGeometry.det_fderiv_inversion_neg`: the derivative of an inversion has negative
   determinant.
 -/
 
@@ -79,7 +88,7 @@ namespace EuclideanGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Inversion in a sphere is `C^n`, including analytic, away from its centre. -/
+/-- Inversion in a sphere is $`C^n`, including analytic, away from its centre. -/
 theorem contDiffAt_inversion {c x : E} {R : ℝ} {n : ℕ∞ω} (hx : x ≠ c) :
     ContDiffAt ℝ n (inversion c R) x := by
   have h : ContDiffAt ℝ n (fun y : E ↦ R / dist y c) x :=
@@ -92,20 +101,20 @@ variable {V V₂ P P₂ : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V
   [NormedAddTorsor V P] [NormedAddCommGroup V₂] [InnerProductSpace ℝ V₂] [MetricSpace P₂]
   [NormedAddTorsor V₂ P₂]
 
-/-- An affine isometry carries the inversion in the sphere of centre `c` and radius `R` to the
-inversion in the sphere of centre `f c` and radius `R`. -/
+/-- An affine isometry carries the inversion in the sphere of centre {lean}`c` and radius {lean}`R`
+to the inversion in the sphere of centre {lean}`f c` and radius {lean}`R`. -/
 theorem AffineIsometry.map_inversion (f : P →ᵃⁱ[ℝ] P₂) (c : P) (R : ℝ) (x : P) :
     f (inversion c R x) = inversion (f c) R (f x) := by
   simp only [inversion, f.map_vadd, f.linearIsometry.map_smul, f.map_vsub, f.dist_map]
 
-/-- A linear isometry carries the inversion in the sphere of centre `c` and radius `R` to the
-inversion in the sphere of centre `f c` and radius `R`. -/
+/-- A linear isometry carries the inversion in the sphere of centre {lean}`c` and radius {lean}`R`
+to the inversion in the sphere of centre {lean}`f c` and radius {lean}`R`. -/
 theorem LinearIsometry.map_inversion (f : V →ₗᵢ[ℝ] V₂) (c : V) (R : ℝ) (x : V) :
     f (inversion c R x) = inversion (f c) R (f x) :=
   f.toAffineIsometry.map_inversion c R x
 
-/-- A linear isometry equivalence fixes `0`, so it commutes with the inversion in a sphere about
-`0`. -/
+/-- A linear isometry equivalence fixes $`0`, so it commutes with the inversion in a sphere about
+$`0`. -/
 theorem LinearIsometryEquiv.map_inversion_zero (f : V ≃ₗᵢ[ℝ] V₂) (R : ℝ) (x : V) :
     f (inversion 0 R x) = inversion 0 R (f x) := by
   simpa using f.toLinearIsometry.map_inversion 0 R x
@@ -129,7 +138,7 @@ theorem hasFDerivAt_inversionFDerivEquiv {V : Type*} [NormedAddCommGroup V]
   -- Reflection followed by scalar multiplication evaluates to Mathlib’s derivative formula.
   rfl
 
-/-- The norm of the inversion about the origin in a sphere of radius `R`. -/
+/-- The norm of the inversion about the origin in a sphere of radius {lean}`R`. -/
 @[simp]
 theorem norm_inversion_zero {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (R : ℝ) (x : V) : ‖inversion (0 : V) R x‖ = R ^ 2 / ‖x‖ := by
@@ -140,22 +149,22 @@ theorem norm_inversion_zero_one {V : Type*} [NormedAddCommGroup V] [InnerProduct
     (x : V) : ‖inversion (0 : V) 1 x‖ = ‖x‖⁻¹ := by
   rw [norm_inversion_zero, one_pow, one_div]
 
-/-- The inversion about the origin in the unit sphere carries the region `‖v‖ < r` onto
-`r⁻¹ < ‖w‖`. -/
+/-- The inversion about the origin in the unit sphere carries the region $`\|v\| < r` onto
+$`r^{-1} < \|w\|`. -/
 theorem inv_lt_norm_inversion_iff {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {r : ℝ} (hr : 0 < r) {v : V} (hv : v ≠ 0) :
     r⁻¹ < ‖inversion (0 : V) 1 v‖ ↔ ‖v‖ < r := by
   rw [norm_inversion_zero_one, inv_lt_inv₀ hr (norm_pos_iff.2 hv)]
 
-/-- The inversion about the origin in the unit sphere carries the region `r < ‖v‖` onto
-`‖w‖ < r⁻¹`. -/
+/-- The inversion about the origin in the unit sphere carries the region $`r < \|v\|` onto
+$`\|w\| < r^{-1}`. -/
 theorem norm_inversion_lt_inv_iff {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {r : ℝ} (hr : 0 < r) {v : V} (hv : v ≠ 0) :
     ‖inversion (0 : V) 1 v‖ < r⁻¹ ↔ r < ‖v‖ := by
   rw [norm_inversion_zero_one, inv_lt_inv₀ (norm_pos_iff.2 hv) hr]
 
-/-- **Inversion is conformal**: its derivative at `x` multiplies inner products by
-`(R / dist x c) ^ 4`. At the centre both sides vanish. -/
+/-- *Inversion is conformal*: its derivative at {lean}`x` multiplies inner products by
+{lean}`(R / dist x c) ^ 4`. At the centre both sides vanish. -/
 theorem inner_fderiv_inversion {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (c x : V) (R : ℝ) (u v : V) :
     inner ℝ (fderiv ℝ (inversion c R) x u) (fderiv ℝ (inversion c R) x v) =
@@ -165,9 +174,10 @@ theorem inner_fderiv_inversion {V : Type*} [NormedAddCommGroup V] [InnerProductS
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, LinearIsometryEquiv.inner_map_map]
   ring
 
-/-- **Inversion preserves the cylinder metric.** The metric `⟪u, v⟫ / dist x c ^ 2` on the
-complement of `c`, which in polar coordinates about `c` is the product metric of the cylinder
-`ℝ × S`, is invariant under the inversion in a sphere of nonzero radius about `c`. -/
+/-- *Inversion preserves the cylinder metric.* The metric
+$`\langle u, v\rangle / \operatorname{dist}(x, c)^2` on the complement of {lean}`c`, which in polar
+coordinates about {lean}`c` is the product metric of the cylinder $`\mathbb{R} \times S`, is
+invariant under the inversion in a sphere of nonzero radius about {lean}`c`. -/
 theorem inner_fderiv_inversion_div_dist_sq {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (c x : V) {R : ℝ} (hR : R ≠ 0) (u v : V) :
     inner ℝ (fderiv ℝ (inversion c R) x u) (fderiv ℝ (inversion c R) x v) /
@@ -180,12 +190,14 @@ theorem inner_fderiv_inversion_div_dist_sq {V : Type*} [NormedAddCommGroup V]
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The Jacobian determinant of inversion**: in a nontrivial space of finite dimension `n`,
-`LinearMap.det (fderiv ℝ (inversion c R) x) = -(R / dist x c) ^ (2 * n)` for every point `x` and
-every radius `R`. Away from the centre the derivative is `(R / dist x c) ^ 2` times the reflection
-in the hyperplane orthogonal to `x - c`, whose determinant is `-1`. At the centre `fderiv` is `0`
-and both sides vanish: for `R ≠ 0` the inversion is not differentiable there, so `fderiv` takes
-its default value `0`, while for `R = 0` the inversion is constant. -/
+/-- *The Jacobian determinant of inversion*: in a nontrivial space of finite dimension $`n`,
+$`\det(\operatorname{fderiv}(\mathbb{R}, \operatorname{inversion}(c, R), x)) = -(R / \operatorname{dist}(x, c))^{2 \cdot n}`
+for every point {lean}`x` and every radius {lean}`R`. Away from the centre the derivative is
+{lean}`(R / dist x c) ^ 2` times the reflection in the hyperplane orthogonal to $`x - c`, whose
+determinant is $`-1`. At the centre {name}`fderiv` is $`0` and both sides vanish: for $`R \ne 0` the
+inversion is not differentiable there, so {name}`fderiv` takes its default value $`0`, while for
+$`R = 0` the inversion is constant.
+-/
 theorem det_fderiv_inversion [Nontrivial F] (c x : F) (R : ℝ) :
     LinearMap.det (fderiv ℝ (inversion c R) x : F →ₗ[ℝ] F) =
       -(R / dist x c) ^ (2 * Module.finrank ℝ F) := by
@@ -200,7 +212,7 @@ theorem det_fderiv_inversion [Nontrivial F] (c x : F) (R : ℝ) :
   rw [fderiv_inversion, ContinuousLinearMap.toLinearMap_smul, LinearMap.det_smul, hdet]
   ring
 
-/-- **Inversion reverses orientation**: away from its centre, the derivative of the inversion in a
+/-- *Inversion reverses orientation*: away from its centre, the derivative of the inversion in a
 sphere of nonzero radius has negative determinant. -/
 theorem det_fderiv_inversion_neg {c x : F} {R : ℝ} (hR : R ≠ 0) (hx : x ≠ c) :
     LinearMap.det (fderiv ℝ (inversion c R) x : F →ₗ[ℝ] F) < 0 := by
@@ -235,9 +247,9 @@ theorem lt_dist_inversion_center_iff {c x : P} {R : ℝ} (hR : 0 < R) (hx : x �
     R < dist (inversion c R x) c ↔ dist x c < R := by
   rw [dist_inversion_center, lt_div_iff₀ (dist_pos.2 hx), sq, mul_lt_mul_iff_right₀ hR]
 
-/-- Inversion in a sphere moves a point `z` outside the closed ball no farther from any point `y` of
-the closed ball: `dist y (inversion c R z) ≤ dist y z`. The closed ball lies on the side of the
-perpendicular bisector of `z` and its inverse that contains the inverse. -/
+/-- Inversion in a sphere moves a point {lean}`z` outside the closed ball no farther from any point
+{lean}`y` of the closed ball: {lean}`dist y (inversion c R z) ≤ dist y z`. The closed ball lies on
+the side of the perpendicular bisector of {lean}`z` and its inverse that contains the inverse. -/
 theorem dist_inversion_right_le_dist {c y z : P} {R : ℝ} (hy : dist y c ≤ R)
     (hz : R ≤ dist z c) : dist y (inversion c R z) ≤ dist y z := by
   have hR : 0 ≤ R := dist_nonneg.trans hy
@@ -267,10 +279,10 @@ theorem dist_inversion_right_le_dist {c y z : P} {R : ℝ} (hy : dist y c ≤ R)
   nlinarith [mul_nonneg (sub_nonneg.2 hk1) (sq_nonneg (dist z c - R)),
     mul_le_mul_of_nonneg_left huw (sub_nonneg.2 hk1)]
 
-/-- The map that fixes the closed ball of centre `c` and radius `R ≥ 0` and inverts the points
-outside it in its sphere is `1`-Lipschitz. Outside the ball inversion shrinks distances
-(`EuclideanGeometry.dist_inversion_inversion`), and it moves a point outside no farther from the
-points of the ball (`TauCeti.dist_inversion_right_le_dist`). -/
+/-- The map that fixes the closed ball of centre {lean}`c` and radius $`R \ge 0` and inverts the
+points outside it in its sphere is $`1`-Lipschitz. Outside the ball inversion shrinks distances
+({name}`EuclideanGeometry.dist_inversion_inversion`), and it moves a point outside no farther from
+the points of the ball ({name}`TauCeti.dist_inversion_right_le_dist`). -/
 theorem lipschitzWith_one_ite_inversion (c : P) {R : ℝ} (hR : 0 ≤ R) :
     LipschitzWith 1 fun x ↦ if dist x c ≤ R then x else inversion c R x := by
   set F : P → P := fun x ↦ if dist x c ≤ R then x else inversion c R x
@@ -322,8 +334,9 @@ theorem inversionHomeomorph_symm (c : P) {R : ℝ} (hR : R ≠ 0) :
   Homeomorph.ext fun x ↦ (inversionHomeomorph c hR).symm_apply_eq.2 <|
     Subtype.ext (inversion_inversion c hR x).symm
 
-/-- In an `RCLike` field, inversion in the sphere of centre `c` and radius `R` is given by the
-conjugate-reciprocal formula; in `ℂ` this is the standard formula for reflection in a circle. -/
+/-- In an {name}`RCLike` field, inversion in the sphere of centre {lean}`c` and radius {lean}`R` is
+given by the conjugate-reciprocal formula; in $`\mathbb{C}` this is the standard formula for
+reflection in a circle. -/
 theorem inversion_eq_conj_reciprocal {𝕜 : Type*} [RCLike 𝕜] (c : 𝕜) (R : ℝ) (z : 𝕜) :
     inversion c R z = c + (R : 𝕜) ^ 2 / conj (z - c) := by
   simp only [inversion, vsub_eq_sub, vadd_eq_add, dist_eq_norm, RCLike.real_smul_eq_coe_mul]

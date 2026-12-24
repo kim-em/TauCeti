@@ -9,97 +9,109 @@ public import TauCeti.Geometry.Contact.VectorField
 public import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.Distribution.Preserving.Opens
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact vector fields of sections of the contact line
 
-Let `ξ` be a smooth contact structure on a Hausdorff manifold `M`, and let `L = TM ⧸ ξ` be its
-contact line. No contact form, coorientation or orientation of `L` is chosen, so `ξ` need not be
-the kernel of any global one-form. Represent a section of `L` by a smooth vector field `V`, the
-section `x ↦ [V x]`. This file shows that **every smooth section of the contact line is the class
-of a unique smooth contact vector field**
-(`TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`): there is exactly one smooth
-vector field `X` preserving `ξ` (`TauCeti.PreservesDistribution`) with `X - V` tangent to `ξ`.
-Together with the injectivity of `X ↦ [X]` on contact vector fields
-(`TauCeti.PreservesDistribution.eq_of_forall_mkQ_eq`), this identifies the smooth contact vector
-fields of `ξ` with the smooth sections of its contact line. The Lie bracket of contact vector
-fields is therefore a bracket on sections of `L`, the line-valued Jacobi bracket of `ξ`.
+Let $`\xi` be a smooth contact structure on a Hausdorff manifold $`M`, and let $`L = TM / \xi` be
+its contact line. No contact form, coorientation or orientation of $`L` is chosen, so $`\xi` need
+not be the kernel of any global one-form. Represent a section of $`L` by a smooth vector field $`V`,
+the section $`x \mapsto [V x]`. This file shows that *every smooth section of the contact line is
+the class of a unique smooth contact vector field*
+({forward}`TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`): there is exactly
+one smooth vector field $`X` preserving $`\xi` ({name}`TauCeti.PreservesDistribution`) with $`X - V`
+tangent to $`\xi`. Together with the injectivity of $`X \mapsto [X]` on contact vector fields
+({name}`TauCeti.PreservesDistribution.eq_of_forall_mkQ_eq`), this identifies the smooth contact
+vector fields of $`\xi` with the smooth sections of its contact line. The Lie bracket of contact
+vector fields is therefore a bracket on sections of $`L`, the line-valued Jacobi bracket of $`\xi`.
 
-**Construction.** Near a point `x₀`, `ξ` is the kernel of a one-form `α` that is a contact form
-at every point of its domain (`TauCeti.IsContactDistribution.exists_isContactFormAt`). Multiplying
-`α` by a smooth bump function which equals `1` near `x₀` gives a global smooth one-form `β`,
-contact near `x₀` with kernel `ξ` there. The contact Hamiltonian vector field `X_f` of
-`f = β(V)` (`TauCeti.SmoothForm.contactHamiltonianVectorField`) is smooth near `x₀`, satisfies
-`β(X_f) = f = β(V)`, so `X_f - V` is tangent to `ξ` near `x₀`, and preserves `ξ` at every point
-near `x₀`
-(`TauCeti.SmoothForm.mlieBracket_contactHamiltonianVectorField_mem_kerDistribution`). Two such
-local solutions agree where both are defined: their difference preserves `ξ` there and is tangent
-to `ξ`, so it vanishes by nondegeneracy of the Levi form
-(`TauCeti.PreservesDistributionAt.eq_of_eventually_mkQ_eq`). Hence the local solutions glue to a
-global smooth contact vector field. Smoothness and preservation of `ξ` are local
-(`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`). The construction only uses
-`V` near each point, so it applies to any section of `L` that is locally the class of a smooth
-vector field (`TauCeti.IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift`).
+*Construction.* Near a point $`x_0`, $`\xi` is the kernel of a one-form $`\alpha` that is a contact
+form at every point of its domain ({name}`TauCeti.IsContactDistribution.exists_isContactFormAt`).
+Multiplying $`\alpha` by a smooth bump function which equals $`1` near $`x_0` gives a global smooth
+one-form $`\beta`, contact near $`x_0` with kernel $`\xi` there. The contact Hamiltonian vector
+field $`X_f` of $`f = \beta(V)` ({name}`TauCeti.SmoothForm.contactHamiltonianVectorField`) is smooth
+near $`x_0`, satisfies $`\beta(X_f) = f = \beta(V)`, so $`X_f - V` is tangent to $`\xi` near $`x_0`,
+and preserves $`\xi` at every point near $`x_0`
+({name}`TauCeti.SmoothForm.mlieBracket_contactHamiltonianVectorField_mem_kerDistribution`). Two such
+local solutions agree where both are defined: their difference preserves $`\xi` there and is tangent
+to $`\xi`, so it vanishes by nondegeneracy of the Levi form
+({name}`TauCeti.PreservesDistributionAt.eq_of_eventually_mkQ_eq`). Hence the local solutions glue to
+a global smooth contact vector field. Smoothness and preservation of $`\xi` are local
+({name}`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`). The construction only
+uses $`V` near each point, so it applies to any section of $`L` that is locally the class of a
+smooth vector field
+({forward}`TauCeti.IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift`).
 
-The contact vector field of `V` is `TauCeti.contactVectorField I ξ V`. It depends only on the
-section `[V]` (`TauCeti.contactVectorField_congr`), is additive and homogeneous in `V`, fixes
-every smooth contact vector field, and the bracket of two of them is again one:
-`X_([X_V, X_W]) = [X_V, X_W]` (`TauCeti.contactVectorField_mlieBracket`). For a global contact form
-`α` with kernel `ξ`, it is the contact Hamiltonian vector field of `α(V)`
-(`TauCeti.SmoothForm.IsContactForm.contactVectorField_kerDistribution`), so in the trivialization
-of `L` by `α` the bracket of the sections `[V]`, `[W]` is the Jacobi bracket
-`{α(V), α(W)}_α` (`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactVectorField`).
+The contact vector field of $`V` is {forward_lean}`TauCeti.contactVectorField I ξ V`. It depends
+only on the section $`[V]` ({forward}`TauCeti.contactVectorField_congr`), is additive and
+homogeneous in $`V`,
+fixes every smooth contact vector field, and the bracket of two of them is again one:
+$`X_{[X_V, X_W]} = [X_V, X_W]` ({forward}`TauCeti.contactVectorField_mlieBracket`). For a global
+contact form $`\alpha` with kernel $`\xi`, it is the contact Hamiltonian vector field of
+$`\alpha(V)` ({forward}`TauCeti.SmoothForm.IsContactForm.contactVectorField_kerDistribution`), so in
+the trivialization of $`L` by $`\alpha` the bracket of the sections $`[V]`, $`[W]` is the Jacobi
+bracket $`\{\alpha(V), \alpha(W)\}_{\alpha}`
+({forward}`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactVectorField`).
 
-**Local contact forms.** When `ξ` is not coorientable there is no global contact form, but every
-point has a one-form `α` whose kernel is `ξ` nearby
-(`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), which trivializes `L`
-near that point by `[V] ↦ α(V)`. In each such local trivialization the bracket of sections is the
-Jacobi bracket of `α`: `α([X_V, X_W]) = {α(V), α(W)}_α` near the point
-(`TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`). On the overlap with a
-second local contact form `β`, where `β = u α` with `u = β(R_α)`, the two local brackets satisfy the
-transition law `{β(V), β(W)}_β = u {α(V), α(W)}_α`
-(`TauCeti.IsContactDistribution.jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket`); the
-factor `u` may be negative. Conversely, a vector field `Z` represents the bracket section
-`[[X_V, X_W]]` exactly when `α(Z) = {α(V), α(W)}_α` at every point, for every local contact form
-`α` there (`TauCeti.IsContactDistribution.mlieBracket_contactVectorField_sub_mem_iff`): the bracket
+*Local contact forms.* When $`\xi` is not coorientable there is no global contact form, but every
+point has a one-form $`\alpha` whose kernel is $`\xi` nearby
+({name}`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), which trivializes
+$`L` near that point by $`[V] \mapsto \alpha(V)`. In each such local trivialization the bracket of
+sections is the Jacobi bracket of $`\alpha`:
+$`\alpha([X_V, X_W]) = \{\alpha(V), \alpha(W)\}_{\alpha}` near the point
+({forward}`TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`). On the overlap with
+a second local contact form $`\beta`, where $`\beta = u \alpha` with $`u = \beta(R_{\alpha})`, the
+two local brackets satisfy the transition law
+$`\{\beta(V), \beta(W)\}_{\beta} = u \{\alpha(V), \alpha(W)\}_{\alpha}`
+({forward}`TauCeti.IsContactDistribution.jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket`);
+the factor $`u` may be negative. Conversely, a vector field $`Z` represents the bracket section
+$`[[X_V, X_W]]` exactly when $`\alpha(Z) = \{\alpha(V), \alpha(W)\}_{\alpha}` at every point, for
+every local contact form $`\alpha` there
+({forward}`TauCeti.IsContactDistribution.mlieBracket_contactVectorField_sub_mem_iff`): the bracket
 of sections of the contact line is the unique bracket whose local representatives are the Jacobi
 brackets of the local contact forms.
 
 ## Main definitions
 
-* `TauCeti.contactVectorField I ξ V`: the smooth contact vector field in the class of `V` modulo
-  `ξ`.
+* {forward_lean}`TauCeti.contactVectorField I ξ V`: the smooth contact vector field in the class
+  of $`V` modulo $`\xi`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`: every smooth section of the
-  contact line is the class of a smooth contact vector field.
-* `TauCeti.IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift`: the same for
-  a section of the contact line given by local smooth lifts.
-* `TauCeti.eq_contactVectorField_iff`: `X_V` is the only differentiable vector field preserving
-  `ξ` in the class of `V`.
-* `TauCeti.contactVectorField_congr`: `X_V` only depends on the section `[V]` of `TM ⧸ ξ`.
-* `TauCeti.contactVectorField_mlieBracket`: the bracket of contact vector fields of sections.
-* `TauCeti.SmoothForm.IsContactForm.contactVectorField_kerDistribution`: for a contact form,
-  `X_V = X_(α(V))`.
-* `TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`: the bracket of sections
-  in a local contact form is its Jacobi bracket.
-* `TauCeti.IsContactDistribution.jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket`: the
-  transition law of the local brackets.
-* `TauCeti.IsContactDistribution.mlieBracket_contactVectorField_sub_mem_iff`: the bracket of
-  sections is characterized by its local Jacobi brackets.
-* `TauCeti.IsContactDistribution.contactVectorField_restrict_opens`,
-  `TauCeti.IsContactDistribution.contactVectorField_eq_contactHamiltonianVectorField_of_opens`:
-  `X_V` restricts to open subsets, and in a contact form `γ` on an open subset it is `X_(γ(V))`.
-* `TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero`: `X_V` vanishes where
-  `γ(V)` vanishes to second order.
+* {forward}`TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`: every smooth
+  section of the contact line is the class of a smooth contact vector field.
+* {forward}`TauCeti.IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift`: the
+  same for a section of the contact line given by local smooth lifts.
+* {forward}`TauCeti.eq_contactVectorField_iff`: $`X_V` is the only differentiable vector field
+  preserving $`\xi` in the class of $`V`.
+* {forward}`TauCeti.contactVectorField_congr`: $`X_V` only depends on the section $`[V]` of
+  $`TM / \xi`.
+* {forward}`TauCeti.contactVectorField_mlieBracket`: the bracket of contact vector fields of
+  sections.
+* {forward}`TauCeti.SmoothForm.IsContactForm.contactVectorField_kerDistribution`: for a contact
+  form, $`X_V = X_{\alpha(V)}`.
+* {forward}`TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`: the bracket of
+  sections in a local contact form is its Jacobi bracket.
+* {forward}`TauCeti.IsContactDistribution.jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket`:
+  the transition law of the local brackets.
+* {forward}`TauCeti.IsContactDistribution.mlieBracket_contactVectorField_sub_mem_iff`: the bracket
+  of sections is characterized by its local Jacobi brackets.
+* {forward}`TauCeti.IsContactDistribution.contactVectorField_restrict_opens`,
+  {forward}`TauCeti.IsContactDistribution.contactVectorField_eq_contactHamiltonianVectorField_of_opens`:
+  $`X_V` restricts to open subsets, and in a contact form $`\gamma` on an open subset it is
+  $`X_{\gamma(V)}`.
+* {forward}`TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero`: $`X_V`
+  vanishes where $`\gamma(V)` vanishes to second order.
 
 ## References
 
-* P. Libermann, C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, D. Reidel, 1987,
+* P. Libermann, C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, D. Reidel, 1987,
   Chapter V, Sections 13–14 (infinitesimal automorphisms of a contact structure and the Lie
   algebra of sections of the contact line).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.3 (contact vector fields and contact Hamiltonians).
 -/
 
@@ -119,10 +131,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Local contact vector fields -/
 
-/-- **A local contact vector field in a given class.** Near every point `x₀` of a smooth contact
-structure `D` on a Hausdorff manifold, a vector field `V` smooth on an open set `W ∋ x₀` is
-congruent modulo `D` to a vector field which is smooth and preserves `D` at every point near `x₀`:
-a contact Hamiltonian vector field of a cut-off local contact form. -/
+/-- *A local contact vector field in a given class.* Near every point {lean}`x₀` of a smooth contact
+structure {lean}`D` on a Hausdorff manifold, a vector field {lean}`V` smooth on an open set
+$`W \ni x_0` is congruent modulo {lean}`D` to a vector field which is smooth and preserves {lean}`D`
+at every point near {lean}`x₀`: a contact Hamiltonian vector field of a cut-off local contact form.
+-/
 private theorem exists_local [T2Space M] (hD : IsContactDistribution I ∞ D) {W : Set M}
     (hW : IsOpen W) (hV : CMDiff[W] ∞ (T% V)) {x₀ : M} (hx₀W : x₀ ∈ W) :
     ∃ U : Set M, IsOpen U ∧ x₀ ∈ U ∧ U ⊆ W ∧ ∃ X : Π x : M, TangentSpace I x, ∀ x ∈ U,
@@ -173,14 +186,14 @@ private theorem exists_local [T2Space M] (hD : IsContactDistribution I ∞ D) {W
 
 /-! ### Every section of the contact line comes from a contact vector field -/
 
-/-- **A section of the contact line with local smooth lifts is the class of a smooth contact
-vector field.** Let `D` be a smooth contact structure on a Hausdorff manifold, and let `q` assign
-to each point `x` a class `q x ∈ T_x M ⧸ D x` which near every point is the class of a vector field
-smooth there. Then there is a smooth vector field `X` preserving `D` with `[X x] = q x` at every
-point. The local solutions are contact Hamiltonian vector fields of cut-off local contact forms;
-they glue because two vector fields preserving `D` with the same classes near a point agree there
-(`TauCeti.PreservesDistributionAt.eq_of_eventually_mkQ_eq`). No contact form, coorientation or
-partition of unity is needed. -/
+/-- *A section of the contact line with local smooth lifts is the class of a smooth contact vector
+field.* Let {lean}`D` be a smooth contact structure on a Hausdorff manifold, and let {lean}`q`
+assign to each point $`x` a class $`q x \in T_x M / D x` which near every point is the class of a
+vector field smooth there. Then there is a smooth vector field $`X` preserving {lean}`D` with
+$`[X(x)] = q(x)` at every point. The local solutions are contact Hamiltonian vector fields of
+cut-off local contact forms; they glue because two vector fields preserving {lean}`D` with the same
+classes near a point agree there ({name}`TauCeti.PreservesDistributionAt.eq_of_eventually_mkQ_eq`).
+No contact form, coorientation or partition of unity is needed. -/
 theorem IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift [T2Space M]
     (hD : IsContactDistribution I ∞ D) {q : Π x : M, TangentSpace I x ⧸ D x}
     (hq : ∀ x₀, ∃ W : Set M, IsOpen W ∧ x₀ ∈ W ∧ ∃ V : Π x : M, TangentSpace I x,
@@ -208,11 +221,12 @@ theorem IsContactDistribution.exists_preservesDistribution_mkQ_eq_of_local_lift 
     fun x ↦ (hY x x (hxU x)).2.2⟩
   exact (hY x₀ x₀ (hxU x₀)).1.congr_of_eventuallyEq ((heq x₀).mono fun y hy ↦ by simp [hy])
 
-/-- **Every smooth section of the contact line is the class of a smooth contact vector field.**
-For a smooth contact structure `D` on a Hausdorff manifold and a smooth vector field `V`, there is
-a smooth vector field `X` preserving `D` with `X - V` tangent to `D`. It is unique among
-differentiable vector fields (`TauCeti.PreservesDistribution.eq_of_forall_mkQ_eq`). No contact
-form or coorientation of `D` is needed. -/
+/-- *Every smooth section of the contact line is the class of a smooth contact vector field.* For a
+smooth contact structure {lean}`D` on a Hausdorff manifold and a smooth vector field {lean}`V`,
+there is a smooth vector field $`X` preserving {lean}`D` with $`X - V` tangent to {lean}`D`. It is
+unique among differentiable vector fields
+({name}`TauCeti.PreservesDistribution.eq_of_forall_mkQ_eq`). No contact form or coorientation of
+{lean}`D` is needed. -/
 theorem IsContactDistribution.exists_preservesDistribution_sub_mem [T2Space M]
     (hD : IsContactDistribution I ∞ D) (hV : CMDiff ∞ (T% V)) :
     ∃ X : Π x : M, TangentSpace I x, CMDiff ∞ (T% X) ∧ PreservesDistribution I D X ∧
@@ -225,11 +239,12 @@ theorem IsContactDistribution.exists_preservesDistribution_sub_mem [T2Space M]
 
 omit [FiniteDimensional ℝ E] in
 variable (I) in
-/-- The **contact vector field** of a vector field `V` for a distribution `D`: the smooth vector
-field which preserves `D` and is congruent to `V` modulo `D`. For a smooth contact structure on a
-Hausdorff manifold and a smooth `V` it exists and is unique (`TauCeti.eq_contactVectorField_iff`),
-and it only depends on the section `[V]` of the contact line `TM ⧸ D`
-(`TauCeti.contactVectorField_congr`). It is defined as `0` when no such vector field exists. -/
+/-- The *contact vector field* of a vector field {lean}`V` for a distribution {lean}`D`: the smooth
+vector field which preserves {lean}`D` and is congruent to {lean}`V` modulo {lean}`D`. For a smooth
+contact structure on a Hausdorff manifold and a smooth {lean}`V` it exists and is unique
+({forward}`TauCeti.eq_contactVectorField_iff`), and it only depends on the section $`[V]` of the
+contact line $`TM / D` ({forward}`TauCeti.contactVectorField_congr`). It is defined as $`0` when no
+such vector field exists. -/
 def contactVectorField (D : Π x : M, Submodule ℝ (TangentSpace I x))
     (V : Π x : M, TangentSpace I x) : Π x : M, TangentSpace I x :=
   open Classical in
@@ -237,8 +252,8 @@ def contactVectorField (D : Π x : M, Submodule ℝ (TangentSpace I x))
       ∀ x, X x - V x ∈ D x then h.choose else 0
 
 omit [FiniteDimensional ℝ E] in
-/-- When some smooth vector field preserving `D` is congruent to `V` modulo `D`, the contact
-vector field of `V` is one. -/
+/-- When some smooth vector field preserving {lean}`D` is congruent to {lean}`V` modulo {lean}`D`,
+the contact vector field of {lean}`V` is one. -/
 private theorem contactVectorField_spec_of_exists
     (h : ∃ X : Π x : M, TangentSpace I x, CMDiff ∞ (T% X) ∧ PreservesDistribution I D X ∧
       ∀ x, X x - V x ∈ D x) :
@@ -269,19 +284,20 @@ theorem preservesDistribution_contactVectorField (hV : CMDiff ∞ (T% V)) :
     PreservesDistribution I D (contactVectorField I D V) :=
   (contactVectorField_spec hD hV).2.1
 
-/-- The contact vector field of `V` is congruent to `V` modulo the contact structure. -/
+/-- The contact vector field of {lean}`V` is congruent to {lean}`V` modulo the contact structure. -/
 theorem contactVectorField_sub_mem (hV : CMDiff ∞ (T% V)) (x : M) :
     contactVectorField I D V x - V x ∈ D x :=
   (contactVectorField_spec hD hV).2.2 x
 
-/-- The contact vector field of `V` represents the same section of the contact line as `V`. -/
+/-- The contact vector field of {lean}`V` represents the same section of the contact line as
+{lean}`V`. -/
 theorem mkQ_contactVectorField (hV : CMDiff ∞ (T% V)) (x : M) :
     (D x).mkQ (contactVectorField I D V x) = (D x).mkQ (V x) :=
   (Submodule.Quotient.eq _).2 (contactVectorField_sub_mem hD hV x)
 
-/-- **Characterization of the contact vector field of a section.** A differentiable vector field
-is the contact vector field of `V` exactly when it preserves the contact structure and is
-congruent to `V` modulo it. -/
+/-- *Characterization of the contact vector field of a section.* A differentiable vector field
+is the contact vector field of {lean}`V` exactly when it preserves the contact structure and is
+congruent to {lean}`V` modulo it. -/
 theorem eq_contactVectorField_iff (hV : CMDiff ∞ (T% V)) (hXd : MDiff (T% X)) :
     X = contactVectorField I D V ↔ PreservesDistribution I D X ∧ ∀ x, X x - V x ∈ D x := by
   refine ⟨fun h ↦ h ▸ ⟨preservesDistribution_contactVectorField hD hV,
@@ -291,7 +307,7 @@ theorem eq_contactVectorField_iff (hV : CMDiff ∞ (T% V)) (hXd : MDiff (T% X)) 
   rw [mkQ_contactVectorField hD hV]
   exact (Submodule.Quotient.eq _).2 (hXV x)
 
-/-- **The contact vector field only depends on the section of the contact line.** -/
+/-- *The contact vector field only depends on the section of the contact line.* -/
 theorem contactVectorField_congr (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W))
     (h : ∀ x, V x - W x ∈ D x) : contactVectorField I D V = contactVectorField I D W :=
   (eq_contactVectorField_iff hD hW ((contMDiff_contactVectorField hD hV).mdifferentiable
@@ -325,10 +341,10 @@ theorem contactVectorField_const_smul (hV : CMDiff ∞ (T% V)) (c : ℝ) :
         fun x ↦ ?_⟩).symm
   simpa [smul_sub] using Submodule.smul_mem _ c (contactVectorField_sub_mem hD hV x)
 
-/-- **The bracket of contact vector fields of sections.** The Lie bracket of the contact vector
-fields of two sections of the contact line is its own contact vector field. So the contact vector
-fields of sections are closed under the Lie bracket, and `[V], [W] ↦ [[X_V, X_W]]` is a bracket on
-the sections of the contact line, the line-valued Jacobi bracket of the contact structure. -/
+/-- *The bracket of contact vector fields of sections.* The Lie bracket of the contact vector fields
+of two sections of the contact line is its own contact vector field. So the contact vector fields of
+sections are closed under the Lie bracket, and $`[V], [W] \mapsto [[X_V, X_W]]` is a bracket on the
+sections of the contact line, the line-valued Jacobi bracket of the contact structure. -/
 theorem contactVectorField_mlieBracket (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W)) :
     contactVectorField I D (mlieBracket I (contactVectorField I D V) (contactVectorField I D W)) =
       mlieBracket I (contactVectorField I D V) (contactVectorField I D W) := by
@@ -350,10 +366,10 @@ namespace SmoothForm.IsContactForm
 variable {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm)
 include hα
 
-/-- **For a contact form, the contact vector field of a section is a contact Hamiltonian vector
-field.** If the contact structure is the kernel of a contact form `α`, the contact vector field of
-`V` is the contact Hamiltonian vector field of `α(V)`, the function representing the section `[V]`
-of the contact line in the trivialization given by `α`. -/
+/-- *For a contact form, the contact vector field of a section is a contact Hamiltonian vector
+field.* If the contact structure is the kernel of a contact form {lean}`α`, the contact vector field
+of {lean}`V` is the contact Hamiltonian vector field of $`\alpha(V)`, the function representing the
+section $`[V]` of the contact line in the trivialization given by {lean}`α`. -/
 theorem contactVectorField_kerDistribution (hV : CMDiff ∞ (T% V)) :
     contactVectorField I α.kerDistribution V =
       α.contactHamiltonianVectorField fun y ↦ α.val y ![V y] := by
@@ -372,9 +388,10 @@ theorem contactVectorField_kerDistribution (hV : CMDiff ∞ (T% V)) :
     (hs.mdifferentiable (by simp)) hXd fun x ↦ (Submodule.Quotient.eq _).2 ?_
   simpa using sub_mem (hsub x) (hXV x)
 
-/-- **The bracket of sections of the contact line, in the trivialization of a contact form.** For
-a contact form `α`, the bracket of the contact vector fields of `V` and `W` represents the section
-whose `α`-component is the Jacobi bracket `{α(V), α(W)}_α`. -/
+/-- *The bracket of sections of the contact line, in the trivialization of a contact form.* For a
+contact form {lean}`α`, the bracket of the contact vector fields of {lean}`V` and {lean}`W`
+represents the section whose {lean}`α`-component is the Jacobi bracket
+$`\{\alpha(V), \alpha(W)\}_{\alpha}`. -/
 theorem apply_mlieBracket_contactVectorField (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W))
     (x : M) :
     α.val x ![mlieBracket I (contactVectorField I α.kerDistribution V)
@@ -398,10 +415,11 @@ include hD
 
 open SmoothForm
 
-/-- **The bracket of sections of the contact line in a local contact form.** If the kernel of `α`
-is the smooth contact structure `D` near `x`, the bracket of the contact vector fields of the
-sections `[V]` and `[W]` of the contact line is read in the trivialization `α` as the Jacobi bracket
-`{α(V), α(W)}_α` at `x`. No global contact form or coorientation is needed. -/
+/-- *The bracket of sections of the contact line in a local contact form.* If the kernel of
+{lean}`α` is the smooth contact structure {lean}`D` near {lean}`x`, the bracket of the contact
+vector fields of the sections $`[V]` and $`[W]` of the contact line is read in the trivialization
+{lean}`α` as the Jacobi bracket $`\{\alpha(V), \alpha(W)\}_{\alpha}` at {lean}`x`. No global contact
+form or coorientation is needed. -/
 theorem apply_mlieBracket_contactVectorField (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W))
     (hαD : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y) :
     α.val x ![mlieBracket I (contactVectorField I D V) (contactVectorField I D W) x] =
@@ -420,10 +438,12 @@ theorem apply_mlieBracket_contactVectorField (hV : CMDiff ∞ (T% V)) (hW : CMDi
       ((contMDiff_contactVectorField hD hW).mdifferentiableAt (by simp)) hαD]
   exact (hham hV).jacobiBracket_eq α (hham hW)
 
-/-- **The transition law of the local brackets of the contact line.** If `α` and `β` are both
-local contact forms of the smooth contact structure `D` near `x`, then `β_x = u α_x` with
-`u = β(R_α)`, and the brackets of the sections `[V]` and `[W]` in the two trivializations satisfy
-`{β(V), β(W)}_β = u {α(V), α(W)}_α` at `x`. The factor `u` may be negative. -/
+/-- *The transition law of the local brackets of the contact line.* If {lean}`α` and {lean}`β` are
+both local contact forms of the smooth contact structure {lean}`D` near {lean}`x`, then
+$`\beta_x = u \alpha_x` with $`u = \beta(R_{\alpha})`, and the brackets of the sections $`[V]` and
+$`[W]` in the two trivializations satisfy
+$`\{\beta(V), \beta(W)\}_{\beta} = u \{\alpha(V), \alpha(W)\}_{\alpha}` at {lean}`x`. The factor
+$`u` may be negative. -/
 theorem jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket (hV : CMDiff ∞ (T% V))
     (hW : CMDiff ∞ (T% W)) (hαD : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y)
     (hβD : ∀ᶠ y in 𝓝 x, β.kerDistribution y = D y) :
@@ -437,10 +457,10 @@ theorem jacobiBracket_eq_apply_reebVectorField_mul_jacobiBracket (hV : CMDiff �
       (hαD.self_of_nhds.trans hβD.self_of_nhds.symm).le (apply_reebVectorField_of_isContactFormAt
         (hD.isContactFormAt_of_eventually_kerDistribution_eq (by simp) hαD))) _
 
-/-- **The bracket of sections of the contact line is determined by the local Jacobi brackets.** A
-vector field `Z` represents the bracket `[[X_V, X_W]]` of the sections `[V]` and `[W]` of the
-contact line exactly when, at every point `x` and for every local contact form `α` of `D` near `x`,
-`α(Z) = {α(V), α(W)}_α` at `x`. -/
+/-- *The bracket of sections of the contact line is determined by the local Jacobi brackets.* A
+vector field {lean}`Z` represents the bracket $`[[X_V, X_W]]` of the sections $`[V]` and $`[W]` of
+the contact line exactly when, at every point $`x` and for every local contact form $`\alpha` of
+{lean}`D` near $`x`, $`\alpha(Z) = \{\alpha(V), \alpha(W)\}_{\alpha}` at $`x`. -/
 theorem mlieBracket_contactVectorField_sub_mem_iff (hV : CMDiff ∞ (T% V))
     (hW : CMDiff ∞ (T% W)) {Z : Π x : M, TangentSpace I x} :
     (∀ x, mlieBracket I (contactVectorField I D V) (contactVectorField I D W) x - Z x ∈ D x) ↔
@@ -459,9 +479,10 @@ theorem mlieBracket_contactVectorField_sub_mem_iff (hV : CMDiff ∞ (T% V))
 
 /-! ### Restriction to open subsets -/
 
-/-- **The contact vector field of a section restricts to open subsets.** On an open subset `U`,
-the restriction of the contact vector field of `V` for a smooth contact structure `D` is the
-contact vector field of the restriction of `V` for the restriction `D|_U` of `D`. -/
+/-- *The contact vector field of a section restricts to open subsets.* On an open subset {lean}`U`,
+the restriction of the contact vector field of {lean}`V` for a smooth contact structure {lean}`D` is
+the contact vector field of the restriction of {lean}`V` for the restriction $`D|_U` of {lean}`D`.
+-/
 theorem contactVectorField_restrict_opens (hV : CMDiff ∞ (T% V)) (U : TopologicalSpace.Opens M) :
     (fun y : U ↦ (contactVectorField I D V y : TangentSpace I y)) =
       contactVectorField I
@@ -480,11 +501,11 @@ theorem contactVectorField_restrict_opens (hV : CMDiff ∞ (T% V)) (U : Topologi
   · rw [Submodule.mem_comap, ContinuousLinearMap.coe_coe, Manifold.mfderiv_subtype_val_apply]
     exact contactVectorField_sub_mem hD hV y
 
-/-- **The contact vector field of a section in a contact form on an open subset.** If `γ` is a
-contact form on an open subset `U` whose kernel is the restriction of the smooth contact structure
-`D`, then on `U` the contact vector field of `V` is the contact Hamiltonian vector field of
-`γ(V)`, the function representing the section `[V]` in the trivialization of the contact line
-given by `γ`. -/
+/-- *The contact vector field of a section in a contact form on an open subset.* If {lean}`γ` is a
+contact form on an open subset {lean}`U` whose kernel is the restriction of the smooth contact
+structure {lean}`D`, then on {lean}`U` the contact vector field of {lean}`V` is the contact
+Hamiltonian vector field of $`\gamma(V)`, the function representing the section $`[V]` in the
+trivialization of the contact line given by {lean}`γ`. -/
 theorem contactVectorField_eq_contactHamiltonianVectorField_of_opens (hV : CMDiff ∞ (T% V))
     {U : TopologicalSpace.Opens M} {γ : SmoothForm I U ℝ 1} (hγ : γ.IsContactForm)
     (hγD : ∀ y : U,
@@ -499,10 +520,10 @@ theorem contactVectorField_eq_contactHamiltonianVectorField_of_opens (hV : CMDif
       γ.kerDistribution from (funext hγD).symm] at h
   exact h.trans (congrFun (hγ.contactVectorField_kerDistribution hVU) y)
 
-/-- **The contact vector field vanishes at a second-order zero of a section.** If, in a contact
-form `γ` on an open subset defining the smooth contact structure `D`, the `γ`-component of the
-section `[V]` vanishes together with its differential at `p`, then the contact vector field of `V`
-vanishes at `p`. -/
+/-- *The contact vector field vanishes at a second-order zero of a section.* If, in a contact form
+{lean}`γ` on an open subset defining the smooth contact structure {lean}`D`, the {lean}`γ`-component
+of the section $`[V]` vanishes together with its differential at {lean}`p`, then the contact vector
+field of {lean}`V` vanishes at {lean}`p`. -/
 theorem contactVectorField_eq_zero_of_jet_eq_zero (hV : CMDiff ∞ (T% V))
     {U : TopologicalSpace.Opens M} {γ : SmoothForm I U ℝ 1} (hγ : γ.IsContactForm)
     (hγD : ∀ y : U,

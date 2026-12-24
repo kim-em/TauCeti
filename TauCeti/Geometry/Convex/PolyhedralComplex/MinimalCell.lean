@@ -7,15 +7,20 @@ module
 
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Map
 
+set_option doc.verso true
+
 /-! # Minimal containing cells
 
 Every nonempty set contained in a cell of a finite polyhedral complex has a
 unique smallest containing cell. Nonemptiness guarantees that intersections
 of containing cells remain cells.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/MinimalCell.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/MinimalCell.lean][MinimalCell] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
+
+[MinimalCell]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralComplex/MinimalCell.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -71,7 +76,7 @@ theorem minimalContainingCell_subset (C : FinitePolyhedralComplex h) (A : Set V)
     C.minimalContainingCell A hne hcontained ⊆ Q :=
   (C.exists_unique_minimalContainingCell hne hcontained).choose_spec.1.2.2 Q hQ hAQ
 
-/-- The minimal cell lies in a cell `Q` exactly when the original set does. -/
+/-- The minimal cell lies in a cell {lean}`Q` exactly when the original set does. -/
 @[simp]
 theorem minimalContainingCell_subset_iff (C : FinitePolyhedralComplex h) (A : Set V)
     (hne : A.Nonempty) (hcontained : ∃ P ∈ C.cells, A ⊆ P) {Q : Set V}

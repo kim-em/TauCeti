@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Hodge.Orthogonal
 public import TauCeti.Geometry.Hodge.SubquotientModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarizations on rational Hodge substructures
@@ -21,16 +24,16 @@ nondegenerately. Nondegeneracy then descends to the restricted integral form.
 
 This construction supplies the objects represented by rational Hodge substructures in the
 category of polarizable rational Hodge structures. It follows the orthogonal-complement argument
-of Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2, and Peters--Steenbrink,
-*Mixed Hodge Structures*, §2.
+of Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2, and Peters--Steenbrink,
+_Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.RationalHodgeSubstructure.hodgeStructure`: the pure Hodge structure induced on a
-  rational Hodge substructure.
-* `TauCeti.Hodge.RationalHodgeSubstructure.inducedPolarization`: the restriction of an ambient
-  polarization to the induced structure.
-* `TauCeti.Hodge.RationalHodgeSubstructure.isPolarizable_hodgeStructure`: polarizability is
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.hodgeStructure`: the pure Hodge structure
+  induced on a rational Hodge substructure.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.inducedPolarization`: the restriction of an
+  ambient polarization to the induced structure.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isPolarizable_hodgeStructure`: polarizability is
   inherited by rational Hodge substructures.
 -/
 
@@ -54,9 +57,9 @@ namespace RationalHodgeSubstructure
 
 variable (W : RationalHodgeSubstructure hℚ hs)
 
-/-- The pure Hodge structure induced on a rational Hodge substructure. Its integral carrier is
-the lattice of integral vectors lying in `W.WQ`, its rational carrier is `W.WQ`, and its complex
-carrier is `W.WC`. -/
+/-- The pure Hodge structure induced on a rational Hodge substructure. Its integral carrier is the
+lattice of integral vectors lying in {lean}`W.WQ`, its rational carrier is {lean}`W.WQ`, and its
+complex carrier is {lean}`W.WC`. -/
 noncomputable def hodgeStructure :
     HodgeStructure (isBaseChange_integralSubmoduleToComplex hℚ hℂ W.WQ) n := by
   have h : hs.IsSubstructure (rationalToComplexSubmodule hℚ hℂ W.WQ) := by

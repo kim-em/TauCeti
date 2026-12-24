@@ -13,55 +13,62 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 -- `Subspace.dualCoannihilator_dualAnnihilator_eq` are used only inside proofs.
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed chamber of a family of linear forms
 
-For linear forms `α_i` on a real vector space `V` and `X ∈ V`, the closed chamber of `X` is
+For linear forms $`\alpha_i` on a real vector space $`V` and $`X \in V`, the closed chamber of $`X`
+is
 
-`{p ∈ V | α_i(p) α_i(X) ≥ 0 for every i}`,
+$`\{p \in V \mid \alpha_i(p) \alpha_i(X) \ge 0 \text{ for every } i\}`,
 
-the set of points at which no `α_i` has the sign opposite to its sign at `X`. It is a pointed cone
-containing `X` and every point at which all `α_i` vanish, and it is closed in a finite-dimensional
-Hausdorff topological vector space. For the roots of a root-plane decomposition of a compact Lie
-algebra and an `X` at which no root vanishes, it is the closed Weyl chamber containing `X`.
+the set of points at which no $`\alpha_i` has the sign opposite to its sign at $`X`. It is a pointed
+cone containing $`X` and every point at which all $`\alpha_i` vanish, and it is closed in a
+finite-dimensional Hausdorff topological vector space. For the roots of a root-plane decomposition
+of a compact Lie algebra and an $`X` at which no root vanishes, it is the closed Weyl chamber
+containing $`X`.
 
-A closed chamber does not see directions on which all the forms vanish. If the `α_i` vanish on a
-subspace `Z` with topological complement `S`, then `p ↦ (p_Z, p_S)` is a homeomorphism from the
-closed chamber of `X` onto `Z` times the closed chamber of `X_S` for the restrictions of the forms
-to `S`. For the roots of a compact Lie algebra, `Z` is the centre and `S` the semisimple part of
-the torus, and this splits the closed Weyl chamber as the centre times the chamber of the
-semisimple part.
+A closed chamber does not see directions on which all the forms vanish. If the $`\alpha_i` vanish on
+a subspace $`Z` with topological complement $`S`, then $`p \mapsto (p_Z, p_S)` is a homeomorphism
+from the closed chamber of $`X` onto $`Z` times the closed chamber of $`X_S` for the restrictions of
+the forms to $`S`. For the roots of a compact Lie algebra, $`Z` is the centre and $`S` the
+semisimple part of the torus, and this splits the closed Weyl chamber as the centre times the
+chamber of the semisimple part.
 
-If no `α_i` vanishes at `X`, the lines through `0` in the closed chamber of `X` are exactly the
-common zeros of the forms. So the chamber is pointed, containing no such line, exactly when the
-forms have no common zero but `0`; in finite dimension, exactly when they span the dual space. A
+If no $`\alpha_i` vanishes at $`X`, the lines through $`0` in the closed chamber of $`X` are exactly
+the common zeros of the forms. So the chamber is pointed, containing no such line, exactly when the
+forms have no common zero but $`0`; in finite dimension, exactly when they span the dual space. A
 chamber of the roots taken in the whole torus of a compact Lie algebra with nonzero centre is
 therefore not pointed, while the chamber of the semisimple part is.
 
 ## Main definitions
 
-* `TauCeti.closedChamber`: the closed chamber of `X` for a family of linear forms `α_i`, as the
-  dual pointed cone `PointedCone.dual` of the forms `α_i(X) α_i`, so that the `PointedCone` API
-  (convexity, closure under addition and nonnegative scalars, the cone order) applies to it.
+* {forward}`TauCeti.closedChamber`: the closed chamber of $`X` for a family of linear forms
+  $`\alpha_i`, as the dual pointed cone {name}`PointedCone.dual` of the forms
+  $`\alpha_i(X) \alpha_i`, so that the {name}`PointedCone` API (convexity, closure under addition
+  and nonnegative scalars, the cone order) applies to it.
 
 ## Main results
 
-* `TauCeti.isClosed_closedChamber`: the closed chamber is closed in finite dimension.
-* `TauCeti.isClosed_closedChamber_of_continuous`: the closed chamber is closed for any topology in
-  which the forms are continuous.
-* `TauCeti.isCompact_closedChamber_inter_preimage`: the points of a closed chamber in a subspace
-  whose covectors under a left-separating form lie in a compact set form a compact set.
-* `TauCeti.closedChamberProdHomeomorph`: a closed chamber is homeomorphic to the product of a
-  subspace on which the forms vanish with the closed chamber, in a topological complement, of the
+* {forward}`TauCeti.isClosed_closedChamber`: the closed chamber is closed in finite dimension.
+* {forward}`TauCeti.isClosed_closedChamber_of_continuous`: the closed chamber is closed for any
+  topology in which the forms are continuous.
+* {forward}`TauCeti.isCompact_closedChamber_inter_preimage`: the points of a closed chamber in a
+  subspace whose covectors under a left-separating form lie in a compact set form a compact set.
+* {forward}`TauCeti.closedChamberProdHomeomorph`: a closed chamber is homeomorphic to the product of
+  a subspace on which the forms vanish with the closed chamber, in a topological complement, of the
   restricted forms.
-* `TauCeti.mem_closedChamber_of_forall_eq_zero`, `TauCeti.self_mem_closedChamber`: basic
-  memberships.
-* `TauCeti.lineal_closedChamber`: if no form vanishes at `X`, the lineality space of the closed
-  chamber of `X` is the common kernel of the forms.
-* `TauCeti.salient_closedChamber_iff`, `TauCeti.salient_closedChamber_iff_span_eq_top`: the
-  closed chamber is pointed exactly when the forms have no common zero but `0`, that is, in finite
-  dimension, when they span the dual.
+* {forward}`TauCeti.mem_closedChamber_of_forall_eq_zero`, {forward}`TauCeti.self_mem_closedChamber`:
+  basic memberships.
+* {forward}`TauCeti.lineal_closedChamber`: if no form vanishes at $`X`, the lineality space of the
+  closed chamber of $`X` is the common kernel of the forms.
+* {forward}`TauCeti.salient_closedChamber_iff`,
+  {forward}`TauCeti.salient_closedChamber_iff_span_eq_top`: the closed chamber is pointed exactly
+  when the forms have no common zero but $`0`, that is, in finite dimension, when they span the
+  dual.
 -/
 
 public section
@@ -72,15 +79,16 @@ namespace TauCeti
 
 variable {ι V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **The closed chamber of `X`.** For linear forms `α_i` on a real vector space `V` and `X ∈ V`,
-the pointed cone `{p | α_i(p) α_i(X) ≥ 0 for every i}` of the points at which no `α_i` has the sign
-opposite to its sign at `X`, defined as the dual cone of the forms `α_i(X) α_i` under the evaluation
-pairing. For the roots of a root-plane decomposition and an `X` at which no root vanishes, this is
-the closed Weyl chamber containing `X`. -/
+/-- *The closed chamber of {lean}`X`.* For linear forms $`\alpha_i` on a real vector space {lean}`V`
+and $`X \in V`, the pointed cone $`\{p \mid \alpha_i(p) \alpha_i(X) \ge 0 \text{ for every } i\}` of
+the points at which no $`\alpha_i` has the sign opposite to its sign at {lean}`X`, defined as the
+dual cone of the forms $`\alpha_i(X) \alpha_i` under the evaluation pairing. For the roots of a
+root-plane decomposition and an {lean}`X` at which no root vanishes, this is the closed Weyl chamber
+containing {lean}`X`. -/
 def closedChamber (α : ι → Dual ℝ V) (X : V) : PointedCone ℝ V :=
   PointedCone.dual LinearMap.id (Set.range fun i ↦ α i X • α i)
 
-/-- Membership in the closed chamber of `X` is the sign condition on every form. -/
+/-- Membership in the closed chamber of {lean}`X` is the sign condition on every form. -/
 @[simp]
 theorem mem_closedChamber {α : ι → Dual ℝ V} {X p : V} :
     p ∈ closedChamber α X ↔ ∀ i, 0 ≤ α i p * α i X := by
@@ -91,11 +99,11 @@ theorem mem_closedChamber_of_forall_eq_zero {α : ι → Dual ℝ V} {X p : V} (
     p ∈ closedChamber α X :=
   mem_closedChamber.mpr fun i ↦ by simp [hp i]
 
-/-- `X` lies in its own closed chamber. -/
+/-- {lean}`X` lies in its own closed chamber. -/
 theorem self_mem_closedChamber (α : ι → Dual ℝ V) (X : V) : X ∈ closedChamber α X :=
   mem_closedChamber.mpr fun i ↦ mul_self_nonneg (α i X)
 
-/-- The closed chamber of `X` is closed for any topology on `V` in which the forms are
+/-- The closed chamber of {lean}`X` is closed for any topology on {lean}`V` in which the forms are
 continuous. -/
 theorem isClosed_closedChamber_of_continuous [TopologicalSpace V] {α : ι → Dual ℝ V}
     (hα : ∀ i, Continuous (α i)) (X : V) : IsClosed (closedChamber α X : Set V) := by
@@ -103,19 +111,21 @@ theorem isClosed_closedChamber_of_continuous [TopologicalSpace V] {α : ι → D
   rw [this]
   exact isClosed_iInter fun i ↦ isClosed_le continuous_const ((hα i).mul continuous_const)
 
-/-- The closed chamber of `X` is closed in a finite-dimensional Hausdorff topological vector
+/-- The closed chamber of {lean}`X` is closed in a finite-dimensional Hausdorff topological vector
 space. -/
 theorem isClosed_closedChamber [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]
     [T2Space V] [FiniteDimensional ℝ V] (α : ι → Dual ℝ V) (X : V) :
     IsClosed (closedChamber α X : Set V) :=
   PointedCone.isClosed_dual fun f ↦ f.continuous_of_finiteDimensional
 
-/-- **Compactness of the covector-image part of a closed chamber.** Let `B` be a left-separating
-form on a finite-dimensional real Hausdorff topological vector space `V`, `t` a subspace, and
-`K` a compact set of covectors, for the module topology on the algebraic dual. Then the set of
-points `p` of the closed chamber of `X` in `t` whose covectors `B p` lie in `K` is compact. For
-`K` the image `μ(M)` of a continuous moment map on a compact manifold, this is the image
-`μ(M) ∩ t*₊` of its chamber map (`TauCeti.IsRootPlaneDecomposition.range_chamberMap`). -/
+/-- *Compactness of the covector-image part of a closed chamber.* Let {lean}`B` be a left-separating
+form on a finite-dimensional real Hausdorff topological vector space {lean}`V`, {lean}`t` a
+subspace, and {lean}`K` a compact set of covectors, for the module topology on the algebraic dual.
+Then the set of points $`p` of the closed chamber of {lean}`X` in {lean}`t` whose covectors $`B(p)`
+lie in {lean}`K` is compact. For {lean}`K` the image $`\mu(M)` of a continuous moment map on a
+compact manifold, this is the image $`\mu(M) \cap t^*_+` of its chamber map
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Kirwan.Basic")}`TauCeti.IsRootPlaneDecomposition.range_chamberMap`).
+-/
 theorem isCompact_closedChamber_inter_preimage [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] [T2Space V] [FiniteDimensional ℝ V] [TopologicalSpace (Dual ℝ V)]
     [IsModuleTopology ℝ (Dual ℝ V)] {t : Submodule ℝ V} {B : LinearMap.BilinForm ℝ V}
@@ -130,9 +140,9 @@ section Split
 
 variable {α : ι → Dual ℝ V} {Z S : Submodule ℝ V}
 
-/-- If the forms vanish on `Z`, then a point lies in the closed chamber of `X` exactly when its
-projection to a complement `S` along `Z` lies in the closed chamber of the projection of `X`, for
-the restrictions of the forms to `S`. -/
+/-- If the forms vanish on {lean}`Z`, then a point lies in the closed chamber of {lean}`X` exactly
+when its projection to a complement {lean}`S` along {lean}`Z` lies in the closed chamber of the
+projection of {lean}`X`, for the restrictions of the forms to {lean}`S`. -/
 theorem projectionOnto_mem_closedChamber_domRestrict_iff (hZ : ∀ i, ∀ z ∈ Z, α i z = 0)
     (h : IsCompl Z S) {X p : V} :
     S.projectionOnto Z h.symm p ∈
@@ -145,9 +155,10 @@ theorem projectionOnto_mem_closedChamber_domRestrict_iff (hZ : ∀ i, ∀ z ∈ 
   simp only [mem_closedChamber, LinearMap.domRestrict_apply, Submodule.coe_projectionOnto_apply,
     hproj]
 
-/-- If the forms vanish on `Z`, then adding a point of `Z` to a point of a complement `S` lies in
-the closed chamber of `X` exactly when the point of `S` lies in the closed chamber of the
-projection of `X` to `S` along `Z`, for the restrictions of the forms to `S`. -/
+/-- If the forms vanish on {lean}`Z`, then adding a point of {lean}`Z` to a point of a complement
+{lean}`S` lies in the closed chamber of {lean}`X` exactly when the point of {lean}`S` lies in the
+closed chamber of the projection of {lean}`X` to {lean}`S` along {lean}`Z`, for the restrictions of
+the forms to {lean}`S`. -/
 theorem add_mem_closedChamber_iff (hZ : ∀ i, ∀ z ∈ Z, α i z = 0) (h : IsCompl Z S)
     {X : V} (z : Z) (s : S) :
     (z : V) + s ∈ closedChamber α X ↔
@@ -157,11 +168,11 @@ theorem add_mem_closedChamber_iff (hZ : ∀ i, ∀ z ∈ Z, α i z = 0) (h : IsC
 
 variable [TopologicalSpace V] [IsTopologicalAddGroup V]
 
-/-- **A closed chamber splits off a subspace on which the forms vanish.** If the linear forms
-`α_i` vanish on a subspace `Z` with topological complement `S`, then `p ↦ (p_Z, p_S)` is a
-homeomorphism from the closed chamber of `X` onto the product of `Z` with the closed chamber of the
-projection `X_S` of `X`, for the restrictions of the forms to `S`. The inverse is
-`(z, s) ↦ z + s`. -/
+/-- *A closed chamber splits off a subspace on which the forms vanish.* If the linear forms
+$`\alpha_i` vanish on a subspace {lean}`Z` with topological complement {lean}`S`, then
+$`p \mapsto (p_Z, p_S)` is a homeomorphism from the closed chamber of {lean}`X` onto the product of
+{lean}`Z` with the closed chamber of the projection $`X_S` of {lean}`X`, for the restrictions of the
+forms to {lean}`S`. The inverse is $`(z, s) \mapsto z + s`. -/
 noncomputable def closedChamberProdHomeomorph (hZ : ∀ i, ∀ z ∈ Z, α i z = 0)
     (h : Z.IsTopCompl S) (X : V) :
     closedChamber α X ≃ₜ
@@ -181,21 +192,23 @@ noncomputable def closedChamberProdHomeomorph (hZ : ∀ i, ∀ z ∈ Z, α i z =
     ((continuous_subtypeVal.comp continuous_fst).add
       (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
 
-/-- The first component of `closedChamberProdHomeomorph` is the projection to `Z` along `S`. -/
+/-- The first component of {name}`closedChamberProdHomeomorph` is the projection to {lean}`Z` along
+{lean}`S`. -/
 @[simp]
 theorem closedChamberProdHomeomorph_apply_fst (hZ : ∀ i, ∀ z ∈ Z, α i z = 0)
     (h : Z.IsTopCompl S) (X : V) (p : closedChamber α X) :
     (closedChamberProdHomeomorph hZ h X p).1 = Z.projectionOnto S h.isCompl p :=
   (rfl)
 
-/-- The second component of `closedChamberProdHomeomorph` is the projection to `S` along `Z`. -/
+/-- The second component of {name}`closedChamberProdHomeomorph` is the projection to {lean}`S` along
+{lean}`Z`. -/
 @[simp]
 theorem coe_closedChamberProdHomeomorph_apply_snd (hZ : ∀ i, ∀ z ∈ Z, α i z = 0)
     (h : Z.IsTopCompl S) (X : V) (p : closedChamber α X) :
     ((closedChamberProdHomeomorph hZ h X p).2 : S) = S.projectionOnto Z h.isCompl.symm p :=
   (rfl)
 
-/-- The inverse of `closedChamberProdHomeomorph` adds the two components. -/
+/-- The inverse of {name}`closedChamberProdHomeomorph` adds the two components. -/
 @[simp]
 theorem coe_closedChamberProdHomeomorph_symm_apply (hZ : ∀ i, ∀ z ∈ Z, α i z = 0)
     (h : Z.IsTopCompl S) (X : V)
@@ -222,10 +235,10 @@ theorem dualCoannihilator_le_lineal_closedChamber (α : ι → Dual ℝ V) (X : 
   exact PointedCone.mem_lineal.mpr ⟨mem_closedChamber_of_forall_eq_zero h,
     mem_closedChamber_of_forall_eq_zero fun i ↦ by rw [map_neg, h i, neg_zero]⟩
 
-/-- **The lines in a closed chamber.** If no form vanishes at `X`, the lineality space of the
-closed chamber of `X`, the largest subspace it contains, is the common kernel of the forms: a point
-`p` with `p` and `-p` in the chamber has `α_i(p) α_i(X) ≥ 0` and `-α_i(p) α_i(X) ≥ 0`, so
-`α_i(p) = 0`. -/
+/-- *The lines in a closed chamber.* If no form vanishes at {lean}`X`, the lineality space of the
+closed chamber of {lean}`X`, the largest subspace it contains, is the common kernel of the forms: a
+point $`p` with $`p` and $`-p` in the chamber has $`\alpha_i(p) \alpha_i(X) \ge 0` and
+$`-\alpha_i(p) \alpha_i(X) \ge 0`, so $`\alpha_i(p) = 0`. -/
 theorem lineal_closedChamber (hX : ∀ i, α i X ≠ 0) :
     (closedChamber α X).lineal = (Submodule.span ℝ (Set.range α)).dualCoannihilator := by
   refine le_antisymm (fun p hp ↦ ?_) (dualCoannihilator_le_lineal_closedChamber α X)
@@ -237,9 +250,9 @@ theorem lineal_closedChamber (hX : ∀ i, α i X ≠ 0) :
   rw [map_neg, neg_mul, neg_nonneg] at h₂
   exact (mul_eq_zero.mp (le_antisymm h₂ h₁)).resolve_right (hX i)
 
-/-- **A closed chamber is pointed exactly when the forms have no common zero.** If no form
-vanishes at `X`, the closed chamber of `X` contains no line through `0` exactly when the only
-common zero of the forms is `0`. -/
+/-- *A closed chamber is pointed exactly when the forms have no common zero.* If no form vanishes at
+{lean}`X`, the closed chamber of {lean}`X` contains no line through $`0` exactly when the only
+common zero of the forms is $`0`. -/
 theorem salient_closedChamber_iff (hX : ∀ i, α i X ≠ 0) :
     (closedChamber α X : ConvexCone ℝ V).Salient ↔
       (Submodule.span ℝ (Set.range α)).dualCoannihilator = ⊥ := by
@@ -248,8 +261,8 @@ theorem salient_closedChamber_iff (hX : ∀ i, α i X ≠ 0) :
   simp only [Set.mem_inter_iff, SetLike.mem_coe, Set.mem_neg, PointedCone.mem_lineal]
   exact ⟨fun h p hp ↦ h.2 p hp, fun h ↦ ⟨⟨(closedChamber α X).zero_mem, by simp⟩, h⟩⟩
 
-/-- In finite dimension, if no form vanishes at `X`, the closed chamber of `X` contains no line
-through `0` exactly when the forms span the dual space. -/
+/-- In finite dimension, if no form vanishes at {lean}`X`, the closed chamber of {lean}`X` contains
+no line through $`0` exactly when the forms span the dual space. -/
 theorem salient_closedChamber_iff_span_eq_top [FiniteDimensional ℝ V] (hX : ∀ i, α i X ≠ 0) :
     (closedChamber α X : ConvexCone ℝ V).Salient ↔ Submodule.span ℝ (Set.range α) = ⊤ := by
   rw [salient_closedChamber_iff hX]

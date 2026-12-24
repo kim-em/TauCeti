@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.MappingClassGroup.Annulus
 
+set_option doc.verso true
+
 /-!
 # Relative homotopy classes of annulus diffeomorphisms
 
 The twist number classifies boundary-fixing diffeomorphisms of the annulus up to homotopy
 relative to the boundary. In particular every such diffeomorphism is homotopic to a unique
 power of the standard twist. This is the homotopy step in the annulus calculation of Farb and
-Margalit, *A Primer on Mapping Class Groups*, Proposition 2.4.
+Margalit, _A Primer on Mapping Class Groups_, Proposition 2.4.
 
 We lift angular displacement on the annulus itself, using the radial coordinate as homotopy
-time. The endpoint formula `TauCeti.toAdd_annulusTwistNumber_eq` identifies the boundary
+time. The endpoint formula {name}`TauCeti.toAdd_annulusTwistNumber_eq` identifies the boundary
 values of this lift. Linear interpolation then keeps both circles fixed, though it need
 not give diffeomorphisms at intermediate times.
 -/

@@ -16,78 +16,91 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Topology.MetricSpace.EBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff measure of spheres
 
-Let `E` be a real inner product space of dimension `n`. Mathlib's surface measure
-`Measure.toSphere volume` on the unit sphere is defined through cones: a set `s` of the sphere
-has measure `n` times the volume of `Ioo 0 1 • s`. This file identifies it with the normalized
-`(n - 1)`-dimensional Hausdorff measure `μHE[n - 1]` of the sphere, and deduces
+Let $`E` be a real inner product space of dimension $`n`. Mathlib's surface measure
+{name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the unit sphere is defined through
+cones: a set $`s` of the sphere has measure $`n` times the volume of
+$`\operatorname{Ioo}(0, 1) \cdot s`. This file identifies it with the normalized
+$`(n - 1)`-dimensional Hausdorff measure $`\mu\mathrm{HE}[n - 1]` of the sphere, and deduces
 
-`μHE[n - 1] (sphere c r) = n ω_n r ^ (n - 1)`, for `r > 0`,
+$`\mu\mathrm{HE}[n - 1](\operatorname{sphere}(c, r)) = n \omega_n r^{n - 1}`, for $`r > 0`,
 
-where `ω_n = volume (ball 0 1)`. These are the constants of polar integration with respect to
-Hausdorff measure, and they agree with Mathlib's volume of balls. The passage from the unit sphere
-to `sphere c r` is a rescaling statement valid for every dimension `d` in every real normed space:
-`μHE[d]` on `sphere c r` is `r ^ d` times the pushforward of `μHE[d]` on the unit sphere by
-`u ↦ c + r • u`.
+where $`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))`. These are the constants of
+polar integration with respect to Hausdorff measure, and they agree with Mathlib's volume of balls.
+The passage from the unit sphere to $`\operatorname{sphere}(c, r)` is a rescaling statement valid
+for every dimension $`d` in every real normed space: $`\mu\mathrm{HE}[d]` on
+$`\operatorname{sphere}(c, r)` is $`r^d` times the pushforward of $`\mu\mathrm{HE}[d]` on the unit
+sphere by $`u \mapsto c + r \cdot u`.
 
 The comparison is a cone formula for parametrizations of pieces of the unit sphere. If
-`ψ : W → E` takes values in the unit sphere near a measurable set `s`, where `dim W = n - 1`, and
-`ψ` is injective on `s` with injective derivative, then `(t, w) ↦ t • ψ w` parametrizes the cone
-`Ioo 0 1 • ψ '' s`. Since `ψ w` is a unit vector orthogonal to the range of the derivative of `ψ`,
-the Jacobian of the cone map at `(t, w)` is `t ^ (n - 1)` times the Jacobian of `ψ` at `w`
-(`LinearMap.normDet_toSpanSingleton_coprod`). The area formula applied to both maps, and
-integration of `t ^ (n - 1)` over `(0, 1)`, give
-`μHE[n - 1] (ψ '' s) = n volume (Ioo 0 1 • ψ '' s)`.
-The inverse of Mathlib's stereographic projection from a unit vector `v` parametrizes the sphere
-minus `v` in this way, and the projections from `v` and `-v` together cover the sphere. No
-lower bound on the dimension is needed: in dimension one, both measures count points.
+$`\psi : W \to E` takes values in the unit sphere near a measurable set $`s`, where
+$`\dim W = n - 1`, and $`\psi` is injective on $`s` with injective derivative, then
+$`(t, w) \mapsto t \cdot \psi w` parametrizes the cone $`\operatorname{Ioo}(0, 1) \cdot \psi(s)`.
+Since $`\psi w` is a unit vector orthogonal to the range of the derivative of $`\psi`, the Jacobian
+of the cone map at $`(t, w)` is $`t^{n - 1}` times the Jacobian of $`\psi` at $`w`
+({name}`LinearMap.normDet_toSpanSingleton_coprod`). The area formula applied to both maps, and
+integration of $`t^{n - 1}` over $`(0, 1)`, give
+$`\mu\mathrm{HE}[n - 1](\psi(s)) = n \operatorname{volume}(\operatorname{Ioo}(0, 1) \cdot \psi(s))`.
+The inverse of Mathlib's stereographic projection from a unit vector $`v` parametrizes the sphere
+minus $`v` in this way, and the projections from $`v` and $`-v` together cover the sphere. No lower
+bound on the dimension is needed: in dimension one, both measures count points.
 
 ## Main results
 
-* `TauCeti.euclideanHausdorffMeasure_restrict_sphere_eq_smul_map`: rescaling Hausdorff measure on
-  spheres, with the integral and integrability forms
-  `TauCeti.setLIntegral_sphere_eq_mul_setLIntegral_sphere_zero_one`,
-  `TauCeti.setIntegral_sphere_eq_smul_setIntegral_sphere_zero_one` and
-  `TauCeti.integrableOn_sphere_iff`. For the total measure, see
-  `TauCeti.euclideanHausdorffMeasure_sphere_eq_mul_sphere_zero_one`.
-  For `r ≤ 0` the sphere contains at most its center
-  (`TauCeti.setIntegral_sphere_eq_zero_of_nonpos`).
-* `TauCeti.euclideanHausdorffMeasure_image_eq_finrank_mul_volume_Ioo_smul`: the cone formula for
-  a regular injective parametrization of a piece of the unit sphere.
-* `TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`: Mathlib's surface measure on the
-  unit sphere is normalized `(n - 1)`-dimensional Hausdorff measure.
-* `TauCeti.euclideanHausdorffMeasure_restrict_sphere`: the same comparison as measures on `E`,
-  with its almost-everywhere, lower-integral and integrability forms
-  `TauCeti.ae_toSphere_volume_iff`, `TauCeti.lintegral_toSphere_volume` and
-  `TauCeti.integrable_toSphere_volume_iff`.
-* `TauCeti.euclideanHausdorffMeasure_sphere_zero_one_eq_ofReal`: the unit sphere has
-  `(n - 1)`-dimensional Hausdorff measure `2 π ^ (n / 2) / Γ(n / 2)`.
-* `TauCeti.toSphere_volume_apply_univ`: the same value `2 π ^ (n / 2) / Γ(n / 2)` for the total
-  mass of Mathlib's surface measure `Measure.toSphere volume`.
-* `TauCeti.euclideanHausdorffMeasure_sphere`: `μHE[n - 1] (sphere c r) = n ω_n r ^ (n - 1)`.
-* `TauCeti.roundSphereVolume`: the area `|Sⁿ|` of the unit round sphere `Sⁿ ⊆ ℝⁿ⁺¹`, its normalized
-  `n`-dimensional Hausdorff measure (not the ambient Lebesgue measure, which vanishes).
-* `TauCeti.euclideanHausdorffMeasure_sphere_eq_ofReal_roundSphereVolume`: the unit sphere of every
-  real inner product space of dimension `n + 1` has `n`-dimensional Hausdorff measure `|Sⁿ|`; in
-  particular this measure is finite. The sphere of radius `r > 0` has measure `r ^ n |Sⁿ|`
-  (`TauCeti.euclideanHausdorffMeasure_sphere_eq_ofReal_pow_mul_roundSphereVolume`).
-* `TauCeti.finrank_mul_volume_real_ball_eq_roundSphereVolume`: in dimension `n ≥ 1`, `n` times
-  the volume of the unit ball is `|Sⁿ⁻¹|`.
-* `TauCeti.roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma`, `TauCeti.roundSphereVolume_pos`: the
-  value `|Sⁿ| = 2 π ^ ((n + 1) / 2) / Γ((n + 1) / 2)` and the positivity of `|Sⁿ|`.
-* `TauCeti.roundSphereVolume_zero`, `TauCeti.roundSphereVolume_one`,
-  `TauCeti.roundSphereVolume_two`: `|S⁰| = 2`, `|S¹| = 2π` and `|S²| = 4π`.
-* `TauCeti.eventually_integrableOn_sphere_of_isBigO_one`: in dimension `d + 1`, a function that
-  is bounded at infinity is integrable on the spheres of large radius around the origin.
-* `TauCeti.tendsto_setIntegral_sphere_of_isLittleO`: in dimension `d + 1`, the integral over the
-  sphere of radius `r` of a function that is `o(‖x‖ ^ (-d))` at infinity tends to `0` as `r → ∞`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_restrict_sphere_eq_smul_map`: rescaling Hausdorff
+  measure on spheres, with the integral and integrability forms
+  {forward}`TauCeti.setLIntegral_sphere_eq_mul_setLIntegral_sphere_zero_one`,
+  {forward}`TauCeti.setIntegral_sphere_eq_smul_setIntegral_sphere_zero_one` and
+  {forward}`TauCeti.integrableOn_sphere_iff`. For the total measure, see
+  {forward}`TauCeti.euclideanHausdorffMeasure_sphere_eq_mul_sphere_zero_one`. For $`r \le 0` the
+  sphere contains at most its center ({forward}`TauCeti.setIntegral_sphere_eq_zero_of_nonpos`).
+* {forward}`TauCeti.euclideanHausdorffMeasure_image_eq_finrank_mul_volume_Ioo_smul`: the cone
+  formula for a regular injective parametrization of a piece of the unit sphere.
+* {forward}`TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`: Mathlib's surface measure
+  on the unit sphere is normalized $`(n - 1)`-dimensional Hausdorff measure.
+* {forward}`TauCeti.euclideanHausdorffMeasure_restrict_sphere`: the same comparison as measures on
+  $`E`, with its almost-everywhere, lower-integral and integrability forms
+  {forward}`TauCeti.ae_toSphere_volume_iff`, {forward}`TauCeti.lintegral_toSphere_volume` and
+  {forward}`TauCeti.integrable_toSphere_volume_iff`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_sphere_zero_one_eq_ofReal`: the unit sphere has
+  $`(n - 1)`-dimensional Hausdorff measure $`2 \pi^{n / 2} / \Gamma(n / 2)`.
+* {forward}`TauCeti.toSphere_volume_apply_univ`: the same value $`2 \pi^{n / 2} / \Gamma(n / 2)` for
+  the total mass of Mathlib's surface measure
+  {name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+  {name (full := MeasureTheory.MeasureSpace.volume)}`volume`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_sphere`:
+  $`\mu\mathrm{HE}[n - 1](\operatorname{sphere}(c, r)) = n \omega_n r^{n - 1}`.
+* {forward}`TauCeti.roundSphereVolume`: the area $`|S^n|` of the unit round sphere
+  $`S^n \subseteq \mathbb{R}^{n+1}`, its normalized $`n`-dimensional Hausdorff measure (not the
+  ambient Lebesgue measure, which vanishes).
+* {forward}`TauCeti.euclideanHausdorffMeasure_sphere_eq_ofReal_roundSphereVolume`: the unit sphere
+  of every real inner product space of dimension $`n + 1` has $`n`-dimensional Hausdorff measure
+  $`|S^n|`; in particular this measure is finite. The sphere of radius $`r > 0` has measure
+  $`r^n |S^n|`
+  ({forward}`TauCeti.euclideanHausdorffMeasure_sphere_eq_ofReal_pow_mul_roundSphereVolume`).
+* {forward}`TauCeti.finrank_mul_volume_real_ball_eq_roundSphereVolume`: in dimension $`n \ge 1`,
+  $`n` times the volume of the unit ball is $`|S^{n-1}|`.
+* {forward}`TauCeti.roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma`,
+  {forward}`TauCeti.roundSphereVolume_pos`: the value
+  $`|S^n| = 2 \pi^{(n + 1) / 2} / \Gamma((n + 1) / 2)` and the positivity of $`|S^n|`.
+* {forward}`TauCeti.roundSphereVolume_zero`, {forward}`TauCeti.roundSphereVolume_one`,
+  {forward}`TauCeti.roundSphereVolume_two`: $`|S^0| = 2`, $`|S^1| = 2\pi` and $`|S^2| = 4\pi`.
+* {forward}`TauCeti.eventually_integrableOn_sphere_of_isBigO_one`: in dimension $`d + 1`, a function
+  that is bounded at infinity is integrable on the spheres of large radius around the origin.
+* {forward}`TauCeti.tendsto_setIntegral_sphere_of_isLittleO`: in dimension $`d + 1`, the integral
+  over the sphere of radius $`r` of a function that is $`o(\|x\|^{-d})` at infinity tends to $`0` as
+  $`r \to \infty`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.3 (the area formula).
 -/
 
@@ -104,16 +117,16 @@ section Scaling
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The affine map `u ↦ c + r • u`, as a measurable equivalence. -/
+/-- The affine map $`u \mapsto c + r \cdot u`, as a measurable equivalence. -/
 private def addSMulEquiv (c : E) {r : ℝ} (hr : r ≠ 0) : E ≃ᵐ E :=
   ((Homeomorph.smulOfNeZero r hr).trans (Homeomorph.addLeft c)).toMeasurableEquiv
 
 private lemma addSMulEquiv_apply (c : E) {r : ℝ} (hr : r ≠ 0) (u : E) :
     addSMulEquiv c hr u = c + r • u := rfl
 
-/-- **Rescaling Hausdorff measure on spheres.** For `r > 0`, the `d`-dimensional Hausdorff measure
-on the sphere `sphere c r` is `r ^ d` times the pushforward of the `d`-dimensional Hausdorff
-measure on the unit sphere by `u ↦ c + r • u`. -/
+/-- *Rescaling Hausdorff measure on spheres.* For $`r > 0`, the {lean}`d`-dimensional Hausdorff
+measure on the sphere {lean}`sphere c r` is $`r^d` times the pushforward of the
+{lean}`d`-dimensional Hausdorff measure on the unit sphere by $`u \mapsto c + r \cdot u`. -/
 theorem euclideanHausdorffMeasure_restrict_sphere_eq_smul_map (d : ℕ) (c : E) {r : ℝ}
     (hr : 0 < r) :
     (μHE[d] : Measure E).restrict (sphere c r) = ENNReal.ofReal r ^ d •
@@ -139,8 +152,8 @@ theorem euclideanHausdorffMeasure_restrict_sphere_eq_smul_map (d : ℕ) (c : E) 
     restrict_apply' isClosed_sphere.measurableSet, ← hpre, ← preimage_inter, smul_eq_mul, ← himage,
     φ.image_preimage]
 
-/-- The `d`-dimensional Euclidean Hausdorff measure of a sphere of radius `r > 0` is
-`r ^ d` times that of the unit sphere. -/
+/-- The {lean}`d`-dimensional Euclidean Hausdorff measure of a sphere of radius $`r > 0` is
+$`r^d` times that of the unit sphere. -/
 theorem euclideanHausdorffMeasure_sphere_eq_mul_sphere_zero_one (d : ℕ) (c : E) {r : ℝ}
     (hr : 0 < r) :
     μHE[d] (sphere c r) = ENNReal.ofReal r ^ d * μHE[d] (sphere (0 : E) 1) := by
@@ -148,9 +161,9 @@ theorem euclideanHausdorffMeasure_sphere_eq_mul_sphere_zero_one (d : ℕ) (c : E
     _root_.smul_apply, map_apply (by fun_prop) MeasurableSet.univ, preimage_univ,
     restrict_apply_univ, smul_eq_mul]
 
-/-- **Rescaling integrals over spheres.** For `r > 0`, integrating a nonnegative function against
-`d`-dimensional Hausdorff measure on `sphere c r` amounts to integrating its pullback by
-`u ↦ c + r • u` over the unit sphere, with the factor `r ^ d`. -/
+/-- *Rescaling integrals over spheres.* For $`r > 0`, integrating a nonnegative function against
+{lean}`d`-dimensional Hausdorff measure on {lean}`sphere c r` amounts to integrating its pullback by
+$`u \mapsto c + r \cdot u` over the unit sphere, with the factor $`r^d`. -/
 theorem setLIntegral_sphere_eq_mul_setLIntegral_sphere_zero_one (d : ℕ) (c : E) {r : ℝ}
     (hr : 0 < r) (f : E → ℝ≥0∞) :
     ∫⁻ y in sphere c r, f y ∂μHE[d] =
@@ -159,9 +172,9 @@ theorem setLIntegral_sphere_eq_mul_setLIntegral_sphere_zero_one (d : ℕ) (c : E
     ← funext (addSMulEquiv_apply c hr.ne'), lintegral_map_equiv, smul_eq_mul]
   simp only [addSMulEquiv_apply]
 
-/-- **Rescaling integrals over spheres.** For `r > 0`, integrating a function against
-`d`-dimensional Hausdorff measure on `sphere c r` amounts to integrating its pullback by
-`u ↦ c + r • u` over the unit sphere, with the factor `r ^ d`. -/
+/-- *Rescaling integrals over spheres.* For $`r > 0`, integrating a function against
+{lean}`d`-dimensional Hausdorff measure on {lean}`sphere c r` amounts to integrating its pullback by
+$`u \mapsto c + r \cdot u` over the unit sphere, with the factor $`r^d`. -/
 theorem setIntegral_sphere_eq_smul_setIntegral_sphere_zero_one {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (d : ℕ) (c : E) {r : ℝ} (hr : 0 < r) (f : E → F) :
     ∫ y in sphere c r, f y ∂μHE[d] = r ^ d • ∫ u in sphere 0 1, f (c + r • u) ∂μHE[d] := by
@@ -172,7 +185,7 @@ theorem setIntegral_sphere_eq_smul_setIntegral_sphere_zero_one {F : Type*}
   simp only [addSMulEquiv_apply]
 
 omit [NormedSpace ℝ E] [BorelSpace E] in
-/-- A sphere of radius `r ≤ 0` contains at most its center, so the integral over it of a function
+/-- A sphere of radius $`r \le 0` contains at most its center, so the integral over it of a function
 vanishing at the center is zero, for every measure. -/
 theorem setIntegral_sphere_eq_zero_of_nonpos {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (μ : Measure E) (c : E) {r : ℝ} (hr : r ≤ 0) {f : E → F} (hf : f c = 0) :
@@ -180,8 +193,9 @@ theorem setIntegral_sphere_eq_zero_of_nonpos {F : Type*} [NormedAddCommGroup F]
   setIntegral_eq_zero_of_forall_eq_zero fun _ hy ↦ by
     rwa [dist_le_zero.1 ((mem_sphere.1 hy).le.trans hr)]
 
-/-- A function is integrable for `d`-dimensional Hausdorff measure on `sphere c r`, `r > 0`, if
-and only if its pullback by `u ↦ c + r • u` is integrable on the unit sphere. -/
+/-- A function is integrable for {lean}`d`-dimensional Hausdorff measure on {lean}`sphere c r`,
+$`r > 0`, if and only if its pullback by $`u \mapsto c + r \cdot u` is integrable on the unit
+sphere. -/
 theorem integrableOn_sphere_iff {F : Type*} [TopologicalSpace F] [ESeminormedAddMonoid F] (d : ℕ)
     (c : E) {r : ℝ} (hr : 0 < r) {f : E → F} :
     IntegrableOn f (sphere c r) μHE[d] ↔
@@ -202,8 +216,9 @@ variable {W E : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteD
 
 omit [MeasurableSpace W] [BorelSpace W] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The derivative of the cone map `(t, w) ↦ t • ψ w` on the Euclidean product `ℝ × W` at a point
-where `ψ` is differentiable sends `(a, u)` to `a • ψ w + t • ψ' w u`. -/
+/-- The derivative of the cone map $`(t, w) \mapsto t \cdot \psi w` on the Euclidean product
+$`\mathbb{R} \times W` at a point where {lean}`ψ` is differentiable sends $`(a, u)` to
+$`a \cdot \psi w + t \cdot \psi' w u`. -/
 private theorem hasFDerivAt_smul_ofLp {ψ : W → E} {x : WithLp 2 (ℝ × W)}
     (hx : DifferentiableAt ℝ ψ (WithLp.ofLp x).2) :
     HasFDerivAt (fun x : WithLp 2 (ℝ × W) => (WithLp.ofLp x).1 • ψ (WithLp.ofLp x).2)
@@ -218,8 +233,9 @@ private theorem hasFDerivAt_smul_ofLp {ψ : W → E} {x : WithLp 2 (ℝ × W)}
 
 omit [MeasurableSpace W] [BorelSpace W] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The Jacobian of the cone map `(t, w) ↦ t • ψ w` at `(t, w)` with `t ≥ 0`, `‖ψ w‖ = 1` and
-`ψ' w` orthogonal to `ψ w` is `t ^ dim W` times the Jacobian of `ψ`. -/
+/-- The Jacobian of the cone map $`(t, w) \mapsto t \cdot \psi w` at $`(t, w)` with $`t \ge 0`,
+$`\|\psi w\| = 1` and $`\psi' w` orthogonal to $`\psi w` is $`t^{\dim W}` times the Jacobian of
+{lean}`ψ`. -/
 private theorem normDet_fderiv_smul_ofLp {ψ : W → E} {x : WithLp 2 (ℝ × W)}
     (hd : DifferentiableAt ℝ ψ (WithLp.ofLp x).2) (ht : 0 ≤ (WithLp.ofLp x).1)
     (hnorm : ‖ψ (WithLp.ofLp x).2‖ = 1) (horth : ∀ u, ⟪ψ (WithLp.ofLp x).2,
@@ -234,8 +250,8 @@ private theorem normDet_fderiv_smul_ofLp {ψ : W → E} {x : WithLp 2 (ℝ × W)
 
 omit [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [MeasurableSpace W]
   [BorelSpace W] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The cone map `(t, w) ↦ t • ψ w` is injective on `Ioo 0 1 × s` when `ψ` is injective on `s`
-and takes unit vectors there. -/
+/-- The cone map $`(t, w) \mapsto t \cdot \psi w` is injective on {lean}`Ioo 0 1 × s` when {lean}`ψ`
+is injective on {lean}`s` and takes unit vectors there. -/
 private theorem injOn_smul_ofLp {ψ : W → E} {s : Set W} (hnorm : ∀ w ∈ s, ‖ψ w‖ = 1)
     (hψs : InjOn ψ s) :
     InjOn (fun x : WithLp 2 (ℝ × W) => (WithLp.ofLp x).1 • ψ (WithLp.ofLp x).2)
@@ -253,10 +269,10 @@ private theorem injOn_smul_ofLp {ψ : W → E} {s : Set W} (hnorm : ∀ w ∈ s,
   exact WithLp.ofLp_injective 2 (Prod.ext ht hw)
 
 omit [FiniteDimensional ℝ W] in
-/-- **Cone formula.** Let `ψ : W → E` take values in the unit sphere near a measurable set `s`,
-where `dim W + 1 = dim E`, and let `ψ` be injective on `s` and differentiable on `s` with injective
-derivative. Then the `dim W`-dimensional Hausdorff measure of `ψ '' s` is `dim E` times the
-volume of the cone `Ioo 0 1 • ψ '' s`. -/
+/-- *Cone formula.* Let $`\psi : W \to E` take values in the unit sphere near a measurable set
+{lean}`s`, where $`\dim W + 1 = \dim E`, and let {lean}`ψ` be injective on {lean}`s` and
+differentiable on {lean}`s` with injective derivative. Then the $`\dim W`-dimensional Hausdorff
+measure of $`\psi '' s` is $`\dim E` times the volume of the cone {lean}`Ioo 0 1 • ψ '' s`. -/
 theorem euclideanHausdorffMeasure_image_eq_finrank_mul_volume_Ioo_smul {ψ : W → E} {s : Set W}
     (hdim : finrank ℝ W + 1 = finrank ℝ E) (hs : MeasurableSet s)
     (hψ : ∀ w ∈ s, ∀ᶠ y in 𝓝 w, ‖ψ y‖ = 1) (hd : ∀ w ∈ s, DifferentiableAt ℝ ψ w)
@@ -324,8 +340,8 @@ theorem euclideanHausdorffMeasure_image_eq_finrank_mul_volume_Ioo_smul {ψ : W �
     lintegral_normDet_fderiv_eq_euclideanHausdorffMeasure_image hs hd hinj hψs] at harea
   rw [← harea, ← hdim, ← mul_assoc, ENNReal.mul_inv_cancel (by simp) (by simp), one_mul]
 
-/-- The cone formula for a measurable set of the unit sphere that avoids a point `v`, which is
-parametrized by the inverse of stereographic projection from `v`. -/
+/-- The cone formula for a measurable set of the unit sphere that avoids a point {lean}`v`, which is
+parametrized by the inverse of stereographic projection from {lean}`v`. -/
 private theorem euclideanHausdorffMeasure_image_coe_of_forall_ne {v : E} (hv : ‖v‖ = 1)
     {s : Set (sphere (0 : E) 1)} (hs : MeasurableSet s) (hvs : ∀ x ∈ s, (x : E) ≠ v) :
     μHE[finrank ℝ E - 1] (((↑) : sphere (0 : E) 1 → E) '' s) =
@@ -352,8 +368,9 @@ private theorem euclideanHausdorffMeasure_image_coe_of_forall_ne {v : E} (hv : �
     (Function.LeftInverse.injective (stereo_right_inv hv)).injOn
   rwa [himage, show finrank ℝ (ℝ ∙ v)ᗮ = finrank ℝ E - 1 by omega] at h
 
-/-- Mathlib's surface measure `Measure.toSphere volume` on the unit sphere of an `n`-dimensional
-real inner product space is normalized `(n - 1)`-dimensional Hausdorff measure. -/
+/-- Mathlib's surface measure {name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the unit sphere of an $`n`-dimensional
+real inner product space is normalized $`(n - 1)`-dimensional Hausdorff measure. -/
 theorem toSphere_volume_eq_comap_euclideanHausdorffMeasure :
     (volume : Measure E).toSphere = (μHE[finrank ℝ E - 1] : Measure E).comap (↑) := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -382,9 +399,10 @@ theorem toSphere_volume_eq_comap_euclideanHausdorffMeasure :
   · exact key (v := -v) (by simpa using hv) (hs.inter ht) fun x hx => hx.2.symm ▸ hvneg
   · exact key hv (hs.diff ht) fun x hx => hx.2
 
-/-- Normalized `(n - 1)`-dimensional Hausdorff measure restricted to the unit sphere of an
-`n`-dimensional real inner product space is the pushforward of Mathlib's surface measure
-`Measure.toSphere volume`. -/
+/-- Normalized $`(n - 1)`-dimensional Hausdorff measure restricted to the unit sphere of an
+$`n`-dimensional real inner product space is the pushforward of Mathlib's surface measure
+{name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`. -/
 theorem euclideanHausdorffMeasure_restrict_sphere :
     (μHE[finrank ℝ E - 1] : Measure E).restrict (sphere 0 1) =
       (volume : Measure E).toSphere.map (↑) := by
@@ -392,16 +410,19 @@ theorem euclideanHausdorffMeasure_restrict_sphere :
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).map_comap, Subtype.range_coe]
 
 /-- A property holds almost everywhere on the unit sphere for Mathlib's surface measure
-`Measure.toSphere volume` exactly when it holds almost everywhere on the sphere for normalized
-`(n - 1)`-dimensional Hausdorff measure. -/
+{name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` exactly when it holds almost everywhere
+on the sphere for normalized $`(n - 1)`-dimensional Hausdorff measure. -/
 theorem ae_toSphere_volume_iff {p : E → Prop} :
     (∀ᵐ y : sphere (0 : E) 1 ∂(volume : Measure E).toSphere, p y) ↔
       ∀ᵐ y ∂(μHE[finrank ℝ E - 1] : Measure E).restrict (sphere 0 1), p y := by
   rw [euclideanHausdorffMeasure_restrict_sphere,
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).ae_map_iff]
 
-/-- Lower integrals over the unit sphere for Mathlib's surface measure `Measure.toSphere volume`
-are lower integrals for normalized `(n - 1)`-dimensional Hausdorff measure. -/
+/-- Lower integrals over the unit sphere for Mathlib's surface measure
+{name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` are lower integrals for normalized
+$`(n - 1)`-dimensional Hausdorff measure. -/
 theorem lintegral_toSphere_volume (g : E → ℝ≥0∞) :
     ∫⁻ y : sphere (0 : E) 1, g y ∂(volume : Measure E).toSphere =
       ∫⁻ y in sphere 0 1, g y ∂(μHE[finrank ℝ E - 1] : Measure E) := by
@@ -409,8 +430,9 @@ theorem lintegral_toSphere_volume (g : E → ℝ≥0∞) :
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).lintegral_map]
 
 /-- A function is integrable on the unit sphere for Mathlib's surface measure
-`Measure.toSphere volume` exactly when it is integrable on the sphere for normalized
-`(n - 1)`-dimensional Hausdorff measure. -/
+{name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` exactly when it is integrable on the
+sphere for normalized $`(n - 1)`-dimensional Hausdorff measure. -/
 theorem integrable_toSphere_volume_iff {F : Type*} [NormedAddCommGroup F] {g : E → F} :
     Integrable (fun y : sphere (0 : E) 1 ↦ g y) (volume : Measure E).toSphere ↔
       IntegrableOn g (sphere 0 1) (μHE[finrank ℝ E - 1] : Measure E) := by
@@ -418,16 +440,16 @@ theorem integrable_toSphere_volume_iff {F : Type*} [NormedAddCommGroup F] {g : E
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).integrable_map_iff,
     Function.comp_def]
 
-/-- The unit sphere of an `n`-dimensional real inner product space has `(n - 1)`-dimensional
-Hausdorff measure `n ω_n`, where `ω_n` is the volume of the unit ball. -/
+/-- The unit sphere of an $`n`-dimensional real inner product space has $`(n - 1)`-dimensional
+Hausdorff measure $`n \omega_n`, where $`\omega_n` is the volume of the unit ball. -/
 theorem euclideanHausdorffMeasure_sphere_zero_one :
     μHE[finrank ℝ E - 1] (sphere (0 : E) 1) = finrank ℝ E * volume (ball (0 : E) 1) := by
   rw [← toSphere_apply_univ, toSphere_volume_eq_comap_euclideanHausdorffMeasure,
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).comap_apply, image_univ,
     Subtype.range_coe]
 
-/-- The unit sphere of an `n`-dimensional real inner product space has `(n - 1)`-dimensional
-Hausdorff measure `2 π ^ (n / 2) / Γ(n / 2)`. In dimension zero both sides vanish. -/
+/-- The unit sphere of an $`n`-dimensional real inner product space has $`(n - 1)`-dimensional
+Hausdorff measure $`2 \pi^{n / 2} / \Gamma(n / 2)`. In dimension zero both sides vanish. -/
 theorem euclideanHausdorffMeasure_sphere_zero_one_eq_ofReal :
     μHE[finrank ℝ E - 1] (sphere (0 : E) 1) =
       ENNReal.ofReal (2 * Real.pi ^ ((finrank ℝ E : ℝ) / 2) / Real.Gamma (finrank ℝ E / 2)) := by
@@ -444,18 +466,19 @@ theorem euclideanHausdorffMeasure_sphere_zero_one_eq_ofReal :
   rw [InnerProductSpace.volume_ball, ← hreal, ENNReal.ofReal_mul (Nat.cast_nonneg _)]
   simp
 
-/-- **The surface area of the unit sphere.** On a real inner product space of dimension `n`,
-Mathlib's surface measure `Measure.toSphere volume` gives the unit sphere total mass
-`2 π ^ (n / 2) / Γ(n / 2)`. In dimension zero the sphere is empty and both sides vanish. -/
+/-- *The surface area of the unit sphere.* On a real inner product space of dimension $`n`,
+Mathlib's surface measure {name (full := MeasureTheory.Measure.toSphere)}`Measure.toSphere`
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` gives the unit sphere total mass
+$`2 \pi^{n / 2} / \Gamma(n / 2)`. In dimension zero the sphere is empty and both sides vanish. -/
 theorem toSphere_volume_apply_univ :
     (volume : Measure E).toSphere univ =
       ENNReal.ofReal (2 * Real.pi ^ ((finrank ℝ E : ℝ) / 2) / Real.Gamma (finrank ℝ E / 2)) := by
   rw [toSphere_apply_univ, ← euclideanHausdorffMeasure_sphere_zero_one,
     euclideanHausdorffMeasure_sphere_zero_one_eq_ofReal]
 
-/-- A sphere of radius `r > 0` in an `n`-dimensional real inner product space has
-`(n - 1)`-dimensional Hausdorff measure `n ω_n r ^ (n - 1)`, where `ω_n` is the volume of the
-unit ball. -/
+/-- A sphere of radius $`r > 0` in an $`n`-dimensional real inner product space has
+$`(n - 1)`-dimensional Hausdorff measure $`n \omega_n r^{n - 1}`, where $`\omega_n` is the volume of
+the unit ball. -/
 theorem euclideanHausdorffMeasure_sphere (c : E) {r : ℝ} (hr : 0 < r) :
     μHE[finrank ℝ E - 1] (sphere c r) =
       finrank ℝ E * volume (ball (0 : E) 1) * ENNReal.ofReal r ^ (finrank ℝ E - 1) := by
@@ -507,18 +530,19 @@ theorem _root_.ContinuousOn.exists_bound_norm_setIntegral_sphere
   gcongr
   exact hr.2
 
-/-- The area `|Sⁿ|` of the unit round sphere `Sⁿ ⊆ ℝⁿ⁺¹`: the normalized `n`-dimensional Hausdorff
-measure of the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))`. -/
+/-- The area $`|S^n|` of the unit round sphere $`S^n \subseteq \mathbb{R}^{n+1}`: the normalized
+{lean}`n`-dimensional Hausdorff measure of the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 1))`. -/
 def roundSphereVolume (n : ℕ) : ℝ :=
   (μHE[n] (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)).toReal
 
-/-- Unfolding lemma for `TauCeti.roundSphereVolume`. -/
+/-- Unfolding lemma for {name}`TauCeti.roundSphereVolume`. -/
 theorem roundSphereVolume_def (n : ℕ) :
     roundSphereVolume n = (μHE[n] (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)).toReal :=
   (rfl)
 
 omit [FiniteDimensional ℝ E] in
-/-- The `n`-dimensional Hausdorff measure of the unit sphere of an `(n + 1)`-dimensional real
+/-- The {lean}`n`-dimensional Hausdorff measure of the unit sphere of an $`(n + 1)`-dimensional real
 inner product space, in terms of the Gamma function. -/
 private theorem euclideanHausdorffMeasure_sphere_eq_ofReal_Gamma {n : ℕ}
     (hE : finrank ℝ E = n + 1) :
@@ -529,7 +553,7 @@ private theorem euclideanHausdorffMeasure_sphere_eq_ofReal_Gamma {n : ℕ}
   rw [hE, Nat.add_sub_cancel] at h
   exact_mod_cast h
 
-/-- **The area of the unit round sphere**: `|Sⁿ| = 2 π ^ ((n + 1) / 2) / Γ((n + 1) / 2)`. -/
+/-- *The area of the unit round sphere*: $`|S^n| = 2 \pi^{(n + 1) / 2} / \Gamma((n + 1) / 2)`. -/
 theorem roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma (n : ℕ) :
     roundSphereVolume n =
       2 * Real.pi ^ (((n : ℝ) + 1) / 2) / Real.Gamma (((n : ℝ) + 1) / 2) := by
@@ -541,7 +565,7 @@ theorem roundSphereVolume_pos (n : ℕ) : 0 < roundSphereVolume n := by
   rw [roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma]
   positivity
 
-/-- `|S⁰| = 2`: the sphere `S⁰ = {±1}` has two points. -/
+/-- $`|S^0| = 2`: the sphere $`S^0 = \{\pm 1\}` has two points. -/
 @[simp]
 theorem roundSphereVolume_zero : roundSphereVolume 0 = 2 := by
   have hs : √Real.pi ≠ 0 := (Real.sqrt_pos.2 Real.pi_pos).ne'
@@ -549,12 +573,12 @@ theorem roundSphereVolume_zero : roundSphereVolume 0 = 2 := by
     ← Real.sqrt_eq_rpow, Real.Gamma_one_half_eq]
   field_simp
 
-/-- `|S¹| = 2π`: the circumference of the unit circle. -/
+/-- $`|S^1| = 2\pi`: the circumference of the unit circle. -/
 @[simp]
 theorem roundSphereVolume_one : roundSphereVolume 1 = 2 * Real.pi := by
   simp [roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma]
 
-/-- `|S²| = 4π`: the area of the unit sphere of `ℝ³`. -/
+/-- $`|S^2| = 4\pi`: the area of the unit sphere of $`\mathbb{R}^3`. -/
 @[simp]
 theorem roundSphereVolume_two : roundSphereVolume 2 = 4 * Real.pi := by
   have h3 : ((2 : ℕ) + 1 : ℝ) / 2 = 1 / 2 + 1 := by norm_num
@@ -565,16 +589,16 @@ theorem roundSphereVolume_two : roundSphereVolume 2 = 4 * Real.pi := by
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- The unit sphere of every real inner product space of dimension `n + 1` has normalized
-`n`-dimensional Hausdorff measure `|Sⁿ|`. In particular, this measure is finite. -/
+/-- The unit sphere of every real inner product space of dimension $`n + 1` has normalized
+{lean}`n`-dimensional Hausdorff measure $`|S^n|`. In particular, this measure is finite. -/
 theorem euclideanHausdorffMeasure_sphere_eq_ofReal_roundSphereVolume {n : ℕ}
     (hE : finrank ℝ E = n + 1) :
     μHE[n] (sphere (0 : E) 1) = ENNReal.ofReal (roundSphereVolume n) := by
   rw [euclideanHausdorffMeasure_sphere_eq_ofReal_Gamma hE,
     roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma]
 
-/-- **The area of the unit sphere is `n` times the volume of the unit ball**: on a nontrivial real
-inner product space of dimension `n`, `n ω_n = |Sⁿ⁻¹|`. -/
+/-- *The area of the unit sphere is $`n` times the volume of the unit ball*: on a nontrivial real
+inner product space of dimension $`n`, $`n \omega_n = |S^{n-1}|`. -/
 theorem finrank_mul_volume_real_ball_eq_roundSphereVolume [Nontrivial E] :
     (finrank ℝ E : ℝ) * volume.real (ball (0 : E) 1) = roundSphereVolume (finrank ℝ E - 1) := by
   have h := euclideanHausdorffMeasure_sphere_zero_one (E := E)
@@ -584,8 +608,8 @@ theorem finrank_mul_volume_real_ball_eq_roundSphereVolume [Nontrivial E] :
     ENNReal.toReal_ofReal (roundSphereVolume_pos _).le]
 
 omit [FiniteDimensional ℝ E] in
-/-- A sphere of radius `r > 0` in a real inner product space of dimension `n + 1` has normalized
-`n`-dimensional Hausdorff measure `r ^ n |Sⁿ|`. -/
+/-- A sphere of radius $`r > 0` in a real inner product space of dimension $`n + 1` has normalized
+{lean}`n`-dimensional Hausdorff measure $`r^n |S^n|`. -/
 theorem euclideanHausdorffMeasure_sphere_eq_ofReal_pow_mul_roundSphereVolume {n : ℕ}
     (hE : finrank ℝ E = n + 1) (c : E) {r : ℝ} (hr : 0 < r) :
     μHE[n] (sphere c r) = ENNReal.ofReal (r ^ n * roundSphereVolume n) := by
@@ -594,9 +618,9 @@ theorem euclideanHausdorffMeasure_sphere_eq_ofReal_pow_mul_roundSphereVolume {n 
     ← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul (pow_nonneg hr.le n)]
 
 omit [FiniteDimensional ℝ E] in
-/-- In a real inner product space of dimension `d + 1`, an `AEStronglyMeasurable` function that is
-bounded at infinity is integrable, for `d`-dimensional Hausdorff measure, on the spheres of large
-radius around the origin: these have finite measure `r ^ d |Sᵈ|`. -/
+/-- In a real inner product space of dimension $`d + 1`, an {name}`AEStronglyMeasurable` function
+that is bounded at infinity is integrable, for {lean}`d`-dimensional Hausdorff measure, on the
+spheres of large radius around the origin: these have finite measure $`r^d |S^d|`. -/
 theorem eventually_integrableOn_sphere_of_isBigO_one {F : Type*} [NormedAddCommGroup F] {d : ℕ}
     (hE : finrank ℝ E = d + 1) {f : E → F} (hm : AEStronglyMeasurable f μHE[d])
     (hf : f =O[Bornology.cobounded E] fun _ ↦ (1 : ℝ)) :
@@ -611,10 +635,10 @@ theorem eventually_integrableOn_sphere_of_isBigO_one {F : Type*} [NormedAddCommG
     exact hR (show R ≤ ‖x‖ by rw [mem_sphere_zero_iff_norm.1 hx]; exact hRr)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Sphere integrals of functions decaying faster than the area.** If `f = o(‖x‖ ^ (-d))` at
-infinity in a real inner product space of dimension `d + 1`, then the integral of `f` over the
-sphere of radius `r` around the origin, for `d`-dimensional Hausdorff measure, tends to `0` as
-`r → ∞`: the sphere has area `r ^ d |Sᵈ|`. -/
+/-- *Sphere integrals of functions decaying faster than the area.* If $`f = o(\|x\|^{-d})` at
+infinity in a real inner product space of dimension $`d + 1`, then the integral of {lean}`f` over
+the sphere of radius $`r` around the origin, for {lean}`d`-dimensional Hausdorff measure, tends to
+$`0` as $`r \to \infty`: the sphere has area $`r^d |S^d|`. -/
 theorem tendsto_setIntegral_sphere_of_isLittleO {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {d : ℕ} (hE : finrank ℝ E = d + 1) {f : E → F}
     (hf : f =o[Bornology.cobounded E] fun x ↦ ‖x‖ ^ (-(d : ℝ))) :

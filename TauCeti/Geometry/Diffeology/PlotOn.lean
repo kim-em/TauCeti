@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Diffeology.Basic
 
+set_option doc.verso true
+
 /-!
 # Plots on subsets of Cartesian spaces
 
@@ -96,8 +98,8 @@ theorem IsPlotOn.dSmooth_comp [DiffeologicalSpace Y] {n : ℕ} {u : Set (𝔼ⁿ
     IsPlotOn u (f ∘ p) :=
   fun g hg hgdiff ↦ (hp g hg hgdiff).dSmooth_comp hf
 
-/-- A map is a plot on a subset `u` if each point of `u` has an open neighborhood `v` such that
-the map is a plot on `u ∩ v`. -/
+/-- A map is a plot on a subset {lean}`u` if each point of {lean}`u` has an open neighborhood $`v`
+such that the map is a plot on $`u \cap v`. -/
 theorem isPlotOn_of_locally {n : ℕ} {u : Set (𝔼ⁿ)} {p : 𝔼ⁿ → X}
     (hp : ∀ z ∈ u, ∃ v : Set (𝔼ⁿ), IsOpen v ∧ z ∈ v ∧ IsPlotOn (u ∩ v) p) : IsPlotOn u p := by
   intro m f hfu hf

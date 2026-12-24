@@ -21,27 +21,33 @@ $`\xi = \ker \alpha` ({name}`TauCeti.SmoothForm.kerDistribution`), Reeb vector f
 ({name}`TauCeti.SmoothForm.reebVectorField`) and complete Reeb flow
 {name (full := TauCeti.SmoothForm.IsContactForm.reebFlow)}`IsContactForm.reebFlow` (from
 {module}`TauCeti.Geometry.Contact.Flow`). The Reeb flow is the characteristic flow of the stable
-Hamiltonian structure `(α, dα)` ({name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`), and
+Hamiltonian structure $`(\alpha, d\alpha)`
+({name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`), and
 {name (full := TauCeti.SmoothForm.IsContactForm.reebFlow)}`IsContactForm.reebFlow` is reducible to
 it, so its periodic trajectories, their linearized return maps, nondegeneracy and finiteness below
 an action bound are those of {module}`TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Basic`,
-applied to `hα.isStableHamiltonian`: a closed Reeb orbit `γ : Flow.ClosedOrbit (hα.reebFlow hc)` is
-nondegenerate when `hα.isStableHamiltonian.IsNondegenerateOrbit _ γ`, the completeness proof being
+applied to {name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian` of hα: a closed Reeb orbit
+$`\gamma` in {name}`Flow.ClosedOrbit` of the Reeb flow
+{name (full := TauCeti.SmoothForm.IsContactForm.reebFlow)}`reebFlow` of hα and hc is nondegenerate
+when {name}`TauCeti.SmoothForm.IsStableHamiltonian.IsNondegenerateOrbit` holds for it and
+{name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian` of hα, the completeness proof being
 read off from the type of $`\gamma`. The action of a closed Reeb orbit is the contact action, and
-equals its period ({name}`TauCeti.SmoothForm.IsStableHamiltonian.pathIntegral_periodicTrajectory`).
+equals its period
+({name}`TauCeti.SmoothForm.IsStableHamiltonian.pathIntegral_periodicTrajectory`).
 
 The comparison of the linearized Reeb return map with the normal return derivative of a Poincaré
 section is likewise the general
 {name (full := TauCeti.SmoothForm.IsStableHamiltonian.kerSectionEquivKerDistribution_conj_normalReturnDerivative)}`IsStableHamiltonian.kerSectionEquivKerDistribution_conj_normalReturnDerivative`,
-applied to `hα.isStableHamiltonian`.
+applied to {name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian` of hα.
 
 This file adds what is specific to contact forms.
 
 * *Circle witness* ({forward}`AddCircle.isContactForm_timeForm`,
   {forward}`AddCircle.isNondegenerateOrbit_timeForm`,
   {forward}`AddCircle.multiplicity_mk_primitiveTrajectory`): on the $`1`-dimensional circle
-  `AddCircle p` ($`p > 0`), `AddCircle.timeForm p` is a contact form with trivial contact hyperplane
-  `⊥`, Reeb field `AddCircle.timeVectorField p`, Reeb flow
+  $`\operatorname{AddCircle}(p)` ($`p > 0`), $`\operatorname{timeForm}(p)` is a contact form with
+  trivial contact hyperplane $`\bot`, Reeb field
+  {forward_lean (ns := AddCircle)}`AddCircle.timeVectorField p`, Reeb flow
   {forward_lean}`AddCircle.translationFlow p` ({forward}`AddCircle.reebFlow_timeForm`; it is also
   the characteristic flow of $`(dt_p, d(dt_p))`, {forward}`AddCircle.characteristicFlow_timeForm`),
   and every closed Reeb orbit (primitive of period $`p` and all $`k`-fold covers of period
@@ -64,7 +70,7 @@ noncomputable section
 open Function Manifold Module Set Filter
 open scoped ContDiff Manifold Topology
 
-/-! ### Non-vacuity model: the contact circle `AddCircle p` -/
+/-! ### Non-vacuity model: the contact circle {forward_lean}`AddCircle (p : ℝ)` -/
 
 namespace AddCircle
 
@@ -73,7 +79,7 @@ open TauCeti TauCeti.SmoothForm
 variable (p : ℝ) [Fact (0 < p)]
 
 /-- On the circle {lean}`AddCircle p`, the contact hyperplane $`\ker(\operatorname{timeForm}(p))` is
-trivial (`⊥`). -/
+trivial ($`\bot`). -/
 @[simp]
 theorem kerDistribution_timeForm (x : AddCircle p) :
     (timeForm p).kerDistribution x = ⊥ :=
@@ -88,7 +94,7 @@ theorem isContactForm_timeForm : (timeForm p).IsContactForm :=
     have hv0 : v ∈ (timeForm p).kerDistribution x := mem_kerDistribution.2 hv
     rwa [kerDistribution_timeForm, Submodule.mem_bot] at hv0⟩
 
-/-- The Reeb vector field of {lean}`AddCircle.timeForm p` is the unit vector field `∂_t`. -/
+/-- The Reeb vector field of {lean}`AddCircle.timeForm p` is the unit vector field $`\partial_t`. -/
 @[simp]
 theorem reebVectorField_timeForm : (timeForm p).reebVectorField = timeVectorField p := by
   funext x
@@ -114,8 +120,8 @@ theorem reebFlow_timeForm (hc : IsCompleteVectorField (timeForm p).reebVectorFie
     simpa using flowOf_eq_of_isMIntegralCurve
       ((isContactForm_timeForm p).contMDiff_reebVectorField.of_le (by simp)) hγ t
 
-/-- The characteristic flow of the contact form `dt` on {lean}`AddCircle p`, with $`\omega = d(dt)`,
-is the translation flow. -/
+/-- The characteristic flow of the contact form $`dt` on {lean}`AddCircle p`, with
+$`\omega = d(dt)`, is the translation flow. -/
 @[simp]
 theorem characteristicFlow_timeForm
     (hc : IsCompleteVectorField
@@ -124,7 +130,7 @@ theorem characteristicFlow_timeForm
   reebFlow_timeForm p (characteristicVectorField_mextDerivₗ (timeForm p) ▸ hc)
 
 /-- Every closed Reeb orbit of {lean}`AddCircle.timeForm p` (primitive and multiply covered alike)
-is nondegenerate, since the contact hyperplane `⊥` has no nonzero vectors. -/
+is nondegenerate, since the contact hyperplane $`\bot` has no nonzero vectors. -/
 theorem isNondegenerateOrbit_timeForm (hc : IsCompleteVectorField (timeForm p).reebVectorField)
     (γ : Flow.ClosedOrbit ((isContactForm_timeForm p).reebFlow hc)) :
     (isContactForm_timeForm p).isStableHamiltonian.IsNondegenerateOrbit _ γ := by
@@ -136,8 +142,9 @@ theorem isNondegenerateOrbit_timeForm (hc : IsCompleteVectorField (timeForm p).r
   exact hv.2 (Subtype.ext ((Submodule.mem_bot ℝ).1 hv0))
 
 /-- The canonical primitive periodic trajectory of {lean}`AddCircle.translationFlow p` starting at
-$`0` with period {lean}`p`. Together with its iterates `((primitiveTrajectory p).iterate k)`, it
-witnesses that closed Reeb orbits of arbitrary multiplicity $`k : \mathbb{N}+` exist and satisfy
+$`0` with period {lean}`p`. Together with its $`k`-fold iterates
+({name}`Flow.PeriodicTrajectory.iterate`), it witnesses that closed Reeb orbits of arbitrary
+multiplicity $`k : \mathbb{N}+` exist and satisfy
 {name}`IsStableHamiltonian.finite_closedOrbit_period_le` on {lean}`AddCircle p`. -/
 def primitiveTrajectory : Flow.PeriodicTrajectory (translationFlow p) where
   point := 0

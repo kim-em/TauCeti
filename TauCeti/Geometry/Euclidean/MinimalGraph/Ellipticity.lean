@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ellipticity of the Euclidean minimal graph equation
 
-For a gradient `p` and a vector `v` in a real seminormed inner product space `E`,
-`principalOperator` is the linear map `v ↦ (1 + ‖p‖²) • v - ⟪p, v⟫ • p`, and
-`principalForm` is its quadratic form `(1 + ‖p‖²) * ‖v‖² - ⟪p, v⟫²`.
-In Euclidean coordinates these are the coefficients of the minimal graph equation
-`(1 + ‖Du‖²) Δu - ⟨D²u(Du), Du⟩ = 0`, the cleared-denominator nondivergence form of
-`div(Du / √(1 + ‖Du‖²)) = 0`.
+For a gradient $`p` and a vector $`v` in a real seminormed inner product space $`E`,
+{forward (full := TauCeti.MinimalGraph.principalOperator)}`principalOperator` is the linear map
+$`v \mapsto (1 + \|p\|^2) \cdot v - \langle p, v \rangle \cdot p`, and
+{forward (full := TauCeti.MinimalGraph.principalForm)}`principalForm` is its quadratic form
+$`(1 + \|p\|^2) \|v\|^2 - \langle p, v \rangle^2`. In Euclidean coordinates these are the
+coefficients of the minimal graph equation
+$`(1 + \|Du\|^2) \Delta u - \langle D^2u(Du), Du \rangle = 0`, the cleared-denominator nondivergence
+form of $`\operatorname{div}\left(Du / \sqrt{1 + \|Du\|^2}\right) = 0`.
 
-The operator fixes `p` and scales vectors orthogonal to `p` by `1 + ‖p‖²`.
-The form has lower and upper bounds `‖v‖²` and `(1 + ‖p‖²) * ‖v‖²`, with equality
-on `p` and on vectors orthogonal to `p`, respectively. These bounds need not be optimal
-ellipticity constants when the corresponding directions contain no vector of positive norm.
-Together they establish pointwise ellipticity in normed spaces; under `‖p‖ ≤ M`,
-`principalForm_le_of_norm_le` supplies the uniform upper bound `(1 + M²) * ‖v‖²`.
-All identities and bounds, including positivity for vectors of positive seminorm, hold in
-seminormed inner product spaces. Only `principalForm_pos`, which deduces positivity from
-`v ≠ 0`, requires `NormedAddCommGroup E`.
+The operator fixes $`p` and scales vectors orthogonal to $`p` by $`1 + \|p\|^2`. The form has lower
+and upper bounds $`\|v\|^2` and $`(1 + \|p\|^2) \|v\|^2`, with equality on $`p` and on vectors
+orthogonal to $`p`, respectively. These bounds need not be optimal ellipticity constants when the
+corresponding directions contain no vector of positive norm. Together they establish pointwise
+ellipticity in normed spaces; under $`\|p\| \le M`,
+{forward (full := TauCeti.MinimalGraph.principalForm_le_of_norm_le)}`principalForm_le_of_norm_le`
+supplies the uniform upper bound $`(1 + M^2) \|v\|^2`. All identities and bounds, including
+positivity for vectors of positive seminorm, hold in seminormed inner product spaces. Only
+{forward (full := TauCeti.MinimalGraph.principalForm_pos)}`principalForm_pos`, which deduces
+positivity from $`v \ne 0`, requires {forward_lean}`NormedAddCommGroup E`.
 
 ## References
 
-* T. H. Colding and W. P. Minicozzi II, *A course in minimal surfaces*, Section 1.1.
-* O. Chodosh, *Introduction to minimal surfaces*, Section 18.
+* T. H. Colding and W. P. Minicozzi II, _A course in minimal surfaces_, Section 1.1.
+* O. Chodosh, _Introduction to minimal surfaces_, Section 18.
 -/
 
 public noncomputable section
@@ -44,8 +50,9 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The coefficient operator `v ↦ (1 + ‖p‖²) • v - ⟪p, v⟫ • p` of the
-cleared-denominator nondivergence minimal graph equation at gradient `p`, as a linear map. -/
+/-- The coefficient operator $`v \mapsto (1 + \|p\|^2) \cdot v - \langle p, v \rangle \cdot p` of
+the cleared-denominator nondivergence minimal graph equation at gradient {lean}`p`, as a linear map.
+-/
 def principalOperator (p : E) : E →ₗ[ℝ] E :=
   (1 + ‖p‖ ^ 2) • LinearMap.id - (InnerProductSpace.rankOne ℝ p p).toLinearMap
 
@@ -55,9 +62,9 @@ theorem principalOperator_apply (p v : E) :
     principalOperator p v = (1 + ‖p‖ ^ 2) • v - (inner ℝ p v) • p := by
   simp [principalOperator, InnerProductSpace.rankOne_apply]
 
-/-- The principal quadratic form `(1 + ‖p‖²) * ‖v‖² - ⟪p, v⟫²` of the
-cleared-denominator nondivergence Euclidean minimal graph equation at gradient `p`,
-evaluated at `v`. -/
+/-- The principal quadratic form $`(1 + \|p\|^2) \|v\|^2 - \langle p, v \rangle^2` of the
+cleared-denominator nondivergence Euclidean minimal graph equation at gradient {lean}`p`,
+evaluated at {lean}`v`. -/
 def principalForm (p v : E) : ℝ :=
   (1 + ‖p‖ ^ 2) * ‖v‖ ^ 2 - (inner ℝ p v) ^ 2
 
@@ -81,7 +88,7 @@ theorem principalOperator_self (p : E) : principalOperator p p = p := by
   convert one_smul ℝ p using 1
   ring_nf
 
-/-- The coefficient operator scales vectors orthogonal to the gradient by `1 + ‖p‖²`. -/
+/-- The coefficient operator scales vectors orthogonal to the gradient by $`1 + \|p\|^2`. -/
 @[simp]
 theorem principalOperator_of_orthogonal (p v : E) (h : inner ℝ p v = 0) :
     principalOperator p v = (1 + ‖p‖ ^ 2) • v := by
@@ -106,15 +113,15 @@ theorem principalForm_self (p : E) : principalForm p p = ‖p‖ ^ 2 := by
   rw [principalForm_def, real_inner_self_eq_norm_sq]
   ring
 
-/-- On vectors orthogonal to the gradient, the form is `1 + ‖p‖²` times the squared norm. -/
+/-- On vectors orthogonal to the gradient, the form is $`1 + \|p\|^2` times the squared norm. -/
 @[simp]
 theorem principalForm_of_orthogonal (p v : E) (h : inner ℝ p v = 0) :
     principalForm p v = (1 + ‖p‖ ^ 2) * ‖v‖ ^ 2 := by
   simp [principalForm_def, h]
 
-/-- Under the gradient bound `‖p‖ ≤ M`, the principal form has the uniform upper bound
-`(1 + M²) * ‖v‖²`. Together with `norm_sq_le_principalForm`, this gives uniform ellipticity
-with ratio at most `1 + M²` in normed inner product spaces. -/
+/-- Under the gradient bound $`\|p\| \le M`, the principal form has the uniform upper bound
+$`(1 + M^2) \|v\|^2`. Together with {name}`norm_sq_le_principalForm`, this gives uniform ellipticity
+with ratio at most $`1 + M^2` in normed inner product spaces. -/
 theorem principalForm_le_of_norm_le (p v : E) {M : ℝ}
     (hp : ‖p‖ ≤ M) :
     principalForm p v ≤ (1 + M ^ 2) * ‖v‖ ^ 2 := by

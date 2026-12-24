@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import TauCeti.Geometry.Hodge.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero polarizable Hodge structure
@@ -19,21 +22,22 @@ alongside the binary ones.
 
 ## Main declarations
 
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.zero`: the zero polarizable Hodge structure of a
-  given weight.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.isZero_of_subsingleton_ratCarrier`: an object with
-  zero rational carrier is a zero object.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.isZero_zero`: the named object is both initial and
-  terminal.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.subsingleton_zero_ratCarrier`: its rational carrier
-  is trivial.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.zero`: the zero polarizable Hodge structure
+  of a given weight.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.isZero_of_subsingleton_ratCarrier`: an object
+  with zero rational carrier is a zero object.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.isZero_zero`: the named object is both
+  initial and terminal.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.subsingleton_zero_ratCarrier`: its rational
+  carrier is trivial.
 
 ## References
 
-Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2; Peters--Steenbrink, *Mixed Hodge
+Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2; Peters--Steenbrink, *Mixed Hodge
 Structures*, §2.
 
-The zero-carrier and zero-object constructions follow `TauCeti.Geometry.Hodge.Mixed.Zero`.
+The zero-carrier and zero-object constructions follow
+{module -checked}`TauCeti.Geometry.Hodge.Mixed.Zero`.
 -/
 
 public section
@@ -88,7 +92,7 @@ private noncomputable def zeroPolarization (n : ℤ) :
         intro p x _ hx
         exact absurd (Subsingleton.elim x 0) hx }
 
-/-- The zero polarizable Hodge structure of weight `n`, on the zero lattice. -/
+/-- The zero polarizable Hodge structure of weight {lean}`n`, on the zero lattice. -/
 noncomputable def zero (n : ℤ) : PolarizableHodgeStructureCat.{u} n :=
   of zeroToRat_isBaseChange zeroToComplex_isBaseChange (zeroPure n)
     (zeroPolarization n).isPolarizable
@@ -123,7 +127,7 @@ theorem isZero_zero (n : ℤ) : IsZero (zero.{u} n) :=
   let _ : Subsingleton (zero.{u} n).ratCarrier := subsingleton_zero_ratCarrier n
   isZero_of_subsingleton_ratCarrier _
 
-/-- The category of polarizable Hodge structures of weight `n` has a zero object. -/
+/-- The category of polarizable Hodge structures of weight {lean}`n` has a zero object. -/
 noncomputable instance hasZeroObject :
     HasZeroObject (PolarizableHodgeStructureCat.{u} n) :=
   (isZero_zero n).hasZeroObject

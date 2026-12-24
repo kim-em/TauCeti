@@ -11,73 +11,76 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.LinearEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact flows of a contact structure with a prescribed linearization along a submanifold
 
-Let `D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional
-manifold `M` without boundary, given by its hyperplanes alone, so that its contact line `TM ⧸ D`
-may be nontrivial and `D` need not be the kernel of any global one-form. Let `i : Q → M` be a
-closed embedding which is isotropic, `d i (T Q) ⊆ D`. Along the image prescribe a time-dependent
-family of endomorphisms `L u q` of `T_{i q} M`, jointly smooth in `(u, q)` in tangent coordinates,
-with values in the Levi orthogonal of the tangent image of `i` (`TauCeti.leviOrthogonal`) and
-symmetric for the Levi form on `D (i q)`: `L_D(L a, b) = L_D(L b, a)`, that is, infinitesimally
-symplectic on `D (i q)`.
+Let $`D` be a smooth contact structure on a Hausdorff, second countable, finite-dimensional manifold
+$`M` without boundary, given by its hyperplanes alone, so that its contact line $`TM / D` may be
+nontrivial and $`D` need not be the kernel of any global one-form. Let $`i : Q \to M` be a closed
+embedding which is isotropic, $`d i(T Q) \subseteq D`. Along the image prescribe a time-dependent
+family of endomorphisms $`L(u, q)` of $`T_{i q} M`, jointly smooth in $`(u, q)` in tangent
+coordinates, with values in the Levi orthogonal of the tangent image of $`i`
+({name}`TauCeti.leviOrthogonal`) and symmetric for the Levi form on $`D(i(q))`:
+$`L_D(L a, b) = L_D(L b, a)`, that is, infinitesimally symplectic on $`D(i(q))`.
 
-This file realizes any such family by a contactomorphism germ of `D`
-(`TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_mfderiv_eq`): for all
-times `s` and `t` there is a partial diffeomorphism `φ` whose source and target are open
-neighbourhoods of `i(Q)`, which fixes `i(Q)` pointwise, whose differential carries `D` onto `D` at
-every point of its source, which induces the identity on the contact line at each point `i q`,
-and whose differential at `i q` is `A(t)` for the solution `A` of the linear equation
-`A' = L(u, q) A` with `A(s) = 1`. Neither `Q` nor `M` need be compact, and no contact form or
-coorientation is chosen. This is the version for contact structures of the construction for
-contact forms
-(`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`).
+This file realizes any such family by a contactomorphism germ of $`D`
+({forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_mfderiv_eq`): for
+all times $`s` and $`t` there is a partial diffeomorphism $`\varphi` whose source and target are
+open neighbourhoods of $`i(Q)`, which fixes $`i(Q)` pointwise, whose differential carries $`D` onto
+$`D` at every point of its source, which induces the identity on the contact line at each point
+$`i(q)`, and whose differential at $`i(q)` is $`A(t)` for the solution $`A` of the linear equation
+$`A' = L(u, q) A` with $`A(s) = 1`. Neither $`Q` nor $`M` need be compact, and no contact form or
+coorientation is chosen. This is the version for contact structures of the construction for contact
+forms
+({name (scope := "TauCeti.Geometry.Contact.Hamiltonian.PrescribedLinearization")}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`).
 
-**Construction.** A section of the contact line is the class of a vector field `V`, and its
-contact vector field `X_V` (`TauCeti.contactVectorField`) is read in any local contact form `γ`
-defining `D` as the contact Hamiltonian vector field of `γ(V)`. There is a jointly smooth
-time-dependent vector field `V`, vanishing along `i(Q)`, whose components `α(V_u)` in every local
-defining form `α` have a critical point at `i q` with critical Hessian `-dα(L u q ·, ·)` on
-`T_{i q} M × D (i q)`
-(`TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`). This is
-the line-valued quadratic Hamiltonian of the isotropic neighbourhood theorem: over a contact line
-which is nontrivial along `i(Q)` it cannot be read in a single contact form. The contact vector
-fields of `V_u` vanish along `i(Q)`, so the time maps of their flow are partial diffeomorphisms
-fixing `i(Q)` and preserving `D`
-(`exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`, in the namespace
-`TauCeti.IsContactDistribution`).
-Near `i q`, `D` is the kernel of a one-form `α` on `M` whose restriction `γ` to an open
-neighbourhood is a contact form (`TauCeti.IsContactDistribution.exists_opens_isContactForm`); there
-`γ` has the critical Hessians above, through the second-order chain rule
-(`TauCeti.criticalHessian_comp_apply`). There the differentials `dφ_{s,u}(i q)` preserve
-`γ_{i q}` (`apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`), so they induce the
-identity on the contact line, and they solve the variational equation whose velocity is
-determined by the Hessian of `γ(V_u)`
-(`hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`, both in the namespace
-`TauCeti.IsContactDistribution`).
-For these Hessians the velocity is `L u q`, and uniqueness of solutions of linear equations
-(`TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`) identifies
-the differentials with `A`.
+*Construction.* A section of the contact line is the class of a vector field $`V`, and its contact
+vector field $`X_V` ({name}`TauCeti.contactVectorField`) is read in any local contact form $`\gamma`
+defining $`D` as the contact Hamiltonian vector field of $`\gamma(V)`. There is a jointly smooth
+time-dependent vector field $`V`, vanishing along $`i(Q)`, whose components $`\alpha(V_u)` in every
+local defining form $`\alpha` have a critical point at $`i(q)` with critical Hessian
+$`-d\alpha(L(u, q)\,\cdot, \cdot)` on $`T_{i(q)} M \times D(i(q))`
+({name}`TauCeti.IsContactDistribution.exists_contMDiff_criticalHessian_apply_eq_neg_mextDeriv`).
+This is the line-valued quadratic Hamiltonian of the isotropic neighbourhood theorem: over a contact
+line which is nontrivial along $`i(Q)` it cannot be read in a single contact form. The contact
+vector fields of $`V_u` vanish along $`i(Q)`, so the time maps of their flow are partial
+diffeomorphisms fixing $`i(Q)` and preserving $`D`
+({name (full := TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero)}`exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`,
+in the namespace {name}`TauCeti.IsContactDistribution`). Near $`i(q)`, $`D` is the kernel of a
+one-form $`\alpha` on $`M` whose restriction $`\gamma` to an open neighbourhood is a contact form
+({name}`TauCeti.IsContactDistribution.exists_opens_isContactForm`); there $`\gamma` has the critical
+Hessians above, through the second-order chain rule ({name}`TauCeti.criticalHessian_comp_apply`).
+There the differentials $`d\varphi_{s,u}(i(q))` preserve $`\gamma_{i q}`
+({name (full := TauCeti.IsContactDistribution.apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens)}`apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`),
+so they induce the identity on the contact line, and they solve the variational equation whose
+velocity is determined by the Hessian of $`\gamma(V_u)`
+({name (full := TauCeti.IsContactDistribution.hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens)}`hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`,
+both in the namespace {name}`TauCeti.IsContactDistribution`). For these Hessians the velocity is
+$`L(u, q)`, and uniqueness of solutions of linear equations
+({name}`TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`) identifies the
+differentials with $`A`.
 
 This is the correcting flow of the isotropic neighbourhood theorem for contact structures with a
-possibly nontrivial contact line: there `L` is the generator of the path of conformal symplectic
+possibly nontrivial contact line: there $`L` is the generator of the path of conformal symplectic
 normal maps induced by a first contactomorphism germ, and the flow undoes that path, so that the
 composite realizes a prescribed conformal symplectic normal map exactly.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_mfderiv_eq`: a
+* {forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_mfderiv_eq`: a
   contactomorphism germ of a contact structure fixing a closed isotropic submanifold and inducing
   the identity on its contact line there, with differential along it the solution of a
   prescribed linear equation.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, Theorem 2.5.8, and its proof).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -94,12 +97,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- **A local contact form carrying the prescribed Hessians.** Let `V` be a jointly smooth
-time-dependent vector field vanishing at `x`, such that for every one-form `α` on `M` with kernel
-`D` near `x` the functions `α(V_u)` have a critical point at `x` with critical Hessian
-`-dα(L u ·, ·)` on `T_x M × D x`. Then `x` has an open neighbourhood `U` carrying a contact form
-`γ` with kernel `D`, in which the same holds for the functions `γ(V_u)` on `U`, with `D x` read as
-the kernel of `γ` at `x`. -/
+/-- *A local contact form carrying the prescribed Hessians.* Let {lean}`V` be a jointly smooth
+time-dependent vector field vanishing at {lean}`x`, such that for every one-form $`\alpha` on
+{lean}`M` with kernel {lean}`D` near {lean}`x` the functions $`\alpha(V_u)` have a critical point at
+{lean}`x` with critical Hessian $`-d\alpha(L(u)\,\cdot, \cdot)` on $`T_x M \times D x`. Then
+{lean}`x` has an open neighbourhood $`U` carrying a contact form $`\gamma` with kernel {lean}`D`, in
+which the same holds for the functions $`\gamma(V_u)` on $`U`, with {lean}`D x` read as the kernel
+of $`\gamma` at {lean}`x`. -/
 private theorem exists_opens_isContactForm_criticalHessian (hD : IsContactDistribution I ∞ D)
     {V : ℝ → Π x : M, TangentSpace I x}
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -158,18 +162,18 @@ variable {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace Q]
   [ChartedSpace H' Q] [IsManifold J ∞ Q]
 
-/-- **A contactomorphism germ of a contact structure with prescribed linearization along a closed
-isotropic submanifold.** Let `D` be a smooth contact structure on a Hausdorff, second countable,
-finite-dimensional manifold without boundary, given by its hyperplanes alone, and `i : Q → M` an
-isotropic embedding with closed image of a finite-dimensional boundaryless manifold. Let `L u q`
-be endomorphisms of `T_{i q} M`, jointly smooth in `(u, q)` in tangent coordinates, with values in
-the Levi orthogonal of the tangent image of `i` and symmetric for the Levi form on `D (i q)`. Then
-for all times `s` and `t` there is a partial diffeomorphism `φ` of `M` whose source and target
-contain `i(Q)`, which fixes `i(Q)` pointwise, whose differential maps `D` onto `D` at every point of
-its source, which induces the identity on the contact line `T_{i q} M ⧸ D (i q)`, and whose
-differential at `i q` is `A(t)` for every solution `A` of `A' = L(u, q) A` with `A(s) = 1`. No
-contact form, coorientation or compactness is needed: the contact line may be nontrivial along
-`i(Q)`. -/
+/-- *A contactomorphism germ of a contact structure with prescribed linearization along a closed
+isotropic submanifold.* Let {lean}`D` be a smooth contact structure on a Hausdorff, second
+countable, finite-dimensional manifold without boundary, given by its hyperplanes alone, and
+$`i : Q \to M` an isotropic embedding with closed image of a finite-dimensional boundaryless
+manifold. Let $`L(u, q)` be endomorphisms of $`T_{i q} M`, jointly smooth in $`(u, q)` in tangent
+coordinates, with values in the Levi orthogonal of the tangent image of {lean}`i` and symmetric for
+the Levi form on $`D(i(q))`. Then for all times {lean}`s` and {lean}`t` there is a partial
+diffeomorphism $`\varphi` of {lean}`M` whose source and target contain $`i(Q)`, which fixes $`i(Q)`
+pointwise, whose differential maps {lean}`D` onto {lean}`D` at every point of its source, which
+induces the identity on the contact line $`T_{i(q)} M / D(i(q))`, and whose differential at $`i(q)`
+is $`A(t)` for every solution $`A` of $`A' = L(u, q) A` with $`A(s) = 1`. No contact form,
+coorientation or compactness is needed: the contact line may be nontrivial along $`i(Q)`. -/
 theorem IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_mfderiv_eq
     [SecondCountableTopology M] (hD : IsContactDistribution I ∞ D) (i : SmoothEmbedding J I ∞ Q M)
     (hi : IsClosed (range i)) (hiD : IsHorizontalMap J D i)

@@ -12,79 +12,100 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow
 public import TauCeti.Geometry.Manifold.Flow.Monodromy
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of contact Hamiltonian and Reeb vector fields
 
-Let `α` be a contact form on a finite-dimensional boundaryless manifold `M` and let `X` be the
-contact Hamiltonian vector field of a function `f`, so that `L_X α = (R_α f) α`, where `R_α` is the
-Reeb vector field. Wherever the maximal flow `φ` of `X` (`TauCeti.flowOf`) through `x` is defined
-at time `t`, it rescales `α` by a positive factor:
+Let $`\alpha` be a contact form on a finite-dimensional boundaryless manifold $`M` and let $`X` be
+the contact Hamiltonian vector field of a function $`f`, so that
+$`L_X \alpha = (R_{\alpha} f) \alpha`, where $`R_{\alpha}` is the Reeb vector field. Wherever the
+maximal flow $`\varphi` of $`X` ({name}`TauCeti.flowOf`) through $`x` is defined at time $`t`, it
+rescales $`\alpha` by a positive factor:
 
-`(φₜ^* α)ₓ = exp (∫₀ᵗ (R_α f)(φₛ x) ds) αₓ`
+$`(\varphi_t^* \alpha)_x = \exp\left(\int_0^t (R_{\alpha} f)(\varphi_s(x))\, ds\right) \alpha_x`
 
-(`IsContactHamiltonianVectorField.mpullback_flowOf_apply`). So each local time-`t` map pulls `α`
-back at `x` to a positive multiple of `αₓ`, as a cooriented contactomorphism does
-(`IsContactHamiltonianVectorField.exists_pos_mpullback_flowOf_apply_eq_smul`). The
-strictness test holds orbit by orbit: the local flow preserves `α` at `x` at every time at which
-it is defined, that is, the rescaling factor is `1` there, exactly when `R_α f` vanishes along the
-trajectory of `x` (`IsContactHamiltonianVectorField.forall_mpullback_flowOf_apply_eq_self_iff`).
-So the local flow preserves `α` itself exactly when `f` is invariant under the Reeb vector field,
-`R_α f = 0` (`IsContactHamiltonianVectorField.mpullback_flowOf_apply_eq_self_iff`). In particular
-the local Reeb flow, the flow of the constant Hamiltonian `1`, preserves `α`
-(`IsContactForm.mpullback_flowOf_reebVectorField_apply`). None of this needs completeness.
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.mpullback_flowOf_apply)}`IsContactHamiltonianVectorField.mpullback_flowOf_apply`).
+So each local time-$`t` map pulls $`\alpha` back at $`x` to a positive multiple of $`\alpha_x`, as a
+cooriented contactomorphism does
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.exists_pos_mpullback_flowOf_apply_eq_smul)}`IsContactHamiltonianVectorField.exists_pos_mpullback_flowOf_apply_eq_smul`).
+The strictness test holds orbit by orbit: the local flow preserves $`\alpha` at $`x` at every time
+at which it is defined, that is, the rescaling factor is $`1` there, exactly when $`R_{\alpha} f`
+vanishes along the trajectory of $`x`
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.forall_mpullback_flowOf_apply_eq_self_iff)}`IsContactHamiltonianVectorField.forall_mpullback_flowOf_apply_eq_self_iff`).
+So the local flow preserves $`\alpha` itself exactly when $`f` is invariant under the Reeb vector
+field, $`R_{\alpha} f = 0`
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.mpullback_flowOf_apply_eq_self_iff)}`IsContactHamiltonianVectorField.mpullback_flowOf_apply_eq_self_iff`).
+In particular the local Reeb flow, the flow of the constant Hamiltonian $`1`, preserves $`\alpha`
+({forward (full := TauCeti.SmoothForm.IsContactForm.mpullback_flowOf_reebVectorField_apply)}`IsContactForm.mpullback_flowOf_reebVectorField_apply`).
+None of this needs completeness.
 
-When `X` is complete, which holds for instance on a compact manifold
-(`TauCeti.isCompleteVectorField_of_compactSpace`) or when `f` is `C²` with compact support
-(`IsContactForm.isCompleteVectorField_contactHamiltonianVectorField_of_hasCompactSupport`), since
-`X` vanishes off the support of `f`, its maximal flow is the global flow `ψ`, and the
-time-`t` maps are diffeomorphisms. For smooth `f` they are then cooriented contactomorphisms of `α`
-(`IsContactHamiltonianVectorField.preservesCoorientation_globalFlowDiffeomorph`), and strict
-contactomorphisms for every `t` exactly when `R_α f = 0`
-(`IsContactHamiltonianVectorField.isStrictContactomorphism_globalFlowDiffeomorph_iff`). In
-particular a complete Reeb flow consists of strict contactomorphisms
-(`IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField`), and is packaged as
-a topological `Flow ℝ M` in `IsContactForm.reebFlow` without rest points
-(`IsContactForm.exists_reebFlow_ne`). The complete Reeb flow is jointly smooth
-(`IsContactForm.contMDiff_reebFlow_uncurry`) and preserves `α`, `R_α`, `ξ = ker α` and `dα`
-(`IsContactForm.mpullback_reebFlow_apply`, `IsContactForm.mfderiv_reebFlow_apply_self`,
-`IsContactForm.mfderiv_reebFlow_mem_kerDistribution`, `IsContactForm.mextDeriv_mfderiv_reebFlow`).
+When $`X` is complete, which holds for instance on a compact manifold
+({name}`TauCeti.isCompleteVectorField_of_compactSpace`) or when $`f` is $`C^2` with compact support
+({forward (full := TauCeti.SmoothForm.IsContactForm.isCompleteVectorField_contactHamiltonianVectorField_of_hasCompactSupport)}`IsContactForm.isCompleteVectorField_contactHamiltonianVectorField_of_hasCompactSupport`),
+since $`X` vanishes off the support of $`f`, its maximal flow is the global flow $`\psi`, and the
+time-$`t` maps are diffeomorphisms. For smooth $`f` they are then cooriented contactomorphisms of
+$`\alpha`
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.preservesCoorientation_globalFlowDiffeomorph)}`IsContactHamiltonianVectorField.preservesCoorientation_globalFlowDiffeomorph`),
+and strict contactomorphisms for every $`t` exactly when $`R_{\alpha} f = 0`
+({forward (full := TauCeti.SmoothForm.IsContactHamiltonianVectorField.isStrictContactomorphism_globalFlowDiffeomorph_iff)}`IsContactHamiltonianVectorField.isStrictContactomorphism_globalFlowDiffeomorph_iff`).
+In particular a complete Reeb flow consists of strict contactomorphisms
+({forward (full := TauCeti.SmoothForm.IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField)}`IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField`),
+and is packaged as a topological $`\operatorname{Flow}(\mathbb{R}, M)` in
+{forward (full := TauCeti.SmoothForm.IsContactForm.reebFlow)}`IsContactForm.reebFlow` without rest
+points
+({forward (full := TauCeti.SmoothForm.IsContactForm.exists_reebFlow_ne)}`IsContactForm.exists_reebFlow_ne`).
+The complete Reeb flow is jointly smooth
+({forward (full := TauCeti.SmoothForm.IsContactForm.contMDiff_reebFlow_uncurry)}`IsContactForm.contMDiff_reebFlow_uncurry`)
+and preserves $`\alpha`, $`R_{\alpha}`, $`\xi = \ker \alpha` and $`d\alpha`
+({forward (full := TauCeti.SmoothForm.IsContactForm.mpullback_reebFlow_apply)}`IsContactForm.mpullback_reebFlow_apply`,
+{forward (full := TauCeti.SmoothForm.IsContactForm.mfderiv_reebFlow_apply_self)}`IsContactForm.mfderiv_reebFlow_apply_self`,
+{forward (full := TauCeti.SmoothForm.IsContactForm.mfderiv_reebFlow_mem_kerDistribution)}`IsContactForm.mfderiv_reebFlow_mem_kerDistribution`,
+{forward (full := TauCeti.SmoothForm.IsContactForm.mextDeriv_mfderiv_reebFlow)}`IsContactForm.mextDeriv_mfderiv_reebFlow`).
 
 ## Symplectic transport and linearized Reeb return maps
 
-* **Symplectic transport along the local Reeb flow** (`IsContactForm.kerFlowLinearMap`,
-  `IsContactForm.kerFlowEquiv`, `IsContactForm.isSymplectomorphism_kerFlowEquiv`): wherever the
-  local Reeb flow `Φ_t` is defined at `p` and sends `p` to `q`, its differential preserves `α` and
-  `dα`, hence restricts to a linear symplectomorphism `(ξ_p, dα_p) ≃ₗ[ℝ] (ξ_q, dα_q)`.
-* **Linearized Reeb return maps** (`IsContactForm.linearizedReebReturn`,
-  `IsContactForm.linearizedReebReturnEquiv`, `IsContactForm.linearizedReebReturn_natCast_mul`,
-  `IsContactForm.linearizedReebReturn_add`,
-  `IsContactForm.conj_kerFlowEquiv_linearizedReebReturn`,
-  `IsContactForm.hasEigenvalue_linearizedReebReturn_iff_of_flowOf`,
-  `IsContactForm.charpoly_mfderiv_flowOf_reebVectorField`):
-  when the maximal flow is defined at `(T, p)` and `Φ_T(p) = p`, restricting `dΦ_T(p)` to
-  `ξ_p` yields a linear symplectomorphism whose iterates obey the power law, which is
-  multiplicative in the return time, whose conjugacy class is invariant along the trajectory,
-  and whose full monodromy characteristic polynomial splits as `(X - 1)` times its
-  characteristic polynomial.
+* *Symplectic transport along the local Reeb flow*
+  ({forward (full := TauCeti.SmoothForm.IsContactForm.kerFlowLinearMap)}`IsContactForm.kerFlowLinearMap`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.kerFlowEquiv)}`IsContactForm.kerFlowEquiv`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.isSymplectomorphism_kerFlowEquiv)}`IsContactForm.isSymplectomorphism_kerFlowEquiv`):
+  wherever the local Reeb flow $`\Phi_t` is defined at $`p` and sends $`p` to $`q`, its differential
+  preserves $`\alpha` and $`d\alpha`, hence restricts to a linear symplectomorphism
+  $`(\xi_p, d\alpha_p) \simeq (\xi_q, d\alpha_q)`, an $`\mathbb{R}`-linear equivalence.
+* *Linearized Reeb return maps*
+  ({forward (full := TauCeti.SmoothForm.IsContactForm.linearizedReebReturn)}`IsContactForm.linearizedReebReturn`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.linearizedReebReturnEquiv)}`IsContactForm.linearizedReebReturnEquiv`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.linearizedReebReturn_natCast_mul)}`IsContactForm.linearizedReebReturn_natCast_mul`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.linearizedReebReturn_add)}`IsContactForm.linearizedReebReturn_add`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.conj_kerFlowEquiv_linearizedReebReturn)}`IsContactForm.conj_kerFlowEquiv_linearizedReebReturn`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.hasEigenvalue_linearizedReebReturn_iff_of_flowOf)}`IsContactForm.hasEigenvalue_linearizedReebReturn_iff_of_flowOf`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.charpoly_mfderiv_flowOf_reebVectorField)}`IsContactForm.charpoly_mfderiv_flowOf_reebVectorField`):
+  when the maximal flow is defined at $`(T, p)` and $`\Phi_T(p) = p`, restricting $`d\Phi_T(p)` to
+  $`\xi_p` yields a linear symplectomorphism whose iterates obey the power law, which is
+  multiplicative in the return time, whose conjugacy class is invariant along the trajectory, and
+  whose full monodromy characteristic polynomial splits as $`(X - 1)` times its characteristic
+  polynomial.
 
 The symplectic transport, the linearized Reeb return maps and the complete Reeb flow are the case
-`ω = dα` of the characteristic flow of a stable Hamiltonian structure `(α, ω)`
-(`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowEquiv`,
-`TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn`,
-`TauCeti.SmoothForm.IsStableHamiltonian.characteristicFlow`), applied to the structure
-`(α, dα)` of a contact form (`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`), and are
-derived from it. The action of Reeb integral curves
-(`TauCeti.SmoothForm.IsStableHamiltonian.pathIntegral_of_isMIntegralCurve`) and the comparison of
-the linearized Reeb return map with the return derivative of a transverse section
-(`TauCeti.SmoothForm.IsStableHamiltonian.hasEigenvalue_returnDerivative_iff`) are stated in that
-generality only.
+$`\omega = d\alpha` of the characteristic flow of a stable Hamiltonian structure $`(\alpha, \omega)`
+({name}`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowEquiv`,
+{name}`TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn`,
+{name}`TauCeti.SmoothForm.IsStableHamiltonian.characteristicFlow`), applied to the structure
+$`(\alpha, d\alpha)` of a contact form
+({name}`TauCeti.SmoothForm.IsContactForm.isStableHamiltonian`), and are derived from it. The action
+of Reeb integral curves
+({name}`TauCeti.SmoothForm.IsStableHamiltonian.pathIntegral_of_isMIntegralCurve`) and the comparison
+of the linearized Reeb return map with the return derivative of a transverse section
+({name}`TauCeti.SmoothForm.IsStableHamiltonian.hasEigenvalue_returnDerivative_iff`) are stated in
+that generality only.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, and E. Zehnder,
-  *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), 799–888, Section 2.3.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+  _Compactness results in Symplectic Field Theory_, Geom. Topol. 7 (2003), 799–888, Section 2.3.
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3.
 -/
 
@@ -108,10 +129,11 @@ namespace IsContactHamiltonianVectorField
 
 /-! ### Maximal flows -/
 
-/-- **A contact Hamiltonian flow rescales the contact form.** For a contact form `α` and the
-contact Hamiltonian vector field `X` of a `C³` function `f`, wherever the maximal flow `φ` of `X`
-through `x` is defined at time `t`, the time-`t` map pulls `α` back at `x` to
-`exp (∫₀ᵗ (R_α f)(φₛ x) ds) • α x`. -/
+/-- *A contact Hamiltonian flow rescales the contact form.* For a contact form {lean}`α` and the
+contact Hamiltonian vector field {name}`X` of a $`C^3` function {lean}`f`, wherever the maximal flow
+$`\varphi` of {name}`X` through {lean}`x` is defined at time {lean}`t`, the time-{lean}`t` map pulls
+{lean}`α` back at {lean}`x` to
+$`\exp\left(\int_0^t (R_{\alpha} f)(\varphi_s(x))\, ds\right) \cdot \alpha(x)`. -/
 theorem mpullback_flowOf_apply (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) 3 f) {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain X) :
@@ -125,22 +147,23 @@ theorem mpullback_flowOf_apply (hα : α.IsContactForm)
   exact mpullback_flowOf_apply_eq_exp_integral_smul (hX2.of_le one_le_two) hRf α.mdifferentiable
     (hX.mlieDerivForm_eq (hX2.mdifferentiable two_ne_zero)) hx
 
-/-- **Contact Hamiltonian flows preserve the coorientation.** For a contact form `α` and the
-contact Hamiltonian vector field `X` of a `C³` function, wherever the maximal flow of `X` through
-`x` is defined at time `t`, the time-`t` map pulls `α` back at `x` to a positive multiple of
-`α x`. -/
+/-- *Contact Hamiltonian flows preserve the coorientation.* For a contact form {lean}`α` and the
+contact Hamiltonian vector field {name}`X` of a $`C^3` function, wherever the maximal flow of
+{name}`X` through {lean}`x` is defined at time {lean}`t`, the time-{lean}`t` map pulls {lean}`α`
+back at {lean}`x` to a positive multiple of $`\alpha x`. -/
 theorem exists_pos_mpullback_flowOf_apply_eq_smul (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) 3 f) {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain X) :
     ∃ c : ℝ, 0 < c ∧ TauCeti.mpullback I I (flowOf X t) α.val x = c • α.val x :=
   ⟨_, Real.exp_pos _, hX.mpullback_flowOf_apply hα hf hx⟩
 
-/-- **Strictness along one trajectory.** For a contact form `α` and the contact Hamiltonian
-vector field `X` of a `C³` function `f`, the maximal flow `φ` of `X` preserves `α` at `x`,
-`(φₜ^* α)ₓ = αₓ`, at every time `t` at which the flow through `x` is defined exactly when `R_α f`
-vanishes along the trajectory of `x`. Equivalently, by
-`IsContactHamiltonianVectorField.mpullback_flowOf_apply`, the rescaling factor
-`exp (∫₀ᵗ (R_α f)(φₛ x) ds)` is `1` at all those times. -/
+/-- *Strictness along one trajectory.* For a contact form {lean}`α` and the contact Hamiltonian
+vector field {name}`X` of a $`C^3` function {lean}`f`, the maximal flow $`\varphi` of {name}`X`
+preserves {lean}`α` at {lean}`x`, $`(\varphi_t^* \alpha)_x = \alpha_x`, at every time $`t` at which
+the flow through {lean}`x` is defined exactly when $`R_{\alpha} f` vanishes along the trajectory of
+{lean}`x`. Equivalently, by {name}`IsContactHamiltonianVectorField.mpullback_flowOf_apply`, the
+rescaling factor $`\exp\left(\int_0^t (R_{\alpha} f)(\varphi_s(x))\, ds\right)` is $`1` at all those
+times. -/
 theorem forall_mpullback_flowOf_apply_eq_self_iff (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) 3 f) (x : M) :
     (∀ t, (t, x) ∈ flowDomain X → TauCeti.mpullback I I (flowOf X t) α.val x = α.val x) ↔
@@ -155,9 +178,10 @@ theorem forall_mpullback_flowOf_apply_eq_self_iff (hα : α.IsContactForm)
     (hX.mlieDerivForm_eq (hX2.mdifferentiable two_ne_zero))
     (isContactForm_iff_forall_isContactFormAt.mp hα x).ne_zero
 
-/-- **Strict contact Hamiltonian flows.** For a contact form `α` and the contact Hamiltonian
-vector field `X` of a `C³` function `f`, the maximal flow of `X` preserves `α` wherever it is
-defined exactly when `f` is invariant under the Reeb vector field: `R_α f = 0`. -/
+/-- *Strict contact Hamiltonian flows.* For a contact form {lean}`α` and the contact Hamiltonian
+vector field {name}`X` of a $`C^3` function {lean}`f`, the maximal flow of {name}`X` preserves
+{lean}`α` wherever it is defined exactly when {lean}`f` is invariant under the Reeb vector field:
+$`R_{\alpha} f = 0`. -/
 theorem mpullback_flowOf_apply_eq_self_iff (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) 3 f) :
     (∀ t x, (t, x) ∈ flowDomain X → TauCeti.mpullback I I (flowOf X t) α.val x = α.val x) ↔
@@ -171,9 +195,10 @@ theorem mpullback_flowOf_apply_eq_self_iff (hα : α.IsContactForm)
 
 /-! ### Complete flows -/
 
-/-- **A contact Hamiltonian flow rescales the contact form.** For a contact form `α` and a
-complete contact Hamiltonian vector field `X` of a `C³` function `f`, the time-`t` map of the flow
-`ψ` of `X` pulls `α` back at `x` to `exp (∫₀ᵗ (R_α f)(ψₛ x) ds) • α x`. -/
+/-- *A contact Hamiltonian flow rescales the contact form.* For a contact form {lean}`α` and a
+complete contact Hamiltonian vector field {name}`X` of a $`C^3` function {lean}`f`, the
+time-{lean}`t` map of the flow $`\psi` of {name}`X` pulls {lean}`α` back at {lean}`x` to
+$`\exp\left(\int_0^t (R_{\alpha} f)(\psi_s(x))\, ds\right) \cdot \alpha(x)`. -/
 theorem mpullback_globalFlow_apply (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) 3 f)
     (hc : IsCompleteVectorField X) (t : ℝ) (x : M) :
@@ -186,9 +211,9 @@ theorem mpullback_globalFlow_apply (hα : α.IsContactForm)
   rw [← flowOf_eq_globalFlow]
   exact hX.mpullback_flowOf_apply hα hf (hc.mem_flowDomain t x)
 
-/-- **Contact Hamiltonian flows are cooriented contactomorphisms.** For a contact form `α` and a
-complete contact Hamiltonian vector field `X` of a smooth function, each time-`t` map of the flow
-of `X` pulls `α` back to a positive multiple of `α`. -/
+/-- *Contact Hamiltonian flows are cooriented contactomorphisms.* For a contact form {lean}`α` and a
+complete contact Hamiltonian vector field {name}`X` of a smooth function, each time-{lean}`t` map of
+the flow of {name}`X` pulls {lean}`α` back to a positive multiple of {lean}`α`. -/
 theorem preservesCoorientation_globalFlowDiffeomorph (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hc : IsCompleteVectorField X) (t : ℝ) :
@@ -200,9 +225,10 @@ theorem preservesCoorientation_globalFlowDiffeomorph (hα : α.IsContactForm)
   exact hX.exists_pos_mpullback_flowOf_apply_eq_smul hα (hf.of_le (by simp))
     (hc.mem_flowDomain t x)
 
-/-- **Strict contact Hamiltonian flows.** For a contact form `α` and a complete contact
-Hamiltonian vector field `X` of a smooth function `f`, every time-`t` map of the flow of `X`
-preserves `α` exactly when `f` is invariant under the Reeb vector field: `R_α f = 0`. -/
+/-- *Strict contact Hamiltonian flows.* For a contact form {lean}`α` and a complete contact
+Hamiltonian vector field {name}`X` of a smooth function {lean}`f`, every time-$`t` map of the flow
+of {name}`X` preserves {lean}`α` exactly when {lean}`f` is invariant under the Reeb vector field:
+$`R_{\alpha} f = 0`. -/
 theorem isStrictContactomorphism_globalFlowDiffeomorph_iff (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hc : IsCompleteVectorField X) :
@@ -216,9 +242,9 @@ theorem isStrictContactomorphism_globalFlowDiffeomorph_iff (hα : α.IsContactFo
 
 end IsContactHamiltonianVectorField
 
-/-- **The local Reeb flow is strict.** Wherever the maximal flow of the Reeb vector field of a
-contact form `α` through `x` is defined at time `t`, the time-`t` map pulls `α` back at `x` to
-`α x`. -/
+/-- *The local Reeb flow is strict.* Wherever the maximal flow of the Reeb vector field of a contact
+form {lean}`α` through {lean}`x` is defined at time {lean}`t`, the time-{lean}`t` map pulls
+{lean}`α` back at {lean}`x` to $`\alpha x`. -/
 theorem IsContactForm.mpullback_flowOf_reebVectorField_apply (hα : α.IsContactForm) {t : ℝ}
     {x : M} (hx : (t, x) ∈ flowDomain α.reebVectorField) :
     TauCeti.mpullback I I (flowOf α.reebVectorField t) α.val x = α.val x := by
@@ -226,7 +252,7 @@ theorem IsContactForm.mpullback_flowOf_reebVectorField_apply (hα : α.IsContact
     (characteristicVectorField_mextDerivₗ α ▸ hx)
   rwa [characteristicVectorField_mextDerivₗ] at h
 
-/-- **The Reeb flow is strict.** The flow of the Reeb vector field of a contact form, when it is
+/-- *The Reeb flow is strict.* The flow of the Reeb vector field of a contact form, when it is
 complete, consists of strict contactomorphisms. -/
 theorem IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorField
     (hα : α.IsContactForm) (hc : IsCompleteVectorField α.reebVectorField) (t : ℝ) :
@@ -238,12 +264,12 @@ theorem IsContactForm.isStrictContactomorphism_globalFlowDiffeomorph_reebVectorF
   exact (hX.isStrictContactomorphism_globalFlowDiffeomorph_iff hα contMDiff_const hc).2
     (fun x ↦ by simp [Pi.one_def, mvfderiv_const]) t
 
-/-- **Compactly supported contact Hamiltonians have complete flows.** For a contact form `α` and a
-compactly supported `C²` function `f`, the contact Hamiltonian vector field `X_f` vanishes off the
-support of `f`, so it is complete. When `f` is moreover smooth, its flow then consists of
-cooriented contactomorphisms
-(`IsContactHamiltonianVectorField.preservesCoorientation_globalFlowDiffeomorph`), with no
-compactness of `M`. -/
+/-- *Compactly supported contact Hamiltonians have complete flows.* For a contact form {lean}`α` and
+a compactly supported $`C^2` function {lean}`f`, the contact Hamiltonian vector field $`X_f`
+vanishes off the support of {lean}`f`, so it is complete. When {lean}`f` is moreover smooth, its
+flow then consists of cooriented contactomorphisms
+({name}`IsContactHamiltonianVectorField.preservesCoorientation_globalFlowDiffeomorph`), with no
+compactness of {lean}`M`. -/
 theorem IsContactForm.isCompleteVectorField_contactHamiltonianVectorField_of_hasCompactSupport
     (hα : α.IsContactForm) (hf : ContMDiff I 𝓘(ℝ) 2 f) (hfc : HasCompactSupport f) :
     IsCompleteVectorField (α.contactHamiltonianVectorField f) := by
@@ -264,7 +290,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   {α : SmoothForm I M ℝ 1}
 
-/-- Wherever the local Reeb flow is defined, its differential preserves `α` pointwise. -/
+/-- Wherever the local Reeb flow is defined, its differential preserves {lean}`α` pointwise. -/
 @[simp]
 theorem IsContactForm.apply_mfderiv_flowOf_reebVectorField (hα : α.IsContactForm) {t : ℝ}
     {x : M} (hx : (t, x) ∈ flowDomain α.reebVectorField) (v : TangentSpace I x) :
@@ -274,7 +300,7 @@ theorem IsContactForm.apply_mfderiv_flowOf_reebVectorField (hα : α.IsContactFo
     (characteristicVectorField_mextDerivₗ α ▸ hx) v
   rwa [characteristicVectorField_mextDerivₗ] at h
 
-/-- The differential of the local Reeb flow preserves and reflects membership in `ker α`. -/
+/-- The differential of the local Reeb flow preserves and reflects membership in $`\ker \alpha`. -/
 theorem IsContactForm.mfderiv_flowOf_reebVectorField_mem_kerDistribution_iff
     (hα : α.IsContactForm) {t : ℝ} {x : M} (hx : (t, x) ∈ flowDomain α.reebVectorField)
     (v : TangentSpace I x) :
@@ -284,7 +310,7 @@ theorem IsContactForm.mfderiv_flowOf_reebVectorField_mem_kerDistribution_iff
     (characteristicVectorField_mextDerivₗ α ▸ hx) v
   rwa [characteristicVectorField_mextDerivₗ] at h
 
-/-- Wherever the local Reeb flow is defined, its differential preserves `dα` pointwise. -/
+/-- Wherever the local Reeb flow is defined, its differential preserves $`d\alpha` pointwise. -/
 @[simp]
 theorem IsContactForm.mextDeriv_mfderiv_flowOf_reebVectorField (hα : α.IsContactForm) {t : ℝ}
     {x : M} (hx : (t, x) ∈ flowDomain α.reebVectorField) (v w : TangentSpace I x) :
@@ -295,17 +321,18 @@ theorem IsContactForm.mextDeriv_mfderiv_flowOf_reebVectorField (hα : α.IsConta
     (characteristicVectorField_mextDerivₗ α ▸ hx) v w
   rwa [characteristicVectorField_mextDerivₗ, mextDerivₗ_apply] at h
 
-/-- The differential of the local Reeb flow at `p`, restricted to the contact hyperplane from `ξ_p`
-to `ξ_q` when `flowOf α.reebVectorField t p = q`. It is the transport
-`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowLinearMap` of the stable Hamiltonian structure
-`(α, dα)`. -/
+/-- The differential of the local Reeb flow at {lean}`p`, restricted to the contact hyperplane from
+$`\xi_p` to $`\xi_q` when {lean}`flowOf α.reebVectorField t p = q`. It is the transport
+{name}`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowLinearMap` of the stable Hamiltonian structure
+$`(\alpha, d\alpha)`. -/
 def IsContactForm.kerFlowLinearMap (hα : α.IsContactForm) {t : ℝ} {p q : M}
     (ht : (t, p) ∈ flowDomain α.reebVectorField) (hq : flowOf α.reebVectorField t p = q) :
     α.kerDistribution p →ₗ[ℝ] α.kerDistribution q :=
   hα.isStableHamiltonian.kerFlowLinearMap (characteristicVectorField_mextDerivₗ α ▸ ht)
     (characteristicVectorField_mextDerivₗ α ▸ hq)
 
-/-- Evaluating `kerFlowLinearMap` agrees with `mfderiv` of the local Reeb flow. -/
+/-- Evaluating {name (full := TauCeti.SmoothForm.IsContactForm.kerFlowLinearMap)}`kerFlowLinearMap`
+agrees with {name}`mfderiv` of the local Reeb flow. -/
 @[simp]
 theorem IsContactForm.coe_kerFlowLinearMap_apply (hα : α.IsContactForm) {t : ℝ} {p q : M}
     (ht : (t, p) ∈ flowDomain α.reebVectorField) (hq : flowOf α.reebVectorField t p = q)
@@ -315,7 +342,9 @@ theorem IsContactForm.coe_kerFlowLinearMap_apply (hα : α.IsContactForm) {t : �
   rw [IsContactForm.kerFlowLinearMap, IsStableHamiltonian.coe_kerFlowLinearMap_apply,
     characteristicVectorField_mextDerivₗ]
 
-/-- At time `0`, `kerFlowLinearMap` is the identity of `ξ_p`. -/
+/-- At time $`0`,
+{name (full := TauCeti.SmoothForm.IsContactForm.kerFlowLinearMap)}`kerFlowLinearMap` is the identity
+of $`\xi_p`. -/
 @[simp]
 theorem IsContactForm.kerFlowLinearMap_zero (hα : α.IsContactForm) {p : M}
     (h0 : ((0 : ℝ), p) ∈ flowDomain α.reebVectorField)
@@ -323,7 +352,9 @@ theorem IsContactForm.kerFlowLinearMap_zero (hα : α.IsContactForm) {p : M}
     hα.kerFlowLinearMap h0 hp = LinearMap.id :=
   hα.isStableHamiltonian.kerFlowLinearMap_zero _ _
 
-/-- Composition law for `kerFlowLinearMap` along the local Reeb flow. -/
+/-- Composition law for
+{name (full := TauCeti.SmoothForm.IsContactForm.kerFlowLinearMap)}`kerFlowLinearMap` along the local
+Reeb flow. -/
 theorem IsContactForm.kerFlowLinearMap_comp (hα : α.IsContactForm) {s t : ℝ} {p q r : M}
     (hs : (s, p) ∈ flowDomain α.reebVectorField) (hq : flowOf α.reebVectorField s p = q)
     (ht : (t, q) ∈ flowDomain α.reebVectorField) (hr : flowOf α.reebVectorField t q = r)
@@ -333,10 +364,10 @@ theorem IsContactForm.kerFlowLinearMap_comp (hα : α.IsContactForm) {s t : ℝ}
       hα.kerFlowLinearMap hst hsr :=
   hα.isStableHamiltonian.kerFlowLinearMap_comp _ _ _ _ _ _
 
-/-- The linear equivalence `ξ_p ≃ₗ[ℝ] ξ_q` induced by the differential of the local Reeb
-flow when `flowOf α.reebVectorField t p = q`. Its inverse is transport along time `-t`. It is
-`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowEquiv` for the stable Hamiltonian structure
-`(α, dα)`. -/
+/-- The linear equivalence $`\xi_p \simeq \xi_q` over $`\mathbb{R}` induced by the differential of
+the local Reeb flow when {lean}`flowOf α.reebVectorField t p = q`. Its inverse is transport along
+time $`-t`. It is {name}`TauCeti.SmoothForm.IsStableHamiltonian.kerFlowEquiv` for the stable
+Hamiltonian structure $`(\alpha, d\alpha)`. -/
 def IsContactForm.kerFlowEquiv (hα : α.IsContactForm) {t : ℝ} {p q : M}
     (ht : (t, p) ∈ flowDomain α.reebVectorField) (hq : flowOf α.reebVectorField t p = q) :
     α.kerDistribution p ≃ₗ[ℝ] α.kerDistribution q :=
@@ -367,7 +398,7 @@ theorem IsContactForm.coe_kerFlowEquiv_symm_apply (hα : α.IsContactForm) {t : 
   rw [IsContactForm.kerFlowEquiv, IsStableHamiltonian.coe_kerFlowEquiv_symm_apply,
     characteristicVectorField_mextDerivₗ]
 
-/-- **The local Reeb flow acts on the contact distribution by linear symplectomorphisms.** -/
+/-- *The local Reeb flow acts on the contact distribution by linear symplectomorphisms.* -/
 theorem IsContactForm.isSymplectomorphism_kerFlowEquiv (hα : α.IsContactForm) {t : ℝ} {p q : M}
     (ht : (t, p) ∈ flowDomain α.reebVectorField) (hq : flowOf α.reebVectorField t p = q) :
     SymplecticForm.IsSymplectomorphism (kerSymplecticForm (hα.isStableHamiltonian.isContact p))
@@ -376,17 +407,17 @@ theorem IsContactForm.isSymplectomorphism_kerFlowEquiv (hα : α.IsContactForm) 
 
 /-! ### The linearized Reeb return map, monodromy and Poincaré sections -/
 
-/-- **The linearized Reeb return map** at a point `p` returning to itself at time `T` under the
-Reeb flow: the restriction of `d(flowOf α.reebVectorField T)_p` to `ξ_p`. It is the linearized
-return map `TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn` of the stable Hamiltonian
-structure `(α, dα)`. -/
+/-- *The linearized Reeb return map* at a point {lean}`p` returning to itself at time {lean}`T`
+under the Reeb flow: the restriction of $`d(\operatorname{flowOf}(R_{\alpha}, T))_p` to $`\xi_p`. It
+is the linearized return map {name}`TauCeti.SmoothForm.IsStableHamiltonian.linearizedReturn` of the
+stable Hamiltonian structure $`(\alpha, d\alpha)`. -/
 def IsContactForm.linearizedReebReturn (hα : α.IsContactForm) {T : ℝ} {p : M}
     (hT : (T, p) ∈ flowDomain α.reebVectorField) (hp : flowOf α.reebVectorField T p = p) :
     Module.End ℝ (α.kerDistribution p) :=
   hα.isStableHamiltonian.linearizedReturn (characteristicVectorField_mextDerivₗ α ▸ hT)
     (characteristicVectorField_mextDerivₗ α ▸ hp)
 
-/-- The linearized Reeb return map packaged as a linear equivalence of `ξ_p`. -/
+/-- The linearized Reeb return map packaged as a linear equivalence of $`\xi_p`. -/
 def IsContactForm.linearizedReebReturnEquiv (hα : α.IsContactForm) {T : ℝ} {p : M}
     (hT : (T, p) ∈ flowDomain α.reebVectorField) (hp : flowOf α.reebVectorField T p = p) :
     α.kerDistribution p ≃ₗ[ℝ] α.kerDistribution p :=
@@ -418,7 +449,7 @@ theorem IsContactForm.linearizedReebReturn_congr_time (hα : α.IsContactForm) {
     hα.linearizedReebReturn hT₁ hp₁ = hα.linearizedReebReturn hT₂ hp₂ :=
   hα.isStableHamiltonian.linearizedReturn_congr_time _ _ _ _ hT
 
-/-- At return time `0`, the linearized Reeb return map is `1`. -/
+/-- At return time $`0`, the linearized Reeb return map is $`1`. -/
 @[simp]
 theorem IsContactForm.linearizedReebReturn_zero (hα : α.IsContactForm) {p : M}
     (h0 : ((0 : ℝ), p) ∈ flowDomain α.reebVectorField)
@@ -426,7 +457,7 @@ theorem IsContactForm.linearizedReebReturn_zero (hα : α.IsContactForm) {p : M}
     hα.linearizedReebReturn h0 hp = 1 :=
   hα.isStableHamiltonian.linearizedReturn_zero _ _
 
-/-- **The linearized Reeb return map is a linear symplectomorphism of `(ξ_p, dα_p)`.** -/
+/-- *The linearized Reeb return map is a linear symplectomorphism of $`(\xi_p, d\alpha_p)`.* -/
 theorem IsContactForm.isSymplectomorphism_linearizedReebReturnEquiv (hα : α.IsContactForm)
     {T : ℝ} {p : M} (hT : (T, p) ∈ flowDomain α.reebVectorField)
     (hp : flowOf α.reebVectorField T p = p) :
@@ -435,8 +466,8 @@ theorem IsContactForm.isSymplectomorphism_linearizedReebReturnEquiv (hα : α.Is
       (hα.linearizedReebReturnEquiv hT hp) :=
   hα.isStableHamiltonian.isSymplectomorphism_linearizedReturnEquiv _ _
 
-/-- **Iterate formula for the linearized Reeb return map.** At an iterate return time `k * T`, the
-linearized Reeb return map is the `k`-th power of the one at time `T`. -/
+/-- *Iterate formula for the linearized Reeb return map.* At an iterate return time $`k \cdot T`,
+the linearized Reeb return map is the {lean}`k`-th power of the one at time {lean}`T`. -/
 theorem IsContactForm.linearizedReebReturn_natCast_mul (hα : α.IsContactForm) {T : ℝ} {p : M}
     (hT : (T, p) ∈ flowDomain α.reebVectorField) (hp : flowOf α.reebVectorField T p = p)
     (k : ℕ) (hkT : ((k : ℝ) * T, p) ∈ flowDomain α.reebVectorField)
@@ -444,8 +475,9 @@ theorem IsContactForm.linearizedReebReturn_natCast_mul (hα : α.IsContactForm) 
     hα.linearizedReebReturn hkT hkp = hα.linearizedReebReturn hT hp ^ k :=
   hα.isStableHamiltonian.linearizedReturn_natCast_mul _ _ k _ _
 
-/-- **Base-point conjugacy along a Reeb orbit.** Flowing `p` to `q` at time `s` conjugates the
-linearized Reeb return map at `p` to that at `q` via `kerFlowEquiv`. -/
+/-- *Base-point conjugacy along a Reeb orbit.* Flowing {lean}`p` to {lean}`q` at time {lean}`s`
+conjugates the linearized Reeb return map at {lean}`p` to that at {lean}`q` via
+{name (full := TauCeti.SmoothForm.IsContactForm.kerFlowEquiv)}`kerFlowEquiv`. -/
 theorem IsContactForm.conj_kerFlowEquiv_linearizedReebReturn (hα : α.IsContactForm) {s T : ℝ}
     {p q : M} (hs : (s, p) ∈ flowDomain α.reebVectorField)
     (hq : flowOf α.reebVectorField s p = q) (hT : (T, p) ∈ flowDomain α.reebVectorField)
@@ -468,7 +500,7 @@ theorem IsContactForm.charpoly_linearizedReebReturn_eq_of_flowOf (hα : α.IsCon
     _ _ _ _
 
 /-- Moving the base point along a closed Reeb orbit preserves the eigenvalues of the linearized
-Reeb return map on `ξ`. -/
+Reeb return map on $`\xi`. -/
 theorem IsContactForm.hasEigenvalue_linearizedReebReturn_iff_of_flowOf (hα : α.IsContactForm)
     {s T : ℝ} {p q : M} (hs : (s, p) ∈ flowDomain α.reebVectorField)
     (hq : flowOf α.reebVectorField s p = q) (hT : (T, p) ∈ flowDomain α.reebVectorField)
@@ -490,9 +522,10 @@ theorem IsContactForm.linearizedReebReturn_add (hα : α.IsContactForm) {T₁ T�
       hα.linearizedReebReturn hT₂ hp₂ * hα.linearizedReebReturn hT₁ hp₁ :=
   hα.isStableHamiltonian.linearizedReturn_add _ _ _ _ _ _
 
-/-- **Monodromy splitting of a closed Reeb orbit.** Because `T_p M = ξ_p ⊕ ℝ R_α(p)` is
-preserved by `dΦ_T(p)` with `dΦ_T(p)(R_α(p)) = R_α(p)`, the characteristic polynomial of the
-full monodromy `dΦ_T(p)` is `(X - 1)` times that of the linearized Reeb return map on `ξ_p`. -/
+/-- *Monodromy splitting of a closed Reeb orbit.* Because
+$`T_p M = \xi_p \oplus \mathbb{R} R_{\alpha}(p)` is preserved by $`d\Phi_T(p)` with
+$`d\Phi_T(p)(R_{\alpha}(p)) = R_{\alpha}(p)`, the characteristic polynomial of the full monodromy
+$`d\Phi_T(p)` is $`(X - 1)` times that of the linearized Reeb return map on $`\xi_p`. -/
 theorem IsContactForm.charpoly_mfderiv_flowOf_reebVectorField (hα : α.IsContactForm) {T : ℝ}
     {p : M} (hT : (T, p) ∈ flowDomain α.reebVectorField)
     (hp : flowOf α.reebVectorField T p = p) :
@@ -501,9 +534,9 @@ theorem IsContactForm.charpoly_mfderiv_flowOf_reebVectorField (hα : α.IsContac
   rw [← characteristicVectorField_mextDerivₗ] at hT hp ⊢
   exact hα.isStableHamiltonian.charpoly_mfderiv_flowOf_characteristicVectorField hT hp
 
-/-- **Degeneracy of identity return in dimension at least `3`.** If `2 ≤ finrank ℝ E` (so the
-contact manifold has odd dimension `2 n + 1 ≥ 3` and `dim ξ_p ≥ 1`) and `dΦ_T(p) = id`, then
-`1` is an eigenvalue of the linearized Reeb return map. -/
+/-- *Degeneracy of identity return in dimension at least $`3`.* If {lean}`2 ≤ finrank ℝ E` (so the
+contact manifold has odd dimension $`2 n + 1 \ge 3` and $`\dim \xi_p \ge 1`) and
+$`d\Phi_T(p) = \operatorname{id}`, then $`1` is an eigenvalue of the linearized Reeb return map. -/
 theorem IsContactForm.hasEigenvalue_one_linearizedReebReturn_of_mfderiv_eq_id
     (hα : α.IsContactForm) {T : ℝ} {p : M} (hT : (T, p) ∈ flowDomain α.reebVectorField)
     (hp : flowOf α.reebVectorField T p = p) (hdim : 2 ≤ finrank ℝ E)
@@ -522,18 +555,18 @@ theorem IsContactForm.hasEigenvalue_one_linearizedReebReturn_of_mfderiv_eq_id
 
 /-! ### Complete Reeb flows -/
 
-/-- The global Reeb flow of a contact form whose Reeb vector field is complete: the
-characteristic flow `IsStableHamiltonian.characteristicFlow` of the stable Hamiltonian structure
-`(α, dα)`. It is reducible, so that the closed orbits of the Reeb flow are literally those of the
-characteristic flow and the closed-orbit API of
-`TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Basic` applies to them. -/
+/-- The global Reeb flow of a contact form whose Reeb vector field is complete: the characteristic
+flow {name}`IsStableHamiltonian.characteristicFlow` of the stable Hamiltonian structure
+$`(\alpha, d\alpha)`. It is reducible, so that the closed orbits of the Reeb flow are literally
+those of the characteristic flow and the closed-orbit API of
+{module -checked}`TauCeti.Geometry.Contact.StableHamiltonian.ClosedOrbit.Basic` applies to them. -/
 @[expose, reducible] def IsContactForm.reebFlow (hα : α.IsContactForm)
     (hc : IsCompleteVectorField α.reebVectorField) : Flow ℝ M :=
   hα.isStableHamiltonian.characteristicFlow (characteristicVectorField_mextDerivₗ α ▸ hc)
 
 /-- The Reeb flow is the maximal flow of the Reeb vector field. It is not a simp lemma, since
-`IsContactForm.reebFlow` is reducible and simp proves it from
-`IsStableHamiltonian.characteristicFlow_apply`. -/
+{name}`IsContactForm.reebFlow` is reducible and simp proves it from
+{name}`IsStableHamiltonian.characteristicFlow_apply`. -/
 theorem IsContactForm.reebFlow_apply (hα : α.IsContactForm)
     (hc : IsCompleteVectorField α.reebVectorField) (t : ℝ) (x : M) :
     hα.reebFlow hc t x = flowOf α.reebVectorField t x := by
@@ -545,7 +578,8 @@ theorem IsContactForm.exists_reebFlow_ne (hα : α.IsContactForm)
     ∃ t, hα.reebFlow hc t x ≠ x :=
   hα.isStableHamiltonian.exists_characteristicFlow_ne _ x
 
-/-- Every orbit of `reebFlow` is an integral curve of `α.reebVectorField`. -/
+/-- Every orbit of {name (full := TauCeti.SmoothForm.IsContactForm.reebFlow)}`reebFlow` is an
+integral curve of {lean}`α.reebVectorField`. -/
 theorem IsContactForm.isMIntegralCurve_reebFlow (hα : α.IsContactForm)
     (hc : IsCompleteVectorField α.reebVectorField) (x : M) :
     IsMIntegralCurve (fun t ↦ hα.reebFlow hc t x) α.reebVectorField :=
@@ -564,7 +598,8 @@ section Complete
 
 variable (hα : α.IsContactForm) (hc : IsCompleteVectorField α.reebVectorField)
 
-/-- Unfolds `IsContactForm.reebFlow` as `TauCeti.globalFlow` of `α.reebVectorField`. -/
+/-- Unfolds {name}`IsContactForm.reebFlow` as {name}`TauCeti.globalFlow` of
+{lean}`α.reebVectorField`. -/
 theorem reebFlow_def :
     hα.reebFlow hc =
       globalFlow α.reebVectorField (hα.contMDiff_reebVectorField.of_le (by simp)) hc := by
@@ -572,14 +607,15 @@ theorem reebFlow_def :
   congr 1
   exact characteristicVectorField_mextDerivₗ α
 
-/-- The Reeb flow equals the time-`t` global flow diffeomorphism at every point. -/
+/-- The Reeb flow equals the time-{lean}`t` global flow diffeomorphism at every point. -/
 theorem reebFlow_eq_globalFlowDiffeomorph (t : ℝ) (x : M) :
     hα.reebFlow hc t x =
       globalFlowDiffeomorph hc le_top hα.contMDiff_reebVectorField t x := by
   rw [hα.reebFlow_def hc]
   exact (globalFlowDiffeomorph_apply hc le_top hα.contMDiff_reebVectorField t x).symm
 
-/-- As a function, the time-`t` map of `reebFlow` agrees with `globalFlowDiffeomorph`. -/
+/-- As a function, the time-{lean}`t` map of {name}`reebFlow` agrees with
+{name}`globalFlowDiffeomorph`. -/
 theorem reebFlow_eq_coe_globalFlowDiffeomorph (t : ℝ) :
     hα.reebFlow hc t = ⇑(globalFlowDiffeomorph hc le_top hα.contMDiff_reebVectorField t) :=
   funext (hα.reebFlow_eq_globalFlowDiffeomorph hc t)
@@ -596,12 +632,12 @@ theorem contMDiff_reebFlow_uncurry :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (Function.uncurry (hα.reebFlow hc)) :=
   hα.isStableHamiltonian.contMDiff_characteristicFlow_uncurry _
 
-/-- The time-`t` map of the Reeb flow is smooth. -/
+/-- The time-{lean}`t` map of the Reeb flow is smooth. -/
 theorem contMDiff_reebFlow_apply (t : ℝ) :
     ContMDiff I I ∞ (hα.reebFlow hc t) :=
   hα.isStableHamiltonian.contMDiff_characteristicFlow_apply _ t
 
-/-- Each time-`t` map of the Reeb flow pulls `α` back to `α`. -/
+/-- Each time-{lean}`t` map of the Reeb flow pulls {lean}`α` back to {lean}`α`. -/
 theorem mpullback_reebFlow_apply (t : ℝ) (x : M) :
     TauCeti.mpullback I I (hα.reebFlow hc t) α.val x = α.val x := by
   rw [show hα.reebFlow hc t = flowOf α.reebVectorField t from funext (hα.reebFlow_apply hc t)]
@@ -614,7 +650,8 @@ theorem mfderiv_reebFlow_apply_self (t : ℝ) (x : M) :
   characteristicVectorField_mextDerivₗ α ▸
     hα.isStableHamiltonian.mfderiv_characteristicFlow_apply_self _ t x
 
-/-- The differential of the Reeb flow maps the contact distribution `ξ = ker α` to itself. -/
+/-- The differential of the Reeb flow maps the contact distribution $`\xi = \ker \alpha` to itself.
+-/
 theorem mfderiv_reebFlow_mem_kerDistribution (t : ℝ) {x : M} {v : TangentSpace I x}
     (hv : v ∈ α.kerDistribution x) :
     mfderiv I I (hα.reebFlow hc t) x v ∈ α.kerDistribution (hα.reebFlow hc t x) := by
@@ -622,7 +659,7 @@ theorem mfderiv_reebFlow_mem_kerDistribution (t : ℝ) {x : M} {v : TangentSpace
   exact (hα.mfderiv_flowOf_reebVectorField_mem_kerDistribution_iff
     (hc.mem_flowDomain t x) v).2 hv
 
-/-- The Reeb flow preserves the exterior derivative `dα` on tangent vectors. -/
+/-- The Reeb flow preserves the exterior derivative $`d\alpha` on tangent vectors. -/
 theorem mextDeriv_mfderiv_reebFlow (t : ℝ) (x : M) (v w : TangentSpace I x) :
     mextDeriv α.val (hα.reebFlow hc t x)
         ![mfderiv I I (hα.reebFlow hc t) x v, mfderiv I I (hα.reebFlow hc t) x w] =

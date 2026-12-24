@@ -9,85 +9,94 @@ public import Mathlib.LinearAlgebra.Contraction
 public import TauCeti.Geometry.Hodge.Dual.Basic
 public import TauCeti.Geometry.Hodge.Morphism
 public import TauCeti.Geometry.Hodge.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal homs of pure Hodge structures
 
-For pure Hodge structures `V` and `W`, the complex vector space `Hom_ℂ(V, W)` carries a pure
-Hodge structure of weight `weight W - weight V`. Its conjugation sends a map `f` to
-`x ↦ conj (f (conj x))`, and its degree-`r` component consists of the maps carrying the degree-`p`
-component of `V` into the degree-`p+r` component of `W`.
+For pure Hodge structures $`V` and $`W`, the complex vector space
+$`\operatorname{Hom}_{\mathbb{C}}(V, W)` carries a pure Hodge structure of weight
+$`\operatorname{weight}(W) - \operatorname{weight}(V)`. Its conjugation sends a map $`f` to
+$`x \mapsto \operatorname{conj}(f(\operatorname{conj}(x)))`, and its degree-$`r` component consists
+of the maps carrying the degree-$`p` component of $`V` into the degree-$`p+r` component of $`W`.
 
-Those degree-shifting subspaces are the construction: since a Hodge decomposition has only
-finitely many nonzero components, every linear map is the finite sum of the compositions
-`proj_W^q ∘ f ∘ proj_V^p`, so the degree-shifting subspaces decompose `Hom_ℂ(V, W)`. Conjugation
-exchanges them in complementary degrees, and they vanish in low degrees, so they form a Hodge
-decomposition in the sense of `TauCeti.Hodge.IsHodgeDecomposition`. No finiteness hypothesis on
-`V` or `W` is needed.
+Those degree-shifting subspaces are the construction: since a Hodge decomposition has only finitely
+many nonzero components, every linear map is the finite sum of the compositions
+$`\operatorname{proj}_W^q \circ f \circ \operatorname{proj}_V^p`, so the degree-shifting subspaces
+decompose $`\operatorname{Hom}_{\mathbb{C}}(V, W)`. Conjugation exchanges them in complementary
+degrees, and they vanish in low degrees, so they form a Hodge decomposition in the sense of
+{name}`TauCeti.Hodge.IsHodgeDecomposition`. No finiteness hypothesis on $`V` or $`W` is needed.
 
-When `V` is finite-dimensional the construction agrees with the transport of the tensor product of
-the dual Hodge structure on `V^*` and the Hodge structure on `W` along Mathlib's contraction
-equivalence `V^* ⊗ W ≃ₗ[ℂ] Hom_ℂ(V, W)`; that comparison is
-`TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap`.
+When $`V` is finite-dimensional the construction agrees with the transport of the tensor product of
+the dual Hodge structure on $`V^*` and the Hodge structure on $`W` along Mathlib's contraction
+equivalence $`V^* \otimes W \simeq_{\mathbb{C}} \operatorname{Hom}_{\mathbb{C}}(V, W)`; that
+comparison is {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap`.
 
 The Weil operator of the internal hom conjugates a map by the two Weil operators,
-`C(f) = C_W ∘ f ∘ C_V⁻¹`, and the internal hom is functorial in morphisms: contravariantly in `V`
-and covariantly in `W`.
+$`C(f) = C_W \circ f \circ C_V^{-1}`, and the internal hom is functorial in morphisms:
+contravariantly in $`V` and covariantly in $`W`.
 
-For integral structures on lattices `V_ℤ` and `W_ℤ`, with `V_ℤ` finite free, the internal hom is
-an integral pure Hodge structure on the lattice `Hom_ℤ(V_ℤ, W_ℤ)`: the complex-linear maps between
-the complexifications are a complexification of the integral linear maps, whose lattice
-conjugation is the internal-hom conjugation (`TauCeti.Hodge.latticeConjugation_internalHom`).
+For integral structures on lattices $`V_{\mathbb{Z}}` and $`W_{\mathbb{Z}}`, with $`V_{\mathbb{Z}}`
+finite free, the internal hom is an integral pure Hodge structure on the lattice
+$`\operatorname{Hom}_{\mathbb{Z}}(V_{\mathbb{Z}}, W_{\mathbb{Z}})`: the complex-linear maps between
+the complexifications are a complexification of the integral linear maps, whose lattice conjugation
+is the internal-hom conjugation ({name}`TauCeti.Hodge.latticeConjugation_internalHom`).
 
-When `V` and `W` have the same weight, the internal hom has weight `0`, and its real vectors of
-type `(0,0)` — equivalently, its real vectors in `F^0` — are exactly the morphisms of pure Hodge
-structures `V → W`. For integral structures this reads `Hom_HS(V, W) = Hom_ℤ(V, W) ∩ F^0`: an
-integral linear map is a Hodge morphism exactly when its complexification lies in `F^0` of the
+When $`V` and $`W` have the same weight, the internal hom has weight $`0`, and its real vectors of
+type $`(0,0)` — equivalently, its real vectors in $`F^0` — are exactly the morphisms of pure Hodge
+structures $`V \to W`. For integral structures this reads
+$`\operatorname{Hom}_{\mathrm{HS}}(V, W) = \operatorname{Hom}_{\mathbb{Z}}(V, W) \cap F^0`: an
+integral linear map is a Hodge morphism exactly when its complexification lies in $`F^0` of the
 internal hom, the conjugation condition being automatic for complexified integral maps.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.internalHom`: the internal hom Hodge structure, of weight
-  `n₂ - n₁`, with `TauCeti.Hodge.HodgeStructureOn.internalHom_piece` its components.
-* `TauCeti.Hodge.HodgeStructureOn.map_mem_piece_of_mem_internalHom_piece`: a degree-`r` map sends
-  the degree-`p` component into the degree-`p+r` component, and
-  `TauCeti.Hodge.HodgeStructureOn.mem_internalHom_piece_iff` says this characterizes the
+* {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom`: the internal hom Hodge structure, of weight
+  $`n_2 - n_1`, with {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom_piece` its components.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.map_mem_piece_of_mem_internalHom_piece`: a degree-$`r`
+  map sends the degree-$`p` component into the degree-$`p+r` component, and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.mem_internalHom_piece_iff` says this characterizes the
   components.
-* `TauCeti.Hodge.HodgeStructureOn.map_mem_F_of_mem_internalHom_F`: a map in filtration degree
-  at least `r` sends `F^p V` into `F^{p+r} W`, and
-  `TauCeti.Hodge.HodgeStructureOn.mem_internalHom_F_iff` says this characterizes the filtration.
-* `TauCeti.Hodge.HodgeStructureOn.id_mem_internalHom_piece` and
-  `TauCeti.Hodge.HodgeStructureOn.comp_mem_internalHom_piece`: the identity has internal-hom
-  degree `0`, and composing maps adds internal-hom degrees.
-* `TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap` and
-  `TauCeti.Hodge.HodgeStructureOn.internalHom_F_eq_comap`: over a finite-dimensional source, the
-  internal-hom components and filtration are the pullbacks of those of `V^* ⊗ W` along the
-  contraction equivalence.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_internalHom`: the Weil operator of the internal hom
-  is conjugation by the Weil operators, so that
-  `TauCeti.Hodge.HodgeStructureOn.weilOperator_internalHom_apply_weilOperator` gives
-  `C(f) (C_V x) = C_W (f x)`.
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism.internalHomMap`: pre- and post-composition by
+* {forward}`TauCeti.Hodge.HodgeStructureOn.map_mem_F_of_mem_internalHom_F`: a map in filtration
+  degree at least $`r` sends $`F^p V` into $`F^{p+r} W`, and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.mem_internalHom_F_iff` says this characterizes the
+  filtration.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.id_mem_internalHom_piece` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.comp_mem_internalHom_piece`: the identity has
+  internal-hom degree $`0`, and composing maps adds internal-hom degrees.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom_F_eq_comap`: over a finite-dimensional
+  source, the internal-hom components and filtration are the pullbacks of those of $`V^* \otimes W`
+  along the contraction equivalence.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_internalHom`: the Weil operator of the
+  internal hom is conjugation by the Weil operators, so that
+  {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_internalHom_apply_weilOperator` gives
+  $`C(f)(C_V(x)) = C_W(f(x))`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.internalHomMap`: pre- and post-composition by
   morphisms is a morphism between internal homs.
-* `TauCeti.Hodge.HodgeStructureOn.isMorphism_iff_mem_internalHom_piece` and
-  `TauCeti.Hodge.HodgeStructureOn.isMorphism_iff_mem_internalHom_F`: the morphisms of pure Hodge
-  structures of the same weight are the real vectors of type `(0,0)` of the internal hom, or
-  equivalently its real vectors in `F^0`.
-* `TauCeti.Hodge.HodgeStructure.Hom.ofMemInternalHomF` and
-  `TauCeti.Hodge.HodgeStructure.Hom.exists_toIntLinearMap_eq_iff`: an integral linear map is a
-  morphism of integral pure Hodge structures exactly when its complexification lies in `F^0` of
-  the internal hom.
-* `TauCeti.Hodge.HodgeStructure.internalHom`: the internal hom of integral pure Hodge structures,
-  on the lattice of integral linear maps, with `TauCeti.Hodge.HodgeStructure.internalHom_F`,
-  `…internalHom_piece` and `…internalHom_weilOperator` identifying its filtration, components and
-  Weil operator with those of the complex internal hom.
-* `TauCeti.Hodge.HodgeStructure.Hom.internalHomMap`: the morphism `φ ↦ g ∘ φ ∘ f` between
-  integral internal homs induced by morphisms `f` and `g`, with
-  `TauCeti.Hodge.HodgeStructure.Hom.internalHomMap_id` and `…internalHomMap_comp` its
-  functoriality.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isMorphism_iff_mem_internalHom_piece` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.isMorphism_iff_mem_internalHom_F`: the morphisms of pure
+  Hodge structures of the same weight are the real vectors of type $`(0,0)` of the internal hom, or
+  equivalently its real vectors in $`F^0`.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.ofMemInternalHomF` and
+  {forward}`TauCeti.Hodge.HodgeStructure.Hom.exists_toIntLinearMap_eq_iff`: an integral linear map
+  is a morphism of integral pure Hodge structures exactly when its complexification lies in $`F^0`
+  of the internal hom.
+* {forward}`TauCeti.Hodge.HodgeStructure.internalHom`: the internal hom of integral pure Hodge
+  structures, on the lattice of integral linear maps, with
+  {forward}`TauCeti.Hodge.HodgeStructure.internalHom_F`,
+  {forward}`TauCeti.Hodge.HodgeStructure.internalHom_piece` and
+  {forward}`TauCeti.Hodge.HodgeStructure.internalHom_weilOperator` identifying its filtration,
+  components and Weil operator with those of the complex internal hom.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.internalHomMap`: the morphism
+  $`\varphi \mapsto g \circ \varphi \circ f` between integral internal homs induced by morphisms
+  $`f` and $`g`, with {forward}`TauCeti.Hodge.HodgeStructure.Hom.internalHomMap_id` and
+  {forward}`TauCeti.Hodge.HodgeStructure.Hom.internalHomMap_comp` its functoriality.
 
 This is the internal-hom companion to duals and tensor products for pure Hodge structures;
-the convention follows Peters--Steenbrink, *Mixed Hodge Structures*, §2.1.
+the convention follows Peters--Steenbrink, _Mixed Hodge Structures_, §2.1.
 -/
 
 public section
@@ -104,8 +113,8 @@ variable [AddCommGroup W₂] [Module ℂ W₂]
 
 namespace Conjugation
 
-/-- The contraction `V^* ⊗ W → Hom_ℂ(V, W)` intertwines tensor-product conjugation with the
-intrinsic conjugation on the space of linear maps. -/
+/-- The contraction $`V^* \otimes W \to \operatorname{Hom}_{\mathbb{C}}(V, W)` intertwines
+tensor-product conjugation with the intrinsic conjugation on the space of linear maps. -/
 theorem dualTensorHom_map_tensorProduct_conj (ω₁ : Conjugation W₁) (ω₂ : Conjugation W₂)
     (z : Module.Dual ℂ W₁ ⊗[ℂ] W₂) :
     dualTensorHom ℂ W₁ W₂ ((ω₁.dual.tensorProduct ω₂).toEquiv z) =
@@ -147,24 +156,24 @@ namespace HodgeStructureOn
 
 variable {ω₁ : Conjugation W₁} {ω₂ : Conjugation W₂} {n₁ n₂ : ℤ}
 
-/-- The complex-linear maps shifting Hodge degree by exactly `r`: those carrying the degree-`a`
-component of the source into the degree-`a + r` component of the target, that is, the maps
-homogeneous of degree `r` for the two Hodge decompositions. These subspaces are the Hodge
-components of the internal hom, by `TauCeti.Hodge.HodgeStructureOn.internalHom_piece`. -/
+/-- The complex-linear maps shifting Hodge degree by exactly {lean}`r`: those carrying the
+degree-$`a` component of the source into the degree-$`a + r` component of the target, that is, the
+maps homogeneous of degree {lean}`r` for the two Hodge decompositions. These subspaces are the Hodge
+components of the internal hom, by {forward}`TauCeti.Hodge.HodgeStructureOn.internalHom_piece`. -/
 private noncomputable def internalHomPiece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (r : ℤ) : Submodule ℂ (W₁ →ₗ[ℂ] W₂) :=
   LinearMap.homogeneousSubmodule hs₁.piece hs₂.piece r
 
-/-- A map shifts Hodge degree by `r` exactly when it is homogeneous of degree `r` for the two
-Hodge decompositions; `LinearMap.isHomogeneous_def` spells that out elementwise. -/
+/-- A map shifts Hodge degree by {lean}`r` exactly when it is homogeneous of degree {lean}`r` for
+the two Hodge decompositions; {name}`LinearMap.isHomogeneous_def` spells that out elementwise. -/
 @[simp]
 private theorem mem_internalHomPiece_iff (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {r : ℤ} {f : W₁ →ₗ[ℂ] W₂} :
     f ∈ hs₁.internalHomPiece hs₂ r ↔ LinearMap.IsHomogeneous f hs₁.piece hs₂.piece r :=
   LinearMap.mem_homogeneousSubmodule
 
-/-- Conjugating a map shifting Hodge degree by `r` gives one shifting Hodge degree by the
-complementary amount `n₂ - n₁ - r`. -/
+/-- Conjugating a map shifting Hodge degree by {lean}`r` gives one shifting Hodge degree by the
+complementary amount $`n_2 - n_1 - r`. -/
 private theorem conj_mem_internalHomPiece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {r : ℤ} {f : W₁ →ₗ[ℂ] W₂}
     (hf : f ∈ hs₁.internalHomPiece hs₂ r) :
@@ -196,7 +205,7 @@ private theorem internalHomPiece_iSupIndep (hs₁ : HodgeStructureOn W₁ ω₁ 
   simpa using Submodule.disjoint_def.1 (hs₂.piece_iSupIndep (a + r)) _ (hf.map_mem hx) hmem
 
 /-- The maps shifting Hodge degree span the whole space of linear maps: a map is the finite sum of
-its components `proj^b ∘ f ∘ proj^a`. -/
+its components $`\operatorname{proj}^b \circ f \circ \operatorname{proj}^a`. -/
 private theorem iSup_internalHomPiece_eq_top (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) : ⨆ r, hs₁.internalHomPiece hs₂ r = ⊤ := by
   classical
@@ -232,7 +241,7 @@ private theorem iSup_internalHomPiece_eq_top (hs₁ : HodgeStructureOn W₁ ω�
   · rw [hs₁.proj_apply_eq_zero_of_mem_of_ne hx (Ne.symm hca), map_zero, map_zero]
     exact Submodule.zero_mem _
 
-/-- **The Hodge decomposition of an internal hom.** The maps shifting Hodge degree by a fixed
+/-- *The Hodge decomposition of an internal hom.* The maps shifting Hodge degree by a fixed
 amount decompose the space of complex-linear maps, are exchanged by the internal-hom conjugation
 in complementary degrees, and vanish in low degrees. -/
 private theorem isHodgeDecomposition_internalHomPiece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
@@ -264,8 +273,8 @@ private theorem isHodgeDecomposition_internalHomPiece (hs₁ : HodgeStructureOn 
       rw [hbot] at hzero
       simpa using hzero
 
-/-- **The internal hom** of a pure Hodge structure of weight `n₁` and one of weight `n₂`, as a
-pure Hodge structure of weight `n₂ - n₁` on the space of complex-linear maps.
+/-- *The internal hom* of a pure Hodge structure of weight {lean}`n₁` and one of weight {lean}`n₂`,
+as a pure Hodge structure of weight $`n_2 - n_1` on the space of complex-linear maps.
 
 Its components are the maps shifting Hodge degree by a fixed amount. -/
 noncomputable def internalHom (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
@@ -273,8 +282,8 @@ noncomputable def internalHom (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     HodgeStructureOn (W₁ →ₗ[ℂ] W₂) (ω₁.internalHom ω₂) (n₂ - n₁) :=
   ofDecomposition (hs₁.isHodgeDecomposition_internalHomPiece hs₂)
 
-/-- The degree-`r` component of the internal hom is the space of maps shifting Hodge degree
-by `r`. -/
+/-- The degree-{lean}`r` component of the internal hom is the space of maps shifting Hodge degree
+by {lean}`r`. -/
 @[simp]
 theorem internalHom_piece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (r : ℤ) :
@@ -283,7 +292,7 @@ theorem internalHom_piece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
   ofDecomposition_piece _ r
 
 /-- The internal-hom filtration is the sum of the components shifting Hodge degree by at
-least `p`. -/
+least {lean}`p`. -/
 @[simp]
 theorem internalHom_F (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (p : ℤ) :
@@ -301,8 +310,8 @@ theorem internalHom_conjF (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
         LinearMap.homogeneousSubmodule hs₁.piece hs₂.piece r :=
   ofDecomposition_conjF _ p
 
-/-- A map of internal-hom Hodge degree `p` carries the source component of degree `a` into the
-target component of degree `a + p`. -/
+/-- A map of internal-hom Hodge degree {lean}`p` carries the source component of degree {lean}`a`
+into the target component of degree $`a + p`. -/
 theorem map_mem_piece_of_mem_internalHom_piece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p a : ℤ} {f : W₁ →ₗ[ℂ] W₂}
     (hf : f ∈ (hs₁.internalHom hs₂).piece p) {x : W₁} (hx : x ∈ hs₁.piece a) :
@@ -310,21 +319,21 @@ theorem map_mem_piece_of_mem_internalHom_piece (hs₁ : HodgeStructureOn W₁ ω
   rw [internalHom_piece, LinearMap.mem_homogeneousSubmodule] at hf
   exact hf.map_mem hx
 
-/-- A map lies in the degree-`p` internal-hom component exactly when it carries every source
-component of degree `a` into the target component of degree `a + p`. -/
+/-- A map lies in the degree-{lean}`p` internal-hom component exactly when it carries every source
+component of degree $`a` into the target component of degree $`a + p`. -/
 theorem mem_internalHom_piece_iff (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p : ℤ} (f : W₁ →ₗ[ℂ] W₂) :
     f ∈ (hs₁.internalHom hs₂).piece p ↔ ∀ a, ∀ x ∈ hs₁.piece a, f x ∈ hs₂.piece (a + p) := by
   rw [internalHom_piece, LinearMap.mem_homogeneousSubmodule, LinearMap.isHomogeneous_def]
 
-/-- The identity map has internal-hom degree `0`. -/
+/-- The identity map has internal-hom degree $`0`. -/
 theorem id_mem_internalHom_piece (hs : HodgeStructureOn W₁ ω₁ n₁) :
     LinearMap.id ∈ (hs.internalHom hs).piece 0 := by
   rw [internalHom_piece, LinearMap.mem_homogeneousSubmodule]
   exact LinearMap.isHomogeneous_id hs.piece
 
-/-- Composing a map of internal-hom degree `p` with one of internal-hom degree `q` gives a map of
-internal-hom degree `p + q`. -/
+/-- Composing a map of internal-hom degree {lean}`p` with one of internal-hom degree {lean}`q` gives
+a map of internal-hom degree $`p + q`. -/
 theorem comp_mem_internalHom_piece {W₃ : Type w} [AddCommGroup W₃] [Module ℂ W₃]
     {ω₃ : Conjugation W₃} {n₃ : ℤ} (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (hs₃ : HodgeStructureOn W₃ ω₃ n₃) {p q : ℤ}
@@ -334,8 +343,8 @@ theorem comp_mem_internalHom_piece {W₃ : Type w} [AddCommGroup W₃] [Module �
   rw [internalHom_piece, LinearMap.mem_homogeneousSubmodule] at hf hg ⊢
   exact hg.comp hf
 
-/-- A rank-one map made from a dual vector of degree `p` and a target vector of degree `q` has
-internal-hom degree `p + q`. -/
+/-- A rank-one map made from a dual vector of degree {lean}`p` and a target vector of degree
+{lean}`q` has internal-hom degree $`p + q`. -/
 theorem dualTensorHom_mem_internalHom_piece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p q : ℤ} {φ : Module.Dual ℂ W₁} {y : W₂}
     (hφ : φ ∈ (hs₁.dual).piece p) (hy : y ∈ hs₂.piece q) :
@@ -351,8 +360,8 @@ theorem dualTensorHom_mem_internalHom_piece (hs₁ : HodgeStructureOn W₁ ω₁
   · rw [hs₁.apply_eq_zero_of_mem_piece_of_ne hx hφ hap, zero_smul]
     exact Submodule.zero_mem _
 
-/-- The degree-`r` internal-hom component of a map, evaluated at a vector of Hodge degree `a`,
-is the degree-`a + r` component of the value. -/
+/-- The degree-{lean}`r` internal-hom component of a map, evaluated at a vector of Hodge degree
+{lean}`a`, is the degree-$`a + r` component of the value. -/
 theorem internalHom_proj_apply_apply (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {r a : ℤ} (f : W₁ →ₗ[ℂ] W₂) {x : W₁}
     (hx : x ∈ hs₁.piece a) :
@@ -369,8 +378,8 @@ theorem internalHom_proj_apply_apply (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
         hs₂.proj_apply_eq_zero_of_mem_of_ne hgx (by omega : a + s ≠ a + r)]
   exact congrArg (fun L ↦ L f) hext
 
-/-- A map in the `p`-th step of the internal-hom filtration sends the `q`-th step of the source
-filtration into the `(p+q)`-th step of the target filtration. -/
+/-- A map in the {lean}`p`-th step of the internal-hom filtration sends the {lean}`q`-th step of the
+source filtration into the $`(p+q)`-th step of the target filtration. -/
 theorem map_mem_F_of_mem_internalHom_F (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p q : ℤ} {f : W₁ →ₗ[ℂ] W₂}
     (hf : f ∈ (hs₁.internalHom hs₂).F p) {x : W₁} (hx : x ∈ hs₁.F q) :
@@ -388,8 +397,8 @@ theorem map_mem_F_of_mem_internalHom_F (hs₁ : HodgeStructureOn W₁ ω₁ n₁
   exact ((hs₂.piece_le_F (a + r)).trans (hs₂.F_antitone (by omega)))
     (hs₁.map_mem_piece_of_mem_internalHom_piece hs₂ hg hy)
 
-/-- A map lies in the `p`-th step of the internal-hom filtration exactly when it sends every
-step `F^q` of the source filtration into the step `F^{p+q}` of the target filtration. -/
+/-- A map lies in the {lean}`p`-th step of the internal-hom filtration exactly when it sends every
+step $`F^q` of the source filtration into the step $`F^{p+q}` of the target filtration. -/
 theorem mem_internalHom_F_iff (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p : ℤ} (f : W₁ →ₗ[ℂ] W₂) :
     f ∈ (hs₁.internalHom hs₂).F p ↔ ∀ q, ∀ x ∈ hs₁.F q, f x ∈ hs₂.F (p + q) := by
@@ -410,9 +419,9 @@ section Contraction
 
 variable [FiniteDimensional ℂ W₁]
 
-/-- **The tensor presentation of the internal hom.** Over a finite-dimensional source, the
-degree-`p` internal-hom component is the pullback of the degree-`p` component of the tensor
-product `V^* ⊗ W` along Mathlib's contraction equivalence. -/
+/-- *The tensor presentation of the internal hom.* Over a finite-dimensional source, the
+degree-{lean}`p` internal-hom component is the pullback of the degree-{lean}`p` component of the
+tensor product $`V^* \otimes W` along Mathlib's contraction equivalence. -/
 theorem internalHom_piece_eq_comap (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (p : ℤ) :
     (hs₁.internalHom hs₂).piece p =
@@ -449,7 +458,7 @@ theorem internalHom_piece_eq_comap (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     comap_piece]
 
 /-- In the tensor presentation, the internal-hom filtration is the pullback of the tensor-product
-filtration on `V^* ⊗ W`. -/
+filtration on $`V^* \otimes W`. -/
 theorem internalHom_F_eq_comap (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (p : ℤ) :
     (hs₁.internalHom hs₂).F p =
@@ -467,8 +476,8 @@ end Contraction
 
 /-! ### The Weil operator of the internal hom -/
 
-/-- **The Weil operator of the internal hom** is conjugation by the Weil operators: it sends a
-map `f` to `C_W ∘ f ∘ C_V⁻¹`. -/
+/-- *The Weil operator of the internal hom* is conjugation by the Weil operators: it sends a
+map $`f` to $`C_W \circ f \circ C_V^{-1}`. -/
 @[simp]
 theorem weilOperator_internalHom (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) :
@@ -491,7 +500,7 @@ theorem weilOperator_internalHom (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     zpow_add₀ Complex.I_ne_zero, zpow_mul]
   simp
 
-/-- The Weil operators intertwine evaluation: `C(f) (C_V x) = C_W (f x)`. -/
+/-- The Weil operators intertwine evaluation: $`C(f)(C_V(x)) = C_W(f(x))`. -/
 theorem weilOperator_internalHom_apply_weilOperator (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (φ : W₁ →ₗ[ℂ] W₂) (x : W₁) :
     (hs₁.internalHom hs₂).weilOperator φ (hs₁.weilOperator x) = hs₂.weilOperator (φ x) := by
@@ -503,8 +512,8 @@ theorem weilOperator_internalHom_apply_weilOperator (hs₁ : HodgeStructureOn W�
 variable {n : ℤ} {hs₁ : HodgeStructureOn W₁ ω₁ n} {hs₂ : HodgeStructureOn W₂ ω₂ n}
   {g : W₁ →ₗ[ℂ] W₂}
 
-/-- **Morphisms are the real vectors of `F^0` of the internal hom.** A complex-linear map between
-pure Hodge structures of the same weight is a morphism exactly when it lies in `F^0` of the
+/-- *Morphisms are the real vectors of $`F^0` of the internal hom.* A complex-linear map between
+pure Hodge structures of the same weight is a morphism exactly when it lies in $`F^0` of the
 internal hom and is fixed by the internal-hom conjugation. -/
 theorem isMorphism_iff_mem_internalHom_F :
     IsMorphism hs₁ hs₂ g ↔
@@ -516,9 +525,9 @@ theorem isMorphism_iff_mem_internalHom_F :
   · rintro _ ⟨x, hx, rfl⟩
     simpa only [zero_add] using h.1 p x hx
 
-/-- **Morphisms are the real Hodge classes of type `(0,0)` of the internal hom.** A complex-linear
+/-- *Morphisms are the real Hodge classes of type $`(0,0)` of the internal hom.* A complex-linear
 map between pure Hodge structures of the same weight is a morphism exactly when it lies in the
-Hodge component `H^{0,0}` of the internal hom, which has weight `0`, and is fixed by the
+Hodge component $`H^{0,0}` of the internal hom, which has weight $`0`, and is fixed by the
 internal-hom conjugation. -/
 theorem isMorphism_iff_mem_internalHom_piece :
     IsMorphism hs₁ hs₂ g ↔
@@ -527,7 +536,7 @@ theorem isMorphism_iff_mem_internalHom_piece :
   refine and_congr_left fun hg ↦ ?_
   simp only [mem_piece_iff_of_conj_eq _ _ hg, sub_self, and_self]
 
-/-- A morphism of pure Hodge structures of the same weight lies in the Hodge component `H^{0,0}`
+/-- A morphism of pure Hodge structures of the same weight lies in the Hodge component $`H^{0,0}`
 of the internal hom. -/
 theorem IsMorphism.mem_internalHom_piece (h : IsMorphism hs₁ hs₂ g) :
     g ∈ (hs₁.internalHom hs₂).piece 0 :=
@@ -536,9 +545,9 @@ theorem IsMorphism.mem_internalHom_piece (h : IsMorphism hs₁ hs₂ g) :
 variable {W₁' W₂' : Type*} [AddCommGroup W₁'] [Module ℂ W₁'] [AddCommGroup W₂'] [Module ℂ W₂']
 variable {ω₁' : Conjugation W₁'} {ω₂' : Conjugation W₂'} {m : ℤ}
 
-/-- **Functoriality of the internal hom.** Pre-composition by a morphism into the source and
-post-composition by a morphism out of the target, `φ ↦ g ∘ φ ∘ f`, is a morphism between the
-internal homs. -/
+/-- *Functoriality of the internal hom.* Pre-composition by a morphism into the source and
+post-composition by a morphism out of the target, $`\varphi \mapsto g \circ \varphi \circ f`, is a
+morphism between the internal homs. -/
 theorem IsMorphism.internalHomMap {hs₁ : HodgeStructureOn W₁ ω₁ n}
     {hs₂ : HodgeStructureOn W₂ ω₂ m} {hs₁' : HodgeStructureOn W₁' ω₁' n}
     {hs₂' : HodgeStructureOn W₂' ω₂' m} {f : W₁' →ₗ[ℂ] W₁} {g : W₂ →ₗ[ℂ] W₂'}
@@ -564,18 +573,18 @@ variable {ι₁ : V₁ →ₗ[ℤ] W₁} {ι₂ : V₂ →ₗ[ℤ] W₂} {h₁ :
 variable {n : ℤ} {source : HodgeStructure h₁ n} {target : HodgeStructure h₂ n}
 
 /-- The complex action of a morphism of integral pure Hodge structures lies in the Hodge
-component `H^{0,0}` of the internal hom. -/
+component $`H^{0,0}` of the internal hom. -/
 theorem toLinearMap_mem_internalHom_piece (f : Hom source target) :
     f.toLinearMap ∈ (source.internalHom target).piece 0 :=
   f.isMorphism.mem_internalHom_piece
 
-/-- The complex action of a morphism of integral pure Hodge structures lies in `F^0` of the
+/-- The complex action of a morphism of integral pure Hodge structures lies in $`F^0` of the
 internal hom. -/
 theorem toLinearMap_mem_internalHom_F (f : Hom source target) :
     f.toLinearMap ∈ (source.internalHom target).F 0 :=
   (source.internalHom target).piece_le_F 0 f.toLinearMap_mem_internalHom_piece
 
-/-- An integral linear map whose complexification lies in `F^0` of the internal hom is a morphism
+/-- An integral linear map whose complexification lies in $`F^0` of the internal hom is a morphism
 of integral pure Hodge structures. -/
 noncomputable def ofMemInternalHomF (φ : V₁ →ₗ[ℤ] V₂)
     (hφ : integralMapToComplex h₁ ι₂ φ ∈ (source.internalHom target).F 0) :
@@ -585,17 +594,18 @@ noncomputable def ofMemInternalHomF (φ : V₁ →ₗ[ℤ] V₂)
     simpa only [zero_add] using
       (HodgeStructureOn.mem_internalHom_F_iff source target _).mp hφ p x hx
 
-/-- The integral map underlying `TauCeti.Hodge.HodgeStructure.Hom.ofMemInternalHomF` is the given
-one. -/
+/-- The integral map underlying {name}`TauCeti.Hodge.HodgeStructure.Hom.ofMemInternalHomF` is the
+given one. -/
 @[simp]
 theorem ofMemInternalHomF_toIntLinearMap (φ : V₁ →ₗ[ℤ] V₂)
     (hφ : integralMapToComplex h₁ ι₂ φ ∈ (source.internalHom target).F 0) :
     (ofMemInternalHomF φ hφ).toIntLinearMap = φ :=
   (rfl)
 
-/-- **Integral Hodge morphisms are the integral maps in `F^0` of the internal hom.** An integral
-linear map underlies a morphism of integral pure Hodge structures exactly when its
-complexification lies in `F^0` of the internal hom: `Hom_HS(V, W) = Hom_ℤ(V, W) ∩ F^0`. -/
+/-- *Integral Hodge morphisms are the integral maps in $`F^0` of the internal hom.* An integral
+linear map underlies a morphism of integral pure Hodge structures exactly when its complexification
+lies in $`F^0` of the internal hom:
+$`\operatorname{Hom}_{\mathrm{HS}}(V, W) = \operatorname{Hom}_{\mathbb{Z}}(V, W) \cap F^0`. -/
 theorem exists_toIntLinearMap_eq_iff (φ : V₁ →ₗ[ℤ] V₂) :
     (∃ f : Hom source target, f.toIntLinearMap = φ) ↔
       integralMapToComplex h₁ ι₂ φ ∈ (source.internalHom target).F 0 := by
@@ -614,9 +624,10 @@ variable {V₁ V₂ : Type*} [AddCommGroup V₁] [AddCommGroup V₂]
 variable {ι₁ : V₁ →ₗ[ℤ] W₁} {ι₂ : V₂ →ₗ[ℤ] W₂} {h₁ : IsBaseChange ℂ ι₁} {h₂ : IsBaseChange ℂ ι₂}
 variable [Module.Free ℤ V₁] [Module.Finite ℤ V₁] {n₁ n₂ : ℤ}
 
-/-- **The internal hom of two integral pure Hodge structures**, of weight `n₂ - n₁`. It is carried
-by the lattice of integral linear maps `Hom_ℤ(V₁, V₂)`, and its Hodge filtration is that of the
-internal hom of the complex Hodge structures (`HodgeStructure.internalHom_F`). -/
+/-- *The internal hom of two integral pure Hodge structures*, of weight $`n_2 - n_1`. It is carried
+by the lattice of integral linear maps $`\operatorname{Hom}_{\mathbb{Z}}(V_1, V_2)`, and its Hodge
+filtration is that of the internal hom of the complex Hodge structures
+({forward}`HodgeStructure.internalHom_F`). -/
 noncomputable def internalHom (hs₁ : HodgeStructure h₁ n₁) (hs₂ : HodgeStructure h₂ n₂) :
     HodgeStructure (isBaseChange_homLatticeMap h₁ h₂) (n₂ - n₁) :=
   (HodgeStructureOn.internalHom hs₁ hs₂).comap (LinearEquiv.refl ℂ _) fun x ↦ by
@@ -656,8 +667,8 @@ variable {h₁' : IsBaseChange ℂ ι₁'} {h₂' : IsBaseChange ℂ ι₂'}
 variable [Module.Free ℤ V₁'] [Module.Finite ℤ V₁']
 variable {hs₁ hs₂} {hs₁' : HodgeStructure h₁' n₁} {hs₂' : HodgeStructure h₂' n₂}
 
-/-- The morphism `φ ↦ g ∘ φ ∘ f` between integral internal homs induced by a morphism `f` into the
-source and a morphism `g` out of the target. -/
+/-- The morphism $`\varphi \mapsto g \circ \varphi \circ f` between integral internal homs induced
+by a morphism {lean}`f` into the source and a morphism {lean}`g` out of the target. -/
 noncomputable def internalHomMap (f : Hom hs₁' hs₁) (g : Hom hs₂ hs₂') :
     Hom (hs₁.internalHom hs₂) (hs₁'.internalHom hs₂') where
   toIntLinearMap :=
@@ -668,7 +679,7 @@ noncomputable def internalHomMap (f : Hom hs₁' hs₁) (g : Hom hs₂ hs₂') :
     rw [internalHom_F] at hφ
     exact (f.isMorphism.internalHomMap g.isMorphism).map_F_le p ⟨φ, hφ, rfl⟩
 
-/-- The integral map underlying `TauCeti.Hodge.HodgeStructure.Hom.internalHomMap` is pre- and
+/-- The integral map underlying {name}`TauCeti.Hodge.HodgeStructure.Hom.internalHomMap` is pre- and
 post-composition by the integral maps. -/
 @[simp]
 theorem internalHomMap_toIntLinearMap (f : Hom hs₁' hs₁) (g : Hom hs₂ hs₂') :

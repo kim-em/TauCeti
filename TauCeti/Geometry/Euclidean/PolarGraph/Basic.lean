@@ -7,20 +7,28 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations and separation of polar graphs
 
-Positive polar radius and an unrestricted real angle model the universal cover of the
-punctured Euclidean plane. The map `projection` sends a polar point to the plane, and
-`projection_eq_iff` characterizes its fibers by the integral angular translations `deckShift`.
+Positive polar radius and an unrestricted real angle model the universal cover of the punctured
+Euclidean plane. The map {forward (full := TauCeti.PolarGraph.projection)}`projection` sends a polar
+point to the plane, and {forward (full := TauCeti.PolarGraph.projection_eq_iff)}`projection_eq_iff`
+characterizes its fibers by the integral angular translations
+{forward (full := TauCeti.PolarGraph.deckShift)}`deckShift`.
 
-A height function on this cover describes a multi-valued graph over the punctured plane.
-The parametrization `graph` is injective on a domain exactly when its distinct deck sheets
-have nonzero height `separation`, as expressed by `graph_injOn_iff`. The domain on which both
-a point and its translate lie is `overlap`; for angular domains, `overlap_sector` computes
-its bounds. Separation satisfies a cocycle identity, and heights invariant under a full
-turn have zero separation and identify distinct sheets of the polar cover.
+A height function on this cover describes a multi-valued graph over the punctured plane. The
+parametrization {forward (full := TauCeti.PolarGraph.graph)}`graph` is injective on a domain exactly
+when its distinct deck sheets have nonzero height
+{forward (full := TauCeti.PolarGraph.separation)}`separation`, as expressed by
+{forward (full := TauCeti.PolarGraph.graph_injOn_iff)}`graph_injOn_iff`. The domain on which both a
+point and its translate lie is {forward (full := TauCeti.PolarGraph.overlap)}`overlap`; for angular
+domains, {forward (full := TauCeti.PolarGraph.overlap_sector)}`overlap_sector` computes its bounds.
+Separation satisfies a cocycle identity, and heights invariant under a full turn have zero
+separation and identify distinct sheets of the polar cover.
 
 ## References
 
@@ -70,7 +78,7 @@ theorem PolarPoint.ext {p q : PolarPoint} (hr : radius p = radius q)
     (ha : angle p = angle q) : p = q :=
   Subtype.ext (Prod.ext hr ha)
 
-/-- Translation by `2πk` in the angular coordinate. -/
+/-- Translation by $`2\pi k` in the angular coordinate. -/
 def deckShift (k : ℤ) (p : PolarPoint) : PolarPoint :=
   ⟨(radius p, angle p + (k : ℝ) * (2 * Real.pi)), radius_pos p⟩
 
@@ -201,7 +209,7 @@ theorem projection_eq_iff (p q : PolarPoint) :
   · rintro ⟨k, rfl⟩
     exact (projection_deckShift k p).symm
 
-/-- Points of a parameter domain whose `k`-th deck translate also lies in the domain. -/
+/-- Points of a parameter domain whose {lean}`k`-th deck translate also lies in the domain. -/
 def overlap (Ω : Set PolarPoint) (k : ℤ) : Set PolarPoint :=
   {p | p ∈ Ω ∧ deckShift k p ∈ Ω}
 
@@ -224,13 +232,13 @@ def overlap (Ω : Set PolarPoint) (k : ℤ) : Set PolarPoint :=
 theorem overlap_subset (Ω : Set PolarPoint) (k : ℤ) : overlap Ω k ⊆ Ω :=
   fun _ hp ↦ (mem_overlap_iff.mp hp).1
 
-/-- The open polar sector with angular bounds `a < angle p < b`. -/
+/-- The open polar sector with angular bounds $`a < \operatorname{angle}(p) < b`. -/
 def sector (a b : ℝ) : Set PolarPoint := {p | a < angle p ∧ angle p < b}
 
 @[simp, grind =] theorem mem_sector_iff {a b : ℝ} {p : PolarPoint} :
     p ∈ sector a b ↔ a < angle p ∧ angle p < b := Iff.rfl
 
-/-- The points of an angular sector whose `k`-th deck translate stays in the sector. -/
+/-- The points of an angular sector whose {lean}`k`-th deck translate stays in the sector. -/
 @[grind =] theorem overlap_sector (a b : ℝ) (k : ℤ) :
     overlap (sector a b) k =
       sector (max a (a - k * (2 * Real.pi))) (min b (b - k * (2 * Real.pi))) := by
@@ -246,7 +254,8 @@ theorem overlap_sector_of_nonneg {a b : ℝ} {k : ℤ} (hk : 0 ≤ k) :
     mul_nonneg (by exact_mod_cast hk) (by positivity)
   rw [overlap_sector, max_eq_left (by linarith), min_eq_right (by linarith)]
 
-/-- The height change `u (deckShift k p) - u p` from `p` to its `k`-th deck translate. -/
+/-- The height change {lean}`u (deckShift k p) - u p` from {lean}`p` to its {lean}`k`-th deck
+translate. -/
 def separation (u : PolarPoint → ℝ) (k : ℤ) (p : PolarPoint) : ℝ :=
   u (deckShift k p) - u p
 
@@ -261,19 +270,19 @@ theorem separation_def (u : PolarPoint → ℝ) (k : ℤ) (p : PolarPoint) :
     separation (fun _ ↦ c) k p = 0 := by
   simp [separation_def]
 
-/-- The separation cocycle: the second height change is evaluated at `deckShift k p`. -/
+/-- The separation cocycle: the second height change is evaluated at {lean}`deckShift k p`. -/
 @[grind =] theorem separation_add (u : PolarPoint → ℝ) (k l : ℤ) (p : PolarPoint) :
     separation u (k + l) p = separation u k p + separation u l (deckShift k p) := by
   simp [separation_def, deckShift_add]
 
-/-- The separation after `n` positive turns is the sum of the adjacent separations. -/
+/-- The separation after {lean}`n` positive turns is the sum of the adjacent separations. -/
 theorem separation_natCast_eq_sum (u : PolarPoint → ℝ) (n : ℕ) (p : PolarPoint) :
     separation u n p = ∑ j ∈ Finset.range n, separation u 1 (deckShift j p) := by
   induction n with
   | zero => simp
   | succ n ih => rw [Nat.cast_succ, separation_add, ih, Finset.sum_range_succ]
 
-/-- Reversing a deck shift from `deckShift k p` negates its height change from `p`. -/
+/-- Reversing a deck shift from {lean}`deckShift k p` negates its height change from {lean}`p`. -/
 @[simp, grind =] theorem separation_neg_deckShift (u : PolarPoint → ℝ) (k : ℤ)
     (p : PolarPoint) : separation u (-k) (deckShift k p) = -separation u k p := by
   simp [separation_def, sub_eq_add_neg, add_comm]

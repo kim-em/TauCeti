@@ -12,44 +12,48 @@ public import TauCeti.Geometry.Hodge.Tate.Twist
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import TauCeti.Geometry.Hodge.Substructure
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-duality from a polarization
 
-A polarization of a pure Hodge structure of weight `n` identifies its complex vector space with
-its complex dual. The weight of the dual is `-n`, so the comparison is a Hodge morphism only after
-twisting the dual by `-n`; this restores weight `n`. On the lattice the same map need not be an
+A polarization of a pure Hodge structure of weight $`n` identifies its complex vector space with
+its complex dual. The weight of the dual is $`-n`, so the comparison is a Hodge morphism only after
+twisting the dual by $`-n`; this restores weight $`n`. On the lattice the same map need not be an
 equivalence: its cokernel records the discriminant of the integral polarizing form. It is always
 injective, and it is an equivalence exactly when the form is a perfect pairing.
 
 This is the self-duality supplied by the Hodge--Riemann bilinear relations, and it makes duals of
 polarizable structures polarizable. The inverse form on the dual is in general only rational, since
 the inverse of an integral form is integral only when the form is a perfect pairing. Instead, the
-image of the integral self-duality has finite index `c`, so there is a Hodge morphism
-`V^*(-n) → V` inverting self-duality up to the factor `c`. That morphism is injective, so the
-polarizing form of `V` pulls back along it to a polarizing form of `V^*(-n)`, and a Tate twist
-turns this into a polarizing form of `V^*`.
+image of the integral self-duality has finite index $`c`, so there is a Hodge morphism
+$`V^*(-n) \to V` inverting self-duality up to the factor $`c`. That morphism is injective, so the
+polarizing form of $`V` pulls back along it to a polarizing form of $`V^*(-n)`, and a Tate twist
+turns this into a polarizing form of $`V^*`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructure.dualTateTwist`: the same-weight target `V^*(-n)`.
-* `TauCeti.Hodge.Polarization.toDualHom`: the Hodge morphism from a polarized structure to the
-  appropriately twisted dual.
-* `TauCeti.Hodge.Polarization.toDualHom_toLinearMap`: its complex action is the polarizing form.
-* `TauCeti.Hodge.Polarization.toDualHom_toLinearMap_bijective`: the complex self-duality is an
-  isomorphism.
-* `TauCeti.Hodge.Polarization.toDualHom_toIntLinearMap_bijective_iff_isPerfPair`: the integral
-  self-duality is an isomorphism exactly for a perfect integral polarizing form.
-* `TauCeti.Hodge.Polarization.homOfCompToDualHom`: a lattice map that self-duality turns into an
-  integer multiple of the identity is a Hodge morphism `V^*(-n) → V`.
-* `TauCeti.Hodge.Polarization.exists_comp_toDualHom_eq_nsmul_id`: the integral self-duality is
-  invertible up to a nonzero integer.
-* `TauCeti.Hodge.IsPolarizable.dual`: the dual of a polarizable pure Hodge structure is
+* {forward}`TauCeti.Hodge.HodgeStructure.dualTateTwist`: the same-weight target $`V^*(-n)`.
+* {forward}`TauCeti.Hodge.Polarization.toDualHom`: the Hodge morphism from a polarized structure to
+  the appropriately twisted dual.
+* {forward}`TauCeti.Hodge.Polarization.toDualHom_toLinearMap`: its complex action is the polarizing
+  form.
+* {forward}`TauCeti.Hodge.Polarization.toDualHom_toLinearMap_bijective`: the complex self-duality is
+  an isomorphism.
+* {forward}`TauCeti.Hodge.Polarization.toDualHom_toIntLinearMap_bijective_iff_isPerfPair`: the
+  integral self-duality is an isomorphism exactly for a perfect integral polarizing form.
+* {forward}`TauCeti.Hodge.Polarization.homOfCompToDualHom`: a lattice map that self-duality turns
+  into an integer multiple of the identity is a Hodge morphism $`V^*(-n) \to V`.
+* {forward}`TauCeti.Hodge.Polarization.exists_comp_toDualHom_eq_nsmul_id`: the integral self-duality
+  is invertible up to a nonzero integer.
+* {forward}`TauCeti.Hodge.IsPolarizable.dual`: the dual of a polarizable pure Hodge structure is
   polarizable.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.1; Peters--Steenbrink, *Mixed Hodge Structures*, §2.1.
+Deligne, _Théorie de Hodge II_, §2.1; Peters--Steenbrink, _Mixed Hodge Structures_, §2.1.
 -/
 
 public section
@@ -90,7 +94,7 @@ theorem dualTateTwist_conjF (hs : HodgeStructure hℂ n) (p : ℤ) :
     hs.dualTateTwist.conjF p = hs.dual.conjF (p - n) := by
   rw [HodgeStructureOn.conjF_def, HodgeStructureOn.conjF_def, dualTateTwist_F]
 
-/-- The `p`-th Hodge component of `V^*(-n)` is the `(p-n)`-th component of `V^*`. -/
+/-- The {lean}`p`-th Hodge component of $`V^*(-n)` is the $`(p-n)`-th component of $`V^*`. -/
 @[simp]
 theorem dualTateTwist_piece (hs : HodgeStructure hℂ n) (p : ℤ) :
     hs.dualTateTwist.piece p = hs.dual.piece (p - n) := by
@@ -99,7 +103,7 @@ theorem dualTateTwist_piece (hs : HodgeStructure hℂ n) (p : ℤ) :
   congr 2
   ring
 
-/-- The Hodge numbers of `V^*(-n)` are the translated Hodge numbers of `V^*`. -/
+/-- The Hodge numbers of $`V^*(-n)` are the translated Hodge numbers of $`V^*`. -/
 @[simp]
 theorem dualTateTwist_hodgeNumber (hs : HodgeStructure hℂ n) (p : ℤ) :
     hs.dualTateTwist.hodgeNumber p = hs.dual.hodgeNumber (p - n) := by
@@ -110,10 +114,10 @@ end HodgeStructure
 
 namespace Polarization
 
-/-- A polarization gives an integral Hodge morphism to the `(-n)`-th Tate twist of the dual.
+/-- A polarization gives an integral Hodge morphism to the $`(-n)`-th Tate twist of the dual.
 
-The twist is forced by weights: the dual has weight `-n`, and twisting it by `-n` changes its
-weight to `-n - 2(-n) = n`. -/
+The twist is forced by weights: the dual has weight $`-n`, and twisting it by $`-n` changes its
+weight to $`-n - 2(-n) = n`. -/
 noncomputable def toDualHom (P : Polarization hℂ hs) :
     HodgeStructure.Hom hs hs.dualTateTwist where
   toIntLinearMap := P.Qint
@@ -170,8 +174,8 @@ theorem toDualHom_toIntLinearMap_bijective_iff_isPerfPair (P : Polarization hℂ
   · intro h
     exact h.bijective_left
 
-/-- A lattice map `g : V^* → V` that self-duality turns into multiplication by an integer `k`,
-as a **Hodge morphism `V^*(-n) → V`**. -/
+/-- A lattice map $`g : V^* \to V` that self-duality turns into multiplication by an integer
+{lean}`k`, as a *Hodge morphism $`V^*(-n) \to V`*. -/
 noncomputable def homOfCompToDualHom (P : Polarization hℂ hs) (g : Module.Dual ℤ V →ₗ[ℤ] V)
     (k : ℤ) (hg : P.toDualHom.toIntLinearMap ∘ₗ g = k • LinearMap.id) :
     HodgeStructure.Hom hs.dualTateTwist hs where
@@ -193,7 +197,7 @@ noncomputable def homOfCompToDualHom (P : Polarization hℂ hs) (g : Module.Dual
       simpa using congr($hcomplex y)
     exact hgy ▸ hx
 
-/-- The lattice map underlying `homOfCompToDualHom` is the given map. -/
+/-- The lattice map underlying {name}`homOfCompToDualHom` is the given map. -/
 @[simp]
 theorem homOfCompToDualHom_toIntLinearMap (P : Polarization hℂ hs)
     (g : Module.Dual ℤ V →ₗ[ℤ] V) (k : ℤ)
@@ -201,10 +205,10 @@ theorem homOfCompToDualHom_toIntLinearMap (P : Polarization hℂ hs)
     (P.homOfCompToDualHom g k hg).toIntLinearMap = g :=
   (rfl)
 
-/-- **Self-duality is invertible up to a nonzero integer.** For a polarization of `V`, there is a
-Hodge morphism `g : V^*(-n) → V` such that composing it with self-duality, in either order, is
-multiplication by a nonzero natural number `c`. Over `ℚ`, `c⁻¹ • g` is the inverse of
-self-duality. -/
+/-- *Self-duality is invertible up to a nonzero integer.* For a polarization of {lean}`V`, there is
+a Hodge morphism $`g : V^*(-n) \to V` such that composing it with self-duality, in either order, is
+multiplication by a nonzero natural number $`c`. Over $`\mathbb{Q}`, $`c^{-1} \cdot g` is the
+inverse of self-duality. -/
 theorem exists_comp_toDualHom_eq_nsmul_id (P : Polarization hℂ hs) :
     ∃ c : ℕ, c ≠ 0 ∧ ∃ g : HodgeStructure.Hom hs.dualTateTwist hs,
       P.toDualHom.comp g = c • HodgeStructure.Hom.id _ ∧
@@ -220,9 +224,9 @@ theorem exists_comp_toDualHom_eq_nsmul_id (P : Polarization hℂ hs) :
 
 end Polarization
 
-/-- The same-weight twist `V^*(-n)` of the dual of a polarizable pure Hodge structure is
-polarizable: a polarizing form of `V` pulls back along an inverse of self-duality up to a nonzero
-integer. -/
+/-- The same-weight twist $`V^*(-n)` of the dual of a polarizable pure Hodge structure is
+polarizable: a polarizing form of {lean}`V` pulls back along an inverse of self-duality up to a
+nonzero integer. -/
 theorem IsPolarizable.dualTateTwist (h : IsPolarizable hℂ hs) :
     IsPolarizable (isBaseChange_dualLatticeMap hℂ) hs.dualTateTwist := by
   obtain ⟨P⟩ := isPolarizable_iff_nonempty.mp h
@@ -232,7 +236,7 @@ theorem IsPolarizable.dualTateTwist (h : IsPolarizable hℂ hs) :
     simpa using congr(HodgeStructure.Hom.toIntLinearMap $hfg z)
   simp only [← hcomp, hyy']
 
-/-- **The dual of a polarizable pure Hodge structure is polarizable.** -/
+/-- *The dual of a polarizable pure Hodge structure is polarizable.* -/
 theorem IsPolarizable.dual (h : IsPolarizable hℂ hs) :
     IsPolarizable (isBaseChange_dualLatticeMap hℂ) hs.dual := by
   obtain ⟨P⟩ := isPolarizable_iff_nonempty.mp h.dualTateTwist

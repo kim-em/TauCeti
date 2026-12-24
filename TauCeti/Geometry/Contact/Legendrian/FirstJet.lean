@@ -18,61 +18,68 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.TangentCoordinates
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendrian neighbourhoods modelled on the first jets of a line bundle
 
-Let `D` be a contact structure on a manifold `M` of dimension `2 n + 1`, given by its hyperplanes
-alone, and let `ι : Λ → M` be a Legendrian embedding of an `n`-manifold. The contact line
-`TM ⧸ D` restricted to `Λ` may be a nontrivial line bundle, in which case no contact form is
-defined near `ι(Λ)` and the one-jet space `T^* Λ × ℝ` with its form `dz - λ` is not a model of a
-neighbourhood. This file proves that the first-jet bundle `J¹V` of a line bundle `V` isomorphic to
-that contact line is one, with its Cartan contact structure
-(`TauCeti.FirstJetBundle.cartanDistribution`): a neighbourhood of `ι(Λ)` is contactomorphic to a
-neighbourhood of the zero section of `J¹V`, each point `ι q` corresponding to the zero jet over
-`q` (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`).
-Neither compactness of `Λ` nor closedness of `ι(Λ)` is assumed. The identification of `V` with
-the contact line is a linear map `λ q : T_(ι q) M → V q` with kernel `D (ι q)`, continuous in the
-preferred local frames of `V`.
+Let $`D` be a contact structure on a manifold $`M` of dimension $`2n + 1`, given by its hyperplanes
+alone, and let $`\iota : \Lambda \to M` be a Legendrian embedding of an $`n`-manifold. The contact
+line $`TM / D` restricted to $`\Lambda` may be a nontrivial line bundle, in which case no contact
+form is defined near $`\iota(\Lambda)` and the one-jet space $`T^* \Lambda \times \mathbb{R}` with
+its form $`dz - \lambda` is not a model of a neighbourhood. This file proves that the first-jet
+bundle $`J^1V` of a line bundle $`V` isomorphic to that contact line is one, with its Cartan contact
+structure ({name}`TauCeti.FirstJetBundle.cartanDistribution`): a neighbourhood of $`\iota(\Lambda)`
+is contactomorphic to a neighbourhood of the zero section of $`J^1V`, each point $`\iota q`
+corresponding to the zero jet over $`q`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`).
+Neither compactness of $`\Lambda` nor closedness of $`\iota(\Lambda)` is assumed. The identification
+of $`V` with the contact line is a linear map $`\lambda(q) : T_{\iota(q)} M \to V(q)` with kernel
+$`D(\iota(q))`, continuous in the preferred local frames of $`V`.
 
 By the neighbourhood theorem with prescribed first-order data for contact structures
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`), it suffices to find,
-smoothly along the zero section, linear isomorphisms `A q` from the tangent space of `J¹V` at the
-zero jet over `q` to `T_(ι q) M` which extend `dι_q`, pull `D` back to the Cartan distribution and
-carry its Levi form to that of `D`. Call `A q` a *first-order model* with factor `c > 0` when it
-moreover carries the Cartan form to `c` times `λ q`. Write a tangent vector of the Cartan
-distribution at the zero jet as `(a, B)`, for a tangent vector `a` of the zero section and the
-vertical vector of a homomorphism `B : T_q Λ → V q`; its Levi form is the tautological pairing
-`B' a - B a'` (`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`).
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`), it suffices to
+find, smoothly along the zero section, linear isomorphisms $`A(q)` from the tangent space of $`J^1V`
+at the zero jet over $`q` to $`T_{\iota q} M` which extend $`d\iota_q`, pull $`D` back to the Cartan
+distribution and carry its Levi form to that of $`D`. Call $`A(q)` a _first-order model_ with factor
+$`c > 0` when it moreover carries the Cartan form to $`c` times $`\lambda(q)`. Write a tangent
+vector of the Cartan distribution at the zero jet as $`(a, B)`, for a tangent vector $`a` of the
+zero section and the vertical vector of a homomorphism $`B : T_q \Lambda \to V q`; its Levi form is
+the tautological pairing $`B'(a) - B(a')`
+({name}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`).
 
-* **Convexity.** First-order models at a point form a convex set. For two of them, `A₁` and `A₂`
-  with factors `c₁` and `c₂`, the map `c₂ A₁ - c₁ A₂` sends each vertical vector `B` to a vector
-  Levi orthogonal to the tangent image of `ι`, hence into that image, which is maximal isotropic
-  (`TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`). Writing it
-  as `dι (e B)`, the isotropy of the vertical images under `A₁` makes `B ↦ e B` symmetric, and then
-  the symmetrized cross terms of the Levi pairings of `A₁` and `A₂` are `(c₁ + c₂)` times the
-  tautological pairing.
-* **Local models.** Over the domain `W` of a first-jet chart, `V` is trivial. The Legendrian
+* *Convexity.* First-order models at a point form a convex set. For two of them, $`A_1` and $`A_2`
+  with factors $`c_1` and $`c_2`, the map $`c_2 A_1 - c_1 A_2` sends each vertical vector $`B` to a
+  vector Levi orthogonal to the tangent image of $`\iota`, hence into that image, which is maximal
+  isotropic
+  ({name}`TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`). Writing
+  it as $`d\iota(e(B))`, the isotropy of the vertical images under $`A_1` makes $`B \mapsto e B`
+  symmetric, and then the symmetrized cross terms of the Levi pairings of $`A_1` and $`A_2` are
+  $`(c_1 + c_2)` times the tautological pairing.
+* *Local models.* Over the domain $`W` of a first-jet chart, $`V` is trivial. The Legendrian
   neighbourhood theorem with trivial contact line
-  (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`), applied
-  once to `ι` over `W` and once to the zero section of `J¹V` over `W`, gives charts `φ₂` and `φ₁`
-  from the one-jet space of `W`. The differential of `φ₂ ∘ φ₁⁻¹` along the zero section is a smooth
-  family of first-order models over `W`.
-* **Gluing.** A smooth partition of unity subordinate to these domains glues the local families,
-  by convexity, to a smooth family of first-order models along all of `Λ`.
+  ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`),
+  applied once to $`\iota` over $`W` and once to the zero section of $`J^1V` over $`W`, gives charts
+  $`\varphi_2` and $`\varphi_1` from the one-jet space of $`W`. The differential of
+  $`\varphi_2 \circ \varphi_1^{-1}` along the zero section is a smooth family of first-order models
+  over $`W`.
+* *Gluing.* A smooth partition of unity subordinate to these domains glues the local families,
+  by convexity, to a smooth family of first-order models along all of $`\Lambda`.
 
-The contactomorphism produced is not claimed to induce the given identification `λ` of contact
-lines along `Λ`.
+The contactomorphism produced is not claimed to induce the given identification $`\lambda` of
+contact lines along $`\Lambda`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`: the
-  Legendrian neighbourhood theorem for contact structures, with the first-jet bundle of the
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`:
+  the Legendrian neighbourhood theorem for contact structures, with the first-jet bundle of the
   contact line as model.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (neighbourhood theorems for Legendrian submanifolds).
 -/
 
@@ -102,17 +109,19 @@ variable {F G M : Type*}
 
 /-! ### First-order models along the zero section -/
 
-/-- The Levi form of `D` at `ι q`, read in `V q` through `λ q`, whose kernel is `D (ι q)`. -/
+/-- The Levi form of {lean}`D` at {lean}`ι q`, read in {lean}`V q` through $`\lambda(q)`, whose
+kernel is {lean}`D (ι q)`. -/
 private def leviPairing (ι : Λ → M) (lam : Π q, TangentSpace J (ι q) →L[ℝ] V q)
     (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q)) (q : Λ) :
     D (ι q) →ₗ[ℝ] D (ι q) →ₗ[ℝ] V q :=
   (distributionLeviForm D (ι q)).compr₂ ((D (ι q)).liftQ (lam q).toLinearMap (hlam q).ge)
 
-/-- A **first-order model** at `q` with factor `c > 0`: a linear map `A` from the tangent space of
-`J¹V` at the zero jet over `q` to the tangent space of `M` at `ι q` which extends `dι_q` along the
-zero section, carries the Cartan form to `c` times `λ q`, and carries the Levi form of the Cartan
-distribution, the tautological pairing `(a, B), (a', B') ↦ B' a - B a'`, to `c` times the Levi form
-of `D` read through `λ q`. -/
+/-- A *first-order model* at {lean}`q` with factor $`c > 0`: a linear map {lean}`A` from the tangent
+space of $`J^1V` at the zero jet over {lean}`q` to the tangent space of {lean}`M` at {lean}`ι q`
+which extends $`d\iota_q` along the zero section, carries the Cartan form to {lean}`c` times
+$`\lambda(q)`, and carries the Levi form of the Cartan distribution, the tautological pairing
+$`(a, B), (a', B') \mapsto B' a - B a'`, to {lean}`c` times the Levi form of {lean}`D` read through
+$`\lambda(q)`. -/
 private structure IsModel (ι : Λ → M) (lam : Π q, TangentSpace J (ι q) →L[ℝ] V q)
     (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q)) (q : Λ)
     (A : TangentSpace (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)))
@@ -140,13 +149,13 @@ omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [TopologicalSpace Λ] [IsMan
   [TopologicalSpace (TotalSpace ℝ V)] [∀ q, IsTopologicalAddGroup (V q)]
   [∀ q, ContinuousSMul ℝ (V q)] [FiberBundle ℝ V] [VectorBundle ℝ ℝ V]
   [ContMDiffVectorBundle ∞ ℝ V I] in
-/-- The map induced by `λ q` on the quotient by its kernel `D (ι q)` is injective. -/
+/-- The map induced by $`\lambda(q)` on the quotient by its kernel {lean}`D (ι q)` is injective. -/
 private theorem liftQ_lam_injective (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q))
     (q : Λ) : Injective ((D (ι q)).liftQ (lam q).toLinearMap (hlam q).ge) :=
   LinearMap.ker_eq_bot.1 (Submodule.ker_liftQ_eq_bot _ _ (hlam q).ge (hlam q).le)
 
-/-- A first-order model sends the vectors `(a, B)` of the Cartan distribution at the zero jet
-into `D`. -/
+/-- A first-order model sends the vectors $`(a, B)` of the Cartan distribution at the zero jet
+into {lean}`D`. -/
 private theorem IsModel.mem (hA : IsModel ι lam hlam q A c) (a : TangentSpace I q)
     (B : TangentSpace I q →L[ℝ] V q) :
     A ((Bundle.zeroSectionTangentEquiv (I := I) q).symm (a, ofDeriv I ℝ q B)) ∈ D (ι q) := by
@@ -156,19 +165,19 @@ private theorem IsModel.mem (hA : IsModel ι lam hlam q A c) (a : TangentSpace I
   -- The zero of the fibre of `V` over the zero jet is the zero of `V q`.
   rfl
 
-/-- The differential of a horizontal map, as a map into `D`. -/
+/-- The differential of a horizontal map, as a map into {lean}`D`. -/
 private def horizontalVec (hι : IsHorizontalMap I D ι) (q : Λ) :
     TangentSpace I q →ₗ[ℝ] D (ι q) :=
   (mfderiv I J ι q).toLinearMap.codRestrict _ (hι.mfderiv_mem q)
 
 /-- The image under a first-order model of the vertical vector of the Cartan distribution given
-by `B`, as a vector of `D`. -/
+by {lean}`B`, as a vector of {lean}`D`. -/
 private def IsModel.vert (hA : IsModel ι lam hlam q A c)
     (B : TangentSpace I q →L[ℝ] V q) : D (ι q) :=
   ⟨_, hA.mem 0 B⟩
 
-/-- The image under a first-order model of `(a, B)`, as a vector of `D`, splits into the images
-of `a` and of the vertical vector of `B`. -/
+/-- The image under a first-order model of $`(a, B)`, as a vector of {lean}`D`, splits into the
+images of {lean}`a` and of the vertical vector of {lean}`B`. -/
 private theorem IsModel.split (hι : IsHorizontalMap I D ι)
     (hA : IsModel ι lam hlam q A c) (a : TangentSpace I q) (B : TangentSpace I q →L[ℝ] V q) :
     (⟨_, hA.mem a B⟩ : D (ι q)) = horizontalVec hι q a + hA.vert B := by
@@ -177,11 +186,11 @@ private theorem IsModel.split (hι : IsHorizontalMap I D ι)
     ContinuousLinearMap.coe_coe, IsModel.vert,
     Bundle.zeroSectionTangentEquiv_symm_eq q a (ofDeriv I ℝ q B), map_add, hA.zero]
 
-/-- The vertical vector of `B = 0` has image zero. -/
+/-- The vertical vector of $`B = 0` has image zero. -/
 private theorem IsModel.vert_zero (hA : IsModel ι lam hlam q A c) : hA.vert 0 = 0 :=
   Subtype.ext <| by simp only [IsModel.vert, map_zero, Prod.mk_zero_zero, ZeroMemClass.coe_zero]
 
-/-- The Levi pairing of the images of `(a, B)` and `(a', B')` under one first-order model. -/
+/-- The Levi pairing of the images of $`(a, B)` and $`(a', B')` under one first-order model. -/
 private theorem IsModel.leviPairing_add (hι : IsHorizontalMap I D ι)
     (hA : IsModel ι lam hlam q A c) (a a' : TangentSpace I q) (B B' : TangentSpace I q →L[ℝ] V q) :
     leviPairing ι lam hlam q (horizontalVec hι q a + hA.vert B)
@@ -211,8 +220,8 @@ private theorem leviPairing_horizontalVec [Nonempty M] (hι : IsLegendrianImmers
       hD.finrank_sub_one_add_one le_rfl ((hι.isImmersion.contMDiff q).of_le (by simp)) e e'
   rw [leviPairing, LinearMap.compr₂_apply, h, map_zero]
 
-/-- A first-order model with factor `c` pairs `dι e` with the image of the vertical vector of `B`
-to `c • B e`. -/
+/-- A first-order model with factor {lean}`c` pairs $`d\iota(e)` with the image of the vertical
+vector of {lean}`B` to {lean}`c • B e`. -/
 private theorem IsModel.leviPairing_horizontalVec_vert (hι : IsHorizontalMap I D ι)
     (hA : IsModel ι lam hlam q A c) (e : TangentSpace I q) (B : TangentSpace I q →L[ℝ] V q) :
     leviPairing ι lam hlam q (horizontalVec hι q e) (hA.vert B) = c • B e := by
@@ -224,10 +233,10 @@ private theorem IsModel.leviPairing_vert (hι : IsHorizontalMap I D ι)
     leviPairing ι lam hlam q (hA.vert B) (hA.vert B') = 0 := by
   simpa using hA.leviPairing_add hι 0 0 B B'
 
-/-- **Two first-order models differ on vertical vectors by tangent vectors of `ι`.** For
-first-order models `A₁` and `A₂` with factors `c₁` and `c₂`, `c₂ A₁ - c₁ A₂` sends each vertical
-vector of the Cartan distribution to a vector which is Levi orthogonal to the tangent image of `ι`,
-so into that image, since it is maximal isotropic. -/
+/-- *Two first-order models differ on vertical vectors by tangent vectors of {lean}`ι`.* For
+first-order models {lean}`A₁` and {lean}`A₂` with factors {lean}`c₁` and {lean}`c₂`,
+$`c_2 A_1 - c_1 A_2` sends each vertical vector of the Cartan distribution to a vector which is Levi
+orthogonal to the tangent image of {lean}`ι`, so into that image, since it is maximal isotropic. -/
 private theorem IsModel.exists_smul_vert_eq (hι : IsLegendrianImmersion I D ι)
     (h₁ : IsModel ι lam hlam q A₁ c₁) (h₂ : IsModel ι lam hlam q A₂ c₂)
     (B : TangentSpace I q →L[ℝ] V q) :
@@ -248,9 +257,10 @@ private theorem IsModel.exists_smul_vert_eq (hι : IsLegendrianImmersion I D ι)
   refine ⟨e, ?_⟩
   rw [show horizontalVec hι.isHorizontalMap q e = x from Subtype.ext he, add_sub_cancel]
 
-/-- **Symmetrized cross terms of two first-order models.** For first-order models `A₁` and `A₂`
-with factors `c₁` and `c₂`, the Levi pairings of `A₁ u` with `A₂ v` and of `A₂ u` with `A₁ v`
-add up to `c₁ + c₂` times the tautological pairing of `u = (a, B)` and `v = (a', B')`. -/
+/-- *Symmetrized cross terms of two first-order models.* For first-order models {lean}`A₁` and
+{lean}`A₂` with factors {lean}`c₁` and {lean}`c₂`, the Levi pairings of $`A_1 u` with $`A_2 v` and
+of $`A_2 u` with $`A_1 v` add up to $`c_1 + c_2` times the tautological pairing of $`u = (a, B)` and
+$`v = (a', B')`. -/
 private theorem IsModel.cross [Nonempty M] (hι : IsLegendrianImmersion I D ι)
     (h₁ : IsModel ι lam hlam q A₁ c₁) (h₂ : IsModel ι lam hlam q A₂ c₂) (a a' : TangentSpace I q)
     (B B' : TangentSpace I q →L[ℝ] V q) :
@@ -293,8 +303,8 @@ private theorem IsModel.cross [Nonempty M] (hι : IsLegendrianImmersion I D ι)
     leviPairing_swap (h₂.vert B) (horizontalVec hh q a'), hdy₁, hdy₂]
   linear_combination (norm := module) hT
 
-/-- **First-order models form a convex set.** A convex combination of first-order models at `q`
-is a first-order model at `q`, with the corresponding convex combination of the factors. -/
+/-- *First-order models form a convex set.* A convex combination of first-order models at {lean}`q`
+is a first-order model at {lean}`q`, with the corresponding convex combination of the factors. -/
 private theorem isModel_sum [Nonempty M] (hι : IsLegendrianImmersion I D ι) {κ : Type*}
     [Fintype κ] {ρ : κ → ℝ} (hρ : ∀ k, 0 ≤ ρ k) (hρ1 : ∑ k, ρ k = 1)
     {A : κ → TangentSpace (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)))
@@ -328,8 +338,9 @@ private theorem isModel_sum [Nonempty M] (hι : IsLegendrianImmersion I D ι) {�
 
 omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [∀ q, IsTopologicalAddGroup (V q)]
   [∀ q, ContinuousSMul ℝ (V q)] in
-/-- A linear map `A` carrying the Cartan form to `c` times `λ q`, with `c ≠ 0`, pulls `D` back to
-the Cartan distribution at the zero jet, since both are the kernels of these forms. -/
+/-- A linear map {lean}`A` carrying the Cartan form to {lean}`c` times $`\lambda(q)`, with
+$`c \ne 0`, pulls {lean}`D` back to the Cartan distribution at the zero jet, since both are the
+kernels of these forms. -/
 private theorem cartanDistribution_eq_comap
     (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q)) (hc : c ≠ 0)
     (hline : ∀ w, lam q (A w) = c • cartanForm I ℝ V
@@ -345,8 +356,9 @@ private theorem cartanDistribution_eq_comap
 
 omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [∀ q, IsTopologicalAddGroup (V q)]
   [∀ q, ContinuousSMul ℝ (V q)] in
-/-- Through `λ q` and the Cartan form, the map of contact lines induced by a linear map `A`
-carrying the Cartan form to `c` times `λ q` is multiplication by `c`. -/
+/-- Through $`\lambda(q)` and the Cartan form, the map of contact lines induced by a linear map
+{lean}`A` carrying the Cartan form to {lean}`c` times $`\lambda(q)` is multiplication by {lean}`c`.
+-/
 private theorem liftQ_mapQ (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q))
     (hline : ∀ w, lam q (A w) = c • cartanForm I ℝ V
       (zeroSection (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V) q) w)
@@ -372,10 +384,10 @@ private theorem liftQ_mapQ (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D 
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
-/-- **First-order models from first-order data.** A linear map `A` extending `dι_q` along the zero
-section, with `A⁻¹ D = ξ` for the Cartan distribution `ξ` at the zero jet, carrying the Levi form
-of `ξ` to that of `D` through the induced map of contact lines, and carrying the Cartan form to `c`
-times `λ q` with `c > 0`, is a first-order model. -/
+/-- *First-order models from first-order data.* A linear map {lean}`A` extending $`d\iota_q` along
+the zero section, with $`A^{-1} D = \xi` for the Cartan distribution $`\xi` at the zero jet,
+carrying the Levi form of $`\xi` to that of {lean}`D` through the induced map of contact lines, and
+carrying the Cartan form to {lean}`c` times $`\lambda(q)` with $`c > 0`, is a first-order model. -/
 private theorem isModel_of_map (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q))
     (hc : 0 < c)
     (hAi : A.comp (mfderiv I (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)))
@@ -403,9 +415,9 @@ private theorem isModel_of_map (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap 
     exact hL
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A first-order model is injective: a vector `(a, B)` in its kernel has `B = 0`, since `A`
-pairs `dι e` with the image of the vertical vector of `B` to `c • B e`, and then `a = 0`, since `ι`
-is an immersion. -/
+/-- A first-order model is injective: a vector $`(a, B)` in its kernel has $`B = 0`, since {lean}`A`
+pairs $`d\iota(e)` with the image of the vertical vector of $`B` to $`c \cdot B e`, and then
+$`a = 0`, since {lean}`ι` is an immersion. -/
 private theorem IsModel.injective [Nonempty M] (hι : IsLegendrianImmersion I D ι)
     (hA : IsModel ι lam hlam q A c) : Injective A := by
   have hh := hι.isHorizontalMap
@@ -432,9 +444,9 @@ private theorem IsModel.injective [Nonempty M] (hι : IsLegendrianImmersion I D 
     (ha.trans (map_zero _).symm)
   simp
 
-/-- **First-order data from first-order models.** A first-order model satisfies the hypotheses of
-the neighbourhood theorem with prescribed first-order data: it extends `dι_q`, pulls `D` back to
-the Cartan distribution, carries the Levi forms into each other, and is invertible. -/
+/-- *First-order data from first-order models.* A first-order model satisfies the hypotheses of the
+neighbourhood theorem with prescribed first-order data: it extends $`d\iota_q`, pulls {lean}`D` back
+to the Cartan distribution, carries the Levi forms into each other, and is invertible. -/
 private theorem IsModel.map [Nonempty M] (hι : IsLegendrianImmersion I D ι)
     (hA : IsModel ι lam hlam q A c) :
     A.comp (mfderiv I (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)))
@@ -481,35 +493,35 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
 variable [J.Boundaryless]
 
-/-- The zero section of `J¹V` over an open subset `W` of `Λ`. -/
+/-- The zero section of $`J^1V` over an open subset {lean}`W` of {lean}`Λ`. -/
 private abbrev zeroSectionOpens (W : TopologicalSpace.Opens Λ) :
     SmoothEmbedding I (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) ∞ W
       (TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V)) :=
   (zeroSectionSmoothEmbedding (FirstJetBundle I ℝ V) (by simp)).restrictOpens W
 
 omit [∀ q, IsTopologicalAddGroup (V q)] [∀ q, ContinuousSMul ℝ (V q)] in
-/-- The zero section of `J¹V` over `W` is the zero section restricted to `W`. -/
+/-- The zero section of $`J^1V` over {lean}`W` is the zero section restricted to {lean}`W`. -/
 private theorem coe_zeroSectionOpens (W : TopologicalSpace.Opens Λ) :
     ⇑(zeroSectionOpens (V := V) W) =
       zeroSection (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V) ∘ Subtype.val := by
   rw [coe_restrictOpens, coe_zeroSectionSmoothEmbedding]
 
 omit [∀ q, IsTopologicalAddGroup (V q)] [∀ q, ContinuousSMul ℝ (V q)] in
-/-- The zero section of `J¹V` over `W` sends `p` to the zero jet over `p`. -/
+/-- The zero section of $`J^1V` over {lean}`W` sends {lean}`p` to the zero jet over {lean}`p`. -/
 private theorem zeroSectionOpens_apply (W : TopologicalSpace.Opens Λ) (p : W) :
     zeroSectionOpens (V := V) W p = zeroSection (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V) p := by
   rw [coe_zeroSectionOpens, Function.comp_apply]
 
-/-- The zero of the one-jet space `T^* W × ℝ` over `p`. -/
+/-- The zero of the one-jet space $`T^* W \times \mathbb{R}` over {lean}`p`. -/
 private abbrev oneJetZero {W : TopologicalSpace.Opens Λ} (p : W) : CotangentBundle I W × ℝ :=
   (zeroSection (E →L[ℝ] ℝ) (fun x : W ↦ TangentSpace I x →L[ℝ] ℝ) p, 0)
 
 omit [∀ q, IsTopologicalAddGroup (V q)] [∀ q, ContinuousSMul ℝ (V q)]
   [ContMDiffVectorBundle ∞ ℝ V I] in
-/-- **The Legendrian chart of `ι` over a trivializing open set.** Over an open set `W` on which the
-trivialization of `V` at `q₀` is defined, `λ` read in that trivialization trivializes the contact
-line along `ι`, so the Legendrian neighbourhood theorem with trivial contact line gives a chart
-from the one-jet space of `W`. -/
+/-- *The Legendrian chart of {lean}`ι` over a trivializing open set.* Over an open set {lean}`W` on
+which the trivialization of {lean}`V` at {lean}`q₀` is defined, $`\lambda` read in that
+trivialization trivializes the contact line along {lean}`ι`, so the Legendrian neighbourhood theorem
+with trivial contact line gives a chart from the one-jet space of {lean}`W`. -/
 private theorem exists_chart_restrictOpens [T2Space M] [SecondCountableTopology M]
     (hD : IsContactDistribution J ∞ D) (ι : SmoothEmbedding I J ∞ Λ M)
     (hι : IsLegendrianImmersion I D ι) {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
@@ -560,10 +572,11 @@ private theorem exists_chart_restrictOpens [T2Space M] [SecondCountableTopology 
   exact ⟨φ, hs, fun p ↦ (hv p).trans (ι.restrictOpens_apply W p), hk, hc⟩
 
 omit [∀ q, IsTopologicalAddGroup (V q)] [∀ q, ContinuousSMul ℝ (V q)] in
-/-- **The Legendrian chart of the zero section of `J¹V` over a first-jet chart domain.** Over an
-open set `W` inside the first-jet chart domain at `q₀`, the differential of the value coordinate
-trivializes the contact line of `J¹V` along the zero section, so the Legendrian neighbourhood
-theorem with trivial contact line gives a chart from the one-jet space of `W`. -/
+/-- *The Legendrian chart of the zero section of $`J^1V` over a first-jet chart domain.* Over an
+open set {lean}`W` inside the first-jet chart domain at {lean}`q₀`, the differential of the value
+coordinate trivializes the contact line of $`J^1V` along the zero section, so the Legendrian
+neighbourhood theorem with trivial contact line gives a chart from the one-jet space of {lean}`W`.
+-/
 private theorem exists_chart_zeroSectionOpens [T2Space Λ] [SecondCountableTopology Λ] {q₀ : Λ}
     (W : TopologicalSpace.Opens Λ) [Nonempty W] (hW : (W : Set Λ) ⊆ baseSet (H := H) ℝ V q₀) :
     ∃ φ : PartialDiffeomorph ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ)))
@@ -629,10 +642,11 @@ private theorem exists_chart_zeroSectionOpens [T2Space Λ] [SecondCountableTopol
   exact (hc p).imp fun c h ↦ ⟨h.1, fun w ↦ (hσθ p _).symm.trans (h.2 w)⟩
 
 omit [J.Boundaryless] in
-/-- **First-order models from partial contactomorphisms.** If a partial diffeomorphism `Φ` from
-`J¹V` to `M` carries the Cartan distribution onto `D` on its source, sends the zero jet over `q` to
-`ι q`, extends `dι_q` along the zero section there, and carries the Cartan form at the zero jet to
-`c > 0` times `λ q`, then its differential at the zero jet over `q` is a first-order model. -/
+/-- *First-order models from partial contactomorphisms.* If a partial diffeomorphism {lean}`Φ` from
+$`J^1V` to {lean}`M` carries the Cartan distribution onto {lean}`D` on its source, sends the zero
+jet over {lean}`q` to {lean}`ι q`, extends $`d\iota_q` along the zero section there, and carries the
+Cartan form at the zero jet to $`c > 0` times $`\lambda(q)`, then its differential at the zero jet
+over {lean}`q` is a first-order model. -/
 private theorem isModel_mfderiv (hD : IsContactDistribution J ∞ D) {ι : Λ → M}
     {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
     (hlam : ∀ q, LinearMap.ker (lam q).toLinearMap = D (ι q))
@@ -686,10 +700,10 @@ private theorem isModel_mfderiv (hD : IsContactDistribution J ∞ D) {ι : Λ �
 
 omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [∀ q, IsTopologicalAddGroup (V q)]
   [∀ q, ContinuousSMul ℝ (V q)] [FiniteDimensional ℝ E] [I.Boundaryless] [J.Boundaryless] in
-/-- The transition `φ₂ ∘ φ₁⁻¹` between Legendrian charts from the one-jet space of `W`, of the
-zero section of `J¹V` and of `ι`, carries the Cartan form at the zero jet to a positive multiple of
-`λ`, if the charts carry `dz - λ` to positive multiples of the trivializations of the contact
-lines given by the Cartan form and by `λ`. -/
+/-- The transition $`\varphi_2 \circ \varphi_1^{-1}` between Legendrian charts from the one-jet
+space of {lean}`W`, of the zero section of $`J^1V` and of {lean}`ι`, carries the Cartan form at the
+zero jet to a positive multiple of $`\lambda`, if the charts carry $`dz - \lambda` to positive
+multiples of the trivializations of the contact lines given by the Cartan form and by $`\lambda`. -/
 private theorem lam_mfderiv_symm_trans {q₀ : Λ} {W : TopologicalSpace.Opens Λ}
     (hW : (W : Set Λ) ⊆ (trivializationAt ℝ V q₀).baseSet) {ι : Λ → M}
     {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
@@ -733,10 +747,11 @@ private theorem lam_mfderiv_symm_trans {q₀ : Λ} {W : TopologicalSpace.Opens �
       hb, smul_eq_mul, show c₂ * r - c₂ / c₁ * (c₁ * r) = 0 by field_simp; ring, map_zero]
   exact alg _ _ _ (hc₂e w') (hc₁e w')
 
-/-- **Smooth local first-order models from two Legendrian charts.** For Legendrian charts `φ₁` and
-`φ₂` from the one-jet space of a first-jet chart domain `W`, of the zero section of `J¹V` and of
-`ι` over `W`, the differential of `φ₂ ∘ φ₁⁻¹` along the zero section is a first-order model at
-every point of `W` and is smooth in tangent coordinates there. -/
+/-- *Smooth local first-order models from two Legendrian charts.* For Legendrian charts {lean}`φ₁`
+and {lean}`φ₂` from the one-jet space of a first-jet chart domain {lean}`W`, of the zero section of
+$`J^1V` and of {lean}`ι` over {lean}`W`, the differential of $`\varphi_2 \circ \varphi_1^{-1}` along
+the zero section is a first-order model at every point of {lean}`W` and is smooth in tangent
+coordinates there. -/
 private theorem isModel_mfderiv_symm_trans [T2Space M] [SecondCountableTopology M] [T2Space Λ]
     [SecondCountableTopology Λ] (hD : IsContactDistribution J ∞ D) (ι : SmoothEmbedding I J ∞ Λ M)
     {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
@@ -820,10 +835,10 @@ private theorem isModel_mfderiv_symm_trans [T2Space M] [SecondCountableTopology 
     (lam_mfderiv_symm_trans (hW.trans (baseSet_subset_trivializationAt_baseSet ℝ V q₀)) (hs₁ p)
       (hs₂ p) (hv₁ p) hc₁pos hc₁e hc₂e)⟩
 
-/-- **Local first-order models.** Near every point of `Λ`, over the domain of a first-jet chart,
-where `V` is trivial, there is a smoothly varying family of first-order models: the differential
-along the zero section of the transition between the Legendrian charts of the zero section of
-`J¹V` and of `ι` given by the neighbourhood theorem with trivial contact line. -/
+/-- *Local first-order models.* Near every point of {lean}`Λ`, over the domain of a first-jet chart,
+where {lean}`V` is trivial, there is a smoothly varying family of first-order models: the
+differential along the zero section of the transition between the Legendrian charts of the zero
+section of $`J^1V` and of {lean}`ι` given by the neighbourhood theorem with trivial contact line. -/
 private theorem exists_isModel_nhds [T2Space M] [SecondCountableTopology M] [T2Space Λ]
     [SecondCountableTopology Λ] (hD : IsContactDistribution J ∞ D) (ι : SmoothEmbedding I J ∞ Λ M)
     (hι : IsLegendrianImmersion I D ι) {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
@@ -852,10 +867,10 @@ private theorem exists_isModel_nhds [T2Space M] [SecondCountableTopology M] [T2S
 
 /-! ### Gluing first-order models -/
 
-/-- **A smooth family of first-order models.** Local smooth families of first-order models glue,
-by a smooth partition of unity
-(`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`), since first-order
-models form a convex set at each point. -/
+/-- *A smooth family of first-order models.* Local smooth families of first-order models glue, by a
+smooth partition of unity
+({name}`TauCeti.exists_forall_contMDiffAt_inTangentCoordinates_forall_mem_of_local`), since
+first-order models form a convex set at each point. -/
 private theorem exists_isModel [T2Space M] [SecondCountableTopology M] [Nonempty Λ] [T2Space Λ]
     [SecondCountableTopology Λ] [SigmaCompactSpace Λ] (hD : IsContactDistribution J ∞ D)
     (ι : SmoothEmbedding I J ∞ Λ M) (hι : IsLegendrianImmersion I D ι)
@@ -885,17 +900,18 @@ private theorem exists_isModel [T2Space M] [SecondCountableTopology M] [Nonempty
 
 /-! ### The neighbourhood theorem -/
 
-/-- **The Legendrian neighbourhood theorem for contact structures, modelled on first jets of a line
-bundle.** Let `D` be a contact structure on a Hausdorff second-countable manifold `M` of dimension
-`2 n + 1`, given by its hyperplanes alone, and let `ι : Λ → M` be a smooth embedding of a nonempty
-`n`-manifold which is Legendrian for `D`. Let `V` be a smooth real line bundle over `Λ`
-identified with the contact line `TM ⧸ D` along `ι`: `λ q : T_(ι q) M →L V q` is a linear map with
-kernel `D (ι q)`, depending continuously on `q` in the preferred local frames of `V`. Then there
-is a partial diffeomorphism `φ` from the total space of the first-jet bundle `J¹V` to `M`, whose
-source contains the zero section, with `φ (0_q) = ι q` for every `q`, whose differential carries
-the Cartan contact structure of `J¹V` onto `D` at every point of its source. The contact line `V`,
-and so `TM ⧸ D` along `Λ`, may be a nontrivial line bundle. Neither compactness of `Λ` nor
-closedness of `ι(Λ)` is needed. -/
+/-- *The Legendrian neighbourhood theorem for contact structures, modelled on first jets of a line
+bundle.* Let {lean}`D` be a contact structure on a Hausdorff second-countable manifold {lean}`M` of
+dimension $`2n + 1`, given by its hyperplanes alone, and let $`\iota : \Lambda \to M` be a smooth
+embedding of a nonempty $`n`-manifold which is Legendrian for {lean}`D`. Let {lean}`V` be a smooth
+real line bundle over {lean}`Λ` identified with the contact line $`TM / D` along {lean}`ι`:
+$`\lambda(q) : T_{\iota(q)} M \to V(q)`, continuous, is a linear map with kernel $`D(\iota(q))`,
+depending continuously on $`q` in the preferred local frames of {lean}`V`. Then there is a partial
+diffeomorphism $`\varphi` from the total space of the first-jet bundle $`J^1V` to {lean}`M`, whose
+source contains the zero section, with $`\varphi (0_q) = \iota q` for every $`q`, whose differential
+carries the Cartan contact structure of $`J^1V` onto {lean}`D` at every point of its source. The
+contact line {lean}`V`, and so $`TM / D` along {lean}`Λ`, may be a nontrivial line bundle. Neither
+compactness of {lean}`Λ` nor closedness of $`\iota(\Lambda)` is needed. -/
 theorem exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq [T2Space M]
     [SecondCountableTopology M] [Nonempty Λ] (hD : IsContactDistribution J ∞ D)
     (ι : SmoothEmbedding I J ∞ Λ M) (hι : IsLegendrianImmersion I D ι)

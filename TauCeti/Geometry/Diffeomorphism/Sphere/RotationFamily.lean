@@ -16,89 +16,106 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Geometry.Sphere.Equator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rotation family of a sphere as a family of diffeomorphisms, and `2`-covering of odd spheres
+# The rotation family of a sphere as a family of diffeomorphisms, and $`2`-covering of odd spheres
 
-Let `E` be a real inner product space with unit sphere `Sⁿ`, and fix `p ∈ Sⁿ`. A unit tangent
-vector `v` of the sphere at `p`, that is a unit vector of `p^⊥ = (ℝ ∙ p)ᗮ`, spans with `p` an
-oriented plane of `E`, the image of the linear isometry `w ↦ Re w • p + Im w • v` from `ℂ`
-(`TauCeti.sphereRotationPlane`). A point `z` of the unit circle rotates this plane by the angle of
-`z`, fixing its orthogonal complement (`LinearIsometry.planeRotation`). This gives a family of
-rotations of `E`, parametrized by `Sⁿ⁻¹ × S¹` (`TauCeti.sphereRotationIsometry`),
+Let $`E` be a real inner product space with unit sphere $`S^n`, and fix $`p \in S^n`. A unit tangent
+vector $`v` of the sphere at $`p`, that is a unit vector of $`p^\perp = (\mathbb{R} \cdot p)^\perp`,
+spans with $`p` an oriented plane of $`E`, the image of the linear isometry
+$`w \mapsto \operatorname{Re} w \cdot p + \operatorname{Im} w \cdot v` from $`\mathbb{C}`
+({forward}`TauCeti.sphereRotationPlane`). A point $`z` of the unit circle rotates this plane by the
+angle of $`z`, fixing its orthogonal complement ({name}`LinearIsometry.planeRotation`). This gives a
+family of rotations of $`E`, parametrized by $`S^{n-1} \times S^1`
+({forward}`TauCeti.sphereRotationIsometry`),
 
-`R (v, z) p = Re z • p + Im z • v`, `R (v, z) v = -Im z • p + Re z • v`,
+$`R (v, z) p = \operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`,
+$`R (v, z) v = -\operatorname{Im} z \cdot p + \operatorname{Re} z \cdot v`,
 
-and `R (v, z)` fixes every vector orthogonal to `p` and `v`. The rotations depend continuously on
-`(v, z)` in the operator norm, so their restrictions to the sphere form a continuous family of
-diffeomorphisms of `Sⁿ` for the weak Whitney topology (`TauCeti.sphereRotationDiff`), landing in the
-identity path component of `Diff^k(Sⁿ)` (`TauCeti.joined_one_sphereRotationDiff`). Evaluated at `p`,
-this family is the rotation family `TauCeti.sphereRotationFamily p` of the sphere
-(`TauCeti.sphereRotationDiff_apply_self`, `TauCeti.evalAt_comp_sphereRotationDiff`).
+and $`R(v, z)` fixes every vector orthogonal to $`p` and $`v`. The rotations depend continuously on
+$`(v, z)` in the operator norm, so their restrictions to the sphere form a continuous family of
+diffeomorphisms of $`S^n` for the weak Whitney topology ({forward}`TauCeti.sphereRotationDiff`),
+landing in the identity path component of $`\operatorname{Diff}^k(S^n)`
+({forward}`TauCeti.joined_one_sphereRotationDiff`). Evaluated at $`p`, this family is the rotation
+family {name}`TauCeti.sphereRotationFamily` at $`p` of the sphere
+({forward}`TauCeti.sphereRotationDiff_apply_self`,
+{forward}`TauCeti.evalAt_comp_sphereRotationDiff`).
 
-The rotation family has degree `2` on odd-dimensional spheres
-(`Orientation.degreeAtRegularValue_sphereRotationFamily_of_even`). Since it is the evaluation of a
-family of diffeomorphisms, the image of the fundamental class of `Sⁿ⁻¹ × S¹` under that family is
-a class of `H_n(Diff(Sⁿ); ℤ)` whose evaluation is the image of the fundamental class under the
-rotation family, and that image is the degree times `[Sⁿ]`
-(`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`). So odd spheres
-are `2`-covered by diffeomorphisms, at every base point and for every orientation
-(`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_two_of_even`; in terms of the
-dimension `n` of the sphere,
-`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_of_odd` and
-`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_euclideanSphere_of_odd`, including `S¹`).
-This is the direct proof of Barraud, Damian, Humilière and Oancea, which needs no computation of
-homotopy groups of `SO(n)`.
+The rotation family has degree $`2` on odd-dimensional spheres
+({name}`Orientation.degreeAtRegularValue_sphereRotationFamily_of_even`). Since it is the evaluation
+of a family of diffeomorphisms, the image of the fundamental class of $`S^{n-1} \times S^1` under
+that family is a class of $`H_n(\operatorname{Diff}(S^n); \mathbb{Z})` whose evaluation is the image
+of the fundamental class under the rotation family, and that image is the degree times $`[S^n]`
+({name}`TauCeti.Manifold.Orientation.mapFundamentalClass_eq_degreeAtRegularValue_smul`). So odd
+spheres are $`2`-covered by diffeomorphisms, at every base point and for every orientation
+({forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_two_of_even`; in terms
+of the dimension $`n` of the sphere,
+{forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_of_odd` and
+{forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_euclideanSphere_of_odd`,
+including $`S^1`). This is the direct proof of Barraud, Damian, Humilière and Oancea, which needs no
+computation of homotopy groups of $`\operatorname{SO}(n)`.
 
-For `E = ℝᴺ` the rotations are special orthogonal matrices. They form a continuous family
-`Sᴺ⁻² × S¹ → SO(N)` (`TauCeti.sphereRotationMatrix`) whose orbit map at `p` is the rotation family
-(`TauCeti.sphereRotationMatrix_smul_self`), so the rotation family factors through the orbit map
-`SO(N) → Sᴺ⁻¹` of `p`.
+For $`E = \mathbb{R}^N` the rotations are special orthogonal matrices. They form a continuous family
+$`S^{N-2} \times S^1 \to \operatorname{SO}(N)` ({forward}`TauCeti.sphereRotationMatrix`) whose orbit
+map at $`p` is the rotation family ({forward}`TauCeti.sphereRotationMatrix_smul_self`), so the
+rotation family factors through the orbit map $`\operatorname{SO}(N) \to S^{N-1}` of $`p`.
 
-More generally the rotation family has degree `1 + (-1) ^ (n - 1)` on `Sⁿ`, so the fundamental
-class of `Sⁿ⁻¹ × S¹` is sent to `(1 + (-1) ^ (n - 1)) • [Sⁿ]`
-(`Orientation.mapFundamentalClass_sphereRotationFamily`) and `Sⁿ` is `(1 + (-1) ^ (n - 1))`-covered
-(`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow`). The
-comparison of the smooth and homological degrees is applied directly with the product model of
-`Sⁿ⁻¹ × S¹` on `ℝⁿ⁻¹ × ℝ`, which differs from the model `ℝⁿ` of `Sⁿ`.
+More generally the rotation family has degree $`1 + (-1)^{n - 1}` on $`S^n`, so the fundamental
+class of $`S^{n-1} \times S^1` is sent to $`(1 + (-1)^{n - 1}) \cdot [S^n]`
+({forward}`Orientation.mapFundamentalClass_sphereRotationFamily`) and $`S^n` is
+$`(1 + (-1)^{n - 1})`-covered
+({forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow`).
+The comparison of the smooth and homological degrees is applied directly with the product model of
+$`S^{n-1} \times S^1` on $`\mathbb{R}^{n-1} \times \mathbb{R}`, which differs from the model
+$`\mathbb{R}^n` of $`S^n`.
 
 ## Main definitions
 
-* `TauCeti.sphereRotationPlane p v`: the linear isometry `w ↦ Re w • p + Im w • v` from `ℂ` onto
-  the plane spanned by `p` and `v`.
-* `TauCeti.sphereRotationIsometry p (v, z)`: the rotation of `E` by the angle of `z` in that plane.
-* `TauCeti.sphereRotationDiff p k`: the rotations as a continuous family of `C^k` diffeomorphisms
-  of the sphere.
-* `TauCeti.sphereRotationMatrix p`: for `E = ℝᴺ`, the rotations as a continuous family of
-  special orthogonal matrices.
+* {forward}`TauCeti.sphereRotationPlane` of $`p` and $`v`: the linear isometry
+  $`w \mapsto \operatorname{Re} w \cdot p + \operatorname{Im} w \cdot v` from $`\mathbb{C}` onto the
+  plane spanned by $`p` and $`v`.
+* {forward}`TauCeti.sphereRotationIsometry` of $`p` at $`(v, z)`: the rotation of $`E` by the angle
+  of $`z` in that plane.
+* {forward}`TauCeti.sphereRotationDiff` of $`p` and $`k`: the rotations as a continuous family of
+  $`C^k` diffeomorphisms of the sphere.
+* {forward}`TauCeti.sphereRotationMatrix` of $`p`: for $`E = \mathbb{R}^N`, the rotations as a
+  continuous family of special orthogonal matrices.
 
 ## Main results
 
-* `TauCeti.sphereRotationIsometry_apply_self`, `TauCeti.sphereRotationIsometry_apply_tangent`,
-  `TauCeti.sphereRotationIsometry_apply_of_inner_eq_zero`: the rotation on `p`, on `v`, and on
-  vectors orthogonal to both.
-* `TauCeti.continuous_sphereRotationIsometry`: the rotation depends continuously on `(v, z)`.
-* `TauCeti.sphereRotationDiff_apply_self`, `TauCeti.evalAt_comp_sphereRotationDiff`: evaluating the
-  family of diffeomorphisms at `p` (pointwise or via `Diffeomorph.evalAt p`) gives the rotation
-  family of the sphere.
-* `TauCeti.joined_one_sphereRotationDiff`: every diffeomorphism in the family lies in the identity
-  path component of `Diff^k(Sⁿ)`.
-* `TauCeti.toLinearIsometryEquiv_sphereRotationMatrix`: the matrix `sphereRotationMatrix p x` acts
-  on `ℝᴺ` as the rotation `sphereRotationIsometry p x`.
-* `TauCeti.sphereRotationMatrix_smul_self`: the matrices act on `p` by the rotation family.
-* `Orientation.mapFundamentalClass_sphereRotationFamily`: the rotation family sends `[Sᵐ × S¹]` to
-  `(1 + (-1) ^ m) • [Sᵐ⁺¹]`.
-* `TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow`: `Sᵐ⁺¹`
-  is `(1 + (-1) ^ m)`-covered by diffeomorphisms.
-* `TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_two_of_even`,
-  `TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_even`: odd spheres
-  are `2`-covered by diffeomorphisms (the second proof of Proposition 6.34 of
+* {forward}`TauCeti.sphereRotationIsometry_apply_self`,
+  {forward}`TauCeti.sphereRotationIsometry_apply_tangent`,
+  {forward}`TauCeti.sphereRotationIsometry_apply_of_inner_eq_zero`: the rotation on $`p`, on $`v`,
+  and on vectors orthogonal to both.
+* {forward}`TauCeti.continuous_sphereRotationIsometry`: the rotation depends continuously on
+  $`(v, z)`.
+* {forward}`TauCeti.sphereRotationDiff_apply_self`,
+  {forward}`TauCeti.evalAt_comp_sphereRotationDiff`: evaluating the family of diffeomorphisms at
+  $`p` (pointwise or via {name}`Diffeomorph.evalAt` at $`p`) gives the rotation family of the
+  sphere.
+* {forward}`TauCeti.joined_one_sphereRotationDiff`: every diffeomorphism in the family lies in the
+  identity path component of $`\operatorname{Diff}^k(S^n)`.
+* {forward}`TauCeti.toLinearIsometryEquiv_sphereRotationMatrix`: the matrix
+  {forward}`TauCeti.sphereRotationMatrix` of $`p` at $`x` acts on $`\mathbb{R}^N` as the rotation
+  {forward}`TauCeti.sphereRotationIsometry` of $`p` at $`x`.
+* {forward}`TauCeti.sphereRotationMatrix_smul_self`: the matrices act on $`p` by the rotation
+  family.
+* {forward}`Orientation.mapFundamentalClass_sphereRotationFamily`: the rotation family sends
+  $`[S^m \times S^1]` to $`(1 + (-1)^m) \cdot [S^{m+1}]`.
+* {forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow`:
+  $`S^{m+1}` is $`(1 + (-1)^m)`-covered by diffeomorphisms.
+* {forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_two_of_even`,
+  {forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_even`: odd
+  spheres are $`2`-covered by diffeomorphisms (the second proof of Proposition 6.34 of
   Barraud–Damian–Humilière–Oancea).
-* `TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_of_odd`,
-  `TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_euclideanSphere_of_odd`,
-  `TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_odd`,
-  `TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_euclideanSphere_of_odd`: the
-  same, indexed by the odd dimension `n` of the sphere `Sⁿ` (the covering input to
+* {forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_sphere_of_odd`,
+  {forward}`TauCeti.HomologicalOrientation.isCoveredByDiffeomorphisms_euclideanSphere_of_odd`,
+  {forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_odd`,
+  {forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_euclideanSphere_of_odd`:
+  the same, indexed by the odd dimension $`n` of the sphere $`S^n` (the covering input to
   Proposition 6.33 in the second proof of Proposition 6.34).
 
 ## References
@@ -123,8 +140,10 @@ section RotationFamily
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **plane spanned by a point `p` of the sphere and a unit tangent vector `v` at `p`**, as the
-linear isometry `w ↦ Re w • p + Im w • v` from `ℂ`. It sends `1` to `p` and `i` to `v`. -/
+/-- The *plane spanned by a point {lean}`p` of the sphere and a unit tangent vector {lean}`v` at
+{lean}`p`*, as the linear isometry
+$`w \mapsto \operatorname{Re} w \cdot p + \operatorname{Im} w \cdot v` from $`\mathbb{C}`. It sends
+$`1` to {lean}`p` and $`i` to {lean}`v`. -/
 def sphereRotationPlane (p : sphere (0 : E) 1) (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     ℂ →ₗᵢ[ℝ] E where
   toLinearMap := (Complex.reCLM.smulRight (p : E) +
@@ -144,7 +163,7 @@ theorem sphereRotationPlane_apply (p : sphere (0 : E) 1) (v : sphere (0 : (ℝ �
     (w : ℂ) : sphereRotationPlane p v w = w.re • (p : E) + w.im • ((v : (ℝ ∙ (p : E))ᗮ) : E) :=
   (rfl)
 
-/-- The plane spanned by `p` and `v` depends continuously on `v`, in the operator norm. -/
+/-- The plane spanned by {lean}`p` and $`v` depends continuously on $`v`, in the operator norm. -/
 theorem continuous_sphereRotationPlane (p : sphere (0 : E) 1) :
     Continuous fun v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 ↦
       (sphereRotationPlane p v).toContinuousLinearMap := by
@@ -155,10 +174,12 @@ theorem continuous_sphereRotationPlane (p : sphere (0 : E) 1) :
   ext w
   simp
 
-/-- The **rotation of `E` by the angle of `z` in the plane spanned by `p` and `v`**, for a point
-`p` of the unit sphere, a unit tangent vector `v` at `p` and a point `z` of the unit circle of `ℂ`.
-It sends `p` to `Re z • p + Im z • v` and `v` to `-Im z • p + Re z • v`, and fixes the vectors
-orthogonal to `p` and `v`. -/
+/-- The *rotation of {lean}`E` by the angle of $`z` in the plane spanned by {lean}`p` and $`v`*, for
+a point {lean}`p` of the unit sphere, a unit tangent vector $`v` at {lean}`p` and a point $`z` of
+the unit circle of $`\mathbb{C}`. It sends {lean}`p` to
+$`\operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v` and $`v` to
+$`-\operatorname{Im} z \cdot p + \operatorname{Re} z \cdot v`, and fixes the vectors orthogonal to
+{lean}`p` and $`v`. -/
 def sphereRotationIsometry (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) : E ≃ₗᵢ[ℝ] E :=
   (sphereRotationPlane p x.1).planeRotation ⟨x.2, x.2.property⟩
@@ -168,8 +189,9 @@ theorem sphereRotationIsometry_def (p : sphere (0 : E) 1)
     sphereRotationIsometry p x = (sphereRotationPlane p x.1).planeRotation ⟨x.2, x.2.property⟩ :=
   (rfl)
 
-/-- **The rotation moves `p` along the great circle in the direction `v`**: it sends `p` to
-`Re z • p + Im z • v`, the value of the rotation family of the sphere at `(v, z)`. -/
+/-- *The rotation moves {lean}`p` along the great circle in the direction $`v`*: it sends {lean}`p`
+to $`\operatorname{Re} z \cdot p + \operatorname{Im} z \cdot v`, the value of the rotation family of
+the sphere at $`(v, z)`. -/
 @[simp]
 theorem sphereRotationIsometry_apply_self (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) :
@@ -177,7 +199,8 @@ theorem sphereRotationIsometry_apply_self (p : sphere (0 : E) 1)
   simpa [sphereRotationIsometry] using
     (sphereRotationPlane p x.1).planeRotation_apply_map ⟨x.2, x.2.property⟩ 1
 
-/-- The rotation sends the tangent vector `v` to `-Im z • p + Re z • v`. -/
+/-- The rotation sends the tangent vector $`v` to
+$`-\operatorname{Im} z \cdot p + \operatorname{Re} z \cdot v`. -/
 @[simp]
 theorem sphereRotationIsometry_apply_tangent (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) :
@@ -186,7 +209,7 @@ theorem sphereRotationIsometry_apply_tangent (p : sphere (0 : E) 1)
   simpa [sphereRotationIsometry] using
     (sphereRotationPlane p x.1).planeRotation_apply_map ⟨x.2, x.2.property⟩ Complex.I
 
-/-- The rotation fixes the vectors orthogonal to `p` and to `v`. -/
+/-- The rotation fixes the vectors orthogonal to {lean}`p` and to $`v`. -/
 theorem sphereRotationIsometry_apply_of_inner_eq_zero (p : sphere (0 : E) 1)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) {y : E} (hp : ⟪(p : E), y⟫ = 0)
     (hv : ⟪((x.1 : (ℝ ∙ (p : E))ᗮ) : E), y⟫ = 0) : sphereRotationIsometry p x y = y := by
@@ -195,7 +218,7 @@ theorem sphereRotationIsometry_apply_of_inner_eq_zero (p : sphere (0 : E) 1)
   rintro _ ⟨w, rfl⟩
   simp [inner_add_left, real_inner_smul_left, hp, hv]
 
-/-- At angle `1 ∈ S¹`, `sphereRotationIsometry p` is the identity isometry. -/
+/-- At angle $`1 \in S^1`, {lean}`sphereRotationIsometry p` is the identity isometry. -/
 theorem sphereRotationIsometry_of_coe_eq_one (p : sphere (0 : E) 1)
     (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) {z : sphere (0 : ℂ) 1} (hz : (z : ℂ) = 1) :
     sphereRotationIsometry p (v, z) = 1 :=
@@ -203,7 +226,7 @@ theorem sphereRotationIsometry_of_coe_eq_one (p : sphere (0 : E) 1)
     (Circle.ext hz : (⟨z, z.property⟩ : Circle) = 1)).trans
     (sphereRotationPlane p v).planeRotation.map_one
 
-/-- **The rotations depend continuously on the tangent vector and the angle**, in the operator
+/-- *The rotations depend continuously on the tangent vector and the angle*, in the operator
 norm. -/
 theorem continuous_sphereRotationIsometry (p : sphere (0 : E) 1) :
     Continuous fun x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1 ↦
@@ -213,11 +236,11 @@ theorem continuous_sphereRotationIsometry (p : sphere (0 : E) 1) :
 
 variable [FiniteDimensional ℝ E] {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- **The rotation family of the sphere as a family of diffeomorphisms**: the restrictions to the
-unit sphere `Sⁿ` of the rotations `TauCeti.sphereRotationIsometry p (v, z)`, as a continuous map
-from `Sⁿ⁻¹ × S¹` to the group of `C^k` diffeomorphisms of `Sⁿ` with the weak Whitney topology. Its
-evaluation at `p` is the rotation family `TauCeti.sphereRotationFamily p`
-(`TauCeti.evalAt_comp_sphereRotationDiff`). -/
+/-- *The rotation family of the sphere as a family of diffeomorphisms*: the restrictions to the unit
+sphere $`S^n` of the rotations {forward}`TauCeti.sphereRotationIsometry` of $`p` at $`(v, z)`, as a
+continuous map from $`S^{n-1} \times S^1` to the group of $`C^k` diffeomorphisms of $`S^n` with the
+weak Whitney topology. Its evaluation at {lean}`p` is the rotation family
+{lean}`TauCeti.sphereRotationFamily p` ({forward}`TauCeti.evalAt_comp_sphereRotationDiff`). -/
 def sphereRotationDiff (p : sphere (0 : E) 1) (k : ℕ∞ω) :
     C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1, Diff (𝓡 n) (sphere (0 : E) 1) k) where
   toFun x := LinearIsometryEquiv.unitSphereDiffHom k (sphereRotationIsometry p x)
@@ -238,28 +261,29 @@ theorem coe_sphereRotationDiff_apply (p : sphere (0 : E) 1) (k : ℕ∞ω)
     (sphereRotationDiff (n := n) p k x y : E) = sphereRotationIsometry p x y := by
   simp [sphereRotationDiff]
 
-/-- The rotations send `p` to the value of the rotation family of the sphere. -/
+/-- The rotations send {lean}`p` to the value of the rotation family of the sphere. -/
 @[simp]
 theorem sphereRotationDiff_apply_self (p : sphere (0 : E) 1) (k : ℕ∞ω)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) :
     sphereRotationDiff (n := n) p k x p = sphereRotationFamily p x :=
   Subtype.ext (by simp)
 
-/-- **Evaluating the rotations at `p` gives the rotation family of the sphere.** -/
+/-- *Evaluating the rotations at {lean}`p` gives the rotation family of the sphere.* -/
 theorem evalAt_comp_sphereRotationDiff (p : sphere (0 : E) 1) (k : ℕ∞ω) :
     (Diffeomorph.evalAt p).comp (sphereRotationDiff (n := n) p k) =
       ⟨sphereRotationFamily p, continuous_sphereRotationFamily p⟩ := by
   ext x : 2
   simp
 
-/-- At angle `1 ∈ S¹`, `sphereRotationDiff p k` is the identity diffeomorphism. -/
+/-- At angle $`1 \in S^1`, {lean}`sphereRotationDiff (n := n) p k` is the identity diffeomorphism.
+-/
 theorem sphereRotationDiff_of_coe_eq_one (p : sphere (0 : E) 1) (k : ℕ∞ω)
     (v : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) {z : sphere (0 : ℂ) 1} (hz : (z : ℂ) = 1) :
     sphereRotationDiff (n := n) p k (v, z) = 1 := by
   rw [sphereRotationDiff_apply, sphereRotationIsometry_of_coe_eq_one p v hz, map_one]
 
-/-- Every diffeomorphism in `sphereRotationDiff p k` lies in the identity path component of
-`Diff^k(Sⁿ)`. -/
+/-- Every diffeomorphism in {lean}`sphereRotationDiff (n := n) p k` lies in the identity path
+component of $`\operatorname{Diff}^k(S^n)`. -/
 theorem joined_one_sphereRotationDiff (p : sphere (0 : E) 1) (k : ℕ∞ω)
     (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : ℂ) 1) :
     Joined 1 (sphereRotationDiff (n := n) p k x) := by
@@ -282,11 +306,12 @@ open _root_.Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The rotations of `ℝᴺ` in the planes through `p` as special orthogonal matrices**: the matrix
-of the rotation `TauCeti.sphereRotationIsometry p (v, z)` by the angle of `z` in the plane spanned
-by `p` and `v`, as a continuous map `Sᴺ⁻² × S¹ → SO(N)`. It acts on `p` by the rotation family of
-the sphere (`TauCeti.sphereRotationMatrix_smul_self`). The coordinates of `ℝᴺ` are indexed by an
-arbitrary finite type `ι` with `N` elements. -/
+/-- *The rotations of $`\mathbb{R}^N` in the planes through {lean}`p` as special orthogonal
+matrices*: the matrix of the rotation {forward}`TauCeti.sphereRotationIsometry` of $`p` at $`(v, z)`
+by the angle of $`z` in the plane spanned by {lean}`p` and $`v`, as a continuous map
+$`S^{N-2} \times S^1 \to \operatorname{SO}(N)`. It acts on {lean}`p` by the rotation family of the
+sphere ({forward}`TauCeti.sphereRotationMatrix_smul_self`). The coordinates of $`\mathbb{R}^N` are
+indexed by an arbitrary finite type {lean}`ι` with $`N` elements. -/
 def sphereRotationMatrix (p : sphere (0 : EuclideanSpace ℝ ι) 1) :
     C(sphere (0 : (ℝ ∙ (p : EuclideanSpace ℝ ι))ᗮ) 1 × sphere (0 : ℂ) 1,
       specialOrthogonalGroup ι ℝ) where
@@ -298,8 +323,8 @@ def sphereRotationMatrix (p : sphere (0 : EuclideanSpace ℝ ι) 1) :
   continuous_toFun := (continuous_subtypeVal.comp (UnitaryGroup.continuous_ofLinearIsometryEquiv
     (continuous_sphereRotationIsometry p))).subtype_mk _
 
-/-- The matrix `TauCeti.sphereRotationMatrix p x` is the unitary matrix of the rotation
-`TauCeti.sphereRotationIsometry p x`. -/
+/-- The matrix {lean}`TauCeti.sphereRotationMatrix p x` is the unitary matrix of the rotation
+{lean}`TauCeti.sphereRotationIsometry p x`. -/
 @[simp]
 theorem coe_sphereRotationMatrix (p : sphere (0 : EuclideanSpace ℝ ι) 1)
     (x : sphere (0 : (ℝ ∙ (p : EuclideanSpace ℝ ι))ᗮ) 1 × sphere (0 : ℂ) 1) :
@@ -307,9 +332,9 @@ theorem coe_sphereRotationMatrix (p : sphere (0 : EuclideanSpace ℝ ι) 1)
       UnitaryGroup.ofLinearIsometryEquiv (sphereRotationIsometry p x) :=
   (rfl)
 
-/-- The matrix `TauCeti.sphereRotationMatrix p x`, as a unitary matrix through the inclusion of
-`SO(N)` in `O(N)` along which `SO(N)` acts on the sphere, acts on `ℝᴺ` as the rotation
-`TauCeti.sphereRotationIsometry p x`. -/
+/-- The matrix {lean}`TauCeti.sphereRotationMatrix p x`, as a unitary matrix through the inclusion
+of $`\operatorname{SO}(N)` in $`O(N)` along which $`\operatorname{SO}(N)` acts on the sphere, acts
+on $`\mathbb{R}^N` as the rotation {lean}`TauCeti.sphereRotationIsometry p x`. -/
 @[simp]
 theorem toLinearIsometryEquiv_sphereRotationMatrix (p : sphere (0 : EuclideanSpace ℝ ι) 1)
     (x : sphere (0 : (ℝ ∙ (p : EuclideanSpace ℝ ι))ᗮ) 1 × sphere (0 : ℂ) 1) :
@@ -318,8 +343,8 @@ theorem toLinearIsometryEquiv_sphereRotationMatrix (p : sphere (0 : EuclideanSpa
       sphereRotationIsometry p x :=
   UnitaryGroup.toLinearIsometryEquiv_ofLinearIsometryEquiv _
 
-/-- The matrix `TauCeti.sphereRotationMatrix p x` acts on the unit sphere as the rotation
-`TauCeti.sphereRotationIsometry p x`. -/
+/-- The matrix {lean}`TauCeti.sphereRotationMatrix p x` acts on the unit sphere as the rotation
+{lean}`TauCeti.sphereRotationIsometry p x`. -/
 theorem sphereRotationMatrix_smul (p : sphere (0 : EuclideanSpace ℝ ι) 1)
     (x : sphere (0 : (ℝ ∙ (p : EuclideanSpace ℝ ι))ᗮ) 1 × sphere (0 : ℂ) 1)
     (y : sphere (0 : EuclideanSpace ℝ ι) 1) :
@@ -327,7 +352,7 @@ theorem sphereRotationMatrix_smul (p : sphere (0 : EuclideanSpace ℝ ι) 1)
   rw [← toLinearIsometryEquiv_sphereRotationMatrix]
   rfl
 
-/-- **The matrices act on `p` by the rotation family of the sphere.** -/
+/-- *The matrices act on {lean}`p` by the rotation family of the sphere.* -/
 @[simp]
 theorem sphereRotationMatrix_smul_self (p : sphere (0 : EuclideanSpace ℝ ι) 1)
     (x : sphere (0 : (ℝ ∙ (p : EuclideanSpace ℝ ι))ᗮ) 1 × sphere (0 : ℂ) 1) :
@@ -347,8 +372,8 @@ attribute [local instance low] chartedSpaceProd
 variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {m : ℕ}
   [Fact (finrank ℝ F = m + 1 + 1)]
 
-/-- Pushing forward the product fundamental class of `Sᵐ × S¹` along `sphereRotationFamily p`
-yields `(1 + (-1) ^ m)` times the fundamental class of `Sᵐ⁺¹`. -/
+/-- Pushing forward the product fundamental class of $`S^m \times S^1` along
+{lean}`sphereRotationFamily p` yields $`(1 + (-1)^m)` times the fundamental class of $`S^{m+1}`. -/
 theorem _root_.Orientation.mapFundamentalClass_sphereRotationFamily
     (oF : Orientation ℝ F (Fin (m + 1 + 1))) (p : sphere (0 : F) 1)
     (hdim : finrank ℝ (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin 1)) = m + 1 := by
@@ -373,11 +398,12 @@ theorem _root_.Orientation.mapFundamentalClass_sphereRotationFamily
 
 namespace HomologicalOrientation
 
-/-- **Spheres covered by rotations.** The unit sphere `Sᵐ⁺¹` of an `(m + 2)`-dimensional real inner
-product space is `(1 + (-1) ^ m)`-covered by `C^k` diffeomorphisms at every base point, for every
-orientation and every smoothness exponent `k`: the rotations of `Sᵐ⁺¹` parametrized by `Sᵐ × S¹`
-push the fundamental class of `Sᵐ × S¹` to a class of `H_{m + 1}(Diff(Sᵐ⁺¹); ℤ)` evaluating to
-`(1 + (-1) ^ m) • [Sᵐ⁺¹]`, since their evaluation at the base point is the rotation family. -/
+/-- *Spheres covered by rotations.* The unit sphere $`S^{m+1}` of an $`(m + 2)`-dimensional real
+inner product space is $`(1 + (-1)^m)`-covered by $`C^k` diffeomorphisms at every base point, for
+every orientation and every smoothness exponent {lean}`k`: the rotations of $`S^{m+1}` parametrized
+by $`S^m \times S^1` push the fundamental class of $`S^m \times S^1` to a class of
+$`H_{m+1}(\operatorname{Diff}(S^{m+1}); \mathbb{Z})` evaluating to $`(1 + (-1)^m) \cdot [S^{m+1}]`,
+since their evaluation at the base point is the rotation family. -/
 theorem isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow
     (o : HomologicalOrientation (sphere (0 : F) 1) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
     (k : ℕ∞ω) (x₀ : sphere (0 : F) 1) :
@@ -397,9 +423,10 @@ theorem isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow
   rw [evalAt_comp_sphereRotationDiff, o₀.mapFundamentalClass_id]
   exact oF.mapFundamentalClass_sphereRotationFamily x₀ hdim
 
-/-- **Odd spheres are `2`-covered by diffeomorphisms** (the second proof of Proposition 6.34 of
-Barraud–Damian–Humilière–Oancea). For even `m`, the odd-dimensional sphere `Sᵐ⁺¹` is `2`-covered by
-diffeomorphisms, at every base point, for every orientation and every smoothness exponent. -/
+/-- *Odd spheres are $`2`-covered by diffeomorphisms* (the second proof of Proposition 6.34 of
+Barraud–Damian–Humilière–Oancea). For even {lean}`m`, the odd-dimensional sphere $`S^{m+1}` is
+$`2`-covered by diffeomorphisms, at every base point, for every orientation and every smoothness
+exponent. -/
 theorem isCoveredByDiffeomorphisms_sphere_two_of_even
     (o : HomologicalOrientation (sphere (0 : F) 1) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
     (hm : Even m) (k : ℕ∞ω) (x₀ : sphere (0 : F) 1) :
@@ -407,19 +434,19 @@ theorem isCoveredByDiffeomorphisms_sphere_two_of_even
   have h := o.isCoveredByDiffeomorphisms_sphere_one_add_neg_one_pow k x₀
   rwa [hm.neg_one_pow, one_add_one_eq_two] at h
 
-/-- **Odd spheres are `ℓ`-covered by diffeomorphisms for some `ℓ > 0`**, without any torsion
-hypothesis on homotopy groups of orthogonal groups. -/
+/-- *Odd spheres are $`\mathcal{l}`-covered by diffeomorphisms for some $`\mathcal{l} > 0`*, without
+any torsion hypothesis on homotopy groups of orthogonal groups. -/
 theorem exists_isCoveredByDiffeomorphisms_sphere_of_even
     (o : HomologicalOrientation (sphere (0 : F) 1) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
     (hm : Even m) (k : ℕ∞ω) (x₀ : sphere (0 : F) 1) :
     ∃ ℓ : ℤ, 0 < ℓ ∧ o.IsCoveredByDiffeomorphisms finrank_euclideanSpace_fin k x₀ ℓ :=
   ⟨2, two_pos, o.isCoveredByDiffeomorphisms_sphere_two_of_even hm k x₀⟩
 
-/-- **Odd-dimensional spheres are `2`-covered by diffeomorphisms** (the covering step in the second
-proof of Proposition 6.34 of Barraud–Damian–Humilière–Oancea). Whenever `n` is odd, the
-`n`-dimensional unit sphere `Sⁿ` of `E` is `2`-covered by `C^k` diffeomorphisms at every base point
-`x₀`, for every homological orientation `o` and every smoothness exponent `k : ℕ∞ω`, with no
-homotopy-group torsion hypothesis. -/
+/-- *Odd-dimensional spheres are $`2`-covered by diffeomorphisms* (the covering step in the second
+proof of Proposition 6.34 of Barraud–Damian–Humilière–Oancea). Whenever {lean}`n` is odd, the
+{lean}`n`-dimensional unit sphere $`S^n` of {lean}`E` is $`2`-covered by $`C^k` diffeomorphisms at
+every base point {lean}`x₀`, for every homological orientation {lean}`o` and every smoothness
+exponent {lean}`k : ℕ∞ω`, with no homotopy-group torsion hypothesis. -/
 theorem isCoveredByDiffeomorphisms_sphere_of_odd
     {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {n : ℕ} [Fact (finrank ℝ E = n + 1)] (hn : Odd n)
@@ -429,9 +456,9 @@ theorem isCoveredByDiffeomorphisms_sphere_of_odd
   obtain ⟨j, rfl⟩ := hn
   exact o.isCoveredByDiffeomorphisms_sphere_two_of_even (even_two_mul j) k x₀
 
-/-- **Odd-dimensional spheres are `ℓ`-covered by diffeomorphisms for some `ℓ > 0`** (via `ℓ = 2`,
-the covering input to Proposition 6.33 in the second proof of Proposition 6.34 of
-Barraud–Damian–Humilière–Oancea). -/
+/-- *Odd-dimensional spheres are $`\mathcal{l}`-covered by diffeomorphisms for some
+$`\mathcal{l} > 0`* (via $`\mathcal{l} = 2`, the covering input to Proposition 6.33 in the second
+proof of Proposition 6.34 of Barraud–Damian–Humilière–Oancea). -/
 theorem exists_isCoveredByDiffeomorphisms_sphere_of_odd
     {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {n : ℕ} [Fact (finrank ℝ E = n + 1)] (hn : Odd n)
@@ -440,7 +467,7 @@ theorem exists_isCoveredByDiffeomorphisms_sphere_of_odd
     ∃ ℓ : ℤ, 0 < ℓ ∧ o.IsCoveredByDiffeomorphisms finrank_euclideanSpace_fin k x₀ ℓ :=
   ⟨2, two_pos, o.isCoveredByDiffeomorphisms_sphere_of_odd hn k x₀⟩
 
-/-- **Every odd-dimensional Euclidean sphere `Sⁿ` is `2`-covered by `C^k` diffeomorphisms** (the
+/-- *Every odd-dimensional Euclidean sphere $`S^n` is $`2`-covered by $`C^k` diffeomorphisms* (the
 covering step in the second proof of Proposition 6.34 of Barraud–Damian–Humilière–Oancea). -/
 theorem isCoveredByDiffeomorphisms_euclideanSphere_of_odd {n : ℕ} (hn : Odd n)
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
@@ -451,8 +478,8 @@ theorem isCoveredByDiffeomorphisms_euclideanSphere_of_odd {n : ℕ} (hn : Odd n)
     ⟨finrank_euclideanSpace_fin⟩
   o.isCoveredByDiffeomorphisms_sphere_of_odd hn k x₀
 
-/-- **Every odd-dimensional Euclidean sphere `Sⁿ` is `ℓ`-covered by `C^k` diffeomorphisms for some
-`ℓ > 0`** (namely `ℓ = 2`). -/
+/-- *Every odd-dimensional Euclidean sphere $`S^n` is $`\mathcal{l}`-covered by $`C^k`
+diffeomorphisms for some $`\mathcal{l} > 0`* (namely $`\mathcal{l} = 2`). -/
 theorem exists_isCoveredByDiffeomorphisms_euclideanSphere_of_odd {n : ℕ} (hn : Odd n)
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
       (EuclideanSpace ℝ (Fin n)) n)

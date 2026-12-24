@@ -11,78 +11,88 @@ import TauCeti.Geometry.Contact.Contactomorphism
 import TauCeti.Geometry.Contact.Pullback
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact neighbourhood germs with prescribed first-order data
 
-Let `α` be a one-form on a manifold `M` and `β` a one-form on a manifold `N`. This file shows that
-a partial diffeomorphism between neighbourhoods of two submanifolds which pulls `β` back to a
-positive multiple of `α` can be built from its first-order data along them, without any isotropy
-or compactness assumption.
+Let $`\alpha` be a one-form on a manifold $`M` and $`\beta` a one-form on a manifold $`N`. This file
+shows that a partial diffeomorphism between neighbourhoods of two submanifolds which pulls $`\beta`
+back to a positive multiple of $`\alpha` can be built from its first-order data along them, without
+any isotropy or compactness assumption.
 
-**Correcting a partial diffeomorphism.** Let `Ψ` be a partial diffeomorphism from `M` to `N`, and
-let `S` be a set of points of its source at which `α` is contact. Suppose that at every `x ∈ S`
-the differential of `Ψ` carries the first-order data of `β` to those of `α` up to a positive
-factor `c x`:
+*Correcting a partial diffeomorphism.* Let $`\Psi` be a partial diffeomorphism from $`M` to $`N`,
+and let $`S` be a set of points of its source at which $`\alpha` is contact. Suppose that at every
+$`x \in S` the differential of $`\Psi` carries the first-order data of $`\beta` to those of
+$`\alpha` up to a positive factor $`c(x)`:
 
-`β(dΨ v) = c x α(v)` for all `v`, and `dβ(dΨ v, dΨ w) = c x dα(v, w)` for `v, w ∈ ker α_x`.
+$`\beta(d\Psi(v)) = c(x)\, \alpha(v)` for all $`v`, and
+$`d\beta(d\Psi(v), d\Psi(w)) = c(x)\, d\alpha(v, w)` for $`v, w \in \ker \alpha_x`.
 
-Then `Ψ` can be corrected to a partial diffeomorphism `φ` which agrees with `Ψ` on `S` and pulls
-`β` back to a positive multiple of `α` on its source, so that its differential carries `ker α` to
-`ker β` and the coorientation given by `α` to the one given by `β`
-(`PartialDiffeomorph.exists_eqOn_mpullback_eq_smul`). At the points `x` of `S` the multiple is
-exactly `c x`, so `φ` induces multiplication by `c` on the contact lines along `S`. On the source
-of `Ψ` the forms `α` and `Ψ^* β` agree to first order on the contact hyperplanes along `S` up to
-the factor `c`
-(`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply_eq_smul` and
-`TauCeti.SmoothForm.mextDeriv_mpullback_comp_subtypeVal_apply_two_eq_mul`), so relative Gray
+Then $`\Psi` can be corrected to a partial diffeomorphism $`\varphi` which agrees with $`\Psi` on
+$`S` and pulls $`\beta` back to a positive multiple of $`\alpha` on its source, so that its
+differential carries $`\ker \alpha` to $`\ker \beta` and the coorientation given by $`\alpha` to the
+one given by $`\beta` ({forward}`PartialDiffeomorph.exists_eqOn_mpullback_eq_smul`). At the points
+$`x` of $`S` the multiple is exactly $`c(x)`, so $`\varphi` induces multiplication by $`c` on the
+contact lines along $`S`. On the source of $`\Psi` the forms $`\alpha` and $`\Psi^* \beta` agree to
+first order on the contact hyperplanes along $`S` up to the factor $`c`
+({name}`TauCeti.SmoothForm.coe_mpullback_comp_subtypeVal_apply_eq_smul` and
+{name}`TauCeti.SmoothForm.mextDeriv_mpullback_comp_subtypeVal_apply_two_eq_mul`), so relative Gray
 stability for such forms
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`) gives a partial
-diffeomorphism `Θ` fixing `S` with `Θ^* Ψ^* β` a positive multiple of `α`, and `φ = Ψ ∘ Θ`.
-Conversely, if a partial diffeomorphism pulls `β` back to `h α` for a pointwise multiplier `h`, then
-at each point where `α` is contact its differential satisfies the second condition with the factor
-`h` (`PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`, in
-`TauCeti.Geometry.Contact.Contactomorphism`).
+({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`) gives a partial
+diffeomorphism $`\Theta` fixing $`S` with $`\Theta^* \Psi^* \beta` a positive multiple of $`\alpha`,
+and $`\varphi = \Psi \circ \Theta`. Conversely, if a partial diffeomorphism pulls $`\beta` back to
+$`h \alpha` for a pointwise multiplier $`h`, then at each point where $`\alpha` is contact its
+differential satisfies the second condition with the factor $`h`
+({name}`PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`, in
+{module}`TauCeti.Geometry.Contact.Contactomorphism`).
 
-**Prescribed first-order data along an embedding.** Let `i : Q → M` be a smooth embedding and
-`g : Q → N` a smooth map inducing the topology of `Q`, and let `A q : T_{i q} M → T_{g q} N` be
-linear isomorphisms, smooth in tangent coordinates, extending the differential of `g` along `i`,
-`A q ∘ d i_q = d g_q`. If `α` is contact along `i(Q)` and, for a positive function `c` on `Q`,
+*Prescribed first-order data along an embedding.* Let $`i : Q \to M` be a smooth embedding and
+$`g : Q \to N` a smooth map inducing the topology of $`Q`, and let $`A q : T_{i q} M \to T_{g q} N`
+be linear isomorphisms, smooth in tangent coordinates, extending the differential of $`g` along
+$`i`, $`A q \circ d i_q = d g_q`. If $`\alpha` is contact along $`i(Q)` and, for a positive function
+$`c` on $`Q`,
 
-`β(A q v) = c q α(v)` for all `v`, and `dβ(A q v, A q w) = c q dα(v, w)` for `v, w ∈ ker α_{i q}`,
+$`\beta(A q v) = c q \alpha(v)` for all $`v`, and $`d\beta(A(q)(v), A(q)(w)) = c(q)\, d\alpha(v, w)`
+for $`v, w \in \ker \alpha_{i q}`,
 
-then there is a partial diffeomorphism `φ` from a neighbourhood of `i(Q)` with `φ ∘ i = g` which
-pulls `β` back to a positive multiple of `α` on its source, and to exactly `c q • α` at `i q`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`). The data `A` are
-first realized as the differential of a partial diffeomorphism `Ψ` with `Ψ ∘ i = g`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), which is then corrected as above.
-The factor `c` is the identification of the contact lines `TM / ker α` and `TN / ker β` along the
-submanifolds read in the trivializations given by `α` and `β`, and the second condition says that
-`A` is conformally symplectic for the Levi forms with respect to it. This is the step of the
-isotropic neighbourhood theorem that turns an identification of the full first-order data along
-the submanifolds into a germ of partial diffeomorphisms pulling `β` back to a positive multiple of
-`α`. Neither `M`, `N` nor `Q` need be compact, and `i(Q)` need not be isotropic. These conditions
-are also necessary, with `A q = dφ_{i q}`, so for each `c` they characterize the maps `g` that
-extend to such a `φ` with multiplier `c q` at `i q`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_iff`). The map `φ`
-is not claimed to have differential `A` along `i(Q)`.
+then there is a partial diffeomorphism $`\varphi` from a neighbourhood of $`i(Q)` with
+$`\varphi \circ i = g` which pulls $`\beta` back to a positive multiple of $`\alpha` on its source,
+and to exactly $`c q \cdot \alpha` at $`i(q)`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`). The data
+$`A` are first realized as the differential of a partial diffeomorphism $`\Psi` with
+$`\Psi \circ i = g` ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), which is
+then corrected as above. The factor $`c` is the identification of the contact lines
+$`TM / \ker \alpha` and $`TN / \ker \beta` along the submanifolds read in the trivializations given
+by $`\alpha` and $`\beta`, and the second condition says that $`A` is conformally symplectic for the
+Levi forms with respect to it. This is the step of the isotropic neighbourhood theorem that turns an
+identification of the full first-order data along the submanifolds into a germ of partial
+diffeomorphisms pulling $`\beta` back to a positive multiple of $`\alpha`. Neither $`M`, $`N` nor
+$`Q` need be compact, and $`i(Q)` need not be isotropic. These conditions are also necessary, with
+$`A(q) = d\varphi_{i(q)}`, so for each $`c` they characterize the maps $`g` that extend to such a
+$`\varphi` with multiplier $`c(q)` at $`i(q)`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_iff`). The
+map $`\varphi` is not claimed to have differential $`A` along $`i(Q)`.
 
 ## Main results
 
-* `PartialDiffeomorph.exists_eqOn_mpullback_eq_smul`: a partial diffeomorphism whose differential
-  carries the first-order contact data of `β` to those of `α` along `S`, up to a positive factor
-  `c`, agrees on `S` with a partial diffeomorphism from a neighbourhood of `S` pulling `β` back to a
-  positive multiple of `α`, which is `c` along `S`.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`: an identification
-  of the first-order contact data along an embedded submanifold, over a map `g`, extends `g` to a
-  partial diffeomorphism from a neighbourhood of the submanifold pulling `β` back to a positive
-  multiple of `α`, which induces the given factor `c` on the contact lines along the submanifold.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_iff`: for each `c`,
-  the maps `g` admitting such an extension are characterized by these first-order data.
+* {forward}`PartialDiffeomorph.exists_eqOn_mpullback_eq_smul`: a partial diffeomorphism whose
+  differential carries the first-order contact data of $`\beta` to those of $`\alpha` along $`S`, up
+  to a positive factor $`c`, agrees on $`S` with a partial diffeomorphism from a neighbourhood of
+  $`S` pulling $`\beta` back to a positive multiple of $`\alpha`, which is $`c` along $`S`.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul`: an
+  identification of the first-order contact data along an embedded submanifold, over a map $`g`,
+  extends $`g` to a partial diffeomorphism from a neighbourhood of the submanifold pulling $`\beta`
+  back to a positive multiple of $`\alpha`, which induces the given factor $`c` on the contact lines
+  along the submanifold.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_iff`: for
+  each $`c`, the maps $`g` admitting such an extension are characterized by these first-order data.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability) and Section 2.5 (neighbourhood theorems; the isotropic
   neighbourhood theorem compares two contact structures after identifying their first-order data
   along the submanifold).
@@ -110,17 +120,19 @@ namespace PartialDiffeomorph
 
 open TauCeti
 
-/-- **Correcting a partial diffeomorphism to a conformal pullback.** Let `Ψ` be a partial
-diffeomorphism from `M` to `N`, with `M` finite-dimensional, boundaryless and Hausdorff, let `S` be
-a set of points of its source at which the one-form `α` is contact, and let `c` be positive on `S`.
-Suppose that at
-every `x ∈ S` the differential of `Ψ` carries the first-order data of the one-form `β` to `c x`
-times those of `α`: `β(dΨ v) = c x α(v)` for every tangent vector `v`, and
-`dβ(dΨ v, dΨ w) = c x dα(v, w)` for `v` and `w` in `ker α_x`. Then there is a partial
-diffeomorphism `φ` from `M` to `N` whose source contains `S`, which agrees with `Ψ` on `S` and
-pulls `β` back to a positive multiple of `α` at every point of its source. Neither `S` nor `M` need
-be compact. At every `x ∈ S`, `φ` pulls `β` back to exactly `c x • α`, so it induces
-multiplication by `c x` on the contact lines, read in the trivializations given by `α` and `β`. -/
+/-- *Correcting a partial diffeomorphism to a conformal pullback.* Let {lean}`Ψ` be a partial
+diffeomorphism from {lean}`M` to {lean}`N`, with {lean}`M` finite-dimensional, boundaryless and
+Hausdorff, let {lean}`S` be a set of points of its source at which the one-form {lean}`α` is
+contact, and let {lean}`c` be positive on {lean}`S`. Suppose that at every $`x \in S` the
+differential of {lean}`Ψ` carries the first-order data of the one-form {lean}`β` to $`c(x)` times
+those of {lean}`α`: $`\beta(d\Psi(v)) = c(x)\, \alpha(v)` for every tangent vector $`v`, and
+$`d\beta(d\Psi(v), d\Psi(w)) = c(x)\, d\alpha(v, w)` for $`v` and $`w` in $`\ker \alpha_x`. Then
+there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains
+{lean}`S`, which agrees with {lean}`Ψ` on {lean}`S` and pulls {lean}`β` back to a positive multiple
+of {lean}`α` at every point of its source. Neither {lean}`S` nor {lean}`M` need be compact. At every
+$`x \in S`, $`\varphi` pulls {lean}`β` back to exactly $`c x \cdot \alpha`, so it induces
+multiplication by $`c(x)` on the contact lines, read in the trivializations given by {lean}`α` and
+{lean}`β`. -/
 theorem exists_eqOn_mpullback_eq_smul (Ψ : PartialDiffeomorph I K M N ∞) {S : Set M}
     (hS : S ⊆ Ψ.source) {c : M → ℝ} (hα : ∀ x ∈ S, IsContactFormAt α.val x)
     (hc : ∀ x ∈ S, 0 < c x)
@@ -174,17 +186,19 @@ variable {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [FiniteDimensional ℝ F] [K.Boundaryless] [T2Space N]
   [SecondCountableTopology M] [SecondCountableTopology N]
 
-/-- **Contact neighbourhood germs with prescribed first-order data.** Let `i : Q → M` be a smooth
-embedding of a nonempty manifold and `g : Q → N` a smooth map inducing the topology of `Q`, where
-`Q`, `M` and `N` are finite-dimensional, boundaryless, and `M` and `N` are Hausdorff and second
-countable. Let `A q : T_{i q} M → T_{g q} N` be linear isomorphisms, smooth in tangent coordinates,
-with `A q ∘ d i_q = d g_q`. Let the one-form `α` be contact along `i(Q)` and let `c` be a positive
-function on `Q` such that `β(A q v) = c q α(v)` for every tangent vector `v` at `i q`, and
-`dβ(A q v, A q w) = c q dα(v, w)` for `v` and `w` in `ker α_{i q}`. Then there is a partial
-diffeomorphism `φ` from `M` to `N` whose source contains `i(Q)`, with `φ ∘ i = g`, which pulls `β`
-back to a positive multiple of `α` at every point of its source, and to exactly `c q • α` at
-`i q`. So `φ` induces multiplication by `c` on the contact lines along `i(Q)`, read in the
-trivializations given by `α` and `β`. No compactness is needed. -/
+/-- *Contact neighbourhood germs with prescribed first-order data.* Let $`i : Q \to M` be a smooth
+embedding of a nonempty manifold and $`g : Q \to N` a smooth map inducing the topology of {lean}`Q`,
+where {lean}`Q`, {lean}`M` and {lean}`N` are finite-dimensional, boundaryless, and {lean}`M` and
+{lean}`N` are Hausdorff and second countable. Let $`A q : T_{i q} M \to T_{g q} N` be linear
+isomorphisms, smooth in tangent coordinates, with $`A q \circ d i_q = d g_q`. Let the one-form
+{lean}`α` be contact along $`i(Q)` and let {lean}`c` be a positive function on {lean}`Q` such that
+$`\beta(A q v) = c q \alpha(v)` for every tangent vector $`v` at $`i(q)`, and
+$`d\beta(A(q)(v), A(q)(w)) = c(q)\, d\alpha(v, w)` for $`v` and $`w` in $`\ker \alpha_{i q}`. Then
+there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains
+$`i(Q)`, with $`\varphi \circ i = g`, which pulls {lean}`β` back to a positive multiple of {lean}`α`
+at every point of its source, and to exactly $`c q \cdot \alpha` at $`i(q)`. So $`\varphi` induces
+multiplication by {lean}`c` on the contact lines along $`i(Q)`, read in the trivializations given by
+{lean}`α` and {lean}`β`. No compactness is needed. -/
 theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul (i : SmoothEmbedding J I ∞ Q M)
     {g : Q → N} (hg : ContMDiff J K ∞ g) (hgi : Topology.IsInducing g)
     {A : ∀ q, TangentSpace I (i q) →L[ℝ] TangentSpace K (g q)}
@@ -214,15 +228,16 @@ theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul (i : SmoothEmbedding
   exact ⟨φ, hφS, funext fun q ↦ hφΨ (mem_range_self q), hφ,
     fun q ↦ (hφc (i q) (mem_range_self q)).trans (by rw [hext])⟩
 
-/-- **Contact neighbourhood germs extending a map, characterized.** Along a smooth embedding
-`i : Q → M` of a nonempty manifold, with the one-form `α` contact along `i(Q)`, a map `g : Q → N`
-extends to a partial diffeomorphism `φ` from a neighbourhood of `i(Q)`, `φ ∘ i = g`, pulling `β`
-back to a positive multiple of `α` at every point of its source and to exactly `c q • α` at `i q`,
-exactly when `c` is positive, `g` is smooth and induces the topology of `Q`, and the differential of
-`g` extends along `i` to linear isomorphisms `A q : T_{i q} M → T_{g q} N`, smooth in tangent
-coordinates, carrying the first-order data of `β` to `c` times those of `α`: `β(A q v) = c q α(v)`,
-and `dβ(A q v, A q w) = c q dα(v, w)` for `v` and `w` in `ker α_{i q}`. For such a `φ`, one may take
-`A q = d φ_{i q}`. -/
+/-- *Contact neighbourhood germs extending a map, characterized.* Along a smooth embedding
+$`i : Q \to M` of a nonempty manifold, with the one-form {lean}`α` contact along $`i(Q)`, a map
+$`g : Q \to N` extends to a partial diffeomorphism $`\varphi` from a neighbourhood of $`i(Q)`,
+$`\varphi \circ i = g`, pulling {lean}`β` back to a positive multiple of {lean}`α` at every point of
+its source and to exactly $`c q \cdot \alpha` at $`i(q)`, exactly when {lean}`c` is positive,
+{lean}`g` is smooth and induces the topology of {lean}`Q`, and the differential of {lean}`g` extends
+along {lean}`i` to linear isomorphisms $`A q : T_{i q} M \to T_{g q} N`, smooth in tangent
+coordinates, carrying the first-order data of {lean}`β` to {lean}`c` times those of {lean}`α`:
+$`\beta(A q v) = c q \alpha(v)`, and $`d\beta(A(q)(v), A(q)(w)) = c(q)\, d\alpha(v, w)` for $`v` and
+$`w` in $`\ker \alpha_{i q}`. For such a $`\varphi`, one may take $`A q = d \varphi_{i q}`. -/
 theorem exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_iff (i : SmoothEmbedding J I ∞ Q M)
     {g : Q → N} (hα : ∀ q, IsContactFormAt α.val (i q)) {c : Q → ℝ} :
     (∃ φ : PartialDiffeomorph I K M N ∞, range i ⊆ φ.source ∧ ⇑φ ∘ i = g ∧

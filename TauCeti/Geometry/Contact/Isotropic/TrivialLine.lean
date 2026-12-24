@@ -15,77 +15,85 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic neighbourhoods of a contact structure with trivial contact line
 
-Let `D` be a contact structure on a manifold `M`, given by its hyperplanes alone, and let
-`i : Q → M` be an embedding which is isotropic for `D`. The contact structure need not be
-coorientable, so there may be no contact form with kernel `D` on all of `M`. Suppose that the
-contact line `TM ⧸ D` is trivial along `Q`, in the form of a smooth choice of nonzero covectors
-`σ q` annihilating `D (i q)`. Let `D'`, `j : Q → N` and `σ'` be data of the same kind.
+Let $`D` be a contact structure on a manifold $`M`, given by its hyperplanes alone, and let
+$`i : Q \to M` be an embedding which is isotropic for $`D`. The contact structure need not be
+coorientable, so there may be no contact form with kernel $`D` on all of $`M`. Suppose that the
+contact line $`TM / D` is trivial along $`Q`, in the form of a smooth choice of nonzero covectors
+$`\sigma q` annihilating $`D(i(q))`. Let $`D'`, $`j : Q \to N` and $`\sigma'` be data of the same
+kind.
 
 The first-order data of the isotropic neighbourhood theorem are then a smooth field of linear maps
-`C q : T_(i q) M → T_(j q) N` which maps the Levi orthogonal `(T_q Q)^⊥ ⊆ D (i q)` of the tangent
-image of `i` (`TauCeti.leviOrthogonal`) into that of `j`, conformally for the Levi forms of `D` and
-`D'` (`TauCeti.distributionLeviForm`) and the isomorphism of contact lines which is multiplication
-by a smooth positive function `c` in the trivializations `σ` and `σ'`:
+$`C q : T_{i q} M \to T_{j q} N` which maps the Levi orthogonal $`(T_q Q)^{\perp} \subseteq D(i(q))`
+of the tangent image of $`i` ({name}`TauCeti.leviOrthogonal`) into that of $`j`, conformally for the
+Levi forms of $`D` and $`D'` ({name}`TauCeti.distributionLeviForm`) and the isomorphism of contact
+lines which is multiplication by a smooth positive function $`c` in the trivializations $`\sigma`
+and $`\sigma'`:
 
-`σ'(L_D'(C v, C w)) = c q σ(L_D(v, w))`.
+$`\sigma'(L_D'(C v, C w)) = c q \sigma(L_D(v, w))`.
 
 A lift to the Levi orthogonals of a conformally symplectic isomorphism of conformal symplectic
-normal bundles over the identity of `Q` is such a `C`. An orientation-reversing identification of
-the contact lines is covered by replacing `σ'` with `-σ'`.
+normal bundles over the identity of $`Q` is such a $`C`. An orientation-reversing identification of
+the contact lines is covered by replacing $`\sigma'` with $`-\sigma'`.
 
-This file proves the **isotropic neighbourhood theorem** in this setting
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`):
-there is a partial diffeomorphism `φ` from a neighbourhood of `i(Q)` in `M` to `N` with
-`φ ∘ i = j`, whose differential carries `D` onto `D'` at every point of its source, and which pulls
-`σ' q` back to `c q • σ q` at `i q`, so that it induces exactly the given identification of contact
-lines along `Q`. Neither compactness of `Q` nor closedness of its images is assumed.
+This file proves the *isotropic neighbourhood theorem* in this setting
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`):
+there is a partial diffeomorphism $`\varphi` from a neighbourhood of $`i(Q)` in $`M` to $`N` with
+$`\varphi \circ i = j`, whose differential carries $`D` onto $`D'` at every point of its source, and
+which pulls $`\sigma' q` back to $`c q \cdot \sigma q` at $`i(q)`, so that it induces exactly the
+given identification of contact lines along $`Q`. Neither compactness of $`Q` nor closedness of its
+images is assumed.
 
-**The conformal symplectic normal map.** When `i(Q)` is closed in `M` and `C` maps the tangent
-image of `i` into that of `j`, as a lift of a map of conformal symplectic normal bundles does, `φ`
-can moreover be chosen so that `dφ_(i q) v - C q v` lies in the tangent image of `j` for every `v`
-in the Levi orthogonal of `i`
-(`exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap`, in
-the namespace `TauCeti.SmoothEmbedding`). So `φ` induces exactly the map
-`(T_q Q)^⊥ ⧸ di_q(T_q Q) → (T_q Q)^⊥' ⧸ dj_q(T_q Q)` given by `C` on conformal symplectic normal
-spaces, and not only a map homotopic to it.
+*The conformal symplectic normal map.* When $`i(Q)` is closed in $`M` and $`C` maps the tangent
+image of $`i` into that of $`j`, as a lift of a map of conformal symplectic normal bundles does,
+$`\varphi` can moreover be chosen so that $`d\varphi_{i(q)}(v) - C(q)(v)` lies in the tangent image
+of $`j` for every $`v` in the Levi orthogonal of $`i`
+({forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap)}`exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). So $`\varphi` induces exactly the map
+$`(T_q Q)^{\perp} / di_q(T_q Q) \to (T_q Q)^{\perp'} / dj_q(T_q Q)` given by $`C` on conformal
+symplectic normal spaces, and not only a map homotopic to it.
 
 The proof reduces to the theorem for contact forms
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`).
-The trivialization `σ` gives a contact form `α` with kernel `D` on an open neighbourhood `W` of
-`i(Q)` which is a positive multiple of `σ` along `i`
-(`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`). The factor is smooth: along
-`i`, `α = k⁻¹ σ` for the function `k = σ(R_α)`, where `R_α` is the Reeb vector field of `α`, since
-`α(R_α) = 1`. On `W` the Levi orthogonal of `i` is `{v | α(v) = 0, dα(di ·, v) = 0}`
-(`TauCeti.mem_leviOrthogonal_iff_of_ker_eq`, `TauCeti.leviOrthogonal_comp_subtypeVal`), and `α`
-carries the Levi form of `D` to `dα`. So `C` is conformal for `dα` and `dβ`, with factor
-`c k / k'`, and the theorem for contact forms on `W` and `W'` gives `φ`, read in `M` and `N`
-through the inclusions of `W` and `W'` (`PartialDiffeomorph.liftOpens`). That theorem pulls `β`
-back to exactly `(c k / k') • α` at `i q`; since `σ = k α` and `σ' = k' β` there, `φ` pulls `σ'`
-back to `k' (c k / k') k⁻¹ • σ = c • σ`. For the conformal symplectic normal map, the theorem for
-contact forms realizing it
-(`exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`,
-in the namespace `TauCeti.SmoothEmbedding`) is used instead, on `W`, where the image of `i` is
-still closed; read in `M`, the germ keeps its differential along `i`.
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_of_isHorizontalMap`).
+The trivialization $`\sigma` gives a contact form $`\alpha` with kernel $`D` on an open
+neighbourhood $`W` of $`i(Q)` which is a positive multiple of $`\sigma` along $`i`
+({name}`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`). The factor is smooth:
+along $`i`, $`\alpha = k^{-1} \sigma` for the function $`k = \sigma(R_{\alpha})`, where
+$`R_{\alpha}` is the Reeb vector field of $`\alpha`, since $`\alpha(R_{\alpha}) = 1`. On $`W` the
+Levi orthogonal of $`i` is $`\{v \mid \alpha(v) = 0,\ d\alpha(di(\cdot), v) = 0\}`
+({name}`TauCeti.mem_leviOrthogonal_iff_of_ker_eq`, {name}`TauCeti.leviOrthogonal_comp_subtypeVal`),
+and $`\alpha` carries the Levi form of $`D` to $`d\alpha`. So $`C` is conformal for $`d\alpha` and
+$`d\beta`, with factor $`c k / k'`, and the theorem for contact forms on $`W` and $`W'` gives
+$`\varphi`, read in $`M` and $`N` through the inclusions of $`W` and $`W'`
+({name}`PartialDiffeomorph.liftOpens`). That theorem pulls $`\beta` back to exactly
+$`(c k / k') \cdot \alpha` at $`i(q)`; since $`\sigma = k \alpha` and $`\sigma' = k' \beta` there,
+$`\varphi` pulls $`\sigma'` back to $`k' (c k / k') k^{-1} \cdot \sigma = c \cdot \sigma`. For the
+conformal symplectic normal map, the theorem for contact forms realizing it
+({name (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap)}`exists_partialDiffeomorph_comp_eq_mpullback_eq_smul_mfderiv_apply_eq_add_of_isHorizontalMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding`) is used instead, on $`W`, where the image of $`i`
+is still closed; read in $`M`, the germ keeps its differential along $`i`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`:
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`:
   the isotropic neighbourhood theorem for contact structures whose contact lines are trivial along
   the isotropic submanifold.
-* `exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap`, in
-  the namespace `TauCeti.SmoothEmbedding`: for a closed isotropic embedding, the germ can be chosen
-  to induce the map of conformal symplectic normal spaces given by `C` as well.
+* {forward (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap)}`exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap`,
+  in the namespace {name}`TauCeti.SmoothEmbedding`: for a closed isotropic embedding, the germ can
+  be chosen to induce the map of conformal symplectic normal spaces given by $`C` as well.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, which compares two contact structures
   after identifying their first-order data along the submanifold).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -110,10 +118,11 @@ variable {E E' H H' M Q : Type*}
   {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ Q] in
-/-- One side of the isotropic neighbourhood theorem: a contact form `α` defining `D` near the
-image of an isotropic embedding `i`, read on an open neighbourhood `W` of that image, together with
-the smooth positive function `k = σ(R_α)` with `α = k⁻¹ σ` along `i`, and the description of the
-Levi orthogonal and of the Levi form of `D` along `i` by `α`. -/
+/-- One side of the isotropic neighbourhood theorem: a contact form $`\alpha` defining {lean}`D`
+near the image of an isotropic embedding {lean}`i`, read on an open neighbourhood $`W` of that
+image, together with the smooth positive function $`k = \sigma(R_{\alpha})` with
+$`\alpha = k^{-1} \sigma` along {lean}`i`, and the description of the Levi orthogonal and of the
+Levi form of {lean}`D` along {lean}`i` by $`\alpha`. -/
 private theorem exists_isContactForm_eq_inv_mul (hD : IsContactDistribution I ∞ D)
     (i : SmoothEmbedding J I ∞ Q M) (hi : IsHorizontalMap J D i)
     {σ : Π q : Q, TangentSpace I (i q) →L[ℝ] ℝ}
@@ -200,11 +209,13 @@ variable {E E' F H H' G M N Q : Type*}
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [FiniteDimensional ℝ F] [I.Boundaryless]
   [J.Boundaryless] [K.Boundaryless] [T2Space M] [SecondCountableTopology M] [T2Space N]
   [SecondCountableTopology N] [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold J ∞ Q] in
-/-- A partial diffeomorphism `φ₀` between open subsets `W ⊆ M` and `W' ⊆ N`, pulling a contact
-form `β` defining `D'` on `W'` back to positive multiples of a contact form `α` defining `D` on
-`W`, carries `D` onto `D'` when read in `M` and `N`. If moreover `φ₀ ∘ i' = j'`, `α = k⁻¹ σ` and
-`β = k'⁻¹ σ'` along `i'` and `j'`, and `φ₀` pulls `β` back to `(c k / k') • α` along `i'`, then it
-pulls `σ'` back to `c • σ` along `i`. Along `i` its differential is that of `φ₀` along `i'`. -/
+/-- A partial diffeomorphism {lean}`φ₀` between open subsets $`W \subseteq M` and $`W' \subseteq N`,
+pulling a contact form {lean}`β` defining {lean}`D'` on {lean}`W'` back to positive multiples of a
+contact form {lean}`α` defining {lean}`D` on {lean}`W`, carries {lean}`D` onto {lean}`D'` when read
+in {lean}`M` and {lean}`N`. If moreover $`\varphi_0 \circ i' = j'`, $`\alpha = k^{-1} \sigma` and
+$`\beta = k'^{-1} \sigma'` along {lean}`i'` and {lean}`j'`, and {lean}`φ₀` pulls {lean}`β` back to
+$`(c k / k') \cdot \alpha` along {lean}`i'`, then it pulls {lean}`σ'` back to $`c \cdot \sigma`
+along {lean}`i`. Along {lean}`i` its differential is that of {lean}`φ₀` along {lean}`i'`. -/
 private theorem exists_partialDiffeomorph_of_opens {W : Opens M} {W' : Opens N}
     {i : Q → M} {i' : Q → W} (hi' : Subtype.val ∘ i' = i) {j : Q → N} {j' : Q → W'}
     (hj' : Subtype.val ∘ j' = j) {α : SmoothForm I W ℝ 1} {β : SmoothForm K W' ℝ 1}
@@ -268,11 +279,12 @@ private theorem exists_partialDiffeomorph_of_opens {W : Opens M} {W' : Opens N}
 omit [FiniteDimensional ℝ E'] [I.Boundaryless] [J.Boundaryless] [K.Boundaryless] [T2Space M]
   [SecondCountableTopology M] [T2Space N] [SecondCountableTopology N] [IsManifold J ∞ Q]
   [Nonempty Q] in
-/-- Read through contact forms `α` and `β` defining `D` and `D'` along `i'` and `j'`, with
-`α = k⁻¹ σ` and `β = k'⁻¹ σ'` there, linear maps `C q` mapping the Levi orthogonal of `i'` into
-that of `j'`, conformally for the Levi forms in the trivializations `σ` and `σ'` with factor `c`,
-map the Levi orthogonal `{v | α(v) = 0, dα(di' ·, v) = 0}` of `α` into that of `β`, conformally
-for `dα` and `dβ` with factor `c k / k'`. -/
+/-- Read through contact forms {lean}`α` and {lean}`β` defining {lean}`D` and {lean}`D'` along
+{lean}`i'` and {lean}`j'`, with $`\alpha = k^{-1} \sigma` and $`\beta = k'^{-1} \sigma'` there,
+linear maps $`C(q)` mapping the Levi orthogonal of {lean}`i'` into that of {lean}`j'`, conformally
+for the Levi forms in the trivializations {lean}`σ` and {lean}`σ'` with factor {lean}`c`, map the
+Levi orthogonal $`\{v \mid \alpha(v) = 0,\ d\alpha(di'(\cdot), v) = 0\}` of {lean}`α` into that of
+{lean}`β`, conformally for $`d\alpha` and $`d\beta` with factor $`c k / k'`. -/
 private theorem levi_conformal_of_isContactForm {W : Opens M} {W' : Opens N}
     {i' : Q → W} {j' : Q → W'} {α : SmoothForm I W ℝ 1} {β : SmoothForm K W' ℝ 1}
     {σ : Π q : Q, TangentSpace I (i' q : M) →L[ℝ] ℝ}
@@ -334,19 +346,21 @@ private theorem levi_conformal_of_isContactForm {W : Opens M} {W' : Opens N}
   rw [hα', hβ', hσu]
   field_simp [(hk₀ q).ne', (hk'₀ q).ne']
 
-/-- **The isotropic neighbourhood theorem for contact structures with trivial contact lines.**
-Let `D` and `D'` be contact structures on Hausdorff second-countable boundaryless manifolds `M` and
-`N` of the same finite dimension, and let `i : Q → M` and `j : Q → N` be smooth embeddings of a
-nonempty manifold, isotropic for `D` and `D'`. Suppose the contact lines are trivial along `Q`:
-`σ q` and `σ' q` are nonzero covectors annihilating `D (i q)` and `D' (j q)`, smooth in `q`. Let
-`C q : T_(i q) M → T_(j q) N` be linear maps, smooth on the pulled-back tangent bundle, which map
-the Levi orthogonal of the tangent image of `i` into that of `j` and are conformal there for the
-Levi forms read in these trivializations: `σ'(L_D'(C v, C w)) = c q σ(L_D(v, w))` for a smooth
-positive function `c`. Then there is a partial diffeomorphism `φ` from `M` to `N`, whose source
-contains `i(Q)`, with `φ ∘ i = j`, whose differential carries `D` onto `D'` at every point of its
-source, and which pulls `σ' q` back to `c q • σ q` at `i q`: it induces exactly the given
-identification of contact lines along `Q`. Neither `Q` nor `M` need be compact, and `D` and `D'`
-need not be coorientable away from the images. -/
+/-- *The isotropic neighbourhood theorem for contact structures with trivial contact lines.* Let
+{lean}`D` and {lean}`D'` be contact structures on Hausdorff second-countable boundaryless manifolds
+{lean}`M` and {lean}`N` of the same finite dimension, and let $`i : Q \to M` and $`j : Q \to N` be
+smooth embeddings of a nonempty manifold, isotropic for {lean}`D` and {lean}`D'`. Suppose the
+contact lines are trivial along {lean}`Q`: $`\sigma q` and $`\sigma' q` are nonzero covectors
+annihilating $`D(i(q))` and $`D'(j(q))`, smooth in $`q`. Let $`C q : T_{i q} M \to T_{j q} N` be
+linear maps, smooth on the pulled-back tangent bundle, which map the Levi orthogonal of the tangent
+image of {lean}`i` into that of {lean}`j` and are conformal there for the Levi forms read in these
+trivializations: $`\sigma'(L_D'(C v, C w)) = c q \sigma(L_D(v, w))` for a smooth positive function
+{lean}`c`. Then there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N`, whose
+source contains $`i(Q)`, with $`\varphi \circ i = j`, whose differential carries {lean}`D` onto
+{lean}`D'` at every point of its source, and which pulls $`\sigma' q` back to $`c q \cdot \sigma q`
+at $`i(q)`: it induces exactly the given identification of contact lines along {lean}`Q`. Neither
+{lean}`Q` nor {lean}`M` need be compact, and {lean}`D` and {lean}`D'` need not be coorientable away
+from the images. -/
 theorem exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap
     (hD : IsContactDistribution I ∞ D) (hD' : IsContactDistribution K ∞ D')
     (i : SmoothEmbedding J I ∞ Q M) (j : SmoothEmbedding J K ∞ Q N)
@@ -398,14 +412,14 @@ theorem exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap
     exists_partialDiffeomorph_of_opens hi' hj' hαD hβD hk₀ hk'₀ hαk hβk φ₀ hsrc hφi hφ hφα
   exact ⟨φ, hsrc', hφi', hφD, hφσ⟩
 
-/-- **The isotropic neighbourhood theorem for contact structures with trivial contact lines,
-realizing the conformal symplectic normal map.** In the setting of
-`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`,
-suppose moreover that `i(Q)` is closed in `M` and that `C q` maps the tangent image of `i` into
-that of `j`, as every lift of a map of conformal symplectic normal bundles does. Then `φ` can
-moreover be chosen so that `dφ_(i q) v - C q v` lies in the tangent image of `j` for every `v` in
-the Levi orthogonal of the tangent image of `i`: it induces on the conformal symplectic normal
-spaces exactly the map given by `C`. -/
+/-- *The isotropic neighbourhood theorem for contact structures with trivial contact lines,
+realizing the conformal symplectic normal map.* In the setting of
+{name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_comap_mfderiv_of_isHorizontalMap`,
+suppose moreover that $`i(Q)` is closed in {lean}`M` and that $`C(q)` maps the tangent image of
+{lean}`i` into that of {lean}`j`, as every lift of a map of conformal symplectic normal bundles
+does. Then $`\varphi` can moreover be chosen so that $`d\varphi_{i(q)}(v) - C(q)(v)` lies in the
+tangent image of {lean}`j` for every $`v` in the Levi orthogonal of the tangent image of {lean}`i`:
+it induces on the conformal symplectic normal spaces exactly the map given by {lean}`C`. -/
 theorem exists_partialDiffeomorph_comp_eq_comap_mfderiv_mfderiv_apply_eq_add_of_isHorizontalMap
     (hD : IsContactDistribution I ∞ D) (hD' : IsContactDistribution K ∞ D')
     (i : SmoothEmbedding J I ∞ Q M) (j : SmoothEmbedding J K ∞ Q N) (hic : IsClosed (range i))

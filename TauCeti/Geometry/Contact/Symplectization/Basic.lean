@@ -19,71 +19,82 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.LinearAlgebra.BilinearForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectization of a contact form
 
-Let `α` be a one-form on a manifold `M`. Its **symplectization** is the product `ℝ × M`, with real
-coordinate `t`, carrying the one-form
+Let $`\alpha` be a one-form on a manifold $`M`. Its *symplectization* is the product
+$`\mathbb{R} \times M`, with real coordinate $`t`, carrying the one-form
 
-`θ = eᵗ α` (`TauCeti.SmoothForm.symplectization α`),
+$`\theta = e^t \alpha` ({forward}`TauCeti.SmoothForm.symplectization`),
 
-where `α` is pulled back along the projection to `M`. Its exterior derivative is
-`dθ = eᵗ (dt ∧ α + dα)`: on tangent vectors `(s, v)` and `(t', w)` at `(t, x)` it takes the value
-`eᵗ (s α(w) - t' α(v) + dα(v, w))` (`TauCeti.SmoothForm.mextDeriv_symplectization_apply`).
-The two-form `dθ` is symplectic exactly when `α` is a contact form
-(`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`). Closedness is automatic, and
-nondegeneracy is, at each point, the linear algebra of
-`Module.Dual.isContact_iff_nondegenerate_symplectizationForm`.
+where $`\alpha` is pulled back along the projection to $`M`. Its exterior derivative is
+$`d\theta = e^t (dt \wedge \alpha + d\alpha)`: on tangent vectors $`(s, v)` and $`(t', w)` at
+$`(t, x)` it takes the value $`e^t (s \alpha(w) - t' \alpha(v) + d\alpha(v, w))`
+({forward}`TauCeti.SmoothForm.mextDeriv_symplectization_apply`). The two-form $`d\theta` is
+symplectic exactly when $`\alpha` is a contact form
+({forward}`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`). Closedness is
+automatic, and nondegeneracy is, at each point, the linear algebra of
+{name}`Module.Dual.isContact_iff_nondegenerate_symplectizationForm`.
 
-With the conventions `ω = -dλ` for exact symplectic manifolds and `ι_Z ω = -λ` for their Liouville
-fields, the symplectization of a contact form is the exact symplectic manifold
-`(ℝ × M, ω = dθ)` with primitive `λ = -θ`. Its Liouville field is the unit vector field `∂_t` along
-the real factor: `ι_(∂_t) dθ = θ`
-(`TauCeti.SmoothForm.interior_mextDeriv_symplectization`), so `∂_t` is a Liouville vector field of
-`dθ` (`TauCeti.SmoothForm.isLiouvilleVectorField_symplectization`).
+With the conventions $`\omega = -d\lambda` for exact symplectic manifolds and
+$`\iota_Z \omega = -\lambda` for their Liouville fields, the symplectization of a contact form is
+the exact symplectic manifold $`(\mathbb{R} \times M, \omega = d\theta)` with primitive
+$`\lambda = -\theta`. Its Liouville field is the unit vector field $`\partial_t` along the real
+factor: $`\iota_{\partial_t} d\theta = \theta`
+({forward}`TauCeti.SmoothForm.interior_mextDeriv_symplectization`), so $`\partial_t` is a Liouville
+vector field of $`d\theta` ({forward}`TauCeti.SmoothForm.isLiouvilleVectorField_symplectization`).
 
-If a smooth map `F : M → M'` pulls a one-form `α'` back to `f α` for a smooth positive function
-`f`, then its lift `(t, x) ↦ (t - log f(x), F(x))` pulls `eᵗ α'` back to `eᵗ α`
-(`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`). For a
-coorientation-preserving contactomorphism this is its lift to the symplectizations; it preserves
-the primitive `θ` and not only `dθ`. Taking `F` to be the identity, the map
-`(t, x) ↦ (t - log f(x), x)` pulls the symplectization form of `f α` back to that of `α`.
+If a smooth map $`F : M \to M'` pulls a one-form $`\alpha'` back to $`f \alpha` for a smooth
+positive function $`f`, then its lift $`(t, x) \mapsto (t - \log f(x), F(x))` pulls $`e^t \alpha'`
+back to $`e^t \alpha` ({forward}`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`).
+For a coorientation-preserving contactomorphism this is its lift to the symplectizations; it
+preserves the primitive $`\theta` and not only $`d\theta`. Taking $`F` to be the identity, the map
+$`(t, x) \mapsto (t - \log f(x), x)` pulls the symplectization form of $`f \alpha` back to that of
+$`\alpha`.
 
-If instead `f` is negative, the lift for `-f` pulls the symplectization form of `-α'` back to that
-of `α` (`TauCeti.SmoothForm.mpullback_symplectizationLift_neg_symplectization`). For a nowhere
-vanishing `α`, the strict lift has no free constant: a map `(t, x) ↦ (φ(t, x), F(x))` covering `F`
-pulls `eᵗ α'` back to `eᵗ α` only when `f > 0` and `φ(t, x) = t - log f(x)`
-(`TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`).
+If instead $`f` is negative, the lift for $`-f` pulls the symplectization form of $`-\alpha'` back
+to that of $`\alpha`
+({forward}`TauCeti.SmoothForm.mpullback_symplectizationLift_neg_symplectization`). For a nowhere
+vanishing $`\alpha`, the strict lift has no free constant: a map
+$`(t, x) \mapsto (\varphi(t, x), F(x))` covering $`F` pulls $`e^t \alpha'` back to $`e^t \alpha`
+only when $`f > 0` and $`\varphi(t, x) = t - \log f(x)`
+({forward}`TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`).
 
-This file treats the symplectization of a chosen contact form, that is, of a trivialized
-cooriented contact structure. In terms of the annihilator line `(ker α)⁰ ⊂ T*M`, the point
-`(t, x)` corresponds to the covector `eᵗ α_x` of its positive half.
+This file treats the symplectization of a chosen contact form, that is, of a trivialized cooriented
+contact structure. In terms of the annihilator line $`(\ker \alpha)^0 \subset T\cdot M`, the point
+$`(t, x)` corresponds to the covector $`e^t \alpha_x` of its positive half.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.symplectization α`: the one-form `eᵗ α` on `ℝ × M`.
-* `TauCeti.symplectizationLift`: the map `(t, x) ↦ (t - log f(x), F(x))`.
+* {forward}`TauCeti.SmoothForm.symplectization`: the one-form $`e^t \alpha`
+  on $`\mathbb{R} \times M`.
+* {forward}`TauCeti.symplectizationLift`: the map $`(t, x) \mapsto (t - \log f(x), F(x))`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.mpullback_prodMk_symplectization`: the slice `{c} × M` pulls `eᵗ α` back to
-  `e^c α`.
-* `TauCeti.SmoothForm.mextDeriv_symplectization_apply`: `d(eᵗ α) = eᵗ (dt ∧ α + dα)`.
-* `TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`: `d(eᵗ α)` is symplectic exactly
-  when `α` is a contact form.
-* `TauCeti.SmoothForm.interior_mextDeriv_symplectization`,
-  `TauCeti.SmoothForm.isLiouvilleVectorField_symplectization`: `∂_t` is the Liouville field.
-* `TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`: lifts of conformal maps of
-  one-forms preserve the symplectization form.
-* `TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`: uniqueness of the
-  strict lift.
+* {forward}`TauCeti.SmoothForm.mpullback_prodMk_symplectization`: the slice $`\{c\} \times M` pulls
+  $`e^t \alpha` back to $`e^c \alpha`.
+* {forward}`TauCeti.SmoothForm.mextDeriv_symplectization_apply`:
+  $`d(e^t \alpha) = e^t (dt \wedge \alpha + d\alpha)`.
+* {forward}`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`: $`d(e^t \alpha)` is
+  symplectic exactly when $`\alpha` is a contact form.
+* {forward}`TauCeti.SmoothForm.interior_mextDeriv_symplectization`,
+  {forward}`TauCeti.SmoothForm.isLiouvilleVectorField_symplectization`: $`\partial_t` is the
+  Liouville field.
+* {forward}`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`: lifts of conformal
+  maps of one-forms preserve the symplectization form.
+* {forward}`TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`: uniqueness
+  of the strict lift.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (the symplectization of a contact manifold).
 -/
 
@@ -101,21 +112,21 @@ namespace SmoothForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The **symplectization form** `eᵗ α` on `ℝ × M` of a one-form `α` on `M`, where `t` is the real
-coordinate and `α` is pulled back along the projection to `M`. When `α` is a contact form, its
-exterior derivative is a symplectic form
-(`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`). -/
+/-- The *symplectization form* $`e^t \alpha` on $`\mathbb{R} \times M` of a one-form {lean}`α` on
+{lean}`M`, where $`t` is the real coordinate and {lean}`α` is pulled back along the projection to
+{lean}`M`. When {lean}`α` is a contact form, its exterior derivative is a symplectic form
+({forward}`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`). -/
 def symplectization (α : SmoothForm I M ℝ 1) : SmoothForm (𝓘(ℝ).prod I) (ℝ × M) ℝ 1 :=
   ⟨fun p ↦ Real.exp p.1 • (mpullback Prod.snd contMDiff_snd α).val p,
     ((mpullback Prod.snd contMDiff_snd α).isSmoothForm.fun_smul
       (Real.contDiff_exp.contMDiff.comp contMDiff_fst)).mem_smoothBundleForms⟩
 
-/-- The symplectization form is `eᵗ` times the pullback of the form along the projection. -/
+/-- The symplectization form is $`e^t` times the pullback of the form along the projection. -/
 theorem coe_symplectization (α : SmoothForm I M ℝ 1) :
     α.symplectization.val = fun p ↦ Real.exp p.1 • (mpullback Prod.snd contMDiff_snd α).val p :=
   (rfl)
 
-/-- The symplectization form of `-α` is minus that of `α`. -/
+/-- The symplectization form of $`-\alpha` is minus that of {lean}`α`. -/
 @[simp]
 theorem symplectization_neg (α : SmoothForm I M ℝ 1) :
     (-α).symplectization = -α.symplectization := by
@@ -123,7 +134,7 @@ theorem symplectization_neg (α : SmoothForm I M ℝ 1) :
   funext p
   simp only [coe_symplectization, map_neg, NegMemClass.coe_neg, Pi.neg_apply, smul_neg]
 
-/-- The symplectization form sends a tangent vector `(s, v)` at `(t, x)` to `eᵗ α_x(v)`. -/
+/-- The symplectization form sends a tangent vector $`(s, v)` at $`(t, x)` to $`e^t \alpha_x(v)`. -/
 @[simp]
 theorem symplectization_apply (α : SmoothForm I M ℝ 1) (p : ℝ × M)
     (v : TangentSpace (𝓘(ℝ).prod I) p) :
@@ -132,8 +143,8 @@ theorem symplectization_apply (α : SmoothForm I M ℝ 1) (p : ℝ × M)
   simp only [coe_symplectization, _root_.smul_apply, smul_eq_mul,
     mpullback_snd_apply, Matrix.vec_single_eq_const]
 
-/-- The slice `x ↦ (c, x)` of the symplectization at height `c` pulls the symplectization form
-`eᵗ α` back to `e^c α`. -/
+/-- The slice $`x \mapsto (c, x)` of the symplectization at height {lean}`c` pulls the
+symplectization form $`e^t \alpha` back to $`e^c \alpha`. -/
 @[simp]
 theorem mpullback_prodMk_symplectization (α : SmoothForm I M ℝ 1) (c : ℝ) :
     mpullback (fun x ↦ (c, x)) ((contMDiff_const (I' := 𝓘(ℝ))).prodMk contMDiff_id)
@@ -149,9 +160,10 @@ theorem mpullback_prodMk_symplectization (α : SmoothForm I M ℝ 1) (c : ℝ) :
   simpa [coe_symplectization] using hx
 
 variable (I) in
-/-- The exterior derivative of the symplectization form `eᵗ α` is `eᵗ (dt ∧ α + dα)`: it takes the
-value `eᵗ (s α_x(w) - s' α_x(v) + dα_x(v, w))` on tangent vectors `(s, v)` and `(s', w)` at
-`(t, x)`. -/
+/-- The exterior derivative of the symplectization form $`e^t \alpha` is
+$`e^t (dt \wedge \alpha + d\alpha)`: it takes the value
+$`e^t (s \alpha_x(w) - s' \alpha_x(v) + d\alpha_x(v, w))` on tangent vectors $`(s, v)` and
+$`(s', w)` at $`(t, x)`. -/
 theorem mextDeriv_symplectization_apply (α : SmoothForm I M ℝ 1) (p : ℝ × M)
     (v w : TangentSpace (𝓘(ℝ).prod I) p) :
     mextDeriv α.symplectization.val p ![v, w] =
@@ -203,9 +215,10 @@ theorem eval₂_mextDerivₗ_symplectization (α : SmoothForm I M ℝ 1) (p : �
   rw [SmoothBundleForm.eval₂_apply, mextDerivₗ_apply, mextDeriv_symplectization_apply,
     SmoothBundleForm.eval₂_apply, mextDerivₗ_apply]
 
-/-- At a point `(t, x)` of `ℝ × M`, the exterior derivative of the symplectization form is `eᵗ`
-times the symplectization form `Module.Dual.symplectizationForm` of the covector `α_x` and the
-bilinear form `dα_x`, read through the splitting `T_(t, x)(ℝ × M) = ℝ × T_x M`. -/
+/-- At a point $`(t, x)` of $`\mathbb{R} \times M`, the exterior derivative of the symplectization
+form is $`e^t` times the symplectization form {name}`Module.Dual.symplectizationForm` of the
+covector $`\alpha_x` and the bilinear form $`d\alpha_x`, read through the splitting
+$`T_{t, x}(\mathbb{R} \times M) = \mathbb{R} \times T_x M`. -/
 private theorem bilinFormAt_mextDerivₗ_symplectization (α : SmoothForm I M ℝ 1) (p : ℝ × M) :
     (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization).bilinFormAt p =
       LinearMap.BilinForm.congr
@@ -225,9 +238,9 @@ private theorem bilinFormAt_mextDerivₗ_symplectization (α : SmoothForm I M �
     ContinuousLinearEquiv.prodCongr_apply, ContinuousLinearEquiv.refl_symm,
     ContinuousLinearEquiv.coe_refl', id_eq]
 
-/-- **The symplectization is nondegenerate over the contact points.** At a point `(t, x)`, the
-exterior derivative `d(eᵗ α)` of the symplectization form is nondegenerate exactly when `α` is a
-contact form at `x`. -/
+/-- *The symplectization is nondegenerate over the contact points.* At a point $`(t, x)`, the
+exterior derivative $`d(e^t \alpha)` of the symplectization form is nondegenerate exactly when
+{lean}`α` is a contact form at $`x`. -/
 theorem nondegenerate_bilinFormAt_mextDerivₗ_symplectization_iff (α : SmoothForm I M ℝ 1)
     (p : ℝ × M) :
     ((mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization).bilinFormAt p).Nondegenerate ↔
@@ -236,8 +249,8 @@ theorem nondegenerate_bilinFormAt_mextDerivₗ_symplectization_iff (α : SmoothF
     TauCeti.BilinForm.nondegenerate_smul_iff (IsRegular.of_ne_zero (Real.exp_pos p.1).ne'),
     isContactFormAt_iff_isContact, Module.Dual.isContact_iff_nondegenerate_symplectizationForm]
 
-/-- **The symplectization is symplectic.** The exterior derivative `d(eᵗ α)` of the
-symplectization form is nondegenerate exactly when `α` is a contact form. -/
+/-- *The symplectization is symplectic.* The exterior derivative $`d(e^t \alpha)` of the
+symplectization form is nondegenerate exactly when {lean}`α` is a contact form. -/
 theorem isNondegenerate_mextDerivₗ_symplectization_iff {α : SmoothForm I M ℝ 1} :
     SmoothTwoForm.IsNondegenerate (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization) ↔
       α.IsContactForm := by
@@ -252,8 +265,9 @@ theorem isNondegenerate_mextDerivₗ_symplectization_iff {α : SmoothForm I M �
   rw [SmoothTwoForm.isNondegenerate_iff_separatingLeft, isContactForm_iff_forall_isContactFormAt]
   exact ⟨fun h x ↦ (key ((0 : ℝ), x)).1 (h ((0 : ℝ), x)), fun h p ↦ (key p).2 (h p.2)⟩
 
-/-- **The symplectization is symplectic.** The exterior derivative `d(eᵗ α)` of the
-symplectization form is a symplectic form on `ℝ × M` exactly when `α` is a contact form. -/
+/-- *The symplectization is symplectic.* The exterior derivative $`d(e^t \alpha)` of the
+symplectization form is a symplectic form on $`\mathbb{R} \times M` exactly when {lean}`α` is a
+contact form. -/
 theorem isSymplectic_mextDerivₗ_symplectization_iff {α : SmoothForm I M ℝ 1} :
     SmoothTwoForm.IsSymplectic (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization) ↔
       α.IsContactForm :=
@@ -268,8 +282,8 @@ theorem IsContactForm.isSymplectic_mextDerivₗ_symplectization {α : SmoothForm
 
 /-! ### The Liouville field -/
 
-/-- **The Liouville field of the symplectization.** The unit vector field `∂_t` along the real
-factor of `ℝ × M` satisfies `ι_(∂_t) d(eᵗ α) = eᵗ α`. -/
+/-- *The Liouville field of the symplectization.* The unit vector field $`\partial_t` along the real
+factor of $`\mathbb{R} \times M` satisfies $`\iota_{\partial_t} d(e^t \alpha) = e^t \alpha`. -/
 theorem interior_mextDeriv_symplectization (α : SmoothForm I M ℝ 1) :
     (mextDeriv α.symplectization.val).interior
         (Manifold.prodVectorField (constVectorField (1 : ℝ)) (0 : (x : M) → TangentSpace I x)) =
@@ -291,8 +305,8 @@ theorem interior_mextDeriv_symplectization (α : SmoothForm I M ℝ 1) :
     sub_zero, add_zero]
   rw [constVectorField_apply, ContinuousLinearEquiv.apply_symm_apply, one_mul]
 
-/-- **The Liouville field of the symplectization.** The unit vector field `∂_t` along the real
-factor of `ℝ × M` is a Liouville vector field of `d(eᵗ α)`. -/
+/-- *The Liouville field of the symplectization.* The unit vector field $`\partial_t` along the real
+factor of $`\mathbb{R} \times M` is a Liouville vector field of $`d(e^t \alpha)`. -/
 theorem isLiouvilleVectorField_symplectization (α : SmoothForm I M ℝ 1) :
     IsLiouvilleVectorField (mextDeriv α.symplectization.val)
       (Manifold.prodVectorField (constVectorField (1 : ℝ)) (0 : (x : M) → TangentSpace I x)) := by
@@ -315,10 +329,11 @@ variable {E H M E' H' M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [To
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
 
-/-- The lift `(t, x) ↦ (t - log f(x), F(x))` of a map `F : M → M'` to `ℝ × M → ℝ × M'`, for a
-function `f` on `M`. When `F` pulls a one-form `α'` back to `f α` with `f` positive, it pulls the
-symplectization form of `α'` back to that of `α`
-(`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`). -/
+/-- The lift $`(t, x) \mapsto (t - \log f(x), F(x))` of a map $`F : M \to M'` to
+$`\mathbb{R} \times M \to \mathbb{R} \times M'`, for a function {lean}`f` on {lean}`M`. When
+{lean}`F` pulls a one-form $`\alpha'` back to $`f \alpha` with {lean}`f` positive, it pulls the
+symplectization form of $`\alpha'` back to that of $`\alpha`
+({forward}`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`). -/
 def symplectizationLift (F : M → M') (f : M → ℝ) (p : ℝ × M) : ℝ × M' :=
   (p.1 - Real.log (f p.2), F p.2)
 
@@ -336,8 +351,8 @@ theorem contMDiff_symplectizationLift {F : M → M'} (hF : ContMDiff I I' ∞ F)
   (contMDiff_fst.sub ((hf.log hf₀).comp contMDiff_snd)).prodMk (hF.comp contMDiff_snd)
 
 omit [TopologicalSpace M] [TopologicalSpace M'] in
-/-- The lift `(t, x) ↦ (t - log f(x), F(x))` of a surjective map is surjective, for every
-function `f`. -/
+/-- The lift $`(t, x) \mapsto (t - \log f(x), F(x))` of a surjective map is surjective, for every
+function {lean}`f`. -/
 theorem symplectizationLift_surjective {F : M → M'} (hF : Function.Surjective F) (f : M → ℝ) :
     Function.Surjective (symplectizationLift F f) := fun q ↦ by
   obtain ⟨x, hx⟩ := hF q.2
@@ -345,7 +360,7 @@ theorem symplectizationLift_surjective {F : M → M'} (hF : Function.Surjective 
 
 namespace SmoothForm
 
-/-- Pulling back a symplectization form along a map covering `F` depends on its real component
+/-- Pulling back a symplectization form along a map covering {lean}`F` depends on its real component
 only through its exponential. No derivative of that component occurs. -/
 theorem mpullback_symplectization_apply_of_snd_eq {F : M → M'}
     (hF : ContMDiff I I' ∞ F) {f : M → ℝ} {α : SmoothForm I M ℝ 1}
@@ -373,11 +388,11 @@ theorem mpullback_symplectization_apply_of_snd_eq {F : M → M'}
   rw [h]
   ring
 
-/-- **Lifts of conformal maps preserve the symplectization form.** If a smooth map `F : M → M'`
-pulls a one-form `α'` back to `f α`, for a smooth positive function `f`, then its lift
-`(t, x) ↦ (t - log f(x), F(x))` pulls the symplectization form `eᵗ α'` back to `eᵗ α`. For a
-contactomorphism `F` preserving coorientations, this is its exact symplectic lift to the
-symplectizations. -/
+/-- *Lifts of conformal maps preserve the symplectization form.* If a smooth map $`F : M \to M'`
+pulls a one-form {lean}`α'` back to $`f \alpha`, for a smooth positive function {lean}`f`, then its
+lift $`(t, x) \mapsto (t - \log f(x), F(x))` pulls the symplectization form $`e^t \alpha'` back to
+$`e^t \alpha`. For a contactomorphism {lean}`F` preserving coorientations, this is its exact
+symplectic lift to the symplectizations. -/
 theorem mpullback_symplectizationLift_symplectization {F : M → M'} (hF : ContMDiff I I' ∞ F)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, 0 < f x) {α : SmoothForm I M ℝ 1}
     {α' : SmoothForm I' M' ℝ 1} (hα : ∀ x, (mpullback F hF α').val x = f x • α.val x) :
@@ -392,10 +407,11 @@ theorem mpullback_symplectizationLift_symplectization {F : M → M'} (hF : ContM
     symplectization_apply, symplectizationLift_apply, Real.exp_sub, Real.exp_log (hf₀ p.2)]
   field_simp [(hf₀ p.2).ne']
 
-/-- **Lifts of coorientation-reversing maps.** If a smooth map `F : M → M'` pulls a one-form `α'`
-back to `f α`, for a smooth negative function `f`, then the lift
-`(t, x) ↦ (t - log(-f(x)), F(x))` pulls the symplectization form `eᵗ (-α')` of the oppositely
-cooriented form back to `eᵗ α`. In terms of annihilator lines, it interchanges their two halves. -/
+/-- *Lifts of coorientation-reversing maps.* If a smooth map $`F : M \to M'` pulls a one-form
+{lean}`α'` back to $`f \alpha`, for a smooth negative function {lean}`f`, then the lift
+$`(t, x) \mapsto (t - \log(-f(x)), F(x))` pulls the symplectization form $`e^t (-\alpha')` of the
+oppositely cooriented form back to $`e^t \alpha`. In terms of annihilator lines, it interchanges
+their two halves. -/
 theorem mpullback_symplectizationLift_neg_symplectization {F : M → M'}
     (hF : ContMDiff I I' ∞ F) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, f x < 0)
     {α : SmoothForm I M ℝ 1} {α' : SmoothForm I' M' ℝ 1}
@@ -407,10 +423,11 @@ theorem mpullback_symplectizationLift_neg_symplectization {F : M → M'}
   mpullback_symplectizationLift_symplectization hF hf.neg (fun x ↦ neg_pos.2 (hf₀ x))
     fun x ↦ mpullback_neg_apply_eq_neg_smul (hα x)
 
-/-- **Uniqueness of the strict lift.** Let a smooth map `F : M → M'` pull a one-form `α'` back to
-`f α`, where `α` vanishes nowhere. If a smooth map of the form `(t, x) ↦ (φ(t, x), F(x))` pulls the
-symplectization form `eᵗ α'` back to `eᵗ α`, then `f` is positive and the map is the lift
-`(t, x) ↦ (t - log f(x), F(x))`. In particular a strict lift of a contactomorphism to the
+/-- *Uniqueness of the strict lift.* Let a smooth map $`F : M \to M'` pull a one-form {lean}`α'`
+back to $`f \alpha`, where {lean}`α` vanishes nowhere. If a smooth map of the form
+$`(t, x) \mapsto (\varphi(t, x), F(x))` pulls the symplectization form $`e^t \alpha'` back to
+$`e^t \alpha`, then {lean}`f` is positive and the map is the lift
+$`(t, x) \mapsto (t - \log f(x), F(x))`. In particular a strict lift of a contactomorphism to the
 symplectizations has no free additive constant. -/
 theorem eq_symplectizationLift_of_mpullback_symplectization_eq {F : M → M'}
     (hF : ContMDiff I I' ∞ F) {f : M → ℝ} {α : SmoothForm I M ℝ 1} {α' : SmoothForm I' M' ℝ 1}

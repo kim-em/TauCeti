@@ -8,68 +8,75 @@ module
 public import TauCeti.Geometry.Contact.Distribution
 public import TauCeti.Geometry.Manifold.Distribution.Coorientation.Quotient
 import TauCeti.Geometry.Manifold.Distribution.Coorientation.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coorientable contact structures and global contact forms
 
-A contact structure `ξ` (`TauCeti.IsContactDistribution`) is defined by its hyperplanes alone.
-Locally it is the kernel of a contact form, and the local contact forms at a point are the nonzero
-elements of the annihilator line `ξ⁰ ⊆ T*M` (`TauCeti.CotangentBundle.annihilatorSpace`). A global
-contact form with kernel `ξ` is extra data: it exists exactly when `ξ` is *coorientable*, that is,
-when the line `ξ⁰` admits a continuous section vanishing nowhere, and exactly when the smooth line
-bundle `ξ⁰` is trivial. As `ξ⁰` is the dual of the contact line `L = TM ⧸ ξ`, in which the Levi
-form of `ξ` takes its values, a global contact form also exists exactly when `L` is trivial
-(`exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient`, in the namespace
-`TauCeti.IsContactDistribution`). A continuous choice of nonzero covectors in `ξ⁰`, up to positive
-multiples, is a coorientation (`TauCeti.IsCoorientation`), and every coorientation is the
-coorientation of a contact form (`TauCeti.IsContactDistribution.exists_isContactForm_pos_smul`,
-`TauCeti.IsContactDistribution.exists_isContactForm_coorientation_eq`). On a nonempty connected
-manifold a coorientable contact structure has exactly two coorientations, those of `α` and `-α` for
-any contact form `α` defining it (`TauCeti.IsCoorientation.ncard_setOf_isCoorientation`,
-`TauCeti.SmoothForm.coorientation_neg`). Equivalently, a coorientation is an orientation of the
-contact line `L`, a continuous choice of a positive side of the contact hyperplanes
-(`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`), so
-a global contact form exists exactly when `L` is orientable
-(`exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient`, in the
-namespace `TauCeti.IsContactDistribution`).
+A contact structure $`\xi` ({name}`TauCeti.IsContactDistribution`) is defined by its hyperplanes
+alone. Locally it is the kernel of a contact form, and the local contact forms at a point are the
+nonzero elements of the annihilator line $`\xi^0 \subseteq T\cdot M`
+({name}`TauCeti.CotangentBundle.annihilatorSpace`). A global contact form with kernel $`\xi` is
+extra data: it exists exactly when $`\xi` is _coorientable_, that is, when the line $`\xi^0` admits
+a continuous section vanishing nowhere, and exactly when the smooth line bundle $`\xi^0` is trivial.
+As $`\xi^0` is the dual of the contact line $`L = TM / \xi`, in which the Levi form of $`\xi` takes
+its values, a global contact form also exists exactly when $`L` is trivial
+({forward (full := TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient)}`exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient`,
+in the namespace {name}`TauCeti.IsContactDistribution`). A continuous choice of nonzero covectors in
+$`\xi^0`, up to positive multiples, is a coorientation ({name}`TauCeti.IsCoorientation`), and every
+coorientation is the coorientation of a contact form
+({forward}`TauCeti.IsContactDistribution.exists_isContactForm_pos_smul`,
+{forward}`TauCeti.IsContactDistribution.exists_isContactForm_coorientation_eq`). On a nonempty
+connected manifold a coorientable contact structure has exactly two coorientations, those of
+$`\alpha` and $`-\alpha` for any contact form $`\alpha` defining it
+({name}`TauCeti.IsCoorientation.ncard_setOf_isCoorientation`,
+{name}`TauCeti.SmoothForm.coorientation_neg`). Equivalently, a coorientation is an orientation of
+the contact line $`L`, a continuous choice of a positive side of the contact hyperplanes
+({name}`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`),
+so a global contact form exists exactly when $`L` is orientable
+({forward (full := TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient)}`exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient`,
+in the namespace {name}`TauCeti.IsContactDistribution`).
 
 These statements specialize the results for smooth hyperplane fields in
-`TauCeti.Geometry.Manifold.Distribution.Coorientation`: a one-form with kernel a contact structure
-which vanishes nowhere is a contact form
-(`TauCeti.IsContactDistribution.isContactForm_and_kerDistribution_eq_iff`).
+{module}`TauCeti.Geometry.Manifold.Distribution.Coorientation`: a one-form with kernel a contact
+structure which vanishes nowhere is a contact form
+({name}`TauCeti.IsContactDistribution.isContactForm_and_kerDistribution_eq_iff`).
 
-Coorientability can also be asked for only along a subset. If the annihilator line has a
-continuous section vanishing nowhere along an inducing map `ι : X → M`, then some contact form
-with kernel `ξ` is defined on an open neighbourhood of the image of `ι`, and is a positive multiple
-of that section along `ι` (`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`),
-even when `ξ` is not coorientable on all of `M`.
+Coorientability can also be asked for only along a subset. If the annihilator line has a continuous
+section vanishing nowhere along an inducing map $`\iota : X \to M`, then some contact form with
+kernel $`\xi` is defined on an open neighbourhood of the image of $`\iota`, and is a positive
+multiple of that section along $`\iota`
+({forward}`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`), even when $`\xi` is
+not coorientable on all of $`M`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_isContactForm_pos_smul`: every coorientation of a contact
-  structure is induced by a global contact form.
-* `TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_continuous`: a
-  contact structure is the kernel of a global contact form exactly when it is coorientable.
-* `TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_trivialization`:
+* {forward}`TauCeti.IsContactDistribution.exists_isContactForm_pos_smul`: every coorientation of a
+  contact structure is induced by a global contact form.
+* {forward}`TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_continuous`:
+  a contact structure is the kernel of a global contact form exactly when it is coorientable.
+* {forward}`TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_trivialization`:
   a contact structure is the kernel of a global contact form exactly when its annihilator line
   bundle is smoothly trivial.
-* `exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient`, in the namespace
-  `TauCeti.IsContactDistribution`: equivalently, when its contact line `TM ⧸ ξ` is smoothly
-  trivial.
-* `TauCeti.IsContactDistribution.exists_isContactForm_coorientation_eq`: every coorientation of a
-  contact structure is the coorientation of a contact form.
-* `exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient`, in the
-  namespace `TauCeti.IsContactDistribution`: a contact structure is the kernel of a global contact
-  form exactly when its contact line `TM ⧸ ξ` is orientable.
-* `TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_isCoorientation`
+* {forward (full := TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient)}`exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient`,
+  in the namespace {name}`TauCeti.IsContactDistribution`: equivalently, when its contact line
+  $`TM / \xi` is smoothly trivial.
+* {forward}`TauCeti.IsContactDistribution.exists_isContactForm_coorientation_eq`: every
+  coorientation of a contact structure is the coorientation of a contact form.
+* {forward (full := TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient)}`exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient`,
+  in the namespace {name}`TauCeti.IsContactDistribution`: a contact structure is the kernel of a
+  global contact form exactly when its contact line $`TM / \xi` is orientable.
+* {forward}`TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_isCoorientation`
   states that a contact structure is the kernel of a global contact form exactly when it has a
   coorientation.
-* `TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`: a contact structure whose
-  annihilator line is trivial along a subset is the kernel of a contact form near it.
+* {forward}`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`: a contact structure
+  whose annihilator line is trivial along a subset is the kernel of a contact form near it.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Lemma 1.1.1 (coorientable contact structures and global contact forms).
 -/
 
@@ -91,10 +98,10 @@ namespace IsContactDistribution
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **Every coorientation of a contact structure comes from a contact form.** Let `σ` be a
-continuous section of the annihilator line `D⁰` of a contact structure `D` on a Hausdorff
-σ-compact manifold, vanishing nowhere. Then some contact form `α` with kernel `D` is, at every
-point, a positive multiple of `σ`. -/
+/-- *Every coorientation of a contact structure comes from a contact form.* Let {lean}`σ` be a
+continuous section of the annihilator line $`D^0` of a contact structure {lean}`D` on a Hausdorff
+σ-compact manifold, vanishing nowhere. Then some contact form $`\alpha` with kernel {lean}`D` is, at
+every point, a positive multiple of {lean}`σ`. -/
 theorem exists_isContactForm_pos_smul (hD : IsContactDistribution I ∞ D)
     (hσ : Continuous fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
       (E := fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) x (σ x))
@@ -111,9 +118,9 @@ theorem exists_isContactForm_pos_smul (hD : IsContactDistribution I ∞ D)
   obtain ⟨hαc, hαD⟩ := hD.isContactForm_and_kerDistribution_eq_iff.2 fun x ↦ (hα x).1
   exact ⟨α, hαc, hαD, fun x ↦ (hα x).2⟩
 
-/-- **A contact structure is the kernel of a global contact form exactly when it is
-coorientable.** On a Hausdorff σ-compact manifold, a contact structure `D` is the kernel of a
-global contact form exactly when its annihilator line `D⁰` has a continuous section vanishing
+/-- *A contact structure is the kernel of a global contact form exactly when it is
+coorientable.* On a Hausdorff σ-compact manifold, a contact structure {lean}`D` is the kernel of a
+global contact form exactly when its annihilator line $`D^0` has a continuous section vanishing
 nowhere. -/
 theorem exists_isContactForm_kerDistribution_eq_iff_exists_continuous
     (hD : IsContactDistribution I ∞ D) :
@@ -130,11 +137,11 @@ theorem exists_isContactForm_kerDistribution_eq_iff_exists_continuous
   exact hD.isContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous
     hD.finrank_sub_one_add_one
 
-/-- **A contact structure is the kernel of a global contact form exactly when its annihilator line
-is trivial.** On a nonempty Hausdorff σ-compact manifold, a contact structure `D` is the kernel of
-a contact form exactly when its annihilator line bundle `D⁰`
-(`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`) has a smooth linear trivialization over
-all of `M`. -/
+/-- *A contact structure is the kernel of a global contact form exactly when its annihilator line is
+trivial.* On a nonempty Hausdorff σ-compact manifold, a contact structure {lean}`D` is the kernel of
+a contact form exactly when its annihilator line bundle $`D^0`
+({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`) has a smooth linear trivialization
+over all of {lean}`M`. -/
 theorem exists_isContactForm_kerDistribution_eq_iff_exists_trivialization [Nonempty M]
     (hD : IsContactDistribution I ∞ D) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -151,11 +158,11 @@ theorem exists_isContactForm_kerDistribution_eq_iff_exists_trivialization [Nonem
   exact hD.isContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization
     hD.finrank_sub_one_add_one
 
-/-- **A contact structure is the kernel of a global contact form exactly when its contact line is
-trivial.** On a nonempty Hausdorff σ-compact manifold, a contact structure `D` is the kernel of a
-contact form exactly when its contact line `L = TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`), the line in which the Levi form of `D` takes
-its values, has a smooth linear trivialization over all of `M`. -/
+/-- *A contact structure is the kernel of a global contact form exactly when its contact line is
+trivial.* On a nonempty Hausdorff σ-compact manifold, a contact structure {lean}`D` is the kernel of
+a contact form exactly when its contact line $`L = TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`), the line in which the Levi form of
+{lean}`D` takes its values, has a smooth linear trivialization over all of {lean}`M`. -/
 theorem exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotient [Nonempty M]
     (hD : IsContactDistribution I ∞ D) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -175,10 +182,10 @@ theorem exists_isContactForm_kerDistribution_eq_iff_exists_trivialization_quotie
   exact hD.isContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization_quotient
     hD.finrank_sub_one_add_one
 
-/-- **Every coorientation of a contact structure is the coorientation of a contact form.** On a
-Hausdorff σ-compact manifold, every coorientation `o` of a contact structure `D`
-(`TauCeti.IsCoorientation`) is the coorientation of a contact form with kernel `D`: one positive
-for `o` at every point. -/
+/-- *Every coorientation of a contact structure is the coorientation of a contact form.* On a
+Hausdorff σ-compact manifold, every coorientation {lean}`o` of a contact structure {lean}`D`
+({name}`TauCeti.IsCoorientation`) is the coorientation of a contact form with kernel {lean}`D`: one
+positive for {lean}`o` at every point. -/
 theorem exists_isContactForm_coorientation_eq (hD : IsContactDistribution I ∞ D)
     {o : Π x : M, Orientation ℝ (CotangentBundle.annihilatorSpace I D x) (Fin 1)}
     (ho : IsCoorientation I D o) :
@@ -192,9 +199,9 @@ theorem exists_isContactForm_coorientation_eq (hD : IsContactDistribution I ∞ 
     ho.exists_coorientation_eq hD.isContMDiffDistribution hD.finrank_sub_one_add_one
   exact ⟨α, hα, (hD.isContactForm_and_kerDistribution_eq_iff.2 hα).1, rfl⟩
 
-/-- **A contact structure is the kernel of a global contact form exactly when it has a
-coorientation.** On a Hausdorff σ-compact manifold, a contact structure `D` is the kernel of a
-contact form exactly when it has a coorientation (`TauCeti.IsCoorientation`). -/
+/-- *A contact structure is the kernel of a global contact form exactly when it has a
+coorientation.* On a Hausdorff σ-compact manifold, a contact structure {lean}`D` is the kernel of a
+contact form exactly when it has a coorientation ({name}`TauCeti.IsCoorientation`). -/
 theorem exists_isContactForm_kerDistribution_eq_iff_exists_isCoorientation
     (hD : IsContactDistribution I ∞ D) :
     (∃ α : SmoothForm I M ℝ 1, α.IsContactForm ∧ α.kerDistribution = D) ↔
@@ -205,12 +212,13 @@ theorem exists_isContactForm_kerDistribution_eq_iff_exists_isCoorientation
   · exact ⟨fun _ ↦ ⟨isEmptyElim, isCoorientation_iff.2 isEmptyElim⟩, fun _ ↦ ⟨0, isEmptyElim⟩⟩
   exact (hD.isContMDiffDistribution.exists_isCoorientation_iff hD.finrank_sub_one_add_one).symm
 
-/-- **A contact structure is the kernel of a global contact form exactly when its contact line is
-orientable.** On a nonempty Hausdorff σ-compact manifold, a contact structure `D` is the kernel of a
-contact form exactly when its contact line `L = TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has an orientation. The orientations of `L`
-are the coorientations of `D`
-(`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`). -/
+/-- *A contact structure is the kernel of a global contact form exactly when its contact line is
+orientable.* On a nonempty Hausdorff σ-compact manifold, a contact structure {lean}`D` is the kernel
+of a contact form exactly when its contact line $`L = TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has an orientation. The orientations of
+$`L` are the coorientations of {lean}`D`
+({name}`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`).
+-/
 theorem exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrientation_quotient
     [Nonempty M] (hD : IsContactDistribution I ∞ D) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -230,12 +238,12 @@ theorem exists_isContactForm_kerDistribution_eq_iff_nonempty_vectorBundleOrienta
 
 end IsContactDistribution
 
-/-- **A contact structure with a trivial contact line along a subset is defined by a contact form
-near it.** Let `D` be a contact structure on a Hausdorff second-countable manifold, `ι : X → M` an
-inducing map, and `σ q` a nonzero covector annihilating `D (ι q)`, depending continuously on `q`.
-Then on some open neighbourhood `W` of the image of `ι` there is a contact form with kernel `D`,
-which at every point `ι q` is a positive multiple of `σ q`. The contact structure need not be
-coorientable away from the image. -/
+/-- *A contact structure with a trivial contact line along a subset is defined by a contact form
+near it.* Let {lean}`D` be a contact structure on a Hausdorff second-countable manifold,
+$`\iota : X \to M` an inducing map, and $`\sigma q` a nonzero covector annihilating $`D(\iota(q))`,
+depending continuously on $`q`. Then on some open neighbourhood $`W` of the image of {lean}`ι` there
+is a contact form with kernel {lean}`D`, which at every point $`\iota q` is a positive multiple of
+$`\sigma q`. The contact structure need not be coorientable away from the image. -/
 theorem IsContactDistribution.exists_opens_isContactForm_pos_smul [T2Space M]
     [SecondCountableTopology M] (hD : IsContactDistribution I ∞ D) {X : Type*} [TopologicalSpace X]
     {ι : X → M} (hι : Topology.IsInducing ι) {σ : Π q : X, TangentSpace I (ι q) →L[ℝ] ℝ}

@@ -9,50 +9,60 @@ public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangeRightExact
 public import TauCeti.Geometry.Hodge.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-change models of rational subspaces and their quotients
 
-Pure and mixed Hodge structures live on an integral module `Vℤ` together with abstract models
-`Vℚ` and `Vℂ` of its rational and complex scalar extensions. To regard a sub-object or a quotient
-of such a structure — a kernel, an image, a cokernel — as a structure of the same kind, one needs
-the same three carriers for it. This file builds them for a rational subspace `U ⊆ Vℚ`:
+Pure and mixed Hodge structures live on an integral module $`V_{\mathbb{Z}}` together with abstract
+models $`V_{\mathbb{Q}}` and $`V_{\mathbb{C}}` of its rational and complex scalar extensions. To
+regard a sub-object or a quotient of such a structure — a kernel, an image, a cokernel — as a
+structure of the same kind, one needs the same three carriers for it. This file builds them for a
+rational subspace $`U \subseteq V_{\mathbb{Q}}`:
 
-* the sub-object is carried by the integral vectors `integralSubmodule ιℚ U` of `U`, by `U`
-  itself, and by the complexification `rationalToComplexSubmodule hℚ hℂ U` of `U`;
-* the quotient is carried by `Vℤ ⧸ integralSubmodule ιℚ U`, by `Vℚ ⧸ U`, and by
-  `Vℂ ⧸ rationalToComplexSubmodule hℚ hℂ U`.
+* the sub-object is carried by the integral vectors
+  $`\operatorname{integralSubmodule}(\iota_{\mathbb{Q}}, U)` of $`U`, by $`U` itself, and by the
+  complexification $`\operatorname{rationalToComplexSubmodule}(h_{\mathbb{Q}}, h_{\mathbb{C}}, U)`
+  of $`U`;
+* the quotient is carried by
+  $`V_{\mathbb{Z}} / \operatorname{integralSubmodule}(\iota_{\mathbb{Q}}, U)`, by
+  $`V_{\mathbb{Q}} / U`, and by
+  $`V_{\mathbb{C}} / \operatorname{rationalToComplexSubmodule}(h_{\mathbb{Q}}, h_{\mathbb{C}}, U)`.
 
 In both cases the restricted, respectively induced, structure maps are base changes. For the
-rational model of the sub-object this is the statement that `U` is the localization of its
-integral vectors, since a rational vector becomes integral after clearing a denominator; it holds
-without any freeness or torsion hypothesis on `Vℤ`. The complex model of the sub-object follows
-from the tower `ℤ → ℚ → ℂ`, and both quotient models from right exactness of the tensor product.
-The inputs are Mathlib's localization of submodules (`Submodule.localized'` and its Galois
-insertion `Submodule.localized'gi`), `isLocalizedModule_iff_isBaseChange`, and
-`IsBaseChange.of_right_exact`.
+rational model of the sub-object this is the statement that $`U` is the localization of its integral
+vectors, since a rational vector becomes integral after clearing a denominator; it holds without any
+freeness or torsion hypothesis on $`V_{\mathbb{Z}}`. The complex model of the sub-object follows
+from the tower $`\mathbb{Z} \to \mathbb{Q} \to \mathbb{C}`, and both quotient models from right
+exactness of the tensor product. The inputs are Mathlib's localization of submodules
+({name}`Submodule.localized'` and its Galois insertion {name}`Submodule.localized'gi`),
+{name}`isLocalizedModule_iff_isBaseChange`, and {name}`IsBaseChange.of_right_exact`.
 
-The models are compatible with the ambient data: the complexification of the inclusion `U → Vℚ`
-and of the projection `Vℚ → Vℚ ⧸ U` are the inclusion and the projection of the complex models,
-and the lattice conjugation of each model is the one induced by the ambient lattice conjugation.
+The models are compatible with the ambient data: the complexification of the inclusion
+$`U \to V_{\mathbb{Q}}` and of the projection $`V_{\mathbb{Q}} \to V_{\mathbb{Q}} / U` are the
+inclusion and the projection of the complex models, and the lattice conjugation of each model is the
+one induced by the ambient lattice conjugation.
 
 ## Main declarations
 
-* `TauCeti.Hodge.integralSubmodule`: the integral vectors of a rational subspace.
-* `TauCeti.Hodge.isBaseChange_integralSubmoduleToRational` and
-  `TauCeti.Hodge.isBaseChange_integralSubmoduleToComplex`: a rational subspace and its
+* {forward}`TauCeti.Hodge.integralSubmodule`: the integral vectors of a rational subspace.
+* {forward}`TauCeti.Hodge.isBaseChange_integralSubmoduleToRational` and
+  {forward}`TauCeti.Hodge.isBaseChange_integralSubmoduleToComplex`: a rational subspace and its
   complexification are the rational and complex scalar extensions of its integral vectors.
-* `TauCeti.Hodge.isBaseChange_integralQuotientToRational` and
-  `TauCeti.Hodge.isBaseChange_integralQuotientToComplex`: the same for the quotients.
-* `TauCeti.Hodge.rationalMapToComplex_subtype` and `TauCeti.Hodge.rationalMapToComplex_mkQ`: the
-  inclusion and the projection complexify to the inclusion and the projection.
-* `TauCeti.Hodge.rationalToComplexSubmodule_comap_subtype`: complexification commutes with
+* {forward}`TauCeti.Hodge.isBaseChange_integralQuotientToRational` and
+  {forward}`TauCeti.Hodge.isBaseChange_integralQuotientToComplex`: the same for the quotients.
+* {forward}`TauCeti.Hodge.rationalMapToComplex_subtype` and
+  {forward}`TauCeti.Hodge.rationalMapToComplex_mkQ`: the inclusion and the projection complexify to
+  the inclusion and the projection.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_comap_subtype`: complexification commutes with
   taking the trace of a rational subspace on another.
-* `TauCeti.Hodge.rationalToComplexSubmodule_map_mkQ`: complexification commutes with passing to
-  the image of a rational subspace in a quotient.
-* `TauCeti.Hodge.latticeConjugation_integralSubmoduleToComplex` and
-  `TauCeti.Hodge.latticeConjugation_integralQuotientToComplex`: the lattice conjugations of the
-  models are induced by the ambient one.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_map_mkQ`: complexification commutes with
+  passing to the image of a rational subspace in a quotient.
+* {forward}`TauCeti.Hodge.latticeConjugation_integralSubmoduleToComplex` and
+  {forward}`TauCeti.Hodge.latticeConjugation_integralQuotientToComplex`: the lattice conjugations of
+  the models are induced by the ambient one.
 -/
 
 public section
@@ -72,8 +82,8 @@ variable {ιℚ : Vℤ →ₗ[ℤ] Vℚ} {ιℂ : Vℤ →ₗ[ℤ] Vℂ}
 section Rational
 
 variable (ιℚ) in
-/-- The integral vectors of a rational subspace `U`: those vectors of the integral module whose
-rationalization lies in `U`. -/
+/-- The integral vectors of a rational subspace {lean}`U`: those vectors of the integral module
+whose rationalization lies in {lean}`U`. -/
 def integralSubmodule (U : Submodule ℚ Vℚ) : Submodule ℤ Vℤ :=
   (U.restrictScalars ℤ).comap ιℚ
 
@@ -171,7 +181,8 @@ theorem integralQuotientToComplex_mk (U : Submodule ℚ Vℚ) (x : Vℤ) :
   (rfl)
 
 /-- The complexification of a rational subspace is the complex scalar extension of its integral
-vectors: extend first to `U` over `ℚ`, then to the complexification of `U` over `ℂ`. -/
+vectors: extend first to {lean}`U` over $`\mathbb{Q}`, then to the complexification of {lean}`U`
+over $`\mathbb{C}`. -/
 theorem isBaseChange_integralSubmoduleToComplex (U : Submodule ℚ Vℚ) :
     IsBaseChange ℂ (integralSubmoduleToComplex hℚ hℂ U) := by
   refine IsBaseChange.of_equiv
@@ -224,8 +235,8 @@ theorem rationalMapToComplex_mkQ (U : Submodule ℚ Vℚ) :
     (isBaseChange_integralQuotientToRational hℚ U)
     (isBaseChange_integralQuotientToComplex hℚ hℂ U) (Submodule.Quotient.mk x)
 
-/-- Complexifying the trace of a rational subspace `V` on a rational subspace `U` gives the trace
-of the complexification of `V` on the complexification of `U`. -/
+/-- Complexifying the trace of a rational subspace {lean}`V` on a rational subspace {lean}`U` gives
+the trace of the complexification of {lean}`V` on the complexification of {lean}`U`. -/
 theorem rationalToComplexSubmodule_comap_subtype (U V : Submodule ℚ Vℚ) :
     rationalToComplexSubmodule (isBaseChange_integralSubmoduleToRational hℚ U)
       (isBaseChange_integralSubmoduleToComplex hℚ hℂ U) (V.comap U.subtype) =
@@ -249,7 +260,7 @@ theorem rationalToComplexSubmodule_map_mkQ (U V : Submodule ℚ Vℚ) :
     (isBaseChange_integralQuotientToComplex hℚ hℂ U), rationalMapToComplex_mkQ]
 
 /-- Lattice conjugation preserves the complexification of a rational subspace, in the form taken
-by `TauCeti.Hodge.Conjugation.restrict` and `TauCeti.Hodge.Conjugation.quotient`. -/
+by {name}`TauCeti.Hodge.Conjugation.restrict` and {name}`TauCeti.Hodge.Conjugation.quotient`. -/
 theorem latticeConjugation_mem_rationalToComplexSubmodule (U : Submodule ℚ Vℚ) :
     ∀ x ∈ rationalToComplexSubmodule hℚ hℂ U,
       (latticeConjugation hℂ).toEquiv x ∈ rationalToComplexSubmodule hℚ hℂ U := fun x hx ↦ by

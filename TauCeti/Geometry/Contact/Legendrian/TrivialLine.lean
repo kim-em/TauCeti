@@ -11,47 +11,54 @@ import TauCeti.Geometry.Contact.Coorientation
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendrian neighbourhoods of a contact structure with trivial contact line
 
-Let `ξ` be a contact structure on a manifold `M` of dimension `2 n + 1`, given by its hyperplanes
-alone, and let `ι : Λ → M` be a Legendrian embedding of an `n`-manifold. The contact structure need
-not be coorientable, so there may be no contact form with kernel `ξ` on all of `M`. Suppose that
-the contact line `TM ⧸ ξ` is trivial along `Λ`, in the form of a continuous choice of nonzero
-covectors `σ q` annihilating `ξ (ι q)`: a trivialization of the dual line `ξ⁰` along `Λ`.
+Let $`\xi` be a contact structure on a manifold $`M` of dimension $`2 n + 1`, given by its
+hyperplanes alone, and let $`\iota : \Lambda \to M` be a Legendrian embedding of an $`n`-manifold.
+The contact structure need not be coorientable, so there may be no contact form with kernel $`\xi`
+on all of $`M`. Suppose that the contact line $`TM / \xi` is trivial along $`\Lambda`, in the form
+of a continuous choice of nonzero covectors $`\sigma q` annihilating $`\xi(\iota(q))`: a
+trivialization of the dual line $`\xi^0` along $`\Lambda`.
 
-The one-jet space `J¹Λ = T^* Λ × ℝ` carries the contact form `dz - λ`, for the Liouville form `λ`
-of `T^* Λ` (`TauCeti.SmoothForm.contactization`). This file proves that a neighbourhood of `ι(Λ)`
-is contactomorphic to a neighbourhood of the zero section of `J¹Λ`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`): there is
-a partial diffeomorphism `φ` from `J¹Λ` to `M`, defined on an open neighbourhood of the zero
-section, with `φ(0_q, 0) = ι q` for every `q`, whose differential carries the hyperplanes
-`ker (dz - λ)` onto the hyperplanes of `ξ` at every point of its source. Along the zero section it
-matches the given trivialization of the contact line with that of `J¹Λ` up to positive factors:
-`σ q ∘ dφ = c q • (dz - λ)` at `(0_q, 0)` with `c q > 0`. Neither compactness of `Λ` nor
-closedness of its image is assumed.
+The one-jet space $`J^1\Lambda = T^* \Lambda \times \mathbb{R}` carries the contact form
+$`dz - \lambda`, for the Liouville form $`\lambda` of $`T^* \Lambda`
+({name}`TauCeti.SmoothForm.contactization`). This file proves that a neighbourhood of
+$`\iota(\Lambda)` is contactomorphic to a neighbourhood of the zero section of $`J^1\Lambda`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`):
+there is a partial diffeomorphism $`\varphi` from $`J^1\Lambda` to $`M`, defined on an open
+neighbourhood of the zero section, with $`\varphi(0_q, 0) = \iota q` for every $`q`, whose
+differential carries the hyperplanes $`\ker (dz - \lambda)` onto the hyperplanes of $`\xi` at every
+point of its source. Along the zero section it matches the given trivialization of the contact line
+with that of $`J^1\Lambda` up to positive factors:
+$`\sigma(q) \circ d\varphi = c(q) \cdot (dz - \lambda)` at $`(0_q, 0)` with $`c(q) > 0`. Neither
+compactness of $`\Lambda` nor closedness of its image is assumed.
 
 This is the trivial-line case of the Legendrian neighbourhood theorem for contact structures. The
 proof reduces it to the strict theorem for contact forms
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`). The
-trivialization `σ` gives a contact form `α` with kernel `ξ` on an open neighbourhood `W` of
-`ι(Λ)`, a positive multiple of `σ` along `ι`
-(`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`). The embedding `ι` is
-Legendrian for `ker α` as a map into `W`, the strict theorem on `W` gives `φ` with `φ^* α = dz - λ`,
-and `φ` is read in `M` through the inclusion of `W`.
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`). The
+trivialization $`\sigma` gives a contact form $`\alpha` with kernel $`\xi` on an open neighbourhood
+$`W` of $`\iota(\Lambda)`, a positive multiple of $`\sigma` along $`\iota`
+({name}`TauCeti.IsContactDistribution.exists_opens_isContactForm_pos_smul`). The embedding $`\iota`
+is Legendrian for $`\ker \alpha` as a map into $`W`, the strict theorem on $`W` gives $`\varphi`
+with $`\varphi^* \alpha = dz - \lambda`, and $`\varphi` is read in $`M` through the inclusion of
+$`W`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`: the
-  Legendrian neighbourhood theorem for a contact structure whose contact line is trivial along the
-  Legendrian submanifold.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_kerDistribution_eq_contactization`:
+  the Legendrian neighbourhood theorem for a contact structure whose contact line is trivial along
+  the Legendrian submanifold.
 
 ## References
 
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, AMS (1997), Proposition 43.18.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5.
 -/
 
@@ -77,15 +84,17 @@ variable {E H Λ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
   [TopologicalSpace Λ] [ChartedSpace H Λ] [IsManifold I ∞ Λ] [J.Boundaryless]
   [SecondCountableTopology M]
 
-/-- **The Legendrian neighbourhood theorem for a contact structure with trivial contact line.**
-Let `D` be a contact structure on a Hausdorff second-countable manifold `M` and `ι : Λ → M` a
-smooth embedding of a nonempty manifold which is Legendrian for `D`. Suppose the contact line is
-trivial along `Λ`: `σ q` is a nonzero covector annihilating `D (ι q)`, depending continuously on
-`q`. Then there is a partial diffeomorphism `φ` from the one-jet space `J¹Λ = T^* Λ × ℝ` to `M`,
-whose source contains the zero section, with `φ(0_q, 0) = ι q` for every `q`, whose differential
-carries the kernel of `dz - λ` onto `D` at every point of its source, and which pulls `σ q` back to
-a positive multiple of `dz - λ` at `(0_q, 0)`. Neither compactness of `Λ` nor closedness of `ι(Λ)`
-nor coorientability of `D` is needed. -/
+/-- *The Legendrian neighbourhood theorem for a contact structure with trivial contact line.* Let
+{lean}`D` be a contact structure on a Hausdorff second-countable manifold {lean}`M` and
+$`\iota : \Lambda \to M` a smooth embedding of a nonempty manifold which is Legendrian for
+{lean}`D`. Suppose the contact line is trivial along {lean}`Λ`: $`\sigma q` is a nonzero covector
+annihilating $`D(\iota(q))`, depending continuously on $`q`. Then there is a partial diffeomorphism
+$`\varphi` from the one-jet space $`J^1\Lambda = T^* \Lambda \times \mathbb{R}` to {lean}`M`, whose
+source contains the zero section, with $`\varphi(0_q, 0) = \iota q` for every $`q`, whose
+differential carries the kernel of $`dz - \lambda` onto {lean}`D` at every point of its source, and
+which pulls $`\sigma q` back to a positive multiple of $`dz - \lambda` at $`(0_q, 0)`. Neither
+compactness of {lean}`Λ` nor closedness of $`\iota(\Lambda)` nor coorientability of {lean}`D` is
+needed. -/
 theorem exists_partialDiffeomorph_kerDistribution_eq_contactization [Nonempty Λ]
     (hD : IsContactDistribution J ∞ D) (ι : SmoothEmbedding I J ∞ Λ M)
     (hι : IsLegendrianImmersion I D ι) {σ : Π q : Λ, TangentSpace J (ι q) →L[ℝ] ℝ}

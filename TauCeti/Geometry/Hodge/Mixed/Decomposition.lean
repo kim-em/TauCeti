@@ -8,72 +8,77 @@ module
 public import TauCeti.Geometry.Hodge.Mixed.DeligneSplitting
 public import TauCeti.Geometry.Hodge.Mixed.Graded
 import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deligne's bigrading is an internal direct sum
 
-`TauCeti/Geometry/Hodge/Mixed/DeligneSplitting.lean` builds the bigrading `I^{p,q}` of a mixed
+{module}`TauCeti.Geometry.Hodge.Mixed.DeligneSplitting` builds the bigrading $`I^{p,q}` of a mixed
 Hodge structure from Deligne's closed formula and proves what follows from the formula alone. This
-file proves Deligne's theorem about it: the pieces `I^{p,q}` form an internal direct sum of the
-complex vector space, and the complexified weight step `W_k` is exactly the supremum of the pieces
-of total degree at most `k`,
+file proves Deligne's theorem about it: the pieces $`I^{p,q}` form an internal direct sum of the
+complex vector space, and the complexified weight step $`W_k` is exactly the supremum of the pieces
+of total degree at most $`k`,
 
-`W_k = ⨆_{p + q ≤ k} I^{p,q}`.
+$`W_k = \bigoplus_{p + q \le k} I^{p,q}`.
 
-Everything runs through the comparison of `I^{p,q}` with the pure Hodge structure carried by the
-graded piece `gr^W_{p+q}`, built in `TauCeti/Geometry/Hodge/Mixed/Graded.lean`. Three facts drive
-it.
+Everything runs through the comparison of $`I^{p,q}` with the pure Hodge structure carried by the
+graded piece $`gr^W_{p+q}`, built in {module}`TauCeti.Geometry.Hodge.Mixed.Graded`. Three facts
+drive it.
 
-* `I^{p,q}` meets `W_{p+q-1}` trivially. A vector of `I^{p,q} ∩ W_m` with `m < p + q` lies in
-  `F^p`, and lies in `conj F^{m+1-p}` modulo `W_{m-1}`; its class in `gr^W_m` therefore lies in
-  two complementary steps of a pure Hodge structure of weight `m` and so vanishes, pushing the
-  vector down to `W_{m-1}`. Iterating exhausts the weight filtration downwards.
-* `I^{p,q}` covers the Hodge component `H^{p,q}` of `gr^W_{p+q}`, granted that `W_{p+q-1}` is
-  already spanned by bigrading pieces. A representative of a class in `H^{p,q}` lies in `F^p` and
-  is congruent modulo `W_{p+q-1}` to a vector of `conj F^q`; splitting the error term into the
-  bigrading pieces whose first index is at least `p` — which lie in `F^p` — and those whose first
-  index is smaller — which lie in the second factor of Deligne's formula — corrects the
-  representative into `I^{p,q}` without changing its class. Running this against the Hodge
-  decomposition of `gr^W_k` and inducting upwards on `k` from a weight step where the filtration
-  vanishes gives the recovery of `W`, and with it that the bigrading spans.
+* $`I^{p,q}` meets $`W_{p+q-1}` trivially. A vector of $`I^{p,q} \cap W_m` with $`m < p + q` lies in
+  $`F^p`, and lies in $`\operatorname{conj}(F)^{m+1-p}` modulo $`W_{m-1}`; its class in $`gr^W_m`
+  therefore lies in two complementary steps of a pure Hodge structure of weight $`m` and so
+  vanishes, pushing the vector down to $`W_{m-1}`. Iterating exhausts the weight filtration
+  downwards.
+* $`I^{p,q}` covers the Hodge component $`H^{p,q}` of $`gr^W_{p+q}`, granted that $`W_{p+q-1}` is
+  already spanned by bigrading pieces. A representative of a class in $`H^{p,q}` lies in $`F^p` and
+  is congruent modulo $`W_{p+q-1}` to a vector of $`\operatorname{conj}(F)^q`; splitting the error
+  term into the bigrading pieces whose first index is at least $`p` — which lie in $`F^p` — and
+  those whose first index is smaller — which lie in the second factor of Deligne's formula —
+  corrects the representative into $`I^{p,q}` without changing its class. Running this against the
+  Hodge decomposition of $`gr^W_k` and inducting upwards on $`k` from a weight step where the
+  filtration vanishes gives the recovery of $`W`, and with it that the bigrading spans.
 * A weight step meets the supremum of the pieces of larger total degree trivially. This is a
   descending induction on the weight which peels off one total degree at a time, and independence
-  follows: a vector of `I^{p,q}` lying in the sum of all the other pieces first loses its part of
-  larger total degree, and what is left has a class in `gr^W_{p+q}` lying both in `H^{p,q}` and in
-  the complementary `conj F^{q+1} ⊔ F^{p+1}`, hence vanishing.
+  follows: a vector of $`I^{p,q}` lying in the sum of all the other pieces first loses its part of
+  larger total degree, and what is left has a class in $`gr^W_{p+q}` lying both in $`H^{p,q}` and in
+  the complementary $`\operatorname{conj}(F)^{q+1} \sqcup F^{p+1}`, hence vanishing.
 
 The Hodge filtration is recovered from the bigrading by the same upward induction on the weight:
-a vector of `F^p ∩ W_k` has its class in `gr^W_k` in the `p`-th step of the induced Hodge
+a vector of $`F^p \cap W_k` has its class in $`gr^W_k` in the $`p`-th step of the induced Hodge
 filtration, so — the graded piece being pure — that class is a sum of Hodge components of first
-index at least `p`, each the image of a bigrading piece; correcting the vector by a representative
-of that sum drops it into `F^p ∩ W_{k-1}`.
+index at least $`p`, each the image of a bigrading piece; correcting the vector by a representative
+of that sum drops it into $`F^p \cap W_{k-1}`.
 
 The simultaneous recovery formula also supplies the lower-bidegree sums used to state and prove
-the conjugation symmetry developed in `TauCeti.Geometry.Hodge.Mixed.Conjugation`.
+the conjugation symmetry developed in {module -checked}`TauCeti.Geometry.Hodge.Mixed.Conjugation`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_disjoint_WC`: `I^{p,q}` meets `W_{p+q-1}`
-  trivially.
-* `TauCeti.Hodge.MixedHodgeStructure.WC_eq_iSup_deligneSplitting`: the recovery
-  `W_k = ⨆_{p+q ≤ k} I^{p,q}` of the weight filtration.
-* `TauCeti.Hodge.MixedHodgeStructure.map_deligneSplitting_eq_piece`: the image of `I^{p,q}` in
-  `gr^W_{p+q}` is the Hodge component `H^{p,q}`.
-* `TauCeti.Hodge.MixedHodgeStructure.iSup_deligneSplittingFamily_eq_top`: the bigrading spans.
-* `TauCeti.Hodge.MixedHodgeStructure.iSupIndep_deligneSplittingFamily`: the pieces are
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_disjoint_WC`: $`I^{p,q}` meets
+  $`W_{p+q-1}` trivially.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.WC_eq_iSup_deligneSplitting`: the recovery
+  $`W_k = \bigoplus_{p+q \le k} I^{p,q}` of the weight filtration.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_deligneSplitting_eq_piece`: the image of
+  $`I^{p,q}` in $`gr^W_{p+q}` is the Hodge component $`H^{p,q}`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.iSup_deligneSplittingFamily_eq_top`: the bigrading
+  spans.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.iSupIndep_deligneSplittingFamily`: the pieces are
   independent.
-* `TauCeti.Hodge.MixedHodgeStructure.isInternal_deligneSplittingFamily`: **Deligne's theorem**,
-  the bigrading is an internal direct sum.
-* `TauCeti.Hodge.MixedHodgeStructure.F_eq_iSup_deligneSplitting`: the recovery
-  `F^p = ⨆_{p' ≥ p} ⨆_{q'} I^{p',q'}` of the Hodge filtration.
-* `TauCeti.Hodge.MixedHodgeStructure.F_inf_WC_eq_iSup_deligneSplitting`: simultaneous
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.isInternal_deligneSplittingFamily`: *Deligne's
+  theorem*, the bigrading is an internal direct sum.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.F_eq_iSup_deligneSplitting`: the recovery
+  $`F^p = \bigoplus_{p' \ge p} \bigoplus_{q'} I^{p',q'}` of the Hodge filtration.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.F_inf_WC_eq_iSup_deligneSplitting`: simultaneous
   truncation by a Hodge step and a weight step.
-* `TauCeti.Hodge.MixedHodgeStructure.deligneSplittingBelow`: the sum of the bigrading pieces
-  strictly below a given bidegree.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.deligneSplittingBelow`: the sum of the bigrading
+  pieces strictly below a given bidegree.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 1.2.8 and 1.2.10; Peters–Steenbrink, *Mixed Hodge Structures*,
+Deligne, _Théorie de Hodge II_, 1.2.8 and 1.2.10; Peters–Steenbrink, _Mixed Hodge Structures_,
 Lemma-Definition 3.4.
 -/
 
@@ -94,13 +99,13 @@ variable (mhs : MixedHodgeStructure hℚ hℂ)
 
 /-! ### A bigrading piece meets the lower weight steps trivially -/
 
-/-- A vector of `I^{p,q}` lying in a weight step *below* its total degree already lies one step
+/-- A vector of $`I^{p,q}` lying in a weight step _below_ its total degree already lies one step
 further down.
 
-Its class in `gr^W_m` lies both in the `p`-th step of the induced Hodge filtration and in the
-`(m+1-p)`-th step of the conjugate one — the second because Deligne's formula puts `I^{p,q}` in
-`conj F^{m+1-p}` modulo `W_{m-1}` — and those two steps of a pure Hodge structure of weight `m`
-are complementary. -/
+Its class in $`gr^W_m` lies both in the {lean}`p`-th step of the induced Hodge filtration and in the
+$`(m+1-p)`-th step of the conjugate one — the second because Deligne's formula puts $`I^{p,q}` in
+$`\operatorname{conj}(F)^{m+1-p}` modulo $`W_{m-1}` — and those two steps of a pure Hodge structure
+of weight {lean}`m` are complementary. -/
 private theorem deligneSplitting_inf_WC_le_WC_sub_one (p q m : ℤ) (hm : m < p + q) :
     mhs.deligneSplitting p q ⊓ mhs.WC m ≤ mhs.WC (m - 1) := by
   rintro x ⟨hxI, hxW⟩
@@ -126,7 +131,7 @@ private theorem deligneSplitting_inf_WC_le_WC_sub_one (p q m : ℤ) (hm : m < p 
   rw [Submodule.mem_bot] at hzero
   exact (weightGradedComplex_mk_eq_zero_iff mhs.WC m ⟨x, hxW⟩).1 hzero
 
-/-- **A bigrading piece meets the weight step below its total degree trivially.** -/
+/-- *A bigrading piece meets the weight step below its total degree trivially.* -/
 theorem deligneSplitting_disjoint_WC (p q : ℤ) :
     Disjoint (mhs.deligneSplitting p q) (mhs.WC (p + q - 1)) := by
   obtain ⟨k₀, hk₀⟩ := mhs.WC_bot
@@ -145,9 +150,9 @@ theorem deligneSplitting_disjoint_WC (p q : ℤ) :
   rw [← hk₀]
   exact mhs.WC_monotone (by omega)
 
-/-- Where the Hodge filtration vanishes in the *second* index the bigrading vanishes: `I^{p,q}`
-then lies in `W_{p+q-1}`, which it meets trivially. The bound on the first index is
-`TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_eq_bot_of_F_eq_bot_left`. -/
+/-- Where the Hodge filtration vanishes in the _second_ index the bigrading vanishes: $`I^{p,q}`
+then lies in $`W_{p+q-1}`, which it meets trivially. The bound on the first index is
+{name}`TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_eq_bot_of_F_eq_bot_left`. -/
 theorem deligneSplitting_eq_bot_of_F_eq_bot_right {b : ℤ} (hb : mhs.F b = ⊥) {p q : ℤ}
     (hbq : b ≤ q) :
     mhs.deligneSplitting p q = ⊥ := by
@@ -163,11 +168,11 @@ theorem deligneSplitting_eq_bot_of_WC_eq_top {k : ℤ} (hk : mhs.WC k = ⊤) {p 
 
 /-! ### The bigrading covers the Hodge components of the graded pieces -/
 
-/-- A bigrading piece whose first index is smaller than `p` and whose total degree is smaller than
-`p + q` lies in the second factor of Deligne's formula for `I^{p,q}`.
+/-- A bigrading piece whose first index is smaller than {lean}`p` and whose total degree is smaller
+than $`p + q` lies in the second factor of Deligne's formula for $`I^{p,q}`.
 
 This is the bookkeeping that makes the correction step below work: the terms of the formula for
-`I^{p',q'}` all match, index for index, terms of the formula for `I^{p,q}` once `p' < p`. -/
+$`I^{p',q'}` all match, index for index, terms of the formula for $`I^{p,q}` once $`p' < p`. -/
 private theorem deligneSplitting_le_conjF_inf_WC_sup_iSup_of_lt {p q p' q' : ℤ} (hp : p' < p)
     (hd : p' + q' < p + q) :
     mhs.deligneSplitting p' q' ≤
@@ -189,14 +194,14 @@ private theorem deligneSplitting_le_conjF_inf_WC_sup_iSup_of_lt {p q p' q' : ℤ
     rw [hcast]
     exact inf_le_inf (mhs.conjF_antitone (by omega)) (mhs.WC_monotone (by omega))
 
-/-- **Deligne's bigrading covers the Hodge components of the graded pieces.** Granted that the
-weight step `W_{k-1}` is already spanned by bigrading pieces, every class of the Hodge component
-`H^{p,k-p}` of `gr^W_k` is represented by a vector of `I^{p,k-p}`.
+/-- *Deligne's bigrading covers the Hodge components of the graded pieces.* Granted that the
+weight step $`W_{k-1}` is already spanned by bigrading pieces, every class of the Hodge component
+$`H^{p,k-p}` of $`gr^W_k` is represented by a vector of $`I^{p,k-p}`.
 
 A representative is corrected by subtracting the part of its error term supported in first indices
-at least `p`, which lies in `F^p` and in `W_{k-1}`, so that neither membership in `F^p` nor the
-class in `gr^W_k` changes; what is left of the error term lies in the second factor of Deligne's
-formula. -/
+at least {lean}`p`, which lies in $`F^p` and in $`W_{k-1}`, so that neither membership in $`F^p` nor
+the class in $`gr^W_k` changes; what is left of the error term lies in the second factor of
+Deligne's formula. -/
 private theorem piece_le_map_deligneSplitting {k : ℤ}
     (hW : mhs.WC (k - 1) ≤
       ⨆ (rs : ℤ × ℤ) (_ : rs.1 + rs.2 ≤ k - 1), mhs.deligneSplitting rs.1 rs.2)
@@ -242,13 +247,13 @@ private theorem piece_le_map_deligneSplitting {k : ℤ}
 
 /-! ### The recovery of the weight filtration -/
 
-/-- **Deligne's bigrading recovers the weight filtration**: the complexified weight step `W_k` is
-the supremum of the bigrading pieces of total degree at most `k`.
+/-- *Deligne's bigrading recovers the weight filtration*: the complexified weight step $`W_k` is
+the supremum of the bigrading pieces of total degree at most {lean}`k`.
 
-One inclusion is the containment `I^{p,q} ≤ W_{p+q}`. The other is an induction upwards on `k`
-starting from a step where the weight filtration vanishes: the pieces of total degree exactly `k`
-cover the Hodge components of `gr^W_k`, hence all of `gr^W_k`, so together with `W_{k-1}` they
-span `W_k`. -/
+One inclusion is the containment $`I^{p,q} \le W_{p+q}`. The other is an induction upwards on
+{lean}`k` starting from a step where the weight filtration vanishes: the pieces of total degree
+exactly {lean}`k` cover the Hodge components of $`gr^W_k`, hence all of $`gr^W_k`, so together with
+$`W_{k-1}` they span $`W_k`. -/
 theorem WC_eq_iSup_deligneSplitting (k : ℤ) :
     mhs.WC k = ⨆ (rs : ℤ × ℤ) (_ : rs.1 + rs.2 ≤ k), mhs.deligneSplitting rs.1 rs.2 := by
   refine le_antisymm ?_ (iSup₂_le fun rs hrs ↦
@@ -280,9 +285,10 @@ theorem WC_eq_iSup_deligneSplitting (k : ℤ) :
   · exact key k h
   · exact (mhs.WC_monotone h.le).trans (by rw [hk₀]; exact bot_le)
 
-/-- The class in `gr^W_k` of a vector of the bigrading piece `I^{p,q}` of total degree `k` lies in
-the Hodge component `H^{p,q}` of that graded piece: the vector lies in `F^p`, and Deligne's formula
-puts it in `conj F^q` modulo `W_{k-2}`, hence a fortiori modulo `W_{k-1}`. -/
+/-- The class in $`gr^W_k` of a vector of the bigrading piece $`I^{p,q}` of total degree {lean}`k`
+lies in the Hodge component $`H^{p,q}` of that graded piece: the vector lies in $`F^p`, and
+Deligne's formula puts it in $`\operatorname{conj}(F)^q` modulo $`W_{k-2}`, hence a fortiori modulo
+$`W_{k-1}`. -/
 private theorem mk_mem_piece_of_mem_deligneSplitting {k p q : ℤ} (hk : p + q = k) (x : mhs.WC k)
     (hx : (x : Vℂ) ∈ mhs.deligneSplitting p q) :
     Submodule.Quotient.mk x ∈ (mhs.complexGradedHodgeStructure k).piece p := by
@@ -295,8 +301,8 @@ private theorem mk_mem_piece_of_mem_deligneSplitting {k p q : ℤ} (hk : p + q =
     sup_le le_sup_left (le_sup_of_le_right (mhs.WC_monotone (by omega)))
   simpa only [conjF_def, add_sub_cancel_left] using hmono hconj
 
-/-- The image of the Deligne bigrading piece `I^{p,q}` in `gr^W_{p+q}` is exactly the pure Hodge
-component `H^{p,q}` of that graded piece. -/
+/-- The image of the Deligne bigrading piece $`I^{p,q}` in $`gr^W_{p+q}` is exactly the pure Hodge
+component $`H^{p,q}` of that graded piece. -/
 theorem map_deligneSplitting_eq_piece (p q : ℤ) :
     ((mhs.deligneSplitting p q).submoduleOf (mhs.WC (p + q))).map
         ((mhs.WC (p + q - 1)).submoduleOf (mhs.WC (p + q))).mkQ =
@@ -307,7 +313,7 @@ theorem map_deligneSplitting_eq_piece (p q : ℤ) :
   · have hW := (mhs.WC_eq_iSup_deligneSplitting (p + q - 1)).le
     simpa only [add_sub_cancel_left] using mhs.piece_le_map_deligneSplitting hW p
 
-/-- **Deligne's bigrading spans**: the supremum of all the pieces `I^{p,q}` is the whole complex
+/-- *Deligne's bigrading spans*: the supremum of all the pieces $`I^{p,q}` is the whole complex
 vector space. -/
 theorem iSup_deligneSplittingFamily_eq_top :
     ⨆ pq : ℤ × ℤ, mhs.deligneSplittingFamily pq = ⊤ := by
@@ -318,10 +324,11 @@ theorem iSup_deligneSplittingFamily_eq_top :
 
 /-! ### Independence of the bigrading pieces -/
 
-/-- The bigrading pieces of total degree `p + q` other than `I^{p,q}` lie in the sum of the two
-filtration steps complementary to the Hodge component `H^{p,q}` and of the weight step below: a
-piece of larger first index lies in `F^{p+1}`, and one of smaller first index lies in
-`conj F^{q+1}` modulo `W_{p+q-1}`, by the index bookkeeping of Deligne's formula. -/
+/-- The bigrading pieces of total degree $`p + q` other than $`I^{p,q}` lie in the sum of the two
+filtration steps complementary to the Hodge component $`H^{p,q}` and of the weight step below: a
+piece of larger first index lies in $`F^{p+1}`, and one of smaller first index lies in
+$`\operatorname{conj}(F)^{q+1}` modulo $`W_{p+q-1}`, by the index bookkeeping of Deligne's formula.
+-/
 private theorem iSup_ne_deligneSplitting_le_F_inf_WC_sup_conjF_inf_WC_sup_WC (p q : ℤ) :
     (⨆ r, ⨆ (_ : r ≠ p), mhs.deligneSplitting r (p + q - r)) ≤
       (mhs.F (p + 1) ⊓ mhs.WC (p + q)) ⊔
@@ -338,11 +345,11 @@ private theorem iSup_ne_deligneSplitting_le_F_inf_WC_sup_conjF_inf_WC_sup_WC (p 
       ((mhs.deligneSplitting_le_F r _).trans (mhs.F_antitone (by omega)))
       ((mhs.deligneSplitting_le_WC r _).trans (mhs.WC_monotone (by omega))))
 
-/-- **A vector of `I^{p,q}` complementary to the Hodge component `H^{p,q}` vanishes.** The
-hypothesis is that it lies in the two filtration steps cutting out the complement of `H^{p,q}` in
-`gr^W_{p+q}`, cut down to `W_{p+q}`, and in the weight step below; its class in `gr^W_{p+q}` then
-lies both in `H^{p,q}` and in the complementary `conj F^{q+1} ⊔ F^{p+1}`, so the vector drops to
-`W_{p+q-1}`, which `I^{p,q}` meets trivially.
+/-- *A vector of $`I^{p,q}` complementary to the Hodge component $`H^{p,q}` vanishes.* The
+hypothesis is that it lies in the two filtration steps cutting out the complement of $`H^{p,q}` in
+$`gr^W_{p+q}`, cut down to $`W_{p+q}`, and in the weight step below; its class in $`gr^W_{p+q}` then
+lies both in $`H^{p,q}` and in the complementary $`\operatorname{conj}(F)^{q+1} \sqcup F^{p+1}`, so
+the vector drops to $`W_{p+q-1}`, which $`I^{p,q}` meets trivially.
 
 The three index equations let the caller present the filtration steps in whatever normal form the
 surrounding induction produces them. -/
@@ -379,7 +386,7 @@ private theorem eq_zero_of_mem_deligneSplitting {p q p' q' k : ℤ} (hp : p + 1 
   exact (Submodule.mem_bot ℂ).1 ((mhs.deligneSplitting_disjoint_WC p q).le_bot
     ⟨hx, (weightGradedComplex_mk_eq_zero_iff mhs.WC (p + q) ⟨x, hxW⟩).1 hzero⟩)
 
-/-- Peeling the smallest first index off the bigrading pieces of a fixed total degree `m`. -/
+/-- Peeling the smallest first index off the bigrading pieces of a fixed total degree {lean}`m`. -/
 private theorem iSup_le_deligneSplitting_sup_iSup {p p' : ℤ} (hp : p + 1 = p') (m : ℤ) :
     (⨆ r, ⨆ (_ : p ≤ r), mhs.deligneSplitting r (m - r)) ≤
       mhs.deligneSplitting p (m - p) ⊔ ⨆ r, ⨆ (_ : p' ≤ r), mhs.deligneSplitting r (m - r) := by
@@ -388,12 +395,13 @@ private theorem iSup_le_deligneSplitting_sup_iSup {p p' : ℤ} (hp : p + 1 = p')
   · exact h ▸ le_sup_left
   · exact le_sup_of_le_right (le_iSup₂_of_le r (by omega) le_rfl)
 
-/-- The supremum of the bigrading pieces of a fixed total degree `m` meets the weight step
-`W_{m-1}` trivially.
+/-- The supremum of the bigrading pieces of a fixed total degree {lean}`m` meets the weight step
+$`W_{m-1}` trivially.
 
-Descending induction on the first index: a vector of the supremum lying in `W_{m-1}` splits as
-`u + v` with `u ∈ I^{p,m-p}` and `v` in the pieces of larger first index, hence in `F^{p+1}`; then
-`u = -v + x` lies in `F^{p+1} ⊓ W_m` plus `W_{m-1}`, so `u` vanishes and the vector is `v`. -/
+Descending induction on the first index: a vector of the supremum lying in $`W_{m-1}` splits as
+$`u + v` with $`u \in I^{p,m-p}` and $`v` in the pieces of larger first index, hence in $`F^{p+1}`;
+then $`u = -v + x` lies in $`F^{p+1} \sqcap W_m` plus $`W_{m-1}`, so $`u` vanishes and the vector is
+$`v`. -/
 private theorem iSup_deligneSplitting_add_eq_disjoint_WC (m : ℤ) :
     Disjoint (⨆ p : ℤ, mhs.deligneSplitting p (m - p)) (mhs.WC (m - 1)) := by
   obtain ⟨b, hb⟩ := mhs.F_bot
@@ -439,9 +447,9 @@ private theorem iSup_deligneSplitting_of_add_lt_eq_bot_of_WC_eq_top {M : ℤ} (h
   le_bot_iff.1 (iSup₂_le fun _ hrs ↦
     le_of_eq (mhs.deligneSplitting_eq_bot_of_WC_eq_top hM (by omega)))
 
-/-- **A weight step meets the supremum of the bigrading pieces of larger total degree trivially.**
+/-- *A weight step meets the supremum of the bigrading pieces of larger total degree trivially.*
 Descending induction on the weight peels off one total degree at a time, using that the supremum
-of the pieces of total degree `k` meets `W_{k-1}` trivially. -/
+of the pieces of total degree {lean}`k` meets $`W_{k-1}` trivially. -/
 theorem WC_disjoint_iSup_deligneSplitting_of_add_lt (k : ℤ) :
     Disjoint (mhs.WC k)
       (⨆ (rs : ℤ × ℤ) (_ : k < rs.1 + rs.2), mhs.deligneSplitting rs.1 rs.2) := by
@@ -479,8 +487,8 @@ theorem WC_disjoint_iSup_deligneSplitting_of_add_lt (k : ℤ) :
   · rw [mhs.iSup_deligneSplitting_of_add_lt_eq_bot_of_WC_eq_top hM h.le]
     exact disjoint_bot_right
 
-/-- The bigrading pieces other than `I^{p,q}` split by total degree: those of smaller total
-degree lie in `W_{p+q-1}`, those of the same total degree are the pieces of a different first
+/-- The bigrading pieces other than $`I^{p,q}` split by total degree: those of smaller total
+degree lie in $`W_{p+q-1}`, those of the same total degree are the pieces of a different first
 index, and the remaining ones have larger total degree. -/
 private theorem iSup_ne_deligneSplittingFamily_le_iSup_ne_sup_WC_sup_iSup (p q : ℤ) :
     (⨆ rs : ℤ × ℤ, ⨆ (_ : rs ≠ (p, q)), mhs.deligneSplitting rs.1 rs.2) ≤
@@ -497,12 +505,12 @@ private theorem iSup_ne_deligneSplittingFamily_le_iSup_ne_sup_WC_sup_iSup (p q :
       omega
   · exact le_sup_of_le_right (le_iSup₂_of_le rs h le_rfl)
 
-/-- **The pieces of Deligne's bigrading are independent.**
+/-- *The pieces of Deligne's bigrading are independent.*
 
-A vector of `I^{p,q}` lying in the sum of the other pieces first loses its part of larger total
-degree, which the previous theorem kills; what is left lies in `W_{p+q}` and splits into
-`W_{p+q-1}` and pieces of the same total degree but different first index, which together lie in
-the two filtration steps complementary to the Hodge component `H^{p,q}`. The vector therefore
+A vector of $`I^{p,q}` lying in the sum of the other pieces first loses its part of larger total
+degree, which the previous theorem kills; what is left lies in $`W_{p+q}` and splits into
+$`W_{p+q-1}` and pieces of the same total degree but different first index, which together lie in
+the two filtration steps complementary to the Hodge component $`H^{p,q}`. The vector therefore
 vanishes. -/
 theorem iSupIndep_deligneSplittingFamily : iSupIndep mhs.deligneSplittingFamily := by
   intro pq
@@ -534,7 +542,7 @@ theorem iSupIndep_deligneSplittingFamily : iSupIndep mhs.deligneSplittingFamily 
   exact (Submodule.mem_bot ℂ).2
     (mhs.eq_zero_of_mem_deligneSplitting rfl rfl rfl hx1 hxmem)
 
-/-- **Deligne's theorem.** The pieces `I^{p,q}` of Deligne's bigrading form an internal direct sum
+/-- *Deligne's theorem.* The pieces $`I^{p,q}` of Deligne's bigrading form an internal direct sum
 of the complex vector space underlying a mixed Hodge structure. -/
 theorem isInternal_deligneSplittingFamily :
     DirectSum.IsInternal mhs.deligneSplittingFamily := by
@@ -544,19 +552,19 @@ theorem isInternal_deligneSplittingFamily :
 
 /-! ### The recovery of the Hodge filtration -/
 
-/-- Every bigrading piece whose first index is at least `p` lies in `F^p`. -/
+/-- Every bigrading piece whose first index is at least {lean}`p` lies in $`F^p`. -/
 private theorem iSup_deligneSplitting_of_le_le_F (p : ℤ) :
     (⨆ (rs : ℤ × ℤ) (_ : p ≤ rs.1), mhs.deligneSplitting rs.1 rs.2) ≤ mhs.F p :=
   iSup₂_le fun rs hrs ↦ (mhs.deligneSplitting_le_F rs.1 rs.2).trans (mhs.F_antitone hrs)
 
 /-- The inductive step recovering the Hodge filtration: if the bigrading pieces of first index at
-least `p` already exhaust `F^p ∩ W_{k-1}`, they exhaust `F^p ∩ W_k`.
+least {lean}`p` already exhaust $`F^p \cap W_{k-1}`, they exhaust $`F^p \cap W_k`.
 
-The class in `gr^W_k` of a vector of `F^p ∩ W_k` lies in the `p`-th step of the induced Hodge
-filtration, hence — the graded piece being pure — in the sum of its Hodge components of first
-index at least `p`. Each of those components is the image of a bigrading piece, so the class has a
-representative among the bigrading pieces of first index at least `p`; subtracting it leaves a
-vector of `F^p ∩ W_{k-1}`. -/
+The class in $`gr^W_k` of a vector of $`F^p \cap W_k` lies in the {lean}`p`-th step of the induced
+Hodge filtration, hence — the graded piece being pure — in the sum of its Hodge components of first
+index at least {lean}`p`. Each of those components is the image of a bigrading piece, so the class
+has a representative among the bigrading pieces of first index at least {lean}`p`; subtracting it
+leaves a vector of $`F^p \cap W_{k-1}`. -/
 private theorem F_inf_WC_le_of_F_inf_WC_sub_one_le {p k : ℤ}
     (ih : mhs.F p ⊓ mhs.WC (k - 1) ≤
       ⨆ (rs : ℤ × ℤ) (_ : p ≤ rs.1), mhs.deligneSplitting rs.1 rs.2) :
@@ -596,14 +604,14 @@ private theorem F_inf_WC_le_of_F_inf_WC_sub_one_le {p k : ℤ}
   rw [hsplit]
   exact Submodule.add_mem _ (ih hxy') hyG
 
-/-- **Deligne's bigrading recovers the Hodge filtration**: the Hodge step `F^p` is the supremum of
-the bigrading pieces whose first index is at least `p`.
+/-- *Deligne's bigrading recovers the Hodge filtration*: the Hodge step $`F^p` is the supremum of
+the bigrading pieces whose first index is at least {lean}`p`.
 
-One inclusion is `I^{p',q'} ≤ F^{p'} ≤ F^p`. The other is an induction upwards on the weight
-filtration, starting from a step where it vanishes: the class in `gr^W_k` of a vector of
-`F^p ∩ W_k` is a sum of Hodge components of first index at least `p`, each the image of a
+One inclusion is $`I^{p',q'} \le F^{p'} \le F^p`. The other is an induction upwards on the weight
+filtration, starting from a step where it vanishes: the class in $`gr^W_k` of a vector of
+$`F^p \cap W_k` is a sum of Hodge components of first index at least {lean}`p`, each the image of a
 bigrading piece, so correcting the vector by a representative of that sum drops it into
-`F^p ∩ W_{k-1}`. -/
+$`F^p \cap W_{k-1}`. -/
 theorem F_eq_iSup_deligneSplitting (p : ℤ) :
     mhs.F p = ⨆ (rs : ℤ × ℤ) (_ : p ≤ rs.1), mhs.deligneSplitting rs.1 rs.2 := by
   refine le_antisymm ?_ (mhs.iSup_deligneSplitting_of_le_le_F p)
@@ -635,7 +643,7 @@ theorem F_inf_WC_eq_iSup_deligneSplitting (p k : ℤ) :
 
 /-! ### Lower-bidegree sums -/
 
-/-- The sum of the Deligne components strictly below `(p,q)` in both bidegrees. -/
+/-- The sum of the Deligne components strictly below $`(p,q)` in both bidegrees. -/
 noncomputable def deligneSplittingBelow (p q : ℤ) : Submodule ℂ Vℂ :=
   ⨆ r, ⨆ (_ : r < p), ⨆ s, ⨆ (_ : s < q), mhs.deligneSplitting r s
 
@@ -651,7 +659,7 @@ theorem deligneSplittingBelow_le_iff {p q : ℤ} {S : Submodule ℂ Vℂ} :
     mhs.deligneSplittingBelow p q ≤ S ↔ ∀ r < p, ∀ s < q, mhs.deligneSplitting r s ≤ S := by
   simp [deligneSplittingBelow]
 
-/-- The lower-bidegree error below `(p,q)` lies at least two steps below total weight `p+q`. -/
+/-- The lower-bidegree error below $`(p,q)` lies at least two steps below total weight $`p+q`. -/
 theorem deligneSplittingBelow_le_WC (p q : ℤ) :
     mhs.deligneSplittingBelow p q ≤ mhs.WC (p + q - 2) :=
   mhs.deligneSplittingBelow_le_iff.2 fun r _ s _ ↦

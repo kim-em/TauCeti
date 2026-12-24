@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
+set_option doc.verso true
+
 /-!
 # Lattice points of cones
 
@@ -17,12 +19,15 @@ the primitive vector itself lies in the cone. These statements require neither
 rationality nor salience, and the additive map need not be injective.
 The monoid construction allows ordered semirings; the positive-multiple
 characterizations use an ordered field. In addition, over any ordered semiring,
-the pointed cone hull of the image of `AddSubmonoid.closure s` along an additive
-homomorphism coincides with that of the image of `s`.
+the pointed cone hull of the image of {name}`AddSubmonoid.closure` $`s` along an additive
+homomorphism coincides with that of the image of $`s`.
 
-Adapted from `Mei/Geometry/Convex/Cone/LatticePoints.lean` in
+Adapted from [Mei/Geometry/Convex/Cone/LatticePoints.lean][LatticePoints] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[LatticePoints]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Cone/LatticePoints.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -32,7 +37,7 @@ namespace PointedCone
 variable {R N V : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
   [AddCommMonoid N] [AddCommMonoid V] [Module R V]
 
-/-- The additive monoid of vectors whose images under `i` belong to `σ`. -/
+/-- The additive monoid of vectors whose images under {lean}`i` belong to {lean}`σ`. -/
 def latticePoints (σ : PointedCone R V) (i : N →+ V) : AddSubmonoid N :=
   σ.toAddSubmonoid.comap i
 
@@ -87,8 +92,8 @@ namespace AddMonoidHom
 
 open PointedCone
 
-/-- Over an ordered semiring `R`, the pointed cone hull of the image of `AddSubmonoid.closure s`
-agrees with that of `i '' s`. -/
+/-- Over an ordered semiring {lean}`R`, the pointed cone hull of the image of
+{lean}`AddSubmonoid.closure s` agrees with that of $`i '' s`. -/
 @[simp]
 theorem hull_image_coe_addSubmonoid_closure {R N V : Type*} [Semiring R] [PartialOrder R]
     [IsOrderedRing R] [AddCommMonoid N] [AddCommMonoid V] [Module R V]

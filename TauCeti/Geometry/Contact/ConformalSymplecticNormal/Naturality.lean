@@ -9,51 +9,54 @@ public import TauCeti.Geometry.Contact.ConformalSymplecticNormal.Bundle
 public import TauCeti.Geometry.Manifold.MFDeriv.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Algebra.Module.Submodule.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contactomorphisms induce isomorphisms of conformal symplectic normal bundles
 
-Let `D` and `D₁` be smooth contact structures on Hausdorff manifolds `M` and `M₁`, let
-`f : N → M` be a smooth isotropic immersion of a nonempty manifold, and let `F : M → M₁` be a map,
-smooth at the points of `f(N)`. Assume that `F` carries `D` onto `D₁` along `f`: at each `f y` the
-differential `dF` is invertible and maps `D (f y)` into `D₁ (F (f y))`, and near `f y` its
-inverse maps `D₁ (F z)` into `D z`. A contactomorphism between open subsets is the main example.
-Then `F ∘ f` is again an isotropic immersion (`TauCeti.IsHorizontalMap.comp_left`,
-`TauCeti.injective_mfderiv_comp`), and the differential of `F` induces at each `y : N` the
-conformally symplectic isomorphism `[u] ↦ [dF u]` of conformal symplectic normal spaces
-(`TauCeti.conformalSymplecticNormalEquiv`).
-This file shows that these isomorphisms form a smooth isomorphism of the conformal symplectic
-normal bundles of `f` and of `F ∘ f` (`TauCeti.conformalSymplecticNormalPrebundle`).
+Let $`D` and $`D_1` be smooth contact structures on Hausdorff manifolds $`M` and $`M_1`, let
+$`f : N \to M` be a smooth isotropic immersion of a nonempty manifold, and let $`F : M \to M_1` be a
+map, smooth at the points of $`f(N)`. Assume that $`F` carries $`D` onto $`D_1` along $`f`: at each
+$`f(y)` the differential $`dF` is invertible and maps $`D(f(y))` into $`D_1(F(f(y)))`, and near
+$`f(y)` its inverse maps $`D_1(F(z))` into $`D(z)`. A contactomorphism between open subsets is the
+main example. Then $`F \circ f` is again an isotropic immersion
+({name}`TauCeti.IsHorizontalMap.comp_left`, {name}`TauCeti.injective_mfderiv_comp`), and the
+differential of $`F` induces at each $`y : N` the conformally symplectic isomorphism
+$`[u] \mapsto [dF(u)]` of conformal symplectic normal spaces
+({name}`TauCeti.conformalSymplecticNormalEquiv`). This file shows that these isomorphisms form a
+smooth isomorphism of the conformal symplectic normal bundles of $`f` and of $`F \circ f`
+({name}`TauCeti.conformalSymplecticNormalPrebundle`).
 
-* **Smoothness.** The map of total spaces `(y, [u]) ↦ (y, [dF u])` is smooth
-  (`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`). Both bundles are quotients of
-  bundles of Levi orthogonals, smooth subbundles of `f^* D` and `(F ∘ f)^* D₁`; the differential of
-  `F` maps the first Levi orthogonals onto the second
-  (`TauCeti.map_orthogonalBilin_comap_range_mfderiv`), and
-  read along `f` and `F ∘ f` it is the tangent map of `F`, which is smooth. The induced map of
-  quotient bundles is then smooth
-  (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`).
-* **The bundle isomorphism.** Since each fibre map is a linear isomorphism, the map of total spaces
-  is a diffeomorphism, an isomorphism of smooth vector bundles over `N`
-  (`TauCeti.exists_bundleDiffeomorph_conformalSymplecticNormalEquiv`).
+* *Smoothness.* The map of total spaces $`(y, [u]) \mapsto (y, [dF(u)])` is smooth
+  ({forward}`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`). Both bundles are
+  quotients of bundles of Levi orthogonals, smooth subbundles of $`f^* D` and $`(F \circ f)^* D_1`;
+  the differential of $`F` maps the first Levi orthogonals onto the second
+  ({name}`TauCeti.map_orthogonalBilin_comap_range_mfderiv`), and read along $`f` and $`F \circ f` it
+  is the tangent map of $`F`, which is smooth. The induced map of quotient bundles is then smooth
+  ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`).
+* *The bundle isomorphism.* Since each fibre map is a linear isomorphism, the map of total spaces
+  is a diffeomorphism, an isomorphism of smooth vector bundles over $`N`
+  ({forward}`TauCeti.exists_bundleDiffeomorph_conformalSymplecticNormalEquiv`).
 
-On each fibre the isomorphism is conformally symplectic: it carries the line-valued form of `D₁` to
-the image of the form of `D` under the isomorphism of contact lines induced by `dF`
-(`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`), and it is compatible
-with composition (`TauCeti.conformalSymplecticNormalEquiv_trans`). No contact form or
-coorientation is chosen. These are the bundle isomorphisms `Ψ : CSN(N) → CSN(N')` of the isotropic
-neighbourhood theorem.
+On each fibre the isomorphism is conformally symplectic: it carries the line-valued form of $`D_1`
+to the image of the form of $`D` under the isomorphism of contact lines induced by $`dF`
+({name}`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`), and it is compatible
+with composition ({name}`TauCeti.conformalSymplecticNormalEquiv_trans`). No contact form or
+coorientation is chosen. These are the bundle isomorphisms
+$`\Psi : \operatorname{CSN}(N) \to \operatorname{CSN}(N')` of the isotropic neighbourhood theorem.
 
 ## Main results
 
-* `TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`: the map of conformal symplectic
-  normal bundles induced by `F` is smooth on total spaces.
-* `TauCeti.exists_bundleDiffeomorph_conformalSymplecticNormalEquiv`: it is a smooth isomorphism of
-  vector bundles.
+* {forward}`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`: the map of conformal
+  symplectic normal bundles induced by $`F` is smooth on total spaces.
+* {forward}`TauCeti.exists_bundleDiffeomorph_conformalSymplecticNormalEquiv`: it is a smooth
+  isomorphism of vector bundles.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the conformal symplectic normal bundle and the isotropic neighbourhood
   theorem).
 -/
@@ -81,29 +84,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
 section Bundle
 
 omit [CompleteSpace E] [IsManifold I 2 M] in
-/-- `C^(∞ + 1)` charts on `M`, needed by the smooth vector bundle structure of a smooth
-distribution at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`M`, needed by the smooth vector bundle structure of a smooth
+distribution at smoothness $`\infty`. -/
 local instance instIsManifoldConformalSymplecticNormalNaturalitySource [IsManifold I ∞ M] :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
 omit [CompleteSpace E₁] [IsManifold I₁ 2 M₁] in
-/-- `C^(∞ + 1)` charts on `M₁`, as for `M`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`M₁`, as for $`M`. -/
 local instance instIsManifoldConformalSymplecticNormalNaturalityTarget [IsManifold I₁ ∞ M₁] :
     IsManifold I₁ ((∞ : WithTop ℕ∞) + 1) M₁ :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on `N`, as for `M`. -/
+/-- $`C^{\infty + 1}` charts on {lean}`N`, as for $`M`. -/
 local instance instIsManifoldConformalSymplecticNormalNaturalityBase [IsManifold J ∞ N] :
     IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E₁]
 
-/-- The map of Levi orthogonals `u ↦ dF u` from `f` to `F ∘ f`: the restriction to Levi
-orthogonals of the isomorphism `D (f y) ≃ D₁ (F (f y))` induced by `dF`
-(`TauCeti.map_orthogonalBilin_comap_range_mfderiv`). Its map of quotients is
-`TauCeti.conformalSymplecticNormalEquiv`. -/
+/-- The map of Levi orthogonals $`u \mapsto dF(u)` from {lean}`f` to $`F \circ f`: the restriction
+to Levi orthogonals of the isomorphism {lean}`D (f y) ≃ D₁ (F (f y))` induced by $`dF`
+({name}`TauCeti.map_orthogonalBilin_comap_range_mfderiv`). Its map of quotients is
+{name}`TauCeti.conformalSymplecticNormalEquiv`. -/
 private def leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (hF : ∀ y, ContMDiffAt I I₁ ∞ F (f y))
     (hFx : ∀ y, (mfderiv I I₁ F (f y)).IsInvertible)
@@ -118,7 +121,7 @@ private def leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
       (hD₁.isContMDiffDistribution.of_le (m := 1) (by simp)) (hF _) (n := ∞) (by simp)
       (hFx y) (hFD y) (hFD' y) _ (hf.mdifferentiableAt (by simp)))).toLinearMap
 
-/-- The map of Levi orthogonals acts as `dF` on the underlying tangent vectors. -/
+/-- The map of Levi orthogonals acts as $`dF` on the underlying tangent vectors. -/
 private theorem leviOrthogonalPullbackMap_apply (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (hF : ∀ y, ContMDiffAt I I₁ ∞ F (f y))
     (hFx : ∀ y, (mfderiv I I₁ F (f y)).IsInvertible)
@@ -131,7 +134,8 @@ private theorem leviOrthogonalPullbackMap_apply (hD : IsContactDistribution I �
   (congrArg Subtype.val (LinearEquiv.ofSubmodules_apply _ _ _)).trans
     ((LinearEquiv.ofSubmodules_apply _ _ _).trans (LinearEquiv.ofBijective_apply _ _))
 
-/-- The map of Levi orthogonals carries the tangent images of `f` into those of `F ∘ f`. -/
+/-- The map of Levi orthogonals carries the tangent images of {lean}`f` into those of $`F \circ f`.
+-/
 private theorem le_comap_leviOrthogonalPullbackMap (hD : IsContactDistribution I ∞ D)
     (hD₁ : IsContactDistribution I₁ ∞ D₁) (hF : ∀ y, ContMDiffAt I I₁ ∞ F (f y))
     (hFx : ∀ y, (mfderiv I I₁ F (f y)).IsInvertible)
@@ -151,7 +155,7 @@ private theorem le_comap_leviOrthogonalPullbackMap (hD : IsContactDistribution I
 
 omit [CompleteSpace E] [IsManifold I 2 M] [CompleteSpace E₁] [IsManifold I₁ 2 M₁]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ E₁] in
-/-- `F ∘ f` is again horizontal, with injective differentials. -/
+/-- $`F \circ f` is again horizontal, with injective differentials. -/
 private theorem isHorizontalMap_comp_and_injective_mfderiv_comp
     (hF : ∀ y, ContMDiffAt I I₁ ∞ F (f y))
     (hFx : ∀ y, (mfderiv I I₁ F (f y)).IsInvertible)
@@ -165,8 +169,8 @@ private theorem isHorizontalMap_comp_and_injective_mfderiv_comp
 variable [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold I₁ ∞ M₁] [IsManifold J ∞ N]
   [T2Space M] [T2Space M₁] {K : Type*} [FunLike K N M] [ContinuousMapClass K N M]
 
-/-- The map of Levi orthogonals is smooth on total spaces: it is the tangent map of `F`, read
-along `f` and `F ∘ f`. -/
+/-- The map of Levi orthogonals is smooth on total spaces: it is the tangent map of {lean}`F`, read
+along {lean}`f` and $`F \circ f`. -/
 private theorem contMDiff_totalSpace_leviOrthogonalPullbackMap
     (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDistribution I₁ ∞ D₁) {f : K}
     (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
@@ -248,15 +252,16 @@ private theorem contMDiff_totalSpace_leviOrthogonalPullbackMap
     ).contMDiffAt_totalSpace_mk le_rfl h₄
       fun p ↦ (leviOrthogonalPullbackMap hD hD₁ hF hFx hFD hFD' hf p.proj p.snd).property
 
-/-- **Contactomorphisms induce smooth maps of conformal symplectic normal bundles.** Let
-`f` be a smooth isotropic immersion of a nonempty manifold into `(M, D)`, and let `F : M → M₁` be
-a map, smooth at every `f y`, carrying the smooth contact structure `D` onto `D₁` along `f`: its
-differential at each `f y` is invertible and maps `D (f y)` into `D₁ (F (f y))`, and near `f y`
-the inverse differentials map `D₁ (F z)` into `D z`. Then `F ∘ f` is again an isotropic immersion
-(`TauCeti.IsHorizontalMap.comp_left`, `TauCeti.injective_mfderiv_comp`), and the map
-`(y, [u]) ↦ (y, [dF u])` from the conformal symplectic normal bundle of `f` to that of `F ∘ f`
-(`TauCeti.conformalSymplecticNormalPrebundle`), which is the isomorphism
-`TauCeti.conformalSymplecticNormalEquiv` on each fibre, is smooth on total spaces. -/
+/-- *Contactomorphisms induce smooth maps of conformal symplectic normal bundles.* Let {lean}`f` be
+a smooth isotropic immersion of a nonempty manifold into $`(M, D)`, and let $`F : M \to M_1` be a
+map, smooth at every $`f(y)`, carrying the smooth contact structure {lean}`D` onto {lean}`D₁` along
+{lean}`f`: its differential at each $`f(y)` is invertible and maps $`D(f(y))` into $`D_1(F(f(y)))`,
+and near $`f(y)` the inverse differentials map $`D_1(F(z))` into $`D(z)`. Then $`F \circ f` is again
+an isotropic immersion ({name}`TauCeti.IsHorizontalMap.comp_left`,
+{name}`TauCeti.injective_mfderiv_comp`), and the map $`(y, [u]) \mapsto (y, [dF(u)])` from the
+conformal symplectic normal bundle of {lean}`f` to that of $`F \circ f`
+({name}`TauCeti.conformalSymplecticNormalPrebundle`), which is the isomorphism
+{name}`TauCeti.conformalSymplecticNormalEquiv` on each fibre, is smooth on total spaces. -/
 theorem contMDiff_totalSpace_conformalSymplecticNormalEquiv [Nonempty N]
     (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDistribution I₁ ∞ D₁) {f : K}
     (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
@@ -339,12 +344,12 @@ theorem contMDiff_totalSpace_conformalSymplecticNormalEquiv [Nonempty N]
     rw [Submodule.mapQ_apply]
     rfl
 
-/-- **Contactomorphisms induce isomorphisms of conformal symplectic normal bundles.** Under the
-hypotheses of `TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`, the map
-`(y, [u]) ↦ (y, [dF u])` from the conformal symplectic normal bundle of `f` to that of `F ∘ f` is a
-smooth diffeomorphism of total spaces, linear on each fibre: a smooth isomorphism of vector bundles
-over `N`, conformally symplectic on each fibre
-(`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`). -/
+/-- *Contactomorphisms induce isomorphisms of conformal symplectic normal bundles.* Under the
+hypotheses of {name}`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`, the map
+$`(y, [u]) \mapsto (y, [dF(u)])` from the conformal symplectic normal bundle of {lean}`f` to that of
+$`F \circ f` is a smooth diffeomorphism of total spaces, linear on each fibre: a smooth isomorphism
+of vector bundles over {lean}`N`, conformally symplectic on each fibre
+({name}`TauCeti.conformalSymplecticNormalForm_conformalSymplecticNormalEquiv`). -/
 theorem exists_bundleDiffeomorph_conformalSymplecticNormalEquiv [Nonempty N]
     (hD : IsContactDistribution I ∞ D) (hD₁ : IsContactDistribution I₁ ∞ D₁) {f : K}
     (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)

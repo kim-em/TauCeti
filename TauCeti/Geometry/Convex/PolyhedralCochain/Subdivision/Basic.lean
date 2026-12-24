@@ -11,6 +11,8 @@ import TauCeti.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 import TauCeti.Geometry.Convex.PolyhedralComplex.Subdivision
 import TauCeti.Analysis.Convex.Intrinsic
 
+set_option doc.verso true
+
 /-!
 # Oriented subdivisions on finite polyhedral complexes
 
@@ -18,10 +20,13 @@ An oriented cell covered by cells of a finite complex can be subdivided into cel
 same codimension, with the inherited orientation. A finite family admits a common such
 complex. Refining the pieces of an oriented subdivision there counts each refined cell once.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/{Complex,CommonRefinement,Refinement}.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+Adapted from the files Complex.lean, CommonRefinement.lean and Refinement.lean of
+[Mei/Geometry/Convex/PolyhedralCochain](https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -162,7 +167,7 @@ open Classical in
 cells of the same codimension as the parent, equipped with the parent's inherited
 orientation and contained in the parent, are precisely the union of those contained
 in the pieces, including when those pieces only meet along parts of faces. The union is
-disjoint by `pairwiseDisjoint_subdivisionPieces`. -/
+disjoint by {name}`pairwiseDisjoint_subdivisionPieces`. -/
 theorem subdivisionPieces_eq_biUnion (hQ : IsOrientedSubdivision σ Q)
     (C : FinitePolyhedralComplex h)
     (hC : ∀ τ ∈ Q, IsOrientedSubdivision τ (τ.subdivisionPieces C)) :

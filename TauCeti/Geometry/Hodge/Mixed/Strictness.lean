@@ -7,60 +7,67 @@ module
 
 public import TauCeti.Geometry.Hodge.Mixed.Decomposition
 public import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictness of a morphism of mixed Hodge structures
 
-A morphism of mixed Hodge structures is **strict**: an element of the target that lies in a step
-of a filtration *and* in the image of the morphism is already the image of an element of the
+A morphism of mixed Hodge structures is *strict*: an element of the target that lies in a step
+of a filtration _and_ in the image of the morphism is already the image of an element of the
 corresponding step of the source. Filtration-preserving maps are not strict in general — this is
 the theorem that makes the category of mixed Hodge structures abelian — and the proof is Deligne's
 bigrading.
 
-Both filtrations are recovered from the bigrading `I^{p,q}`
-(`TauCeti.Hodge.MixedHodgeStructure.WC_eq_iSup_deligneSplitting` and
-`TauCeti.Hodge.MixedHodgeStructure.F_eq_iSup_deligneSplitting`) as suprema of the pieces over a set
-of bidegrees, a morphism carries `I^{p,q}` into `I^{p,q}`
-(`TauCeti.Hodge.MixedHodgeStructure.Hom.map_deligneSplitting_le`), and the pieces of the target are
-independent. Strictness for both filtrations at once is then the lattice statement that in a
-family `B ≤ A` with `A` independent, the sum of the `B` over *all* indices meets the sum of the `A`
-over a set `S` of indices in exactly the sum of the `B` over `S`: an element of the intersection
-has no component of the target's bigrading outside `S`, so the source element producing it may be
-truncated to its own components in `S`.
+Both filtrations are recovered from the bigrading $`I^{p,q}`
+({name}`TauCeti.Hodge.MixedHodgeStructure.WC_eq_iSup_deligneSplitting` and
+{name}`TauCeti.Hodge.MixedHodgeStructure.F_eq_iSup_deligneSplitting`) as suprema of the pieces over
+a set of bidegrees, a morphism carries $`I^{p,q}` into $`I^{p,q}`
+({name}`TauCeti.Hodge.MixedHodgeStructure.Hom.map_deligneSplitting_le`), and the pieces of the
+target are independent. Strictness for both filtrations at once is then the lattice statement that
+in a family $`B \le A` with $`A` independent, the sum of the $`B` over _all_ indices meets the sum
+of the $`A` over a set $`S` of indices in exactly the sum of the $`B` over $`S`: an element of the
+intersection has no component of the target's bigrading outside $`S`, so the source element
+producing it may be truncated to its own components in $`S`.
 
-The weight filtration is a rational datum, and its strictness is stated rationally. It descends
-from the complex statement because `ℂ` is faithfully flat over `ℚ`, so an inclusion of rational
-subspaces can be tested after complexification
-(`TauCeti.Hodge.rationalToComplexSubmodule_le_iff`); only the trivial half of the compatibility of
-complexification with intersections is needed.
+The weight filtration is a rational datum, and its strictness is stated rationally. It descends from
+the complex statement because $`\mathbb{C}` is faithfully flat over $`\mathbb{Q}`, so an inclusion
+of rational subspaces can be tested after complexification
+({name}`TauCeti.Hodge.rationalToComplexSubmodule_le_iff`); only the trivial half of the
+compatibility of complexification with intersections is needed.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_iSup_deligneSplittingFamily_eq_map_iSup`:
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_iSup_deligneSplittingFamily_eq_map_iSup`:
   strictness against an arbitrary set of bidegrees.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`: **strictness for the Hodge
-  filtration**, `im f ∩ F'^p = f(F^p)`.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WQ_eq_map_WQ`: **strictness for the weight
-  filtration**, `im f ∩ W'_k = f(W_k)`, rationally.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WC_eq_map_WC`: the complexification of the
-  latter.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_inf_WC_eq_map_F_inf_WC`: strictness
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`: *strictness for the Hodge
+  filtration*, $`im f \cap F'^p = f(F^p)`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WQ_eq_map_WQ`: *strictness for the
+  weight filtration*, $`im f \cap W'_k = f(W_k)`, rationally.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WC_eq_map_WC`: the complexification of
+  the latter.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_inf_WC_eq_map_F_inf_WC`: strictness
   for the Hodge and complexified weight filtrations simultaneously.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.F_inf_WC_eq_of_tate_extension`: the intersections
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.F_inf_WC_eq_of_tate_extension`: the intersections
   below the weight of the quotient in an extension of two Tate structures.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.invOfBijective`: consequently, a morphism with bijective
-  rational map has an inverse morphism.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.invOfBijective`: consequently, a morphism with
+  bijective rational map has an inverse morphism.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 1.2.10 and 2.3.5; Peters–Steenbrink, *Mixed Hodge Structures*,
+Deligne, _Théorie de Hodge II_, 1.2.10 and 2.3.5; Peters–Steenbrink, _Mixed Hodge Structures_,
 Theorem 3.13.
 
-The simultaneous strictness statement and the use of a common splitting are motivated by
-`MixedHodgeMorphism.strict_bifiltered_step` and `MixedHodgeMorphism.bifiltered_step_map_eq`
-in `src/CodexAIGCBifilteredStrictness.lean` of
-[Mixed Hodge Structures Lean](https://github.com/lrkwerwulin/mixed-hodge-structures-lean)
-at commit `26eb8821d2fee2b017f89bc845d03c33a8473474`.
+The simultaneous strictness statement and the use of a common splitting are motivated by the
+source's bifiltered strictness lemma for mixed Hodge morphisms and the source's lemma describing the
+image of a bifiltered step under a mixed Hodge morphism in
+[src/CodexAIGCBifilteredStrictness.lean][CodexAIGCBifilteredStrictness] of [Mixed Hodge Structures
+Lean](https://github.com/lrkwerwulin/mixed-hodge-structures-lean) at commit
+[26eb8821d2fee2b017f89bc845d03c33a8473474][mixedhodgestructureslean-26eb882].
+
+[CodexAIGCBifilteredStrictness]: https://github.com/lrkwerwulin/mixed-hodge-structures-lean/blob/26eb8821d2fee2b017f89bc845d03c33a8473474/src/CodexAIGCBifilteredStrictness.lean
+[mixedhodgestructureslean-26eb882]: https://github.com/lrkwerwulin/mixed-hodge-structures-lean/tree/26eb8821d2fee2b017f89bc845d03c33a8473474
 -/
 
 public section
@@ -89,8 +96,8 @@ theorem range_eq_iSup_map_deligneSplittingFamily (f : Hom source target) :
       ⨆ pq : ℤ × ℤ, (source.deligneSplittingFamily pq).map f.toLinearMap := by
   rw [← Submodule.map_iSup, source.iSup_deligneSplittingFamily_eq_top, Submodule.map_top]
 
-/-- **Strictness against a set of bidegrees.** The image of a morphism meets the sum of the
-target's bigrading pieces over the bidegrees satisfying `P` in exactly the image of the
+/-- *Strictness against a set of bidegrees.* The image of a morphism meets the sum of the
+target's bigrading pieces over the bidegrees satisfying {lean}`P` in exactly the image of the
 corresponding sum for the source.
 
 Both filtrations of a mixed Hodge structure are sums of bigrading pieces over such a set, so this
@@ -110,34 +117,35 @@ theorem range_inf_iSup_deligneSplittingFamily_eq_map_iSup (f : Hom source target
 
 /-! ### Strictness -/
 
-/-- **Strictness of a morphism of mixed Hodge structures for the Hodge filtration.** A complex
-vector lying both in the image of `f` and in the target's Hodge step `F^p` is the image of a
-vector of the source's `F^p`.
+/-- *Strictness of a morphism of mixed Hodge structures for the Hodge filtration.* A complex
+vector lying both in the image of {lean}`f` and in the target's Hodge step $`F^p` is the image of a
+vector of the source's $`F^p`.
 
-The two filtration steps are the sums of the bigrading pieces of first index at least `p`, and `f`
-respects the bigrading, so a preimage may be truncated to its components of first index at least
-`p` without changing its image. -/
+The two filtration steps are the sums of the bigrading pieces of first index at least {lean}`p`, and
+{lean}`f` respects the bigrading, so a preimage may be truncated to its components of first index at
+least {lean}`p` without changing its image. -/
 @[simp] theorem range_inf_F_eq_map_F (f : Hom source target) (p : ℤ) :
     LinearMap.range f.toLinearMap ⊓ target.F p = (source.F p).map f.toLinearMap := by
   simpa only [deligneSplittingFamily_apply, ← target.F_eq_iSup_deligneSplitting p,
     ← source.F_eq_iSup_deligneSplitting p] using
     f.range_inf_iSup_deligneSplittingFamily_eq_map_iSup fun pq ↦ p ≤ pq.1
 
-/-- **Strictness of a morphism of mixed Hodge structures for the complexified weight
-filtration.** -/
+/-- *Strictness of a morphism of mixed Hodge structures for the complexified weight
+filtration.* -/
 @[simp] theorem range_inf_WC_eq_map_WC (f : Hom source target) (k : ℤ) :
     LinearMap.range f.toLinearMap ⊓ target.WC k = (source.WC k).map f.toLinearMap := by
   simpa only [deligneSplittingFamily_apply, ← target.WC_eq_iSup_deligneSplitting k,
     ← source.WC_eq_iSup_deligneSplitting k] using
     f.range_inf_iSup_deligneSplittingFamily_eq_map_iSup fun pq ↦ pq.1 + pq.2 ≤ k
 
-/-- **Strictness of a morphism of mixed Hodge structures for the weight filtration.** A rational
-vector lying both in the image of `f` and in the target's weight step `W_k` is the image of a
-vector of the source's `W_k`.
+/-- *Strictness of a morphism of mixed Hodge structures for the weight filtration.* A rational
+vector lying both in the image of {lean}`f` and in the target's weight step $`W_k` is the image of a
+vector of the source's $`W_k`.
 
-The weight filtration is rational, so this is the natural form of the statement; it descends
-from the complex statement because complexification of rational subspaces reflects inclusions.
-Only the inclusion `(A ∩ B)_ℂ ≤ A_ℂ ∩ B_ℂ` is used, which is monotonicity. -/
+The weight filtration is rational, so this is the natural form of the statement; it descends from
+the complex statement because complexification of rational subspaces reflects inclusions. Only the
+inclusion $`(A \cap B)_{\mathbb{C}} \le A_{\mathbb{C}} \cap B_{\mathbb{C}}` is used, which is
+monotonicity. -/
 @[simp] theorem range_inf_WQ_eq_map_WQ (f : Hom source target) (k : ℤ) :
     LinearMap.range f.toRatLinearMap ⊓ target.WQ k = (source.WQ k).map f.toRatLinearMap := by
   refine le_antisymm ?_ (le_inf LinearMap.map_le_range (f.map_WQ_le k))
@@ -151,7 +159,7 @@ Only the inclusion `(A ∩ B)_ℂ ≤ A_ℂ ∩ B_ℂ` is used, which is monoton
   exact le_inf (rationalToComplexSubmodule_mono h'ℚ h'ℂ inf_le_left)
     (rationalToComplexSubmodule_mono h'ℚ h'ℂ inf_le_right)
 
-/-- **Simultaneous strictness** for the Hodge filtration and the complexified weight
+/-- *Simultaneous strictness* for the Hodge filtration and the complexified weight
 filtration. A vector in the image lying in both target steps has a single preimage
 lying in both source steps. -/
 @[simp] theorem range_inf_F_inf_WC_eq_map_F_inf_WC (f : Hom source target) (p k : ℤ) :
@@ -161,10 +169,10 @@ lying in both source steps. -/
     ← source.F_inf_WC_eq_iSup_deligneSplitting p k] using
     f.range_inf_iSup_deligneSplittingFamily_eq_map_iSup fun rs ↦ p ≤ rs.1 ∧ rs.1 + rs.2 ≤ k
 
-/-- In an extension of the Tate structure of twist `n` by that of twist `m`, below the
+/-- In an extension of the Tate structure of twist {lean}`n` by that of twist {lean}`m`, below the
 weight of the quotient the simultaneous step is the image of the subobject when
-both steps contain its line, and zero otherwise. In particular, for `m = 1` and `n = 0`,
-the intersection of `F^{-1}` and `W_{-2,ℂ}` is the image of the Tate line, even without
+both steps contain its line, and zero otherwise. In particular, for $`m = 1` and $`n = 0`,
+the intersection of $`F^{-1}` and $`W_{-2,\mathbb{C}}` is the image of the Tate line, even without
 a splitting. Only containment of the kernel in the image is needed. -/
 theorem F_inf_WC_eq_of_tate_extension {m n : ℤ} (i : Hom (tateMixed m) target)
     (q : Hom target (tateMixed n)) (h : LinearMap.ker q.toLinearMap ≤ LinearMap.range i.toLinearMap)
@@ -183,7 +191,7 @@ theorem F_inf_WC_eq_of_tate_extension {m n : ℤ} (i : Hom (tateMixed m) target)
 
 /-! ### Inverses of bijective morphisms -/
 
-/-- **A bijective morphism of mixed Hodge structures has an inverse morphism.** The inverse of the
+/-- *A bijective morphism of mixed Hodge structures has an inverse morphism.* The inverse of the
 underlying rational map preserves both filtrations: by strictness, a vector of a filtration step
 of the target is the image of a vector of the same step of the source. -/
 noncomputable def invOfBijective (f : Hom source target)

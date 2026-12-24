@@ -12,28 +12,31 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Sym.Card
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Geometry.Euclidean.Equidistant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blokhuis's bound for two-distance sets
 
-A finite set of points of a Euclidean space of dimension `n` in which any two distinct points are
-at one of two given distances `a` and `b` has at most `C(n + 2, 2) = (n + 1)(n + 2) / 2` points.
-The numbers `a` and `b` may coincide. The bound is due to Blokhuis; Larman, Rogers and Seidel had
-proved the bound `(n + 1)(n + 4) / 2`.
+A finite set of points of a Euclidean space of dimension $`n` in which any two distinct points are
+at one of two given distances $`a` and $`b` has at most $`C(n + 2, 2) = (n + 1)(n + 2) / 2` points.
+The numbers $`a` and $`b` may coincide. The bound is due to Blokhuis; Larman, Rogers and Seidel had
+proved the bound $`(n + 1)(n + 4) / 2`.
 
 ## Main results
 
-* `Finset.card_le_choose_of_dist_eq_or_eq`: Blokhuis's bound, for a finite set of points of a
-  Euclidean affine space whose space of translations has finite dimension `n`.
+* {forward}`Finset.card_le_choose_of_dist_eq_or_eq`: Blokhuis's bound, for a finite set of points of
+  a Euclidean affine space whose space of translations has finite dimension $`n`.
 
 ## References
 
 * J. Matoušek, *Thirty-three Miniatures: Mathematical and Algorithmic Applications of Linear
   Algebra*, Student Mathematical Library 53, AMS (2010), Miniature 15, Theorem, p. 50, and Remark,
   p. 51 (page numbers of the author's preliminary version).
-* D. G. Larman, C. A. Rogers and J. J. Seidel, *On two-distance sets in Euclidean space*,
+* D. G. Larman, C. A. Rogers and J. J. Seidel, _On two-distance sets in Euclidean space_,
   Bull. London Math. Soc. 9 (1977), 261–267.
-* A. Blokhuis, *A new upper bound for the cardinality of 2-distance sets in Euclidean space*,
+* A. Blokhuis, _A new upper bound for the cardinality of 2-distance sets in Euclidean space_,
   Ann. Discrete Math. 20 (1984), 65–66.
 -/
 
@@ -50,17 +53,17 @@ section Differences
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- A fourth difference along the line `t ↦ t • y`, from the values at `t = 0, ±1, ±2`: if
-`t ↦ F (t • y)` is a polynomial of degree at most four, `fourthDiff y F` is `24` times its
-coefficient of `t⁴`. -/
+/-- A fourth difference along the line $`t \mapsto t \cdot y`, from the values at
+$`t = 0, \pm1, \pm2`: if $`t \mapsto F (t \cdot y)` is a polynomial of degree at most four,
+{lean}`fourthDiff y` applied to $`F` is $`24` times its coefficient of $`t^4`. -/
 private def fourthDiff (y : V) : (V → ℝ) →ₗ[ℝ] ℝ :=
   let ev : V → (V → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj
   ev ((2 : ℝ) • y) + ev ((-2 : ℝ) • y) - (4 : ℝ) • (ev ((1 : ℝ) • y) + ev ((-1 : ℝ) • y)) +
     (6 : ℝ) • ev ((0 : ℝ) • y)
 
-/-- A third difference along the line `t ↦ t • y`, from the values at `t = ±1, ±2`: if
-`t ↦ F (t • y)` is a polynomial of degree at most four, `thirdDiff y F` is `12` times its
-coefficient of `t³`. -/
+/-- A third difference along the line $`t \mapsto t \cdot y`, from the values at $`t = \pm1, \pm2`:
+if $`t \mapsto F (t \cdot y)` is a polynomial of degree at most four, {lean}`thirdDiff y` applied to
+$`F` is $`12` times its coefficient of $`t^3`. -/
 private def thirdDiff (y : V) : (V → ℝ) →ₗ[ℝ] ℝ :=
   let ev : V → (V → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj
   ev ((2 : ℝ) • y) - ev ((-2 : ℝ) • y) - (2 : ℝ) • (ev ((1 : ℝ) • y) - ev ((-1 : ℝ) • y))
@@ -72,12 +75,14 @@ section Seminormed
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 omit [InnerProductSpace ℝ V] in
-/-- The polynomial function attached to the point `p`: it is nonzero at `p` when `a` and `b` are,
-and vanishes at the points at distance `a` or `b` from `p`. -/
+/-- The polynomial function attached to the point {lean}`p`: it is nonzero at {lean}`p` when
+{lean}`a` and {lean}`b` are, and vanishes at the points at distance {lean}`a` or {lean}`b` from
+{lean}`p`. -/
 private def blokhuisFun (a b : ℝ) (p : V) (x : V) : ℝ :=
   (‖x - p‖ ^ 2 - a ^ 2) * (‖x - p‖ ^ 2 - b ^ 2)
 
-/-- `blokhuisFun a b p` along the line `t ↦ t • y`, as a polynomial in `t`. -/
+/-- {lean}`blokhuisFun a b p` along the line $`t \mapsto t \cdot y`, as a polynomial in {lean}`t`.
+-/
 private lemma blokhuisFun_smul (a b t : ℝ) (y p : V) :
     blokhuisFun a b p (t • y) = (‖y‖ ^ 2 * t ^ 2 - 2 * ⟪y, p⟫ * t + ‖p‖ ^ 2 - a ^ 2) *
       (‖y‖ ^ 2 * t ^ 2 - 2 * ⟪y, p⟫ * t + ‖p‖ ^ 2 - b ^ 2) := by
@@ -99,9 +104,9 @@ private lemma thirdDiff_blokhuisFun (a b : ℝ) (y p : V) :
   ring
 
 omit [InnerProductSpace ℝ V] in
-/-- If any two distinct points of `s` are at distance `a` or `b`, then `blokhuisFun a b p`
-vanishes at the points of `s` other than `p`, so a weighted sum of its values over `s` is the
-weight of `p` times `a² b²`. -/
+/-- If any two distinct points of {lean}`s` are at distance {lean}`a` or {lean}`b`, then
+$`\operatorname{blokhuisFun}(a, b, p)` vanishes at the points of {lean}`s` other than {lean}`p`, so
+a weighted sum of its values over {lean}`s` is the weight of {lean}`p` times $`a^2 b^2`. -/
 private lemma sum_mul_blokhuisFun {s : Finset V} {a b : ℝ}
     (h : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ‖x - y‖ = a ∨ ‖x - y‖ = b) (c : s → ℝ) (p : s) :
     ∑ k : s, c k * blokhuisFun a b (p : V) (k : V) = c p * (a ^ 2 * b ^ 2) := by
@@ -114,21 +119,22 @@ end Seminormed
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {ι : Type*} [Fintype ι]
 
-/-- The affine coordinate functions for an orthonormal basis `e`: the constant `1` and the
-coordinates `x ↦ ⟪e j, x⟫`. -/
+/-- The affine coordinate functions for an orthonormal basis {lean}`e`: the constant $`1` and the
+coordinates $`x \mapsto \langle e(j), x \rangle`. -/
 private def coordFun (e : OrthonormalBasis ι ℝ V) : Option ι → V → ℝ
   | none => fun _ ↦ 1
   | some j => fun x ↦ ⟪e j, x⟫
 
-/-- The functions `‖x‖⁴`, `⟪e j, x⟫ ‖x‖²`, `⟪e i, x⟫ ⟪e j, x⟫` and the affine coordinate functions,
-whose span contains every `blokhuisFun a b p`. -/
+/-- The functions $`\|x\|^4`, $`\langle e(j), x \rangle \|x\|^2`,
+$`\langle e(i), x \rangle \langle e(j), x \rangle` and the affine coordinate functions, whose span
+contains every $`\operatorname{blokhuisFun}(a, b, p)`. -/
 private def blokhuisGen (e : OrthonormalBasis ι ℝ V) : Option ι ⊕ Sym2 ι ⊕ Option ι → V → ℝ
   | .inl none => fun x ↦ ‖x‖ ^ 4
   | .inl (some j) => fun x ↦ ⟪e j, x⟫ * ‖x‖ ^ 2
   | .inr (.inl z) => fun x ↦ (z.map fun i ↦ ⟪e i, x⟫).mul
   | .inr (.inr o) => coordFun e o
 
-/-- Every `blokhuisFun a b p` lies in the span of the functions `blokhuisGen e`. -/
+/-- Every {lean}`blokhuisFun a b p` lies in the span of the functions {lean}`blokhuisGen e`. -/
 private lemma blokhuisFun_mem_span (e : OrthonormalBasis ι ℝ V) (a b : ℝ) (p : V) :
     blokhuisFun a b p ∈ span ℝ (Set.range (blokhuisGen e)) := by
   set W := span ℝ (Set.range (blokhuisGen e))
@@ -184,9 +190,10 @@ private lemma thirdDiff_coordFun (e : OrthonormalBasis ι ℝ V) (y : V) (o : Op
   cases o <;> simp only [thirdDiff, LinearMap.sub_apply, LinearMap.smul_apply,
     LinearMap.proj_apply, coordFun, real_inner_smul_right, smul_eq_mul] <;> ring
 
-/-- In a vanishing combination of the functions `blokhuisFun a b p`, for `p ∈ s`, and the affine
-coordinate functions, written as the vanishing of its image under every linear functional, the
-weights `c p` of the former add up to `0`, and so do the vectors `c p • p`. -/
+/-- In a vanishing combination of the functions $`\operatorname{blokhuisFun}(a, b, p)`, for
+$`p \in s`, and the affine coordinate functions, written as the vanishing of its image under every
+linear functional, the weights $`c(p)` of the former add up to $`0`, and so do the vectors
+$`c p \cdot p`. -/
 private lemma sum_eq_zero_and_sum_smul_eq_zero [Nontrivial V] (e : OrthonormalBasis ι ℝ V)
     {s : Finset V} {a b : ℝ} {c : s → ℝ} {d : Option ι → ℝ}
     (hcd : ∀ φ : (V → ℝ) →ₗ[ℝ] ℝ,
@@ -211,9 +218,10 @@ private lemma sum_eq_zero_and_sum_smul_eq_zero [Nontrivial V] (e : OrthonormalBa
     rw [h2, real_inner_self_eq_norm_sq] at this
     simpa using this
 
-/-- If any two distinct points of `s` are at distance `a` or `b`, then in a vanishing combination
-of the functions `blokhuisFun a b p`, for `p ∈ s`, and the affine coordinate functions, written as
-the vanishing of its image under every linear functional, the weights of the former vanish. -/
+/-- If any two distinct points of {lean}`s` are at distance {lean}`a` or {lean}`b`, then in a
+vanishing combination of the functions $`\operatorname{blokhuisFun}(a, b, p)`, for $`p \in s`, and
+the affine coordinate functions, written as the vanishing of its image under every linear
+functional, the weights of the former vanish. -/
 private lemma eq_zero_of_blokhuisFun [Nontrivial V] (e : OrthonormalBasis ι ℝ V) {s : Finset V}
     {a b : ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ‖x - y‖ = a ∨ ‖x - y‖ = b) {c : s → ℝ}
     {d : Option ι → ℝ} (hcd : ∀ φ : (V → ℝ) →ₗ[ℝ] ℝ,
@@ -251,8 +259,10 @@ private lemma eq_zero_of_blokhuisFun [Nontrivial V] (e : OrthonormalBasis ι ℝ
         simpa [dist_eq_norm] using hr x x.property y y.property (Subtype.coe_injective.ne hxy)
     exact affineIndependent_iff.mp hai univ c hS hQ p (mem_univ p)
 
-/-- If any two distinct points of `s` are at distance `a` or `b`, the functions
-`blokhuisFun a b p`, for `p ∈ s`, and the affine coordinate functions are linearly independent. -/
+/-- If any two distinct points of {lean}`s` are at distance {lean}`a` or {lean}`b`, the functions
+$`\operatorname{blokhuisFun}(a, b, p)`, for $`p \in s`, and the affine coordinate functions are
+linearly independent.
+-/
 private lemma linearIndependent_blokhuisFun [Nontrivial V] (e : OrthonormalBasis ι ℝ V)
     (s : Finset V) {a b : ℝ} (h : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ‖x - y‖ = a ∨ ‖x - y‖ = b) :
     LinearIndependent ℝ (Sum.elim (fun p : s ↦ blokhuisFun a b (p : V)) (coordFun e)) := by
@@ -272,9 +282,9 @@ private lemma linearIndependent_blokhuisFun [Nontrivial V] (e : OrthonormalBasis
   · simpa [hc0, hd0, coordFun, orthonormal_iff_ite.mp e.orthonormal] using
       key (LinearMap.proj (e j))
 
-/-- **Blokhuis's bound.** If any two distinct points of a finite set `s` of points of a Euclidean
-affine space are at distance `a` or `b`, then `s` has at most `C(n + 2, 2)` points, where `n` is
-the dimension of the space. -/
+/-- *Blokhuis's bound.* If any two distinct points of a finite set {lean}`s` of points of a
+Euclidean affine space are at distance {lean}`a` or {lean}`b`, then {lean}`s` has at most
+$`C(n + 2, 2)` points, where $`n` is the dimension of the space. -/
 theorem card_le_choose_of_dist_eq_or_eq {P : Type*} [FiniteDimensional ℝ V] [MetricSpace P]
     [NormedAddTorsor V P] (s : Finset P) (a b : ℝ)
     (h : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → dist x y = a ∨ dist x y = b) :

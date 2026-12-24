@@ -15,39 +15,44 @@ import TauCeti.Algebra.Order.Field.Pi
 import TauCeti.Geometry.Convex.LinearProgramming.ConvexCombination
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
 import TauCeti.LinearAlgebra.AffineSpace.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower faces of lifted point sets
 
-Lift the points of a set `A` in a vector space `E` to heights `ω : E → 𝕜`. A finite set `s ⊆ A` is
-a *lower face* of the lifted set when an affine function agrees with `ω` on `s` and is strictly
-below `ω` at every other point of `A`. The geometric cells of the regular subdivision of
-`convexHull 𝕜 A` induced by `ω` are the convex hulls of the lower faces of a finite set `A`.
+Lift the points of a set $`A` in a vector space $`E` to heights $`\omega : E \to \mathbb{k}`. A
+finite set $`s \subseteq A` is a _lower face_ of the lifted set when an affine function agrees with
+$`\omega` on $`s` and is strictly below $`\omega` at every other point of $`A`. The geometric cells
+of the regular subdivision of $`\operatorname{convexHull}(\mathbb{k}, A)` induced by $`\omega` are
+the convex hulls of the lower faces of a finite set $`A`.
 
 ## Main definitions
 
-* `Set.IsLowerFace A ω s`: the finite set `s` is a lower face of `A` for the heights `ω`.
+* {forward_lean}`Set.IsLowerFace A ω s`: the finite set $`s` is a lower face of $`A` for the
+  heights $`\omega`.
 
 ## Main statements
 
-* `Set.isLowerFace_iff_le`: a lower face consists of the points where an affine function below the
-  heights on `A` equals them.
-* `Set.IsLowerFace.convexHull_inter_convexHull`: the convex hulls of two lower faces meet in the
-  convex hull of their intersection.
-* `Set.IsLowerFace.of_subset`: a subset of an affinely independent lower face of a finite set is a
-  lower face.
-* `Set.IsLowerFace.image`: lower faces are preserved by maps with an affine left inverse.
-* `Set.Finite.exists_isLowerFace_mem_convexHull`: the convex hulls of the lower faces of a finite
-  set cover its convex hull, for any heights.
-* `Set.Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent`: some heights on a
-  finite set make every point a lower face and every lower face affinely independent.
+* {forward}`Set.isLowerFace_iff_le`: a lower face consists of the points where an affine function
+  below the heights on $`A` equals them.
+* {forward}`Set.IsLowerFace.convexHull_inter_convexHull`: the convex hulls of two lower faces meet
+  in the convex hull of their intersection.
+* {forward}`Set.IsLowerFace.of_subset`: a subset of an affinely independent lower face of a finite
+  set is a lower face.
+* {forward}`Set.IsLowerFace.image`: lower faces are preserved by maps with an affine left inverse.
+* {forward}`Set.Finite.exists_isLowerFace_mem_convexHull`: the convex hulls of the lower faces of a
+  finite set cover its convex hull, for any heights.
+* {forward}`Set.Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent`: some
+  heights on a finite set make every point a lower face and every lower face affinely independent.
 
 ## References
 
 * C. Haase, A. Paffenholz, L. C. Piechnik, F. Santos, *Existence of unimodular triangulations -
   positive results*, Mem. Amer. Math. Soc. 270 (2021), no. 1321; arXiv:1405.1687v3, §1.1 for
   regular subdivisions.
-* J. A. De Loera, J. Rambau, F. Santos, *Triangulations*, Springer (2010), Chapter 2.
+* J. A. De Loera, J. Rambau, F. Santos, _Triangulations_, Springer (2010), Chapter 2.
 -/
 
 public section
@@ -61,8 +66,9 @@ section Ring
 variable {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {A B : Set E} {ω ω' : E → 𝕜} {s : Finset E}
 
-/-- A finite set `s ⊆ A` is a lower face of `A` for the heights `ω` when some affine function
-equals `ω` on `s` and is strictly below `ω` at the other points of `A`. -/
+/-- A finite set $`s \subseteq A` is a lower face of {lean}`A` for the heights {lean}`ω` when some
+affine function equals {lean}`ω` on {lean}`s` and is strictly below {lean}`ω` at the other points of
+{lean}`A`. -/
 def IsLowerFace (A : Set E) (ω : E → 𝕜) (s : Finset E) : Prop :=
   ↑s ⊆ A ∧ ∃ g : E →ᵃ[𝕜] 𝕜, (∀ x ∈ s, g x = ω x) ∧ ∀ x ∈ A, x ∉ s → g x < ω x
 
@@ -71,8 +77,9 @@ theorem isLowerFace_iff : A.IsLowerFace ω s ↔
     ↑s ⊆ A ∧ ∃ g : E →ᵃ[𝕜] 𝕜, (∀ x ∈ s, g x = ω x) ∧ ∀ x ∈ A, x ∉ s → g x < ω x :=
   Iff.rfl
 
-/-- A finite set `s ⊆ A` is a lower face of `A` exactly when some affine function is at most `ω` on
-`A` and equals `ω` at a point of `A` exactly when the point lies in `s`. -/
+/-- A finite set $`s \subseteq A` is a lower face of {lean}`A` exactly when some affine function is
+at most {lean}`ω` on {lean}`A` and equals {lean}`ω` at a point of {lean}`A` exactly when the point
+lies in {lean}`s`. -/
 theorem isLowerFace_iff_le : A.IsLowerFace ω s ↔
     ↑s ⊆ A ∧ ∃ g : E →ᵃ[𝕜] 𝕜, ∀ x ∈ A, g x ≤ ω x ∧ (g x = ω x ↔ x ∈ s) := by
   refine and_congr_right fun hsA => exists_congr fun g => ⟨fun ⟨hg, hlt⟩ x hx => ?_, fun h =>
@@ -81,24 +88,24 @@ theorem isLowerFace_iff_le : A.IsLowerFace ω s ↔
   · simp [hg x hxs, hxs]
   · simp [(hlt x hx hxs).le, (hlt x hx hxs).ne, hxs]
 
-/-- A lower face of `A` is a subset of `A`. -/
+/-- A lower face of {lean}`A` is a subset of {lean}`A`. -/
 theorem IsLowerFace.subset (h : A.IsLowerFace ω s) : ↑s ⊆ A := h.1
 
-/-- A lower face of `A` contained in a smaller set `B` is a lower face of `B`. -/
+/-- A lower face of {lean}`A` contained in a smaller set {lean}`B` is a lower face of {lean}`B`. -/
 theorem IsLowerFace.mono (h : A.IsLowerFace ω s) (hBA : B ⊆ A) (hs : ↑s ⊆ B) :
     B.IsLowerFace ω s := by
   obtain ⟨-, g, hg, hlt⟩ := h
   exact ⟨hs, g, hg, fun x hx => hlt x (hBA hx)⟩
 
-/-- The lower faces of `A` depend only on the heights of the points of `A`. -/
+/-- The lower faces of {lean}`A` depend only on the heights of the points of {lean}`A`. -/
 theorem EqOn.isLowerFace_iff (h : EqOn ω ω' A) : A.IsLowerFace ω s ↔ A.IsLowerFace ω' s := by
   have key {ω ω' : E → 𝕜} (h : EqOn ω ω' A) (hs : A.IsLowerFace ω s) : A.IsLowerFace ω' s := by
     obtain ⟨hsA, g, hg, hlt⟩ := hs
     exact ⟨hsA, g, fun x hx => (hg x hx).trans (h (hsA hx)), fun x hx hxs => h hx ▸ hlt x hx hxs⟩
   exact ⟨key h, key h.symm⟩
 
-/-- The image of a lower face under a map `f` with an affine left inverse `r` on `A` is a lower
-face of the image of `A`, for the heights carried over by `r`. -/
+/-- The image of a lower face under a map {lean}`f` with an affine left inverse {lean}`r` on
+{lean}`A` is a lower face of the image of {lean}`A`, for the heights carried over by {lean}`r`. -/
 theorem IsLowerFace.image {F : Type*} [AddCommGroup F] [Module 𝕜 F] [DecidableEq F]
     (h : A.IsLowerFace ω s) {f : E → F} {r : F →ᵃ[𝕜] E} (hr : LeftInvOn r f A) :
     (f '' A).IsLowerFace (ω ∘ r) (s.image f) := by
@@ -167,8 +174,8 @@ theorem IsLowerFace.convexHull_inter_convexHull (hs : A.IsLowerFace ω s)
     (fun y hy => (hf y (hsA hy)).1) hgap)
   exact fun y ⟨hy, hfy⟩ => ⟨hy, (hf y (hsA hy)).2.1 hfy⟩
 
-/-- **Generic heights.** Some heights on a finite set `A` make every point of `A` a lower face, and
-make every lower face of `A` affinely independent. -/
+/-- *Generic heights.* Some heights on a finite set {lean}`A` make every point of {lean}`A` a lower
+face, and make every lower face of {lean}`A` affinely independent. -/
 theorem Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent (𝕜 : Type*)
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Module 𝕜 E] (hA : A.Finite) :
     ∃ ω : E → 𝕜, (∀ a ∈ A, A.IsLowerFace ω {a}) ∧
@@ -219,8 +226,8 @@ theorem Finite.exists_forall_isLowerFace_singleton_and_forall_affineIndependent 
     exact hεbad ⟨⟨s, Finset.mem_powerset.2 fun x hx => hA.mem_toFinset.2 (hsA hx), hind⟩,
       TauCeti.mem_affineInterpolationSubmodule.2 ⟨g, hg⟩⟩
 
-/-- For any heights on a finite set `A` and any point of the convex hull of `A`, some lower face
-of `A` contains the point in its convex hull. -/
+/-- For any heights on a finite set {lean}`A` and any point of the convex hull of {lean}`A`, some
+lower face of {lean}`A` contains the point in its convex hull. -/
 theorem Finite.exists_isLowerFace_mem_convexHull (hA : A.Finite) (ω : E → 𝕜) {x : E}
     (hx : x ∈ convexHull 𝕜 A) :
     ∃ s : Finset E, A.IsLowerFace ω s ∧ x ∈ convexHull 𝕜 (s : Set E) := by

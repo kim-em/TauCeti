@@ -11,13 +11,15 @@ public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 public import TauCeti.LinearAlgebra.Alternating.Conormal.Wedge
 import TauCeti.Analysis.Convex.Polyhedron.Facet
 
+set_option doc.verso true
+
 /-!
 # Signed boundary facets of polyhedral cells
 
 A nonempty exposed facet of an oriented cell carries a canonical conormal orientation.
 Contracting it by an outward tangent vector gives the negative of the parent orientation.
 Equivalently, append the outward covector to the parent's conormal frame and multiply by
-`(-1)^(k+1)` in codimension `k`. Different exposing functionals give the same facet
+$`(-1)^{k+1}` in codimension $`k`. Different exposing functionals give the same facet
 orientation. Equally oriented cells on opposite sides of a shared facet give it opposite
 signs.
 
@@ -27,16 +29,24 @@ and cells with lineality.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Facet.lean`,
-`Mei/Geometry/Convex/PolyhedralCochain/Coboundary.lean`,
-`Mei/Geometry/Convex/PolyhedralCochain/Sweep/Boundary.lean` and
-`Mei/Analysis/Convex/Exposed/Orientation.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Facet.lean][Facet],
+[Mei/Geometry/Convex/PolyhedralCochain/Coboundary.lean][Coboundary],
+[Mei/Geometry/Convex/PolyhedralCochain/Sweep/Boundary.lean][Boundary] and
+[Mei/Analysis/Convex/Exposed/Orientation.lean][Orientation] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 The complex membership and presentation support lemmas are adapted from
-`Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean` at the same commit.
+[Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean][Facet-2] and
+[Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean][Joint] at the same commit.
 Original author: Codex. Original copyright: Mei contributors.
+
+[Facet]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Facet.lean
+[Coboundary]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Coboundary.lean
+[Boundary]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Boundary.lean
+[Orientation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Analysis/Convex/Exposed/Orientation.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Facet-2]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Facet.lean
+[Joint]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean
 -/
 
 public section

@@ -9,45 +9,49 @@ public import TauCeti.Geometry.Contact.Coorientation
 public import TauCeti.Geometry.Contact.Symplectization.Trivialization
 public import TauCeti.Topology.VectorBundle.Orientation.ZeroSectionCompl
 import TauCeti.Topology.VectorBundle.Orientation.PositiveSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected components of the symplectization of a contact structure
 
-Let `ξ` be a contact structure on a connected manifold `M`, with no defining one-form or
-coorientation chosen. Its symplectization is the complement `ξ⁰ ∖ 0` of the zero section in the
-annihilator line `ξ⁰ ⊂ T*M` (`TauCeti.IsContactDistribution.annihilatorPunctured`), a symplectic
-manifold for the exterior derivative of its tautological one-form. This file determines its
-connected components.
+Let $`\xi` be a contact structure on a connected manifold $`M`, with no defining one-form or
+coorientation chosen. Its symplectization is the complement $`\xi^0 \setminus 0` of the zero section
+in the annihilator line $`\xi^0 \subset T\cdot M`
+({name}`TauCeti.IsContactDistribution.annihilatorPunctured`), a symplectic manifold for the exterior
+derivative of its tautological one-form. This file determines its connected components.
 
-* On a nonempty, preconnected, Hausdorff, σ-compact manifold, `ξ⁰ ∖ 0` is connected exactly when
-  `ξ` is not coorientable, that is, when no global contact form has kernel `ξ`
-  (`TauCeti.IsContactDistribution.connectedSpace_annihilatorPunctured_iff`).
-* If `ξ = ker α` for a contact form `α` on a manifold without boundary, then `ξ⁰ ∖ 0` has exactly
-  two connected components: the images of the trivializations `κ_α : (t, x) ↦ eᵗ α_x` and
-  `κ_(-α)` (`TauCeti.SmoothForm.symplectizationToAnnihilator`), that is, the positive multiples of
-  `α` and the negative ones
-  (`TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_range`,
-  `TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_or`). Each of them
-  is a diffeomorphic copy of the cooriented symplectization `ℝ × M`
-  (`TauCeti.SmoothForm.isLocalDiffeomorph_symplectizationToAnnihilator`), and the fibre negation
-  `ℓ ↦ -ℓ` exchanges them
-  (`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_neg`).
+* On a nonempty, preconnected, Hausdorff, σ-compact manifold, $`\xi^0 \setminus 0` is connected
+  exactly when $`\xi` is not coorientable, that is, when no global contact form has kernel $`\xi`
+  ({forward}`TauCeti.IsContactDistribution.connectedSpace_annihilatorPunctured_iff`).
+* If $`\xi = \ker \alpha` for a contact form $`\alpha` on a manifold without boundary, then
+  $`\xi^0 \setminus 0` has exactly two connected components: the images of the trivializations
+  $`\kappa_{\alpha} : (t, x) \mapsto e^t \alpha_x` and $`\kappa_{-\alpha}`
+  ({name}`TauCeti.SmoothForm.symplectizationToAnnihilator`), that is, the positive multiples of
+  $`\alpha` and the negative ones
+  ({forward}`TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_range`,
+  {forward}`TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_or`). Each of
+  them is a diffeomorphic copy of the cooriented symplectization $`\mathbb{R} \times M`
+  ({name}`TauCeti.SmoothForm.isLocalDiffeomorph_symplectizationToAnnihilator`), and the fibre
+  negation $`\mathcal{l} \mapsto -\mathcal{l}` exchanges them
+  ({name (scope := "TauCeti.Geometry.Contact.Symplectization.Dilation")}`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_neg`).
 
 The first statement applies to the annihilator line the criterion that a real line bundle over a
 connected base is orientable exactly when the complement of its zero section is disconnected
-(`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`), together with
-the identification of orientations of `ξ⁰` with global contact forms
-(`TauCeti.IsContactDistribution.nonempty_vectorBundleOrientation_annihilatorSpace_iff`): an
+({name}`TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_zeroSectionCompl`), together
+with the identification of orientations of $`\xi^0` with global contact forms
+({forward}`TauCeti.IsContactDistribution.nonempty_vectorBundleOrientation_annihilatorSpace_iff`): an
 orientation has a positive continuous section
-(`TauCeti.VectorBundleOrientation.exists_continuous_section_basis_orientation_eq`), which is the
-coorientation of a contact form
-(`TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_continuous`).
+({name}`TauCeti.VectorBundleOrientation.exists_continuous_section_basis_orientation_eq`), which is
+the coorientation of a contact form
+({name}`TauCeti.IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_continuous`).
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (the symplectization of a contact structure).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   Appendix 4 (the symplectification of a contact manifold).
 -/
 
@@ -69,15 +73,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {ξ : Π x : M, Submodule ℝ (TangentSpace I x)} [Nonempty M]
   (hξ : IsContactDistribution I ∞ ξ)
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldSymplectizationComponentsSource :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **The annihilator line of a contact structure is orientable exactly when the structure is
-coorientable.** On a Hausdorff σ-compact manifold, the annihilator line `ξ⁰` of a contact structure
-`ξ` has an orientation exactly when `ξ` is the kernel of a global contact form. -/
+/-- *The annihilator line of a contact structure is orientable exactly when the structure is
+coorientable.* On a Hausdorff σ-compact manifold, the annihilator line $`\xi^0` of a contact
+structure {lean}`ξ` has an orientation exactly when {lean}`ξ` is the kernel of a global contact
+form. -/
 theorem nonempty_vectorBundleOrientation_annihilatorSpace_iff [T2Space M] [SigmaCompactSpace M] :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -106,9 +111,10 @@ theorem nonempty_vectorBundleOrientation_annihilatorSpace_iff [T2Space M] [Sigma
       (s := fun x ↦ ⟨σ x, (hσ₀ x).2⟩) (continuous_totalSpaceMk_annihilatorSpace_iff.2 hσ)
       fun x h ↦ (hσ₀ x).1 (congrArg Subtype.val h)⟩
 
-/-- **The symplectization of a noncoorientable contact structure is connected.** On a nonempty
-preconnected Hausdorff σ-compact manifold, the symplectization `ξ⁰ ∖ 0` of a contact structure `ξ`
-is connected exactly when `ξ` is not the kernel of any global contact form. -/
+/-- *The symplectization of a noncoorientable contact structure is connected.* On a nonempty
+preconnected Hausdorff σ-compact manifold, the symplectization $`\xi^0 \setminus 0` of a contact
+structure {lean}`ξ` is connected exactly when {lean}`ξ` is not the kernel of any global contact
+form. -/
 theorem connectedSpace_annihilatorPunctured_iff [PreconnectedSpace M] [T2Space M]
     [SigmaCompactSpace M] :
     ConnectedSpace hξ.annihilatorPunctured ↔
@@ -124,8 +130,8 @@ theorem connectedSpace_annihilatorPunctured_iff [PreconnectedSpace M] [T2Space M
 variable [BoundarylessManifold I M] {α : SmoothForm I M ℝ 1} (hα : α.kerDistribution = ξ)
 
 include hξ in
-/-- The image of the trivialization `κ_α` of the annihilator line by a one-form `α` with kernel
-the contact structure `ξ` is open. -/
+/-- The image of the trivialization $`\kappa_{\alpha}` of the annihilator line by a one-form
+{lean}`α` with kernel the contact structure {lean}`ξ` is open. -/
 private theorem isOpen_range_symplectizationToAnnihilator :
     IsOpen (range (α.symplectizationToAnnihilator hα)) :=
   letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -133,10 +139,11 @@ private theorem isOpen_range_symplectizationToAnnihilator :
   haveI := hξ.isContMDiffDistribution.annihilatorContMDiffVectorBundle hξ.finrank_sub_one_add_one
   (SmoothForm.isLocalDiffeomorph_symplectizationToAnnihilator hα hξ).isOpen_range
 
-/-- **The components of the symplectization of a cooriented contact structure.** Let `α` be a
-one-form with kernel the contact structure `ξ` on a preconnected manifold. The connected
-component of `κ_α(t, x) = eᵗ α_x` in the symplectization `ξ⁰ ∖ 0` is the image of `κ_α`: the
-covectors of `ξ⁰` that are positive multiples of `α`. -/
+/-- *The components of the symplectization of a cooriented contact structure.* Let {lean}`α` be a
+one-form with kernel the contact structure {lean}`ξ` on a preconnected manifold. The connected
+component of $`\kappa_{\alpha}(t, x) = e^t \alpha_x` in the symplectization $`\xi^0 \setminus 0` is
+the image of $`\kappa_{\alpha}`: the covectors of $`\xi^0` that are positive multiples of {lean}`α`.
+-/
 theorem connectedComponentIn_annihilatorPunctured_eq_range [PreconnectedSpace M]
     (p : ℝ × M) :
     connectedComponentIn (hξ.annihilatorPunctured : Set _) (α.symplectizationToAnnihilator hα p) =
@@ -161,10 +168,11 @@ theorem connectedComponentIn_annihilatorPunctured_eq_range [PreconnectedSpace M]
       (hξ.mem_annihilatorPunctured.1 (connectedComponentIn_subset _ _ hz)))
     ⟨_, mem_connectedComponentIn (hsub (mem_range_self p)), mem_range_self p⟩
 
-/-- **A cooriented contact structure has a symplectization with two components.** If the contact
-structure `ξ` on a preconnected manifold is the kernel of a one-form `α`, every connected
-component of its symplectization `ξ⁰ ∖ 0` is the image of `κ_α` or the image of `κ_(-α)`. These
-two images are disjoint (`TauCeti.SmoothForm.disjoint_range_symplectizationToAnnihilator_neg`). -/
+/-- *A cooriented contact structure has a symplectization with two components.* If the contact
+structure {lean}`ξ` on a preconnected manifold is the kernel of a one-form {lean}`α`, every
+connected component of its symplectization $`\xi^0 \setminus 0` is the image of $`\kappa_{\alpha}`
+or the image of $`\kappa_{-\alpha}`. These two images are disjoint
+({name}`TauCeti.SmoothForm.disjoint_range_symplectizationToAnnihilator_neg`). -/
 theorem connectedComponentIn_annihilatorPunctured_eq_or [PreconnectedSpace M]
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hz : z ∈ hξ.annihilatorPunctured) :
     connectedComponentIn (hξ.annihilatorPunctured : Set _) z =

@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of diffeotopies
 
-Two diffeotopies `φ_t` of `M` and `ψ_t` of `N` run simultaneously give the diffeotopy
+Two diffeotopies $`\varphi_t` of $`M` and $`\psi_t` of $`N` run simultaneously give the diffeotopy
 
-`(φ × ψ)_t (x, y) = (φ_t x, ψ_t y)`
+$`(\varphi \times \psi)_t (x, y) = (\varphi_t x, \psi_t y)`
 
-of the product manifold `M × N` (`TauCeti.Diffeotopy.prodCongr`), the smooth counterpart of the
-product of ambient isotopies `TauCeti.AmbientIsotopy.prodCongr`. Its time slices are the products
-`φ_t × ψ_t` of the time slices (`TauCeti.Diffeotopy.timeSlice_prodCongr`). The two projections
-intertwine it with its factors: `pr₁ ∘ (φ × ψ)_t = φ_t ∘ pr₁` and `pr₂ ∘ (φ × ψ)_t = ψ_t ∘ pr₂`
-(`TauCeti.Diffeotopy.semiconj_fst_timeSlice_prodCongr`,
-`TauCeti.Diffeotopy.semiconj_snd_timeSlice_prodCongr`). These identities transport invariants of
-diffeotopies that are natural under such intertwining maps, for instance the flux, from the
-factors to the product.
+of the product manifold $`M \times N` ({forward}`TauCeti.Diffeotopy.prodCongr`), the smooth
+counterpart of the product of ambient isotopies {name}`TauCeti.AmbientIsotopy.prodCongr`. Its time
+slices are the products $`\varphi_t \times \psi_t` of the time slices
+({forward}`TauCeti.Diffeotopy.timeSlice_prodCongr`). The two projections intertwine it with its
+factors: $`pr_1 \circ (\varphi \times \psi)_t = \varphi_t \circ pr_1` and
+$`pr_2 \circ (\varphi \times \psi)_t = \psi_t \circ pr_2`
+({forward}`TauCeti.Diffeotopy.semiconj_fst_timeSlice_prodCongr`,
+{forward}`TauCeti.Diffeotopy.semiconj_snd_timeSlice_prodCongr`). These identities transport
+invariants of diffeotopies that are natural under such intertwining maps, for instance the flux,
+from the factors to the product.
 
 The product is compatible with the group operations on diffeotopies: the product of constant
 diffeotopies is constant, and products commute with pointwise composition and inversion.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.prodCongr Φ Ψ`: the product diffeotopy
-  `(t, (x, y)) ↦ (Φ (t, x), Ψ (t, y))`.
+* {forward_lean}`TauCeti.Diffeotopy.prodCongr Φ Ψ`: the product diffeotopy
+  $`(t, (x, y)) \mapsto (\Phi (t, x), \Psi (t, y))`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.timeSlice_prodCongr`, `TauCeti.Diffeotopy.final_prodCongr`: the time slices
-  and the final diffeomorphism of a product are products.
-* `TauCeti.Diffeotopy.semiconj_fst_timeSlice_prodCongr`,
-  `TauCeti.Diffeotopy.semiconj_snd_timeSlice_prodCongr`: the projections intertwine the product
-  with its factors.
-* `TauCeti.Diffeotopy.refl_prodCongr_refl`, `TauCeti.Diffeotopy.prodCongr_trans_prodCongr`,
-  `TauCeti.Diffeotopy.prodCongr_symm`: compatibility with the constant diffeotopy, pointwise
-  composition and inversion.
-* `TauCeti.Diffeotopy.toAmbientIsotopy_prodCongr`: forgetting smoothness gives the product of
-  ambient isotopies.
+* {forward}`TauCeti.Diffeotopy.timeSlice_prodCongr`, {forward}`TauCeti.Diffeotopy.final_prodCongr`:
+  the time slices and the final diffeomorphism of a product are products.
+* {forward}`TauCeti.Diffeotopy.semiconj_fst_timeSlice_prodCongr`,
+  {forward}`TauCeti.Diffeotopy.semiconj_snd_timeSlice_prodCongr`: the projections intertwine the
+  product with its factors.
+* {forward}`TauCeti.Diffeotopy.refl_prodCongr_refl`,
+  {forward}`TauCeti.Diffeotopy.prodCongr_trans_prodCongr`,
+  {forward}`TauCeti.Diffeotopy.prodCongr_symm`: compatibility with the constant diffeotopy,
+  pointwise composition and inversion.
+* {forward}`TauCeti.Diffeotopy.toAmbientIsotopy_prodCongr`: forgetting smoothness gives the product
+  of ambient isotopies.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2.
 -/
 
@@ -68,8 +74,8 @@ variable {E E' H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   {n : ℕ∞ω} (Φ : Diffeotopy J n M) (Ψ : Diffeotopy J' n N)
 
-/-- The **product** of two diffeotopies, `(t, (x, y)) ↦ (Φ (t, x), Ψ (t, y))`: the two motions
-run simultaneously on the product manifold. -/
+/-- The *product* of two diffeotopies, $`(t, (x, y)) \mapsto (\Phi (t, x), \Psi (t, y))`: the two
+motions run simultaneously on the product manifold. -/
 def prodCongr : Diffeotopy (J.prod J') n (M × N) where
   toDiffeomorph :=
     { toFun := fun p ↦ (p.1, Φ (p.1, p.2.1), Ψ (p.1, p.2.2))
@@ -120,13 +126,13 @@ theorem final_prodCongr : (Φ.prodCongr Ψ).final = Φ.final.prodCongr Ψ.final 
   rw [final_def, final_def, final_def, timeSlice_prodCongr]
 
 /-- The first projection intertwines the product diffeotopy with its first factor:
-`pr₁ ∘ (φ × ψ)_t = φ_t ∘ pr₁`. -/
+$`pr_1 \circ (\varphi \times \psi)_t = \varphi_t \circ pr_1`. -/
 theorem semiconj_fst_timeSlice_prodCongr (t : I) :
     Function.Semiconj Prod.fst ((Φ.prodCongr Ψ).timeSlice t) (Φ.timeSlice t) :=
   fun _ ↦ by simp only [timeSlice_apply, prodCongr_apply]
 
 /-- The second projection intertwines the product diffeotopy with its second factor:
-`pr₂ ∘ (φ × ψ)_t = ψ_t ∘ pr₂`. -/
+$`pr_2 \circ (\varphi \times \psi)_t = \psi_t \circ pr_2`. -/
 theorem semiconj_snd_timeSlice_prodCongr (t : I) :
     Function.Semiconj Prod.snd ((Φ.prodCongr Ψ).timeSlice t) (Ψ.timeSlice t) :=
   fun _ ↦ by simp only [timeSlice_apply, prodCongr_apply]

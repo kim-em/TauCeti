@@ -10,49 +10,53 @@ public import TauCeti.Geometry.Contact.OneJet.Cartan
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Section
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendrian sections of the first jets of a real line bundle
 
-Let `V` be a smooth real line bundle over a smooth boundaryless manifold `M` of dimension `n`, and
-equip the total space of its first-jet bundle `J¹V`, of dimension `2 n + 1`, with the Cartan
-contact structure (`TauCeti.FirstJetBundle.cartanDistribution`,
-`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`). This file identifies the
-Legendrian sections of `J¹V → M`: they are exactly the first-jet extensions of the smooth sections
-of `V`.
+Let $`V` be a smooth real line bundle over a smooth boundaryless manifold $`M` of dimension $`n`,
+and equip the total space of its first-jet bundle $`J^1V`, of dimension $`2n + 1`, with the Cartan
+contact structure ({name}`TauCeti.FirstJetBundle.cartanDistribution`,
+{name}`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`). This file identifies the
+Legendrian sections of $`J^1V \to M`: they are exactly the first-jet extensions of the smooth
+sections of $`V`.
 
-A smooth section `σ` of `J¹V` is an embedding, with the bundle projection as a smooth left inverse,
-and its source has half the dimension of the Cartan hyperplanes. So it is a Legendrian embedding
-exactly when it is horizontal for the Cartan distribution
-(`TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_isHorizontalMap`), and by the graph criterion
-`TauCeti.FirstJetBundle.isHorizontalMap_cartanDistribution_iff` exactly when `σ` is the first jet
-of its value section `y ↦ value (σ y)`
-(`TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_eq_jet`). In particular the first jet
-`y ↦ j¹s(y)` of every smooth section `s` of `V` is a Legendrian embedding
-(`TauCeti.FirstJetBundle.isLegendrianEmbedding_jet`), and so is the zero section of `J¹V`
-(`TauCeti.FirstJetBundle.isLegendrianEmbedding_zeroSection`), the first jet of the zero section of
-`V`.
+A smooth section $`\sigma` of $`J^1V` is an embedding, with the bundle projection as a smooth left
+inverse, and its source has half the dimension of the Cartan hyperplanes. So it is a Legendrian
+embedding exactly when it is horizontal for the Cartan distribution
+({forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_isHorizontalMap`), and by the graph
+criterion {name}`TauCeti.FirstJetBundle.isHorizontalMap_cartanDistribution_iff` exactly when
+$`\sigma` is the first jet of its value section $`y \mapsto \operatorname{value}(\sigma(y))`
+({forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_eq_jet`). In particular the first jet
+$`y \mapsto j^1s(y)` of every smooth section $`s` of $`V` is a Legendrian embedding
+({forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_jet`), and so is the zero section of $`J^1V`
+({forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_zeroSection`), the first jet of the zero
+section of $`V`.
 
-This is the twisted form of the graph criterion for `J¹M = T*M × ℝ` with the contact form
-`dz - λ` (`TauCeti.CotangentBundle.isLegendrianEmbedding_contactization_liouvilleForm_iff`), in
-which the contact line `V` may be a nontrivial line bundle. The zero section of `J¹V` is the
+This is the twisted form of the graph criterion for $`J^1M = T^*M \times \mathbb{R}` with the
+contact form $`dz - \lambda`
+({name (scope := "TauCeti.Geometry.Contact.OneJet")}`TauCeti.CotangentBundle.isLegendrianEmbedding_contactization_liouvilleForm_iff`),
+in which the contact line $`V` may be a nontrivial line bundle. The zero section of $`J^1V` is the
 Legendrian submanifold of the one-jet model of a neighbourhood of a Legendrian submanifold whose
-contact line is `V`.
+contact line is $`V`.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_eq_jet`: a smooth section of `J¹V` is a
-  Legendrian embedding exactly when it is the first jet of its value section.
-* `TauCeti.FirstJetBundle.isLegendrianEmbedding_jet`: first jets of smooth sections of `V` are
-  Legendrian embeddings.
-* `TauCeti.FirstJetBundle.isLegendrianEmbedding_zeroSection`: the zero section of `J¹V` is a
-  Legendrian embedding.
+* {forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_iff_eq_jet`: a smooth section of $`J^1V` is
+  a Legendrian embedding exactly when it is the first jet of its value section.
+* {forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_jet`: first jets of smooth sections of $`V`
+  are Legendrian embeddings.
+* {forward}`TauCeti.FirstJetBundle.isLegendrianEmbedding_zeroSection`: the zero section of $`J^1V`
+  is a Legendrian embedding.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer (1989), Appendix 4 (Legendrian submanifolds of the space of one-jets).
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Chapter 4 (first-order jet bundles and their contact structure).
 -/
 
@@ -72,10 +76,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle ℝ V] [VectorBundle ℝ ℝ V]
   [ContMDiffVectorBundle ∞ ℝ V I]
 
-/-- **Horizontal sections of `J¹V` are Legendrian.** For a contact structure `D` on the total
+/-- *Horizontal sections of $`J^1V` are Legendrian.* For a contact structure {lean}`D` on the total
 space of the first jets of a real line bundle, such as the Cartan distribution, a smooth section
-`σ` of `J¹V` is a Legendrian embedding for `D` exactly when it is horizontal: the bundle
-projection is a smooth left inverse, and the base has half the dimension of the contact
+{lean}`σ` of $`J^1V` is a Legendrian embedding for {lean}`D` exactly when it is horizontal: the
+bundle projection is a smooth left inverse, and the base has half the dimension of the contact
 hyperplanes. -/
 theorem isLegendrianEmbedding_iff_isHorizontalMap
     {D : Π j : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V),
@@ -95,9 +99,9 @@ theorem isLegendrianEmbedding_iff_isHorizontalMap
   rw [finrank_prod, finrank_prod, finrank_self, ContinuousLinearMap.dual_finrank_eq]
   ring
 
-/-- **The Legendrian sections of `J¹V` are the first jets.** A smooth section `σ` of the first
+/-- *The Legendrian sections of $`J^1V` are the first jets.* A smooth section {lean}`σ` of the first
 jets of a real line bundle is a Legendrian embedding for the Cartan contact structure exactly when
-it is the first-jet extension of its value section `y ↦ value (σ y)`. -/
+it is the first-jet extension of its value section $`y \mapsto \operatorname{value}(\sigma(y))`. -/
 theorem isLegendrianEmbedding_iff_eq_jet {σ : Π x, FirstJetBundle I ℝ V x}
     (hσ : ContMDiff I (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) ∞
       (fun y ↦ TotalSpace.mk' (ℝ × (E →L[ℝ] ℝ)) y (σ y))) :
@@ -107,9 +111,9 @@ theorem isLegendrianEmbedding_iff_eq_jet {σ : Π x, FirstJetBundle I ℝ V x}
   (isLegendrianEmbedding_iff_isHorizontalMap isContactDistribution_cartanDistribution hσ).trans
     (isHorizontalMap_cartanDistribution_iff (hσ.mdifferentiable (by simp)))
 
-/-- **First jets are Legendrian.** For a smooth section `s` of a real line bundle `V`, the
-first-jet extension `y ↦ j¹s(y)` is a Legendrian embedding into `J¹V` with its Cartan contact
-structure. -/
+/-- *First jets are Legendrian.* For a smooth section {lean}`s` of a real line bundle {lean}`V`, the
+first-jet extension $`y \mapsto j^1s(y)` is a Legendrian embedding into $`J^1V` with its Cartan
+contact structure. -/
 theorem isLegendrianEmbedding_jet {s : Π x, V x}
     (hs : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞ fun x ↦ TotalSpace.mk' ℝ x (s x)) :
     IsLegendrianEmbedding I (cartanDistribution I ℝ V)
@@ -118,7 +122,7 @@ theorem isLegendrianEmbedding_jet {s : Π x, V x}
   simp only [jetExtension_apply, ContMDiffSection.coeFn_mk] at hjet
   exact (isLegendrianEmbedding_iff_eq_jet hjet).2 <| by simp only [value_jet]
 
-/-- **The zero section of `J¹V` is Legendrian.** The zero section of the first jets of a real
+/-- *The zero section of $`J^1V` is Legendrian.* The zero section of the first jets of a real
 line bundle, the first-jet extension of the zero section of the bundle, is a Legendrian embedding
 for the Cartan contact structure. -/
 theorem isLegendrianEmbedding_zeroSection :

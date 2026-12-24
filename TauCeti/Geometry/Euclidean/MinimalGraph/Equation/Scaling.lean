@@ -15,6 +15,9 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 public import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling and normalization of Euclidean minimal graphs
@@ -31,17 +34,21 @@ Positive scales transport differentiability between the corresponding balls. A g
 on the original ball controls the normalized height by the mean value inequality.
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Scaling.lean` in
+[ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Scaling.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/2490d830cfd5db58e1477b549840931baef25a88/ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Scaling.lean)
+in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/2490d830cfd5db58e1477b549840931baef25a88/ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Scaling.lean)
-(commit `2490d830cfd5db58e1477b549840931baef25a88`).
+(commit 2490d830cfd5db58e1477b549840931baef25a88).
 
 ## Main declarations
 
-* `TauCeti.MinimalGraph.iteratedFDeriv_dilatedHeight`: the exact finite-order dilation factor.
-* `TauCeti.MinimalGraph.iteratedFDeriv_normalizedHeight`: positive-order normalization factors.
-* `TauCeti.MinimalGraph.nondivergenceOperator_normalizedHeight`: equation scaling.
-* `TauCeti.MinimalGraph.contDiffOn_normalizedHeight_ball`: regularity on a fixed normalized ball.
-* `TauCeti.MinimalGraph.abs_normalizedHeight_le`: a height bound from the gradient bound.
+* {forward}`TauCeti.MinimalGraph.iteratedFDeriv_dilatedHeight`: the exact finite-order dilation
+  factor.
+* {forward}`TauCeti.MinimalGraph.iteratedFDeriv_normalizedHeight`: positive-order normalization
+  factors.
+* {forward}`TauCeti.MinimalGraph.nondivergenceOperator_normalizedHeight`: equation scaling.
+* {forward}`TauCeti.MinimalGraph.contDiffOn_normalizedHeight_ball`: regularity on a fixed normalized
+  ball.
+* {forward}`TauCeti.MinimalGraph.abs_normalizedHeight_le`: a height bound from the gradient bound.
 -/
 
 public noncomputable section
@@ -55,7 +62,7 @@ section Heights
 
 variable {E : Type*} [SMul ℝ E]
 
-/-- The height of a graph after dilating both horizontal and vertical coordinates by `r`. -/
+/-- The height of a graph after dilating both horizontal and vertical coordinates by {lean}`r`. -/
 def dilatedHeight (u : E → ℝ) (r : ℝ) : E → ℝ :=
   fun y ↦ r * u (r⁻¹ • y)
 
@@ -70,7 +77,7 @@ section CenteredHeight
 
 variable {E : Type*} [Add E] [SMul ℝ E]
 
-/-- The height centered at `p` and normalized by the spatial and vertical scale `R`. -/
+/-- The height centered at {lean}`p` and normalized by the spatial and vertical scale {lean}`R`. -/
 def normalizedHeight (u : E → ℝ) (p : E) (R : ℝ) : E → ℝ :=
   fun y ↦ R⁻¹ * (u (p + R • y) - u p)
 
@@ -85,8 +92,8 @@ section Jets
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Dilating a graph by `r` multiplies its `k`-th iterated derivative by `r * (r⁻¹) ^ k`,
-evaluated at the corresponding point. -/
+/-- Dilating a graph by {lean}`r` multiplies its {lean}`k`-th iterated derivative by
+$`r \cdot (r^{-1})^k`, evaluated at the corresponding point. -/
 theorem iteratedFDeriv_dilatedHeight (u : E → ℝ) (r : ℝ)
     (x : E) (k : ℕ) :
     iteratedFDeriv ℝ k (dilatedHeight u r) x =
@@ -95,8 +102,8 @@ theorem iteratedFDeriv_dilatedHeight (u : E → ℝ) (r : ℝ)
   rw [TauCeti.iteratedFDeriv_fun_const_smul_apply,
     TauCeti.iteratedFDeriv_comp_const_smul_apply, smul_smul]
 
-/-- Normalizing a graph multiplies its `k`-th iterated derivative by `R⁻¹ * R ^ k` for `1 ≤ k`,
-evaluated at the corresponding point. -/
+/-- Normalizing a graph multiplies its {lean}`k`-th iterated derivative by $`R^{-1} \cdot R^k` for
+$`1 \le k`, evaluated at the corresponding point. -/
 theorem iteratedFDeriv_normalizedHeight (u : E → ℝ) (p : E) (R : ℝ)
     (x : E) (k : ℕ) (hk : 1 ≤ k) :
     iteratedFDeriv ℝ k (normalizedHeight u p R) x =
@@ -160,14 +167,14 @@ section Gradient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E]
 
-/-- For `r ≠ 0`, the gradient is unchanged by simultaneous dilation of both axes. -/
+/-- For $`r \ne 0`, the gradient is unchanged by simultaneous dilation of both axes. -/
 theorem gradient_dilatedHeight (u : E → ℝ) {r : ℝ} (hr : r ≠ 0) (x : E) :
     ∇ (dilatedHeight u r) x = ∇ u (r⁻¹ • x) := by
   apply gradient_eq_of_iteratedFDeriv_one
   simpa only [pow_one, mul_inv_cancel₀ hr, one_smul] using
     iteratedFDeriv_dilatedHeight u r x 1
 
-/-- For `R ≠ 0`, centering and normalizing the height leaves the gradient unchanged at the
+/-- For $`R \ne 0`, centering and normalizing the height leaves the gradient unchanged at the
 corresponding point. -/
 theorem gradient_normalizedHeight (u : E → ℝ) (p : E) {R : ℝ} (hR : R ≠ 0) (x : E) :
     ∇ (normalizedHeight u p R) x = ∇ u (p + R • x) := by

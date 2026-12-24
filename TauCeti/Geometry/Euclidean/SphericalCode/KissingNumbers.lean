@@ -11,24 +11,29 @@ import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Geometry.Euclidean.SphericalCode.MinimalVectors
 import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.MinimalVectors
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kissing numbers in dimensions eight and twenty-four
 
 Levenshtein and, independently, Odlyzko and Sloane determined the kissing numbers
 in these dimensions. The linear programming polynomials are those of Henry Cohn,
-*Packing, coding, and ground states*, Lecture 4, §4. The matching configurations come
+_Packing, coding, and ground states_, Lecture 4, §4. The matching configurations come
 from the minimal vectors of the E₈ and Leech lattices.
 
-For any 240-point spherical code in ℝ⁸ with bound `1 / 2`,
-`IsSphericalCode.inner_of_card_eq_240` determines the inner products of distinct
-points and their multiplicities at each point. We use the equality case
-(`IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq`) of the linear
-programming bound of Delsarte, Goethals and Seidel, *Spherical codes and designs* (1977).
+For any 240-point spherical code in ℝ⁸ with bound $`1 / 2`,
+{forward (full := TauCeti.IsSphericalCode.inner_of_card_eq_240)}`IsSphericalCode.inner_of_card_eq_240`
+determines the inner products of distinct points and their multiplicities at each point. We use the
+equality case
+({name (full := TauCeti.IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq)}`IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq`)
+of the linear programming bound of Delsarte, Goethals and Seidel, _Spherical codes and designs_
+(1977).
 
-For any 196560-point spherical code in ℝ²⁴ with bound `1 / 2`,
-`IsSphericalCode.inner_of_card_eq_196560` gives the six inner products of distinct
-points and their multiplicities at each point.
+For any 196560-point spherical code in ℝ²⁴ with bound $`1 / 2`,
+{forward (full := TauCeti.IsSphericalCode.inner_of_card_eq_196560)}`IsSphericalCode.inner_of_card_eq_196560`
+gives the six inner products of distinct points and their multiplicities at each point.
 -/
 
 public section
@@ -78,7 +83,7 @@ private theorem sum_card_filter_mul_eval_zonalPolynomial {n d m N : ℕ} {c : �
     exact hsum k hk₀ (hk.trans hm) (hc k hk₀ hk) x (hunit x hx)
 
 /-- The zonal coefficients of the linear programming polynomial
-`(t + 1) (t + 1 / 2) ^ 2 t ^ 2 (t - 1 / 2)` in dimension eight. They vanish above degree six. -/
+$`(t + 1) (t + 1 / 2)^2 t^2 (t - 1 / 2)` in dimension eight. They vanish above degree six. -/
 noncomputable def zonalCoeffEight (k : ℕ) : ℝ :=
   [3 / 320, 3 / 40, 15 / 64, 39 / 80, 399 / 640, 9 / 16, 33 / 128].getD k 0
 
@@ -109,7 +114,7 @@ theorem sum_zonalCoeffEight_mul_eval_zonalPolynomial (t : ℝ) :
     sum_range_succ, ascPochhammer_succ_eval, Nat.factorial_succ]
   ring
 
-/-- The kissing number in dimension eight is `240`: a kissing configuration
+/-- The kissing number in dimension eight is $`240`: a kissing configuration
 of that size exists, and none is larger. -/
 theorem isGreatest_card_kissingConfiguration_eight :
     IsGreatest {k : ℕ | ∃ S : Finset (EuclideanSpace ℝ (Fin 8)),
@@ -139,9 +144,9 @@ private theorem multiplicities_of_sum_zonalPolynomial_eight {a : ℝ → ℕ}
     norm_num only <;> linarith only [h₀, h₁, h₂, h₃, h₄]
 
 open scoped InnerProductSpace in
-/-- In a 240-point spherical code in ℝ⁸ with bound `1 / 2`, the inner products between
-distinct points are `-1`, `-1 / 2`, `0` and `1 / 2`. At each point their respective
-multiplicities are `1`, `56`, `126` and `56`. -/
+/-- In a 240-point spherical code in ℝ⁸ with bound $`1 / 2`, the inner products between
+distinct points are $`-1`, $`-1 / 2`, $`0` and $`1 / 2`. At each point their respective
+multiplicities are $`1`, $`56`, $`126` and $`56`. -/
 theorem IsSphericalCode.inner_of_card_eq_240 {C : Finset (EuclideanSpace ℝ (Fin 8))}
     (hC : IsSphericalCode C (1 / 2)) (hcard : C.card = 240) :
     (∀ x ∈ C, ∀ y ∈ C, x ≠ y →
@@ -165,7 +170,7 @@ theorem IsSphericalCode.inner_of_card_eq_240 {C : Finset (EuclideanSpace ℝ (Fi
   simpa only [mem_insert, mem_singleton] using hroot x hx y hy hxy
 
 /-- The zonal coefficients of the linear programming polynomial
-`(t + 1) (t + 1 / 2) ^ 2 (t + 1 / 4) ^ 2 t ^ 2 (t - 1 / 4) ^ 2 (t - 1 / 2)` in dimension
+$`(t + 1) (t + 1 / 2)^2 (t + 1 / 4)^2 t^2 (t - 1 / 4)^2 (t - 1 / 2)` in dimension
 twenty-four. They vanish above degree ten. -/
 noncomputable def zonalCoeffTwentyFour (k : ℕ) : ℝ :=
   [15 / 1490944, 45 / 186368, 3795 / 1949696, 10005 / 905216, 3983025 / 101384192,
@@ -202,7 +207,7 @@ theorem sum_zonalCoeffTwentyFour_mul_eval_zonalPolynomial (t : ℝ) :
     sum_range_succ, ascPochhammer_succ_eval, Nat.factorial_succ]
   ring
 
-/-- The kissing number in dimension twenty-four is `196560`: a kissing configuration
+/-- The kissing number in dimension twenty-four is $`196560`: a kissing configuration
 of that size exists, and none is larger. -/
 theorem isGreatest_card_kissingConfiguration_twentyFour :
     IsGreatest {k : ℕ | ∃ S : Finset (EuclideanSpace ℝ (Fin 24)),
@@ -235,9 +240,9 @@ private theorem multiplicities_of_sum_zonalPolynomial_twentyFour {a : ℝ → �
     norm_num only <;> linarith only [h₀, h₁, h₂, h₃, h₄, h₅]
 
 open scoped InnerProductSpace in
-/-- In a 196560-point spherical code in ℝ²⁴ with bound `1 / 2`, the inner products between
-distinct points are `-1`, `-1 / 2`, `-1 / 4`, `0`, `1 / 4` and `1 / 2`. At each point their
-respective multiplicities are `1`, `4600`, `47104`, `93150`, `47104` and `4600`. -/
+/-- In a 196560-point spherical code in ℝ²⁴ with bound $`1 / 2`, the inner products between
+distinct points are $`-1`, $`-1 / 2`, $`-1 / 4`, $`0`, $`1 / 4` and $`1 / 2`. At each point their
+respective multiplicities are $`1`, $`4600`, $`47104`, $`93150`, $`47104` and $`4600`. -/
 theorem IsSphericalCode.inner_of_card_eq_196560 {C : Finset (EuclideanSpace ℝ (Fin 24))}
     (hC : IsSphericalCode C (1 / 2)) (hcard : C.card = 196560) :
     (∀ x ∈ C, ∀ y ∈ C, x ≠ y →

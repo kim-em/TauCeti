@@ -11,13 +11,15 @@ import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # Linearization of contact Hamiltonian fields
 
 At a point where a contact Hamiltonian and its differential vanish, its vector field vanishes
 and its linearization preserves the contact hyperplane. On that hyperplane the linearization
 is determined by the negative Hessian, with the convention
-`ι_(X_f) dα = (R_α f) α - df`.
+$`\iota_{X_f}\, d\alpha = (R_\alpha f)\, \alpha - df`.
 
 The formulas here are in a normed-space chart; the contact form need not be constant. In
 particular, derivatives of its coefficients do not contribute at the stationary point. These
@@ -26,7 +28,7 @@ Hamiltonians vanishing to first order.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Section 2.5.
+* H. Geiges, _An Introduction to Contact Topology_, Section 2.5.
 -/
 
 public section
@@ -87,7 +89,7 @@ theorem fderiv_contactHamiltonianVectorField_mem_kerDistribution
   rfl
 
 /-- At a vanishing first jet, contraction of the linearized contact Hamiltonian field with
-`dα`, tested on a contact vector, is the negative Hessian. -/
+$`d\alpha`, tested on a contact vector, is the negative Hessian. -/
 theorem mextDeriv_fderiv_contactHamiltonianVectorField
     (hα : α.IsContactForm) (hf : ContDiffAt ℝ 2 f x) (hf₀ : f x = 0)
     (hdf : fderiv ℝ f x = 0) (v : E) (w : TangentSpace 𝓘(ℝ, E) x)

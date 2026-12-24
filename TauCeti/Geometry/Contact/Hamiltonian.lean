@@ -13,97 +13,108 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact Hamiltonian vector fields
 
-Let `α` be a one-form on a manifold `M`, with Reeb vector field `R_α`. A vector field `X` is a
-**contact Hamiltonian vector field** of a function `f : M → ℝ` when
+Let $`\alpha` be a one-form on a manifold $`M`, with Reeb vector field $`R_{\alpha}`. A vector field
+$`X` is a *contact Hamiltonian vector field* of a function $`f : M \to \mathbb{R}` when
 
-`α(X) = f`, `ι_X dα = (R_α f) α - df`
+$`\alpha(X) = f`, $`\iota_X d\alpha = (R_{\alpha} f) \alpha - df`
 
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField`). With these sign conventions, Cartan's
-formula `L_X α = ι_X dα + d(ι_X α)` turns the two equations into
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField`). With these sign conventions,
+Cartan's formula $`L_X \alpha = \iota_X d\alpha + d(\iota_X \alpha)` turns the two equations into
 
-`L_X α = (R_α f) α`
+$`L_X \alpha = (R_{\alpha} f) \alpha`
 
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieDerivForm_eq`), with no hypothesis on
-`α` beyond smoothness. This is the infinitesimal form of the statement that the flow of `X`
-rescales `α` by positive functions, so that it preserves the contact distribution `ξ = ker α`
-together with its coorientation. Accordingly, the bracket of `X` with any vector field tangent to
-`ξ` is again tangent to `ξ`
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket_mem_kerDistribution`).
-Conversely, for a contact form, a differentiable vector field `X` with `L_X α = g α` for some
-function `g` is the contact Hamiltonian vector field of `α(X)`
-(`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_mlieDerivForm`,
-`TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_of_mlieDerivForm_eq_smul`); then
-necessarily `g = R_α(α(X))`
-(`TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`).
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieDerivForm_eq`), with no hypothesis
+on $`\alpha` beyond smoothness. This is the infinitesimal form of the statement that the flow of
+$`X` rescales $`\alpha` by positive functions, so that it preserves the contact distribution
+$`\xi = \ker \alpha` together with its coorientation. Accordingly, the bracket of $`X` with any
+vector field tangent to $`\xi` is again tangent to $`\xi`
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket_mem_kerDistribution`).
+Conversely, for a contact form, a differentiable vector field $`X` with $`L_X \alpha = g \alpha` for
+some function $`g` is the contact Hamiltonian vector field of $`\alpha(X)`
+({forward}`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_mlieDerivForm`,
+{forward}`TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_of_mlieDerivForm_eq_smul`);
+then necessarily $`g = R_{\alpha}(\alpha(X))`
+({forward}`TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`).
 So contact vector fields are determined by their Hamiltonians.
 
-The two defining equations together say that the contact flat map `v ↦ ι_v dα + α(v) α` of
-`TauCeti.SmoothForm.contactFlat` sends `X` to the covector `(f + R_α f) α - df`. For a contact
-form on a finite-dimensional manifold the contact flat maps are invertible, so the **contact
-Hamiltonian vector field** `X_f` (`TauCeti.SmoothForm.contactHamiltonianVectorField`), defined as
-the inverse contact flat map applied to this covector, is the unique contact Hamiltonian vector
-field of `f` (`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`). The
-Hamiltonian of the Reeb vector field is the constant `1`: more generally `X_c = c R_α` for a
-constant `c` (`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_const`). The
-contact Hamiltonian vector field of a `C^(n+1)` function is a `C^n` vector field
-(`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField`), as is its Reeb
-derivative `R_α f` (`TauCeti.SmoothForm.IsContactForm.contMDiff_mvfderiv_reebVectorField`). The
-same holds jointly for a jointly `C^(n+1)` family of functions over a parameter manifold, such as a
+The two defining equations together say that the contact flat map
+$`v \mapsto \iota_v d\alpha + \alpha(v) \alpha` of {name}`TauCeti.SmoothForm.contactFlat` sends $`X`
+to the covector $`(f + R_{\alpha} f) \alpha - df`. For a contact form on a finite-dimensional
+manifold the contact flat maps are invertible, so the *contact Hamiltonian vector field* $`X_f`
+({forward}`TauCeti.SmoothForm.contactHamiltonianVectorField`), defined as the inverse contact flat
+map applied to this covector, is the unique contact Hamiltonian vector field of $`f`
+({forward}`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`). The
+Hamiltonian of the Reeb vector field is the constant $`1`: more generally $`X_c = c R_{\alpha}` for
+a constant $`c` ({forward}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_const`).
+The contact Hamiltonian vector field of a $`C^{n+1}` function is a $`C^n` vector field
+({forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField`), as is its
+Reeb derivative $`R_{\alpha} f`
+({forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_mvfderiv_reebVectorField`). The same holds
+jointly for a jointly $`C^{n+1}` family of functions over a parameter manifold, such as a
 time-dependent Hamiltonian
-(`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`,
-`TauCeti.SmoothForm.IsContactForm.contMDiff_mvfderiv_reebVectorField_uncurry`).
+({forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`,
+{forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_mvfderiv_reebVectorField_uncurry`).
 
-Unlike a symplectic Hamiltonian, a contact Hamiltonian need not be conserved: along `X_f` it
-changes by `df(X_f) = (R_α f) f`, so it is conserved exactly where `(R_α f) f = 0`
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mvfderiv_apply_self`).
-Since `α(X) = f`, a contact Hamiltonian vector field `X` of `f` is tangent to `ξ` exactly where `f`
-vanishes (`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mem_kerDistribution_iff`). For a
-contact form, `X_f` vanishes exactly where `f` vanishes and `df` vanishes on `ξ`
-(`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`).
+Unlike a symplectic Hamiltonian, a contact Hamiltonian need not be conserved: along $`X_f` it
+changes by $`df(X_f) = (R_{\alpha} f) f`, so it is conserved exactly where $`(R_{\alpha} f) f = 0`
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mvfderiv_apply_self`). Since
+$`\alpha(X) = f`, a contact Hamiltonian vector field $`X` of $`f` is tangent to $`\xi` exactly where
+$`f` vanishes
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mem_kerDistribution_iff`). For a
+contact form, $`X_f` vanishes exactly where $`f` vanishes and $`df` vanishes on $`\xi`
+({forward}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`).
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.IsContactHamiltonianVectorField`: the defining equations.
-* `TauCeti.SmoothForm.contactHamiltonianVectorField`: the contact Hamiltonian vector field `X_f`.
-* `TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`: existence and
+* {forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField`: the defining equations.
+* {forward}`TauCeti.SmoothForm.contactHamiltonianVectorField`: the contact Hamiltonian vector field
+  $`X_f`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`: existence and
   uniqueness.
-* `TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`: the zeros of `X_f`.
-* `TauCeti.SmoothForm.IsContactHamiltonianVectorField.contMDiff`: a contact Hamiltonian vector
-  field of a `C^(n+1)` function is `C^n`.
-* `TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`: joint
+* {forward}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`: the zeros
+  of $`X_f`.
+* {forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.contMDiff`: a contact Hamiltonian
+  vector field of a $`C^{n+1}` function is $`C^n`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`: joint
   regularity of the contact Hamiltonian vector fields of a family of functions.
-* `TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieDerivForm_eq`: `L_X α = (R_α f) α`.
-* `TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket_mem_kerDistribution`:
+* {forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieDerivForm_eq`:
+  $`L_X \alpha = (R_{\alpha} f) \alpha`.
+* {forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket_mem_kerDistribution`:
   infinitesimal preservation of the contact distribution.
-* `TauCeti.SmoothForm.mlieDerivForm_apply_eq_neg_apply_mlieBracket`: `L_X α (W) = -α([X, W])` at a
-  point, for `W` tangent to `ker α` near that point.
-* `TauCeti.SmoothForm.mlieDerivForm_apply_eq_of_eventuallyEq`,
-  `TauCeti.SmoothForm.mlieBracket_mem_kerDistribution_of_eventuallyEq`: the same two statements at
-  a point, for a vector field satisfying the defining equations only near that point.
-* `TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_mlieDerivForm`,
-  `TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_of_mlieDerivForm_eq_smul`:
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_apply_eq_neg_apply_mlieBracket`:
+  $`L_X \alpha (W) = -\alpha([X, W])` at a point, for $`W` tangent to $`\ker \alpha` near that
+  point.
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_apply_eq_of_eventuallyEq`,
+  {forward}`TauCeti.SmoothForm.mlieBracket_mem_kerDistribution_of_eventuallyEq`: the same two
+  statements at a point, for a vector field satisfying the defining equations only near that point.
+* {forward}`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_mlieDerivForm`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_of_mlieDerivForm_eq_smul`:
   contact vector fields are the contact Hamiltonian vector fields of their Hamiltonians.
-* `TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`:
-  the multiplier `g` in `L_X α = g α` is `R_α(α(X))`.
-* `TauCeti.SmoothForm.contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt`,
-  `TauCeti.SmoothForm.apply_contactHamiltonianVectorField_of_isContactFormAt`,
-  `TauCeti.SmoothForm.mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt`,
-  `TauCeti.SmoothForm.contMDiffAt_contactHamiltonianVectorField`,
-  `TauCeti.SmoothForm.mlieBracket_contactHamiltonianVectorField_mem_kerDistribution`: the defining
-  equations, regularity and preservation of `ker α` near points where `α` is contact, for a
-  one-form which is a contact form only on an open set, such as a cut-off local contact form.
+* {forward}`TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`:
+  the multiplier $`g` in $`L_X \alpha = g \alpha` is $`R_{\alpha}(\alpha(X))`.
+* {forward}`TauCeti.SmoothForm.contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt`,
+  {forward}`TauCeti.SmoothForm.apply_contactHamiltonianVectorField_of_isContactFormAt`,
+  {forward}`TauCeti.SmoothForm.mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt`,
+  {forward}`TauCeti.SmoothForm.contMDiffAt_contactHamiltonianVectorField`,
+  {forward}`TauCeti.SmoothForm.mlieBracket_contactHamiltonianVectorField_mem_kerDistribution`: the
+  defining equations, regularity and preservation of $`\ker \alpha` near points where $`\alpha` is
+  contact, for a one-form which is a contact form only on an open set, such as a cut-off local
+  contact form.
 
-The construction of `X_f`, its linearity lemmas and its regularity proof are adapted from
-`TauCeti.SmoothTwoForm.hamiltonianVectorField` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold`.
+The construction of $`X_f`, its linearity lemmas and its regularity proof are adapted from
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Manifold")}`TauCeti.SmoothTwoForm.hamiltonianVectorField`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold`.
 
 ## References
 
-* Hansjörg Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced
+* Hansjörg Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced
   Mathematics 109 (2008), Section 2.3.
 -/
 
@@ -124,8 +135,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The defining equations -/
 
-/-- A vector field `X` is a **contact Hamiltonian vector field** of `f` for the one-form `α` when
-`α(X) = f` and `ι_X dα = (R_α f) α - df`, where `R_α` is the Reeb vector field of `α`. -/
+/-- A vector field {lean}`X` is a *contact Hamiltonian vector field* of {lean}`f` for the one-form
+{lean}`α` when $`\alpha(X) = f` and $`\iota_X d\alpha = (R_{\alpha} f) \alpha - df`, where
+$`R_{\alpha}` is the Reeb vector field of {lean}`α`. -/
 def IsContactHamiltonianVectorField (α : SmoothForm I M ℝ 1) (f : M → ℝ)
     (X : (x : M) → TangentSpace I x) : Prop :=
   ∀ x, α.val x ![X x] = f x ∧ ∀ v, mextDeriv α.val x ![X x, v] =
@@ -144,9 +156,9 @@ section Pointwise
 
 variable {x : M}
 
-/-- **The Lie derivative of a one-form on a vector field tangent to its kernel.** If `W` is
-differentiable at `x` and tangent to `ker α` near `x`, then `L_X α (W) = -α([X, W])` at `x`: the
-derivative of `α(W)` vanishes there. -/
+/-- *The Lie derivative of a one-form on a vector field tangent to its kernel.* If {lean}`W` is
+differentiable at {lean}`x` and tangent to $`\ker \alpha` near {lean}`x`, then
+$`L_X \alpha (W) = -\alpha([X, W])` at {lean}`x`: the derivative of $`\alpha(W)` vanishes there. -/
 theorem mlieDerivForm_apply_eq_neg_apply_mlieBracket {W : (y : M) → TangentSpace I y}
     (hWd : MDifferentiableAt I I.tangent (fun y ↦ (W y : TangentBundle I M)) x)
     (hW : ∀ᶠ y in 𝓝 x, W y ∈ α.kerDistribution y) :
@@ -155,9 +167,10 @@ theorem mlieDerivForm_apply_eq_neg_apply_mlieBracket {W : (y : M) → TangentSpa
     Filter.EventuallyEq.mvfderiv_eq (f := fun _ ↦ (0 : ℝ))
       (hW.mono fun y hy ↦ mem_kerDistribution.1 hy), mvfderiv_const, zero_apply, zero_sub]
 
-/-- **Cartan's formula for a vector field satisfying the contact Hamiltonian equations at a
-point.** If `α(X) = f` near `x`, `ι_X dα = (R_α f) α - df` at `x` and `X` is differentiable at `x`,
-then `L_X α = (R_α f) α` at `x`. -/
+/-- *Cartan's formula for a vector field satisfying the contact Hamiltonian equations at a point.*
+If $`\alpha(X) = f` near {lean}`x`, $`\iota_X d\alpha = (R_{\alpha} f) \alpha - df` at {lean}`x` and
+{lean}`X` is differentiable at {lean}`x`, then $`L_X \alpha = (R_{\alpha} f) \alpha` at {lean}`x`.
+-/
 theorem mlieDerivForm_apply_eq_of_eventuallyEq
     (hf : (fun y ↦ α.val y ![X y]) =ᶠ[𝓝 x] f) (hd : ∀ v, mextDeriv α.val x ![X x, v] =
       mvfderiv I f x (α.reebVectorField x) * α.val x ![v] - mvfderiv I f x v)
@@ -168,10 +181,11 @@ theorem mlieDerivForm_apply_eq_of_eventuallyEq
   rw [mlieDerivForm_apply_eq_mextDeriv_add (fun _ ↦ rfl) (α.mdifferentiableAt x) hXd,
     hf.mvfderiv_eq, hd, _root_.smul_apply, smul_eq_mul, sub_add_cancel]
 
-/-- **A vector field satisfying the contact Hamiltonian equations near a point preserves the
-kernel there.** If `α(X) = f` near `x`, `ι_X dα = (R_α f) α - df` at `x` and `X` is differentiable
-at `x`, then the bracket of `X` at `x` with a vector field differentiable at `x` and tangent to
-`ker α` near `x` is tangent to `ker α` at `x`. -/
+/-- *A vector field satisfying the contact Hamiltonian equations near a point preserves the kernel
+there.* If $`\alpha(X) = f` near {lean}`x`, $`\iota_X d\alpha = (R_{\alpha} f) \alpha - df` at
+{lean}`x` and {lean}`X` is differentiable at {lean}`x`, then the bracket of {lean}`X` at {lean}`x`
+with a vector field differentiable at {lean}`x` and tangent to $`\ker \alpha` near {lean}`x` is
+tangent to $`\ker \alpha` at {lean}`x`. -/
 theorem mlieBracket_mem_kerDistribution_of_eventuallyEq
     (hf : (fun y ↦ α.val y ![X y]) =ᶠ[𝓝 x] f) (hd : ∀ v, mextDeriv α.val x ![X x, v] =
       mvfderiv I f x (α.reebVectorField x) * α.val x ![v] - mvfderiv I f x v)
@@ -190,24 +204,25 @@ end Pointwise
 
 namespace IsContactHamiltonianVectorField
 
-/-- A contact Hamiltonian vector field of `f` takes the value `f` under `α`. -/
+/-- A contact Hamiltonian vector field of {lean}`f` takes the value {lean}`f` under {lean}`α`. -/
 theorem apply_eq (hX : α.IsContactHamiltonianVectorField f X) (x : M) : α.val x ![X x] = f x :=
   (hX x).1
 
-/-- The contraction of `dα` with a contact Hamiltonian vector field of `f` is `(R_α f) α - df`. -/
+/-- The contraction of $`d\alpha` with a contact Hamiltonian vector field of {lean}`f` is
+$`(R_{\alpha} f) \alpha - df`. -/
 theorem mextDeriv_apply_eq (hX : α.IsContactHamiltonianVectorField f X) (x : M)
     (v : TangentSpace I x) : mextDeriv α.val x ![X x, v] =
       mvfderiv I f x (α.reebVectorField x) * α.val x ![v] - mvfderiv I f x v :=
   (hX x).2 v
 
-/-- A contact Hamiltonian vector field of `f` lies in the contact distribution exactly where `f`
-vanishes. -/
+/-- A contact Hamiltonian vector field of {lean}`f` lies in the contact distribution exactly where
+{lean}`f` vanishes. -/
 theorem mem_kerDistribution_iff (hX : α.IsContactHamiltonianVectorField f X) (x : M) :
     X x ∈ α.kerDistribution x ↔ f x = 0 := by
   rw [mem_kerDistribution, hX.apply_eq]
 
-/-- **A contact Hamiltonian need not be conserved**: along its contact Hamiltonian vector field it
-changes by `df(X) = (R_α f) f`. -/
+/-- *A contact Hamiltonian need not be conserved*: along its contact Hamiltonian vector field it
+changes by $`df(X) = (R_{\alpha} f) f`. -/
 theorem mvfderiv_apply_self (hX : α.IsContactHamiltonianVectorField f X) (x : M) :
     mvfderiv I f x (X x) = mvfderiv I f x (α.reebVectorField x) * f x := by
   have h := hX.mextDeriv_apply_eq x (X x)
@@ -215,16 +230,17 @@ theorem mvfderiv_apply_self (hX : α.IsContactHamiltonianVectorField f X) (x : M
     hX.apply_eq] at h
   linarith
 
-/-- **Cartan's formula for a contact Hamiltonian vector field** at a point where it is
-differentiable: `L_X α = (R_α f) α`. -/
+/-- *Cartan's formula for a contact Hamiltonian vector field* at a point where it is
+differentiable: $`L_X \alpha = (R_{\alpha} f) \alpha`. -/
 theorem mlieDerivForm_apply_eq (hX : α.IsContactHamiltonianVectorField f X) {x : M}
     (hXd : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x) :
     mlieDerivForm X α.val x = mvfderiv I f x (α.reebVectorField x) • α.val x :=
   mlieDerivForm_apply_eq_of_eventuallyEq (Filter.Eventually.of_forall hX.apply_eq)
     (hX.mextDeriv_apply_eq x) hXd
 
-/-- The derivative of `α(W)` along a contact Hamiltonian vector field `X` of `f`, from
-`L_X α = (R_α f) α`: `X(α(W)) - α([X, W]) = (R_α f) α(W)`. -/
+/-- The derivative of $`\alpha(W)` along a contact Hamiltonian vector field {lean}`X` of {lean}`f`,
+from $`L_X \alpha = (R_{\alpha} f) \alpha`:
+$`X(\alpha(W)) - \alpha([X, W]) = (R_{\alpha} f) \alpha(W)`. -/
 theorem mvfderiv_apply_sub_apply_mlieBracket {x : M}
     {W : (y : M) → TangentSpace I y} (hX : α.IsContactHamiltonianVectorField f X)
     (hXd : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x)
@@ -235,15 +251,16 @@ theorem mvfderiv_apply_sub_apply_mlieBracket {x : M}
   rw [hX.mlieDerivForm_apply_eq hXd, _root_.smul_apply, smul_eq_mul] at h
   exact h.symm
 
-/-- **Cartan's formula for a contact Hamiltonian vector field**: a differentiable contact
-Hamiltonian vector field `X` of `f` satisfies `L_X α = (R_α f) α`. -/
+/-- *Cartan's formula for a contact Hamiltonian vector field*: a differentiable contact
+Hamiltonian vector field {lean}`X` of {lean}`f` satisfies $`L_X \alpha = (R_{\alpha} f) \alpha`. -/
 theorem mlieDerivForm_eq (hX : α.IsContactHamiltonianVectorField f X)
     (hXd : MDifferentiable I I.tangent (fun y ↦ (X y : TangentBundle I M))) :
     mlieDerivForm X α.val = fun x ↦ mvfderiv I f x (α.reebVectorField x) • α.val x :=
   funext fun x ↦ hX.mlieDerivForm_apply_eq (hXd x)
 
-/-- **A contact Hamiltonian vector field preserves the contact distribution** infinitesimally: its
-bracket at `x` with a vector field tangent to `ξ = ker α` near `x` is again tangent to `ξ`. -/
+/-- *A contact Hamiltonian vector field preserves the contact distribution* infinitesimally: its
+bracket at {lean}`x` with a vector field tangent to $`\xi = \ker \alpha` near {lean}`x` is again
+tangent to $`\xi`. -/
 theorem mlieBracket_mem_kerDistribution (hX : α.IsContactHamiltonianVectorField f X) {x : M}
     (hXd : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x)
     {Y : (x : M) → TangentSpace I x}
@@ -257,26 +274,26 @@ end IsContactHamiltonianVectorField
 
 /-! ### The contact Hamiltonian vector field -/
 
-/-- The **contact Hamiltonian vector field** `X_f` of a function `f`: the inverse contact flat map
-applied to the covector `(f + R_α f) α - df`. For a contact form on a finite-dimensional manifold
-it is the unique contact Hamiltonian vector field of `f`
-(`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`); the inverse is
-`ContinuousLinearMap.inverse`, so the field vanishes at points where the contact flat map is not
-invertible. -/
+/-- The *contact Hamiltonian vector field* $`X_f` of a function {lean}`f`: the inverse contact flat
+map applied to the covector $`(f + R_{\alpha} f) \alpha - df`. For a contact form on a
+finite-dimensional manifold it is the unique contact Hamiltonian vector field of {lean}`f`
+({forward}`TauCeti.SmoothForm.IsContactForm.isContactHamiltonianVectorField_iff_eq`); the inverse is
+{name}`ContinuousLinearMap.inverse`, so the field vanishes at points where the contact flat map is
+not invertible. -/
 def contactHamiltonianVectorField (α : SmoothForm I M ℝ 1) (f : M → ℝ) (x : M) :
     TangentSpace I x :=
   (α.contactFlat x).inverse
     ((f x + mvfderiv I f x (α.reebVectorField x)) • degreeOneEquiv α x - mvfderiv I f x)
 
 /-- The contact Hamiltonian vector field unfolds as the inverse contact flat map applied to
-`(f + R_α f) α - df`. -/
+$`(f + R_{\alpha} f) \alpha - df`. -/
 theorem contactHamiltonianVectorField_def (α : SmoothForm I M ℝ 1) (f : M → ℝ) (x : M) :
     α.contactHamiltonianVectorField f x = (α.contactFlat x).inverse
       ((f x + mvfderiv I f x (α.reebVectorField x)) • degreeOneEquiv α x - mvfderiv I f x) :=
   (rfl)
 
-/-- The value at `x` of the contact Hamiltonian vector field of `f` only depends on the germ of `f`
-at `x`. -/
+/-- The value at {lean}`x` of the contact Hamiltonian vector field of {lean}`f` only depends on the
+germ of {lean}`f` at {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.contactHamiltonianVectorField_eq (α : SmoothForm I M ℝ 1)
     {x : M} (h : f =ᶠ[𝓝 x] g) :
     α.contactHamiltonianVectorField f x = α.contactHamiltonianVectorField g x := by
@@ -307,7 +324,7 @@ theorem contactHamiltonianVectorField_add {x : M} (hf : MDifferentiableAt I 𝓘
   simp only [Pi.add_apply, add_apply]
   module
 
-/-- The contact Hamiltonian vector field of `-f` is the opposite of that of `f`. -/
+/-- The contact Hamiltonian vector field of $`-f` is the opposite of that of {lean}`f`. -/
 @[simp]
 theorem contactHamiltonianVectorField_neg (x : M) :
     α.contactHamiltonianVectorField (-f) x = -α.contactHamiltonianVectorField f x := by
@@ -331,9 +348,10 @@ section ContactPoint
 
 variable [FiniteDimensional ℝ E] {x : M}
 
-/-- At a point where `α` is a contact form, the contact flat map sends `v` to
-`(f + R_α f) α - df` exactly when `v` satisfies the defining equations `α(v) = f` and
-`ι_v dα = (R_α f) α - df` of a contact Hamiltonian vector field of `f` at that point. -/
+/-- At a point where {lean}`α` is a contact form, the contact flat map sends {lean}`v` to
+$`(f + R_{\alpha} f) \alpha - df` exactly when {lean}`v` satisfies the defining equations
+$`\alpha(v) = f` and $`\iota_v d\alpha = (R_{\alpha} f) \alpha - df` of a contact Hamiltonian vector
+field of {lean}`f` at that point. -/
 theorem contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt
     (h : IsContactFormAt α.val x) (f : M → ℝ) (v : TangentSpace I x) :
     α.contactFlat x v =
@@ -357,23 +375,23 @@ theorem contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt
       smul_eq_mul]
     ring
 
-/-- At a point where `α` is a contact form, the contact flat map sends the contact Hamiltonian
-vector field of `f` to `(f + R_α f) α - df`. -/
+/-- At a point where {lean}`α` is a contact form, the contact flat map sends the contact Hamiltonian
+vector field of {lean}`f` to $`(f + R_{\alpha} f) \alpha - df`. -/
 theorem contactFlat_contactHamiltonianVectorField_of_isContactFormAt
     (h : IsContactFormAt α.val x) (f : M → ℝ) :
     α.contactFlat x (α.contactHamiltonianVectorField f x) =
       (f x + mvfderiv I f x (α.reebVectorField x)) • degreeOneEquiv α x - mvfderiv I f x :=
   (isInvertible_contactFlat_of_isContactFormAt h).self_apply_inverse _
 
-/-- At a point where `α` is a contact form, `α` takes the value `f` on the contact Hamiltonian
-vector field of `f`. -/
+/-- At a point where {lean}`α` is a contact form, {lean}`α` takes the value {lean}`f` on the contact
+Hamiltonian vector field of {lean}`f`. -/
 theorem apply_contactHamiltonianVectorField_of_isContactFormAt (h : IsContactFormAt α.val x)
     (f : M → ℝ) : α.val x ![α.contactHamiltonianVectorField f x] = f x :=
   ((contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt h f _).1
     (contactFlat_contactHamiltonianVectorField_of_isContactFormAt h f)).1
 
-/-- At a point where `α` is a contact form, the contraction of `dα` with the contact Hamiltonian
-vector field of `f` is `(R_α f) α - df`. -/
+/-- At a point where {lean}`α` is a contact form, the contraction of $`d\alpha` with the contact
+Hamiltonian vector field of {lean}`f` is $`(R_{\alpha} f) \alpha - df`. -/
 theorem mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt
     (h : IsContactFormAt α.val x) (f : M → ℝ) (v : TangentSpace I x) :
     mextDeriv α.val x ![α.contactHamiltonianVectorField f x, v] =
@@ -381,9 +399,9 @@ theorem mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt
   ((contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt h f _).1
     (contactFlat_contactHamiltonianVectorField_of_isContactFormAt h f)).2 v
 
-/-- **Local regularity of contact Hamiltonian vector fields.** If `α` is a contact form at every
-point near `x`, the contact Hamiltonian vector field of a function which is `C^(n+1)` at `x` is
-`C^n` at `x`, for `n ≤ ∞`. -/
+/-- *Local regularity of contact Hamiltonian vector fields.* If {lean}`α` is a contact form at every
+point near {lean}`x`, the contact Hamiltonian vector field of a function which is $`C^{n+1}` at
+{lean}`x` is $`C^n` at {lean}`x`, for $`n \le \infty`. -/
 theorem contMDiffAt_contactHamiltonianVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (h : ∀ᶠ y in 𝓝 x, IsContactFormAt α.val y) (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f x) :
     ContMDiffAt I I.tangent n (T% (α.contactHamiltonianVectorField f)) x := by
@@ -398,10 +416,11 @@ theorem contMDiffAt_contactHamiltonianVectorField {n : WithTop ℕ∞} (hn : n �
   exact ((((contMDiff_contactFlat α) x).clm_bundle_inverse
     (isInvertible_contactFlat_of_isContactFormAt h.self_of_nhds)).of_le hn).clm_bundle_apply hcov
 
-/-- **A contact Hamiltonian vector field preserves the kernel where the form is contact.** If `α`
-is a contact form at every point near `x` and the contact Hamiltonian vector field `X_f` is
-differentiable at `x`, then its bracket at `x` with a vector field differentiable at `x` and
-tangent to `ker α` near `x` is tangent to `ker α` at `x`. -/
+/-- *A contact Hamiltonian vector field preserves the kernel where the form is contact.* If
+{lean}`α` is a contact form at every point near {lean}`x` and the contact Hamiltonian vector field
+$`X_f` is differentiable at {lean}`x`, then its bracket at {lean}`x` with a vector field
+differentiable at {lean}`x` and tangent to $`\ker \alpha` near {lean}`x` is tangent to
+$`\ker \alpha` at {lean}`x`. -/
 theorem mlieBracket_contactHamiltonianVectorField_mem_kerDistribution
     (h : ∀ᶠ y in 𝓝 x, IsContactFormAt α.val y)
     (hXd : MDifferentiableAt I I.tangent
@@ -423,16 +442,16 @@ namespace IsContactForm
 variable [FiniteDimensional ℝ E] (hα : α.IsContactForm)
 include hα
 
-/-- A vector field is a contact Hamiltonian vector field of `f` exactly when the contact flat map
-sends it to the covector `(f + R_α f) α - df`. -/
+/-- A vector field is a contact Hamiltonian vector field of {lean}`f` exactly when the contact flat
+map sends it to the covector $`(f + R_{\alpha} f) \alpha - df`. -/
 theorem isContactHamiltonianVectorField_iff_contactFlat :
     α.IsContactHamiltonianVectorField f X ↔ ∀ x, α.contactFlat x (X x) =
       (f x + mvfderiv I f x (α.reebVectorField x)) • degreeOneEquiv α x - mvfderiv I f x :=
   forall_congr' fun x ↦ (contactFlat_apply_eq_smul_sub_mvfderiv_iff_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα x) f (X x)).symm
 
-/-- The contact flat map sends the contact Hamiltonian vector field of `f` to
-`(f + R_α f) α - df`. -/
+/-- The contact flat map sends the contact Hamiltonian vector field of {lean}`f` to
+$`(f + R_{\alpha} f) \alpha - df`. -/
 @[simp]
 theorem contactFlat_contactHamiltonianVectorField (f : M → ℝ) (x : M) :
     α.contactFlat x (α.contactHamiltonianVectorField f x) =
@@ -440,29 +459,31 @@ theorem contactFlat_contactHamiltonianVectorField (f : M → ℝ) (x : M) :
   contactFlat_contactHamiltonianVectorField_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα x) f
 
-/-- The contact Hamiltonian vector field of `f` is a contact Hamiltonian vector field of `f`. -/
+/-- The contact Hamiltonian vector field of {lean}`f` is a contact Hamiltonian vector field of
+{lean}`f`. -/
 theorem isContactHamiltonianVectorField_contactHamiltonianVectorField (f : M → ℝ) :
     α.IsContactHamiltonianVectorField f (α.contactHamiltonianVectorField f) := fun x ↦
   have h := isContactForm_iff_forall_isContactFormAt.1 hα x
   ⟨apply_contactHamiltonianVectorField_of_isContactFormAt h f,
     mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt h f⟩
 
-/-- A contact form takes the value `f` on the contact Hamiltonian vector field of `f`. -/
+/-- A contact form takes the value {lean}`f` on the contact Hamiltonian vector field of {lean}`f`.
+-/
 @[simp]
 theorem apply_contactHamiltonianVectorField (f : M → ℝ) (x : M) :
     α.val x ![α.contactHamiltonianVectorField f x] = f x :=
   (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField f).apply_eq x
 
-/-- **Contraction of `dα` with the contact Hamiltonian vector field** of `f` is
-`(R_α f) α - df`. -/
+/-- *Contraction of $`d\alpha` with the contact Hamiltonian vector field* of {lean}`f` is
+$`(R_{\alpha} f) \alpha - df`. -/
 @[simp]
 theorem mextDeriv_contactHamiltonianVectorField_left (f : M → ℝ) (x : M)
     (v : TangentSpace I x) : mextDeriv α.val x ![α.contactHamiltonianVectorField f x, v] =
       mvfderiv I f x (α.reebVectorField x) * α.val x ![v] - mvfderiv I f x v :=
   (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField f).mextDeriv_apply_eq x v
 
-/-- **Existence and uniqueness of contact Hamiltonian vector fields.** For a contact form on a
-finite-dimensional manifold, `X_f` is the only contact Hamiltonian vector field of `f`. -/
+/-- *Existence and uniqueness of contact Hamiltonian vector fields.* For a contact form on a
+finite-dimensional manifold, $`X_f` is the only contact Hamiltonian vector field of {lean}`f`. -/
 theorem isContactHamiltonianVectorField_iff_eq :
     α.IsContactHamiltonianVectorField f X ↔ X = α.contactHamiltonianVectorField f := by
   refine ⟨fun hX ↦ funext fun x ↦ (hα.isInvertible_contactFlat x).injective ?_, fun hX ↦ hX ▸
@@ -470,7 +491,7 @@ theorem isContactHamiltonianVectorField_iff_eq :
   rw [hα.contactFlat_contactHamiltonianVectorField,
     hα.isContactHamiltonianVectorField_iff_contactFlat.1 hX x]
 
-/-- A contact Hamiltonian vector field is characterized by its value under `α` and its
+/-- A contact Hamiltonian vector field is characterized by its value under {lean}`α` and its
 contraction equation tested only on the contact hyperplanes. -/
 theorem isContactHamiltonianVectorField_iff_kerDistribution :
     α.IsContactHamiltonianVectorField f X ↔ ∀ x, α.val x ![X x] = f x ∧
@@ -489,9 +510,9 @@ theorem isContactHamiltonianVectorField_iff_kerDistribution :
       smul_eq_mul] at h ⊢
     linarith
 
-/-- **Zeros of a contact Hamiltonian vector field.** For a contact form `α`, the contact
-Hamiltonian vector field of `f` vanishes at `x` exactly when `f` vanishes at `x` and `df_x`
-vanishes on the contact hyperplane `ξ_x = ker α_x`. -/
+/-- *Zeros of a contact Hamiltonian vector field.* For a contact form {lean}`α`, the contact
+Hamiltonian vector field of {lean}`f` vanishes at {lean}`x` exactly when {lean}`f` vanishes at
+{lean}`x` and $`df_x` vanishes on the contact hyperplane $`\xi_x = \ker \alpha_x`. -/
 theorem contactHamiltonianVectorField_eq_zero_iff {x : M} :
     α.contactHamiltonianVectorField f x = 0 ↔
       f x = 0 ∧ ∀ v ∈ α.kerDistribution x, mvfderiv I f x v = 0 := by
@@ -517,7 +538,7 @@ theorem contactHamiltonianVectorField_eq_zero_iff {x : M} :
       linear_combination -hv
     rw [contactHamiltonianVectorField_def, hcov, map_zero]
 
-/-- The contact Hamiltonian vector field of a constant `c` is `c R_α`. -/
+/-- The contact Hamiltonian vector field of a constant {lean}`c` is $`c R_{\alpha}`. -/
 @[simp]
 theorem contactHamiltonianVectorField_const (c : ℝ) :
     α.contactHamiltonianVectorField (fun _ ↦ c) = c • α.reebVectorField := by
@@ -528,45 +549,45 @@ theorem contactHamiltonianVectorField_const (c : ℝ) :
       ⟨hα.apply_reebVectorField x, hα.mextDeriv_reebVectorField_left x⟩]
   simp [mvfderiv_const]
 
-/-- **The Reeb vector field is the contact Hamiltonian vector field of the constant `1`.** -/
+/-- *The Reeb vector field is the contact Hamiltonian vector field of the constant $`1`.* -/
 @[simp]
 theorem contactHamiltonianVectorField_one :
     α.contactHamiltonianVectorField 1 = α.reebVectorField := by
   rw [Pi.one_def, hα.contactHamiltonianVectorField_const, one_smul]
 
-/-- For a contact form on a finite-dimensional manifold, the derivative `R_α f` of a `C^(n+1)`
-function along the Reeb vector field is `C^n`, for `n ≤ ∞`. -/
+/-- For a contact form on a finite-dimensional manifold, the derivative $`R_{\alpha} f` of a
+$`C^{n+1}` function along the Reeb vector field is $`C^n`, for $`n \le \infty`. -/
 theorem contMDiff_mvfderiv_reebVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) :
     ContMDiff I 𝓘(ℝ) n fun x ↦ mvfderiv I f x (α.reebVectorField x) :=
   (hf.contMDiff_mvfderiv_apply le_rfl).comp (hα.contMDiff_reebVectorField.of_le hn)
 
-/-- For a contact form on a finite-dimensional manifold, the derivative `R_α f` of a `C²` function
-along the Reeb vector field is differentiable. -/
+/-- For a contact form on a finite-dimensional manifold, the derivative $`R_{\alpha} f` of a $`C^2`
+function along the Reeb vector field is differentiable. -/
 theorem mdifferentiable_mvfderiv_reebVectorField (hf : ContMDiff I 𝓘(ℝ) 2 f) :
     MDifferentiable I 𝓘(ℝ) fun x ↦ mvfderiv I f x (α.reebVectorField x) :=
   (hα.contMDiff_mvfderiv_reebVectorField (n := 1) (by simp)
     (by norm_num [hf])).mdifferentiable one_ne_zero
 
-/-- **Local regularity of contact Hamiltonian vector fields.** A Hamiltonian which is
-`C^(n+1)` at a point has contact Hamiltonian field `C^n` there, for `n ≤ ∞`. -/
+/-- *Local regularity of contact Hamiltonian vector fields.* A Hamiltonian which is
+$`C^{n+1}` at a point has contact Hamiltonian field $`C^n` there, for $`n \le \infty`. -/
 theorem contMDiffAt_contactHamiltonianVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     {x : M} (hf : ContMDiffAt I 𝓘(ℝ) (n + 1) f x) :
     ContMDiffAt I I.tangent n (T% (α.contactHamiltonianVectorField f)) x :=
   SmoothForm.contMDiffAt_contactHamiltonianVectorField hn
     (Filter.Eventually.of_forall (isContactForm_iff_forall_isContactFormAt.1 hα)) hf
 
-/-- **Regularity of contact Hamiltonian vector fields.** For a contact form on a
-finite-dimensional manifold, the contact Hamiltonian vector field of a `C^(n+1)` function is a
-`C^n` vector field, for `n ≤ ∞`. -/
+/-- *Regularity of contact Hamiltonian vector fields.* For a contact form on a
+finite-dimensional manifold, the contact Hamiltonian vector field of a $`C^{n+1}` function is a
+$`C^n` vector field, for $`n \le \infty`. -/
 theorem contMDiff_contactHamiltonianVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) :
     ContMDiff I I.tangent n (T% (α.contactHamiltonianVectorField f)) :=
   fun x ↦ hα.contMDiffAt_contactHamiltonianVectorField hn (hf x)
 
-/-- **Regularity of contact Hamiltonian vector fields.** For a contact form on a
-finite-dimensional manifold, every contact Hamiltonian vector field of a `C^(n+1)` function is a
-`C^n` vector field, for `n ≤ ∞`. -/
+/-- *Regularity of contact Hamiltonian vector fields.* For a contact form on a
+finite-dimensional manifold, every contact Hamiltonian vector field of a $`C^{n+1}` function is a
+$`C^n` vector field, for $`n \le \infty`. -/
 theorem _root_.TauCeti.SmoothForm.IsContactHamiltonianVectorField.contMDiff
     (hX : α.IsContactHamiltonianVectorField f X) {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hf : ContMDiff I 𝓘(ℝ) (n + 1) f) :
@@ -574,7 +595,7 @@ theorem _root_.TauCeti.SmoothForm.IsContactHamiltonianVectorField.contMDiff
   rw [hα.isContactHamiltonianVectorField_iff_eq.1 hX]
   exact hα.contMDiff_contactHamiltonianVectorField hn hf
 
-/-- The contact Hamiltonian vector field of a `C²` function is differentiable. -/
+/-- The contact Hamiltonian vector field of a $`C^2` function is differentiable. -/
 theorem mdifferentiable_contactHamiltonianVectorField (hf : ContMDiff I 𝓘(ℝ) 2 f) :
     MDifferentiable I I.tangent
       (fun y ↦ (α.contactHamiltonianVectorField f y : TangentBundle I M)) :=
@@ -591,9 +612,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   {n : WithTop ℕ∞} {G : N → M → ℝ}
 
-/-- **The Reeb derivatives of a family of functions.** For a contact form `α` and a family of
-functions `G : N → M → ℝ` which is jointly `C^(n+1)`, the derivatives `(a, x) ↦ (R_α G_a)(x)` of
-its members along the Reeb vector field form a jointly `C^n` function, for `n ≤ ∞`. -/
+/-- *The Reeb derivatives of a family of functions.* For a contact form {lean}`α` and a family of
+functions $`G : N \to M \to \mathbb{R}` which is jointly $`C^{n+1}`, the derivatives
+$`(a, x) \mapsto (R_{\alpha} G_a)(x)` of its members along the Reeb vector field form a jointly
+$`C^n` function, for $`n \le \infty`. -/
 theorem contMDiff_mvfderiv_reebVectorField_uncurry (hn : n ≤ ∞)
     (hG : ContMDiff (J.prod I) 𝓘(ℝ) (n + 1) (uncurry G)) :
     ContMDiff (J.prod I) 𝓘(ℝ) n
@@ -601,11 +623,11 @@ theorem contMDiff_mvfderiv_reebVectorField_uncurry (hn : n ≤ ∞)
   fun q ↦ (hG.contMDiff_totalSpaceMk_mvfderiv_uncurry q).clm_bundle_apply_scalar
     (((hα.contMDiff_reebVectorField.of_le hn) q.2).comp q contMDiffAt_snd)
 
-/-- **Regularity of families of contact Hamiltonian vector fields.** For a contact form `α` and a
-family of functions `G : N → M → ℝ` which is jointly `C^(n+1)`, the contact Hamiltonian vector
-fields `(a, x) ↦ X_{G_a}(x)` form a jointly `C^n` map into the tangent bundle, for `n ≤ ∞`. For
-`N = ℝ` this is the regularity in time and space of the contact Hamiltonian vector field of a
-time-dependent Hamiltonian. -/
+/-- *Regularity of families of contact Hamiltonian vector fields.* For a contact form {lean}`α` and
+a family of functions $`G : N \to M \to \mathbb{R}` which is jointly $`C^{n+1}`, the contact
+Hamiltonian vector fields $`(a, x) \mapsto X_{G_a}(x)` form a jointly $`C^n` map into the tangent
+bundle, for $`n \le \infty`. For $`N = \mathbb{R}` this is the regularity in time and space of the
+contact Hamiltonian vector field of a time-dependent Hamiltonian. -/
 theorem contMDiff_contactHamiltonianVectorField_uncurry (hn : n ≤ ∞)
     (hG : ContMDiff (J.prod I) 𝓘(ℝ) (n + 1) (uncurry G)) :
     ContMDiff (J.prod I) I.tangent n fun q : N × M ↦
@@ -635,8 +657,9 @@ theorem contMDiff_contactHamiltonianVectorField_uncurry (hn : n ≤ ∞)
 
 end Family
 
-/-- **The multiplier of a contact vector field.** For a contact form `α` and a vector field `X`
-differentiable at `x` with `α(X) = f`, if `L_X α = c α` at `x`, then `c = R_α f` at `x`. -/
+/-- *The multiplier of a contact vector field.* For a contact form {lean}`α` and a vector field
+{lean}`X` differentiable at {lean}`x` with $`\alpha(X) = f`, if $`L_X \alpha = c \alpha` at
+{lean}`x`, then $`c = R_{\alpha} f` at {lean}`x`. -/
 theorem eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul
     (hf : ∀ y, α.val y ![X y] = f y) {x : M}
     (hXd : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x) {c : ℝ}
@@ -648,11 +671,12 @@ theorem eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul
   rwa [hc, _root_.smul_apply, smul_eq_mul, hα.apply_reebVectorField,
     hα.mextDeriv_reebVectorField_right, mul_one, zero_add] at h
 
-/-- **Contact vector fields are contact Hamiltonian vector fields.** For a contact form `α` and a
-differentiable vector field `X`, `X` is a contact Hamiltonian vector field of `f` exactly when
-`α(X) = f` and the Lie derivative `L_X α` is a multiple `g α` of `α` by some function `g`. The
-multiplier is then `g = R_α f`
-(`TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`). -/
+/-- *Contact vector fields are contact Hamiltonian vector fields.* For a contact form {lean}`α` and
+a differentiable vector field {lean}`X`, {lean}`X` is a contact Hamiltonian vector field of
+{lean}`f` exactly when $`\alpha(X) = f` and the Lie derivative $`L_X \alpha` is a multiple
+$`g \alpha` of {lean}`α` by some function $`g`. The multiplier is then $`g = R_{\alpha} f`
+({name}`TauCeti.SmoothForm.IsContactForm.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul`).
+-/
 theorem isContactHamiltonianVectorField_iff_mlieDerivForm
     (hXd : MDifferentiable I I.tangent (fun y ↦ (X y : TangentBundle I M))) :
     α.IsContactHamiltonianVectorField f X ↔ (∀ x, α.val x ![X x] = f x) ∧
@@ -666,9 +690,9 @@ theorem isContactHamiltonianVectorField_iff_mlieDerivForm
   rw [← hα.eq_mvfderiv_reebVectorField_of_mlieDerivForm_apply_eq_smul hf (hXd x) (congrFun hg x)]
   linarith [key v]
 
-/-- **A contact vector field is the contact Hamiltonian vector field of its Hamiltonian.** For a
-contact form `α`, a differentiable vector field `X` whose Lie derivative `L_X α` is a multiple of
-`α` is the contact Hamiltonian vector field of `α(X)`. -/
+/-- *A contact vector field is the contact Hamiltonian vector field of its Hamiltonian.* For a
+contact form {lean}`α`, a differentiable vector field {lean}`X` whose Lie derivative $`L_X \alpha`
+is a multiple of {lean}`α` is the contact Hamiltonian vector field of $`\alpha(X)`. -/
 theorem eq_contactHamiltonianVectorField_of_mlieDerivForm_eq_smul
     (hXd : MDifferentiable I I.tangent (fun y ↦ (X y : TangentBundle I M))) {g : M → ℝ}
     (hg : mlieDerivForm X α.val = fun x ↦ g x • α.val x) :

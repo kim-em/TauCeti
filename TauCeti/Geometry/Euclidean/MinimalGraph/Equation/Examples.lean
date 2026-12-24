@@ -16,19 +16,21 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # Model checks for the Euclidean minimal graph equation
 
-Affine height functions solve the minimal graph equation. In dimension `n`, squared norm has
-nondivergence operator `2n + 8(n-1)‖x‖²`, which is strictly positive in every positive dimension.
-On the Euclidean plane, the harmonic saddle `xy` has operator `-2xy`. Using the separated-height
-calculus API, the nondivergence operator is computed from the two profiles. This gives Scherk's
-graph as a solution of both forms wherever both cosines are nonzero,
-including its customary square `|x|, |y| < π/2`.
+Affine height functions solve the minimal graph equation. In dimension $`n`, squared norm has
+nondivergence operator $`2n + 8(n-1)\|x\|^2`, which is strictly positive in every positive
+dimension. On the Euclidean plane, the harmonic saddle $`xy` has operator $`-2xy`. Using the
+separated-height calculus API, the nondivergence operator is computed from the two profiles. This
+gives Scherk's graph as a solution of both forms wherever both cosines are nonzero, including its
+customary square $`|x|, |y| < \pi/2`.
 
 ## References
 
-* T. H. Colding and W. P. Minicozzi II, *A course in minimal surfaces*, Section 1.1.
+* T. H. Colding and W. P. Minicozzi II, _A course in minimal surfaces_, Section 1.1.
 -/
 
 public noncomputable section
@@ -95,12 +97,12 @@ theorem nondivergenceOperator_norm_sq_pos [Nontrivial E] (x : E) :
     exact_mod_cast Module.finrank_pos (R := ℝ) (M := E)
   positivity
 
-/-- The saddle height `xy` in Cartesian coordinates. -/
+/-- The saddle height $`xy` in Cartesian coordinates. -/
 def saddleHeight (x : Plane) : ℝ := x 0 * x 1
 
 @[simp] theorem saddleHeight_apply (x : Plane) : saddleHeight x = x 0 * x 1 := (rfl)
 
-/-- The saddle height has gradient `(y,x)`. -/
+/-- The saddle height has gradient $`(y,x)`. -/
 theorem gradient_saddleHeight (x : Plane) :
     ∇ saddleHeight x = WithLp.toLp 2 ![x 1, x 0] := by
   apply (InnerProductSpace.toDual ℝ Plane).injective
@@ -122,7 +124,7 @@ private theorem gradient_saddleHeight_eq :
   ext i
   fin_cases i <;> simp [LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
-/-- The saddle height `xy` is harmonic. -/
+/-- The saddle height $`xy` is harmonic. -/
 @[simp]
 theorem laplacian_saddleHeight (x : Plane) : Δ saddleHeight x = 0 := by
   rw [TauCeti.laplacian_eq_trace_fderiv_gradient, gradient_saddleHeight_eq,
@@ -130,7 +132,7 @@ theorem laplacian_saddleHeight (x : Plane) : Δ saddleHeight x = 0 := by
   rw [LinearMap.trace_eq_sum_inner _ (EuclideanSpace.basisFun (Fin 2) ℝ)]
   simp [EuclideanSpace.inner_single_left]
 
-/-- The nondivergence graph operator of `xy` is `-2xy`, despite its harmonicity. -/
+/-- The nondivergence graph operator of $`xy` is $`-2xy`, despite its harmonicity. -/
 theorem nondivergenceOperator_saddleHeight (x : Plane) :
     nondivergenceOperator saddleHeight x = -2 * x 0 * x 1 := by
   have htrace := laplacian_saddleHeight x
@@ -164,8 +166,8 @@ theorem nondivergenceOperator_separableHeight (f g : ℝ → ℝ) (x : Plane)
     Matrix.cons_val_one]
   ring
 
-/-- The unrestricted Scherk height `log (cos x) - log (cos y)`.
-Its customary minimal-graph domain is `|x|, |y| < π/2`, where both cosines are positive. -/
+/-- The unrestricted Scherk height $`\log(\cos x) - \log(\cos y)`.
+Its customary minimal-graph domain is $`|x|, |y| < \pi/2`, where both cosines are positive. -/
 def scherkHeight (x : Plane) : ℝ :=
   Real.log (Real.cos (x 0)) - Real.log (Real.cos (x 1))
 

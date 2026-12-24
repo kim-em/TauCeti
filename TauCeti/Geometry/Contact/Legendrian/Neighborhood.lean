@@ -18,57 +18,61 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Metrizable
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict Legendrian neighbourhood theorem
 
-Let `α` be a contact form on a manifold `M` of dimension `2 n + 1` and let `ι : Λ → M` be a smooth
-embedding of an `n`-manifold which is Legendrian for `ker α`. The one-jet space `J¹Λ = T^* Λ × ℝ`
-carries the contact form `dz - λ`, for the Liouville form `λ` of `T^* Λ`
-(`TauCeti.SmoothForm.contactization`). This file proves that a neighbourhood of `ι(Λ)` is
-**strictly** contactomorphic to a neighbourhood of the zero section of `J¹Λ`: there is a partial
-diffeomorphism `φ` from `J¹Λ` to `M`, defined on an open neighbourhood of the zero section, with
-`φ(0_q, 0) = ι q` for every `q` and
+Let $`\alpha` be a contact form on a manifold $`M` of dimension $`2 n + 1` and let
+$`\iota : \Lambda \to M` be a smooth embedding of an $`n`-manifold which is Legendrian for
+$`\ker \alpha`. The one-jet space $`J^1\Lambda = T^* \Lambda \times \mathbb{R}` carries the contact
+form $`dz - \lambda`, for the Liouville form $`\lambda` of $`T^* \Lambda`
+({name}`TauCeti.SmoothForm.contactization`). This file proves that a neighbourhood of
+$`\iota(\Lambda)` is *strictly* contactomorphic to a neighbourhood of the zero section of
+$`J^1\Lambda`: there is a partial diffeomorphism $`\varphi` from $`J^1\Lambda` to $`M`, defined on
+an open neighbourhood of the zero section, with $`\varphi(0_q, 0) = \iota q` for every $`q` and
 
-`φ^* α = dz - λ`
+$`\varphi^* \alpha = dz - \lambda`
 
-exactly, on the whole source of `φ`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`). This fixes the
-contact form, not only the contact structure: a contactomorphism of the kernels would only give
-`φ^* α = g (dz - λ)` for a nowhere vanishing function `g`. Neither compactness of `Λ` nor
-closedness of its image is assumed.
+exactly, on the whole source of $`\varphi`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`). This
+fixes the contact form, not only the contact structure: a contactomorphism of the kernels would only
+give $`\varphi^* \alpha = g (dz - \lambda)` for a nowhere vanishing function $`g`. Neither
+compactness of $`\Lambda` nor closedness of its image is assumed.
 
 The proof follows Kriegl and Michor.
 
-* **First-order identification.** The normal bundle of `ι` is identified with `T^* Λ × ℝ` by
-  `[v] ↦ (dα(dι ·, v), α(v))`
-  (`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfIsLegendrianImmersion`), and composing its
-  inverse with the normal exponential for an auxiliary metric gives a partial diffeomorphism `Ψ`
-  from `J¹Λ` to `M` with `Ψ(0_q, 0) = ι q`. Along the zero section its differential sends
-  `((u, 0), 0)` to `dι u` and `((0, p), c)` to a vector `v` with `α(v) = c` and
-  `dα(dι ·, v) = p`. Hence `Ψ^* α` and `dz - λ` take the same value at the zero section, and their
-  exterior derivatives agree on every pair of vectors one of which is tangent to the zero section.
-  They may differ on pairs of vertical vectors.
-* **Contactness of the interpolation.** The zero section is Legendrian for both forms, so its
-  tangent space is a coisotropic subspace of the common hyperplane `ker (dz - λ)`, and the
-  agreement above keeps every interpolation `(1 - t) (dz - λ) + t Ψ^* α` contact along the zero
-  section (`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`).
-* **Strict Moser.** The slice `z = 0` of `J¹Λ` contains the zero section, and `dz` vanishes on it
-  and equals `dz - λ` along the zero section. The strict relative Moser theorem
-  (`exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero`, in
-  `TauCeti.SmoothForm`) on the source of `Ψ` then corrects `Ψ` by a partial diffeomorphism fixing
-  the zero section.
+* *First-order identification.* The normal bundle of $`\iota` is identified with
+  $`T^* \Lambda \times \mathbb{R}` by $`[v] \mapsto (d\alpha(d\iota\, \cdot, v), \alpha(v))`
+  ({name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfIsLegendrianImmersion`), and composing
+  its inverse with the normal exponential for an auxiliary metric gives a partial diffeomorphism
+  $`\Psi` from $`J^1\Lambda` to $`M` with $`\Psi(0_q, 0) = \iota q`. Along the zero section its
+  differential sends $`((u, 0), 0)` to $`d\iota(u)` and $`((0, p), c)` to a vector $`v` with
+  $`\alpha(v) = c` and $`d\alpha(d\iota\, \cdot, v) = p`. Hence $`\Psi^* \alpha` and $`dz - \lambda`
+  take the same value at the zero section, and their exterior derivatives agree on every pair of
+  vectors one of which is tangent to the zero section. They may differ on pairs of vertical vectors.
+* *Contactness of the interpolation.* The zero section is Legendrian for both forms, so its tangent
+  space is a coisotropic subspace of the common hyperplane $`\ker (dz - \lambda)`, and the agreement
+  above keeps every interpolation $`(1 - t) (dz - \lambda) + t \Psi^* \alpha` contact along the zero
+  section ({name}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`).
+* *Strict Moser.* The slice $`z = 0` of $`J^1\Lambda` contains the zero section, and $`dz` vanishes
+  on it and equals $`dz - \lambda` along the zero section. The strict relative Moser theorem
+  ({name (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero)}`exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero`,
+  in {name}`TauCeti.SmoothForm`) on the source of $`\Psi` then corrects $`\Psi` by a partial
+  diffeomorphism fixing the zero section.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`: the strict
-  Legendrian neighbourhood theorem.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mpullback_eq_contactization`: the
+  strict Legendrian neighbourhood theorem.
 
 ## References
 
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, AMS (1997), Proposition 43.18.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5.
 -/
 
@@ -94,11 +98,11 @@ variable {E H Λ F G M : Type*}
 /-! ### First-order agreement along the zero section -/
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- Let `L` be a linear map from the model `(E × E^*) × ℝ` of the tangent spaces of `J¹Λ` to `F`,
-sending `((u, 0), 0)` to `D u` and `((0, p), c)` to a vector on which the covector `a` takes the
-value `c` and whose pairing with `D u` under the two-form `b` is `p u`. If `a` vanishes on the
-image of `D` and `b` on pairs from it, then `a (L w) = w₂` and `b (D u, L w) = w₁₂ u` for all
-`w`. -/
+/-- Let {lean}`L` be a linear map from the model $`(E \times E^*) \times \mathbb{R}` of the tangent
+spaces of $`J^1\Lambda` to {lean}`F`, sending $`((u, 0), 0)` to $`D(u)` and $`((0, p), c)` to a
+vector on which the covector {lean}`a` takes the value $`c` and whose pairing with $`D(u)` under the
+two-form {lean}`b` is $`p(u)`. If {lean}`a` vanishes on the image of {lean}`D` and {lean}`b` on
+pairs from it, then $`a(L(w)) = w_2` and $`b(D(u), L(w)) = w_{12}(u)` for all {lean}`w`. -/
 private theorem firstOrder_linear (L : (E × (E →L[ℝ] ℝ)) × ℝ →L[ℝ] F) (D : E →L[ℝ] F)
     (a : F [⋀^Fin 1]→L[ℝ] ℝ) (b : F [⋀^Fin 2]→L[ℝ] ℝ)
     (hL : ∀ u, L ((u, 0), 0) = D u) (ha : ∀ u, a ![D u] = 0) (hb : ∀ u u', b ![D u, D u'] = 0)
@@ -117,13 +121,15 @@ private theorem firstOrder_linear (L : (E × (E →L[ℝ] ℝ)) × ℝ →L[ℝ]
   · rw [hw, hadd, hb, (hver _ _).2, zero_add]
 
 variable (I) in
-/-- The point `(0_q, 0)` of the one-jet space `J¹Λ = T^* Λ × ℝ` over `q`. -/
+/-- The point $`(0_q, 0)` of the one-jet space $`J^1\Lambda = T^* \Lambda \times \mathbb{R}` over
+{lean}`q`. -/
 private abbrev jetZero (q : Λ) : CotangentBundle I Λ × ℝ :=
   (zeroSection (E →L[ℝ] ℝ) (fun x : Λ ↦ TangentSpace I x →L[ℝ] ℝ) q, 0)
 
-/-- The first-order conditions on `Ψ : J¹Λ → M` at `(0_q, 0)` relative to `ι : Λ → M` and a
-one-form `α` on `M`: the differential of `Ψ` sends `((u, 0), 0)` to `dι u`, and `Ψ^* α`
-evaluates a tangent vector `w` to `w₂`, with `dα(dι u, dΨ w) = w₁₂ u`. -/
+/-- The first-order conditions on $`\Psi : J^1\Lambda \to M` at $`(0_q, 0)` relative to
+$`\iota : \Lambda \to M` and a one-form {lean}`α` on {lean}`M`: the differential of {lean}`Ψ` sends
+$`((u, 0), 0)` to $`d\iota(u)`, and $`\Psi^* \alpha` evaluates a tangent vector $`w` to $`w_2`, with
+$`d\alpha(d\iota(u), d\Psi(w)) = w_{12}(u)`. -/
 private def IsJetFirstOrder (ι : Λ → M) (α : SmoothForm J M ℝ 1)
     (Ψ : CotangentBundle I Λ × ℝ → M) (q : Λ) : Prop :=
   (∀ u : TangentSpace I q, mfderiv ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J Ψ (jetZero I q)
@@ -133,9 +139,9 @@ private def IsJetFirstOrder (ι : Λ → M) (α : SmoothForm J M ℝ 1)
       ∀ u : TangentSpace I q, mextDeriv α.val (ι q) ![mfderiv I J ι q u,
         mfderiv ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J Ψ (jetZero I q) w] = w.1.2 u
 
-/-- The vertical first-order conditions on `Ψ : J¹Λ → M` at `(0_q, 0)` relative to `ι : Λ → M`
-and a one-form `α` on `M`: the differential of `Ψ` sends `((0, p), c)` to a vector `v` with
-`α(v) = c` and `dα(dι ·, v) = p`. -/
+/-- The vertical first-order conditions on $`\Psi : J^1\Lambda \to M` at $`(0_q, 0)` relative to
+$`\iota : \Lambda \to M` and a one-form {lean}`α` on {lean}`M`: the differential of {lean}`Ψ` sends
+$`((0, p), c)` to a vector $`v` with $`\alpha(v) = c` and $`d\alpha(d\iota\, \cdot, v) = p`. -/
 private def IsJetVerticalFirstOrder (ι : Λ → M) (α : SmoothForm J M ℝ 1)
     (Ψ : CotangentBundle I Λ × ℝ → M) (q : Λ) : Prop :=
   ∀ (p : TangentSpace I q →L[ℝ] ℝ) (c : ℝ),
@@ -147,9 +153,10 @@ private def IsJetVerticalFirstOrder (ι : Λ → M) (α : SmoothForm J M ℝ 1)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [J.Boundaryless] [T2Space M]
   [SecondCountableTopology M] in
-/-- If the differential of `Ψ : J¹Λ → M` at `(0_q, 0)` sends `((u, 0), 0)` to `dι u` and
-`((0, p), c)` to a vector `v` with `α(v) = c` and `dα(dι ·, v) = p`, then `Ψ` satisfies the
-first-order conditions at `q`. -/
+/-- If the differential of $`\Psi : J^1\Lambda \to M` at $`(0_q, 0)` sends $`((u, 0), 0)` to
+$`d\iota(u)` and $`((0, p), c)` to a vector $`v` with $`\alpha(v) = c` and
+$`d\alpha(d\iota\, \cdot, v) = p`, then {lean}`Ψ` satisfies the first-order conditions at {lean}`q`.
+-/
 private theorem isJetFirstOrder_of_mfderiv {ι : Λ → M}
     (hι : IsLegendrianImmersion I α.kerDistribution ι) {Ψ : CotangentBundle I Λ × ℝ → M} {q : Λ}
     (hhor : ∀ u : TangentSpace I q, mfderiv ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J Ψ
@@ -165,11 +172,11 @@ private theorem isJetFirstOrder_of_mfderiv {ι : Λ → M}
     (SmoothForm.mextDeriv_mfderiv_mfderiv_of_isHorizontalMap hι.isImmersion.contMDiff
       hι.isHorizontalMap q) hver⟩
 
-/-! ### Velocities along the zero section of `J¹Λ` -/
+/-! ### Velocities along the zero section of $`J^1\Lambda` -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The line `t ↦ (t p, t c)` of `J¹Λ` through the zero vector at `q` has velocity
-`((0, p), c)` at `t = 0`. -/
+/-- The line $`t \mapsto (t p, t c)` of $`J^1\Lambda` through the zero vector at {lean}`q` has
+velocity $`((0, p), c)` at $`t = 0`. -/
 private theorem hasMFDerivAt_jetLine (q : Λ) (p : TangentSpace I q →L[ℝ] ℝ) (c : ℝ) :
     HasMFDerivAt 𝓘(ℝ) ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ))
       (fun t : ℝ ↦ ((⟨q, t • p⟩ : CotangentBundle I Λ), t * c)) 0
@@ -193,7 +200,8 @@ private theorem hasMFDerivAt_jetLine (q : Λ) (p : TangentSpace I q →L[ℝ] �
   exact (h1.prodMk h2).congr_mfderiv h3
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The differential of the zero section `q ↦ (0_q, 0)` of `J¹Λ` sends `u` to `((u, 0), 0)`. -/
+/-- The differential of the zero section $`q \mapsto (0_q, 0)` of $`J^1\Lambda` sends $`u` to
+$`((u, 0), 0)`. -/
 private theorem hasMFDerivAt_jetZeroSection (q : Λ) :
     HasMFDerivAt I ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ))
       (jetZero I) q ((ContinuousLinearMap.inl ℝ E (E →L[ℝ] ℝ)).prod 0) := by
@@ -206,9 +214,10 @@ private theorem hasMFDerivAt_jetZeroSection (q : Λ) :
 /-! ### The tubular map of a Legendrian embedding -/
 
 omit [I.Boundaryless] [SecondCountableTopology M] in
-/-- Let `Ψ : J¹Λ → M` agree along the line `t ↦ (t p, t c)` through the zero vector at `q` with the
-normal exponential along the line `t ↦ t v` of the normal space at `q`. Then the differential of
-`Ψ` at `(0_q, 0)` sends `((0, p), c)` to the normal representative of `v`. -/
+/-- Let $`\Psi : J^1\Lambda \to M` agree along the line $`t \mapsto (t p, t c)` through the zero
+vector at {lean}`q` with the normal exponential along the line $`t \mapsto t v` of the normal space
+at {lean}`q`. Then the differential of {lean}`Ψ` at $`(0_q, 0)` sends $`((0, p), c)` to the normal
+representative of {lean}`v`. -/
 private theorem mfderiv_jetLine_eq_normalRepresentative
     [RiemannianBundle (fun y : M ↦ TangentSpace J y)]
     [IsContMDiffRiemannianBundle J ∞ F (fun y : M ↦ TangentSpace J y)]
@@ -280,8 +289,8 @@ private theorem mfderiv_jetLine_eq_normalRepresentative
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [J.Boundaryless]
   [IsManifold J ∞ M] [T2Space M] [SecondCountableTopology M] in
-/-- If `Ψ : J¹Λ → M` restricts to `ι` along the zero section, its differential at `(0_q, 0)`
-sends `((u, 0), 0)` to `dι u`. -/
+/-- If $`\Psi : J^1\Lambda \to M` restricts to {lean}`ι` along the zero section, its differential at
+$`(0_q, 0)` sends $`((u, 0), 0)` to $`d\iota(u)`. -/
 private theorem mfderiv_jetZeroSection_eq {ι : Λ → M} {Ψ : CotangentBundle I Λ × ℝ → M}
     (hval : ∀ q, Ψ (jetZero I q) = ι q) {q : Λ}
     (hΨ : MDifferentiableAt ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J Ψ (jetZero I q))
@@ -295,8 +304,9 @@ private theorem mfderiv_jetZeroSection_eq {ι : Λ → M} {Ψ : CotangentBundle 
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [J.Boundaryless] [T2Space M]
   [SecondCountableTopology M] in
-/-- A tangent vector at `ι q` representing the normal class that the Legendrian identification
-sends to `(p, c)` has `α`-value `c` and pairs with `dι u` under `dα` to `p u`. -/
+/-- A tangent vector at {lean}`ι q` representing the normal class that the Legendrian identification
+sends to $`(p, c)` has {lean}`α`-value {lean}`c` and pairs with $`d\iota(u)` under $`d\alpha` to
+$`p(u)`. -/
 private theorem apply_normalRepresentative {ι : SmoothEmbedding I J ∞ Λ M}
     (hι : IsLegendrianImmersion I α.kerDistribution ι) (hn : (∞ : ℕ∞ω) ≠ 0)
     [RiemannianBundle (fun y : M ↦ TangentSpace J y)] {q : Λ}
@@ -312,13 +322,14 @@ private theorem apply_normalRepresentative {ι : SmoothEmbedding I J ∞ Λ M}
   exact ⟨(contactPairing_apply_snd ι α q _).symm.trans (congrArg Prod.snd hN), fun u ↦
     (contactPairing_apply_fst_apply ι α q _ u).symm.trans (congrArg (fun x ↦ x.1 u) hN)⟩
 
-/-- **First-order identification of a Legendrian neighbourhood.** For a Legendrian embedding
-`ι : Λ → M` there is a partial diffeomorphism `Ψ` from `J¹Λ` to `M`, defined near the zero
-section, with `Ψ(0_q, 0) = ι q`, which satisfies the first-order conditions at every `q`: its
-differential at `(0_q, 0)` sends `((u, 0), 0)` to `dι u`, `Ψ^* α` evaluates a tangent vector `w` at
-`(0_q, 0)` to `w₂`, and `dα(dι u, dΨ w) = w₁₂ u`. It is the normal exponential for an auxiliary
-metric, read through the identification of the normal bundle with `T^* Λ × ℝ` by
-`[v] ↦ (dα(dι ·, v), α(v))`. -/
+/-- *First-order identification of a Legendrian neighbourhood.* For a Legendrian embedding
+$`\iota : \Lambda \to M` there is a partial diffeomorphism $`\Psi` from $`J^1\Lambda` to {lean}`M`,
+defined near the zero section, with $`\Psi(0_q, 0) = \iota q`, which satisfies the first-order
+conditions at every $`q`: its differential at $`(0_q, 0)` sends $`((u, 0), 0)` to $`d\iota(u)`,
+$`\Psi^* \alpha` evaluates a tangent vector $`w` at $`(0_q, 0)` to $`w_2`, and
+$`d\alpha(d\iota(u), d\Psi(w)) = w_{12}(u)`. It is the normal exponential for an auxiliary metric,
+read through the identification of the normal bundle with $`T^* \Lambda \times \mathbb{R}` by
+$`[v] \mapsto (d\alpha(d\iota\, \cdot, v), \alpha(v))`. -/
 private theorem exists_partialDiffeomorph_jet [Nonempty Λ] (ι : SmoothEmbedding I J ∞ Λ M)
     (hι : IsLegendrianImmersion I α.kerDistribution ι) :
     ∃ Ψ : PartialDiffeomorph ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J
@@ -371,8 +382,9 @@ private theorem exists_partialDiffeomorph_jet [Nonempty Λ] (ι : SmoothEmbeddin
 /-! ### Contactness of the interpolation along the zero section -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- On an open set `W` of `J¹Λ`, the form `dz - λ` evaluates a tangent vector at `(0_q, 0)` to its
-`z`-component, and its exterior derivative there is the canonical symplectic form. -/
+/-- On an open set {lean}`W` of $`J^1\Lambda`, the form $`dz - \lambda` evaluates a tangent vector
+at $`(0_q, 0)` to its $`z`-component, and its exterior derivative there is the canonical symplectic
+form. -/
 private theorem contactization_subtypeVal_zeroSection
     {W : TopologicalSpace.Opens (CotangentBundle I Λ × ℝ)} {q : Λ}
     (hq : jetZero I q ∈ W) :
@@ -393,10 +405,11 @@ private theorem contactization_subtypeVal_zeroSection
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] [J.Boundaryless]
   [T2Space M] [SecondCountableTopology M] in
-/-- At a point `(0_q, 0)` of an open set `W` of `J¹Λ`, let `Ψ` satisfy the first-order conditions
-at `q`. Then `(Ψ|_W)^* α` and `(dz - λ)|_W` agree at `(0_q, 0)`, and every
-interpolation between them is contact there: the tangent space of the zero section is a
-coisotropic subspace of `ker (dz - λ)` along which the two exterior derivatives agree. -/
+/-- At a point $`(0_q, 0)` of an open set {lean}`W` of $`J^1\Lambda`, let {lean}`Ψ` satisfy the
+first-order conditions at {lean}`q`. Then $`(\Psi|_W)^* \alpha` and $`(dz - \lambda)|_W` agree at
+$`(0_q, 0)`, and every interpolation between them is contact there: the tangent space of the zero
+section is a coisotropic subspace of $`\ker (dz - \lambda)` along which the two exterior derivatives
+agree. -/
 private theorem isContactFormAt_jet {ι : Λ → M} {Ψ : CotangentBundle I Λ × ℝ → M} {q : Λ}
     (hval : Ψ (jetZero I q) = ι q) (hfo : IsJetFirstOrder ι α Ψ q)
     {W : TopologicalSpace.Opens (CotangentBundle I Λ × ℝ)}
@@ -451,10 +464,11 @@ private theorem isContactFormAt_jet {ι : Λ → M} {Ψ : CotangentBundle I Λ �
 /-! ### The strict Moser correction -/
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [T2Space M] [SecondCountableTopology M] in
-/-- On an open set `W` of `J¹Λ`, a one-form `α₁` agreeing with `dz - λ` along the zero section,
-such that every interpolation between them is contact there, is pulled back to `dz - λ` by a
-partial diffeomorphism of `W` fixing the zero section. The slice `z = 0` contains the zero
-section, and `dz` vanishes on it and equals `dz - λ` along the zero section. -/
+/-- On an open set {lean}`W` of $`J^1\Lambda`, a one-form {lean}`α₁` agreeing with $`dz - \lambda`
+along the zero section, such that every interpolation between them is contact there, is pulled back
+to $`dz - \lambda` by a partial diffeomorphism of {lean}`W` fixing the zero section. The slice
+$`z = 0` contains the zero section, and $`dz` vanishes on it and equals $`dz - \lambda` along the
+zero section. -/
 private theorem exists_partialDiffeomorph_opens_zeroSection [T2Space Λ] [SigmaCompactSpace Λ]
     (W : TopologicalSpace.Opens (CotangentBundle I Λ × ℝ))
     {α₁ : SmoothForm ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) W ℝ 1}
@@ -525,13 +539,15 @@ private theorem exists_partialDiffeomorph_opens_zeroSection [T2Space Λ] [SigmaC
 
 /-! ### The neighbourhood theorem -/
 
-/-- **The strict Legendrian neighbourhood theorem.** Let `α` be a contact form on a manifold `M`
-and `ι : Λ → M` a smooth embedding of a nonempty manifold which is Legendrian for `ker α`. Then
-there is a partial diffeomorphism `φ` from the one-jet space `J¹Λ = T^* Λ × ℝ` to `M`, whose source
-contains the zero section, with `φ(0_q, 0) = ι q` for every `q` and `φ^* α = dz - λ` on its
-source, where `λ` is the Liouville form of `T^* Λ`. Its source and target are open
-neighbourhoods of the zero section and of `ι(Λ)`. Neither compactness of `Λ` nor closedness of
-`ι(Λ)` is needed. -/
+/-- *The strict Legendrian neighbourhood theorem.* Let {lean}`α` be a contact form on a manifold
+{lean}`M` and $`\iota : \Lambda \to M` a smooth embedding of a nonempty manifold which is Legendrian
+for $`\ker \alpha`. Then there is a partial diffeomorphism $`\varphi` from the one-jet space
+$`J^1\Lambda = T^* \Lambda \times \mathbb{R}` to {lean}`M`, whose source contains the zero section,
+with $`\varphi(0_q, 0) = \iota q` for every $`q` and $`\varphi^* \alpha = dz - \lambda` on its
+source, where $`\lambda` is the Liouville form of $`T^* \Lambda`. Its source and target are open
+neighbourhoods of the zero section and of $`\iota(\Lambda)`. Neither compactness of {lean}`Λ` nor
+closedness of $`\iota(\Lambda)` is needed.
+-/
 theorem exists_partialDiffeomorph_mpullback_eq_contactization [Nonempty Λ]
     (ι : SmoothEmbedding I J ∞ Λ M) (hι : IsLegendrianImmersion I α.kerDistribution ι) :
     ∃ φ : PartialDiffeomorph ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) J

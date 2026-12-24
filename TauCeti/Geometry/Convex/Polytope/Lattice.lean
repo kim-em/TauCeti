@@ -11,29 +11,35 @@ public import Mathlib.Analysis.Convex.Hull
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Pi.Interval
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice polytopes
 
-Let `L : Submodule ℤ E` be a subgroup of a module `E` over an ordered semiring `𝕜`. A lattice
-polytope is the convex hull of finitely many points of `L`; it is the convex hull of its lattice
-points. When `𝕜` is an Archimedean linearly ordered field, such as `ℚ` or `ℝ`, and
-`[L.IsLattice 𝕜]`, a lattice polytope contains finitely many lattice points.
+Let $`L` a $`\mathbb{Z}`-submodule of $`E` be a subgroup of a module $`E` over an ordered semiring
+$`\mathbb{k}`. A lattice polytope is the convex hull of finitely many points of $`L`; it is the
+convex hull of its lattice points. When $`\mathbb{k}` is an Archimedean linearly ordered field, such
+as $`\mathbb{Q}` or $`\mathbb{R}`, and there is an instance {name}`Submodule.IsLattice` for 𝕜 and
+$`L`, a lattice polytope contains finitely many lattice points.
 
 ## Main definitions
 
-* `Submodule.IsLatticePolytope 𝕜 L P`: the set `P` is the convex hull of a finite subset of `L`.
+* {forward}`Submodule.IsLatticePolytope` for 𝕜, $`L` and $`P`: the set $`P` is the convex hull of a
+  finite subset of $`L`.
 
 ## Main statements
 
-* `Set.Finite.finite_convexHull_inter`: for `[L.IsLattice 𝕜]`, the convex hull of a finite set
-  contains finitely many points of `L`, whether or not the finite set lies in `L`.
-* `Submodule.IsLatticePolytope.finite_inter`: for `[L.IsLattice 𝕜]`, a lattice polytope contains
-  finitely many lattice points.
-* `Submodule.IsLatticePolytope.image`: an affine map that sends `L` into a lattice `M` sends
-  lattice polytopes for `L` to lattice polytopes for `M`.
-* `Submodule.IsLatticePolytope.convexHull_inter_eq`: a lattice polytope is the convex hull of its
-  lattice points.
+* {forward}`Set.Finite.finite_convexHull_inter`: given {name}`Submodule.IsLattice` for 𝕜 and
+  $`L`, the convex hull of a finite set contains finitely many points of $`L`, whether or not the
+  finite set lies in $`L`.
+* {forward}`Submodule.IsLatticePolytope.finite_inter`: given {name}`Submodule.IsLattice` for 𝕜
+  and $`L`, a lattice polytope contains finitely many lattice points.
+* {forward}`Submodule.IsLatticePolytope.image`: an affine map that sends $`L` into a lattice $`M`
+  sends lattice polytopes for $`L` to lattice polytopes for $`M`.
+* {forward}`Submodule.IsLatticePolytope.convexHull_inter_eq`: a lattice polytope is the convex hull
+  of its lattice points.
 
 ## References
 
@@ -52,7 +58,7 @@ section Semiring
 variable [Semiring 𝕜] [PartialOrder 𝕜] [Module 𝕜 E]
 
 variable (𝕜) in
-/-- A lattice polytope is the convex hull of a finite set of points of `L`. The empty set is a
+/-- A lattice polytope is the convex hull of a finite set of points of {lean}`L`. The empty set is a
 lattice polytope. -/
 def IsLatticePolytope (L : Submodule ℤ E) (P : Set E) : Prop :=
   ∃ S : Finset E, (S : Set E) ⊆ L ∧ convexHull 𝕜 (S : Set E) = P
@@ -78,8 +84,8 @@ end IsLatticePolytope
 
 end Semiring
 
-/-- An affine map that sends `L` into `M` sends lattice polytopes for `L` to lattice polytopes for
-`M`. -/
+/-- An affine map that sends {lean}`L` into {lean}`M` sends lattice polytopes for {lean}`L` to
+lattice polytopes for {lean}`M`. -/
 theorem IsLatticePolytope.image {F : Type*} [Ring 𝕜] [PartialOrder 𝕜] [Module 𝕜 E]
     [AddCommGroup F] [Module 𝕜 F] {M : Submodule ℤ F} (hP : L.IsLatticePolytope 𝕜 P)
     (f : E →ᵃ[𝕜] F) (hf : Set.MapsTo f L M) : M.IsLatticePolytope 𝕜 (f '' P) := by
@@ -93,14 +99,14 @@ end Submodule
 
 namespace Set.Finite
 
-/-- The convex hull of a finite set of points of `L` is a lattice polytope. -/
+/-- The convex hull of a finite set of points of {lean}`L` is a lattice polytope. -/
 theorem isLatticePolytope_convexHull (𝕜 : Type*) [Semiring 𝕜] [PartialOrder 𝕜] [Module 𝕜 E]
     (hS : S.Finite) (hSL : S ⊆ L) :
     L.IsLatticePolytope 𝕜 (convexHull 𝕜 S) :=
   ⟨hS.toFinset, by simpa using hSL, by simp⟩
 
-/-- For a lattice `L` over an Archimedean field, the convex hull of a finite set contains finitely
-many points of `L`. The finite set need not consist of lattice points. -/
+/-- For a lattice {lean}`L` over an Archimedean field, the convex hull of a finite set contains
+finitely many points of {lean}`L`. The finite set need not consist of lattice points. -/
 theorem finite_convexHull_inter (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [Archimedean 𝕜] [Module 𝕜 E] (hS : S.Finite) (L : Submodule ℤ E) [L.IsLattice 𝕜] :
     (convexHull 𝕜 S ∩ L).Finite := by
@@ -133,8 +139,8 @@ theorem finite_convexHull_inter (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [
 
 end Set.Finite
 
-/-- For a lattice `L` over an Archimedean field, a lattice polytope contains finitely many lattice
-points. -/
+/-- For a lattice {lean}`L` over an Archimedean field, a lattice polytope contains finitely many
+lattice points. -/
 theorem Submodule.IsLatticePolytope.finite_inter [Field 𝕜] [LinearOrder 𝕜]
     [IsStrictOrderedRing 𝕜] [Archimedean 𝕜] [Module 𝕜 E] [L.IsLattice 𝕜]
     (hP : L.IsLatticePolytope 𝕜 P) : (P ∩ L).Finite := by

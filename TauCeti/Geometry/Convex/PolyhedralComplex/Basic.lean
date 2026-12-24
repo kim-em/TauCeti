@@ -9,38 +9,48 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import TauCeti.Analysis.Convex.Exposed
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Basic
 import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite rational-normal polyhedral complexes
 
-A `TauCeti.FinitePolyhedralComplex` in a finite-dimensional real normed space with an integral
-lattice is a finite set of nonempty closed rational-normal polyhedra (its cells) which is closed
-under taking nonempty faces and in which any two cells meet in a common face. Cells may be
+A {forward}`TauCeti.FinitePolyhedralComplex` in a finite-dimensional real normed space with an
+integral lattice is a finite set of nonempty closed rational-normal polyhedra (its cells) which is
+closed under taking nonempty faces and in which any two cells meet in a common face. Cells may be
 unbounded and may have nonzero lineality, and no full-dimensionality condition is imposed.
 
-A face of a cell `P` is a nonempty exposed subset (`TauCeti.IsPolyhedralFace`): the set where a
-continuous linear functional attains its maximum on `P`. For a cell this is the same as
-`P ∩ {ℓ = c}` for a functional `ℓ` bounded above by `c` on `P`.
+A face of a cell $`P` is a nonempty exposed subset ({forward}`TauCeti.IsPolyhedralFace`): the set
+where a continuous linear functional attains its maximum on $`P`. For a cell this is the same as
+$`P \cap \{\ell = c\}` for a functional $`\mathcal{l}` bounded above by $`c` on $`P`.
 
-The support of a complex is the union of its cells. Distinct cells have disjoint intrinsic
-interiors (`TauCeti.FinitePolyhedralComplex.disjoint_intrinsicInterior`), and a cell containing a
+The support of a complex is the union of its cells. Distinct cells have disjoint intrinsic interiors
+({forward}`TauCeti.FinitePolyhedralComplex.disjoint_intrinsicInterior`), and a cell containing a
 point of the intrinsic interior of another cell contains it entirely. The cells of codimension one
-and two are its walls and joints. A complex `C` is a weak
-refinement of `D` when each cell of `C` lies in a cell of `D`, and a subdivision when moreover the
-supports agree. Both relations are reflexive, transitive and antisymmetric. A subcomplex is a
-complex whose cells are among the cells of another. A conical complex
-(`TauCeti.FinitePolyhedralComplex.IsConical`) has cone carriers as cells, and each subcomplex
-of a conical complex is conical. The predicate is adapted from
-`Mei/Geometry/Convex/PolyhedralComplex/Basic.lean` at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` of the repository cited below. The simplest example is
-`TauCeti.FinitePolyhedralComplex.univ`, whose only cell is the whole space.
+and two are its walls and joints. A complex $`C` is a weak refinement of $`D` when each cell of $`C`
+lies in a cell of $`D`, and a subdivision when moreover the supports agree. Both relations are
+reflexive, transitive and antisymmetric. A subcomplex is a complex whose cells are among the cells
+of another. A conical complex ({forward}`TauCeti.FinitePolyhedralComplex.IsConical`) has cone
+carriers as cells, and each subcomplex of a conical complex is conical. The predicate is adapted
+from
+[Mei/Geometry/Convex/PolyhedralComplex/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/main/Mei/Geometry/Convex/PolyhedralComplex/Basic.lean)
+at commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] of the repository cited below. The
+simplest example is {forward}`TauCeti.FinitePolyhedralComplex.univ`, whose only cell is the whole
+space.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Basic.lean` and `Subcomplex.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
-The local cell-containment lemma is adapted from the same `Basic.lean` source at
-commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f`. Original copyright (c) 2026 Mei contributors;
-original author: Codex.
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/main/Mei/Geometry/Convex/PolyhedralComplex/Basic.lean)
+and
+[Subcomplex.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/PolyhedralComplex/Subcomplex.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). The local cell-containment
+lemma is adapted from the same {module}`TauCeti.Geometry.Convex.PolyhedralComplex.Basic` source at
+commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. Original copyright (c) 2026 Mei
+contributors; original author: Codex.
+
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -50,12 +60,12 @@ namespace TauCeti
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V}
 
-/-- `F` is a (nonempty) face of the polyhedron `P`: a nonempty subset of `P` on which some
-continuous linear functional attains its maximum over `P`. -/
+/-- {lean}`F` is a (nonempty) face of the polyhedron {lean}`P`: a nonempty subset of {lean}`P` on
+which some continuous linear functional attains its maximum over {lean}`P`. -/
 structure IsPolyhedralFace (P F : Set V) : Prop where
   /-- Faces are nonempty. -/
   nonempty : F.Nonempty
-  /-- A face is the set of maximizers on `P` of a continuous linear functional. -/
+  /-- A face is the set of maximizers on {lean}`P` of a continuous linear functional. -/
   isExposed : IsExposed ℝ P F
 
 variable (h : TauCeti.Toric.IsIntegralLattice i)
@@ -154,14 +164,16 @@ theorem isPolyhedralFace_of_subset (C : FinitePolyhedralComplex h) {P Q : Set V}
   have hne : (Q ∩ P).Nonempty := by rw [heq]; exact C.nonempty P hP
   exact ⟨C.nonempty P hP, heq ▸ C.inter_face Q hQ P hP hne⟩
 
-/-- A complex `C` weakly refines `D` when every cell of `C` lies in a cell of `D`. -/
+/-- A complex {lean}`C` weakly refines {lean}`D` when every cell of {lean}`C` lies in a cell of
+{lean}`D`. -/
 def IsWeakRefinement (C D : FinitePolyhedralComplex h) : Prop :=
   ∀ P ∈ C.cells, ∃ Q ∈ D.cells, P ⊆ Q
 
 theorem isWeakRefinement_iff {C D : FinitePolyhedralComplex h} :
     C.IsWeakRefinement D ↔ ∀ P ∈ C.cells, ∃ Q ∈ D.cells, P ⊆ Q := Iff.rfl
 
-/-- A complex `C` subdivides `D` when it weakly refines `D` and has the same support. -/
+/-- A complex {lean}`C` subdivides {lean}`D` when it weakly refines {lean}`D` and has the same
+support. -/
 def IsSubdivision (C D : FinitePolyhedralComplex h) : Prop :=
   C.IsWeakRefinement D ∧ C.support = D.support
 
@@ -216,8 +228,8 @@ theorem IsSubdivision.antisymm {C D : FinitePolyhedralComplex h}
     (hCD : C.IsSubdivision D) (hDC : D.IsSubdivision C) : C = D :=
   hCD.1.antisymm hDC.1
 
-/-- In a subdivision `C` of `D`, every point of a cell of `D` lies in a cell of `C` contained in
-that cell. -/
+/-- In a subdivision {lean}`C` of {lean}`D`, every point of a cell of {lean}`D` lies in a cell of
+{lean}`C` contained in that cell. -/
 theorem IsSubdivision.exists_mem_cells_subset {C D : FinitePolyhedralComplex h}
     (hCD : C.IsSubdivision D) {P : Set V} (hP : P ∈ D.cells) {x : V} (hx : x ∈ P) :
     ∃ Q ∈ C.cells, Q ⊆ P ∧ x ∈ Q := by
@@ -237,7 +249,7 @@ def IsConical (C : FinitePolyhedralComplex h) : Prop :=
 theorem isConical_iff {C : FinitePolyhedralComplex h} :
     C.IsConical ↔ ∀ P ∈ C.cells, ∃ σ : PointedCone ℝ V, (σ : Set V) = P := Iff.rfl
 
-/-- `C` is a subcomplex of `D` when every cell of `C` is a cell of `D`. -/
+/-- {lean}`C` is a subcomplex of {lean}`D` when every cell of {lean}`C` is a cell of {lean}`D`. -/
 def IsSubcomplex (C D : FinitePolyhedralComplex h) : Prop := C.cells ⊆ D.cells
 
 theorem isSubcomplex_iff {C D : FinitePolyhedralComplex h} :
@@ -304,9 +316,9 @@ theorem isConical_univ : (univ h).IsConical := by
 theorem support_univ : (univ h).support = Set.univ := by
   simp [support, univ]
 
-/-- The cells of ambient codimension exactly `k`: those for which the dimension of the affine
-direction plus `k` equals `finrank V`. In particular, there are no such cells when `k` exceeds the
-ambient dimension. -/
+/-- The cells of ambient codimension exactly {lean}`k`: those for which the dimension of the affine
+direction plus {lean}`k` equals $`\operatorname{finrank}(V)`. In particular, there are no such cells
+when {lean}`k` exceeds the ambient dimension. -/
 noncomputable def cellsOfCodimension (C : FinitePolyhedralComplex h) (k : ℕ) : Finset (Set V) :=
   open scoped Classical in
   C.cells.filter fun P => Module.finrank ℝ (affineSpan ℝ P).direction + k = Module.finrank ℝ V

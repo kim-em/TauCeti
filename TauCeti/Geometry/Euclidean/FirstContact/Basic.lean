@@ -6,40 +6,48 @@ Authors: Giada Franz, The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Euclidean.FirstContact.Translate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-contact lemma for translated graphs
 
-Let `e` be a unit vector of a proper real inner product space `F`, `P` the orthogonal
-projection onto `e^⊥`, `Ω` a closed subset of `e^⊥` and `g : e^⊥ → ℝ` continuous on `Ω`. The barrier
-`S_t = {k + (g(k) + t) e : k ∈ Ω}` is the graph of `g` translated by `t e`, and its boundary
-`∂S_t` is the part over the frontier of `Ω`. A point `y` lies on `S_t` exactly when `P y ∈ Ω` and
-its height `⟪e, y⟫ - g(P y)` above the graph of `g` is `t`.
+Let $`e` be a unit vector of a proper real inner product space $`F`, $`P` the orthogonal projection
+onto $`e^\perp`, $`\Omega` a closed subset of $`e^\perp` and $`g : e^\perp \to \mathbb{R}`
+continuous on $`\Omega`. The barrier $`S_t = \{k + (g(k) + t) e : k \in \Omega\}` is the graph of
+$`g` translated by $`t e`, and its boundary $`\partial S_t` is the part over the frontier of
+$`\Omega`. A point $`y` lies on $`S_t` exactly when $`P y \in \Omega` and its height
+$`\langle e, y\rangle - g(P y)` above the graph of $`g` is $`t`.
 
-Let `f : Σ → F` be a proper map with `S_T ∩ f(Σ) = ∅` and `S_0 ∩ f(Σ) ≠ ∅`, such that no `∂S_t`
-with `t ∈ [0, T]` meets `f(Σ)` and `⋃_{t ∈ [0, T]} S_t ∩ f(Σ)` is bounded. Then there is
-a largest contact time `t₀ ∈ [0, T)`. At every contact point at time `t₀`, the projection
-lies in the interior of `Ω` and `f` stays below `S_{t₀}` nearby. For tangency, closed image
-suffices in place of properness. If `Σ` is a manifold with corners and the translated graphs
-avoid `f(∂Σ)`, every contact occurs in its interior. If `f` and `g` are differentiable at the
-possible contacts and their projections, the height has a local maximum there, so `df` takes
-values in the tangent space `{k + dg(k) e}` of `S_{t₀}`. For a boundaryless manifold, avoidance
-of `f(∂Σ)` is automatic.
+Let $`f : \Sigma \to F` be a proper map with $`S_T \cap f(\Sigma) = \emptyset` and
+$`S_0 \cap f(\Sigma) \ne \emptyset`, such that no $`\partial S_t` with $`t \in [0, T]` meets
+$`f(\Sigma)` and $`\bigcup_{t \in [0, T]} S_t \cap f(\Sigma)` is bounded. Then there is a largest
+contact time $`t_0 \in [0, T)`. At every contact point at time $`t_0`, the projection lies in the
+interior of $`\Omega` and $`f` stays below $`S_{t_0}` nearby. For tangency, closed image suffices in
+place of properness. If $`\Sigma` is a manifold with corners and the translated graphs avoid
+$`f(\partial\Sigma)`, every contact occurs in its interior. If $`f` and $`g` are differentiable at
+the possible contacts and their projections, the height has a local maximum there, so $`df` takes
+values in the tangent space $`\{k + dg(k) e\}` of $`S_{t_0}`. For a boundaryless manifold, avoidance
+of $`f(\partial\Sigma)` is automatic.
 
 ## Main declarations
 
-* `TauCeti.translatedGraph`: the barrier `S_t`.
-* `TauCeti.mem_translatedGraph_iff`: `y ∈ S_t ↔ P y ∈ Ω ∧ ⟪e, y⟫ - g(P y) = t`.
-* `TauCeti.exists_firstContact`: the largest contact time, and `f` lies on one side of `S_{t₀}`
-  near each of its contact points.
-* `IsClosed.exists_firstContact_tangent_of_disjoint_boundary`: with closed image and avoidance
-  of the source-boundary image, every contact is interior and `f` is tangent to `S_{t₀}` there.
-* `IsClosed.exists_firstContact_tangent`: the boundaryless specialization.
+* {name}`TauCeti.translatedGraph`: the barrier $`S_t`.
+* {name}`TauCeti.mem_translatedGraph_iff`:
+  $`y \in S_t \iff P y \in \Omega \land \langle e, y\rangle - g(P y) = t`.
+* {forward}`TauCeti.exists_firstContact`: the largest contact time, and $`f` lies on one side of
+  $`S_{t_0}` near each of its contact points.
+* {forward}`IsClosed.exists_firstContact_tangent_of_disjoint_boundary`: with closed image and
+  avoidance of the source-boundary image, every contact is interior and $`f` is tangent to
+  $`S_{t_0}` there.
+* {forward}`IsClosed.exists_firstContact_tangent`: the boundaryless specialization.
 
 ## References
 
-* Adapted from Giada Franz’s [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9).
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 20.1.
+* Adapted from Giada Franz’s
+  [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9).
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 20.1.
 -/
 
 public noncomputable section
@@ -53,11 +61,12 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {e : F}
   [ProperSpace F] {M : Type*} [TopologicalSpace M] {f : M → F}
   {Ω : Set (ℝ ∙ e)ᗮ} {g : (ℝ ∙ e)ᗮ → ℝ} {T : ℝ}
 
-/-- **The first-contact lemma.** Let `f` be a proper map and `S_t` the graph of `g` over the closed
-set `Ω` translated by `t e`. If `S_T` misses `f`, `S_0` meets it, no boundary `∂S_t` with
-`t ∈ [0, T]` meets it and the contact set `⋃_{t ∈ [0, T]} S_t ∩ f(Σ)` is bounded, then there is
-a largest contact time `t₀ ∈ [0, T)`. At every point `x` with `f(x) ∈ S_{t₀}`, the projection of
-`f(x)` lies in the interior of `Ω` and, near `x`, `f` lies below `S_{t₀}`. -/
+/-- *The first-contact lemma.* Let {lean}`f` be a proper map and $`S_t` the graph of {lean}`g` over
+the closed set {lean}`Ω` translated by $`t e`. If $`S_T` misses {lean}`f`, $`S_0` meets it, no
+boundary $`\partial S_t` with $`t \in [0, T]` meets it and the contact set
+$`\bigcup_{t \in [0, T]} S_t \cap f(\Sigma)` is bounded, then there is a largest contact time
+$`t_0 \in [0, T)`. At every point $`x` with $`f(x) \in S_{t_0}`, the projection of $`f(x)` lies in
+the interior of {lean}`Ω` and, near $`x`, {lean}`f` lies below $`S_{t_0}`. -/
 theorem exists_firstContact (hf : IsProperMap f) (he : ‖e‖ = 1) (hΩ : IsClosed Ω)
     (hg : ContinuousOn g Ω) (hT₀ : 0 ≤ T) (hT : Disjoint (translatedGraph e Ω g T) (range f))
     (h0 : (translatedGraph e Ω g 0 ∩ range f).Nonempty)
@@ -105,12 +114,12 @@ section Tangency
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M]
 
-/-- **First contact away from the source boundary.** Under the barrier and contact hypotheses
-of `TauCeti.exists_firstContact`, closed image suffices in place of properness of `f`. Suppose
-also that the translated graphs avoid `f(∂Σ)`, and that `f` and `g` are differentiable at every
-possible contact in `t ∈ [0, T]` and its projection, respectively. At the largest contact time
-every contact occurs at an interior point, the image lies locally below the translated graph,
-and the differential takes values in its tangent space. -/
+/-- *First contact away from the source boundary.* Under the barrier and contact hypotheses of
+{name}`TauCeti.exists_firstContact`, closed image suffices in place of properness of {lean}`f`.
+Suppose also that the translated graphs avoid $`f(\partial\Sigma)`, and that {lean}`f` and {lean}`g`
+are differentiable at every possible contact in $`t \in [0, T]` and its projection, respectively. At
+the largest contact time every contact occurs at an interior point, the image lies locally below the
+translated graph, and the differential takes values in its tangent space. -/
 theorem _root_.IsClosed.exists_firstContact_tangent_of_disjoint_boundary
     (hf : IsClosed (range f)) (he : ‖e‖ = 1)
     (hΩ : IsClosed Ω) (hg : ContinuousOn g Ω) (hT₀ : 0 ≤ T)
@@ -151,11 +160,12 @@ theorem _root_.IsClosed.exists_firstContact_tangent_of_disjoint_boundary
   exact ⟨hxI, hint, hev', fun v ↦ inner_mvfderiv_eq_fderiv_of_isLocalExtr
     hxI (Or.inr hlocal) hfx (hgd t₀ ht₀' x hx) v⟩
 
-/-- **The first-contact lemma with tangency.** Under the barrier and contact hypotheses of
-`TauCeti.exists_firstContact`, closed image suffices in place of properness of `f`. If moreover
-`Σ` is a manifold without boundary and `f` and `g` are differentiable at every possible contact
-in `t ∈ [0, T]` and its projection, respectively, then at every contact point `x` at the largest
-contact time `t₀`, `f` lies below `S_{t₀}` near `x` and `df_x` takes values in its tangent space. -/
+/-- *The first-contact lemma with tangency.* Under the barrier and contact hypotheses of
+{name}`TauCeti.exists_firstContact`, closed image suffices in place of properness of {lean}`f`. If
+moreover $`\Sigma` is a manifold without boundary and {lean}`f` and {lean}`g` are differentiable at
+every possible contact in $`t \in [0, T]` and its projection, respectively, then at every contact
+point $`x` at the largest contact time $`t_0`, {lean}`f` lies below $`S_{t_0}` near $`x` and $`df_x`
+takes values in its tangent space. -/
 theorem _root_.IsClosed.exists_firstContact_tangent [BoundarylessManifold I M]
     (hf : IsClosed (range f)) (he : ‖e‖ = 1) (hΩ : IsClosed Ω)
     (hg : ContinuousOn g Ω) (hT₀ : 0 ≤ T) (hT : Disjoint (translatedGraph e Ω g T) (range f))

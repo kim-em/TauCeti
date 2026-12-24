@@ -13,36 +13,47 @@ public import TauCeti.Geometry.Manifold.IsManifold.Prod
 
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diffeology of a smooth manifold
 
-`manifoldDiffeology E M` equips a finite-dimensional boundaryless real manifold with the
-native diffeology whose plots are its smooth Cartesian parametrizations. Its D-topology is
-the original manifold topology. Smoothness between these diffeologies is precisely ordinary
-manifold smoothness, so this construction does not depend on a choice of smooth atlas.
+{forward}`TauCeti.manifoldDiffeology` (on $`E` and $`M`) equips a finite-dimensional boundaryless
+real manifold with the native diffeology whose plots are its smooth Cartesian parametrizations. Its
+D-topology is the original manifold topology. Smoothness between these diffeologies is precisely
+ordinary manifold smoothness, so this construction does not depend on a choice of smooth atlas.
 
-As for Mathlib's `NormedSpace.toDiffeology`, the construction is not a global instance:
-`IsContMDiffCompatible` records agreement with a diffeology already installed on a manifold.
-This avoids conflicting diffeologies on normed spaces and products. In particular, the normed
-space construction agrees with the manifold construction, open submanifolds
-(`TopologicalSpace.Opens`) inherit compatible subspace diffeologies
-(`instIsContMDiffCompatibleOpens`, `manifoldDiffeology_opens`), and finite products carry
-compatible product diffeologies (`isContMDiffCompatible_chartedSpaceProd`,
-`manifoldDiffeology_prod`, `dSmooth_iff_contMDiff_prod_dom`).
+As for Mathlib's {name}`NormedSpace.toDiffeology`, the construction is not a global instance:
+{forward (full := TauCeti.IsContMDiffCompatible)}`IsContMDiffCompatible` records agreement with a
+diffeology already installed on a manifold. This avoids conflicting diffeologies on normed spaces
+and products. In particular, the normed space construction agrees with the manifold construction,
+open submanifolds ({name}`TopologicalSpace.Opens`) inherit compatible subspace diffeologies
+({forward (full := TauCeti.instIsContMDiffCompatibleOpens)}`instIsContMDiffCompatibleOpens`,
+{forward (full := TauCeti.manifoldDiffeology_opens)}`manifoldDiffeology_opens`), and finite products
+carry compatible product diffeologies
+({forward (full := TauCeti.isContMDiffCompatible_chartedSpaceProd)}`isContMDiffCompatible_chartedSpaceProd`,
+{forward (full := TauCeti.manifoldDiffeology_prod)}`manifoldDiffeology_prod`,
+{forward (full := TauCeti.dSmooth_iff_contMDiff_prod_dom)}`dSmooth_iff_contMDiff_prod_dom`).
 
-The plot conversion lemmas support dot notation: `hp.isPlot` turns
-a smooth Cartesian parametrization into a plot, and `hp.contMDiff` turns a plot into a smooth
-manifold map. The equivalence is also available as `isPlot_iff_contMDiff`, and on open subsets of
-Cartesian spaces as `isPlotOn_iff_contMDiffOn`.
-Likewise, `hf.dSmooth` and `hf.contMDiff` convert between manifold and diffeological
-smoothness, with the equivalence available as `dSmooth_iff_contMDiff`, and on open subsets as
-`dSmooth_domRestrict_iff_contMDiffOn`. An injective smooth local diffeomorphism is an induction
-(`IsLocalDiffeomorph.isInduction_of_injective`), so it identifies its source diffeologically with
-its open image.
+The plot conversion lemmas support dot notation: {forward}`ContMDiff.isPlot` (applied to a
+hypothesis $`hp`) turns a smooth Cartesian parametrization into a plot, and
+{forward}`Diffeology.IsPlot.contMDiff` (applied to a hypothesis $`hp`) turns a plot into a smooth
+manifold map. The equivalence is also available as
+{forward (full := TauCeti.isPlot_iff_contMDiff)}`isPlot_iff_contMDiff`, and on open subsets of
+Cartesian spaces as {forward (full := TauCeti.isPlotOn_iff_contMDiffOn)}`isPlotOn_iff_contMDiffOn`.
+Likewise, {forward}`ContMDiff.dSmooth` (applied to a hypothesis $`hf`) and
+{forward}`Diffeology.DSmooth.contMDiff` (applied to a hypothesis $`hf`) convert between manifold and
+diffeological smoothness, with the equivalence available as
+{forward (full := TauCeti.dSmooth_iff_contMDiff)}`dSmooth_iff_contMDiff`, and on open subsets as
+{forward (full := TauCeti.dSmooth_domRestrict_iff_contMDiffOn)}`dSmooth_domRestrict_iff_contMDiffOn`.
+An injective smooth local diffeomorphism is an induction
+({forward}`IsLocalDiffeomorph.isInduction_of_injective`), so it identifies its source
+diffeologically with its open image.
 
 The plot axioms and compatibility interface follow Mathlib's
-`DiffeologicalSpace.ofCorePlotsOn` and `Diffeology.IsContDiffCompatible`.
+{name}`DiffeologicalSpace.ofCorePlotsOn` and {name}`Diffeology.IsContDiffCompatible`.
 -/
 
 public noncomputable section
@@ -205,8 +216,8 @@ protected theorem _root_.IsLocalDiffeomorph.isInduction_of_injective
       (hf.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).continuous_iff.mpr hp.continuous
     exact (hf.comp_contMDiff_iff hp').mp hp
 
-/-- A Cartesian parametrization into a product of compatible charted spaces is a plot of the
-product diffeology if and only if it is smooth for the product model `𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
+/-- A Cartesian parametrization into a product of compatible charted spaces is a plot of the product
+diffeology if and only if it is smooth for the product model {lean}`𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
 theorem isPlot_iff_contMDiff_prod_rng
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
@@ -215,8 +226,9 @@ theorem isPlot_iff_contMDiff_prod_rng
     IsPlot p ↔ ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞ p := by
   rw [Diffeology.isPlot_prod_iff, isPlot_iff_contMDiff, isPlot_iff_contMDiff, contMDiff_prod_iff]
 
-/-- The product diffeology on `M × N` is compatible with `TauCeti.chartedSpaceProd E F M N`,
-without requiring finite-dimensionality or atlas smoothness. -/
+/-- The product diffeology on $`M \times N` is compatible with
+{lean}`TauCeti.chartedSpaceProd E F M N`, without requiring finite-dimensionality or atlas
+smoothness. -/
 theorem isContMDiffCompatible_chartedSpaceProd
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
@@ -226,8 +238,8 @@ theorem isContMDiffCompatible_chartedSpaceProd
   refine ⟨fun {n p} ↦ ?_⟩
   rw [isPlot_iff_contMDiff_prod_rng, modelWithCornersSelf_prod]
 
-/-- A manifold map from a product `M × N` of compatible charted spaces to a compatible charted
-space `P` that is smooth for `𝓘(ℝ, E).prod 𝓘(ℝ, F)` is diffeologically smooth. -/
+/-- A manifold map from a product $`M \times N` of compatible charted spaces to a compatible charted
+space {lean}`P` that is smooth for {lean}`𝓘(ℝ, E).prod 𝓘(ℝ, F)` is diffeologically smooth. -/
 @[fun_prop]
 protected theorem _root_.ContMDiff.dSmooth_prod_dom
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -334,7 +346,8 @@ theorem dSmooth_domRestrict_iff_contMDiffOn {u : Set M} (hu : IsOpen u) {f : M �
     (hU.contMDiff ⟨x, hx⟩)).contMDiffWithinAt
 
 /-- A map from a finite-dimensional smooth manifold into a product of compatible charted spaces is
-diffeologically smooth if and only if it is smooth for the product model `𝓘(ℝ, F).prod 𝓘(ℝ, G)`. -/
+diffeologically smooth if and only if it is smooth for the product model
+{lean}`𝓘(ℝ, F).prod 𝓘(ℝ, G)`. -/
 theorem dSmooth_iff_contMDiff_prod_rng
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
@@ -350,8 +363,8 @@ section ProdDom
 
 variable [FiniteDimensional ℝ F] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- On a product `M × N` of compatible manifolds, the manifold diffeology (for
-`TauCeti.chartedSpaceProd E F M N`) equals the product diffeology. -/
+/-- On a product $`M \times N` of compatible manifolds, the manifold diffeology (for
+{lean}`TauCeti.chartedSpaceProd E F M N`) equals the product diffeology. -/
 theorem manifoldDiffeology_prod :
     @manifoldDiffeology (E × F) _ _ _ (M × N) _ (chartedSpaceProd E F M N)
         isManifold_chartedSpaceProd = Diffeology.instDiffeologicalSpaceProd := by
@@ -360,9 +373,9 @@ theorem manifoldDiffeology_prod :
   have h : IsContMDiffCompatible (E × F) (M × N) := isContMDiffCompatible_chartedSpaceProd
   exact (isContMDiffCompatible_iff_eq_manifoldDiffeology.mp h).symm
 
-/-- A map from a product `M × N` of finite-dimensional smooth manifolds into a compatible charted
-space `P` is diffeologically smooth if and only if it is smooth as a manifold map for
-`𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
+/-- A map from a product $`M \times N` of finite-dimensional smooth manifolds into a compatible
+charted space {lean}`P` is diffeologically smooth if and only if it is smooth as a manifold map for
+{lean}`𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
 theorem dSmooth_iff_contMDiff_prod_dom
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
@@ -374,8 +387,8 @@ theorem dSmooth_iff_contMDiff_prod_dom
   have : IsContMDiffCompatible (E × F) (M × N) := isContMDiffCompatible_chartedSpaceProd
   rw [dSmooth_iff_contMDiff (E := E × F) (F := G), modelWithCornersSelf_prod]
 
-/-- A diffeologically smooth map out of a product `M × N` of finite-dimensional smooth manifolds
-into a compatible charted space is smooth for `𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
+/-- A diffeologically smooth map out of a product $`M \times N` of finite-dimensional smooth
+manifolds into a compatible charted space is smooth for {lean}`𝓘(ℝ, E).prod 𝓘(ℝ, F)`. -/
 protected theorem _root_.Diffeology.DSmooth.contMDiff_prod_dom
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {P : Type*} [TopologicalSpace P] [ChartedSpace G P]

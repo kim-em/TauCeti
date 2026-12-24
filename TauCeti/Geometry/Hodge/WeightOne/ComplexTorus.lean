@@ -11,40 +11,49 @@ public import TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Basic
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 public import TauCeti.Geometry.Symplectic.Transport
 import TauCeti.Algebra.Module.ZLattice.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge datum of a complex torus
 
-Let `E` be a finite-dimensional complex vector space and `Λ ⊆ E` a full lattice, so that `E / Λ`
-is a complex torus. Since `Λ` spans `E` over `ℝ`, the realification `ℝ ⊗[ℤ] Λ` of `Λ` is
-identified with `E` (`TauCeti.ZLattice.baseChangeEquiv`), and multiplication by `i` on `E`
-becomes an almost complex structure `J` on `ℝ ⊗[ℤ] Λ`
-(`TauCeti.ComplexTorus.almostComplexStructure`). This is the datum `(Λ, J)` to which Riemann
-forms (`TauCeti.AlmostComplexStructure.IsRiemannForm`) and the weight-one Hodge structure
-`TauCeti.AlmostComplexStructure.latticeHodgeStructure` apply for the complex torus `E / Λ`.
+Let $`E` be a finite-dimensional complex vector space and $`\Lambda \subseteq E` a full lattice, so
+that $`E / \Lambda` is a complex torus. Since $`\Lambda` spans $`E` over $`\mathbb{R}`, the
+realification $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda` of $`\Lambda` is identified with $`E`
+({name}`TauCeti.ZLattice.baseChangeEquiv`), and multiplication by $`i` on $`E` becomes an almost
+complex structure $`J` on $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda`
+({forward}`TauCeti.ComplexTorus.almostComplexStructure`). This is the datum $`(\Lambda, J)` to which
+Riemann forms ({name}`TauCeti.AlmostComplexStructure.IsRiemannForm`) and the weight-one Hodge
+structure {name}`TauCeti.AlmostComplexStructure.latticeHodgeStructure` apply for the complex torus
+$`E / \Lambda`.
 
 ## Main declarations
 
-* `TauCeti.ComplexTorus.almostComplexStructure`: multiplication by `i`, transported to
-  `ℝ ⊗[ℤ] Λ`.
-* `TauCeti.ComplexTorus.realForm`: the real extension of an integral form on `Λ`, as a real
-  bilinear form on `E`.
+* {forward}`TauCeti.ComplexTorus.almostComplexStructure`: multiplication by $`i`, transported to
+  $`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda`.
+* {forward}`TauCeti.ComplexTorus.realForm`: the real extension of an integral form on $`\Lambda`, as
+  a real bilinear form on $`E`.
 
 ## Main results
 
-* `TauCeti.ComplexTorus.isRiemannForm_iff`: an integral form on `Λ` is a Riemann form for the
-  complex torus exactly when it is alternating and its real extension `E_ℝ` on `E` satisfies
-  `E_ℝ(i v, i w) = E_ℝ(v, w)` and `E_ℝ(i v, v) > 0` for `v ≠ 0`.
-* `TauCeti.ComplexTorus.hodgeNumber_latticeHodgeStructure`: the Hodge numbers of the associated
-  weight-one Hodge structure are `h^{1,0} = h^{0,1} = dim_ℂ E`.
-* `TauCeti.ComplexTorus.isComplexLinearMap_baseChange`: a complex-linear map `f : E → E'` with
-  `f(Λ) ⊆ Λ'` is complex linear for the two structures `J` on the realifications.
-* `TauCeti.ComplexTorus.hodgeHom`: such a map is a morphism of the weight-one Hodge structures of
-  the two tori, with identity and composition laws `hodgeHom_id`, `hodgeHom_comp`.
+* {forward}`TauCeti.ComplexTorus.isRiemannForm_iff`: an integral form on $`\Lambda` is a Riemann
+  form for the complex torus exactly when it is alternating and its real extension $`E_{\mathbb{R}}`
+  on $`E` satisfies $`E_{\mathbb{R}}(i v, i w) = E_{\mathbb{R}}(v, w)` and
+  $`E_{\mathbb{R}}(i v, v) > 0` for $`v \ne 0`.
+* {forward}`TauCeti.ComplexTorus.hodgeNumber_latticeHodgeStructure`: the Hodge numbers of the
+  associated weight-one Hodge structure are $`h^{1,0} = h^{0,1} = \dim_{\mathbb{C}} E`.
+* {forward}`TauCeti.ComplexTorus.isComplexLinearMap_baseChange`: a complex-linear map
+  $`f : E \to E'` with $`f(\Lambda) \subseteq \Lambda'` is complex linear for the two structures
+  $`J` on the realifications.
+* {forward}`TauCeti.ComplexTorus.hodgeHom`: such a map is a morphism of the weight-one Hodge
+  structures of the two tori, with identity and composition laws
+  {forward (full := TauCeti.ComplexTorus.hodgeHom_id)}`hodgeHom_id`,
+  {forward (full := TauCeti.ComplexTorus.hodgeHom_comp)}`hodgeHom_comp`.
 
 ## References
 
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, §§1.1, 4.1, for complex tori, their
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, §§1.1, 4.1, for complex tori, their
   lattices and Riemann forms.
 -/
 
@@ -57,20 +66,20 @@ namespace TauCeti.ComplexTorus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (Λ : Submodule ℤ E) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
 
-/-- The **complex structure of a complex torus** `E / Λ` on the realification of its lattice:
-multiplication by `i` on `E`, transported along `ZLattice.baseChangeEquiv ℝ Λ`. -/
+/-- The *complex structure of a complex torus* $`E / \Lambda` on the realification of its lattice:
+multiplication by $`i` on {lean}`E`, transported along {lean}`ZLattice.baseChangeEquiv ℝ Λ`. -/
 noncomputable def almostComplexStructure : AlmostComplexStructure (Hodge.Realification Λ) :=
   (AlmostComplexStructure.ofComplexModule E).transport (ZLattice.baseChangeEquiv ℝ Λ).symm
 
-/-- Under `ZLattice.baseChangeEquiv ℝ Λ`, the complex structure of the torus is multiplication
-by `i`. -/
+/-- Under {lean}`ZLattice.baseChangeEquiv ℝ Λ`, the complex structure of the torus is multiplication
+by $`i`. -/
 @[simp]
 theorem baseChangeEquiv_almostComplexStructure (x : Hodge.Realification Λ) :
     ZLattice.baseChangeEquiv ℝ Λ (almostComplexStructure Λ x) =
       Complex.I • ZLattice.baseChangeEquiv ℝ Λ x := by
   simp [almostComplexStructure, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- Multiplication by `i` on `E` corresponds to the complex structure of the torus on the
+/-- Multiplication by $`i` on {lean}`E` corresponds to the complex structure of the torus on the
 realification. -/
 theorem baseChangeEquiv_symm_smul_I (v : E) :
     (ZLattice.baseChangeEquiv ℝ Λ).symm (Complex.I • v) =
@@ -78,12 +87,13 @@ theorem baseChangeEquiv_symm_smul_I (v : E) :
   rw [LinearEquiv.symm_apply_eq, baseChangeEquiv_almostComplexStructure,
     LinearEquiv.apply_symm_apply]
 
-/-- The real extension `E_ℝ` of an integral bilinear form on `Λ`, as a real bilinear form on
-`E = ℝ ⊗[ℤ] Λ`. -/
+/-- The real extension $`E_{\mathbb{R}}` of an integral bilinear form on {lean}`Λ`, as a real
+bilinear form on $`E = \mathbb{R} \otimes_{\mathbb{Z}} \Lambda`. -/
 noncomputable def realForm (B : LinearMap.BilinForm ℤ Λ) : LinearMap.BilinForm ℝ E :=
   LinearMap.BilinForm.congr (ZLattice.baseChangeEquiv ℝ Λ) (B.baseChange ℝ)
 
-/-- The real extension evaluates the base-changed form on the preimages in `ℝ ⊗[ℤ] Λ`. -/
+/-- The real extension evaluates the base-changed form on the preimages in
+$`\mathbb{R} \otimes_{\mathbb{Z}} \Lambda`. -/
 theorem realForm_apply (B : LinearMap.BilinForm ℤ Λ) (v w : E) :
     realForm Λ B v w =
       B.baseChange ℝ ((ZLattice.baseChangeEquiv ℝ Λ).symm v)
@@ -96,9 +106,10 @@ theorem realForm_coe (B : LinearMap.BilinForm ℤ Λ) (x y : Λ) :
     realForm Λ B x y = B x y := by
   simp [realForm_apply, LinearMap.BilinForm.baseChange_tmul]
 
-/-- **Riemann forms of a complex torus**: an integral form `B` on `Λ` is a Riemann form for the
-complex torus `E / Λ` exactly when it is alternating and its real extension `E_ℝ` on `E` is
-invariant under multiplication by `i` and satisfies `E_ℝ(i v, v) > 0` for `v ≠ 0`. -/
+/-- *Riemann forms of a complex torus*: an integral form {lean}`B` on {lean}`Λ` is a Riemann form
+for the complex torus $`E / \Lambda` exactly when it is alternating and its real extension
+$`E_{\mathbb{R}}` on {lean}`E` is invariant under multiplication by $`i` and satisfies
+$`E_{\mathbb{R}}(i v, v) > 0` for $`v \ne 0`. -/
 theorem isRiemannForm_iff (B : LinearMap.BilinForm ℤ Λ) :
     (almostComplexStructure Λ).IsRiemannForm B ↔
       B.IsAlt ∧ (∀ v w : E, realForm Λ B (Complex.I • v) (Complex.I • w) = realForm Λ B v w) ∧
@@ -114,9 +125,9 @@ theorem isRiemannForm_iff (B : LinearMap.BilinForm ℤ Λ) :
     · simpa only [LinearEquiv.symm_apply_apply] using
         hpos (ZLattice.baseChangeEquiv ℝ Λ x) ((LinearEquiv.map_ne_zero_iff _).mpr hx)
 
-/-- **The Hodge numbers of a complex torus**: the weight-one Hodge structure on `Λ` associated
-with the complex structure of `E / Λ` has `h^{1,0} = h^{0,1} = dim_ℂ E`, and all other Hodge
-numbers vanish. -/
+/-- *The Hodge numbers of a complex torus*: the weight-one Hodge structure on {lean}`Λ` associated
+with the complex structure of $`E / \Lambda` has $`h^{1,0} = h^{0,1} = \dim_{\mathbb{C}} E`, and all
+other Hodge numbers vanish. -/
 theorem hodgeNumber_latticeHodgeStructure {Λℂ : Type*} [AddCommGroup Λℂ] [Module ℂ Λℂ]
     {ιℂ : Λ →ₗ[ℤ] Λℂ} (hℂ : IsBaseChange ℂ ιℂ) (p : ℤ) :
     ((almostComplexStructure Λ).latticeHodgeStructure hℂ).hodgeNumber p =
@@ -129,9 +140,9 @@ theorem hodgeNumber_latticeHodgeStructure {Λℂ : Type*} [AddCommGroup Λℂ] [
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimensional ℂ E']
   (Λ' : Submodule ℤ E') [DiscreteTopology Λ'] [IsZLattice ℝ Λ']
 
-/-- **Complex-linear maps of tori give complex-linear maps of realifications**: if a complex-linear
-map `f : E → E'` carries `Λ` into `Λ'`, the real extension of its restriction `Λ → Λ'` is complex
-linear for the complex structures of the two tori. -/
+/-- *Complex-linear maps of tori give complex-linear maps of realifications*: if a complex-linear
+map $`f : E \to E'` carries {lean}`Λ` into {lean}`Λ'`, the real extension of its restriction
+$`\Lambda \to \Lambda'` is complex linear for the complex structures of the two tori. -/
 theorem isComplexLinearMap_baseChange (f : E →ₗ[ℂ] E')
     (hf : ∀ x ∈ Λ, f.restrictScalars ℤ x ∈ Λ') :
     IsComplexLinearMap (almostComplexStructure Λ) (almostComplexStructure Λ')
@@ -149,9 +160,9 @@ theorem isComplexLinearMap_baseChange (f : E →ₗ[ℂ] E')
 variable {Λℂ Λℂ' : Type*} [AddCommGroup Λℂ] [Module ℂ Λℂ] [AddCommGroup Λℂ'] [Module ℂ Λℂ']
   {ιℂ : Λ →ₗ[ℤ] Λℂ} {ιℂ' : Λ' →ₗ[ℤ] Λℂ'}
 
-/-- **The Hodge morphism of a map of complex tori**: a complex-linear map `f : E → E'` with
-`f(Λ) ⊆ Λ'` restricts to an integral map `Λ → Λ'`, which is a morphism of the weight-one Hodge
-structures of the tori `E / Λ` and `E' / Λ'`. -/
+/-- *The Hodge morphism of a map of complex tori*: a complex-linear map $`f : E \to E'` with
+$`f(\Lambda) \subseteq \Lambda'` restricts to an integral map $`\Lambda \to \Lambda'`, which is a
+morphism of the weight-one Hodge structures of the tori $`E / \Lambda` and $`E' / \Lambda'`. -/
 noncomputable def hodgeHom (hℂ : IsBaseChange ℂ ιℂ) (hℂ' : IsBaseChange ℂ ιℂ') (f : E →ₗ[ℂ] E')
     (hf : ∀ x ∈ Λ, f.restrictScalars ℤ x ∈ Λ') :
     Hodge.HodgeStructure.Hom ((almostComplexStructure Λ).latticeHodgeStructure hℂ)
@@ -173,7 +184,7 @@ theorem coe_hodgeHom_toIntLinearMap_apply (hℂ : IsBaseChange ℂ ιℂ) (hℂ'
     ((hodgeHom Λ Λ' hℂ hℂ' f hf).toIntLinearMap x : E') = f x := by
   simp
 
-/-- The identity of `E` gives the identity Hodge morphism. -/
+/-- The identity of {lean}`E` gives the identity Hodge morphism. -/
 @[simp]
 theorem hodgeHom_id (hℂ : IsBaseChange ℂ ιℂ) :
     hodgeHom Λ Λ hℂ hℂ LinearMap.id (fun _ hx ↦ by simpa) = Hodge.HodgeStructure.Hom.id _ :=

@@ -9,48 +9,53 @@ public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.MvPolynomial.InnerProductSpace
 public import TauCeti.Analysis.MvPolynomial.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spherical designs and the Delsarte–Goethals–Seidel bounds
 
-Let `E` be a real inner product space of dimension `n`. A finite nonempty set `Y` on the sphere
-of radius `r` is a spherical `t`-design (`TauCeti.IsSphericalDesign t Y r`) when every polynomial
-function of degree at most `t` (`TauCeti.polynomialsOfDegreeLE E t`) has the same average over
-`Y` as over the sphere.
+Let $`E` be a real inner product space of dimension $`n`. A finite nonempty set $`Y` on the sphere
+of radius $`r` is a spherical $`t`-design ({forward}`TauCeti.IsSphericalDesign` $`t` $`Y` $`r`) when
+every polynomial function of degree at most $`t` ({forward}`TauCeti.polynomialsOfDegreeLE` $`E`
+$`t`) has the same average over $`Y` as over the sphere.
 
-When `n ≥ 1` (that is, `E` is nonzero), the restrictions to the unit sphere of the polynomial
-functions of degree at most `t ≥ 1` form a space of dimension
-`C(n + t - 1, t) + C(n + t - 2, t - 1)`: on the sphere, a polynomial of degree at most `t` agrees
-with one whose homogeneous parts have degrees `t` and `t - 1` (multiply the others by powers of
-`‖x‖²`), and such a sum vanishing on the sphere has both parts vanishing there (compare the
-values at `x` and `-x`), hence zero. This dimension count gives two bounds:
+When $`n \ge 1` (that is, $`E` is nonzero), the restrictions to the unit sphere of the polynomial
+functions of degree at most $`t \ge 1` form a space of dimension
+$`C(n + t - 1, t) + C(n + t - 2, t - 1)`: on the sphere, a polynomial of degree at most $`t` agrees
+with one whose homogeneous parts have degrees $`t` and $`t - 1` (multiply the others by powers of
+$`\|x\|^2`), and such a sum vanishing on the sphere has both parts vanishing there (compare the
+values at $`x` and $`-x`), hence zero. This dimension count gives two bounds:
 
-* a spherical `2e`-design with `e ≥ 1` has at least `C(n + e - 1, e) + C(n + e - 2, e - 1)`
-  points: a polynomial function `f` of degree at most `e` vanishing on the design has `f²` of
-  degree at most `2e` with average `0` on the design, hence on the sphere, so `f = 0` on the
+* a spherical $`2e`-design with $`e \ge 1` has at least $`C(n + e - 1, e) + C(n + e - 2, e - 1)`
+  points: a polynomial function $`f` of degree at most $`e` vanishing on the design has $`f^2` of
+  degree at most $`2e` with average $`0` on the design, hence on the sphere, so $`f = 0` on the
   sphere, and restriction to the design is injective;
-* a set of unit vectors whose distinct members have at most `s` inner products has at most
-  `multichoose n s + multichoose n (s - 1)` points, with truncated subtraction; this is
-  `C(n + s - 1, s) + C(n + s - 2, s - 1)` for `s ≥ 1` and `2` for `s = 0`. For each `y` the
-  function `x ↦ ∏ (⟪y, x⟫ - a)`, over the inner products `a ≠ 1`, has degree at most `s`, is
-  nonzero at `y` and vanishes at the other points, so these functions are linearly independent on
-  the sphere.
+* a set of unit vectors whose distinct members have at most $`s` inner products has at most
+  $`\operatorname{multichoose}(n, s) + \operatorname{multichoose}(n, s - 1)` points, with truncated
+  subtraction; this is $`C(n + s - 1, s) + C(n + s - 2, s - 1)` for $`s \ge 1` and $`2` for
+  $`s = 0`. For each $`y` the function $`x \mapsto \prod (\langle y, x\rangle - a)`, over the inner
+  products $`a \ne 1`, has degree at most $`s`, is nonzero at $`y` and vanishes at the other points,
+  so these functions are linearly independent on the sphere.
 
 ## Main definitions
 
-* `TauCeti.IsSphericalDesign t Y r`: `Y` is a spherical `t`-design on the sphere of radius `r`.
+* {forward}`TauCeti.IsSphericalDesign` $`t` $`Y` $`r`: $`Y` is a spherical $`t`-design on the sphere
+  of radius $`r`.
 
 ## Main results
 
-* `TauCeti.IsSphericalDesign.mono`: a spherical `t`-design is a spherical `s`-design for `s ≤ t`.
-* `TauCeti.multichoose_add_multichoose_le_card`: the Delsarte–Goethals–Seidel lower bound for
-  spherical `2e`-designs.
-* `TauCeti.card_le_multichoose_add_multichoose`: the absolute bound for few-distance sets on the
-  unit sphere.
+* {forward}`TauCeti.IsSphericalDesign.mono`: a spherical $`t`-design is a spherical $`s`-design for
+  $`s \le t`.
+* {forward}`TauCeti.multichoose_add_multichoose_le_card`: the Delsarte–Goethals–Seidel lower bound
+  for spherical $`2e`-designs.
+* {forward}`TauCeti.card_le_multichoose_add_multichoose`: the absolute bound for few-distance sets
+  on the unit sphere.
 
 ## References
 
-* P. Delsarte, J. M. Goethals and J. J. Seidel, *Spherical codes and designs*, Geom. Dedicata 6
+* P. Delsarte, J. M. Goethals and J. J. Seidel, _Spherical codes and designs_, Geom. Dedicata 6
   (1977), 363–388, §4 (absolute bound) and §5 (lower bound for designs).
 * P. Boyvalenkov, P. Dragnev, D. Hardin, E. Saff and M. Stoyanova, *Universal upper and lower
   bounds on energy of spherical designs*, arXiv:1509.07837, §2.2, (6), p. 4.
@@ -71,10 +76,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The absolute bound for few-distance sets.** A set of unit vectors in a real inner
-product space of dimension `n` whose distinct members have at most `s` inner products has at most
-`multichoose n s + multichoose n (s - 1)` points, with truncated subtraction. For `s ≥ 1` this is
-`C(n + s - 1, s) + C(n + s - 2, s - 1)`; for `s = 0` it is the bound `2`. -/
+/-- *The absolute bound for few-distance sets.* A set of unit vectors in a real inner product space
+of dimension $`n` whose distinct members have at most {lean}`s` inner products has at most
+$`\operatorname{multichoose}(n, s) + \operatorname{multichoose}(n, s - 1)` points, with truncated
+subtraction. For $`s \ge 1` this is $`C(n + s - 1, s) + C(n + s - 2, s - 1)`; for $`s = 0` it is the
+bound $`2`. -/
 theorem card_le_multichoose_add_multichoose {s : ℕ} {Y : Finset E} (hY : ∀ y ∈ Y, ‖y‖ = 1)
     {A : Finset ℝ} (hA : #A ≤ s) (hYA : ∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → ⟪x, y⟫_ℝ ∈ A) :
     #Y ≤ (finrank ℝ E).multichoose s + (finrank ℝ E).multichoose (s - 1) := by
@@ -123,9 +129,10 @@ open MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- A finite nonempty set on the sphere of radius `r` is a spherical `t`-design when every
-polynomial function of degree `≤ t` has the same average over the set and over the sphere, the
-latter for the normalized `toSphere` measure transported to radius `r`. -/
+/-- A finite nonempty set on the sphere of radius {lean}`r` is a spherical {lean}`t`-design when
+every polynomial function of degree $`\le t` has the same average over the set and over the sphere,
+the latter for the normalized {name (full := MeasureTheory.Measure.toSphere)}`toSphere` measure
+transported to radius {lean}`r`. -/
 def IsSphericalDesign (t : ℕ) (X : Finset E) (r : ℝ) : Prop :=
   X.Nonempty ∧ (∀ x ∈ X, ‖x‖ = r) ∧
     ∀ f ∈ polynomialsOfDegreeLE E t,
@@ -133,8 +140,9 @@ def IsSphericalDesign (t : ℕ) (X : Finset E) (r : ℝ) : Prop :=
         (∫ y, f (r • Subtype.val y) ∂((volume : Measure E).toSphere)) /
           ((volume : Measure E).toSphere).real Set.univ
 
-/-- Unfolding `IsSphericalDesign`: nonempty, on the sphere of radius `r`, and with equal averages
-over the set and over the sphere for every polynomial function of degree at most `t`. -/
+/-- Unfolding {name}`IsSphericalDesign`: nonempty, on the sphere of radius {lean}`r`, and with equal
+averages over the set and over the sphere for every polynomial function of degree at most {lean}`t`.
+-/
 theorem isSphericalDesign_iff {t : ℕ} {X : Finset E} {r : ℝ} :
     IsSphericalDesign t X r ↔ X.Nonempty ∧ (∀ x ∈ X, ‖x‖ = r) ∧
       ∀ f ∈ polynomialsOfDegreeLE E t,
@@ -143,15 +151,15 @@ theorem isSphericalDesign_iff {t : ℕ} {X : Finset E} {r : ℝ} :
             ((volume : Measure E).toSphere).real Set.univ :=
   Iff.rfl
 
-/-- A spherical `t`-design is a spherical `s`-design for every `s ≤ t`. -/
+/-- A spherical {lean}`t`-design is a spherical {lean}`s`-design for every $`s \le t`. -/
 theorem IsSphericalDesign.mono {s t : ℕ} {X : Finset E} {r : ℝ} (h : s ≤ t)
     (hX : IsSphericalDesign t X r) : IsSphericalDesign s X r := by
   obtain ⟨hne, hnorm, havg⟩ := hX
   exact ⟨hne, hnorm, fun f hf ↦ havg f (polynomialsOfDegreeLE_mono h hf)⟩
 
-/-- **The Delsarte–Goethals–Seidel lower bound.** For `e ≥ 1`, a spherical `2e`-design on the
-unit sphere of a real inner product space of dimension `n` has at least
-`C(n + e - 1, e) + C(n + e - 2, e - 1)` points. -/
+/-- *The Delsarte–Goethals–Seidel lower bound.* For $`e \ge 1`, a spherical $`2e`-design on the
+unit sphere of a real inner product space of dimension $`n` has at least
+$`C(n + e - 1, e) + C(n + e - 2, e - 1)` points. -/
 theorem multichoose_add_multichoose_le_card {e : ℕ} (he : 1 ≤ e) {Y : Finset E}
     (hY : IsSphericalDesign (2 * e) Y 1) :
     (finrank ℝ E).multichoose e + (finrank ℝ E).multichoose (e - 1) ≤ #Y := by

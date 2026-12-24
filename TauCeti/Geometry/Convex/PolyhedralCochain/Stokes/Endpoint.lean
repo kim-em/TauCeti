@@ -15,6 +15,8 @@ import TauCeti.Analysis.Convex.Polyhedron.Face
 import TauCeti.Analysis.Convex.Polyhedron.Facet
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Endpoint Stokes for polyhedral cochains
 
@@ -25,10 +27,14 @@ The formula extends by linearity to finite presentations of cochains, allowing
 unbounded cells, lineality and arbitrary module coefficients.
 
 Adapted from the endpoint Stokes formula in
-`Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean` and `Stokes/Path.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original author: Codex. Original copyright: Mei contributors.
+[Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean][Endpoint] and [Stokes/Path.lean][Path]
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0). Original author: Codex.
+Original copyright: Mei contributors.
+
+[Endpoint]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Endpoint.lean
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Path.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -9,38 +9,50 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Adjoin.Basic
 public import TauCeti.RingTheory.IntegralOrder.LeftOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational Hodge endomorphisms of an elliptic curve
 
-For `τ ∈ ℂ` with `Im τ ≠ 0`, the rational homology of the elliptic curve `E_τ = ℂ / (ℤ + ℤτ)` is
-the `ℚ`-span `L_τ = ℚ + ℚτ ⊆ ℂ`, and its rational Hodge endomorphisms are the multiplications by
-complex numbers `α` preserving `L_τ`. They form a `ℚ`-subalgebra of `ℂ`,
-`TauCeti.ellipticHodgeEndomorphisms τ`.
+For $`\tau \in \mathbb{C}` with $`\operatorname{Im} \tau \ne 0`, the rational homology of the
+elliptic curve $`E_{\tau} = \mathbb{C} / (\mathbb{Z} + \mathbb{Z}\tau)` is the $`\mathbb{Q}`-span
+$`L_{\tau} = \mathbb{Q} + \mathbb{Q}\tau \subseteq \mathbb{C}`, and its rational Hodge endomorphisms
+are the multiplications by complex numbers $`\alpha` preserving $`L_{\tau}`. They form a
+$`\mathbb{Q}`-subalgebra of $`\mathbb{C}`, {forward_lean}`TauCeti.ellipticHodgeEndomorphisms τ`.
 
-Multiplication by `α` preserves `L_τ` exactly when `α = a + cτ` and `ατ = b + dτ` for rational
-`a, b, c, d` (`TauCeti.mem_ellipticHodgeEndomorphisms_iff`); then `cτ² + (a - d)τ - b = 0`. So the
-algebra is `ℚ` unless `τ` satisfies a rational quadratic equation
-(`TauCeti.ellipticHodgeEndomorphisms_eq_bot`), and when it does, that is when `τ` is imaginary
-quadratic, the algebra contains `τ` (`TauCeti.mem_ellipticHodgeEndomorphisms_self_iff`) and is
-`ℚ(τ)` (`TauCeti.ellipticHodgeEndomorphisms_eq_adjoin`).
+Multiplication by $`\alpha` preserves $`L_{\tau}` exactly when $`\alpha = a + c\tau` and
+$`\alpha\tau = b + d\tau` for rational $`a, b, c, d`
+({forward}`TauCeti.mem_ellipticHodgeEndomorphisms_iff`); then $`c\tau^2 + (a - d)\tau - b = 0`. So
+the algebra is $`\mathbb{Q}` unless $`\tau` satisfies a rational quadratic equation
+({forward}`TauCeti.ellipticHodgeEndomorphisms_eq_bot`), and when it does, that is when $`\tau` is
+imaginary quadratic, the algebra contains $`\tau`
+({forward}`TauCeti.mem_ellipticHodgeEndomorphisms_self_iff`) and is $`\mathbb{Q}(\tau)`
+({forward}`TauCeti.ellipticHodgeEndomorphisms_eq_adjoin`).
 
-The declarations take any `τ : ℂ` and describe the left order of `ℚ + ℚτ`; it is the algebra of
-rational Hodge endomorphisms of `E_τ` when `Im τ ≠ 0`.
+The declarations take any $`\tau : \mathbb{C}` and describe the left order of
+$`\mathbb{Q} + \mathbb{Q}\tau`; it is the algebra of rational Hodge endomorphisms of $`E_{\tau}`
+when $`\operatorname{Im} \tau \ne 0`.
 
 ## Main declarations
 
-* `TauCeti.ellipticHodgeEndomorphisms τ`: the `ℚ`-algebra of `α ∈ ℂ` with `α L_τ ⊆ L_τ`, the left
-  order of `L_τ`.
-* `TauCeti.mem_ellipticHodgeEndomorphisms_iff`: `α = a + cτ` and `ατ = b + dτ`.
-* `TauCeti.quadratic_relation_of_eq_add_mul_of_mul_eq_add_mul`: `cτ² + (a - d)τ - b = 0`.
-* `TauCeti.ellipticHodgeEndomorphisms_eq_bot`: without a rational quadratic relation the algebra is
-  `ℚ`.
-* `TauCeti.mem_ellipticHodgeEndomorphisms_self_iff`: `τ` lies in the algebra exactly when
-  `τ² ∈ L_τ`.
-* `TauCeti.ellipticHodgeEndomorphisms_eq_adjoin`: when `τ² ∈ L_τ` the algebra is `ℚ(τ)`.
-* `TauCeti.mem_ellipticHodgeEndomorphisms_of_map_eq_toMatrix_mulLeft`: if multiplication by `α`
-  has a rational matrix in the `ℝ`-basis `(1, τ)` of `ℂ`, then `α` lies in the algebra.
+* {forward_lean}`TauCeti.ellipticHodgeEndomorphisms τ`: the $`\mathbb{Q}`-algebra of
+  $`\alpha \in \mathbb{C}` with $`\alpha L_{\tau} \subseteq L_{\tau}`, the left order of
+  $`L_{\tau}`.
+* {forward}`TauCeti.mem_ellipticHodgeEndomorphisms_iff`: $`\alpha = a + c\tau` and
+  $`\alpha\tau = b + d\tau`.
+* {forward}`TauCeti.quadratic_relation_of_eq_add_mul_of_mul_eq_add_mul`:
+  $`c\tau^2 + (a - d)\tau - b = 0`.
+* {forward}`TauCeti.ellipticHodgeEndomorphisms_eq_bot`: without a rational quadratic relation the
+  algebra is $`\mathbb{Q}`.
+* {forward}`TauCeti.mem_ellipticHodgeEndomorphisms_self_iff`: $`\tau` lies in the algebra exactly
+  when $`\tau^2 \in L_{\tau}`.
+* {forward}`TauCeti.ellipticHodgeEndomorphisms_eq_adjoin`: when $`\tau^2 \in L_{\tau}` the algebra
+  is $`\mathbb{Q}(\tau)`.
+* {forward}`TauCeti.mem_ellipticHodgeEndomorphisms_of_map_eq_toMatrix_mulLeft`: if multiplication by
+  $`\alpha` has a rational matrix in the $`\mathbb{R}`-basis $`(1, \tau)` of $`\mathbb{C}`, then
+  $`\alpha` lies in the algebra.
 -/
 
 public section
@@ -51,7 +63,8 @@ namespace TauCeti
 
 open Complex
 
-/-- The rational span `L_τ = ℚ + ℚτ` of `1` and `τ` in `ℂ`. -/
+/-- The rational span $`L_{\tau} = \mathbb{Q} + \mathbb{Q}\tau` of $`1` and {lean}`τ` in
+$`\mathbb{C}`. -/
 abbrev ellipticRationalSpan (τ : ℂ) : Submodule ℚ ℂ :=
   Submodule.span ℚ {1, τ}
 
@@ -64,15 +77,16 @@ theorem mem_ellipticRationalSpan_iff {τ x : ℂ} :
   · rintro ⟨a, b, rfl⟩
     exact ⟨a, b, by simp [Rat.smul_def]⟩
 
-/-- **The rational Hodge endomorphisms of `E_τ`**: the `ℚ`-subalgebra of the `α ∈ ℂ` whose
-multiplication preserves `L_τ = ℚ + ℚτ`, that is the left order `Submodule.leftOrder` of `L_τ`.
-It is defined for every `τ : ℂ`; when `Im τ ≠ 0` it is the algebra of rational Hodge endomorphisms
-of the elliptic curve `E_τ = ℂ / (ℤ + ℤτ)`. -/
+/-- *The rational Hodge endomorphisms of $`E_{\tau}`*: the $`\mathbb{Q}`-subalgebra of the
+$`\alpha \in \mathbb{C}` whose multiplication preserves $`L_{\tau} = \mathbb{Q} + \mathbb{Q}\tau`,
+that is the left order {name}`Submodule.leftOrder` of $`L_{\tau}`. It is defined for every
+$`\tau : \mathbb{C}`; when $`\operatorname{Im} \tau \ne 0` it is the algebra of rational Hodge
+endomorphisms of the elliptic curve $`E_{\tau} = \mathbb{C} / (\mathbb{Z} + \mathbb{Z}\tau)`. -/
 abbrev ellipticHodgeEndomorphisms (τ : ℂ) : Subalgebra ℚ ℂ :=
   (ellipticRationalSpan τ).leftOrder
 
-/-- **Multiplication by `α` preserves `ℚ + ℚτ` exactly when `α = a + cτ` and `ατ = b + dτ`** for
-rational `a, b, c, d`. -/
+/-- *Multiplication by {lean}`α` preserves $`\mathbb{Q} + \mathbb{Q}\tau` exactly when
+$`\alpha = a + c\tau` and $`\alpha\tau = b + d\tau`* for rational $`a, b, c, d`. -/
 theorem mem_ellipticHodgeEndomorphisms_iff {τ α : ℂ} :
     α ∈ ellipticHodgeEndomorphisms τ ↔
       ∃ a b c d : ℚ, α = a + c * τ ∧ α * τ = b + d * τ := by
@@ -91,17 +105,17 @@ theorem mem_ellipticHodgeEndomorphisms_iff {τ α : ℂ} :
     push_cast
     linear_combination (p : ℂ) * hα + (q : ℂ) * hατ
 
-/-- If `α = a + cτ` and `ατ = b + dτ` for rational `a, b, c, d`, then `τ` satisfies the rational
-quadratic relation `cτ² + (a - d)τ - b = 0`. -/
+/-- If $`\alpha = a + c\tau` and $`\alpha\tau = b + d\tau` for rational $`a, b, c, d`, then
+{lean}`τ` satisfies the rational quadratic relation $`c\tau^2 + (a - d)\tau - b = 0`. -/
 theorem quadratic_relation_of_eq_add_mul_of_mul_eq_add_mul {τ α : ℂ} {a b c d : ℚ}
     (hα : α = a + c * τ) (hατ : α * τ = b + d * τ) :
     (c : ℂ) * τ ^ 2 + (a - d) * τ - b = 0 := by
   rw [hα] at hατ
   linear_combination hατ
 
-/-- **Without a rational quadratic relation, the left order of `ℚ + ℚτ` is `ℚ`.** If `τ`
-satisfies no equation `cτ² + eτ + f = 0` with rational `c ≠ 0`, every `α` preserving `ℚ + ℚτ` is
-rational. -/
+/-- *Without a rational quadratic relation, the left order of $`\mathbb{Q} + \mathbb{Q}\tau` is
+$`\mathbb{Q}`.* If {lean}`τ` satisfies no equation $`c\tau^2 + e\tau + f = 0` with rational
+$`c \ne 0`, every $`\alpha` preserving $`\mathbb{Q} + \mathbb{Q}\tau` is rational. -/
 theorem ellipticHodgeEndomorphisms_eq_bot {τ : ℂ}
     (hq : ∀ c e f : ℚ, (c : ℂ) * τ ^ 2 + e * τ + f = 0 → c = 0) :
     ellipticHodgeEndomorphisms τ = ⊥ := by
@@ -112,8 +126,9 @@ theorem ellipticHodgeEndomorphisms_eq_bot {τ : ℂ}
     linear_combination quadratic_relation_of_eq_add_mul_of_mul_eq_add_mul hα hατ)
   simpa [hα, hc] using Subalgebra.algebraMap_mem (⊥ : Subalgebra ℚ ℂ) a
 
-/-- `τ` lies in the left order of `ℚ + ℚτ` exactly when `τ² ∈ ℚ + ℚτ`, that is when `τ` satisfies a
-monic rational quadratic equation. -/
+/-- {lean}`τ` lies in the left order of $`\mathbb{Q} + \mathbb{Q}\tau` exactly when
+$`\tau^2 \in \mathbb{Q} + \mathbb{Q}\tau`, that is when {lean}`τ` satisfies a monic rational
+quadratic equation. -/
 theorem mem_ellipticHodgeEndomorphisms_self_iff {τ : ℂ} :
     τ ∈ ellipticHodgeEndomorphisms τ ↔ ∃ b d : ℚ, τ ^ 2 = b + d * τ := by
   rw [mem_ellipticHodgeEndomorphisms_iff]
@@ -123,8 +138,8 @@ theorem mem_ellipticHodgeEndomorphisms_self_iff {τ : ℂ} :
   · rintro ⟨b, d, h⟩
     exact ⟨0, b, 1, d, by simp, by rw [← sq, h]⟩
 
-/-- **In the quadratic case the left order of `ℚ + ℚτ` is `ℚ(τ)`.** If `τ² = b + dτ` for
-rational `b, d`, the algebra is generated by `τ`. -/
+/-- *In the quadratic case the left order of $`\mathbb{Q} + \mathbb{Q}\tau` is $`\mathbb{Q}(\tau)`.*
+If $`\tau^2 = b + d\tau` for rational $`b, d`, the algebra is generated by {lean}`τ`. -/
 theorem ellipticHodgeEndomorphisms_eq_adjoin {τ : ℂ} {b d : ℚ} (h : τ ^ 2 = b + d * τ) :
     ellipticHodgeEndomorphisms τ = Algebra.adjoin ℚ {τ} := by
   refine le_antisymm (fun α hα ↦ ?_) (Algebra.adjoin_le ?_)
@@ -133,8 +148,9 @@ theorem ellipticHodgeEndomorphisms_eq_adjoin {τ : ℂ} {b d : ℚ} (h : τ ^ 2 
     exact add_mem (algebraMap_mem _ a) (mul_mem (algebraMap_mem _ c) hτ)
   · exact Set.singleton_subset_iff.mpr (mem_ellipticHodgeEndomorphisms_self_iff.mpr ⟨b, d, h⟩)
 
-/-- If multiplication by `α` has a rational matrix in the `ℝ`-basis `(1, τ)` of `ℂ`, it preserves
-`ℚ + ℚτ`: it is a rational Hodge endomorphism of `ℂ/(ℤ + ℤτ)`. -/
+/-- If multiplication by {lean}`α` has a rational matrix in the $`\mathbb{R}`-basis $`(1, \tau)` of
+$`\mathbb{C}`, it preserves $`\mathbb{Q} + \mathbb{Q}\tau`: it is a rational Hodge endomorphism of
+$`\mathbb{C}/(\mathbb{Z} + \mathbb{Z}\tau)`. -/
 theorem mem_ellipticHodgeEndomorphisms_of_map_eq_toMatrix_mulLeft
     (b : Module.Basis (Fin 2) ℝ ℂ) {τ α : ℂ} (hb0 : b 0 = 1) (hb1 : b 1 = τ)
     {A : Matrix (Fin 2) (Fin 2) ℚ}

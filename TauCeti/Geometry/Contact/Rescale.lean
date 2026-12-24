@@ -8,13 +8,16 @@ module
 public import TauCeti.Geometry.Contact.Jacobi
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 
+set_option doc.verso true
+
 /-!
 # Changes of contact form for Hamiltonian fields and Jacobi brackets
 
-If `β = u α` for a nowhere-zero function `u`, a section of the contact line represented by
-`f` in the trivialization `α` is represented by `u f` in the trivialization `β`. Its contact
-Hamiltonian vector field is unchanged, and its Jacobi bracket transforms by the same multiplier:
-`X_(u f)^(u α) = X_f^α` and `{u f, u g}_(u α) = u {f, g}_α`.
+If $`\beta = u \alpha` for a nowhere-zero function $`u`, a section of the contact line represented
+by $`f` in the trivialization $`\alpha` is represented by $`u f` in the trivialization $`\beta`. Its
+contact Hamiltonian vector field is unchanged, and its Jacobi bracket transforms by the same
+multiplier: $`X_{u f}^{u \alpha} = X_f^{\alpha}` and
+$`\{u f, u g\}_{u \alpha} = u \{f, g\}_{\alpha}`.
 
 These identities allow the local Hamiltonian fields and brackets to agree on overlaps of contact
 line trivializations, including coorientation-reversing overlaps. They use only first derivatives
@@ -23,7 +26,7 @@ form API.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3 (contact Hamiltonians).
 -/
 
@@ -42,8 +45,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α β : SmoothForm I M ℝ 1} {u f g : M → ℝ}
   {X : (x : M) → TangentSpace I x}
 
-/-- Changing a contact form by `u` changes the Hamiltonian of a fixed contact vector field
-by the same factor. No positivity of `u` is required. -/
+/-- Changing a contact form by {lean}`u` changes the Hamiltonian of a fixed contact vector field
+by the same factor. No positivity of {lean}`u` is required. -/
 theorem IsContactHamiltonianVectorField.of_eq_smul
     (hX : α.IsContactHamiltonianVectorField f X) (hα : α.IsContactForm)
     (hu : ContMDiff I 𝓘(ℝ) 1 u) (hu₀ : ∀ x, u x ≠ 0)
@@ -68,7 +71,7 @@ variable (hα : α.IsContactForm)
 include hα
 
 /-- The Hamiltonian field of a contact-line section is independent of its trivialization:
-simultaneously multiplying the form and the Hamiltonian by `u` leaves the field unchanged. -/
+simultaneously multiplying the form and the Hamiltonian by {lean}`u` leaves the field unchanged. -/
 theorem contactHamiltonianVectorField_of_eq_smul
     (hu : ContMDiff I 𝓘(ℝ) 1 u) (hu₀ : ∀ x, u x ≠ 0)
     (hβ : ∀ x, β.val x = u x • α.val x) (hf : MDifferentiable I 𝓘(ℝ) f) :
@@ -101,8 +104,10 @@ theorem mul_mvfderiv_reebVectorField_of_eq_smul
   simp only [add_apply, smul_apply, smul_eq_mul]
   linarith
 
-/-- **The contact Jacobi bracket respects changes of contact-line trivialization.** For
-`β = u α`, the bracket of `u f` and `u g` is `u {f,g}_α`, also for negative multipliers. -/
+/-- *The contact Jacobi bracket respects changes of contact-line trivialization.* For
+$`\beta = u \alpha`, the bracket of $`u f` and $`u g` is $`u \{f, g\}_{\alpha}`, also for negative
+multipliers.
+-/
 theorem jacobiBracket_of_eq_smul
     (hu : ContMDiff I 𝓘(ℝ) 1 u) (hu₀ : ∀ x, u x ≠ 0)
     (hβ : ∀ x, β.val x = u x • α.val x)

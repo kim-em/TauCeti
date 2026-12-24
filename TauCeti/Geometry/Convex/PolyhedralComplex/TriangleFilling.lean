@@ -8,21 +8,27 @@ module
 public import TauCeti.Analysis.Convex.TriangleFilling
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Skeleton
 
+set_option doc.verso true
+
 /-!
 # Triangular fillings transverse to a polyhedral complex
 
-For a countable family of fixed segments disjoint from the codimension-at-least-two skeleton,
-a common apex can be chosen in any nonempty open set. The filled triangles avoid the
+For a countable family of fixed segments disjoint from the codimension-at-least-two skeleton, a
+common apex can be chosen in any nonempty open set. The filled triangles avoid the
 codimension-at-least-three skeleton, and the plane of each triangle is complementary to every joint
 it meets. The sides from the apex to the fixed endpoints also avoid the codimension-at-least-two
-skeleton. Together with `exists_mem_intrinsicInterior_inter_eq_singleton_of_disjoint` in
-`PolyhedralComplex.Skeleton`, these properties imply that each joint intersection is a single point
-in the joint's relative interior.
+skeleton. Together with
+{name (full := TauCeti.FinitePolyhedralComplex.exists_mem_intrinsicInterior_inter_eq_singleton_of_disjoint)}`exists_mem_intrinsicInterior_inter_eq_singleton_of_disjoint`
+in {module}`TauCeti.Geometry.Convex.PolyhedralComplex.Skeleton`, these properties imply that each
+joint intersection is a single point in the joint's relative interior.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean][Basic] in
 [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -6,43 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hodge projectors defined over `ℚ`
+# Hodge projectors defined over $`\mathbb{Q}`
 
 A rational Hodge substructure of a polarizable pure Hodge structure is a direct summand of it as an
-*object*, not merely as a subspace: it is the image of an **idempotent rational endomorphism whose
-complexification is a morphism of pure Hodge structures**. That projector is the projection onto
-the rational subspace along its orthogonal complement for a polarizing form, and its
-complexification is the projection onto the complexified substructure along the complexified
-complement, because extension of scalars along `ℚ → ℂ` preserves idempotents, ranges and kernels.
+_object_, not merely as a subspace: it is the image of an *idempotent rational endomorphism whose
+complexification is a morphism of pure Hodge structures*. That projector is the projection onto the
+rational subspace along its orthogonal complement for a polarizing form, and its complexification is
+the projection onto the complexified substructure along the complexified complement, because
+extension of scalars along $`\mathbb{Q} \to \mathbb{C}` preserves idempotents, ranges and kernels.
 Being a morphism is then automatic: an idempotent endomorphism of the ambient complex space whose
 range and kernel are sub-Hodge structures commutes with the conjugation and preserves the Hodge
 filtration.
 
-Conversely, the image and the kernel of *any* rational linear map whose complexification is a
+Conversely, the image and the kernel of _any_ rational linear map whose complexification is a
 morphism of pure Hodge structures are rational Hodge substructures, with no polarization needed.
 So over a polarizable structure the rational Hodge substructures are exactly the images of the
 idempotent rational Hodge endomorphisms.
 
-This sharpens the splitting of `TauCeti.Hodge.exists_isCompl_of_isPolarizable`, which produces a
-complementary rational subspace, into a splitting by endomorphisms of the Hodge structure itself:
-the semisimplicity of polarizable rational Hodge structures in the form that speaks about
-morphisms rather than about subspaces.
+This sharpens the splitting of {name}`TauCeti.Hodge.exists_isCompl_of_isPolarizable`, which produces
+a complementary rational subspace, into a splitting by endomorphisms of the Hodge structure itself:
+the semisimplicity of polarizable rational Hodge structures in the form that speaks about morphisms
+rather than about subspaces.
 
-Following Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2, and Peters–Steenbrink,
-*Mixed Hodge Structures*, §2.
+Following Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2, and Peters–Steenbrink,
+_Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.RationalHodgeSubstructure.projection`: the projector onto a rational Hodge
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.projection`: the projector onto a rational Hodge
   substructure along its orthogonal complement for a chosen polarization, with
-  `…isMorphism_rationalMapToComplex_projection` exhibiting its complexification as a morphism of
-  pure Hodge structures.
-* `TauCeti.Hodge.exists_isIdempotentElem_isMorphism_range_eq_of_isPolarizable`: **every rational
-  Hodge substructure of a polarizable pure Hodge structure is the image of an idempotent rational
-  Hodge endomorphism**, and `TauCeti.Hodge.exists_isIdempotentElem_isMorphism_range_eq_iff` is the
-  characterization of the rational Hodge substructures it yields.
+  {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isMorphism_rationalMapToComplex_projection`
+  exhibiting its complexification as a morphism of pure Hodge structures.
+* {forward}`TauCeti.Hodge.exists_isIdempotentElem_isMorphism_range_eq_of_isPolarizable`: *every
+  rational Hodge substructure of a polarizable pure Hodge structure is the image of an idempotent
+  rational Hodge endomorphism*, and
+  {forward}`TauCeti.Hodge.exists_isIdempotentElem_isMorphism_range_eq_iff` is the characterization
+  of the rational Hodge substructures it yields.
 -/
 
 public section
@@ -67,7 +71,7 @@ namespace RationalHodgeSubstructure
 
 variable [Module.Finite ℚ Vℚ] (P : Polarization hℂ hs) (W : RationalHodgeSubstructure hℚ hs)
 
-/-- The **Hodge projector** onto a rational Hodge substructure for a chosen polarization: the
+/-- The *Hodge projector* onto a rational Hodge substructure for a chosen polarization: the
 projection onto its rational subspace along the orthogonal complement of that subspace. -/
 noncomputable def projection : Vℚ →ₗ[ℚ] Vℚ :=
   W.WQ.projection (orthogonal P W).WQ (isCompl_WQ_orthogonal_WQ P W)
@@ -130,7 +134,7 @@ theorem isMorphism_rationalMapToComplex_projection :
 
 end RationalHodgeSubstructure
 
-/-- **Semisimplicity of polarizable pure Hodge structures, in projector form.** Every rational
+/-- *Semisimplicity of polarizable pure Hodge structures, in projector form.* Every rational
 Hodge substructure of a polarizable pure Hodge structure is the image of an idempotent rational
 endomorphism whose complexification is a morphism of pure Hodge structures: the substructure is a
 direct summand as an object, split off by an endomorphism of the Hodge structure. -/
@@ -145,8 +149,8 @@ theorem exists_isIdempotentElem_isMorphism_range_eq_of_isPolarizable [Module.Fin
     RationalHodgeSubstructure.isMorphism_rationalMapToComplex_projection P W,
     RationalHodgeSubstructure.range_projection P W⟩
 
-/-- **The rational Hodge substructures of a polarizable pure Hodge structure are exactly the images
-of the idempotent rational Hodge endomorphisms.** The forward implication needs neither
+/-- *The rational Hodge substructures of a polarizable pure Hodge structure are exactly the images
+of the idempotent rational Hodge endomorphisms.* The forward implication needs neither
 idempotency nor a polarization: the image of any rational Hodge morphism is a rational Hodge
 substructure. -/
 theorem exists_isIdempotentElem_isMorphism_range_eq_iff [Module.Finite ℚ Vℚ]

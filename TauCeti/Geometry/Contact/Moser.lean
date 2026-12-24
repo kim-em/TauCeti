@@ -12,35 +12,38 @@ import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The horizontal contact-Moser equation
 
-For a contact form `α` and a one-form `β`, the horizontal contact-Moser equation is
-`α(Y) = 0`, `(ι_Y dα + β)|ker α = 0`. Its unique solution is
-`Y = (α♭)⁻¹ (β(R_α) α - β)`, where `α♭` is the contact flat map.
-We construct this vector field, prove its smoothness, and characterize its value using only
-these equations. The characterization holds at every point where `α` is a contact form, whether or
-not `α` is contact elsewhere
-(`TauCeti.SmoothForm.eq_contactMoserVectorField_iff_of_isContactFormAt`). It vanishes precisely
-where `β` annihilates the contact hyperplane. For families
-`α m`, `β m` depending smoothly on a parameter `m`, evaluated along a smooth map `b`, the vectors
-`Y_m(b m)` depend smoothly on `m`
-(`TauCeti.SmoothForm.contMDiffAt_sectionAlong_contactMoserVectorField`).
+For a contact form $`\alpha` and a one-form $`\beta`, the horizontal contact-Moser equation is
+$`\alpha(Y) = 0`, $`(\iota_Y d\alpha + \beta)|_{\ker \alpha} = 0`. Its unique solution is
+$`Y = (\alpha^\flat)^{-1} (\beta(R_\alpha) \alpha - \beta)`, where $`\alpha^\flat` is the contact
+flat map. We construct this vector field, prove its smoothness, and characterize its value using
+only these equations. The characterization holds at every point where $`\alpha` is a contact form,
+whether or not $`\alpha` is contact elsewhere
+({forward}`TauCeti.SmoothForm.eq_contactMoserVectorField_iff_of_isContactFormAt`). It vanishes
+precisely where $`\beta` annihilates the contact hyperplane. For families $`\alpha m`, $`\beta m`
+depending smoothly on a parameter $`m`, evaluated along a smooth map $`b`, the vectors $`Y_m(b m)`
+depend smoothly on $`m`
+({forward}`TauCeti.SmoothForm.contMDiffAt_sectionAlong_contactMoserVectorField`).
 
-For a family `α_t`, take `β = ∂t α_t`. Replacing a local defining form by `f_t α_t`
-replaces this pair by `(f_t α_t, f_t β + (∂t f_t) α_t)`. The solution is unchanged,
-even for negative multipliers. This independence allows the local solutions to agree across
-noncooriented contact charts. The resulting infinitesimal identity is
-`L_Y α + β = β(R_α) α`. This file proves the equation and the change-of-form law,
-not existence of its time-dependent flow or an isotopy theorem.
+For a family $`\alpha_t`, take $`\beta = \partial t \alpha_t`. Replacing a local defining form by
+$`f_t \alpha_t` replaces this pair by $`(f_t \alpha_t, f_t \beta + (\partial t f_t) \alpha_t)`. The
+solution is unchanged, even for negative multipliers. This independence allows the local solutions
+to agree across noncooriented contact charts. The resulting infinitesimal identity is
+$`L_Y \alpha + \beta = \beta(R_{\alpha}) \alpha`. This file proves the equation and the
+change-of-form law, not existence of its time-dependent flow or an isotopy theorem.
 
-The construction uses the inverse contact flat map from
-`TauCeti.Geometry.Contact.Flat`, as in the construction of contact Hamiltonian vector fields.
+The construction uses the inverse contact flat map from {module}`TauCeti.Geometry.Contact.Flat`, as
+in the construction of contact Hamiltonian vector fields.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability).
 -/
 
@@ -57,10 +60,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {α β γ : SmoothForm I M ℝ 1}
 
-/-- The horizontal contact-Moser vector field for a one-form `α` and a variation `β`.
-For a contact form in finite dimensions this is the unique vector in `ker α` satisfying
-`(ι_Y dα + β)|ker α = 0`. The inverse is `ContinuousLinearMap.inverse`, so the definition
-is zero wherever the contact flat map is not invertible. -/
+/-- The horizontal contact-Moser vector field for a one-form {lean}`α` and a variation {lean}`β`.
+For a contact form in finite dimensions this is the unique vector in $`\ker \alpha` satisfying
+$`(\iota_Y d\alpha + \beta)|_{\ker \alpha} = 0`. The inverse is {name}`ContinuousLinearMap.inverse`,
+so the definition is zero wherever the contact flat map is not invertible. -/
 def contactMoserVectorField (α β : SmoothForm I M ℝ 1) (x : M) : TangentSpace I x :=
   (α.contactFlat x).inverse
     (β.val x ![α.reebVectorField x] • degreeOneEquiv α x - degreeOneEquiv β x)
@@ -78,11 +81,12 @@ theorem contactMoserVectorField_zero (α : SmoothForm I M ℝ 1) :
   funext x
   simp [contactMoserVectorField_def]
 
-/-- **Contact-Moser vector fields of smooth families.** Let `α m` and `β m` be one-forms on `M`,
-depending on a parameter `m ∈ N`, and let `b : N → M` be such that `α m` is a contact form at
-`b m` for `m` near `m₀`. If the values `(α m)_(b m)`, `(β m)_(b m)` and the exterior derivatives
-`(dα m)_(b m)` depend `C^n` on `m`, as sections along `b`, then so do the contact-Moser vectors of
-`(α m, β m)` at `b m`, as a map to the tangent bundle. -/
+/-- *Contact-Moser vector fields of smooth families.* Let $`\alpha m` and $`\beta m` be one-forms on
+{lean}`M`, depending on a parameter $`m \in N`, and let $`b : N \to M` be such that $`\alpha m` is a
+contact form at $`b(m)` for $`m` near {lean}`m₀`. If the values $`(\alpha m)_{b m}`,
+$`(\beta m)_{b m}` and the exterior derivatives $`(d\alpha m)_{b m}` depend $`C^n` on $`m`, as
+sections along {lean}`b`, then so do the contact-Moser vectors of $`(\alpha m, \beta m)` at $`b(m)`,
+as a map to the tangent bundle. -/
 theorem contMDiffAt_sectionAlong_contactMoserVectorField [FiniteDimensional ℝ E]
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {n : WithTop ℕ∞}
@@ -121,15 +125,16 @@ section Pointwise
 
 variable [FiniteDimensional ℝ E] {x : M}
 
-/-- At a point where `α` is a contact form, the contact flat map sends the contact-Moser vector to
-`β(R_α) α - β`. -/
+/-- At a point where {lean}`α` is a contact form, the contact flat map sends the contact-Moser
+vector to $`\beta(R_{\alpha}) \alpha - \beta`. -/
 theorem contactFlat_contactMoserVectorField_of_isContactFormAt (h : IsContactFormAt α.val x)
     (β : SmoothForm I M ℝ 1) :
     α.contactFlat x (α.contactMoserVectorField β x) =
       β.val x ![α.reebVectorField x] • degreeOneEquiv α x - degreeOneEquiv β x :=
   (isInvertible_contactFlat_of_isContactFormAt h).self_apply_inverse _
 
-/-- At a point where `α` is a contact form, the contact-Moser vector lies in `ker α_x`. -/
+/-- At a point where {lean}`α` is a contact form, the contact-Moser vector lies in $`\ker \alpha_x`.
+-/
 theorem apply_contactMoserVectorField_of_isContactFormAt (h : IsContactFormAt α.val x)
     (β : SmoothForm I M ℝ 1) : α.val x ![α.contactMoserVectorField β x] = 0 := by
   have h' := DFunLike.congr_fun (contactFlat_contactMoserVectorField_of_isContactFormAt h β)
@@ -137,8 +142,8 @@ theorem apply_contactMoserVectorField_of_isContactFormAt (h : IsContactFormAt α
   simpa [contactFlat_apply, mextDeriv_reebVectorField_right_of_isContactFormAt h,
     apply_reebVectorField_of_isContactFormAt h] using h'
 
-/-- At a point where `α` is a contact form, the full contraction identity for the contact-Moser
-vector. -/
+/-- At a point where {lean}`α` is a contact form, the full contraction identity for the
+contact-Moser vector. -/
 theorem mextDeriv_contactMoserVectorField_left_of_isContactFormAt (h : IsContactFormAt α.val x)
     (β : SmoothForm I M ℝ 1) (v : TangentSpace I x) :
     mextDeriv α.val x ![α.contactMoserVectorField β x, v] =
@@ -146,9 +151,9 @@ theorem mextDeriv_contactMoserVectorField_left_of_isContactFormAt (h : IsContact
   have h' := DFunLike.congr_fun (contactFlat_contactMoserVectorField_of_isContactFormAt h β) v
   simpa [contactFlat_apply, apply_contactMoserVectorField_of_isContactFormAt h] using h'
 
-/-- **Existence and uniqueness for the horizontal contact-Moser equation at a contact point.** At
-a point where `α` is a contact form, the contact-Moser vector is the unique `v ∈ ker α_x` with
-`(ι_v dα + β)|ker α_x = 0`. -/
+/-- *Existence and uniqueness for the horizontal contact-Moser equation at a contact point.* At a
+point where {lean}`α` is a contact form, the contact-Moser vector is the unique
+$`v \in \ker \alpha_x` with $`(\iota_v d\alpha + \beta)|_{\ker \alpha_x} = 0`. -/
 theorem eq_contactMoserVectorField_iff_of_isContactFormAt (h : IsContactFormAt α.val x)
     {v : TangentSpace I x} :
     v = α.contactMoserVectorField β x ↔ α.val x ![v] = 0 ∧
@@ -168,8 +173,8 @@ theorem eq_contactMoserVectorField_iff_of_isContactFormAt (h : IsContactFormAt �
       mextDeriv_contactMoserVectorField_left_of_isContactFormAt h, RoughForm.mem_ker.1 hw]
     linarith
 
-/-- At a point where `α` is a contact form, the contact-Moser vector depends only on the
-restriction of the variation to `ker α_x`. -/
+/-- At a point where {lean}`α` is a contact form, the contact-Moser vector depends only on the
+restriction of the variation to $`\ker \alpha_x`. -/
 theorem contactMoserVectorField_eq_iff_of_isContactFormAt (h : IsContactFormAt α.val x) :
     α.contactMoserVectorField β x = α.contactMoserVectorField γ x ↔
       ∀ w ∈ α.kerDistribution x, β.val x ![w] = γ.val x ![w] := by
@@ -183,8 +188,8 @@ theorem contactMoserVectorField_eq_iff_of_isContactFormAt (h : IsContactFormAt �
   · rw [mem_kerDistribution.1 hw, hβγ w hw]
     ring
 
-/-- At a point where `α` is a contact form, the contact-Moser vector vanishes if and only if the
-variation annihilates `ker α_x`. -/
+/-- At a point where {lean}`α` is a contact form, the contact-Moser vector vanishes if and only if
+the variation annihilates $`\ker \alpha_x`. -/
 theorem contactMoserVectorField_eq_zero_iff_of_isContactFormAt (h : IsContactFormAt α.val x) :
     α.contactMoserVectorField β x = 0 ↔
       ∀ w ∈ α.kerDistribution x, β.val x ![w] = 0 := by
@@ -197,7 +202,7 @@ namespace IsContactForm
 variable [FiniteDimensional ℝ E] (hα : α.IsContactForm)
 include hα
 
-/-- The contact flat map sends the contact-Moser vector to `β(R_α) α - β`. -/
+/-- The contact flat map sends the contact-Moser vector to $`\beta(R_{\alpha}) \alpha - \beta`. -/
 @[simp]
 theorem contactFlat_contactMoserVectorField (β : SmoothForm I M ℝ 1) (x : M) :
     α.contactFlat x (α.contactMoserVectorField β x) =
@@ -220,7 +225,7 @@ theorem mextDeriv_contactMoserVectorField_left (β : SmoothForm I M ℝ 1) (x : 
   mextDeriv_contactMoserVectorField_left_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα x) β v
 
-/-- **Existence and uniqueness for the horizontal contact-Moser equation.** It suffices to
+/-- *Existence and uniqueness for the horizontal contact-Moser equation.* It suffices to
 prescribe the contraction on the contact hyperplane. -/
 theorem eq_contactMoserVectorField_iff {x : M} {v : TangentSpace I x} :
     v = α.contactMoserVectorField β x ↔ α.val x ![v] = 0 ∧
@@ -228,7 +233,7 @@ theorem eq_contactMoserVectorField_iff {x : M} {v : TangentSpace I x} :
   eq_contactMoserVectorField_iff_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα x)
 
-/-- The contact-Moser vector depends only on the restriction of the variation to `ker α`. -/
+/-- The contact-Moser vector depends only on the restriction of the variation to $`\ker \alpha`. -/
 theorem contactMoserVectorField_eq_iff {x : M} :
     α.contactMoserVectorField β x = α.contactMoserVectorField γ x ↔
       ∀ w ∈ α.kerDistribution x, β.val x ![w] = γ.val x ![w] :=
@@ -251,7 +256,7 @@ theorem contMDiff_contactMoserVectorField (β : SmoothForm I M ℝ 1) :
     (α.contMDiff x) (contMDiff_mextDeriv α x) (β.contMDiff x)
 
 /-- The infinitesimal rescaling identity for the contact-Moser field:
-`L_Y α + β = β(R_α) α`, evaluated on a tangent vector. -/
+$`L_Y \alpha + \beta = \beta(R_{\alpha}) \alpha`, evaluated on a tangent vector. -/
 theorem mlieDerivForm_contactMoserVectorField_add (β : SmoothForm I M ℝ 1) (x : M)
     (v : TangentSpace I x) :
     mlieDerivForm (α.contactMoserVectorField β) α.val x ![v] + β.val x ![v] =
@@ -262,9 +267,10 @@ theorem mlieDerivForm_contactMoserVectorField_add (β : SmoothForm I M ℝ 1) (x
     mvfderiv_const, zero_apply, add_zero,
     hα.mextDeriv_contactMoserVectorField_left, sub_add_cancel]
 
-/-- **Change of local defining form.** Replacing `(α, β)` by `(f α, f β + g α)` leaves the
-horizontal contact-Moser vector unchanged. For a time-dependent multiplier, `g = ∂t f`.
-There is no positivity hypothesis on the nowhere-zero multiplier `f`. -/
+/-- *Change of local defining form.* Replacing $`(\alpha, \beta)` by
+$`(f \alpha, f \beta + g \alpha)` leaves the horizontal contact-Moser vector unchanged. For a
+time-dependent multiplier, $`g = \partial t f`. There is no positivity hypothesis on the
+nowhere-zero multiplier {lean}`f`. -/
 theorem contactMoserVectorField_of_eq_smul {α' β' : SmoothForm I M ℝ 1} {f g : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) 1 f) (hf₀ : ∀ x, f x ≠ 0)
     (hα' : ∀ x, α'.val x = f x • α.val x)

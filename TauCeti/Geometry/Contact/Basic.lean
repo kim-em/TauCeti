@@ -36,9 +36,9 @@ suitable linear coordinates on the tangent space
 Only the hyperplane field $`\xi` is invariant: multiplying $`\alpha` by a nowhere vanishing $`C^1`
 function $`f` leaves $`\xi` unchanged and gives again a contact form
 ({forward}`TauCeti.SmoothForm.isContactForm_iff_of_eq_smul`). The proof is the Leibniz rule
-$`d(f \alpha) = df \land \alpha + f \, d\alpha`: the term $`df \land \alpha` vanishes on $`\xi \times \xi`, so on $`\xi`
-the form $`d(f \alpha)` is $`f \, d\alpha`. In particular $`-\alpha`, which defines the opposite
-coorientation of $`\xi`, is again a contact form
+$`d(f \alpha) = df \land \alpha + f \, d\alpha`: the term $`df \land \alpha` vanishes on
+$`\xi \times \xi`, so on $`\xi` the form $`d(f \alpha)` is $`f \, d\alpha`. In particular
+$`-\alpha`, which defines the opposite coorientation of $`\xi`, is again a contact form
 ({forward}`TauCeti.SmoothForm.isContactForm_neg_iff`).
 
 A rough one-form satisfies the pointwise condition {forward}`TauCeti.IsContactFormAt` at $`x` when
@@ -143,12 +143,14 @@ theorem sub_mem_kerDistribution_iff {α : SmoothForm I M ℝ 1} {x : M} {v w : T
     degreeOneEquiv_coe_apply]
 
 /-- A real one-form {lean}`α` is a *contact form* when, at every point $`x`, the covector
-$`\alpha_x` is nonzero and $`d\alpha_x` restricts to a nondegenerate bilinear form on $`\ker \alpha_x`. -/
+$`\alpha_x` is nonzero and $`d\alpha_x` restricts to a nondegenerate bilinear form on
+$`\ker \alpha_x`. -/
 def IsContactForm (α : SmoothForm I M ℝ 1) : Prop :=
   ∀ x, Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
     ((mextDerivₗ I 1 α).bilinFormAt x)
 
-/-- The contact condition, pointwise: at each point, $`\alpha_x` is a contact covector for $`d\alpha_x`.
+/-- The contact condition, pointwise: at each point, $`\alpha_x` is a contact covector for
+$`d\alpha_x`.
 -/
 theorem isContactForm_def {α : SmoothForm I M ℝ 1} :
     α.IsContactForm ↔
@@ -294,8 +296,8 @@ theorem IsContactForm.odd_finrank [FiniteDimensional ℝ E] {α : SmoothForm I M
 
 /-- *Linear normal form of a contact form at a point.* At each point {lean}`x`, there are linear
 coordinates $`e : T_x M \simeq \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` on the tangent
-space in which $`\alpha_x` is the standard contact covector $`dz` and $`d\alpha_x` is the standard form
-$`\Sigma_i dq_i \land dp_i`. These are the values at the origin of the standard contact form
+space in which $`\alpha_x` is the standard contact covector $`dz` and $`d\alpha_x` is the standard
+form $`\Sigma_i dq_i \land dp_i`. These are the values at the origin of the standard contact form
 $`dz - \Sigma_i p_i dq_i` and of its exterior derivative. -/
 theorem IsContactForm.exists_linearEquiv_eq_stdContact [FiniteDimensional ℝ E]
     {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm) (x : M) :
@@ -319,9 +321,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-- A one-form {lean}`α` is a *contact form at {lean}`x`* when $`\alpha_x \ne 0` and $`d\alpha_x` is
 nondegenerate on the hyperplane $`\ker \alpha_x`: the only vector of $`\ker \alpha_x` that is
-$`d\alpha_x`-orthogonal to all of $`\ker \alpha_x` is zero. This is the pointwise algebraic condition
-only: it imposes no regularity on {lean}`α`, and is meaningful when {lean}`α` is differentiable at
-{lean}`x`. The global notion {name}`TauCeti.SmoothForm.IsContactForm` is defined on smooth forms. -/
+$`d\alpha_x`-orthogonal to all of $`\ker \alpha_x` is zero. This is the pointwise algebraic
+condition only: it imposes no regularity on {lean}`α`, and is meaningful when {lean}`α` is
+differentiable at {lean}`x`. The global notion {name}`TauCeti.SmoothForm.IsContactForm` is defined
+on smooth forms. -/
 structure IsContactFormAt (α : RoughForm I M ℝ 1) (x : M) : Prop where
   /-- A contact form does not vanish, so its kernel is a hyperplane. -/
   ne_zero : α x ≠ 0
@@ -371,8 +374,9 @@ theorem isContactFormAt_inChartAt_iff [IsManifold I 1 M] {α : RoughForm I M ℝ
 
 /-- *The contact condition at a point is congruent up to a nonzero factor.* If
 $`\beta x = c \alpha x` for a nonzero real number {lean}`c`, and the exterior derivatives satisfy
-$`d\beta(x) = c \, d\alpha(x)` on the common hyperplane $`\ker \alpha_x`, then {lean}`β` and {lean}`α` are contact
-at {lean}`x` together. Their exterior derivatives may differ off $`\ker \alpha_x`. -/
+$`d\beta(x) = c \, d\alpha(x)` on the common hyperplane $`\ker \alpha_x`, then {lean}`β` and
+{lean}`α` are contact at {lean}`x` together. Their exterior derivatives may differ off
+$`\ker \alpha_x`. -/
 theorem isContactFormAt_congr_smul {α β : RoughForm I M ℝ 1} {x : M} {c : ℝ} (hc : c ≠ 0)
     (hval : β x = c • α x)
     (hd : ∀ v ∈ α.ker x, ∀ w ∈ α.ker x, mextDeriv β x ![v, w] = c * mextDeriv α x ![v, w]) :

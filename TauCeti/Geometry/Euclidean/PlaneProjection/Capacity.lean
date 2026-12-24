@@ -10,36 +10,40 @@ public import TauCeti.Geometry.Euclidean.PlaneProjection.Basic
 public import TauCeti.MeasureTheory.Measure.RieszCapacity
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import TauCeti.Geometry.Euclidean.PlaneProjection.Energy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kaufman's projection theorem for capacities
 
-For `α < 1`, a set `A` in the Euclidean plane of nonzero Riesz `α`-capacity projects, in almost
-every direction `θ`, onto a set `planeLineProj θ '' A ⊆ ℝ` of nonzero `α`-capacity
-(`TauCeti.ae_capacity_image_planeLineProj_ne_zero`). Together with the description of the
+For $`\alpha < 1`, a set $`A` in the Euclidean plane of nonzero Riesz $`\alpha`-capacity projects,
+in almost every direction $`\theta`, onto a set
+$`\operatorname{planeLineProj}(\theta) '' A \subseteq \mathbb{R}` of nonzero $`\alpha`-capacity
+({forward}`TauCeti.ae_capacity_image_planeLineProj_ne_zero`). Together with the description of the
 Hausdorff dimension of a compact set as the critical exponent of capacity, this gives Marstrand's
-projection theorem: a compact set `K` projects, in almost every direction, onto a set of dimension
-`min (dimH K) 1`.
+projection theorem: a compact set $`K` projects, in almost every direction, onto a set of dimension
+$`\min(\operatorname{dimH}(K), 1)`.
 
-The proof uses the theorem for measures, `TauCeti.ae_energy_map_planeLineProj_lt_top` (in
-`TauCeti.Geometry.Euclidean.PlaneProjection.Energy`): an s-finite measure of finite `α`-energy,
-`α < 1`, has projections of finite `α`-energy in almost every direction. For a set, inner
-regularity of capacity reduces to a compact subset `K ⊆ A` carrying a probability measure of
-finite energy; its projections are probability measures carried by the compact sets
-`planeLineProj θ '' K`.
+The proof uses the theorem for measures, {name}`TauCeti.ae_energy_map_planeLineProj_lt_top` (in
+{module}`TauCeti.Geometry.Euclidean.PlaneProjection.Energy`): an s-finite measure of finite
+$`\alpha`-energy, $`\alpha < 1`, has projections of finite $`\alpha`-energy in almost every
+direction. For a set, inner regularity of capacity reduces to a compact subset $`K \subseteq A`
+carrying a probability measure of finite energy; its projections are probability measures carried by
+the compact sets {forward_lean (ns := TauCeti)}`planeLineProj θ '' K`.
 
-The bound `α < 1` cannot be dropped: the closed unit disk has positive `1`-capacity, while each of
-its projections is an interval, of finite `1`-dimensional Hausdorff measure and hence of
-`1`-capacity `0`.
+The bound $`\alpha < 1` cannot be dropped: the closed unit disk has positive $`1`-capacity, while
+each of its projections is an interval, of finite $`1`-dimensional Hausdorff measure and hence of
+$`1`-capacity $`0`.
 
 ## Main results
 
-* `TauCeti.ae_capacity_image_planeLineProj_ne_zero`: Kaufman's theorem for capacities.
+* {forward}`TauCeti.ae_capacity_image_planeLineProj_ne_zero`: Kaufman's theorem for capacities.
 
 ## References
 
-* R. Kaufman, *On Hausdorff dimension of projections*, Mathematika 15 (1968), 153–155.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* R. Kaufman, _On Hausdorff dimension of projections_, Mathematika 15 (1968), 153–155.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   Theorem 3.5.1.
 -/
 
@@ -52,9 +56,9 @@ namespace TauCeti
 
 variable {α : ℝ}
 
-/-- **Kaufman's projection theorem for capacities.** If `α < 1` and a set `A` in the plane has
-nonzero `α`-capacity, then for almost every direction `θ` its projection `planeLineProj θ '' A`
-has nonzero `α`-capacity. -/
+/-- *Kaufman's projection theorem for capacities.* If $`\alpha < 1` and a set {lean}`A` in the plane
+has nonzero {lean}`α`-capacity, then for almost every direction $`\theta` its projection
+{forward_lean}`planeLineProj θ '' A` has nonzero {lean}`α`-capacity. -/
 theorem ae_capacity_image_planeLineProj_ne_zero {A : Set (EuclideanSpace ℝ (Fin 2))}
     (hα : α < 1) (hA : capacity α A ≠ 0) : ∀ᵐ θ, capacity α (planeLineProj θ '' A) ≠ 0 := by
   obtain ⟨K, hKA, hK, hKcap⟩ := exists_isCompact_subset_capacity_ne_zero hA

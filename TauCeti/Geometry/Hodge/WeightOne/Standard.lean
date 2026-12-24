@@ -11,47 +11,53 @@ public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.SymplecticGroup
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard principally polarized Hodge structure of weight one on `ℤ^{2g}`
+# The standard principally polarized Hodge structure of weight one on $`\mathbb{Z}^{2g}`
 
-For a finite type `l` (of cardinality `g`), this file constructs the standard polarized effective
-Hodge structure of weight one on the lattice `ℤ^{l ⊕ l} ≅ ℤ^{2g}`. Its datum `(Λ, J, E)` of a
-lattice, a complex structure and a Riemann form is that of the complex torus `ℂ^g / (ℤ^g + i ℤ^g)`
-with its standard principal polarization.
+For a finite type $`l` (of cardinality $`g`), this file constructs the standard polarized effective
+Hodge structure of weight one on the lattice $`\mathbb{Z}^{l \oplus l} \cong \mathbb{Z}^{2g}`. Its
+datum $`(\Lambda, J, E)` of a lattice, a complex structure and a Riemann form is that of the complex
+torus $`\mathbb{C}^g / (\mathbb{Z}^g + i \mathbb{Z}^g)` with its standard principal polarization.
 
 Both of its data are given by Mathlib's standard symplectic matrix
-`Matrix.J l ℤ = !![0, -1; 1, 0]`:
+$`J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`:
 
-* the complex structure on the realification `ℝ ⊗[ℤ] ℤ^{l ⊕ l}` acts in coordinates by
-  `Matrix.J l ℝ`, that is, `(x, y) ↦ (-y, x)`;
+* the complex structure on the realification
+  $`\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{Z}^{l \oplus l}` acts in coordinates by `Matrix.J l ℝ`,
+  that is, $`(x, y) \mapsto (-y, x)`;
 * the Riemann form is the standard symplectic form `Matrix.toBilin' (Matrix.J l ℤ)`, the form
   behind Mathlib's `Matrix.symplecticGroup l ℤ`.
 
-The Riemann bilinear relations reduce to the matrix identities `Jᵀ J J = J` and `Jᵀ J = 1`, so the
-symplectic form is a Riemann form (`TauCeti.AlmostComplexStructure.IsRiemannForm`). The Hodge
-structure and its polarization are then the general constructions
-`TauCeti.AlmostComplexStructure.latticeHodgeStructure` and
-`TauCeti.AlmostComplexStructure.IsRiemannForm.polarization`, computed here on the coordinate
-complexification `ℂ^{l ⊕ l}`. Its Hodge numbers are `h^{1,0} = h^{0,1} = g`, and it is a point of
-the period domain of `(ℤ^{l ⊕ l}, Matrix.J)` at its own Hodge type.
+The Riemann bilinear relations reduce to the matrix identities $`J^T J J = J` and $`J^T J = 1`, so
+the symplectic form is a Riemann form ({name}`TauCeti.AlmostComplexStructure.IsRiemannForm`). The
+Hodge structure and its polarization are then the general constructions
+{name}`TauCeti.AlmostComplexStructure.latticeHodgeStructure` and
+{name}`TauCeti.AlmostComplexStructure.IsRiemannForm.polarization`, computed here on the coordinate
+complexification $`\mathbb{C}^{l \oplus l}`. Its Hodge numbers are $`h^{1,0} = h^{0,1} = g`, and it
+is a point of the period domain of $`\mathbb{Z}^{l \oplus l}` with {name}`Matrix.J` at its own Hodge
+type.
 
-The construction and conventions follow Birkenhake–Lange, *Complex Abelian Varieties*, §4.1 and
+The construction and conventions follow Birkenhake–Lange, _Complex Abelian Varieties_, §4.1 and
 Chapter 8 (the standard symplectic lattice), Voisin, *Hodge Theory and Complex Algebraic
-Geometry I*, §6 and §7, and Peters–Steenbrink, *Mixed Hodge Structures*, §2.
+Geometry I*, §6 and §7, and Peters–Steenbrink, _Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.StandardWeightOne.almostComplexStructure`: the standard complex structure on the
-  realification of `ℤ^{l ⊕ l}`.
-* `TauCeti.Hodge.StandardWeightOne.riemannForm`: the standard symplectic form on `ℤ^{l ⊕ l}`.
-* `TauCeti.Hodge.StandardWeightOne.isRiemannForm_riemannForm`: it is a Riemann form.
-* `TauCeti.Hodge.StandardWeightOne.hodgeStructure`: the standard effective weight-one Hodge
-  structure on `ℤ^{l ⊕ l}`.
-* `TauCeti.Hodge.StandardWeightOne.hodgeStructure_hodgeNumber`: its Hodge numbers.
-* `TauCeti.Hodge.StandardWeightOne.polarization`: its polarization by the symplectic form.
-* `TauCeti.Hodge.StandardWeightOne.isPerfPair_riemannForm`: the polarization is principal.
-* `TauCeti.Hodge.StandardWeightOne.point`: the corresponding point of the period domain.
+* {forward}`TauCeti.Hodge.StandardWeightOne.almostComplexStructure`: the standard complex structure
+  on the realification of $`\mathbb{Z}^{l \oplus l}`.
+* {forward}`TauCeti.Hodge.StandardWeightOne.riemannForm`: the standard symplectic form on
+  $`\mathbb{Z}^{l \oplus l}`.
+* {forward}`TauCeti.Hodge.StandardWeightOne.isRiemannForm_riemannForm`: it is a Riemann form.
+* {forward}`TauCeti.Hodge.StandardWeightOne.hodgeStructure`: the standard effective weight-one Hodge
+  structure on $`\mathbb{Z}^{l \oplus l}`.
+* {forward}`TauCeti.Hodge.StandardWeightOne.hodgeStructure_hodgeNumber`: its Hodge numbers.
+* {forward}`TauCeti.Hodge.StandardWeightOne.polarization`: its polarization by the symplectic form.
+* {forward}`TauCeti.Hodge.StandardWeightOne.isPerfPair_riemannForm`: the polarization is principal.
+* {forward}`TauCeti.Hodge.StandardWeightOne.point`: the corresponding point of the period domain.
 -/
 
 public section
@@ -67,13 +73,15 @@ variable (l : Type*)
 
 /-! ### The standard lattice and its complexification -/
 
-/-- The integral lattice `ℤ^{l ⊕ l}` underlying the standard weight-one example. -/
+/-- The integral lattice $`\mathbb{Z}^{l \oplus l}` underlying the standard weight-one example. -/
 abbrev Lattice := l ⊕ l → ℤ
 
-/-- The rational vector space `ℚ^{l ⊕ l}` underlying the standard weight-one example. -/
+/-- The rational vector space $`\mathbb{Q}^{l \oplus l}` underlying the standard weight-one example.
+-/
 abbrev RationalSpace := l ⊕ l → ℚ
 
-/-- The complex vector space `ℂ^{l ⊕ l}` underlying the standard weight-one example. -/
+/-- The complex vector space $`\mathbb{C}^{l \oplus l}` underlying the standard weight-one example.
+-/
 abbrev ComplexSpace := l ⊕ l → ℂ
 
 /-- The rational scalar action on the complexification of the standard rational space. -/
@@ -100,11 +108,11 @@ section Finite
 
 variable [Finite l]
 
-/-- The coordinatewise rational inclusion is a base change from `ℤ` to `ℚ`. -/
+/-- The coordinatewise rational inclusion is a base change from $`\mathbb{Z}` to $`\mathbb{Q}`. -/
 theorem isBaseChange_latticeToRational : IsBaseChange ℚ (latticeToRational l) :=
   IsBaseChange.finitePow _ (IsBaseChange.linearMap ℤ ℚ)
 
-/-- The coordinatewise complex inclusion is a base change from `ℤ` to `ℂ`. -/
+/-- The coordinatewise complex inclusion is a base change from $`\mathbb{Z}` to $`\mathbb{C}`. -/
 theorem isBaseChange_latticeToComplex : IsBaseChange ℂ (latticeToComplex l) :=
   IsBaseChange.finitePow _ (IsBaseChange.linearMap ℤ ℂ)
 
@@ -128,7 +136,8 @@ theorem rationalToComplex_apply (x : RationalSpace l) (i : l ⊕ l) :
   | add x y hx hy =>
       simp [hx, hy]
 
-/-- The coordinatewise inclusion from `ℚ^{l ⊕ l}` to `ℂ^{l ⊕ l}` is a base change. -/
+/-- The coordinatewise inclusion from $`\mathbb{Q}^{l \oplus l}` to $`\mathbb{C}^{l \oplus l}` is a
+base change. -/
 theorem isBaseChange_rationalToComplex : IsBaseChange ℂ (rationalToComplex l) :=
   Hodge.isBaseChange_rationalToComplexMap (isBaseChange_latticeToRational l)
     (isBaseChange_latticeToComplex l)
@@ -150,7 +159,7 @@ private theorem isBaseChange_latticeToReal :
   IsBaseChange.finitePow _ (IsBaseChange.linearMap ℤ ℝ)
 
 /-- Coordinates on the realification of the standard lattice: the real-linear identification of
-`ℝ ⊗[ℤ] ℤ^{l ⊕ l}` with `ℝ^{l ⊕ l}`. -/
+$`\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{Z}^{l \oplus l}` with $`\mathbb{R}^{l \oplus l}`. -/
 noncomputable def realCoord : Realification (Lattice l) ≃ₗ[ℝ] (l ⊕ l → ℝ) :=
   (isBaseChange_latticeToReal l).equiv
 
@@ -167,7 +176,7 @@ end Finite
 
 variable [Fintype l] [DecidableEq l]
 
-/-- The integral matrix `J` sends the cast of a vector to the cast of its image. -/
+/-- The integral matrix {name}`J` sends the cast of a vector to the cast of its image. -/
 private theorem J_mulVec_comp_cast {R : Type*} [CommRing R] (x : Lattice l) :
     J l R *ᵥ (fun i ↦ (x i : R)) = fun i ↦ ((J l ℤ *ᵥ x) i : R) := by
   ext i
@@ -175,20 +184,21 @@ private theorem J_mulVec_comp_cast {R : Type*} [CommRing R] (x : Lattice l) :
   rw [map_J] at h
   exact h.symm
 
-/-- The standard complex structure on the realification `ℝ ⊗[ℤ] ℤ^{l ⊕ l}`: in coordinates it is
-the matrix `J = !![0, -1; 1, 0]`, sending `(x, y)` to `(-y, x)`. -/
+/-- The standard complex structure on the realification
+$`\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{Z}^{l \oplus l}`: in coordinates it is the matrix
+$`J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, sending $`(x, y)` to $`(-y, x)`. -/
 noncomputable def almostComplexStructure : AlmostComplexStructure (Realification (Lattice l)) where
   toLinearMap := (realCoord l).symm.conj ((J l ℝ).mulVecLin)
   square_neg := by
     rw [← LinearEquiv.conj_comp, ← mulVecLin_mul, J_squared, ← Matrix.toLin'_apply', map_neg,
       Matrix.toLin'_apply', mulVecLin_one, map_neg, LinearEquiv.conj_id]
 
-/-- In real coordinates, the standard complex structure is the matrix `J`. -/
+/-- In real coordinates, the standard complex structure is the matrix {name}`J`. -/
 theorem realCoord_almostComplexStructure (x : Realification (Lattice l)) :
     realCoord l (almostComplexStructure l x) = J l ℝ *ᵥ realCoord l x := by
   simp [almostComplexStructure, LinearEquiv.conj_apply_apply]
 
-/-- The standard complex structure is the scalar extension of the integral matrix `J`. -/
+/-- The standard complex structure is the scalar extension of the integral matrix {name}`J`. -/
 @[simp]
 theorem almostComplexStructure_one_tmul (x : Lattice l) :
     almostComplexStructure l (1 ⊗ₜ[ℤ] x) = 1 ⊗ₜ[ℤ] (J l ℤ *ᵥ x) := by
@@ -196,16 +206,18 @@ theorem almostComplexStructure_one_tmul (x : Lattice l) :
   rw [realCoord_almostComplexStructure, realCoord_one_tmul, realCoord_one_tmul,
     J_mulVec_comp_cast]
 
-/-- The standard symplectic form on `ℤ^{l ⊕ l}`: the bilinear form of the matrix
-`J = !![0, -1; 1, 0]`, which also defines Mathlib's `Matrix.symplecticGroup l ℤ`. -/
+/-- The standard symplectic form on $`\mathbb{Z}^{l \oplus l}`: the bilinear form of the matrix
+$`J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, which also defines Mathlib's
+{lean}`Matrix.symplecticGroup l ℤ`. -/
 noncomputable def riemannForm : LinearMap.BilinForm ℤ (Lattice l) :=
   toBilin' (J l ℤ)
 
-/-- The standard symplectic form is the bilinear form of `Matrix.J l ℤ`. -/
+/-- The standard symplectic form is the bilinear form of {lean}`Matrix.J l ℤ`. -/
 theorem riemannForm_def : riemannForm l = toBilin' (J l ℤ) := (rfl)
 
 /-- In coordinates, the standard symplectic form is
-`Q(x, y) = ∑ᵢ (x_{inr i} y_{inl i} - x_{inl i} y_{inr i})`. -/
+$`Q(x, y) = \sum_i (x_{\operatorname{inr} i} y_{\operatorname{inl} i} - x_{\operatorname{inl} i} y_{\operatorname{inr} i})`.
+-/
 @[simp]
 theorem riemannForm_apply (x y : Lattice l) :
     riemannForm l x y = ∑ i, (x (.inr i) * y (.inl i) - x (.inl i) * y (.inr i)) := by
@@ -226,8 +238,8 @@ theorem baseChange_riemannForm_apply (x y : Realification (Lattice l)) :
   simpa [riemannForm, LinearMap.BilinForm.baseChange_tmul, realCoord_one_tmul, toBilin'_apply',
     J_mulVec_comp_cast, Function.comp_def] using RingHom.map_dotProduct (Int.castRingHom ℝ) x _
 
-/-- **The standard symplectic form is a Riemann form for the standard complex structure**: the
-two Riemann bilinear relations are the matrix identities `Jᵀ J J = J` and `Jᵀ J = 1`. -/
+/-- *The standard symplectic form is a Riemann form for the standard complex structure*: the
+two Riemann bilinear relations are the matrix identities $`J^T J J = J` and $`J^T J = 1`. -/
 theorem isRiemannForm_riemannForm :
     (almostComplexStructure l).IsRiemannForm (riemannForm l) where
   isAlt x := by
@@ -251,13 +263,14 @@ theorem isRiemannForm_riemannForm :
 
 /-! ### The standard Hodge structure -/
 
-/-- The standard effective Hodge structure of weight one on `ℤ^{l ⊕ l}`: the Hodge structure of
-the standard complex structure. Its `H^{1,0}` is the `i`-eigenspace of `J` on `ℂ^{l ⊕ l}`. -/
+/-- The standard effective Hodge structure of weight one on $`\mathbb{Z}^{l \oplus l}`: the Hodge
+structure of the standard complex structure. Its $`H^{1,0}` is the $`i`-eigenspace of {name}`J` on
+$`\mathbb{C}^{l \oplus l}`. -/
 noncomputable def hodgeStructure : HodgeStructure (isBaseChange_latticeToComplex l) 1 :=
   (almostComplexStructure l).latticeHodgeStructure (isBaseChange_latticeToComplex l)
 
-/-- The complex-linear extension of the standard complex structure to `ℂ^{l ⊕ l}` is the matrix
-`J`. -/
+/-- The complex-linear extension of the standard complex structure to $`\mathbb{C}^{l \oplus l}` is
+the matrix {name}`J`. -/
 @[simp]
 theorem latticeComplexification_almostComplexStructure :
     (almostComplexStructure l).latticeComplexification (isBaseChange_latticeToComplex l) =
@@ -270,8 +283,8 @@ theorem latticeComplexification_almostComplexStructure :
     realificationComplexEquiv_one_tmul_realificationMap, mulVecLin_apply]
   exact (J_mulVec_comp_cast l (R := ℂ) x).symm
 
-/-- The filtration is top in nonpositive degrees, the `i`-eigenspace of `J` in degree one, and
-bottom above degree one. -/
+/-- The filtration is top in nonpositive degrees, the $`i`-eigenspace of {name}`J` in degree one,
+and bottom above degree one. -/
 @[simp]
 theorem hodgeStructure_F (p : ℤ) :
     (hodgeStructure l).F p = if p ≤ 0 then ⊤ else if p = 1 then
@@ -283,33 +296,33 @@ theorem hodgeStructure_F (p : ℤ) :
 theorem isEffective_hodgeStructure : (hodgeStructure l).IsEffective :=
   AlmostComplexStructure.isEffective_latticeHodgeStructure _ _
 
-/-- The `H^{1,0}` component is the `i`-eigenspace of `J`. -/
+/-- The $`H^{1,0}` component is the $`i`-eigenspace of {name}`J`. -/
 @[simp]
 theorem hodgeStructure_piece_one :
     (hodgeStructure l).piece 1 = Module.End.eigenspace ((J l ℂ).mulVecLin) Complex.I := by
   rw [hodgeStructure, AlmostComplexStructure.latticeHodgeStructure_piece_one,
     latticeComplexification_almostComplexStructure]
 
-/-- The `H^{0,1}` component is the `-i`-eigenspace of `J`. -/
+/-- The $`H^{0,1}` component is the $`-i`-eigenspace of {name}`J`. -/
 @[simp]
 theorem hodgeStructure_piece_zero :
     (hodgeStructure l).piece 0 = Module.End.eigenspace ((J l ℂ).mulVecLin) (-Complex.I) := by
   rw [hodgeStructure, AlmostComplexStructure.latticeHodgeStructure_piece_zero,
     latticeComplexification_almostComplexStructure]
 
-/-- Every Hodge component except `H^{1,0}` and `H^{0,1}` vanishes. -/
+/-- Every Hodge component except $`H^{1,0}` and $`H^{0,1}` vanishes. -/
 theorem hodgeStructure_piece_eq_bot {p : ℤ} (hpzero : p ≠ 0) (hpone : p ≠ 1) :
     (hodgeStructure l).piece p = ⊥ :=
   AlmostComplexStructure.latticeHodgeStructure_piece_eq_bot _ _ hpzero hpone
 
-/-- The Weil operator of the standard weight-one Hodge structure is the matrix `J`. -/
+/-- The Weil operator of the standard weight-one Hodge structure is the matrix {name}`J`. -/
 @[simp]
 theorem hodgeStructure_weilOperator : (hodgeStructure l).weilOperator = (J l ℂ).mulVecLin := by
   rw [hodgeStructure, AlmostComplexStructure.latticeHodgeStructure_weilOperator,
     latticeComplexification_almostComplexStructure]
 
-/-- **The Hodge numbers of the standard structure**: `h^{1,0} = h^{0,1} = g`, where `g` is the
-cardinality of `l`, and all other Hodge numbers vanish. -/
+/-- *The Hodge numbers of the standard structure*: $`h^{1,0} = h^{0,1} = g`, where $`g` is the
+cardinality of {lean}`l`, and all other Hodge numbers vanish. -/
 @[simp]
 theorem hodgeStructure_hodgeNumber (p : ℤ) :
     (hodgeStructure l).hodgeNumber p = if p = 0 ∨ p = 1 then Fintype.card l else 0 := by
@@ -330,8 +343,8 @@ noncomputable def polarization :
 theorem polarization_Qint : (polarization l).Qint = riemannForm l :=
   AlmostComplexStructure.IsRiemannForm.polarization_Qint _ _
 
-/-- The complex form of the standard polarization is the symplectic form of `J` on
-`ℂ^{l ⊕ l}`. -/
+/-- The complex form of the standard polarization is the symplectic form of {name}`J` on
+$`\mathbb{C}^{l \oplus l}`. -/
 @[simp]
 theorem polarization_Q : (polarization l).Q = toBilin' (J l ℂ) := by
   rw [Polarization.Q_def, polarization_Qint]
@@ -341,8 +354,8 @@ theorem polarization_Q : (polarization l).Q = toBilin' (J l ℂ) := by
     RingHom.map_dotProduct]
   exact congrArg _ (J_mulVec_comp_cast l y)
 
-/-- **The standard polarization is principal**: the symplectic form `Matrix.J l ℤ` identifies
-`ℤ^{l ⊕ l}` with its dual, since `J` is invertible over `ℤ`. -/
+/-- *The standard polarization is principal*: the symplectic form {lean}`Matrix.J l ℤ` identifies
+$`\mathbb{Z}^{l \oplus l}` with its dual, since {name}`J` is invertible over $`\mathbb{Z}`. -/
 theorem isPerfPair_riemannForm : (riemannForm l).IsPerfPair := by
   refine .of_bijective _ ?_
   have hJ : Function.Bijective fun x : Lattice l ↦ x ᵥ* J l ℤ :=
@@ -367,8 +380,8 @@ theorem isPerfPair_neg_riemannForm : (-riemannForm l).IsPerfPair := by
   rw [h]
   exact (isPerfPair_riemannForm l).flip
 
-/-- **Symplectic matrices preserve the standard symplectic form**: for `A ∈ Sp(ℤ^{l ⊕ l})`,
-`Q(A x, A y) = Q(x, y)`. -/
+/-- *Symplectic matrices preserve the standard symplectic form*: for
+$`A \in \operatorname{Sp}(\mathbb{Z}^{l \oplus l})`, $`Q(A x, A y) = Q(x, y)`. -/
 theorem riemannForm_mulVec_mulVec {A : Matrix (l ⊕ l) (l ⊕ l) ℤ}
     (hA : A ∈ symplecticGroup l ℤ) (x y : Lattice l) :
     riemannForm l (A *ᵥ x) (A *ᵥ y) = riemannForm l x y := by
@@ -378,7 +391,7 @@ theorem riemannForm_mulVec_mulVec {A : Matrix (l ⊕ l) (l ⊕ l) ℤ}
     _ = riemannForm l x y := by rw [SymplecticGroup.mem_iff'.mp hA, riemannForm_def]
 
 /-- The standard polarized weight-one Hodge structure as a point of the period domain of
-`(ℤ^{l ⊕ l}, Matrix.J)` at its own Hodge type. -/
+$`\mathbb{Z}^{l \oplus l}` with {name}`Matrix.J` at its own Hodge type. -/
 noncomputable def point :
     PeriodDomain.Point (isBaseChange_latticeToComplex l) 1 (riemannForm l)
       (hodgeStructure l).hodgeType where

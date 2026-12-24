@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Hodge.Mixed.Bigrading
 public import TauCeti.Geometry.Hodge.Mixed.Substructure
 public import TauCeti.Geometry.Hodge.SubquotientModel
 import TauCeti.LinearAlgebra.Submodule.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed Hodge structures induced on rational subspaces
@@ -20,27 +23,27 @@ rational subspace. Both filtrations and every bigrading piece are obtained by in
 the corresponding ambient subspace in the construction.
 
 This construction turns the subspace criterion
-`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure` into an actual object. In particular, since
+{name}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure` into an actual object. In particular, since
 the rational kernel and range of every mixed Hodge morphism satisfy that criterion, they can now
 be equipped with their induced mixed Hodge structures. This is the object-level construction
 needed for categorical kernels and images.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsHodgeBigrading.comap_subtype`: a Hodge bigrading restricts to a rational
+* {forward}`TauCeti.Hodge.IsHodgeBigrading.comap_subtype`: a Hodge bigrading restricts to a rational
   subspace spanned by its intersections with the pieces.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.hodgeStructure`: the mixed Hodge structure
-  induced on a rational subspace.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.inclusion`: the inclusion of the induced
-  structure into the ambient mixed Hodge structure.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.codRestrict`: the universal factorization of
-  a morphism with values in the subspace through the inclusion.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.hodgeStructure_deligneSplitting`: the Deligne
-  bigrading of the induced structure is the intersection with the ambient one.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.hodgeStructure`: the mixed Hodge
+  structure induced on a rational subspace.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.inclusion`: the inclusion of the
+  induced structure into the ambient mixed Hodge structure.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.codRestrict`: the universal
+  factorization of a morphism with values in the subspace through the inclusion.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.hodgeStructure_deligneSplitting`: the
+  Deligne bigrading of the induced structure is the intersection with the ambient one.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters–Steenbrink, *Mixed Hodge Structures*, Chapter 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters–Steenbrink, _Mixed Hodge Structures_, Chapter 3.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable {hℚ : IsBaseChange ℚ ιℚ} {hℂ : IsBaseChange ℂ ιℂ}
 namespace IsHodgeBigrading
 
 variable {WQ : ℤ → Submodule ℚ Vℚ} {F : ℤ → Submodule ℂ Vℂ} {I : ℤ × ℤ → Submodule ℂ Vℂ}
-/-- A sum of pieces of a Hodge bigrading traces on the complexification of a subspace `U` spanned
-by its intersections with the pieces in the sum of the traces of those pieces. -/
+/-- A sum of pieces of a Hodge bigrading traces on the complexification of a subspace {lean}`U`
+spanned by its intersections with the pieces in the sum of the traces of those pieces. -/
 private theorem iSup₂_inf_rationalToComplexSubmodule (h : IsHodgeBigrading hℚ hℂ WQ F I)
     {U : Submodule ℚ Vℚ}
     (hU : rationalToComplexSubmodule hℚ hℂ U ≤
@@ -112,9 +115,9 @@ private theorem map_latticeConj_comap_subtype_le (h : IsHodgeBigrading hℚ hℂ
       · exact le_sup_of_le_right (inf_le_inf_left _ (h.le_rationalToComplexSubmodule hrs))
 
 
-/-- **Restricting a Hodge bigrading to a rational subspace.** If the complexification of a
-rational subspace `U` is spanned by its intersections with the pieces of a Hodge bigrading, then
-these intersections form a Hodge bigrading for the filtrations intersected with `U`. -/
+/-- *Restricting a Hodge bigrading to a rational subspace.* If the complexification of a rational
+subspace {lean}`U` is spanned by its intersections with the pieces of a Hodge bigrading, then these
+intersections form a Hodge bigrading for the filtrations intersected with {lean}`U`. -/
 theorem comap_subtype (h : IsHodgeBigrading hℚ hℂ WQ F I) {U : Submodule ℚ Vℚ}
     (hU : rationalToComplexSubmodule hℚ hℂ U ≤
       ⨆ pq : ℤ × ℤ, rationalToComplexSubmodule hℚ hℂ U ⊓ I pq) :
@@ -275,7 +278,7 @@ theorem inclusionHom_ext {f g : source.Hom hU.hodgeStructure}
   ext x
   simpa using congrArg (fun q ↦ q.toRatLinearMap x) hfg
 
-/-- The corestriction is the unique morphism whose composite with the inclusion is `f`. -/
+/-- The corestriction is the unique morphism whose composite with the inclusion is {lean}`f`. -/
 theorem eq_codRestrict {f : source.Hom mhs} {hf : ∀ x, f.toRatLinearMap x ∈ U}
     {g : source.Hom hU.hodgeStructure} (hg : hU.inclusion.comp g = f) :
     g = hU.codRestrict f hf := by

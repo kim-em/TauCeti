@@ -9,18 +9,22 @@ public import TauCeti.Geometry.Diffeomorphism.Action
 public import TauCeti.Geometry.Diffeomorphism.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous evaluation of diffeomorphisms
 
-On a compact source manifold with locally compact model, the weak Whitney topology makes
-evaluation of `C^n` diffeomorphisms continuous in both the diffeomorphism and the point.
-For self-diffeomorphisms this gives continuity of the tautological action. The scoped
-`ContinuousEval` instance also lets `Path.evalHomotopy` (in
-`TauCeti.Topology.MappingSpace.Evaluation`) apply to diffeomorphisms. A path of
+On a compact source manifold with locally compact model, the weak Whitney topology makes evaluation
+of $`C^n` diffeomorphisms continuous in both the diffeomorphism and the point. For
+self-diffeomorphisms this gives continuity of the tautological action. The scoped
+{name}`ContinuousEval` instance also lets
+{name (scope := "TauCeti.Topology.MappingSpace.Evaluation")}`Path.evalHomotopy` (in
+{module -checked}`TauCeti.Topology.MappingSpace.Evaluation`) apply to diffeomorphisms. A path of
 diffeomorphisms traces an isotopy through the homeomorphisms underlying its points
-(`Diffeomorph.isotopyOfPath`), so diffeomorphisms joined by a path are isotopic
-(`Diffeomorph.isotopic_of_joined`).
+({forward}`Diffeomorph.isotopyOfPath`), so diffeomorphisms joined by a path are isotopic
+({forward}`Diffeomorph.isotopic_of_joined`).
 -/
 
 public section
@@ -46,16 +50,17 @@ theorem continuousEval_weakWhitney : ContinuousEval (M ≃ₘ^n⟮I, J⟯ N) M N
 scoped[TauCeti.DiffeomorphWeakWhitney] attribute [instance]
   Diffeomorph.continuousEval_weakWhitney
 
-/-- The natural action of `Diff(M)` on `M` is continuous jointly in the diffeomorphism and
-the point. -/
+/-- The natural action of $`\operatorname{Diff}(M)` on {lean}`M` is continuous jointly in the
+diffeomorphism and the point. -/
 theorem applyContinuousSMul : ContinuousSMul (M ≃ₘ^n⟮I, I⟯ M) M :=
   ⟨ContinuousEval.continuous_eval⟩
 
 scoped[TauCeti.DiffeomorphWeakWhitney] attribute [instance]
   Diffeomorph.applyContinuousSMul
 
-/-- A path `γ` of diffeomorphisms from `f` to `g`, for the weak Whitney topology, traces the
-isotopy `(t, x) ↦ γ t x` from `f` to `g`, every slice being a homeomorphism. -/
+/-- A path {lean}`γ` of diffeomorphisms from {lean}`f` to {lean}`g`, for the weak Whitney topology,
+traces the isotopy $`(t, x) \mapsto \gamma t x` from {lean}`f` to {lean}`g`, every slice being a
+homeomorphism. -/
 noncomputable def isotopyOfPath {f g : M ≃ₘ^n⟮I, J⟯ N} (γ : Path f g) :
     TauCeti.Isotopy f.toHomeomorph.toContinuousMap g.toHomeomorph.toContinuousMap where
   toFun p := γ p.1 p.2
@@ -64,7 +69,7 @@ noncomputable def isotopyOfPath {f g : M ≃ₘ^n⟮I, J⟯ N} (γ : Path f g) :
   map_one_left x := by simp
   prop' t := (γ t).toHomeomorph.isEmbedding
 
-/-- At time `t`, the isotopy traced by `γ` is the diffeomorphism `γ t`. -/
+/-- At time $`t`, the isotopy traced by {lean}`γ` is the diffeomorphism $`\gamma t`. -/
 @[simp]
 theorem isotopyOfPath_apply {f g : M ≃ₘ^n⟮I, J⟯ N} (γ : Path f g)
     (p : unitInterval × M) : isotopyOfPath γ p = γ p.1 p.2 :=

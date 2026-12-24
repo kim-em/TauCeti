@@ -6,41 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.HodgeForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann bilinear relations in weight one
 
-An effective Hodge structure of weight one has only the two Hodge components `H^{1,0}` and
-`H^{0,1}`, and its Weil operator `C` restricts to a complex structure on the real form of its
-lattice. For such a structure the Hodge–Riemann relations become the two classical **Riemann
-bilinear relations**, which speak only about real vectors: a nondegenerate alternating integral
-form `Q` polarizes the structure as soon as
+An effective Hodge structure of weight one has only the two Hodge components $`H^{1,0}` and
+$`H^{0,1}`, and its Weil operator $`C` restricts to a complex structure on the real form of its
+lattice. For such a structure the Hodge–Riemann relations become the two classical *Riemann
+bilinear relations*, which speak only about real vectors: a nondegenerate alternating integral
+form $`Q` polarizes the structure as soon as
 
-* `Q (C x) (C y) = Q x y` for all real `x` and `y`, and
-* `0 < Q (C x) x` for every nonzero real `x`.
+* $`Q(C(x), C(y)) = Q(x, y)` for all real $`x` and $`y`, and
+* $`0 < Q(C(x), x)` for every nonzero real $`x`.
 
 Both relations are also necessary — the first is
-`TauCeti.Hodge.IsPolarization.isOrthogonal_weilOperator` read on real vectors, and the second is
-`TauCeti.Hodge.IsPolarization.bilinForm_weilOperator_self_pos`, which holds in
-arbitrary weight — so among nondegenerate alternating forms the two relations characterize the
-polarizing ones. This is the shape in which a Riemann form on a lattice with a complex structure
-polarizes the weight-one Hodge structure it carries, as for the first cohomology of a complex
-torus.
+{name}`TauCeti.Hodge.IsPolarization.isOrthogonal_weilOperator` read on real vectors, and the second
+is {name}`TauCeti.Hodge.IsPolarization.bilinForm_weilOperator_self_pos`, which holds in arbitrary
+weight — so among nondegenerate alternating forms the two relations characterize the polarizing
+ones. This is the shape in which a Riemann form on a lattice with a complex structure polarizes the
+weight-one Hodge structure it carries, as for the first cohomology of a complex torus.
 
-Effectivity is what makes the two relations sufficient, and it is not decoration. The operator `C`
-acts on `H^{p,1-p}` by `i^{2p-1}`, so invariance of `Q` under `C` forces that component to be
-orthogonal to `H^{p',1-p'}` only when `p` and `p'` have the same parity. For an effective structure
-the sole orthogonality a polarization asks for is `H^{1,0}` against itself, a pair of equal — hence
-equal-parity — degrees. A non-effective weight-one structure also has components `H^{p,1-p}` with
-`p ∉ {0, 1}`, where the relations pair degrees of opposite parity, so it is not covered.
+Effectivity is what makes the two relations sufficient, and it is not decoration. The operator $`C`
+acts on $`H^{p,1-p}` by $`i^{2p-1}`, so invariance of $`Q` under $`C` forces that component to be
+orthogonal to $`H^{p',1-p'}` only when $`p` and $`p'` have the same parity. For an effective
+structure the sole orthogonality a polarization asks for is $`H^{1,0}` against itself, a pair of
+equal — hence equal-parity — degrees. A non-effective weight-one structure also has components
+$`H^{p,1-p}` with $`p \notin \{0, 1\}`, where the relations pair degrees of opposite parity, so it
+is not covered.
 
 ## Main declarations
 
-* `TauCeti.Hodge.isPolarization_of_weilOperator_invariant_on_realPoints_of_pos`: the Riemann
-  bilinear relations polarize an effective weight-one Hodge structure.
+* {forward}`TauCeti.Hodge.isPolarization_of_weilOperator_invariant_on_realPoints_of_pos`: the
+  Riemann bilinear relations polarize an effective weight-one Hodge structure.
 
-The conventions are those pinned in `TauCeti.Hodge.IsPolarization`; the relations follow Voisin,
-*Hodge Theory and Complex Algebraic Geometry I*, §7.1.2, and Peters–Steenbrink, *Mixed Hodge
+The conventions are those pinned in {name}`TauCeti.Hodge.IsPolarization`; the relations follow
+Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2, and Peters–Steenbrink, *Mixed Hodge
 Structures*, §2.
 -/
 
@@ -62,9 +65,10 @@ section WeightOne
 
 variable {hs : HodgeStructure hℂ 1}
 
-/-- The second Hodge–Riemann relation on `H^{1,0}`, from positivity on the real form. For `z` in
-`H^{1,0}` the vector `v = z + conj z` is a nonzero real vector, and `Q (C v) v = 2 i Q z (conj z)`,
-because `C` acts by `i` on `z` and by `-i` on `conj z` while `Q` kills both diagonal terms. -/
+/-- The second Hodge–Riemann relation on $`H^{1,0}`, from positivity on the real form. For {lean}`z`
+in $`H^{1,0}` the vector $`v = z + \operatorname{conj}(z)` is a nonzero real vector, and
+$`Q(C(v), v) = 2 i Q(z, \operatorname{conj}(z))`, because $`C` acts by $`i` on {lean}`z` and by
+$`-i` on $`\operatorname{conj}(z)` while {lean}`Q` kills both diagonal terms. -/
 private theorem pos_I_mul_of_mem_piece_one
     (hskewℂ : ∀ x y : Vℂ, bilinForm hℂ Q y x = -bilinForm hℂ Q x y)
     (hpos : ∀ x ∈ realPoints (latticeConj hℂ), x ≠ 0 →
@@ -126,8 +130,8 @@ private theorem bilinForm_weilOperator_eq_of_realPoints
       simpa using hinv x hx y hy
   simpa using DFunLike.congr_fun (DFunLike.congr_fun key x) y
 
-/-- The first Hodge–Riemann relation in weight one: if the complexified form is invariant under
-the Weil operator, then `F p` and `F (1 + 1 - p)` are orthogonal for an effective structure. -/
+/-- The first Hodge–Riemann relation in weight one: if the complexified form is invariant under the
+Weil operator, then {lean}`hs.F p` and $`F(1 + 1 - p)` are orthogonal for an effective structure. -/
 private theorem bilinForm_eq_zero_of_mem_F (heff : hs.IsEffective)
     (hiso : ∀ x y : Vℂ, bilinForm hℂ Q (hs.weilOperator x) (hs.weilOperator y) =
       bilinForm hℂ Q x y)
@@ -153,8 +157,8 @@ private theorem bilinForm_eq_zero_of_mem_F (heff : hs.IsEffective)
     rw [hbot, Submodule.mem_bot] at hx
     simp [hx]
 
-/-- The second Hodge–Riemann relation in weight one: `i ^ (2 p - 1) Q x (conj x)` is positive on
-`H^{p,1-p}` for an effective structure, from positivity on the real form. -/
+/-- The second Hodge–Riemann relation in weight one: $`i^{2p - 1} Q(x, \operatorname{conj}(x))` is
+positive on $`H^{p,1-p}` for an effective structure, from positivity on the real form. -/
 private theorem pos_I_zpow_mul_of_mem_piece (heff : hs.IsEffective)
     (hskewℂ : ∀ x y : Vℂ, bilinForm hℂ Q y x = -bilinForm hℂ Q x y)
     (hpos : ∀ x ∈ realPoints (latticeConj hℂ), x ≠ 0 →
@@ -184,16 +188,16 @@ private theorem pos_I_zpow_mul_of_mem_piece (heff : hs.IsEffective)
     rw [hbot, Submodule.mem_bot] at hx
     exact absurd hx hx0
 
-/-- **The Riemann bilinear relations polarize an effective weight-one Hodge structure.** Let `Q` be
-a nondegenerate antisymmetric form on the lattice of an effective Hodge structure of weight one,
-and let `C` be its Weil operator, a complex structure on the real form. If the complexification of
-`Q` is invariant under `C` on real vectors, and is positive on the pair `(C x, x)` for every
-nonzero real vector `x`, then `Q` polarizes the structure.
+/-- *The Riemann bilinear relations polarize an effective weight-one Hodge structure.* Let {lean}`Q`
+be a nondegenerate antisymmetric form on the lattice of an effective Hodge structure of weight one,
+and let $`C` be its Weil operator, a complex structure on the real form. If the complexification of
+{lean}`Q` is invariant under $`C` on real vectors, and is positive on the pair $`(C(x), x)` for
+every nonzero real vector $`x`, then {lean}`Q` polarizes the structure.
 
-Invariance under `C` gives the first Hodge–Riemann relation: on `H^{1,0}` the operator `C` acts by
-`i`, so invariance forces the form to vanish there, and in weight one that is the only relation to
-check. Positivity on the real form gives the second: a nonzero class of `H^{1,0}` and its conjugate
-add up to a nonzero real vector on which the hypothesis applies. -/
+Invariance under $`C` gives the first Hodge–Riemann relation: on $`H^{1,0}` the operator $`C` acts
+by $`i`, so invariance forces the form to vanish there, and in weight one that is the only relation
+to check. Positivity on the real form gives the second: a nonzero class of $`H^{1,0}` and its
+conjugate add up to a nonzero real vector on which the hypothesis applies. -/
 theorem isPolarization_of_weilOperator_invariant_on_realPoints_of_pos (heff : hs.IsEffective)
     (hskew : ∀ x y, Q y x = -Q x y) (hnd : Q.Nondegenerate)
     (hinv : ∀ x ∈ realPoints (latticeConj hℂ), ∀ y ∈ realPoints (latticeConj hℂ),

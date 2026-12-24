@@ -9,24 +9,28 @@ public import Mathlib.Geometry.Euclidean.Altitude
 public import TauCeti.LinearAlgebra.AffineSpace.Simplex.AffineBasis
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights and facet normals of a simplex
 
 The height from a vertex of a simplex is the distance from that vertex to the affine span of the
 opposite face, so it is at most the distance from the vertex to any point of that span
-(`Affine.Simplex.height_le_dist_of_mem_affineSpan`), and in particular at most the length of every
-edge at the vertex (`Affine.Simplex.height_le_dist`).
+({forward}`Affine.Simplex.height_le_dist_of_mem_affineSpan`), and in particular at most the length
+of every edge at the vertex ({forward}`Affine.Simplex.height_le_dist`).
 
-The unit vector along the altitude from the vertex `vᵢ` to its foot is the outward unit normal
-`Affine.Simplex.facetNormal` of the facet opposite `vᵢ`. It is orthogonal to that facet
-(`Affine.Simplex.inner_vsub_facetNormal_eq_zero`), and `vᵢ` lies at signed distance `-hᵢ` from the
-facet in its direction (`Affine.Simplex.inner_points_vsub_facetNormal`). For a simplex spanning the
-space, the `i`-th barycentric coordinate is the signed distance to the opposite facet in units of
-the height, `λᵢ(x) = ⟪aᵢ - x, nᵢ⟫ / hᵢ` with `aᵢ` the foot of the altitude
-(`Affine.Simplex.coord_affineBasis_eq_inner`). So near a point of the facet where the other
-barycentric coordinates are positive, the open simplex is the half-space on which `⟪·, nᵢ⟫` is
-smaller (`Affine.Simplex.eventually_mem_interior_closedInterior_iff`), and `nᵢ` is the normal of
+The unit vector along the altitude from the vertex $`v_i` to its foot is the outward unit normal
+{forward}`Affine.Simplex.facetNormal` of the facet opposite $`v_i`. It is orthogonal to that facet
+({forward}`Affine.Simplex.inner_vsub_facetNormal_eq_zero`), and $`v_i` lies at signed distance
+$`-h_i` from the facet in its direction ({forward}`Affine.Simplex.inner_points_vsub_facetNormal`).
+For a simplex spanning the space, the $`i`-th barycentric coordinate is the signed distance to the
+opposite facet in units of the height, $`\lambda_i(x) = \langle a_i - x, n_i \rangle / h_i` with
+$`a_i` the foot of the altitude ({forward}`Affine.Simplex.coord_affineBasis_eq_inner`). So near a
+point of the facet where the other barycentric coordinates are positive, the open simplex is the
+half-space on which $`\langle \cdot, n_i \rangle` is smaller
+({forward}`Affine.Simplex.eventually_mem_interior_closedInterior_iff`), and $`n_i` is the normal of
 its boundary in the divergence theorem.
 -/
 
@@ -63,8 +67,8 @@ theorem norm_altitudeFoot_vsub_points (i : Fin (n + 1)) :
 
 open scoped RealInnerProductSpace
 
-/-- The outward unit normal of the facet of a simplex opposite the vertex `vᵢ`: the unit vector
-along the altitude from `vᵢ`, pointing from `vᵢ` towards its foot on the facet. -/
+/-- The outward unit normal of the facet of a simplex opposite the vertex $`v_i`: the unit vector
+along the altitude from $`v_i`, pointing from $`v_i` towards its foot on the facet. -/
 noncomputable def facetNormal (i : Fin (n + 1)) : V :=
   (s.height i)⁻¹ • (s.altitudeFoot i -ᵥ s.points i)
 
@@ -90,8 +94,8 @@ theorem inner_vsub_facetNormal_eq_zero {i : Fin (n + 1)} {p q : P}
   rw [← direction_affineSpan, ← range_faceOpposite_points]
   exact EuclideanGeometry.vsub_orthogonalProjection_mem_direction_orthogonal _ _
 
-/-- The facet normal points away from the opposite vertex: the vertex `vᵢ` lies at signed distance
-`-hᵢ` from the facet opposite it, measured along the facet normal. -/
+/-- The facet normal points away from the opposite vertex: the vertex $`v_i` lies at signed distance
+$`-h_i` from the facet opposite it, measured along the facet normal. -/
 theorem inner_points_vsub_facetNormal {i : Fin (n + 1)} {p : P}
     (hp : p ∈ affineSpan ℝ (s.points '' {i}ᶜ)) :
     ⟪s.points i -ᵥ p, s.facetNormal i⟫ = -s.height i := by
@@ -102,9 +106,9 @@ theorem inner_points_vsub_facetNormal {i : Fin (n + 1)} {p : P}
   have := (s.height_pos i).ne'
   field_simp
 
-/-- **Barycentric coordinates as signed distances.** For a simplex spanning the space, the `i`-th
-barycentric coordinate of `x` is its signed distance from the facet opposite `vᵢ`, measured
-against the facet normal, in units of the height `hᵢ`. -/
+/-- *Barycentric coordinates as signed distances.* For a simplex spanning the space, the
+{lean}`i`-th barycentric coordinate of {lean}`x` is its signed distance from the facet opposite
+$`v_i`, measured against the facet normal, in units of the height $`h_i`. -/
 theorem coord_affineBasis_eq_inner (hs : affineSpan ℝ (range s.points) = ⊤) (i : Fin (n + 1))
     (x : P) :
     (s.affineBasis hs).coord i x = ⟪s.altitudeFoot i -ᵥ x, s.facetNormal i⟫ / s.height i := by
@@ -134,9 +138,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 include hK
 
-/-- **The cell near a facet is a half-space.** Near a point `x` of the closed facet opposite `vᵢ`
-whose other barycentric coordinates are positive, the open cell is the open half-space
-`{z | ⟪z - x, nᵢ⟫ < 0}` bounded by the facet. -/
+/-- *The cell near a facet is a half-space.* Near a point {lean}`x` of the closed facet opposite
+$`v_i` whose other barycentric coordinates are positive, the open cell is the open half-space
+$`\{z \mid \langle z - x, n_i \rangle < 0\}` bounded by the facet. -/
 theorem eventually_mem_interior_closedInterior_iff {i : Fin (n + 1)} {x : E}
     (hx : x ∈ (K.faceOpposite i).closedInterior)
     (hxj : ∀ j, j ≠ i → 0 < (K.affineBasis hK).coord j x) :

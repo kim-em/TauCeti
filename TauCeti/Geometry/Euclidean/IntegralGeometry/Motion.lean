@@ -8,41 +8,48 @@ module
 public import TauCeti.Geometry.Euclidean.IntegralGeometry.Rotation
 public import TauCeti.Geometry.Euclidean.Volume.UnitBall
 public import TauCeti.Topology.Algebra.Group.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant measure on rigid motions
 
-A rigid motion of `ℝ^d = EuclideanSpace ℝ (Fin d)` is a map `x ↦ ϑ x + t` with `ϑ` in the
-orthogonal group `O(d) = Matrix.orthogonalGroup (Fin d) ℝ` and `t` a vector. The motions are
-parametrized by the pairs `(ϑ, t)`, and the **motion measure** `TauCeti.motionMeasure d` is the
-product of the rotation probability `TauCeti.rotationMeasure d` and Lebesgue measure. In these
-parameters the composite of `(ϑ, t)` with a fixed motion `(η, s)` is `(η ϑ, η t + s)` on the left
-and `(ϑ η, ϑ s + t)` on the right, and the inverse of `(ϑ, t)` is `(ϑ⁻¹, -ϑ⁻¹ t)`; the motion
-measure is invariant under all three maps. The motions that carry a given point into a set `A`
-have motion measure `volume A`.
+A rigid motion of $`\mathbb{R}^d` = {forward_lean}`EuclideanSpace ℝ (Fin d)` is a map
+$`x \mapsto \vartheta x + t` with $`\vartheta` in the orthogonal group $`O(d)` =
+{forward_lean}`Matrix.orthogonalGroup (Fin d) ℝ` and $`t` a vector. The motions are parametrized by
+the pairs $`(\vartheta, t)`, and the *motion measure* {forward_lean}`TauCeti.motionMeasure d` is the
+product of the rotation probability {forward_lean}`TauCeti.rotationMeasure d` and Lebesgue measure.
+In these parameters the composite of $`(\vartheta, t)` with a fixed motion $`(\eta, s)` is
+$`(\eta \vartheta, \eta t + s)` on the left and $`(\vartheta \eta, \vartheta s + t)` on the right,
+and the inverse of $`(\vartheta, t)` is $`(\vartheta^{-1}, -\vartheta^{-1} t)`; the motion measure
+is invariant under all three maps. The motions that carry a given point into a set $`A` have motion
+measure $`\operatorname{volume}(A)`.
 
 ## Main definitions
 
-* `TauCeti.motion`: the rigid motion `x ↦ ϑ x + t`.
-* `TauCeti.motionMeasure`: the invariant measure on rigid motions, in the parameters `(ϑ, t)`.
+* {forward}`TauCeti.motion`: the rigid motion $`x \mapsto \vartheta x + t`.
+* {forward}`TauCeti.motionMeasure`: the invariant measure on rigid motions, in the parameters
+  $`(\vartheta, t)`.
 
 ## Main results
 
-* `TauCeti.motion_motion`, `TauCeti.motion_inv_neg_motion`: composition and inversion of motions
-  in the parameters.
-* `AffineIsometryEquiv.motion_ofLinearIsometryEquiv`: every affine isometry of `ℝ^d` is a
-  rigid motion.
-* `TauCeti.measurePreserving_motionMeasure_mul_left`,
-  `TauCeti.measurePreserving_motionMeasure_mul_right`,
-  `TauCeti.measurePreserving_motionMeasure_inv`: invariance of the motion measure under
+* {forward}`TauCeti.motion_motion`, {forward}`TauCeti.motion_inv_neg_motion`: composition and
+  inversion of motions in the parameters.
+* {forward}`AffineIsometryEquiv.motion_ofLinearIsometryEquiv`: every affine isometry of
+  $`\mathbb{R}^d` is a rigid motion.
+* {forward}`TauCeti.measurePreserving_motionMeasure_mul_left`,
+  {forward}`TauCeti.measurePreserving_motionMeasure_mul_right`,
+  {forward}`TauCeti.measurePreserving_motionMeasure_inv`: invariance of the motion measure under
   composition with a fixed motion on either side and under inversion.
-* `TauCeti.motionMeasure_setOf_motion_mem`: the motions that carry `x` into `A` have measure
-  `volume A`, for every set `A`.
-* `TauCeti.motionMeasure_spec`: the three invariances, and the value `ω_d` for the unit ball.
+* {forward}`TauCeti.motionMeasure_setOf_motion_mem`: the motions that carry $`x` into $`A` have
+  measure $`\operatorname{volume}(A)`, for every set $`A`.
+* {forward}`TauCeti.motionMeasure_spec`: the three invariances, and the value $`\omega_d` for the
+  unit ball.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 13.2.10,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 13.2.10,
   p. 586, and (13.8), p. 587.
 -/
 
@@ -57,37 +64,38 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- The **rigid motion** `x ↦ ϑ x + t` of `ℝ^d`, for an orthogonal matrix `ϑ` and a vector
-`t`. -/
+/-- The *rigid motion* $`x \mapsto \vartheta x + t` of $`\mathbb{R}^d`, for an orthogonal matrix
+$`\vartheta` and a vector {lean}`t`. -/
 def motion (g : Matrix.orthogonalGroup (Fin d) ℝ) (t x : EuclideanSpace ℝ (Fin d)) :
     EuclideanSpace ℝ (Fin d) :=
   toLinearIsometryEquiv g x + t
 
-/-- The rigid motion with parameters `(ϑ, t)` is `x ↦ ϑ x + t`. -/
+/-- The rigid motion with parameters $`(\vartheta, t)` is $`x \mapsto \vartheta x + t`. -/
 theorem motion_def (g : Matrix.orthogonalGroup (Fin d) ℝ) (t x : EuclideanSpace ℝ (Fin d)) :
     motion g t x = toLinearIsometryEquiv g x + t :=
   (rfl)
 
-/-- The motion with parameters `(1, t)` is the translation by `t`. -/
+/-- The motion with parameters $`(1, t)` is the translation by {lean}`t`. -/
 @[simp]
 theorem motion_one (t x : EuclideanSpace ℝ (Fin d)) : motion 1 t x = x + t := by
   rw [motion_def, map_one, LinearIsometryEquiv.coe_one, id_eq]
 
-/-- The motion with parameters `(ϑ, 0)` is the rotation `ϑ`. -/
+/-- The motion with parameters $`(\vartheta, 0)` is the rotation $`\vartheta`. -/
 @[simp]
 theorem motion_zero (g : Matrix.orthogonalGroup (Fin d) ℝ) (x : EuclideanSpace ℝ (Fin d)) :
     motion g 0 x = toLinearIsometryEquiv g x := by
   rw [motion_def, add_zero]
 
-/-- Composition of rigid motions in the parameters: `(η, s) ∘ (ϑ, t) = (η ϑ, η t + s)`. -/
+/-- Composition of rigid motions in the parameters:
+$`(\eta, s) \circ (\vartheta, t) = (\eta \vartheta, \eta t + s)`. -/
 theorem motion_motion (h g : Matrix.orthogonalGroup (Fin d) ℝ)
     (s t x : EuclideanSpace ℝ (Fin d)) :
     motion h s (motion g t x) = motion (h * g) (toLinearIsometryEquiv h t + s) x := by
   rw [motion_def, motion_def, motion_def, map_add,
     Matrix.UnitaryGroup.toLinearIsometryEquiv_mul_apply, add_assoc]
 
-/-- Inversion of rigid motions in the parameters: the motion `(ϑ⁻¹, -ϑ⁻¹ t)` undoes
-`(ϑ, t)`. -/
+/-- Inversion of rigid motions in the parameters: the motion $`(\vartheta^{-1}, -\vartheta^{-1} t)`
+undoes $`(\vartheta, t)`. -/
 @[simp]
 theorem motion_inv_neg_motion (g : Matrix.orthogonalGroup (Fin d) ℝ)
     (t x : EuclideanSpace ℝ (Fin d)) :
@@ -100,7 +108,7 @@ theorem isometry_motion (g : Matrix.orthogonalGroup (Fin d) ℝ) (t : EuclideanS
     Isometry (motion g t) :=
   (isometry_add_right t).comp (toLinearIsometryEquiv g).isometry
 
-/-- The rigid motion `ϑ x + t` is jointly continuous in `ϑ`, `t` and `x`. -/
+/-- The rigid motion $`\vartheta x + t` is jointly continuous in $`\vartheta`, $`t` and $`x`. -/
 theorem continuous_motion :
     Continuous fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ×
       EuclideanSpace ℝ (Fin d) ↦ motion p.1 p.2.1 p.2.2 := by
@@ -114,15 +122,16 @@ theorem continuous_motion :
   simp only [motion_def]
   exact hrot.add (continuous_fst.comp continuous_snd)
 
-/-- The rigid motion `ϑ x + t` is jointly measurable in `ϑ`, `t` and `x`. -/
+/-- The rigid motion $`\vartheta x + t` is jointly measurable in $`\vartheta`, {lean}`t` and $`x`.
+-/
 theorem measurable_motion :
     Measurable fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ×
       EuclideanSpace ℝ (Fin d) ↦ motion p.1 p.2.1 p.2.2 :=
   continuous_motion.measurable
 
-/-- The **invariant measure on rigid motions**, in the parameters `(ϑ, t)` of the motion
-`x ↦ ϑ x + t`: the product of the rotation probability on `O(d)` and Lebesgue measure on
-`ℝ^d`. -/
+/-- The *invariant measure on rigid motions*, in the parameters $`(\vartheta, t)` of the motion
+$`x \mapsto \vartheta x + t`: the product of the rotation probability on $`O(d)` and Lebesgue
+measure on $`\mathbb{R}^d`. -/
 def motionMeasure (d : ℕ) :
     Measure (Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d)) :=
   (rotationMeasure d).prod volume
@@ -142,8 +151,8 @@ theorem motionMeasure_prod (S : Set (Matrix.orthogonalGroup (Fin d) ℝ))
     motionMeasure d (S ×ˢ A) = rotationMeasure d S * volume A := by
   rw [motionMeasure_def, Measure.prod_prod]
 
-/-- The motion measure is invariant under composition with a fixed motion `(η, s)` on the left,
-which is `(ϑ, t) ↦ (η ϑ, η t + s)` in the parameters. -/
+/-- The motion measure is invariant under composition with a fixed motion $`(\eta, s)` on the left,
+which is $`(\vartheta, t) \mapsto (\eta \vartheta, \eta t + s)` in the parameters. -/
 theorem measurePreserving_motionMeasure_mul_left (h : Matrix.orthogonalGroup (Fin d) ℝ)
     (s : EuclideanSpace ℝ (Fin d)) :
     MeasurePreserving (fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ↦
@@ -151,8 +160,8 @@ theorem measurePreserving_motionMeasure_mul_left (h : Matrix.orthogonalGroup (Fi
   (measurePreserving_mul_left (rotationMeasure d) h).prod
     ((measurePreserving_add_right volume s).comp (toLinearIsometryEquiv h).measurePreserving)
 
-/-- The motion measure is invariant under composition with a fixed motion `(η, s)` on the right,
-which is `(ϑ, t) ↦ (ϑ η, ϑ s + t)` in the parameters. -/
+/-- The motion measure is invariant under composition with a fixed motion $`(\eta, s)` on the right,
+which is $`(\vartheta, t) \mapsto (\vartheta \eta, \vartheta s + t)` in the parameters. -/
 theorem measurePreserving_motionMeasure_mul_right (h : Matrix.orthogonalGroup (Fin d) ℝ)
     (s : EuclideanSpace ℝ (Fin d)) :
     MeasurePreserving (fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ↦
@@ -164,7 +173,7 @@ theorem measurePreserving_motionMeasure_mul_right (h : Matrix.orthogonalGroup (F
     (ae_of_all _ fun _ ↦ (measurePreserving_add_left volume _).map_eq)
 
 /-- The motion measure is invariant under inversion of motions, which is
-`(ϑ, t) ↦ (ϑ⁻¹, -ϑ⁻¹ t)` in the parameters. -/
+$`(\vartheta, t) \mapsto (\vartheta^{-1}, -\vartheta^{-1} t)` in the parameters. -/
 theorem measurePreserving_motionMeasure_inv :
     MeasurePreserving (fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ↦
       (p.1⁻¹, -toLinearIsometryEquiv p.1⁻¹ p.2)) (motionMeasure d) (motionMeasure d) := by
@@ -179,15 +188,16 @@ theorem measurePreserving_motionMeasure_inv :
     (ae_of_all _ fun g ↦ ((Measure.measurePreserving_neg volume).comp
       (toLinearIsometryEquiv g⁻¹).measurePreserving).map_eq)
 
-/-- The second component of the shear `(ϑ, t) ↦ (ϑ, ϑ x + t)` is jointly measurable. -/
+/-- The second component of the shear $`(\vartheta, t) \mapsto (\vartheta, \vartheta x + t)` is
+jointly measurable. -/
 private theorem measurable_uncurry_motion (x : EuclideanSpace ℝ (Fin d)) :
     Measurable (uncurry fun (g : Matrix.orthogonalGroup (Fin d) ℝ)
       (t : EuclideanSpace ℝ (Fin d)) ↦ motion g t x) :=
   measurable_motion.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const))
 
-/-- The shear `(ϑ, t) ↦ (ϑ, ϑ x + t)` of the parameter space of the motions, as a measurable
-equivalence: its second component is the image of `x` under the motion, and its inverse is the
-shear of `-x`. -/
+/-- The shear $`(\vartheta, t) \mapsto (\vartheta, \vartheta x + t)` of the parameter space of the
+motions, as a measurable equivalence: its second component is the image of {lean}`x` under the
+motion, and its inverse is the shear of $`-x`. -/
 private def motionShear (x : EuclideanSpace ℝ (Fin d)) :
     Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ≃ᵐ
       Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) :=
@@ -208,8 +218,8 @@ private theorem measurePreserving_motionShear (x : EuclideanSpace ℝ (Fin d)) :
     using 1
   exact funext (motionShear_apply x)
 
-/-- The motions that carry a point `x` into a set `A` have motion measure `volume A`. No
-measurability of `A` is needed. -/
+/-- The motions that carry a point {lean}`x` into a set {lean}`A` have motion measure
+{lean}`volume A`. No measurability of {lean}`A` is needed. -/
 @[simp]
 theorem motionMeasure_setOf_motion_mem (x : EuclideanSpace ℝ (Fin d))
     (A : Set (EuclideanSpace ℝ (Fin d))) :
@@ -221,9 +231,9 @@ theorem motionMeasure_setOf_motion_mem (x : EuclideanSpace ℝ (Fin d))
   rw [hpre, (measurePreserving_motionShear x).measure_preimage_equiv, motionMeasure_prod,
     measure_univ, one_mul]
 
-/-- **The motion measure.** `motionMeasure d` is invariant under composition with a fixed motion
+/-- *The motion measure.* {lean}`motionMeasure d` is invariant under composition with a fixed motion
 on the left and on the right and under inversion, and the motions that carry a given point into
-the closed unit ball have measure `ω_d`, the volume of the unit ball of `ℝ^d`. -/
+the closed unit ball have measure $`\omega_d`, the volume of the unit ball of $`\mathbb{R}^d`. -/
 theorem motionMeasure_spec (h : Matrix.orthogonalGroup (Fin d) ℝ)
     (s x : EuclideanSpace ℝ (Fin d)) :
     MeasurePreserving (fun p : Matrix.orthogonalGroup (Fin d) ℝ × EuclideanSpace ℝ (Fin d) ↦
@@ -238,8 +248,8 @@ theorem motionMeasure_spec (h : Matrix.orthogonalGroup (Fin d) ℝ)
   rw [motionMeasure_setOf_motion_mem, volume_closedBall_eq_unitBallVolume_mul _ zero_le_one,
     ENNReal.ofReal_one, one_pow, mul_one, finrank_euclideanSpace_fin]
 
-/-- Every affine isometry `f` of `ℝ^d` is a rigid motion: its rotation is the orthogonal matrix
-of the linear part of `f`, and its translation is `f 0`. -/
+/-- Every affine isometry {lean}`f` of $`\mathbb{R}^d` is a rigid motion: its rotation is the
+orthogonal matrix of the linear part of {lean}`f`, and its translation is {lean}`f 0`. -/
 theorem _root_.AffineIsometryEquiv.motion_ofLinearIsometryEquiv
     (f : EuclideanSpace ℝ (Fin d) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin d)) :
     motion (Matrix.UnitaryGroup.ofLinearIsometryEquiv f.linearIsometryEquiv) (f 0) = f := by

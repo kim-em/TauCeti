@@ -9,53 +9,59 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Relative
 public import TauCeti.Algebra.Homology.ModuleCat.Biprod
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Cone
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Deligne cone as a mapping cocone
 
-For a real Dolbeault complex `A` and an integer `p`, the Deligne arrow is the map of real cochain
+For a real Dolbeault complex $`A` and an integer $`p`, the Deligne arrow is the map of real cochain
 complexes
 
-`φ : A_ℝ(p) ⊞ FᵖA ⟶ A`, `(r, f) ↦ f - r`,
+$`\varphi : A_{\mathbb{R}}(p) \boxplus F^pA \to A`, $`(r, f) \mapsto f - r`,
 
-from the biproduct of the twisted real part `A_ℝ(p)` and the Hodge filtration step `FᵖA` to `A`
-(`TauCeti.Hodge.DolbeaultComplex.twistComplex`,
-`TauCeti.Hodge.DolbeaultComplex.hodgeFiltrationComplex`,
-`TauCeti.Hodge.DolbeaultComplex.totalComplex`). The real Deligne complex in twist `p` is its
+from the biproduct of the twisted real part $`A_{\mathbb{R}}(p)` and the Hodge filtration step
+$`F^pA` to $`A` ({name}`TauCeti.Hodge.DolbeaultComplex.twistComplex`,
+{name}`TauCeti.Hodge.DolbeaultComplex.hodgeFiltrationComplex`,
+{name}`TauCeti.Hodge.DolbeaultComplex.totalComplex`). The real Deligne complex in twist $`p` is its
 homotopy fibre. This file identifies the explicit Deligne cone
-`TauCeti.Hodge.DolbeaultComplex.deligneCone`, with terms `(r, f, ω)` and differential
-`(r, f, ω) ↦ (d r, d f, f - r - d ω)`, with Mathlib's mapping cocone of `φ`, the mapping cone
-`CochainComplex.mappingCone φ` shifted by `-1`. In degree `n` the isomorphism sends `(r, f, ω)` to
-the vector whose relative coordinates
-(`CochainComplex.mappingCocone.relativeCoordinates`) are `((r, f), ω)`; in these coordinates the
-differential of the mapping cocone is `(a, b) ↦ (d a, φ a - d b)`.
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneCone`, with terms $`(r, f, \omega)` and differential
+$`(r, f, \omega) \mapsto (d r, d f, f - r - d \omega)`, with Mathlib's mapping cocone of $`\varphi`,
+the mapping cone $`\operatorname{mappingCone}(\varphi)` shifted by $`-1`. In degree $`n` the
+isomorphism sends $`(r, f, \omega)` to the vector whose relative coordinates
+({name}`CochainComplex.mappingCocone.relativeCoordinates`) are $`((r, f), \omega)`; in these
+coordinates the differential of the mapping cocone is $`(a, b) \mapsto (d a, \varphi a - d b)`.
 
-Through this isomorphism the Deligne cone, and hence the small Deligne complex `D(A, p)` which is
+Through this isomorphism the Deligne cone, and hence the small Deligne complex $`D(A, p)` which is
 homotopy equivalent to it, inherits the distinguished triangles of Mathlib's mapping cones. The
 isomorphism is natural in morphisms of real Dolbeault complexes: a morphism induces a commutative
 square of Deligne arrows, and the isomorphism carries the induced map of Deligne cones
-`TauCeti.Hodge.DolbeaultComplex.deligneConeMap` to the map of mapping cocones of that square.
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneConeMap` to the map of mapping cocones of that square.
 
 ## Main definitions
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneArrowSource`: the biproduct `A_ℝ(p) ⊞ FᵖA`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneArrow`: the Deligne arrow `A_ℝ(p) ⊞ FᵖA ⟶ A`.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeIsoMappingCocone`: the isomorphism of the Deligne
-  cone with the mapping cocone of the Deligne arrow.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneArrowSource`: the biproduct
+  $`A_{\mathbb{R}}(p) \boxplus F^pA`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneArrow`: the Deligne arrow
+  $`A_{\mathbb{R}}(p) \boxplus F^pA \to A`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeIsoMappingCocone`: the isomorphism of the
+  Deligne cone with the mapping cocone of the Deligne arrow.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.deligneArrow_f_apply`: the Deligne arrow is `(r, f) ↦ f - r`.
-* `TauCeti.Hodge.DolbeaultComplex.relativeCoordinates_deligneConeIsoMappingCocone_hom_f`: the
-  relative coordinates of the image of `(r, f, ω)` are `((r, f), ω)`.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.deligneArrow_comp_totalMap`: the Deligne arrows commute with
-  the maps induced by a morphism of real Dolbeault complexes.
-* `TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_deligneConeIsoMappingCocone_hom`: the
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneArrow_f_apply`: the Deligne arrow is
+  $`(r, f) \mapsto f - r`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.relativeCoordinates_deligneConeIsoMappingCocone_hom_f`:
+  the relative coordinates of the image of $`(r, f, \omega)` are $`((r, f), \omega)`.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.deligneArrow_comp_totalMap`: the Deligne arrows
+  commute with the maps induced by a morphism of real Dolbeault complexes.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.deligneConeMap_comp_deligneConeIsoMappingCocone_hom`: the
   isomorphism is natural.
 
 ## References
 
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), §5.1 and Definition 5.9.
 -/
 
@@ -76,13 +82,13 @@ variable {A : Type u} [AddCommGroup A] [Module ℂ A] {𝒜 : ℤ × ℤ → Sub
 
 /-! ### The Deligne arrow -/
 
-/-- The biproduct `A_ℝ(p) ⊞ FᵖA` of the twisted real part and the Hodge filtration step of a real
-Dolbeault complex: the source of the Deligne arrow. -/
+/-- The biproduct $`A_{\mathbb{R}}(p) \boxplus F^pA` of the twisted real part and the Hodge
+filtration step of a real Dolbeault complex: the source of the Deligne arrow. -/
 noncomputable abbrev deligneArrowSource (p : ℤ) : CochainComplex (ModuleCat.{u} ℝ) ℤ :=
   X.twistComplex p ⊞ X.hodgeFiltrationComplex p
 
-/-- The Deligne arrow `A_ℝ(p) ⊞ FᵖA ⟶ A`, `(r, f) ↦ f - r`, the difference of the inclusions of the
-Hodge filtration step and of the twisted real part. -/
+/-- The Deligne arrow $`A_{\mathbb{R}}(p) \boxplus F^pA \to A`, $`(r, f) \mapsto f - r`, the
+difference of the inclusions of the Hodge filtration step and of the twisted real part. -/
 noncomputable def deligneArrow (p : ℤ) : X.deligneArrowSource p ⟶ X.totalComplex :=
   biprod.desc (-X.twistToTotal p) (X.hodgeFiltrationToTotal p)
 
@@ -97,7 +103,7 @@ theorem inr_deligneArrow (p : ℤ) :
     biprod.inr ≫ X.deligneArrow p = X.hodgeFiltrationToTotal p :=
   biprod.inr_desc _ _
 
-/-- The Deligne arrow is `(r, f) ↦ f - r`. -/
+/-- The Deligne arrow is $`(r, f) \mapsto f - r`. -/
 @[simp]
 theorem deligneArrow_f_apply (p n : ℤ) (x : (X.deligneArrowSource p).X n) :
     Subtype.val (p := (· ∈ totalPiece 𝒜 n)) ((X.deligneArrow p).f n x) =
@@ -116,20 +122,21 @@ section Coordinates
 
 variable {X}
 
-/-- The component `r` of a vector `(r, f, ω)` of the Deligne cone, in `A_ℝ(p)`. -/
+/-- The component $`r` of a vector $`(r, f, \omega)` of the Deligne cone, in $`A_{\mathbb{R}}(p)`.
+-/
 private noncomputable def coneTwist (p n : ℤ) :
     (X.deligneCone p).X n →ₗ[ℝ] (X.twistComplex p).X n :=
   (LinearMap.fst ℝ A (A × A)).restrict (p := X.deligneConePiece p n) (q := X.twistPiece p n)
     fun _ hx ↦ (mem_deligneConePiece.1 hx).1
 
-/-- The component `f` of a vector `(r, f, ω)` of the Deligne cone, in `FᵖA`. -/
+/-- The component $`f` of a vector $`(r, f, \omega)` of the Deligne cone, in $`F^pA`. -/
 private noncomputable def coneHodge (p n : ℤ) :
     (X.deligneCone p).X n →ₗ[ℝ] (X.hodgeFiltrationComplex p).X n :=
   (LinearMap.fst ℝ A A ∘ₗ LinearMap.snd ℝ A (A × A)).restrict (p := X.deligneConePiece p n)
     (q := hodgeFiltrationPiece 𝒜 p n) fun _ hx ↦ (mem_deligneConePiece.1 hx).2.1
 
-/-- The component `ω` of a vector `(r, f, ω)` of the Deligne cone in degree `n`, in `Aᵠ` for
-`q = n - 1`. -/
+/-- The component $`\omega` of a vector $`(r, f, \omega)` of the Deligne cone in degree {lean}`n`,
+in $`A^q` for $`q = n - 1`. -/
 private noncomputable def coneTotal (p n q : ℤ) (hq : n - 1 = q) :
     (X.deligneCone p).X n →ₗ[ℝ] (X.totalComplex).X q :=
   (LinearMap.snd ℝ A A ∘ₗ LinearMap.snd ℝ A (A × A)).restrict (p := X.deligneConePiece p n)
@@ -153,7 +160,7 @@ private theorem coe_coneTotal (p n q : ℤ) (hq : n - 1 = q) (x : (X.deligneCone
       (Subtype.val (p := (· ∈ X.deligneConePiece p n)) x).2.2 :=
   (rfl)
 
-/-- The pair coordinates `((r, f), ω)` of a vector `(r, f, ω)` of the Deligne cone. -/
+/-- The pair coordinates $`((r, f), \omega)` of a vector $`(r, f, \omega)` of the Deligne cone. -/
 private noncomputable def toPair (p n q : ℤ) (hq : n - 1 = q) :
     (X.deligneCone p).X n →ₗ[ℝ] (X.deligneArrowSource p).X n × (X.totalComplex).X q :=
   (((biprod.inl : _ ⟶ X.deligneArrowSource p).f n).hom ∘ₗ coneTwist p n +
@@ -166,7 +173,7 @@ private theorem toPair_apply (p n q : ℤ) (hq : n - 1 = q) (x : (X.deligneCone 
         (biprod.inr : _ ⟶ X.deligneArrowSource p).f n (coneHodge p n x), coneTotal p n q hq x) :=
   (rfl)
 
-/-- The vector of the Deligne cone with pair coordinates `((r, f), ω)`. -/
+/-- The vector of the Deligne cone with pair coordinates $`((r, f), \omega)`. -/
 private noncomputable def ofPair (p n q : ℤ) (hq : n - 1 = q) :
     (X.deligneArrowSource p).X n × (X.totalComplex).X q →ₗ[ℝ] (X.deligneCone p).X n :=
   let K := (X.deligneArrowSource p).X n
@@ -207,7 +214,7 @@ private theorem toPair_ofPair (p n q : ℤ) (hq : n - 1 = q)
   exact Prod.ext rfl (Subtype.ext (by simp))
 
 /-- In pair coordinates the differential of the Deligne cone is the differential
-`(a, b) ↦ (d a, φ a - d b)` of the mapping cocone of the Deligne arrow `φ`. -/
+$`(a, b) \mapsto (d a, \varphi a - d b)` of the mapping cocone of the Deligne arrow $`\varphi`. -/
 private theorem toPair_d (p n q : ℤ) (hq : n - 1 = q) (x : (X.deligneCone p).X n) :
     toPair p (n + 1) n (by omega) ((X.deligneCone p).d n (n + 1) x) =
       ((X.deligneArrowSource p).d n (n + 1) (toPair p n q hq x).1,
@@ -230,8 +237,8 @@ private theorem toPair_d (p n q : ℤ) (hq : n - 1 = q) (x : (X.deligneCone p).X
     simp
 
 variable (X) in
-/-- The term `Kⁿ` of the Deligne cone is the term in degree `n` of the mapping cocone of the
-Deligne arrow, through the pair coordinates `((r, f), ω)` of `(r, f, ω)`. -/
+/-- The term $`K^n` of the Deligne cone is the term in degree {lean}`n` of the mapping cocone of the
+Deligne arrow, through the pair coordinates $`((r, f), \omega)` of $`(r, f, \omega)`. -/
 private noncomputable def coneXEquiv (p n q : ℤ) (hq : n + -1 = q) :
     (X.deligneCone p).X n ≃ₗ[ℝ] (mappingCocone (X.deligneArrow p)).X n :=
   LinearEquiv.ofLinearMap (toPair p n q (by omega)) (ofPair p n q (by omega))
@@ -263,9 +270,10 @@ end Coordinates
 
 /-! ### The isomorphism with the mapping cocone -/
 
-/-- The Deligne cone `fib(A_ℝ(p) ⊕ FᵖA → A)` is Mathlib's mapping cocone, the mapping cone shifted
-by `-1`, of the Deligne arrow `TauCeti.Hodge.DolbeaultComplex.deligneArrow`. In degree `n` it
-sends `(r, f, ω)` to the vector with relative coordinates `((r, f), ω)`. -/
+/-- The Deligne cone $`\operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)` is Mathlib's mapping
+cocone, the mapping cone shifted by $`-1`, of the Deligne arrow
+{name}`TauCeti.Hodge.DolbeaultComplex.deligneArrow`. In degree $`n` it sends $`(r, f, \omega)` to
+the vector with relative coordinates $`((r, f), \omega)`. -/
 noncomputable def deligneConeIsoMappingCocone (p : ℤ) :
     X.deligneCone p ≅ mappingCocone (X.deligneArrow p) :=
   Hom.isoOfComponents (fun n ↦ (coneXEquiv X p n (n + -1) rfl).toModuleIso) fun n m h ↦ by
@@ -284,8 +292,8 @@ private theorem relativeCoordinates_hom_f (p n q : ℤ) (hq : n + -1 = q)
   subst hq
   simp [deligneConeIsoMappingCocone, relativeCoordinates_coneXEquiv]
 
-/-- The relative coordinates of the image of `(r, f, ω)` in the mapping cocone of the Deligne
-arrow are `((r, f), ω)`. -/
+/-- The relative coordinates of the image of $`(r, f, \omega)` in the mapping cocone of the Deligne
+arrow are $`((r, f), \omega)`. -/
 @[simp]
 theorem relativeCoordinates_deligneConeIsoMappingCocone_hom_f (p n q : ℤ) (hq : n + -1 = q)
     (x : (X.deligneCone p).X n) :
@@ -307,7 +315,7 @@ theorem relativeCoordinates_deligneConeIsoMappingCocone_hom_f (p n q : ℤ) (hq 
   rfl
 
 /-- The inverse of the isomorphism with the mapping cocone sends a vector with relative
-coordinates `((r, f), ω)` to `(r, f, ω)`. -/
+coordinates $`((r, f), \omega)` to $`(r, f, \omega)`. -/
 @[simp]
 theorem deligneConeIsoMappingCocone_inv_f_apply (p n q : ℤ) (hq : n + -1 = q)
     (y : (mappingCocone (X.deligneArrow p)).X n) :

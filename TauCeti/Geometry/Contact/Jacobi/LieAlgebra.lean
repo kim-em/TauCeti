@@ -7,62 +7,69 @@ module
 
 public import TauCeti.Geometry.Contact.VectorField
 public import TauCeti.Geometry.Manifold.Distribution.Preserving.LieSubalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi Lie algebra of a contact form
 
-Let `α` be a contact form on a finite-dimensional manifold `M`, with Reeb vector field `R_α`, and
-write `X_f` for the contact Hamiltonian vector field of a function `f`, fixed by `α(X_f) = f` and
-`ι_(X_f) dα = (R_α f) α - df`. The Jacobi bracket
-`{f, g}_α = dα(X_f, X_g) + f R_α(g) - g R_α(f)` (`TauCeti.SmoothForm.jacobiBracket`) of two smooth
-functions is smooth (`TauCeti.SmoothForm.IsContactForm.contMDiff_jacobiBracket`), bilinear,
-antisymmetric and satisfies the Jacobi identity
-(`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). So it makes the smooth functions a real
-Lie algebra, the **Jacobi Lie algebra** `TauCeti.SmoothForm.JacobiLieAlgebra α hα` of `α`.
+Let $`\alpha` be a contact form on a finite-dimensional manifold $`M`, with Reeb vector field
+$`R_{\alpha}`, and write $`X_f` for the contact Hamiltonian vector field of a function $`f`, fixed
+by $`\alpha(X_f) = f` and $`\iota_{X_f} d\alpha = (R_{\alpha}(f)) \alpha - df`. The Jacobi bracket
+$`\{f, g\}_{\alpha} = d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)`
+({name}`TauCeti.SmoothForm.jacobiBracket`) of two smooth functions is smooth
+({name}`TauCeti.SmoothForm.IsContactForm.contMDiff_jacobiBracket`), bilinear, antisymmetric and
+satisfies the Jacobi identity ({name}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). So it
+makes the smooth functions a real Lie algebra, the *Jacobi Lie algebra*
+{forward}`TauCeti.SmoothForm.JacobiLieAlgebra` α hα of $`\alpha`.
 
-Since `X_({f, g}_α) = [X_f, X_g]`
-(`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`), the map
-`f ↦ X_f` is a Lie algebra homomorphism into the smooth vector fields with their Lie bracket
-(`TauCeti.SmoothForm.contactHamiltonianLieHom`). Unlike the map `f ↦ -X_f` of a symplectic form,
-whose kernel contains the constants, it is injective, because `α(X_f) = f`
-(`TauCeti.SmoothForm.contactHamiltonianLieHom_injective`); the constant `1` goes to the Reeb vector
-field. Its range is the Lie algebra of contact vector fields, the smooth vector fields preserving
-the contact structure `ker α` (`TauCeti.preservesDistributionLieSubalgebra`), since every contact
-vector field `X` is the contact Hamiltonian vector field of `α(X)`
-(`TauCeti.SmoothForm.IsContactForm.preservesDistribution_kerDistribution_iff_eq`). Hence
+Since $`X_{\{f, g\}_{\alpha}} = [X_f, X_g]`
+({name}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`), the map
+$`f \mapsto X_f` is a Lie algebra homomorphism into the smooth vector fields with their Lie bracket
+({forward}`TauCeti.SmoothForm.contactHamiltonianLieHom`). Unlike the map $`f \mapsto -X_f` of a
+symplectic form, whose kernel contains the constants, it is injective, because $`\alpha(X_f) = f`
+({forward}`TauCeti.SmoothForm.contactHamiltonianLieHom_injective`); the constant $`1` goes to the
+Reeb vector field. Its range is the Lie algebra of contact vector fields, the smooth vector fields
+preserving the contact structure $`\ker \alpha`
+({name}`TauCeti.preservesDistributionLieSubalgebra`), since every contact vector field $`X` is the
+contact Hamiltonian vector field of $`\alpha(X)`
+({name}`TauCeti.SmoothForm.IsContactForm.preservesDistribution_kerDistribution_iff_eq`). Hence
 
-`f ↦ X_f : (C^∞(M), {·, ·}_α) ≃ {contact vector fields of ker α}`
+$`f \mapsto X_f : (C^{\infty}(M), \{\cdot, \cdot\}_{\alpha}) \simeq \{\text{contact vector fields of } \ker \alpha\}`
 
-is an isomorphism of Lie algebras (`TauCeti.SmoothForm.contactHamiltonianLieEquiv`), whose inverse
-is contraction with `α`, `X ↦ α(X)`
-(`TauCeti.SmoothForm.jacobiLieAlgebraEquiv_contactHamiltonianLieEquiv_symm_apply`).
+is an isomorphism of Lie algebras ({forward}`TauCeti.SmoothForm.contactHamiltonianLieEquiv`), whose
+inverse is contraction with $`\alpha`, $`X \mapsto \alpha(X)`
+({forward}`TauCeti.SmoothForm.jacobiLieAlgebraEquiv_contactHamiltonianLieEquiv_symm_apply`).
 
-The Jacobi Lie algebra is a type synonym of `C^∞⟮I, M; ℝ⟯` indexed by `α` and by the proof that `α`
-is a contact form, as for the Poisson Lie algebra `TauCeti.SmoothTwoForm.PoissonLieAlgebra` of a
-symplectic form. It carries only the Lie bracket, not the pointwise product of functions, and is
-identified with the smooth functions by `TauCeti.SmoothForm.jacobiLieAlgebraEquiv`.
+The Jacobi Lie algebra is a type synonym of $`C^{\infty}\langle I, M; \mathbb{R}\rangle` indexed by
+$`\alpha` and by the proof that $`\alpha` is a contact form, as for the Poisson Lie algebra
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.LieAlgebra")}`TauCeti.SmoothTwoForm.PoissonLieAlgebra`
+of a symplectic form. It carries only the Lie bracket, not the pointwise product of functions, and
+is identified with the smooth functions by {forward}`TauCeti.SmoothForm.jacobiLieAlgebraEquiv`.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.JacobiLieAlgebra α hα`: the smooth functions with the Jacobi bracket.
-* `TauCeti.SmoothForm.contactHamiltonianLieHom α hα`: the Lie algebra homomorphism `f ↦ X_f`.
-* `TauCeti.SmoothForm.contactHamiltonianLieEquiv α hα`: the Lie algebra isomorphism `f ↦ X_f` onto
-  the contact vector fields.
+* {forward}`TauCeti.SmoothForm.JacobiLieAlgebra` α hα: the smooth functions with the Jacobi bracket.
+* {forward}`TauCeti.SmoothForm.contactHamiltonianLieHom` α hα: the Lie algebra homomorphism
+  $`f \mapsto X_f`.
+* {forward}`TauCeti.SmoothForm.contactHamiltonianLieEquiv` α hα: the Lie algebra isomorphism
+  $`f \mapsto X_f` onto the contact vector fields.
 
 ## Main results
 
-* `TauCeti.SmoothForm.contactHamiltonianLieHom_injective`: `f ↦ X_f` is injective.
-* `TauCeti.SmoothForm.range_contactHamiltonianLieHom`: its range is the Lie algebra of contact
-  vector fields.
+* {forward}`TauCeti.SmoothForm.contactHamiltonianLieHom_injective`: $`f \mapsto X_f` is injective.
+* {forward}`TauCeti.SmoothForm.range_contactHamiltonianLieHom`: its range is the Lie algebra of
+  contact vector fields.
 
 ## References
 
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, American Mathematical Society, 1997, Section 43.15 (the Lie algebra of contact
   vector fields and the Lagrange bracket of functions).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Theorem 2.3.1 and Section 2.3 (contact vector fields and contact Hamiltonians).
-* A. Lichnerowicz, *Les variétés de Jacobi et leurs algèbres de Lie associées*, J. Math. Pures
+* A. Lichnerowicz, _Les variétés de Jacobi et leurs algèbres de Lie associées_, J. Math. Pures
   Appl. 57 (1978), 453–488.
 -/
 
@@ -84,11 +91,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### The Jacobi Lie algebra -/
 
 variable (α) in
-/-- The **Jacobi Lie algebra** of a contact form `α`: the smooth real functions on `M` with the
-Jacobi bracket `⁅f, g⁆ = {f, g}_α = dα(X_f, X_g) + f R_α(g) - g R_α(f)` as Lie bracket. It is a
-type synonym of `C^∞⟮I, M; ℝ⟯`, indexed by `α` and by the proof `hα` that `α` is a contact form,
-and is identified with the smooth functions by `TauCeti.SmoothForm.jacobiLieAlgebraEquiv`. Only
-the Lie algebra structure is put on it, not the pointwise product. -/
+/-- The *Jacobi Lie algebra* of a contact form {lean}`α`: the smooth real functions on {lean}`M`
+with the Jacobi bracket
+$`[f, g] = \{f, g\}_{\alpha} = d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)` as Lie
+bracket. It is a type synonym of {lean}`C^∞⟮I, M; ℝ⟯`, indexed by {lean}`α` and by the proof hα that
+{lean}`α` is a contact form, and is identified with the smooth functions by
+{forward}`TauCeti.SmoothForm.jacobiLieAlgebraEquiv`. Only the Lie algebra structure is put on it,
+not the pointwise product. -/
 def JacobiLieAlgebra (_hα : α.IsContactForm) : Type _ := C^∞⟮I, M; ℝ⟯
 
 namespace JacobiLieAlgebra
@@ -104,7 +113,7 @@ instance instModule : Module ℝ (α.JacobiLieAlgebra hα) :=
 end JacobiLieAlgebra
 
 variable (α) in
-/-- The identification of the Jacobi Lie algebra of `α` with the smooth functions. -/
+/-- The identification of the Jacobi Lie algebra of {lean}`α` with the smooth functions. -/
 def jacobiLieAlgebraEquiv (hα : α.IsContactForm) : α.JacobiLieAlgebra hα ≃ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   LinearEquiv.refl _ _
 
@@ -120,7 +129,7 @@ theorem ext {f g : α.JacobiLieAlgebra hα}
   (α.jacobiLieAlgebraEquiv hα).injective <| ContMDiffMap.ext h
 
 omit [FiniteDimensional ℝ E] in
-/-- An element of the Jacobi Lie algebra is a `C²` function. -/
+/-- An element of the Jacobi Lie algebra is a $`C^2` function. -/
 private theorem contMDiff_two (f : α.JacobiLieAlgebra hα) :
     ContMDiff I 𝓘(ℝ) 2 (α.jacobiLieAlgebraEquiv hα f) :=
   (α.jacobiLieAlgebraEquiv hα f).contMDiff.of_le (by simp)
@@ -142,7 +151,7 @@ instance instBracket : Bracket (α.JacobiLieAlgebra hα) (α.JacobiLieAlgebra h�
 end JacobiLieAlgebra
 
 /-- The bracket of the Jacobi Lie algebra is the Jacobi bracket
-`{f, g}_α = dα(X_f, X_g) + f R_α(g) - g R_α(f)`. -/
+$`\{f, g\}_{\alpha} = d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)`. -/
 @[simp]
 theorem jacobiLieAlgebraEquiv_lie_apply {hα : α.IsContactForm} (f g : α.JacobiLieAlgebra hα)
     (x : M) :
@@ -162,7 +171,7 @@ variable {hα : α.IsContactForm}
 
 /-- The Jacobi bracket makes the smooth functions a Lie ring: bilinearity and antisymmetry hold
 pointwise, and the Leibniz rule is the Jacobi identity
-(`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). -/
+({name}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). -/
 instance instLieRing : LieRing (α.JacobiLieAlgebra hα) where
   add_lie f g k := by
     ext x
@@ -200,9 +209,9 @@ instance instLieAlgebra : LieAlgebra ℝ (α.JacobiLieAlgebra hα) where
 
 end JacobiLieAlgebra
 
-/-! ### The Lie algebra homomorphism `f ↦ X_f` -/
+/-! ### The Lie algebra homomorphism $`f \mapsto X_f` -/
 
-/-- The contact Hamiltonian vector field `X_f` of an element of the Jacobi Lie algebra, as a smooth
+/-- The contact Hamiltonian vector field $`X_f` of an element of the Jacobi Lie algebra, as a smooth
 vector field. -/
 private def contactHamiltonianSection (hα : α.IsContactForm) (f : α.JacobiLieAlgebra hα) :
     (LieAlgebroid.tangent I M).Sections :=
@@ -211,7 +220,7 @@ private def contactHamiltonianSection (hα : α.IsContactForm) (f : α.JacobiLie
       hα.contMDiff_contactHamiltonianVectorField le_rfl
         ((α.jacobiLieAlgebraEquiv hα f).contMDiff.of_le (by simp))⟩
 
-/-- The value of `X_f` at a point. -/
+/-- The value of $`X_f` at a point. -/
 private theorem contactHamiltonianSection_apply (hα : α.IsContactForm) (f : α.JacobiLieAlgebra hα)
     (x : M) :
     (LieAlgebroid.tangent I M).sectionsEquiv (contactHamiltonianSection hα f) x =
@@ -219,12 +228,12 @@ private theorem contactHamiltonianSection_apply (hα : α.IsContactForm) (f : α
   rw [contactHamiltonianSection, LinearEquiv.apply_symm_apply, ContMDiffSection.coeFn_mk]
 
 variable (α) in
-/-- **The Lie algebra homomorphism `f ↦ X_f`** from the Jacobi Lie algebra of a contact form to the
-smooth vector fields with their Lie bracket, the sections of the tangent Lie algebroid. That it
-preserves brackets is `X_({f, g}_α) = [X_f, X_g]`
-(`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`). It is injective
-(`TauCeti.SmoothForm.contactHamiltonianLieHom_injective`), with range the contact vector fields
-(`TauCeti.SmoothForm.range_contactHamiltonianLieHom`). -/
+/-- *The Lie algebra homomorphism $`f \mapsto X_f`* from the Jacobi Lie algebra of a contact form to
+the smooth vector fields with their Lie bracket, the sections of the tangent Lie algebroid. That it
+preserves brackets is $`X_{\{f, g\}_{\alpha}} = [X_f, X_g]`
+({name}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`). It is
+injective ({forward}`TauCeti.SmoothForm.contactHamiltonianLieHom_injective`), with range the contact
+vector fields ({forward}`TauCeti.SmoothForm.range_contactHamiltonianLieHom`). -/
 def contactHamiltonianLieHom (hα : α.IsContactForm) :
     α.JacobiLieAlgebra hα →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I M).Sections where
   toFun := contactHamiltonianSection hα
@@ -246,7 +255,7 @@ def contactHamiltonianLieHom (hα : α.IsContactForm) :
       rw [hα.contactHamiltonianVectorField_jacobiBracket (JacobiLieAlgebra.contMDiff_two f)
         (JacobiLieAlgebra.contMDiff_two g)]
 
-/-- The vector field of `f ↦ X_f` is the contact Hamiltonian vector field. -/
+/-- The vector field of $`f \mapsto X_f` is the contact Hamiltonian vector field. -/
 @[simp]
 theorem contactHamiltonianLieHom_apply (hα : α.IsContactForm) (f : α.JacobiLieAlgebra hα)
     (x : M) :
@@ -255,22 +264,22 @@ theorem contactHamiltonianLieHom_apply (hα : α.IsContactForm) (f : α.JacobiLi
   contactHamiltonianSection_apply hα f x
 
 /-- The contact form recovers a function from its contact Hamiltonian vector field:
-`α(X_f) = f`. -/
+$`\alpha(X_f) = f`. -/
 theorem apply_contactHamiltonianLieHom (hα : α.IsContactForm) (f : α.JacobiLieAlgebra hα)
     (x : M) :
     α.val x ![(LieAlgebroid.tangent I M).sectionsEquiv (α.contactHamiltonianLieHom hα f) x] =
       α.jacobiLieAlgebraEquiv hα f x := by
   rw [contactHamiltonianLieHom_apply, hα.apply_contactHamiltonianVectorField]
 
-/-- **`f ↦ X_f` is injective**: a function is recovered from its contact Hamiltonian vector field
-by contraction with `α`. -/
+/-- *$`f \mapsto X_f` is injective*: a function is recovered from its contact Hamiltonian vector
+field by contraction with {lean}`α`. -/
 theorem contactHamiltonianLieHom_injective (hα : α.IsContactForm) :
     Function.Injective (α.contactHamiltonianLieHom hα) := fun f g hfg ↦
   JacobiLieAlgebra.ext fun x ↦ by
     rw [← apply_contactHamiltonianLieHom hα f, ← apply_contactHamiltonianLieHom hα g, hfg]
 
-/-- **Contact Hamiltonian vector fields are contact vector fields**: `X_f` preserves the contact
-structure `ker α`. -/
+/-- *Contact Hamiltonian vector fields are contact vector fields*: $`X_f` preserves the contact
+structure $`\ker \alpha`. -/
 theorem contactHamiltonianLieHom_mem_preservesDistributionLieSubalgebra (hα : α.IsContactForm)
     (f : α.JacobiLieAlgebra hα) :
     α.contactHamiltonianLieHom hα f ∈ preservesDistributionLieSubalgebra I α.kerDistribution := by
@@ -279,8 +288,8 @@ theorem contactHamiltonianLieHom_mem_preservesDistributionLieSubalgebra (hα : �
   exact (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField _).preservesDistribution
     (hα.mdifferentiable_contactHamiltonianVectorField (JacobiLieAlgebra.contMDiff_two f))
 
-/-- **Every contact vector field is a contact Hamiltonian vector field**: a smooth vector field `X`
-preserving `ker α` is `X_f` for the smooth function `f = α(X)`. -/
+/-- *Every contact vector field is a contact Hamiltonian vector field*: a smooth vector field
+{lean}`X` preserving $`\ker \alpha` is $`X_f` for the smooth function $`f = \alpha(X)`. -/
 theorem exists_contactHamiltonianLieHom_eq (hα : α.IsContactForm)
     {X : (LieAlgebroid.tangent I M).Sections}
     (hX : X ∈ preservesDistributionLieSubalgebra I α.kerDistribution) :
@@ -299,8 +308,8 @@ theorem exists_contactHamiltonianLieHom_eq (hα : α.IsContactForm)
     ← (hα.preservesDistribution_kerDistribution_iff_eq X'.mdifferentiable).1
       ((mem_preservesDistributionLieSubalgebra_iff).1 hX)]
 
-/-- **The range of `f ↦ X_f` is the Lie algebra of contact vector fields**: the smooth vector fields
-preserving the contact structure `ker α`. -/
+/-- *The range of $`f \mapsto X_f` is the Lie algebra of contact vector fields*: the smooth vector
+fields preserving the contact structure $`\ker \alpha`. -/
 theorem range_contactHamiltonianLieHom (hα : α.IsContactForm) :
     (α.contactHamiltonianLieHom hα).range =
       preservesDistributionLieSubalgebra I α.kerDistribution := by
@@ -313,24 +322,24 @@ theorem range_contactHamiltonianLieHom (hα : α.IsContactForm) :
 /-! ### The Lie algebra isomorphism with the contact vector fields -/
 
 variable (α) in
-/-- **The Jacobi Lie algebra is isomorphic to the Lie algebra of contact vector fields** by
-`f ↦ X_f`. Its inverse is contraction with `α`, `X ↦ α(X)`
-(`TauCeti.SmoothForm.jacobiLieAlgebraEquiv_contactHamiltonianLieEquiv_symm_apply`). -/
+/-- *The Jacobi Lie algebra is isomorphic to the Lie algebra of contact vector fields* by
+$`f \mapsto X_f`. Its inverse is contraction with {lean}`α`, $`X \mapsto \alpha(X)`
+({forward}`TauCeti.SmoothForm.jacobiLieAlgebraEquiv_contactHamiltonianLieEquiv_symm_apply`). -/
 def contactHamiltonianLieEquiv (hα : α.IsContactForm) :
     α.JacobiLieAlgebra hα ≃ₗ⁅ℝ⁆ preservesDistributionLieSubalgebra I α.kerDistribution :=
   (LieEquiv.ofInjective _ (contactHamiltonianLieHom_injective hα)).trans
     (LieEquiv.ofEq _ _ (congrArg SetLike.coe (range_contactHamiltonianLieHom hα)))
 
-/-- The contact vector field of `f` under the isomorphism with the contact vector fields is
-`X_f`. -/
+/-- The contact vector field of {lean}`f` under the isomorphism with the contact vector fields is
+$`X_f`. -/
 @[simp]
 theorem coe_contactHamiltonianLieEquiv_apply (hα : α.IsContactForm) (f : α.JacobiLieAlgebra hα) :
     (α.contactHamiltonianLieEquiv hα f : (LieAlgebroid.tangent I M).Sections) =
       α.contactHamiltonianLieHom hα f :=
   (rfl)
 
-/-- **The inverse of `f ↦ X_f` is contraction with `α`**: the function corresponding to a contact
-vector field `X` is `α(X)`. -/
+/-- *The inverse of $`f \mapsto X_f` is contraction with {lean}`α`*: the function corresponding to a
+contact vector field {lean}`X` is $`\alpha(X)`. -/
 @[simp]
 theorem jacobiLieAlgebraEquiv_contactHamiltonianLieEquiv_symm_apply (hα : α.IsContactForm)
     (X : preservesDistributionLieSubalgebra I α.kerDistribution) (x : M) :

@@ -15,45 +15,52 @@ import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative and coefficient matrix of the Euclidean minimal graph flux
 
 The derivative of the normalized gradient flux is the principal graph operator multiplied by
-`(1 + ‖p‖²)^(-3/2)`. Its eigenvalues lie between `(1 + ‖p‖²)^(-3/2)` and
-`(1 + ‖p‖²)^(-1/2)`, so a local gradient bound supplies a positive ellipticity constant.
+$`(1 + \|p\|^2)^{-3/2}`. Its eigenvalues lie between $`(1 + \|p\|^2)^{-3/2}` and
+$`(1 + \|p\|^2)^{-1/2}`, so a local gradient bound supplies a positive ellipticity constant.
 
 The chain rule identifies this operator with the derivative of the native graph area flux.
 In particular, twice continuous differentiability of the height suffices for continuously
 differentiable area flux; no higher regularity of the height is assumed.
 
 The flux Jacobian is symmetric and has operator norm at most one. Its coordinate matrix
-`fluxJacobianMatrix` depends smoothly on the gradient variable and is uniformly elliptic
-on bounded sets of gradients.
+{forward (full := TauCeti.MinimalGraph.fluxJacobianMatrix)}`fluxJacobianMatrix` depends smoothly on
+the gradient variable and is uniformly elliptic on bounded sets of gradients.
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Linearization.lean` in
+[ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Linearization.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/f2d78185da1ed3b232e2cbdfeec25e7f18fbf23d/ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Linearization.lean)
+in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/f2d78185da1ed3b232e2cbdfeec25e7f18fbf23d/ForTauCeti/Geometry/Euclidean/MinimalGraph/Equation/Linearization.lean)
-(commit `f2d78185da1ed3b232e2cbdfeec25e7f18fbf23d`).
+(commit f2d78185da1ed3b232e2cbdfeec25e7f18fbf23d).
 
 ## Main declarations
 
-* `TauCeti.MinimalGraph.hasFDerivAt_univUnitBall_fluxJacobian`: the normalized-flux derivative.
-* `TauCeti.MinimalGraph.contDiff_fluxJacobian`: smooth dependence of the coefficient operator.
-* `TauCeti.MinimalGraph.fderiv_areaFlux`: the native flux chain rule.
-* `TauCeti.MinimalGraph.fderiv_areaFlux_apply_of_contDiffAt`: the C² directional chain rule.
-* `TauCeti.MinimalGraph.isSymmetric_fluxJacobian`: symmetry of the coefficient operator.
-* `TauCeti.MinimalGraph.norm_fluxJacobian_le_one`: its operator norm bound.
-* `TauCeti.MinimalGraph.fluxJacobianMatrix`: the coordinate coefficient matrix.
-* `TauCeti.MinimalGraph.uniformlyEllipticOn_fluxJacobianMatrix`: matrix ellipticity on bounded
-  sets of gradients.
-* `TauCeti.MinimalGraph.contDiffOn_areaFlux`: finite regularity of the native flux.
-* `TauCeti.MinimalGraph.norm_sq_mul_le_inner_fluxJacobian_of_norm_le`: uniform lower ellipticity
-  on bounded sets of gradients.
+* {forward}`TauCeti.MinimalGraph.hasFDerivAt_univUnitBall_fluxJacobian`: the normalized-flux
+  derivative.
+* {forward}`TauCeti.MinimalGraph.contDiff_fluxJacobian`: smooth dependence of the coefficient
+  operator.
+* {forward}`TauCeti.MinimalGraph.fderiv_areaFlux`: the native flux chain rule.
+* {forward}`TauCeti.MinimalGraph.fderiv_areaFlux_apply_of_contDiffAt`: the C² directional chain
+  rule.
+* {forward}`TauCeti.MinimalGraph.isSymmetric_fluxJacobian`: symmetry of the coefficient operator.
+* {forward}`TauCeti.MinimalGraph.norm_fluxJacobian_le_one`: its operator norm bound.
+* {forward}`TauCeti.MinimalGraph.fluxJacobianMatrix`: the coordinate coefficient matrix.
+* {forward}`TauCeti.MinimalGraph.uniformlyEllipticOn_fluxJacobianMatrix`: matrix ellipticity on
+  bounded sets of gradients.
+* {forward}`TauCeti.MinimalGraph.contDiffOn_areaFlux`: finite regularity of the native flux.
+* {forward}`TauCeti.MinimalGraph.norm_sq_mul_le_inner_fluxJacobian_of_norm_le`: uniform lower
+  ellipticity on bounded sets of gradients.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, Section 18.
+* O. Chodosh, _Introduction to minimal surfaces_, Section 18.
 -/
 
 public noncomputable section

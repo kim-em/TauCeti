@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.Geometry.Hodge.BaseChange
 public import TauCeti.Geometry.Hodge.Substructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational substructures of pure Hodge structures
@@ -15,37 +18,42 @@ public import TauCeti.Geometry.Hodge.Substructure
 A rational Hodge substructure is a rational subspace whose complexification is spanned by its
 intersections with the Hodge components. This file packages that condition and equips the
 complexified subspace with the pure Hodge structure it inherits from the ambient one, so that the
-whole `HodgeStructureOn` API applies to it — in particular the Hodge decomposition of the
-complexified subspace into its own components is `HodgeStructureOn.isInternal_piece`, not a second
-copy of that argument.
+whole {forward_lean (ns := TauCeti.Hodge.RationalHodgeSubstructure)}`HodgeStructureOn` API applies
+to it — in particular the Hodge decomposition of the complexified subspace into its own components
+is
+{name (full := TauCeti.Hodge.HodgeStructureOn.isInternal_piece)}`HodgeStructureOn.isInternal_piece`,
+not a second copy of that argument.
 
 Conjugation stability of the complexification is not a field of the structure: it holds for every
-rational subspace, by `rationalToComplexSubmodule_conj`. Together with the spanning condition this
-exhibits the complexification as a sub-Hodge structure in the sense of
-`TauCeti.Hodge.HodgeStructureOn.IsSubstructure`, and the induced conjugation, filtration and
-components are read off from that general construction.
+rational subspace, by
+{name (full := TauCeti.Hodge.rationalToComplexSubmodule_conj)}`rationalToComplexSubmodule_conj`.
+Together with the spanning condition this exhibits the complexification as a sub-Hodge structure in
+the sense of {name}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure`, and the induced conjugation,
+filtration and components are read off from that general construction.
 
-The definition follows Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2. The
+The definition follows Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2. The
 induced structure is what makes a rational Hodge substructure a subobject of a Hodge structure, as
 used by the semisimplicity of polarizable rational Hodge structures in
-`TauCeti/Geometry/Hodge/Semisimple.lean`.
+{module -checked}`TauCeti.Geometry.Hodge.Semisimple`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.RationalHodgeSubstructure`: a rational subspace split by the Hodge components.
-* `TauCeti.Hodge.RationalHodgeSubstructure.isSubstructure`: its complexification is a sub-Hodge
-  structure of the ambient pure Hodge structure, so
-  `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure` equips it with the induced pure
-  Hodge structure, whose Hodge components are the intersections with the ambient ones.
-* `TauCeti.Hodge.RationalHodgeSubstructure.ofIsSubstructure`: conversely, a rational subspace whose
-  complexification is a sub-Hodge structure is a rational Hodge substructure.
-* `TauCeti.Hodge.RationalHodgeSubstructure.ofRationalMorphismRange` and
-  `…ofRationalMorphismKer`: the image and kernel of a rational linear map whose complexification is
-  a morphism of pure Hodge structures, as rational Hodge substructures.
-* The `Lattice`, `BoundedOrder` and `IsModularLattice` instances: rational Hodge substructures
-  form a modular lattice under inclusion.
-* `TauCeti.Hodge.RationalHodgeSubstructure.exists_isAtom_le`: over a finite-dimensional rational
-  space that lattice is atomic, its atoms being the simple substructures.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure`: a rational subspace split by the Hodge
+  components.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isSubstructure`: its complexification is a
+  sub-Hodge structure of the ambient pure Hodge structure, so
+  {name}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure` equips it with the induced
+  pure Hodge structure, whose Hodge components are the intersections with the ambient ones.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.ofIsSubstructure`: conversely, a rational
+  subspace whose complexification is a sub-Hodge structure is a rational Hodge substructure.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.ofRationalMorphismRange` and
+  {forward}`TauCeti.Hodge.RationalHodgeSubstructure.ofRationalMorphismKer`: the image and kernel of
+  a rational linear map whose complexification is a morphism of pure Hodge structures, as rational
+  Hodge substructures.
+* The {name}`Lattice`, {name}`BoundedOrder` and {name}`IsModularLattice` instances: rational Hodge
+  substructures form a modular lattice under inclusion.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.exists_isAtom_le`: over a finite-dimensional
+  rational space that lattice is atomic, its atoms being the simple substructures.
 -/
 
 public section
@@ -64,9 +72,9 @@ variable {n : ℤ} {hs : HodgeStructure hℂ n}
 
 /-- A rational Hodge substructure of a pure Hodge structure.
 
-Its rational subspace `WQ` complexifies to the sum of its intersections with the Hodge
-components. Stability under conjugation is not a field: it follows from rationality via
-`rationalToComplexSubmodule_conj`. -/
+Its rational subspace {forward (full := TauCeti.Hodge.RationalHodgeSubstructure.WQ)}`WQ`
+complexifies to the sum of its intersections with the Hodge components. Stability under conjugation
+is not a field: it follows from rationality via {name}`rationalToComplexSubmodule_conj`. -/
 @[ext]
 structure RationalHodgeSubstructure (hℚ : IsBaseChange ℚ ιℚ) (hs : HodgeStructure hℂ n) where
   /-- The underlying rational subspace. -/
@@ -110,14 +118,15 @@ theorem conj_mem_WC (W : RationalHodgeSubstructure hℚ hs) {x : Vℂ} (hx : x �
 /-- The complexification of a rational Hodge substructure is a sub-Hodge structure of the ambient
 pure Hodge structure: it is conjugation stable because it is rational, and spanned by its
 intersections with the Hodge components by definition. The induced pure Hodge structure is
-`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`. -/
+{name}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`. -/
 theorem isSubstructure (W : RationalHodgeSubstructure hℚ hs) : hs.IsSubstructure W.WC :=
   ⟨fun _ hx ↦ by
     simpa only [latticeConjugation_toEquiv_apply] using W.conj_mem_WC hx,
     le_of_eq W.WC_eq_iSup_inf_piece⟩
 
 /-- A rational subspace whose complexification is a sub-Hodge structure is a rational Hodge
-substructure. This is the converse of `TauCeti.Hodge.RationalHodgeSubstructure.isSubstructure`. -/
+substructure. This is the converse of
+{name}`TauCeti.Hodge.RationalHodgeSubstructure.isSubstructure`. -/
 def ofIsSubstructure (A : Submodule ℚ Vℚ)
     (h : hs.IsSubstructure (rationalToComplexSubmodule hℚ hℂ A)) :
     RationalHodgeSubstructure hℚ hs where
@@ -143,7 +152,7 @@ variable {h'ℚ : IsBaseChange ℚ ι'ℚ} {h'ℂ : IsBaseChange ℂ ι'ℂ}
 variable {hs' : HodgeStructure h'ℂ n} {f : Vℚ →ₗ[ℚ] V'ℚ}
 variable (hf : HodgeStructureOn.IsMorphism hs hs' (rationalMapToComplex hℚ hℂ h'ℚ h'ℂ f))
 
-/-- **The image of a rational Hodge morphism**, as a rational Hodge substructure of the target: its
+/-- *The image of a rational Hodge morphism*, as a rational Hodge substructure of the target: its
 complexification is the image of the complexified map, which is a sub-Hodge structure. -/
 def ofRationalMorphismRange : RationalHodgeSubstructure h'ℚ hs' :=
   ofIsSubstructure (LinearMap.range f) <| by
@@ -161,7 +170,7 @@ theorem ofRationalMorphismRange_WC :
     (ofRationalMorphismRange hf).WC = LinearMap.range (rationalMapToComplex hℚ hℂ h'ℚ h'ℂ f) := by
   rw [WC_def, ofRationalMorphismRange_WQ, range_rationalMapToComplex]
 
-/-- **The kernel of a rational Hodge morphism**, as a rational Hodge substructure of the source:
+/-- *The kernel of a rational Hodge morphism*, as a rational Hodge substructure of the source:
 its complexification is the kernel of the complexified map, which is a sub-Hodge structure. -/
 def ofRationalMorphismKer : RationalHodgeSubstructure hℚ hs :=
   ofIsSubstructure (LinearMap.ker f) <| by
@@ -301,7 +310,7 @@ theorem WQ_strictMono :
 instance [Module.Finite ℚ Vℚ] : WellFoundedLT (RationalHodgeSubstructure hℚ hs) :=
   (Submodule.finrank_strictMono.comp WQ_strictMono).wellFoundedLT
 
-/-- **Every nonzero rational Hodge substructure contains a simple one.** The simple substructures
+/-- *Every nonzero rational Hodge substructure contains a simple one.* The simple substructures
 are the atoms of the lattice of rational Hodge substructures, and over a finite-dimensional
 rational space that lattice is atomic. -/
 theorem exists_isAtom_le [Module.Finite ℚ Vℚ] {W : RationalHodgeSubstructure hℚ hs} (hW : W ≠ ⊥) :

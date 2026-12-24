@@ -16,70 +16,78 @@ import TauCeti.Geometry.Manifold.Flow.Parametric
 import TauCeti.Geometry.Manifold.Flow.Transport
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict relative Moser stability for contact forms agreeing along a transverse slice
 
-Let `α₀` and `α₁` be one-forms on a boundaryless finite-dimensional σ-compact manifold `M`, let
-`ι : S → M` be a closed embedded hypersurface, and let `K` be a subset of its image at whose points
-`α₀` is contact. If `α₁` and `α₀` agree at the points of `K` together with their exterior
-derivatives, and the Reeb vector of `α₀` is transverse to the hypersurface at the points of `K`,
-then there is a partial diffeomorphism `φ` of `M`, defined on open neighbourhoods of `K` and fixing
-every point of `K`, with
+Let $`\alpha_0` and $`\alpha_1` be one-forms on a boundaryless finite-dimensional σ-compact manifold
+$`M`, let $`\iota : S \to M` be a closed embedded hypersurface, and let $`K` be a subset of its
+image at whose points $`\alpha_0` is contact. If $`\alpha_1` and $`\alpha_0` agree at the points of
+$`K` together with their exterior derivatives, and the Reeb vector of $`\alpha_0` is transverse to
+the hypersurface at the points of $`K`, then there is a partial diffeomorphism $`\varphi` of $`M`,
+defined on open neighbourhoods of $`K` and fixing every point of $`K`, with
 
-`φ^* α₁ = α₀`
+$`\varphi^* \alpha_1 = \alpha_0`
 
-exactly, on the whole source of `φ`. This is the strict counterpart of the relative Gray theorem
-for forms agreeing to first order
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`), which only gives
-`φ^* α₁ = g α₀` for a positive function `g`.
+exactly, on the whole source of $`\varphi`. This is the strict counterpart of the relative Gray
+theorem for forms agreeing to first order
+({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`), which only
+gives $`\varphi^* \alpha_1 = g \alpha_0` for a positive function $`g`.
 
-The proof is the strict Moser method for the linear interpolation `α_t = α₀ + c(t) (α₁ - α₀)`,
-reparametrized by a smooth step function `c`. Along `K` every `α_t` has the value and exterior
-derivative of `α₀`, so it is contact there with the Reeb vector of `α₀`; by openness of the contact
-condition and of transversality, and compactness of the parameter interval, every `α_t` is contact
-on an open neighbourhood of `K` and its Reeb field is transverse to the part of the hypersurface
-lying in that neighbourhood. There the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`
-has a smooth solution `h` vanishing on the hypersurface
-(`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`). Since
-`∂_t α_t = c'(t) (α₁ - α₀)` vanishes on `K`, the strict Moser vector field of `(α_t, h_t)` vanishes
-there (`TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`), and the
-relative strict Moser theorem (`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`) gives
-`φ`. Neither `K` nor `M` need be compact.
+The proof is the strict Moser method for the linear interpolation
+$`\alpha_t = \alpha_0 + c(t) (\alpha_1 - \alpha_0)`, reparametrized by a smooth step function $`c`.
+Along $`K` every $`\alpha_t` has the value and exterior derivative of $`\alpha_0`, so it is contact
+there with the Reeb vector of $`\alpha_0`; by openness of the contact condition and of
+transversality, and compactness of the parameter interval, every $`\alpha_t` is contact on an open
+neighbourhood of $`K` and its Reeb field is transverse to the part of the hypersurface lying in that
+neighbourhood. There the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` has a smooth solution $`h` vanishing on
+the hypersurface
+({name}`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`).
+Since $`\partial_t \alpha_t = c'(t) (\alpha_1 - \alpha_0)` vanishes on $`K`, the strict Moser vector
+field of $`(\alpha_t, h_t)` vanishes there
+({name}`TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`), and the
+relative strict Moser theorem ({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`)
+gives $`\varphi`. Neither $`K` nor $`M` need be compact.
 
-The same conclusion holds when the exterior derivatives only agree on the hyperplanes `ker α₀`
-along `K`, provided the hypersurface is tangent to these hyperplanes there, witnessed by a one-form
-`β` which vanishes on the tangent images of `ι` and equals `α₀` at the points of `K`. The
-interpolations then need not share the Reeb vector of `α₀` along `K`, but `β(R_(α_t)) = 1` there,
-and positivity of `β` on the Reeb vectors is an open condition which excludes tangency of the Reeb
-fields to the hypersurface. With such a `β`, agreement of the exterior derivatives may be replaced
-altogether by the hypothesis that every interpolation is contact at the points of `K`.
+The same conclusion holds when the exterior derivatives only agree on the hyperplanes
+$`\ker \alpha_0` along $`K`, provided the hypersurface is tangent to these hyperplanes there,
+witnessed by a one-form $`\beta` which vanishes on the tangent images of $`\iota` and equals
+$`\alpha_0` at the points of $`K`. The interpolations then need not share the Reeb vector of
+$`\alpha_0` along $`K`, but $`\beta(R_{\alpha_t}) = 1` there, and positivity of $`\beta` on the Reeb
+vectors is an open condition which excludes tangency of the Reeb fields to the hypersurface. With
+such a $`\beta`, agreement of the exterior derivatives may be replaced altogether by the hypothesis
+that every interpolation is contact at the points of $`K`.
 
 This is the Moser step of the neighbourhood theorem for Legendrian submanifolds in the form of
-Kriegl and Michor: once a first-order identification of a neighbourhood of a Legendrian
-submanifold `Λ` with a neighbourhood of the zero section of `J¹Λ = T^* Λ × ℝ` makes the model form
-`dz - λ_Λ` and the pulled-back contact form agree along the zero section, with every interpolation
-contact there, the hypersurface `T^* Λ × {0}` and the one-form `β = dz` satisfy these hypotheses
-(`TauCeti.Geometry.Contact.Legendrian.Neighborhood`).
+Kriegl and Michor: once a first-order identification of a neighbourhood of a Legendrian submanifold
+$`\Lambda` with a neighbourhood of the zero section of $`J^1\Lambda = T^* \Lambda \times \mathbb{R}`
+makes the model form $`dz - \lambda_\Lambda` and the pulled-back contact form agree along the zero
+section, with every interpolation contact there, the hypersurface $`T^* \Lambda \times \{0\}` and
+the one-form $`\beta = dz` satisfy these hypotheses
+({module -checked}`TauCeti.Geometry.Contact.Legendrian.Neighborhood`).
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_forall_isContactFormAt`: strict
-  relative Moser stability for two forms joined by a segment of contact forms whose Reeb fields
-  are transverse to a closed hypersurface containing `K`.
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_apply_eq`: strict relative Moser
-  stability for contact forms agreeing to first order along a set `K` contained in a closed
-  hypersurface transverse to the Reeb field of `α₀` at the points of `K`.
-* `exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero`
-  (in `TauCeti.SmoothForm`): strict relative Moser stability for a segment of forms
-  which are contact along `K`, when `K` lies in a closed hypersurface tangent to `ker α₀` along
-  `K`.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_forall_isContactFormAt`:
+  strict relative Moser stability for two forms joined by a segment of contact forms whose Reeb
+  fields are transverse to a closed hypersurface containing $`K`.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_apply_eq`: strict relative
+  Moser stability for contact forms agreeing to first order along a set $`K` contained in a closed
+  hypersurface transverse to the Reeb field of $`\alpha_0` at the points of $`K`.
+* {forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero)}`exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero`
+  (in {name}`TauCeti.SmoothForm`): strict relative Moser stability for a segment of forms which are
+  contact along $`K`, when $`K` lies in a closed hypersurface tangent to $`\ker \alpha_0` along
+  $`K`.
 
 ## References
 
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, AMS (1997), Proposition 43.18.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5.
 -/
 
@@ -102,12 +110,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Strict relative Moser stability along a segment of contact forms -/
 
-/-- **Strict relative Moser stability along a segment of contact forms.** Let every interpolation
-`α₀ + u (α₁ - α₀)`, `u ∈ [0, 1]`, be a contact form on a boundaryless σ-compact manifold `M`, with
-Reeb vector field transverse to a closed embedded hypersurface `ι : S → M`, and let `α₁` agree with
-`α₀` at the points of a set `K` contained in the hypersurface. Then there is a smooth partial
-diffeomorphism `φ` of `M`, whose source and target are open neighbourhoods of `K`, which fixes every
-point of `K` and pulls `α₁` back to `α₀` on its source. Neither `K` nor `M` need be compact. -/
+/-- *Strict relative Moser stability along a segment of contact forms.* Let every interpolation
+$`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, be a contact form on a boundaryless
+σ-compact manifold {lean}`M`, with Reeb vector field transverse to a closed embedded hypersurface
+$`\iota : S \to M`, and let {lean}`α₁` agree with {lean}`α₀` at the points of a set {lean}`K`
+contained in the hypersurface. Then there is a smooth partial diffeomorphism $`\varphi` of
+{lean}`M`, whose source and target are open neighbourhoods of {lean}`K`, which fixes every point of
+{lean}`K` and pulls {lean}`α₁` back to {lean}`α₀` on its source. Neither {lean}`K` nor {lean}`M`
+need be compact. -/
 theorem exists_partialDiffeomorph_mpullback_eq_of_forall_isContactFormAt [SigmaCompactSpace M]
     (hι : ContMDiff J I ∞ ι) (himm : ∀ s, Function.Injective (mfderiv J I ι s))
     (hind : Topology.IsInducing ι) (hclosed : _root_.IsClosed (range ι))
@@ -151,8 +161,8 @@ theorem exists_partialDiffeomorph_mpullback_eq_of_forall_isContactFormAt [SigmaC
 /-! ### Forms agreeing to first order along a transverse slice -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Along a set where `α₁` agrees with `α₀` together with its exterior derivative, every
-interpolation `α₀ + u (α₁ - α₀)` has the Reeb vector of `α₀`. -/
+/-- Along a set where {lean}`α₁` agrees with {lean}`α₀` together with its exterior derivative, every
+interpolation $`\alpha_0 + u (\alpha_1 - \alpha_0)` has the Reeb vector of {lean}`α₀`. -/
 private theorem reebVectorField_add_smul_sub_eq {x : M} (hval : α₁.val x = α₀.val x)
     (hd : mextDeriv α₁.val x = mextDeriv α₀.val x) (u : ℝ) :
     (α₀ + u • (α₁ - α₀)).reebVectorField x = α₀.reebVectorField x := by
@@ -161,9 +171,10 @@ private theorem reebVectorField_add_smul_sub_eq {x : M} (hval : α₁.val x = α
   · rw [← mextDerivₗ_apply, ← mextDerivₗ_apply, map_add, map_smul, map_sub]
     simp [hd]
 
-/-- Let every interpolation `α₀ + u (α₁ - α₀)`, `u ∈ [0, 1]`, be contact on an open set `N`, and
-let `c` be the smooth step function. The pairs `(t, s)`, with `ι s ∈ N`, at which the Reeb field of
-`α₀ + c(t) (α₁ - α₀)` is transverse to the hypersurface `ι` form an open set. -/
+/-- Let every interpolation $`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, be contact on an
+open set {lean}`N`, and let $`c` be the smooth step function. The pairs $`(t, s)`, with
+$`\iota s \in N`, at which the Reeb field of $`\alpha_0 + c(t) (\alpha_1 - \alpha_0)` is transverse
+to the hypersurface {lean}`ι` form an open set. -/
 private theorem exists_isOpen_iff_notMem_range_mfderiv (hι : ContMDiff J I ∞ ι)
     (himm : ∀ s, Function.Injective (mfderiv J I ι s))
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) {N : Set M} (hN : IsOpen N)
@@ -219,11 +230,12 @@ private theorem exists_isOpen_iff_notMem_range_mfderiv (hι : ContMDiff J I ∞ 
   · rintro ⟨w, hw⟩
     exact ⟨((0 : ℝ), w), Prod.ext rfl hw⟩
 
-/-- **Transversality persists near a transverse slice.** Let every interpolation
-`α₀ + u (α₁ - α₀)`, `u ∈ [0, 1]`, be contact on an open set `N`, and let `K ⊆ N` be a set on the
-hypersurface along which `α₁` agrees to first order with `α₀`, whose Reeb field is transverse to
-the hypersurface there. Then there is an open neighbourhood `V` of `K` such that the Reeb field of
-every interpolation is transverse to the hypersurface at its points in `N ∩ V`. -/
+/-- *Transversality persists near a transverse slice.* Let every interpolation
+$`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, be contact on an open set {lean}`N`, and let
+$`K \subseteq N` be a set on the hypersurface along which {lean}`α₁` agrees to first order with
+{lean}`α₀`, whose Reeb field is transverse to the hypersurface there. Then there is an open
+neighbourhood $`V` of {lean}`K` such that the Reeb field of every interpolation is transverse to the
+hypersurface at its points in $`N \cap V`. -/
 private theorem exists_isOpen_forall_notMem_range_mfderiv (hι : ContMDiff J I ∞ ι)
     (himm : ∀ s, Function.Injective (mfderiv J I ι s)) (hind : Topology.IsInducing ι)
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) {N : Set M} (hN : IsOpen N)
@@ -259,12 +271,13 @@ private theorem exists_isOpen_forall_notMem_range_mfderiv (hι : ContMDiff J I �
       (by rwa [Real.smoothTransition.zero, Real.smoothTransition.one])
     exact (hOmem t s').1 (hs' t ht)
 
-/-- **Strict relative Moser stability on an open set.** Let every interpolation
-`α₀ + u (α₁ - α₀)`, `u ∈ [0, 1]`, be contact at the points of an open set `U`, with Reeb vector
-transverse to the hypersurface `ι` at its points in `U`, and let `α₁` agree with `α₀` at the points
-of a set `K ⊆ U` on the hypersurface. Then there is a smooth partial diffeomorphism `φ` of `M`,
-whose source and target are open neighbourhoods of `K`, which fixes every point of `K` and pulls
-`α₁` back to `α₀` on its source. This is the segment version applied on `U`. -/
+/-- *Strict relative Moser stability on an open set.* Let every interpolation
+$`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, be contact at the points of an open set
+{lean}`U`, with Reeb vector transverse to the hypersurface {lean}`ι` at its points in {lean}`U`, and
+let {lean}`α₁` agree with {lean}`α₀` at the points of a set $`K \subseteq U` on the hypersurface.
+Then there is a smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target are
+open neighbourhoods of {lean}`K`, which fixes every point of {lean}`K` and pulls {lean}`α₁` back to
+{lean}`α₀` on its source. This is the segment version applied on {lean}`U`. -/
 private theorem exists_partialDiffeomorph_mpullback_eq_of_isOpen [SigmaCompactSpace M]
     (hι : ContMDiff J I ∞ ι) (himm : ∀ s, Function.Injective (mfderiv J I ι s))
     (hind : Topology.IsInducing ι) (hclosed : _root_.IsClosed (range ι))
@@ -309,14 +322,15 @@ private theorem exists_partialDiffeomorph_mpullback_eq_of_isOpen [SigmaCompactSp
   rw [hΦy α₁.val, ← coe_mpullback]
   exact (hφ y hy).trans (coe_mpullback_subtype_val_apply α₀ y)
 
-/-- **Strict relative Moser stability for contact forms agreeing to first order along a transverse
-slice.** Let `ι : S → M` be a closed embedded hypersurface of a boundaryless σ-compact manifold
-`M`, and let `K` be a subset of its image. Let `α₀` be contact at the points of `K`, with Reeb
-vector transverse to the hypersurface there, and let `α₁` agree with `α₀` at the points of `K`,
-together with its exterior derivative. Then there is a smooth partial diffeomorphism `φ` of `M`,
-whose source and target are open neighbourhoods of `K`, which fixes every point of `K` and pulls
-`α₁` back to `α₀` on its source. Neither `K` nor `M` need be compact, and the forms are only
-assumed contact at the points of `K`. -/
+/-- *Strict relative Moser stability for contact forms agreeing to first order along a transverse
+slice.* Let $`\iota : S \to M` be a closed embedded hypersurface of a boundaryless σ-compact
+manifold {lean}`M`, and let {lean}`K` be a subset of its image. Let {lean}`α₀` be contact at the
+points of {lean}`K`, with Reeb vector transverse to the hypersurface there, and let {lean}`α₁` agree
+with {lean}`α₀` at the points of {lean}`K`, together with its exterior derivative. Then there is a
+smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open
+neighbourhoods of {lean}`K`, which fixes every point of {lean}`K` and pulls {lean}`α₁` back to
+{lean}`α₀` on its source. Neither {lean}`K` nor {lean}`M` need be compact, and the forms are only
+assumed contact at the points of {lean}`K`. -/
 theorem exists_partialDiffeomorph_mpullback_eq_of_apply_eq [SigmaCompactSpace M]
     (hι : ContMDiff J I ∞ ι) (himm : ∀ s, Function.Injective (mfderiv J I ι s))
     (hind : Topology.IsInducing ι) (hclosed : _root_.IsClosed (range ι))
@@ -338,10 +352,10 @@ theorem exists_partialDiffeomorph_mpullback_eq_of_apply_eq [SigmaCompactSpace M]
 /-! ### A segment of forms contact along a tangent slice -/
 
 omit [I.Boundaryless] [T2Space M] in
-/-- At the points of an open set `N` on which all interpolations `α₀ + u (α₁ - α₀)`,
-`u ∈ [0, 1]`, are contact, positivity of a one-form `β` on their Reeb vectors is an open
-condition. The interpolations are indexed by `c(t)`, `t ∈ [0, 1]`, for the smooth step function
-`c`. -/
+/-- At the points of an open set {lean}`N` on which all interpolations
+$`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, are contact, positivity of a one-form
+{lean}`β` on their Reeb vectors is an open condition. The interpolations are indexed by $`c(t)`,
+$`t \in [0, 1]`, for the smooth step function $`c`. -/
 private theorem isOpen_setOf_forall_pos_apply_reebVectorField {β : SmoothForm I M ℝ 1}
     {N : Set M} (hN : IsOpen N)
     (hcN : ∀ x ∈ N, ∀ u ∈ Icc (0 : ℝ) 1, IsContactFormAt (α₀ + u • (α₁ - α₀)).val x) :
@@ -371,19 +385,21 @@ private theorem isOpen_setOf_forall_pos_apply_reebVectorField {β : SmoothForm I
   filter_upwards [hN.mem_nhds hxN, hev] with y hyN hy
   exact ⟨hyN, fun t ht ↦ by simpa only [g, A, mpullback_prodMk_lineMapFamily] using hy t ht⟩
 
-/-- **Strict relative Moser stability for a segment of forms contact along a tangent slice.**
-Let every interpolation `α₀ + u (α₁ - α₀)`, `u ∈ [0, 1]`, be contact at the points of a set `K`,
-and let `α₁` agree with `α₀` at the points of `K`. Let `K` lie in a closed embedded hypersurface
-`ι : S → M` of a boundaryless σ-compact manifold `M` which is tangent to the hyperplanes `ker α₀`
-along `K` in the following sense: some one-form `β` vanishes on the tangent images of `ι` and agrees
-with `α₀` at the points of `K`. Then there is a smooth partial diffeomorphism `φ` of `M`, whose
-source and target are open neighbourhoods of `K`, which fixes every point of `K` and pulls `α₁` back
-to `α₀` exactly on its source. Neither `K` nor `M` need be compact.
+/-- *Strict relative Moser stability for a segment of forms contact along a tangent slice.* Let
+every interpolation $`\alpha_0 + u (\alpha_1 - \alpha_0)`, $`u \in [0, 1]`, be contact at the points
+of a set {lean}`K`, and let {lean}`α₁` agree with {lean}`α₀` at the points of {lean}`K`. Let
+{lean}`K` lie in a closed embedded hypersurface $`\iota : S \to M` of a boundaryless σ-compact
+manifold {lean}`M` which is tangent to the hyperplanes $`\ker \alpha_0` along {lean}`K` in the
+following sense: some one-form {lean}`β` vanishes on the tangent images of {lean}`ι` and agrees with
+{lean}`α₀` at the points of {lean}`K`. Then there is a smooth partial diffeomorphism $`\varphi` of
+{lean}`M`, whose source and target are open neighbourhoods of {lean}`K`, which fixes every point of
+{lean}`K` and pulls {lean}`α₁` back to {lean}`α₀` exactly on its source. Neither {lean}`K` nor
+{lean}`M` need be compact.
 
-The one-form `β` keeps the Reeb vectors of the interpolations transverse to the hypersurface: at
-the points of `K`, `β(R_(α_t)) = α_t(R_(α_t)) = 1`. For instance, along the zero section of the
-one-jet bundle `T^* L × ℝ` with its contact form `dz - λ`, the slice `z = 0` and `β = dz` satisfy
-these hypotheses. -/
+The one-form {lean}`β` keeps the Reeb vectors of the interpolations transverse to the hypersurface:
+at the points of {lean}`K`, $`\beta(R_{\alpha_t}) = \alpha_t(R_{\alpha_t}) = 1`. For instance, along
+the zero section of the one-jet bundle $`T^* L \times \mathbb{R}` with its contact form
+$`dz - \lambda`, the slice $`z = 0` and $`\beta = dz` satisfy these hypotheses. -/
 theorem exists_partialDiffeomorph_mpullback_eq_of_isContactFormAt_of_apply_mfderiv_eq_zero
     [SigmaCompactSpace M] {β : SmoothForm I M ℝ 1} {K : Set M}
     (hcK : ∀ x ∈ K, ∀ u ∈ Icc (0 : ℝ) 1, IsContactFormAt (α₀ + u • (α₁ - α₀)).val x)

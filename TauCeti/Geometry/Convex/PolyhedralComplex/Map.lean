@@ -7,20 +7,27 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Map
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral affine transport of finite polyhedral complexes
 
-An integral affine equivalence `e` carries every cell of a `TauCeti.FinitePolyhedralComplex` to its
-image. Exposed sets are preserved by continuous affine equivalences, so faces of image cells are
-images of faces, and rational normals are transported by the existing presentation API (the
-translation of `e` and the offsets of the presentations are arbitrary). The image complex has
-support `e '' C.support` (`TauCeti.FinitePolyhedralComplex.support_image`), and transport preserves
-weak refinements, subdivisions, subcomplexes and the cells of each ambient codimension.
+An integral affine equivalence $`e` carries every cell of a {name}`TauCeti.FinitePolyhedralComplex`
+to its image. Exposed sets are preserved by continuous affine equivalences, so faces of image cells
+are images of faces, and rational normals are transported by the existing presentation API (the
+translation of $`e` and the offsets of the presentations are arbitrary). The image complex has
+support $`e(\operatorname{support}(C))` ({forward}`TauCeti.FinitePolyhedralComplex.support_image`),
+and transport preserves weak refinements, subdivisions, subcomplexes and the cells of each ambient
+codimension.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Map.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Map.lean][Map] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/PolyhedralComplex/Map.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

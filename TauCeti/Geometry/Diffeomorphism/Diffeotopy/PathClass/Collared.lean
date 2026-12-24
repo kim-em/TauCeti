@@ -6,70 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.PathClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path classes of collared diffeotopies
 
-Native diffeotopies carry no collar data. A diffeotopy is *collared*
-(`TauCeti.Diffeotopy.IsCollared`) when it is stationary near both time ends, and the collared
-diffeotopies form a subgroup for the pointwise product (`TauCeti.Diffeotopy.collaredSubgroup`).
-This file builds the group of path classes of collared diffeotopies through a subgroup `S` of
-self-diffeomorphisms, modulo homotopies through `S` that are themselves stationary near both time
-ends, and shows that it is the group of path classes `TauCeti.Diffeotopy.PathClass S` built from
-all diffeotopies.
+Native diffeotopies carry no collar data. A diffeotopy is _collared_
+({name}`TauCeti.Diffeotopy.IsCollared`) when it is stationary near both time ends, and the collared
+diffeotopies form a subgroup for the pointwise product
+({forward}`TauCeti.Diffeotopy.collaredSubgroup`). This file builds the group of path classes of
+collared diffeotopies through a subgroup $`S` of self-diffeomorphisms, modulo homotopies through
+$`S` that are themselves stationary near both time ends, and shows that it is the group of path
+classes {name}`TauCeti.Diffeotopy.PathClass` of $`S` built from all diffeotopies.
 
-A homotopy `G : (M × [0, 1]) × [0, 1] → M` of diffeotopies is **collared**
-(`TauCeti.Diffeotopy.IsCollaredHomotopy`) when it is stationary in time near both time ends,
-uniformly in the homotopy parameter: `G ((x, t), s) = G ((x, 0), s)` for all `t` near `0` and
-`G ((x, t), s) = G ((x, 1), s)` for all `t` near `1`. Two diffeotopies are **collared homotopic
-through `S`** (`TauCeti.Diffeotopy.CollaredHomotopicWith S`) when a collared homotopy fixing both
-time ends, all of whose intermediate maps lie in `S`, joins them. Both ends of such a homotopy are
-collared diffeotopies through `S`.
+A homotopy $`G : (M \times [0, 1]) \times [0, 1] \to M` of diffeotopies is *collared*
+({forward}`TauCeti.Diffeotopy.IsCollaredHomotopy`) when it is stationary in time near both time
+ends, uniformly in the homotopy parameter: $`G((x, t), s) = G((x, 0), s)` for all $`t` near $`0` and
+$`G((x, t), s) = G((x, 1), s)` for all $`t` near $`1`. Two diffeotopies are *collared homotopic
+through $`S`* ({forward}`TauCeti.Diffeotopy.CollaredHomotopicWith` for $`S`) when a collared
+homotopy fixing both time ends, all of whose intermediate maps lie in $`S`, joins them. Both ends of
+such a homotopy are collared diffeotopies through $`S`.
 
-**Collar-fixed relative smoothing.** Two collared diffeotopies through `S` which are homotopic
-through `S` are collared homotopic through `S`
-(`TauCeti.Diffeotopy.HomotopicWith.collaredHomotopicWith`). Reparametrize a homotopy `G` from
-`Φ` to `Ψ` in time by a smooth map `ρ` of the interval which is `0` near `0` and `1` near `1`: the
-homotopy `((x, t), s) ↦ G ((x, ρ t), s)` from `Φ.reparam ρ` to `Ψ.reparam ρ` is collared. The
-straight-line homotopy `((x, t), s) ↦ φ_{(1 - s) t + s ρ t} x` from `Φ` to `Φ.reparam ρ` is collared
-as well, because `Φ` is collared and the times `(1 - s) t + s ρ t` tend to `0` as `t → 0`,
-uniformly in `s`, by compactness of the homotopy interval; likewise near `1` and for `Ψ`.
+*Collar-fixed relative smoothing.* Two collared diffeotopies through $`S` which are homotopic
+through $`S` are collared homotopic through $`S`
+({forward}`TauCeti.Diffeotopy.HomotopicWith.collaredHomotopicWith`). Reparametrize a homotopy $`G`
+from $`\Phi` to $`\Psi` in time by a smooth map $`\rho` of the interval which is $`0` near $`0` and
+$`1` near $`1`: the homotopy $`((x, t), s) \mapsto G ((x, \rho t), s)` from the reparametrization
+{name}`TauCeti.Diffeotopy.reparam` of $`\Phi` by $`\rho` to the reparametrization
+{name}`TauCeti.Diffeotopy.reparam` of $`\Psi` by $`\rho` is collared. The straight-line homotopy
+$`((x, t), s) \mapsto \varphi_{(1 - s) t + s \rho t} x` from $`\Phi` to the reparametrization
+{name}`TauCeti.Diffeotopy.reparam` of $`\Phi` by $`\rho` is collared as well, because $`\Phi` is
+collared and the times $`(1 - s) t + s \rho t` tend to $`0` as $`t \to 0`, uniformly in $`s`, by
+compactness of the homotopy interval; likewise near $`1` and for $`\Psi`.
 
-So collared homotopy through `S` is a congruence on the subgroup of collared diffeotopies through
-`S` (`TauCeti.Diffeotopy.collaredHomotopicWithCon`), whose quotient is the **group of collared
-path classes** (`TauCeti.Diffeotopy.CollaredPathClass S`). Sending a collared class to the path
-class of the same diffeotopy is an isomorphism of groups
-(`TauCeti.Diffeotopy.CollaredPathClass.toPathClassEquiv`): it is injective by the relative
+So collared homotopy through $`S` is a congruence on the subgroup of collared diffeotopies through
+$`S` ({forward}`TauCeti.Diffeotopy.collaredHomotopicWithCon`), whose quotient is the *group of
+collared path classes* ({forward}`TauCeti.Diffeotopy.CollaredPathClass` of $`S`). Sending a collared
+class to the path class of the same diffeotopy is an isomorphism of groups
+({forward}`TauCeti.Diffeotopy.CollaredPathClass.toPathClassEquiv`): it is injective by the relative
 smoothing, and surjective because every path class has a collared representative
-(`TauCeti.Diffeotopy.PathClass.exists_isCollared_mk_eq`). Hence the constructions on path classes,
-such as the flux homomorphism on the path classes of a symplectic form, may be computed on
+({name}`TauCeti.Diffeotopy.PathClass.exists_isCollared_mk_eq`). Hence the constructions on path
+classes, such as the flux homomorphism on the path classes of a symplectic form, may be computed on
 collared representatives and collared homotopies.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.collaredSubgroup`: the subgroup of collared diffeotopies.
-* `TauCeti.Diffeotopy.IsCollaredHomotopy`: a homotopy stationary near both time ends.
-* `TauCeti.Diffeotopy.CollaredHomotopicWith S`: collared homotopy through `S`.
-* `TauCeti.Diffeotopy.CollaredPathClass S`: the group of collared path classes through `S`.
-* `TauCeti.Diffeotopy.CollaredPathClass.toPathClassEquiv`: its isomorphism with the group of path
-  classes through `S`.
+* {forward}`TauCeti.Diffeotopy.collaredSubgroup`: the subgroup of collared diffeotopies.
+* {forward}`TauCeti.Diffeotopy.IsCollaredHomotopy`: a homotopy stationary near both time ends.
+* {forward}`TauCeti.Diffeotopy.CollaredHomotopicWith` for $`S`: collared homotopy through $`S`.
+* {forward}`TauCeti.Diffeotopy.CollaredPathClass` of $`S`: the group of collared path classes
+  through $`S`.
+* {forward}`TauCeti.Diffeotopy.CollaredPathClass.toPathClassEquiv`: its isomorphism with the group
+  of path classes through $`S`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.IsCollared.isCollaredHomotopy_reparam`,
-  `TauCeti.Diffeotopy.reparam_collaredHomotopicWith`: a collared diffeotopy is collared homotopic to
-  its reparametrizations fixing both ends.
-* `TauCeti.Diffeotopy.HomotopicWith.collaredHomotopicWith`,
-  `TauCeti.Diffeotopy.collaredHomotopicWith_iff_homotopicWith`: collar-fixed relative smoothing.
-* `TauCeti.Diffeotopy.CollaredPathClass.toPathClass_injective`,
-  `TauCeti.Diffeotopy.CollaredPathClass.toPathClass_surjective`: collared path classes are path
-  classes.
+* {forward}`TauCeti.Diffeotopy.IsCollared.isCollaredHomotopy_reparam`,
+  {forward}`TauCeti.Diffeotopy.reparam_collaredHomotopicWith`: a collared diffeotopy is collared
+  homotopic to its reparametrizations fixing both ends.
+* {forward}`TauCeti.Diffeotopy.HomotopicWith.collaredHomotopicWith`,
+  {forward}`TauCeti.Diffeotopy.collaredHomotopicWith_iff_homotopicWith`: collar-fixed relative
+  smoothing.
+* {forward}`TauCeti.Diffeotopy.CollaredPathClass.toPathClass_injective`,
+  {forward}`TauCeti.Diffeotopy.CollaredPathClass.toPathClass_surjective`: collared path classes are
+  path classes.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for the
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for the
   stationary-time reparametrization of isotopies.
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Chapter 3, for paths of symplectomorphisms and their homotopy classes.
 -/
 
@@ -92,7 +100,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ### The subgroup of collared diffeotopies -/
 
 variable (J n M) in
-/-- The **subgroup of collared diffeotopies**, those stationary near both time ends, for the
+/-- The *subgroup of collared diffeotopies*, those stationary near both time ends, for the
 pointwise product. -/
 def collaredSubgroup : Subgroup (Diffeotopy J n M) where
   carrier := {Φ | Φ.IsCollared}
@@ -111,12 +119,12 @@ theorem mem_collaredSubgroup : Φ ∈ collaredSubgroup J n M ↔ Φ.IsCollared :
 
 /-! ### Collared homotopies -/
 
-/-- A homotopy `G : (M × [0, 1]) × [0, 1] → M` of diffeotopies is **collared** when it is
-stationary in time near both time ends, uniformly in the homotopy parameter `s`. -/
+/-- A homotopy $`G : (M \times [0, 1]) \times [0, 1] \to M` of diffeotopies is *collared* when it is
+stationary in time near both time ends, uniformly in the homotopy parameter $`s`. -/
 structure IsCollaredHomotopy (G : (M × I) × I → M) : Prop where
-  /-- Near time `0`, the homotopy agrees with its value at time `0`, for every `x` and `s`. -/
+  /-- Near time $`0`, the homotopy agrees with its value at time $`0`, for every $`x` and $`s`. -/
   eventually_zero : ∀ᶠ t in 𝓝 (0 : I), ∀ x s, G ((x, t), s) = G ((x, 0), s)
-  /-- Near time `1`, the homotopy agrees with its value at time `1`, for every `x` and `s`. -/
+  /-- Near time $`1`, the homotopy agrees with its value at time $`1`, for every $`x` and $`s`. -/
   eventually_one : ∀ᶠ t in 𝓝 (1 : I), ∀ x s, G ((x, t), s) = G ((x, 1), s)
 
 /-- The constant homotopy of a collared diffeotopy is collared. -/
@@ -136,7 +144,7 @@ theorem IsCollaredHomotopy.symm {G : (M × I) × I → M} (hG : IsCollaredHomoto
   eventually_one := hG.eventually_one.mono fun _ ht x s ↦ ht x (σ s)
 
 omit [TopologicalSpace M] in
-/-- Two collared homotopies glued in the homotopy parameter, as in `IsHomotopy.trans`, form a
+/-- Two collared homotopies glued in the homotopy parameter, as in {name}`IsHomotopy.trans`, form a
 collared homotopy. -/
 theorem IsCollaredHomotopy.trans {G G' : (M × I) × I → M} (hG : IsCollaredHomotopy G)
     (hG' : IsCollaredHomotopy G') (hn : n ≤ ∞) :
@@ -152,8 +160,8 @@ theorem IsCollaredHomotopy.trans {G G' : (M × I) × I → M} (hG : IsCollaredHo
     exacts [ht.1 x _, ht.2 x _]
 
 omit [TopologicalSpace M] in
-/-- The composite `((x, t), s) ↦ G' ((G ((x, t), s), t), s)` of two collared homotopies, as in
-`IsHomotopy.trans_congr`, is collared. -/
+/-- The composite $`((x, t), s) \mapsto G' ((G ((x, t), s), t), s)` of two collared homotopies, as
+in {name}`IsHomotopy.trans_congr`, is collared. -/
 theorem IsCollaredHomotopy.comp {G G' : (M × I) × I → M} (hG : IsCollaredHomotopy G)
     (hG' : IsCollaredHomotopy G') : IsCollaredHomotopy fun q ↦ G' ((G q, q.1.2), q.2) where
   eventually_zero := (hG.eventually_zero.and hG'.eventually_zero).mono fun t ht x s ↦ by
@@ -164,18 +172,19 @@ theorem IsCollaredHomotopy.comp {G G' : (M × I) × I → M} (hG : IsCollaredHom
     rw [ht.2, ht.1]
 
 omit [TopologicalSpace M] in
-/-- A homotopy reparametrized in time by a map `ρ` of the interval which is constant near both
-ends, as in `IsHomotopy.reparam`, is collared. -/
+/-- A homotopy reparametrized in time by a map {lean}`ρ` of the interval which is constant near both
+ends, as in {name}`IsHomotopy.reparam`, is collared. -/
 theorem isCollaredHomotopy_comp_reparam_of_eventually_const (G : (M × I) × I → M) {ρ : I → I}
     (h₀ : ∀ᶠ t in 𝓝 (0 : I), ρ t = ρ 0) (h₁ : ∀ᶠ t in 𝓝 (1 : I), ρ t = ρ 1) :
     IsCollaredHomotopy fun q ↦ G ((q.1.1, ρ q.1.2), q.2) where
   eventually_zero := h₀.mono fun t ht x s ↦ by rw [ht]
   eventually_one := h₁.mono fun t ht x s ↦ by rw [ht]
 
-/-- **The straight-line homotopy from a reparametrization of a collared diffeotopy is
-collared.** If `Φ` is collared and `ρ` fixes both ends of the interval, the homotopy
-`((x, t), s) ↦ φ_{(1 - s) ρ t + s t} x` from `Φ.reparam ρ` to `Φ` of
-`TauCeti.Diffeotopy.isHomotopy_reparam` is stationary near both time ends, uniformly in `s`. -/
+/-- *The straight-line homotopy from a reparametrization of a collared diffeotopy is collared.* If
+{lean}`Φ` is collared and {lean}`ρ` fixes both ends of the interval, the homotopy
+$`((x, t), s) \mapsto \varphi_{(1 - s) \rho t + s t} x` from {lean}`Φ.reparam ρ` to {lean}`Φ` of
+{name}`TauCeti.Diffeotopy.isHomotopy_reparam` is stationary near both time ends, uniformly in $`s`.
+-/
 theorem IsCollared.isCollaredHomotopy_reparam (hΦ : Φ.IsCollared) {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯}
     (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1) :
     IsCollaredHomotopy fun q : (M × I) × I ↦ Φ (Set.Icc.convexComb (ρ q.1.2) q.1.2 q.2, q.1.1) := by
@@ -199,27 +208,27 @@ theorem IsCollared.isCollaredHomotopy_reparam (hΦ : Φ.IsCollared) {ρ : C^n⟮
 /-! ### Collared homotopy through a subgroup -/
 
 variable (S) in
-/-- Two diffeotopies are **collared homotopic through** a subgroup `S` of self-diffeomorphisms
-when they are joined by a collared homotopy fixing both time ends all of whose intermediate maps
-lie in `S`. Forgetting the collar condition gives `TauCeti.Diffeotopy.HomotopicWith S`. -/
+/-- Two diffeotopies are *collared homotopic through* a subgroup {lean}`S` of self-diffeomorphisms
+when they are joined by a collared homotopy fixing both time ends all of whose intermediate maps lie
+in {lean}`S`. Forgetting the collar condition gives {lean}`TauCeti.Diffeotopy.HomotopicWith S`. -/
 def CollaredHomotopicWith (Φ Ψ : Diffeotopy J n M) : Prop :=
   ∃ G G' : (M × I) × I → M, IsHomotopy Φ Ψ G G' ∧ IsCollaredHomotopy G ∧
     ∀ t s, ∃ f ∈ S, ⇑f = fun x ↦ G ((x, t), s)
 
-/-- Unfold collared homotopy through `S`. -/
+/-- Unfold collared homotopy through {lean}`S`. -/
 theorem collaredHomotopicWith_iff : CollaredHomotopicWith S Φ Ψ ↔
     ∃ G G' : (M × I) × I → M, IsHomotopy Φ Ψ G G' ∧ IsCollaredHomotopy G ∧
       ∀ t s, ∃ f ∈ S, ⇑f = fun x ↦ G ((x, t), s) :=
   Iff.rfl
 
-/-- Diffeotopies collared homotopic through `S` are homotopic through `S`. -/
+/-- Diffeotopies collared homotopic through {lean}`S` are homotopic through {lean}`S`. -/
 theorem CollaredHomotopicWith.homotopicWith (h : CollaredHomotopicWith S Φ Ψ) :
     HomotopicWith S Φ Ψ := by
   obtain ⟨G, G', h, -, hS⟩ := h
   exact homotopicWith_iff.2 ⟨G, G', h, hS⟩
 
 /-- The left end of a collared homotopy is collared: its time slices are the intermediate maps of
-the homotopy at homotopy time `0`. -/
+the homotopy at homotopy time $`0`. -/
 theorem CollaredHomotopicWith.isCollared_left (h : CollaredHomotopicWith S Φ Ψ) :
     Φ.IsCollared := by
   obtain ⟨G, G', hG, hc, -⟩ := h
@@ -231,7 +240,7 @@ theorem CollaredHomotopicWith.isCollared_left (h : CollaredHomotopicWith S Φ Ψ
   · rw [hΦ, ht, ← hΦ, timeSlice_zero, _root_.Diffeomorph.coe_refl, id_eq]
   · rw [hΦ, ht, ← hΦ, final_def]
 
-/-- Collared homotopy through `S` is symmetric: run the homotopy backwards. -/
+/-- Collared homotopy through {lean}`S` is symmetric: run the homotopy backwards. -/
 theorem CollaredHomotopicWith.symm (h : CollaredHomotopicWith S Φ Ψ) :
     CollaredHomotopicWith S Ψ Φ := by
   obtain ⟨G, K, h, hc, hS⟩ := h
@@ -242,8 +251,8 @@ theorem CollaredHomotopicWith.isCollared_right (h : CollaredHomotopicWith S Φ �
     Ψ.IsCollared :=
   h.symm.isCollared_left
 
-/-- A collared diffeotopy through `S` is collared homotopic through `S` to itself, through the
-constant homotopy. -/
+/-- A collared diffeotopy through {lean}`S` is collared homotopic through {lean}`S` to itself,
+through the constant homotopy. -/
 theorem CollaredHomotopicWith.refl (hΦ : Φ ∈ sliceSubgroup S) (hc : Φ.IsCollared) :
     CollaredHomotopicWith S Φ Φ :=
   ⟨_, _, IsHomotopy.refl Φ, hc.isCollaredHomotopy, fun t _ ↦
@@ -251,7 +260,7 @@ theorem CollaredHomotopicWith.refl (hΦ : Φ ∈ sliceSubgroup S) (hc : Φ.IsCol
       dsimp only
       rw [cylinderMap_apply, timeSlice_apply]⟩⟩
 
-/-- **Collared homotopy through `S` is transitive**: glue the two collared homotopies. -/
+/-- *Collared homotopy through {lean}`S` is transitive*: glue the two collared homotopies. -/
 theorem CollaredHomotopicWith.trans (h : CollaredHomotopicWith S Φ Ψ)
     (h' : CollaredHomotopicWith S Ψ Θ) (hn : n ≤ ∞) : CollaredHomotopicWith S Φ Θ := by
   obtain ⟨G, K, h, hc, hS⟩ := h
@@ -262,7 +271,7 @@ theorem CollaredHomotopicWith.trans (h : CollaredHomotopicWith S Φ Ψ)
   split_ifs
   exacts [hS t _, hS' t _]
 
-/-- **Collared homotopy through `S` is compatible with the pointwise product.** -/
+/-- *Collared homotopy through {lean}`S` is compatible with the pointwise product.* -/
 theorem CollaredHomotopicWith.mul_congr (h : CollaredHomotopicWith S Φ Φ')
     (h' : CollaredHomotopicWith S Ψ Ψ') : CollaredHomotopicWith S (Φ * Ψ) (Φ' * Ψ') := by
   obtain ⟨G, K, h', hc', hS⟩ := h'
@@ -270,9 +279,10 @@ theorem CollaredHomotopicWith.mul_congr (h : CollaredHomotopicWith S Φ Φ')
   rw [mul_def, mul_def]
   exact ⟨_, _, h'.trans_congr h, hc'.comp hc, exists_mem_coe_eq_comp hS hS'⟩
 
-/-- The homotopy `((x, t), s) ↦ G ((x, ρ t), s)` of `IsHomotopy.reparam`, for a map `ρ` of the
-interval fixing both ends and constant near both of them, is a collared homotopy through `S` from
-`Φ.reparam ρ` to `Ψ.reparam ρ` when `G` is a homotopy through `S`. -/
+/-- The homotopy $`((x, t), s) \mapsto G ((x, \rho t), s)` of {name}`IsHomotopy.reparam`, for a map
+{lean}`ρ` of the interval fixing both ends and constant near both of them, is a collared homotopy
+through {lean}`S` from {lean}`Φ.reparam ρ` to {lean}`Ψ.reparam ρ` when $`G` is a homotopy through
+{lean}`S`. -/
 private theorem HomotopicWith.collaredHomotopicWith_reparam (h : HomotopicWith S Φ Ψ)
     {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1)
     (hρ₀ : ∀ᶠ t in 𝓝 (0 : I), ρ t = ρ 0) (hρ₁ : ∀ᶠ t in 𝓝 (1 : I), ρ t = ρ 1) :
@@ -281,9 +291,9 @@ private theorem HomotopicWith.collaredHomotopicWith_reparam (h : HomotopicWith S
   exact ⟨_, _, h.reparam h₀ h₁,
     isCollaredHomotopy_comp_reparam_of_eventually_const G hρ₀ hρ₁, fun t s ↦ hS (ρ t) s⟩
 
-/-- **A reparametrization of a collared diffeotopy through `S`** fixing both ends of the interval
-is collared homotopic through `S` to the original diffeotopy, through the straight-line homotopy
-of time maps. -/
+/-- *A reparametrization of a collared diffeotopy through {lean}`S`* fixing both ends of the
+interval is collared homotopic through {lean}`S` to the original diffeotopy, through the
+straight-line homotopy of time maps. -/
 theorem reparam_collaredHomotopicWith (hΦ : Φ ∈ sliceSubgroup S) (hc : Φ.IsCollared)
     {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1) :
     CollaredHomotopicWith S (Φ.reparam ρ) Φ :=
@@ -291,9 +301,9 @@ theorem reparam_collaredHomotopicWith (hΦ : Φ ∈ sliceSubgroup S) (hc : Φ.Is
     ⟨Φ.timeSlice (Set.Icc.convexComb (ρ t) t s), mem_sliceSubgroup.1 hΦ _,
       funext fun _ ↦ timeSlice_apply _ _ _⟩⟩
 
-/-- **Collar-fixed relative smoothing.** Two collared diffeotopies which are homotopic through
-`S` are collared homotopic through `S`: the homotopy can be chosen stationary near both time ends,
-uniformly in the homotopy parameter. -/
+/-- *Collar-fixed relative smoothing.* Two collared diffeotopies which are homotopic through
+{lean}`S` are collared homotopic through {lean}`S`: the homotopy can be chosen stationary near both
+time ends, uniformly in the homotopy parameter. -/
 theorem HomotopicWith.collaredHomotopicWith (h : HomotopicWith S Φ Ψ) (hΦ : Φ.IsCollared)
     (hΨ : Ψ.IsCollared) (hn : n ≤ ∞) : CollaredHomotopicWith S Φ Ψ := by
   -- Pass from `Φ` to `Φ.reparam ρ`, along the reparametrized homotopy to `Ψ.reparam ρ`, and back
@@ -306,8 +316,8 @@ theorem HomotopicWith.collaredHomotopicWith (h : HomotopicWith S Φ Ψ) (hΦ : �
     (h.collaredHomotopicWith_reparam h₀ h₁ hρ₀ hρ₁) hn).trans
     (reparam_collaredHomotopicWith h.mem_sliceSubgroup_right hΨ h₀ h₁) hn
 
-/-- Two diffeotopies are collared homotopic through `S` exactly when they are collared and
-homotopic through `S`. -/
+/-- Two diffeotopies are collared homotopic through {lean}`S` exactly when they are collared and
+homotopic through {lean}`S`. -/
 theorem collaredHomotopicWith_iff_homotopicWith (hn : n ≤ ∞) :
     CollaredHomotopicWith S Φ Ψ ↔ HomotopicWith S Φ Ψ ∧ Φ.IsCollared ∧ Ψ.IsCollared :=
   ⟨fun h ↦ ⟨h.homotopicWith, h.isCollared_left, h.isCollared_right⟩,
@@ -316,8 +326,8 @@ theorem collaredHomotopicWith_iff_homotopicWith (hn : n ≤ ∞) :
 /-! ### The group of collared path classes -/
 
 variable (S) in
-/-- **Collared homotopy through `S` as a congruence** on the group of collared diffeotopies
-through `S`, for `n ≤ ∞`. -/
+/-- *Collared homotopy through {lean}`S` as a congruence* on the group of collared diffeotopies
+through {lean}`S`, for $`n \le \infty`. -/
 def collaredHomotopicWithCon (hn : n ≤ ∞) : Con ↥(sliceSubgroup S ⊓ collaredSubgroup J n M) where
   r Φ Ψ := CollaredHomotopicWith S Φ Ψ
   iseqv := ⟨fun Φ ↦ CollaredHomotopicWith.refl (Subgroup.mem_inf.1 Φ.property).1
@@ -325,8 +335,8 @@ def collaredHomotopicWithCon (hn : n ≤ ∞) : Con ↥(sliceSubgroup S ⊓ coll
     CollaredHomotopicWith.symm, fun h h' ↦ h.trans h' hn⟩
   mul' h h' := CollaredHomotopicWith.mul_congr h h'
 
-/-- Two collared diffeotopies through `S` are related by the congruence exactly when they are
-collared homotopic through `S`. -/
+/-- Two collared diffeotopies through {lean}`S` are related by the congruence exactly when they are
+collared homotopic through {lean}`S`. -/
 @[simp]
 theorem collaredHomotopicWithCon_apply (hn : n ≤ ∞)
     (Φ Ψ : ↥(sliceSubgroup S ⊓ collaredSubgroup J n M)) :
@@ -334,9 +344,9 @@ theorem collaredHomotopicWithCon_apply (hn : n ≤ ∞)
   Iff.rfl
 
 variable (S) in
-/-- The **group of collared path classes through `S`**: the collared diffeotopies all of whose
-time slices lie in `S`, modulo collared homotopy through `S` fixing both time ends, with the
-pointwise product. -/
+/-- The *group of collared path classes through {lean}`S`*: the collared diffeotopies all of whose
+time slices lie in {lean}`S`, modulo collared homotopy through {lean}`S` fixing both time ends, with
+the pointwise product. -/
 abbrev CollaredPathClass (hn : n ≤ ∞) : Type _ :=
   (collaredHomotopicWithCon S hn).Quotient
 
@@ -345,24 +355,24 @@ namespace CollaredPathClass
 variable (hn : n ≤ ∞)
 
 variable (S) in
-/-- The collared path class of a collared diffeotopy through `S`, as a group homomorphism. -/
+/-- The collared path class of a collared diffeotopy through {lean}`S`, as a group homomorphism. -/
 def mk : ↥(sliceSubgroup S ⊓ collaredSubgroup J n M) →* CollaredPathClass S hn :=
   (collaredHomotopicWithCon S hn).mk'
 
 variable {hn}
 
 /-- The collared path class of a diffeotopy is its class for the congruence
-`collaredHomotopicWithCon S hn`. -/
+{lean}`collaredHomotopicWithCon S hn`. -/
 theorem mk_def (Φ : ↥(sliceSubgroup S ⊓ collaredSubgroup J n M)) :
     mk S hn Φ = (collaredHomotopicWithCon S hn).mk' Φ :=
   (rfl)
 
-/-- Every collared path class is the class of a collared diffeotopy through `S`. -/
+/-- Every collared path class is the class of a collared diffeotopy through {lean}`S`. -/
 theorem mk_surjective : Function.Surjective (mk S hn) :=
   (collaredHomotopicWithCon S hn).mk'_surjective
 
-/-- Two collared diffeotopies through `S` have the same collared path class exactly when they are
-collared homotopic through `S`. -/
+/-- Two collared diffeotopies through {lean}`S` have the same collared path class exactly when they
+are collared homotopic through {lean}`S`. -/
 @[simp]
 theorem mk_eq_mk_iff {Φ Ψ : ↥(sliceSubgroup S ⊓ collaredSubgroup J n M)} :
     mk S hn Φ = mk S hn Ψ ↔ CollaredHomotopicWith S Φ Ψ :=
@@ -402,9 +412,9 @@ theorem toPathClass_surjective : Function.Surjective (toPathClass S hn) := by
   exact congrArg _ (Subtype.ext (Subgroup.coe_inclusion _ _))
 
 variable (S hn) in
-/-- **Collared path classes are path classes.** The group of collared diffeotopies through `S`
-modulo collared homotopy through `S` is isomorphic to the group of path classes through `S`, by
-sending the class of a collared diffeotopy to its path class. -/
+/-- *Collared path classes are path classes.* The group of collared diffeotopies through {lean}`S`
+modulo collared homotopy through {lean}`S` is isomorphic to the group of path classes through
+{lean}`S`, by sending the class of a collared diffeotopy to its path class. -/
 def toPathClassEquiv : CollaredPathClass S hn ≃* PathClass S hn :=
   MulEquiv.ofBijective (toPathClass S hn) ⟨toPathClass_injective, toPathClass_surjective⟩
 

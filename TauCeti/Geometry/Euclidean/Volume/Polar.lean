@@ -13,77 +13,85 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Function.Coarea.Eilenberg
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar integration against Hausdorff measure on spheres
 
-Let `E` be a nontrivial real inner product space of dimension `n`. This file proves the polar
-integration formula with respect to the normalized `(n - 1)`-dimensional Hausdorff measure
-`μHE[n - 1]` on spheres:
+Let $`E` be a nontrivial real inner product space of dimension $`n`. This file proves the polar
+integration formula with respect to the normalized $`(n - 1)`-dimensional Hausdorff measure
+$`\mu\mathrm{HE}[n - 1]` on spheres:
 
-`∫ x, f x = ∫ r in (0, ∞), ∫ y in sphere c r, f y ∂μHE[n - 1]`.
+$`\int f(x)\,dx = \int_{r \in (0, \infty)} \int_{y \in \operatorname{sphere}(c, r)} f(y) \, d\mu\mathrm{HE}[n - 1]`.
 
-No radial Jacobian appears: the factor `r ^ (n - 1)` of polar coordinates is absorbed into the
-Hausdorff measure of the sphere of radius `r`. The nonnegative version holds for every measurable
+No radial Jacobian appears: the factor $`r^{n - 1}` of polar coordinates is absorbed into the
+Hausdorff measure of the sphere of radius $`r`. The nonnegative version holds for every measurable
 function and allows infinite integrals. For an integrable function, almost every sphere carries an
 integrable restriction, the sphere integrals are integrable in the radius, and the Bochner formula
-holds. The ball versions integrate over the radii `r ∈ (0, R)`.
+holds. The ball versions integrate over the radii $`r \in (0, R)`.
 
-Slicing by spheres is compatible with null sets: a Lebesgue-null set meets almost every sphere in
-a Hausdorff-null set, so a.e. equal sets have the same spherical slices for almost every radius.
-For a Lebesgue-measurable set `s` the volume `m(r) = volume (s ∩ ball c r)` is therefore the
-integral of the slice measures `μHE[n - 1] (s ∩ sphere c ρ)` over `ρ ∈ (0, r)`, and by Lebesgue's
-differentiation theorem on the line
+Slicing by spheres is compatible with null sets: a Lebesgue-null set meets almost every sphere in a
+Hausdorff-null set, so a.e. equal sets have the same spherical slices for almost every radius. For a
+Lebesgue-measurable set $`s` the volume
+$`m(r) = \operatorname{volume}(s \cap \operatorname{ball}(c, r))` is therefore the integral of the
+slice measures $`\mu\mathrm{HE}[n - 1](s \cap \operatorname{sphere}(c, \rho))` over
+$`\rho \in (0, r)`, and by Lebesgue's differentiation theorem on the line
 
-`m'(r) = μHE[n - 1] (s ∩ sphere c r)` for almost every `r`.
+$`m'(r) = \mu\mathrm{HE}[n - 1](s \cap \operatorname{sphere}(c, r))` for almost every $`r`.
 
-The mean of a function over `sphere c r` is its integral divided by the area `n ω_n rⁿ⁻¹` of the
-sphere, where `ω_n` is the volume of the unit ball. Locally integrable functions on `E` have locally
-integrable spherical means on `(0, ∞)`.
+The mean of a function over $`\operatorname{sphere}(c, r)` is its integral divided by the area
+$`n \omega_n r^{n-1}` of the sphere, where $`\omega_n` is the volume of the unit ball. Locally
+integrable functions on $`E` have locally integrable spherical means on $`(0, \infty)`.
 
-More generally, the integral of a locally integrable function over `ball c r` has derivative its
-integral over `sphere c r` at almost every radius. This identifies the growth rate of the volume in
-balls appearing in density estimates for sets of finite perimeter with a boundary measure.
+More generally, the integral of a locally integrable function over $`\operatorname{ball}(c, r)` has
+derivative its integral over $`\operatorname{sphere}(c, r)` at almost every radius. This identifies
+the growth rate of the volume in balls appearing in density estimates for sets of finite perimeter
+with a boundary measure.
 
 The inputs are the polar decomposition of volume, Mathlib's
-`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` and its integral forms such
-as `TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`, the identification of its surface
-measure with Hausdorff measure, `TauCeti.euclideanHausdorffMeasure_restrict_sphere`, and
-the rescaling of Hausdorff measure on spheres,
-`TauCeti.euclideanHausdorffMeasure_restrict_sphere_eq_smul_map`. Null spherical slices come from
-Eilenberg's inequality for the distance to the centre,
-`LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero`, and the radial derivatives
-from Mathlib's Lebesgue differentiation theorem on the line,
-`LocallyIntegrable.ae_hasDerivAt_integral`.
+{name}`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` and its integral forms such
+as {name}`TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`, the identification of its surface
+measure with Hausdorff measure, {name}`TauCeti.euclideanHausdorffMeasure_restrict_sphere`, and the
+rescaling of Hausdorff measure on spheres,
+{name}`TauCeti.euclideanHausdorffMeasure_restrict_sphere_eq_smul_map`. Null spherical slices come
+from Eilenberg's inequality for the distance to the centre,
+{name}`LipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero`, and the radial
+derivatives from Mathlib's Lebesgue differentiation theorem on the line,
+{name}`LocallyIntegrable.ae_hasDerivAt_integral`.
 
 ## Main results
 
-* `TauCeti.setIntegral_sphere_eq_smul_integral_toSphere`: integration against Hausdorff measure on
-  `sphere c r` is integration against `volume.toSphere` on the unit sphere, scaled by
-  `r ^ (n - 1)`.
-* `TauCeti.lintegral_eq_lintegral_Ioi_setLIntegral_sphere`,
-  `TauCeti.setLIntegral_ball_eq_lintegral_Ioo_setLIntegral_sphere`: nonnegative polar integration
+* {forward}`TauCeti.setIntegral_sphere_eq_smul_integral_toSphere`: integration against Hausdorff
+  measure on $`\operatorname{sphere}(c, r)` is integration against
+  {name (scope := "Mathlib.MeasureTheory.Constructions.HaarToSphere")}`MeasureTheory.Measure.toSphere`
+  of $`\operatorname{volume}` on the unit sphere, scaled by $`r^{n - 1}`.
+* {forward}`TauCeti.lintegral_eq_lintegral_Ioi_setLIntegral_sphere`,
+  {forward}`TauCeti.setLIntegral_ball_eq_lintegral_Ioo_setLIntegral_sphere`: nonnegative polar
+  integration over the whole space and over balls.
+* {forward}`TauCeti.ae_integrableOn_sphere`, {forward}`TauCeti.integrableOn_Ioi_setIntegral_sphere`:
+  integrability on almost every sphere and of the sphere integrals.
+* {forward}`TauCeti.setAverage_sphere_eq`: the mean over $`\operatorname{sphere}(c, r)` is the
+  integral divided by the area of the sphere.
+* {forward}`TauCeti.locallyIntegrableOn_Ioi_setAverage_sphere`: local integrability in the radius of
+  the spherical means of a locally integrable function.
+* {forward}`TauCeti.integral_eq_integral_Ioi_setIntegral_sphere`,
+  {forward}`TauCeti.setIntegral_ball_eq_integral_Ioo_setIntegral_sphere`: Bochner polar integration
   over the whole space and over balls.
-* `TauCeti.ae_integrableOn_sphere`, `TauCeti.integrableOn_Ioi_setIntegral_sphere`: integrability on
-  almost every sphere and of the sphere integrals.
-* `TauCeti.setAverage_sphere_eq`: the mean over `sphere c r` is the integral divided by the area
-  of the sphere.
-* `TauCeti.locallyIntegrableOn_Ioi_setAverage_sphere`: local integrability in the radius of the
-  spherical means of a locally integrable function.
-* `TauCeti.integral_eq_integral_Ioi_setIntegral_sphere`,
-  `TauCeti.setIntegral_ball_eq_integral_Ioo_setIntegral_sphere`: Bochner polar integration over
-  the whole space and over balls.
-* `TauCeti.integral_fun_norm_eq_roundSphereVolume_smul`: Mathlib's polar coordinates for radial
-  integrands on an `n`-dimensional inner product space, with the explicit constant
-  `|Sⁿ⁻¹| = TauCeti.roundSphereVolume (n - 1)`: `∫ f(‖x‖) dx = |Sⁿ⁻¹| ∫₀^∞ y^{n-1} f(y) dy`.
-* `TauCeti.integral_fun_sum_sq`: the same formula on `Fin n → ℝ` for integrands in the sum of
-  squares of the coordinates: `∫ G(∑ vᵢ²) dv = |Sⁿ⁻¹| ∫₀^∞ r^{n-1} G(r²) dr`.
-* `TauCeti.integral_Ioi_pow_smul_comp_add_sq`: the substitution `u = c + r² k / 2` in such a
-  radial integral.
+* {forward}`TauCeti.integral_fun_norm_eq_roundSphereVolume_smul`: Mathlib's polar coordinates for
+  radial integrands on an $`n`-dimensional inner product space, with the explicit constant
+  $`|S^{n-1}| = `{forward}`TauCeti.roundSphereVolume`$`(n - 1)`:
+  $`\int f(\|x\|)\,dx = |S^{n-1}| \int_0^\infty y^{n-1} f(y)\,dy`.
+* {forward}`TauCeti.integral_fun_sum_sq`: the same formula on {forward_lean}`Fin n → ℝ` for
+  integrands in the sum of squares of the coordinates:
+  $`\int G\left(\sum v_i^2\right) dv = |S^{n-1}| \int_0^\infty r^{n-1} G(r^2)\,dr`.
+* {forward}`TauCeti.integral_Ioi_pow_smul_comp_add_sq`: the substitution $`u = c + r^2 k / 2` in
+  such a radial integral.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4 (the coarea formula and integration in polar coordinates).
 -/
 
@@ -100,7 +108,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- Integration against Mathlib's surface measure on the unit sphere, transported to the sphere
-`sphere c r` by `u ↦ c + r • u`, is integration against Hausdorff measure on `sphere c r`. -/
+{lean}`sphere c r` by $`u \mapsto c + r \cdot u`, is integration against Hausdorff measure on
+{lean}`sphere c r`. -/
 private lemma setLIntegral_sphere_eq_mul_lintegral_toSphere (c : E) {r : ℝ} (hr : 0 < r)
     (f : E → ℝ≥0∞) :
     ∫⁻ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] =
@@ -112,7 +121,8 @@ private lemma setLIntegral_sphere_eq_mul_lintegral_toSphere (c : E) {r : ℝ} (h
     ENNReal.ofReal_pow hr.le]
 
 /-- Integration against Mathlib's surface measure on the unit sphere, transported to the sphere
-`sphere c r` by `u ↦ c + r • u`, is integration against Hausdorff measure on `sphere c r`. -/
+{lean}`sphere c r` by $`u \mapsto c + r \cdot u`, is integration against Hausdorff measure on
+{lean}`sphere c r`. -/
 theorem setIntegral_sphere_eq_smul_integral_toSphere (c : E) {r : ℝ} (hr : 0 < r)
     (f : E → F) :
     ∫ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] = r ^ (finrank ℝ E - 1) •
@@ -121,10 +131,10 @@ theorem setIntegral_sphere_eq_smul_integral_toSphere (c : E) {r : ℝ} (hr : 0 <
     euclideanHausdorffMeasure_restrict_sphere,
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).integral_map]
 
-/-- **Integration in polar coordinates against Hausdorff measure.** In a nontrivial real inner
-product space of dimension `n`, the integral of a measurable nonnegative function is the integral
-over the radii `r ∈ (0, ∞)` of its integrals against `(n - 1)`-dimensional Hausdorff measure on
-the spheres `sphere c r`. -/
+/-- *Integration in polar coordinates against Hausdorff measure.* In a nontrivial real inner product
+space of dimension $`n`, the integral of a measurable nonnegative function is the integral over the
+radii $`r \in (0, \infty)` of its integrals against $`(n - 1)`-dimensional Hausdorff measure on the
+spheres $`\operatorname{sphere}(c, r)`. -/
 theorem lintegral_eq_lintegral_Ioi_setLIntegral_sphere [Nontrivial E] (c : E)
     {f : E → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f x = ∫⁻ r in Ioi (0 : ℝ), ∫⁻ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] := by
@@ -136,10 +146,10 @@ theorem lintegral_eq_lintegral_Ioi_setLIntegral_sphere [Nontrivial E] (c : E)
   rw [setLIntegral_sphere_eq_mul_lintegral_toSphere c hr f,
     lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
-/-- **Integration over a ball in polar coordinates against Hausdorff measure.** In a nontrivial
-real inner product space of dimension `n`, the integral of a measurable nonnegative function over
-the ball `ball c R` is the integral over the radii `r ∈ (0, R)` of its integrals against
-`(n - 1)`-dimensional Hausdorff measure on the spheres `sphere c r`. -/
+/-- *Integration over a ball in polar coordinates against Hausdorff measure.* In a nontrivial
+real inner product space of dimension $`n`, the integral of a measurable nonnegative function over
+the ball {lean}`ball c R` is the integral over the radii $`r \in (0, R)` of its integrals against
+$`(n - 1)`-dimensional Hausdorff measure on the spheres $`\operatorname{sphere}(c, r)`. -/
 theorem setLIntegral_ball_eq_lintegral_Ioo_setLIntegral_sphere [Nontrivial E] (c : E) (R : ℝ)
     {f : E → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x in ball c R, f x =
@@ -159,8 +169,8 @@ theorem setLIntegral_ball_eq_lintegral_Ioo_setLIntegral_sphere [Nontrivial E] (c
       fun y hy ↦ indicator_of_notMem ?_ f).trans lintegral_zero
     rwa [mem_ball, mem_sphere.1 hy]
 
-/-- An integrable function is integrable against `(n - 1)`-dimensional Hausdorff measure on the
-sphere `sphere c r` for almost every radius `r > 0`. -/
+/-- An integrable function is integrable against $`(n - 1)`-dimensional Hausdorff measure on the
+sphere $`\operatorname{sphere}(c, r)` for almost every radius $`r > 0`. -/
 theorem ae_integrableOn_sphere (c : E) {f : E → F} (hf : Integrable f) :
     ∀ᵐ r ∂(volume.restrict (Ioi (0 : ℝ))),
       IntegrableOn f (sphere c r) μHE[finrank ℝ E - 1] := by
@@ -183,8 +193,8 @@ theorem ae_integrableOn_sphere (c : E) {f : E → F} (hf : Integrable f) :
     (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).integrable_map_iff]
   exact hr
 
-/-- For an integrable function, the integrals against `(n - 1)`-dimensional Hausdorff measure on
-the spheres `sphere c r` are integrable in the radius `r ∈ (0, ∞)`. -/
+/-- For an integrable function, the integrals against $`(n - 1)`-dimensional Hausdorff measure on
+the spheres $`\operatorname{sphere}(c, r)` are integrable in the radius $`r \in (0, \infty)`. -/
 theorem integrableOn_Ioi_setIntegral_sphere (c : E) {f : E → F} (hf : Integrable f) :
     IntegrableOn (fun r ↦ ∫ y in sphere c r, f y ∂μHE[finrank ℝ E - 1]) (Ioi 0) := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -200,10 +210,10 @@ theorem integrableOn_Ioi_setIntegral_sphere (c : E) {f : E → F} (hf : Integrab
   simp only [Function.comp_apply, ENNReal.toReal_ofReal (pow_nonneg (le_of_lt r.property) _)]
   exact (setIntegral_sphere_eq_smul_integral_toSphere c r.property f).symm
 
-/-- **Integration in polar coordinates against Hausdorff measure.** In a nontrivial real inner
-product space of dimension `n`, the integral of an integrable function is the integral over the
-radii `r ∈ (0, ∞)` of its integrals against `(n - 1)`-dimensional Hausdorff measure on the
-spheres `sphere c r`. -/
+/-- *Integration in polar coordinates against Hausdorff measure.* In a nontrivial real inner
+product space of dimension $`n`, the integral of an integrable function is the integral over the
+radii $`r \in (0, \infty)` of its integrals against $`(n - 1)`-dimensional Hausdorff measure on the
+spheres $`\operatorname{sphere}(c, r)`. -/
 theorem integral_eq_integral_Ioi_setIntegral_sphere [Nontrivial E] (c : E) {f : E → F}
     (hf : Integrable f) :
     ∫ x, f x = ∫ r in Ioi (0 : ℝ), ∫ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] := by
@@ -212,10 +222,10 @@ theorem integral_eq_integral_Ioi_setIntegral_sphere [Nontrivial E] (c : E) {f : 
   exact setIntegral_congr_fun measurableSet_Ioi fun r hr ↦
     (setIntegral_sphere_eq_smul_integral_toSphere c hr f).symm
 
-/-- **Integration over a ball in polar coordinates against Hausdorff measure.** In a nontrivial
-real inner product space of dimension `n`, the integral over the ball `ball c R` of a function
-integrable there is the integral over the radii `r ∈ (0, R)` of its integrals against
-`(n - 1)`-dimensional Hausdorff measure on the spheres `sphere c r`. -/
+/-- *Integration over a ball in polar coordinates against Hausdorff measure.* In a nontrivial real
+inner product space of dimension $`n`, the integral over the ball {lean}`ball c R` of a function
+integrable there is the integral over the radii $`r \in (0, R)` of its integrals against
+$`(n - 1)`-dimensional Hausdorff measure on the spheres $`\operatorname{sphere}(c, r)`. -/
 theorem setIntegral_ball_eq_integral_Ioo_setIntegral_sphere [Nontrivial E] (c : E) (R : ℝ)
     {f : E → F} (hf : IntegrableOn f (ball c R)) :
     ∫ x in ball c R, f x =
@@ -229,9 +239,9 @@ theorem setIntegral_ball_eq_integral_Ioo_setIntegral_sphere [Nontrivial E] (c : 
   exact setIntegral_congr_fun measurableSet_Ioo fun r hr ↦
     (setIntegral_sphere_eq_smul_integral_toSphere c hr.1 f).symm
 
-/-- **Null sets meet almost every sphere in a null set.** If `N` is Lebesgue-null, then for almost
-every radius `r` the slice `N ∩ sphere c r` is null for `(n - 1)`-dimensional Hausdorff measure.
-No measurability of `N` is needed. -/
+/-- *Null sets meet almost every sphere in a null set.* If {lean}`N` is Lebesgue-null, then for
+almost every radius $`r` the slice $`N \cap \operatorname{sphere}(c, r)` is null for
+$`(n - 1)`-dimensional Hausdorff measure. No measurability of {lean}`N` is needed. -/
 theorem ae_euclideanHausdorffMeasure_inter_sphere_eq_zero (c : E) {N : Set E}
     (hN : volume N = 0) : ∀ᵐ r : ℝ, μHE[finrank ℝ E - 1] (N ∩ sphere c r) = 0 := by
   have hne : ∀ᵐ r : ℝ, r ≠ 0 := by simp [ae_iff, measure_singleton]
@@ -250,9 +260,9 @@ theorem ae_euclideanHausdorffMeasure_inter_sphere_eq_zero (c : E) {N : Set E}
     (LipschitzWith.dist_left c).lipschitzOnWith.ae_euclideanHausdorffMeasure_inter_preimage_eq_zero
       volume hN'
 
-/-- Lebesgue-a.e. equal sets have, for almost every radius `r`, the same
-`(n - 1)`-dimensional Hausdorff measure on the sphere `sphere c r`. No measurability of the sets
-is needed. -/
+/-- Lebesgue-a.e. equal sets have, for almost every radius $`r`, the same $`(n - 1)`-dimensional
+Hausdorff measure on the sphere $`\operatorname{sphere}(c, r)`. No measurability of the sets is
+needed. -/
 theorem ae_euclideanHausdorffMeasure_inter_sphere_eq_of_ae_eq (c : E) {s t : Set E}
     (hst : s =ᵐ[volume] t) :
     ∀ᵐ r : ℝ, μHE[finrank ℝ E - 1] (s ∩ sphere c r) = μHE[finrank ℝ E - 1] (t ∩ sphere c r) := by
@@ -263,10 +273,10 @@ theorem ae_euclideanHausdorffMeasure_inter_sphere_eq_of_ae_eq (c : E) {s t : Set
     measure_mono_null (fun x hx ↦ ?_) h₂⟩) <;>
   exact ⟨⟨hx.1.1, fun h ↦ hx.2 ⟨h, hx.1.2⟩⟩, hx.1.2⟩
 
-/-- **Volume in a ball by spherical slices.** In a nontrivial real inner product space of
-dimension `n`, the volume of a Lebesgue-measurable set `s` in the ball `ball c R` is the integral
-over the radii `r ∈ (0, R)` of the `(n - 1)`-dimensional Hausdorff measures of its slices
-`s ∩ sphere c r`. -/
+/-- *Volume in a ball by spherical slices.* In a nontrivial real inner product space of dimension
+$`n`, the volume of a Lebesgue-measurable set {lean}`s` in the ball {lean}`ball c R` is the integral
+over the radii $`r \in (0, R)` of the $`(n - 1)`-dimensional Hausdorff measures of its slices
+$`s \cap \operatorname{sphere}(c, r)`. -/
 theorem volume_inter_ball_eq_lintegral_Ioo_euclideanHausdorffMeasure_inter_sphere
     [Nontrivial E] (c : E) (R : ℝ) {s : Set E} (hs : NullMeasurableSet s volume) :
     volume (s ∩ ball c R) = ∫⁻ r in Ioo 0 R, μHE[finrank ℝ E - 1] (s ∩ sphere c r) := by
@@ -280,8 +290,9 @@ theorem volume_inter_ball_eq_lintegral_Ioo_euclideanHausdorffMeasure_inter_spher
   exact lintegral_congr_ae (ae_restrict_of_ae
     ((ae_euclideanHausdorffMeasure_inter_sphere_eq_of_ae_eq c hst).mono fun r hr ↦ hr.symm))
 
-/-- Below a fixed radius `R`, the ball integrals of a locally integrable function are primitives
-of its sphere integrals, so Lebesgue's differentiation theorem on the line differentiates them. -/
+/-- Below a fixed radius {lean}`R`, the ball integrals of a locally integrable function are
+primitives of its sphere integrals, so Lebesgue's differentiation theorem on the line differentiates
+them. -/
 private theorem ae_hasDerivAt_setIntegral_ball_of_lt [CompleteSpace F] [Nontrivial E] (c : E)
     {f : E → F} (hf : LocallyIntegrable f volume) (R : ℝ) :
     ∀ᵐ r : ℝ, r < R → HasDerivAt (fun ρ ↦ ∫ x in ball c ρ, f x)
@@ -320,9 +331,10 @@ private theorem ae_hasDerivAt_setIntegral_ball_of_lt [CompleteSpace F] [Nontrivi
       indicator_of_notMem (not_lt.2 h.le)]
   · rw [hGdef, indicator_of_mem h, hcut r hrR]
 
-/-- **Differentiating ball integrals in the radius.** For a locally integrable function `f`, at
-almost every radius `r` the integral of `f` over the ball `ball c r` has derivative equal to the
-integral of `f` against `(n - 1)`-dimensional Hausdorff measure on the sphere `sphere c r`. -/
+/-- *Differentiating ball integrals in the radius.* For a locally integrable function {lean}`f`, at
+almost every radius $`r` the integral of {lean}`f` over the ball $`\operatorname{ball}(c, r)` has
+derivative equal to the integral of {lean}`f` against $`(n - 1)`-dimensional Hausdorff measure on
+the sphere $`\operatorname{sphere}(c, r)`. -/
 theorem ae_hasDerivAt_setIntegral_ball [CompleteSpace F] (c : E) {f : E → F}
     (hf : LocallyIntegrable f volume) :
     ∀ᵐ r : ℝ, HasDerivAt (fun ρ ↦ ∫ x in ball c ρ, f x)
@@ -348,10 +360,11 @@ theorem ae_hasDerivAt_setIntegral_ball [CompleteSpace F] (c : E) {f : E → F}
   obtain ⟨n, hn⟩ := exists_nat_gt r
   exact hr n hn
 
-/-- **The radial derivative of the volume in balls.** For a Lebesgue-measurable set `s`, at almost
-every radius `r` the volume `m(ρ) = volume (s ∩ ball c ρ)` has derivative
-`m'(r) = μHE[n - 1] (s ∩ sphere c r)`, the `(n - 1)`-dimensional Hausdorff measure of the slice of
-`s` by the sphere `sphere c r`. -/
+/-- *The radial derivative of the volume in balls.* For a Lebesgue-measurable set {lean}`s`, at
+almost every radius $`r` the volume
+$`m(\rho) = \operatorname{volume}(s \cap \operatorname{ball}(c, \rho))` has derivative
+$`m'(r) = \mu\mathrm{HE}[n - 1](s \cap \operatorname{sphere}(c, r))`, the $`(n - 1)`-dimensional
+Hausdorff measure of the slice of {lean}`s` by the sphere $`\operatorname{sphere}(c, r)`. -/
 theorem ae_hasDerivAt_measureReal_inter_ball (c : E) {s : Set E}
     (hs : NullMeasurableSet s volume) :
     ∀ᵐ r : ℝ, HasDerivAt (fun ρ ↦ volume.real (s ∩ ball c ρ))
@@ -372,16 +385,18 @@ theorem ae_hasDerivAt_measureReal_inter_ball (c : E) {s : Set E}
 
 /-! ### Spherical means -/
 
-/-- The mean over `sphere c r` against `(n - 1)`-dimensional Hausdorff measure is the integral
-divided by the area `n ω_n rⁿ⁻¹` of the sphere, where `ω_n` is the volume of the unit ball. -/
+/-- The mean over {lean}`sphere c r` against $`(n - 1)`-dimensional Hausdorff measure is the
+integral divided by the area $`n \omega_n r^{n-1}` of the sphere, where $`\omega_n` is the volume of
+the unit ball. -/
 theorem setAverage_sphere_eq (c : E) (f : E → F) {r : ℝ} (hr : 0 < r) :
     ⨍ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] =
       (finrank ℝ E * volume.real (ball (0 : E) 1) * r ^ (finrank ℝ E - 1))⁻¹ •
         ∫ y in sphere c r, f y ∂μHE[finrank ℝ E - 1] := by
   simp [setAverage_eq, measureReal_def, euclideanHausdorffMeasure_sphere c hr, hr.le]
 
-/-- For a locally integrable function, the means against `(n - 1)`-dimensional Hausdorff measure
-over the spheres `sphere c r` are locally integrable in the radius `r ∈ (0, ∞)`. -/
+/-- For a locally integrable function, the means against $`(n - 1)`-dimensional Hausdorff measure
+over the spheres $`\operatorname{sphere}(c, r)` are locally integrable in the radius
+$`r \in (0, \infty)`. -/
 theorem locallyIntegrableOn_Ioi_setAverage_sphere [Nontrivial E] (c : E) {f : E → F}
     (hf : LocallyIntegrable f volume) :
     LocallyIntegrableOn (fun r ↦ ⨍ y in sphere c r, f y ∂μHE[finrank ℝ E - 1]) (Ioi 0) := by
@@ -403,19 +418,20 @@ theorem locallyIntegrableOn_Ioi_setAverage_sphere [Nontrivial E] (c : E) {f : E 
   exact mul_ne_zero (mul_ne_zero (Nat.cast_ne_zero.2 finrank_pos.ne')
     (Metric.measureReal_ball_pos volume 0 one_pos).ne') (pow_ne_zero _ (hK hr).ne')
 
-/-! ### Radial integrands on `ℝⁿ` -/
+/-! ### Radial integrands on $`\mathbb{R}^n` -/
 
-/-- **Polar coordinates** for a radial integrand on a finite-dimensional real inner product space
-`E` of dimension `n ≥ 1`, with the explicit area `|Sⁿ⁻¹|` of the unit sphere:
-`∫ f(‖x‖) dx = |Sⁿ⁻¹| ∫₀^∞ y^{n-1} f(y) dy`. -/
+/-- *Polar coordinates* for a radial integrand on a finite-dimensional real inner product space
+{lean}`E` of dimension $`n \ge 1`, with the explicit area $`|S^{n-1}|` of the unit sphere:
+$`\int f(\|x\|)\,dx = |S^{n-1}| \int_0^\infty y^{n-1} f(y)\,dy`. -/
 theorem integral_fun_norm_eq_roundSphereVolume_smul [Nontrivial E] (f : ℝ → F) :
     ∫ x : E, f ‖x‖ =
       roundSphereVolume (finrank ℝ E - 1) • ∫ y in Ioi (0 : ℝ), y ^ (finrank ℝ E - 1) • f y := by
   rw [integral_fun_norm_addHaar volume f, ← finrank_mul_volume_real_ball_eq_roundSphereVolume,
     mul_smul, Nat.cast_smul_eq_nsmul]
 
-/-- **Polar coordinates** on `Fin n → ℝ` for an integrand depending on the squared Euclidean norm
-`∑ vᵢ²`: `∫ G(∑ vᵢ²) dv = |Sⁿ⁻¹| ∫₀^∞ r^{n-1} G(r²) dr`. -/
+/-- *Polar coordinates* on {lean}`Fin n → ℝ` for an integrand depending on the squared Euclidean
+norm $`\sum v_i^2`:
+$`\int G\left(\sum v_i^2\right) dv = |S^{n-1}| \int_0^\infty r^{n-1} G(r^2)\,dr`. -/
 theorem integral_fun_sum_sq {n : ℕ} (hn : n ≠ 0) (G : ℝ → F) :
     ∫ v : Fin n → ℝ, G (∑ i, v i ^ 2) =
       roundSphereVolume (n - 1) • ∫ r in Ioi (0 : ℝ), r ^ (n - 1) • G (r ^ 2) := by
@@ -426,10 +442,11 @@ theorem integral_fun_sum_sq {n : ℕ} (hn : n ≠ 0) (G : ℝ → F) :
   rw [← (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin n)).integral_comp', ← h]
   simp [EuclideanSpace.real_norm_sq_eq]
 
-/-- The substitution `u = c + r² k / 2` in a radial integral of degree `m - 1`: for `m ≥ 1` and
-`k > 0`, `∫₀^∞ r^{m-1} g(c + r² k / 2) dr = ((k / 2)^{m/2-1} k)⁻¹ ∫_c^∞ (u - c)^{m/2-1} g(u) du`.
-Combined with `TauCeti.integral_fun_sum_sq`, it turns the integral over `ℝᵐ` of a function of
-`c + |v|² k / 2` into a one-dimensional integral over `(c, ∞)`. -/
+/-- The substitution $`u = c + r^2 k / 2` in a radial integral of degree $`m - 1`: for $`m \ge 1`
+and $`k > 0`,
+$`\int_0^\infty r^{m-1} g(c + r^2 k / 2)\,dr = \left((k / 2)^{m/2-1} k\right)^{-1} \int_c^\infty (u - c)^{m/2-1} g(u)\,du`.
+Combined with {name}`TauCeti.integral_fun_sum_sq`, it turns the integral over $`\mathbb{R}^m` of a
+function of $`c + |v|^2 k / 2` into a one-dimensional integral over $`(c, \infty)`. -/
 theorem integral_Ioi_pow_smul_comp_add_sq {m : ℕ} (hm : m ≠ 0) {k : ℝ} (hk : 0 < k)
     (c : ℝ) (g : ℝ → F) :
     ∫ r in Ioi (0 : ℝ), r ^ (m - 1) • g (c + r ^ 2 * k / 2) =

@@ -13,32 +13,34 @@ public import TauCeti.Geometry.Manifold.Orientation.CoordinateBall
 
 import TauCeti.Data.Set.Pairwise
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving finite ordered configurations of discs
 
-Let `M` be a Hausdorff boundaryless manifold modelled on a finite-dimensional real normed space
-`E` of dimension greater than one, oriented by `oM`, and let `U` be a preconnected open subset.
-Consider two finite families `f i` and `g i` of smooth embeddings `E → M`, indexed by the same
-labels, each family having pairwise disjoint images contained in `U`, and all preserving the
-orientations at the origin. Each embedding is a disc together with an embedded collar: its image
-of a closed ball is a closed disc, and the rest of its image is a collar around that disc. Then
-one diffeotopy of `M`, fixing every point outside a compact subset of `U`, carries every `f i` to
-`g i` with its label, on any prescribed compact subset of `E`
-(`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`). Points outside `U`, for
-instance protected discs and an outer boundary collar, are never moved.
+Let $`M` be a Hausdorff boundaryless manifold modelled on a finite-dimensional real normed space
+$`E` of dimension greater than one, oriented by $`oM`, and let $`U` be a preconnected open subset.
+Consider two finite families $`f(i)` and $`g(i)` of smooth embeddings $`E \to M`, indexed by the
+same labels, each family having pairwise disjoint images contained in $`U`, and all preserving the
+orientations at the origin. Each embedding is a disc together with an embedded collar: its image of
+a closed ball is a closed disc, and the rest of its image is a collar around that disc. Then one
+diffeotopy of $`M`, fixing every point outside a compact subset of $`U`, carries every $`f(i)` to
+$`g(i)` with its label, on any prescribed compact subset of $`E`
+({forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`). Points outside
+$`U`, for instance protected discs and an outer boundary collar, are never moved.
 
-The proof first matches the centres `f i 0` and `g i 0` by the motion of finite ordered point
-configurations (`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`). It then shrinks
+The proof first matches the centres $`f(i)(0)` and $`g(i)(0)` by the motion of finite ordered point
+configurations ({name}`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`). It then shrinks
 every embedding by a radial contraction about the origin, inside its own image, by the relative
 ambient disc theorem
-(`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset`);
-the images of a family are pairwise disjoint, so the motions of the different labels have
-disjoint supports and combine
-(`TauCeti.exists_diffeotopy_final_comp_eqOn_of_pairwise_disjoint`). After the centres have been
-matched, a sufficiently small shrink of the moved `f i` lies in the image of `g i`, where the
-relative disc theorem matches it with the same shrink of `g i`. Undoing the shrink of the `g i`
-finishes.
+({name}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset`);
+the images of a family are pairwise disjoint, so the motions of the different labels have disjoint
+supports and combine ({name}`TauCeti.exists_diffeotopy_final_comp_eqOn_of_pairwise_disjoint`). After
+the centres have been matched, a sufficiently small shrink of the moved $`f(i)` lies in the image of
+$`g(i)`, where the relative disc theorem matches it with the same shrink of $`g(i)`. Undoing the
+shrink of the $`g(i)` finishes.
 
 Independent orthogonal changes of the disc coordinates remove the orientation condition,
 without changing the prescribed closed radius. This normalization step is adapted from the
@@ -47,22 +49,22 @@ and [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-s
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`: in dimension greater
-  than one, two finite ordered configurations of orientation-preserving discs with collars in a
-  preconnected open set agree on any compact subset of `E` after a diffeotopy supported in a
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`: in dimension
+  greater than one, two finite ordered configurations of orientation-preserving discs with collars
+  in a preconnected open set agree on any compact subset of $`E` after a diffeotopy supported in a
   compact subset of that open set.
-* `TauCeti.SmoothEmbedding.exists_diffeomorph_eqOn_comp_linearIsometryEquiv_of_pairwise_disjoint`:
-  for inner-product models on an oriented, preconnected Hausdorff boundaryless manifold, when
-  the model dimension is greater than one, independent orthogonal changes of coordinates remove
-  the orientation condition on the embeddings and match any prescribed closed ball by one
-  ambient diffeomorphism.
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_eqOn_comp_linearIsometryEquiv_of_pairwise_disjoint`:
+  for inner-product models on an oriented, preconnected Hausdorff boundaryless manifold, when the
+  model dimension is greater than one, independent orthogonal changes of coordinates remove the
+  orientation condition on the embeddings and match any prescribed closed ball by one ambient
+  diffeomorphism.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.3 (the disc
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.3 (the disc
   theorem and its ambient form).
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint* (1965), §4, Homogeneity Lemma.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_ (1965), §4, Homogeneity Lemma.
 -/
 
 public noncomputable section
@@ -76,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {ι ι' : Type*} [Fintype ι']
 
-/-- The relative disc theorem inside the image of an embedding `h` of `E`, which is open and
-preconnected. -/
+/-- The relative disc theorem inside the image of an embedding {lean}`h` of {lean}`E`, which is open
+and preconnected. -/
 private theorem exists_diffeotopy_eqOn_of_range_subset_range [T2Space M]
     (h a b : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (ha : range a ⊆ range h)
     (hb : range b ⊆ range h) (o : Manifold.Orientation 𝓘(ℝ, E) E ι')
@@ -185,13 +187,14 @@ private theorem exists_diffeotopy_eqOn_of_pairwise_disjoint_of_centers [T2Space 
     simp only [comp_apply, Diffeotopy.final_trans, Diffeotopy.final_symm, Diffeomorph.coe_trans,
       hSfi, hLi, ← hSgi, Diffeomorph.symm_apply_apply]
 
-/-- **Moving ordered configurations of discs.** Let `U` be a preconnected open subset of a
-Hausdorff boundaryless manifold `M` modelled on a finite-dimensional real normed space `E` of
-dimension greater than one. Let `f` and `g` be two families of smooth embeddings `E → M`, indexed
-by the same finite set of labels, which preserve the orientations `o` of `E` and `oM` of `M` at
-the origin, and such that each family has pairwise disjoint images contained in `U`. On every
-compact subset `A` of `E`, every `g i` is `f i` followed by the final diffeomorphism of one smooth
-diffeotopy of `M` fixing every point outside a compact subset of `U`. -/
+/-- *Moving ordered configurations of discs.* Let {lean}`U` be a preconnected open subset of a
+Hausdorff boundaryless manifold {lean}`M` modelled on a finite-dimensional real normed space
+{lean}`E` of dimension greater than one. Let {lean}`f` and {lean}`g` be two families of smooth
+embeddings $`E \to M`, indexed by the same finite set of labels, which preserve the orientations
+{lean}`o` of {lean}`E` and {lean}`oM` of {lean}`M` at the origin, and such that each family has
+pairwise disjoint images contained in {lean}`U`. On every compact subset {lean}`A` of {lean}`E`,
+every $`g(i)` is $`f(i)` followed by the final diffeomorphism of one smooth diffeotopy of {lean}`M`
+fixing every point outside a compact subset of {lean}`U`. -/
 theorem exists_diffeotopy_eqOn_of_pairwise_disjoint [T2Space M] [Finite ι]
     (hdim : 1 < Module.rank ℝ E) {U : Set M} (hU : IsOpen U) (hUc : IsPreconnected U)
     (f g : ι → SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M)

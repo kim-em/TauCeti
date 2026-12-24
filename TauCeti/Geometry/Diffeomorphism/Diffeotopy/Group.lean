@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of diffeotopies
 
-The `C^n` diffeotopies `φ_t`, `t ∈ [0, 1]`, of a manifold `M` starting at the identity form a
-group under the **pointwise product** `(φ ψ)_t = φ_t ∘ ψ_t`, with unit the constant diffeotopy
-and inverse the pointwise inverse `φ_t⁻¹` (`TauCeti.Diffeotopy.instGroup`). This is the group of
-paths from the identity in the diffeomorphism group of `M`, with the multiplication of that group
-applied at each time. It matches the convention of the self-diffeomorphism group, where `f * g`
-acts as `f ∘ g` (`Diffeomorph.mul_def`). In terms of the existing operations, `φ * ψ` is the
-composite `ψ.trans φ` with slices `φ_t ∘ ψ_t`, and `φ⁻¹` is `φ.symm`. The pointwise product is
-distinct from the concatenation of paths in time.
+The $`C^n` diffeotopies $`\varphi_t`, $`t \in [0, 1]`, of a manifold $`M` starting at the identity
+form a group under the *pointwise product* $`(\varphi \psi)_t = \varphi_t \circ \psi_t`, with unit
+the constant diffeotopy and inverse the pointwise inverse $`\varphi_t^{-1}`
+({forward}`TauCeti.Diffeotopy.instGroup`). This is the group of paths from the identity in the
+diffeomorphism group of $`M`, with the multiplication of that group applied at each time. It matches
+the convention of the self-diffeomorphism group, where $`f \cdot g` acts as $`f \circ g`
+({name}`Diffeomorph.mul_def`). In terms of the existing operations, $`\varphi \cdot \psi` is the
+composite {name}`TauCeti.Diffeotopy.trans` of ψ and φ with slices $`\varphi_t \circ \psi_t`, and
+$`\varphi^{-1}` is {name}`TauCeti.Diffeotopy.symm` of φ. The pointwise product is distinct from the
+concatenation of paths in time.
 
-Taking the time slice at `t`, in particular the final diffeomorphism at `t = 1`, is a group
-homomorphism to the self-diffeomorphism group (`TauCeti.Diffeotopy.timeSliceHom`,
-`TauCeti.Diffeotopy.finalHom`). Conjugating diffeotopies by a diffeomorphism respects the product
-(`TauCeti.Diffeotopy.transDiffeomorph_mul`). For a subgroup `S` of self-diffeomorphisms, the
-diffeotopies all of whose time slices lie in `S` form a subgroup
-(`TauCeti.Diffeotopy.sliceSubgroup S`). For the stabilizer of a symplectic form these are the
-symplectic isotopies starting at the identity.
+Taking the time slice at $`t`, in particular the final diffeomorphism at $`t = 1`, is a group
+homomorphism to the self-diffeomorphism group ({forward}`TauCeti.Diffeotopy.timeSliceHom`,
+{forward}`TauCeti.Diffeotopy.finalHom`). Conjugating diffeotopies by a diffeomorphism respects the
+product ({forward}`TauCeti.Diffeotopy.transDiffeomorph_mul`). For a subgroup $`S` of
+self-diffeomorphisms, the diffeotopies all of whose time slices lie in $`S` form a subgroup
+({forward}`TauCeti.Diffeotopy.sliceSubgroup` S). For the stabilizer of a symplectic form these are
+the symplectic isotopies starting at the identity.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.instGroup`: the group of diffeotopies under the pointwise product.
-* `TauCeti.Diffeotopy.timeSliceHom`, `TauCeti.Diffeotopy.finalHom`: evaluation at a time as a
-  group homomorphism.
-* `TauCeti.Diffeotopy.sliceSubgroup S`: the diffeotopies all of whose time slices lie in `S`.
+* {forward}`TauCeti.Diffeotopy.instGroup`: the group of diffeotopies under the pointwise product.
+* {forward}`TauCeti.Diffeotopy.timeSliceHom`, {forward}`TauCeti.Diffeotopy.finalHom`: evaluation at
+  a time as a group homomorphism.
+* {forward}`TauCeti.Diffeotopy.sliceSubgroup` S: the diffeotopies all of whose time slices lie in
+  $`S`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the group of symplectic isotopies and its pointwise
   product).
 -/
@@ -59,14 +65,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The constant diffeotopy is the unit of the group of diffeotopies. -/
 instance instOne : One (Diffeotopy J n M) where one := refl J n M
 
-/-- The product `φ * ψ` of diffeotopies is the pointwise composite with slices `φ_t ∘ ψ_t`, that is
-`ψ.trans φ`, matching the composition order of the self-diffeomorphism group. -/
+/-- The product $`\varphi \cdot \psi` of diffeotopies is the pointwise composite with slices
+$`\varphi_t \circ \psi_t`, that is {name}`TauCeti.Diffeotopy.trans` of ψ and φ, matching the
+composition order of the self-diffeomorphism group. -/
 instance instMul : Mul (Diffeotopy J n M) where mul Φ Ψ := Ψ.trans Φ
 
-/-- The inverse of a diffeotopy is its pointwise inverse, with slices `φ_t⁻¹`. -/
+/-- The inverse of a diffeotopy is its pointwise inverse, with slices $`\varphi_t^{-1}`. -/
 instance instInv : Inv (Diffeotopy J n M) where inv Φ := Φ.symm
 
-/-- **The group of diffeotopies** under the pointwise product `(φ ψ)_t = φ_t ∘ ψ_t`. -/
+/-- *The group of diffeotopies* under the pointwise product
+$`(\varphi \psi)_t = \varphi_t \circ \psi_t`. -/
 instance instGroup : Group (Diffeotopy J n M) where
   mul_assoc Φ Ψ Θ := (trans_assoc Θ Ψ Φ).symm
   one_mul := trans_refl
@@ -77,11 +85,12 @@ instance instGroup : Group (Diffeotopy J n M) where
 theorem one_def : (1 : Diffeotopy J n M) = refl J n M :=
   (rfl)
 
-/-- The product `φ * ψ` of diffeotopies is the composite `ψ.trans φ`, with slices `φ_t ∘ ψ_t`. -/
+/-- The product $`\varphi \cdot \psi` of diffeotopies is the composite
+{name}`TauCeti.Diffeotopy.trans` of ψ and φ, with slices $`\varphi_t \circ \psi_t`. -/
 theorem mul_def (Φ Ψ : Diffeotopy J n M) : Φ * Ψ = Ψ.trans Φ :=
   (rfl)
 
-/-- The inverse of a diffeotopy is its pointwise inverse `Φ.symm`. -/
+/-- The inverse of a diffeotopy is its pointwise inverse {lean}`Φ.symm`. -/
 theorem inv_def (Φ : Diffeotopy J n M) : Φ⁻¹ = Φ.symm :=
   (rfl)
 
@@ -90,12 +99,12 @@ theorem inv_def (Φ : Diffeotopy J n M) : Φ⁻¹ = Φ.symm :=
 theorem one_apply (p : I × M) : (1 : Diffeotopy J n M) p = p.2 :=
   refl_apply p
 
-/-- The product of diffeotopies applies `ψ` and then `φ` at the same time. -/
+/-- The product of diffeotopies applies $`\psi` and then $`\varphi` at the same time. -/
 @[simp]
 theorem mul_apply (Φ Ψ : Diffeotopy J n M) (p : I × M) : (Φ * Ψ) p = Φ (p.1, Ψ p) :=
   trans_apply Ψ Φ p
 
-/-- The inverse of a diffeotopy applies the inverse of its diffeomorphism of `[0, 1] × M`. -/
+/-- The inverse of a diffeotopy applies the inverse of its diffeomorphism of $`[0, 1] \times M`. -/
 @[simp]
 theorem inv_apply (Φ : Diffeotopy J n M) (p : I × M) : Φ⁻¹ p = (Φ.toDiffeomorph.symm p).2 :=
   symm_apply Φ p
@@ -117,8 +126,8 @@ theorem timeSlice_inv (Φ : Diffeotopy J n M) (t : I) : Φ⁻¹.timeSlice t = (�
   timeSlice_symm Φ t
 
 variable (J n M) in
-/-- **Evaluation at a time is a homomorphism.** The time slice at `t` of the group of diffeotopies
-in the self-diffeomorphism group. -/
+/-- *Evaluation at a time is a homomorphism.* The time slice at {lean}`t` of the group of
+diffeotopies in the self-diffeomorphism group. -/
 def timeSliceHom (t : I) : Diffeotopy J n M →* M ≃ₘ^n⟮J, J⟯ M where
   toFun Φ := Φ.timeSlice t
   map_one' := timeSlice_one t
@@ -156,7 +165,8 @@ theorem final_inv (Φ : Diffeotopy J n M) : Φ⁻¹.final = Φ.final⁻¹ := by
   simp only [← finalHom_apply, map_inv]
 
 /-- Conjugation by a diffeomorphism respects the pointwise product of diffeotopies:
-`f ∘ (φ_t ∘ ψ_t) ∘ f⁻¹ = (f ∘ φ_t ∘ f⁻¹) ∘ (f ∘ ψ_t ∘ f⁻¹)`. -/
+$`f \circ (\varphi_t \circ \psi_t) \circ f^{-1} = (f \circ \varphi_t \circ f^{-1}) \circ (f \circ \psi_t \circ f^{-1})`.
+-/
 @[simp]
 theorem transDiffeomorph_mul {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E H'}
     {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] (f : M ≃ₘ^n⟮J, J'⟯ P)
@@ -166,24 +176,25 @@ theorem transDiffeomorph_mul {H' : Type*} [TopologicalSpace H'] {J' : ModelWithC
 
 /-! ### Diffeotopies through a subgroup -/
 
-/-- The **diffeotopies through a subgroup** `S` of self-diffeomorphisms: those all of whose time
-slices lie in `S`. For the stabilizer of a symplectic form `ω` these are the symplectic isotopies
-starting at the identity. -/
+/-- The *diffeotopies through a subgroup* {lean}`S` of self-diffeomorphisms: those all of whose time
+slices lie in {lean}`S`. For the stabilizer of a symplectic form $`\omega` these are the symplectic
+isotopies starting at the identity. -/
 def sliceSubgroup (S : Subgroup (M ≃ₘ^n⟮J, J⟯ M)) : Subgroup (Diffeotopy J n M) :=
   ⨅ t, S.comap (timeSliceHom J n M t)
 
-/-- A diffeotopy lies in `sliceSubgroup S` exactly when every time slice lies in `S`. -/
+/-- A diffeotopy lies in {lean}`sliceSubgroup S` exactly when every time slice lies in {lean}`S`. -/
 @[simp]
 theorem mem_sliceSubgroup {S : Subgroup (M ≃ₘ^n⟮J, J⟯ M)} {Φ : Diffeotopy J n M} :
     Φ ∈ sliceSubgroup S ↔ ∀ t, Φ.timeSlice t ∈ S := by
   simp [sliceSubgroup, Subgroup.mem_iInf]
 
-/-- A diffeotopy runs through `S ⊓ T` exactly when it runs through both `S` and `T`. -/
+/-- A diffeotopy runs through $`S \sqcap T` exactly when it runs through both {lean}`S` and
+{lean}`T`. -/
 theorem mem_sliceSubgroup_inf {S T : Subgroup (M ≃ₘ^n⟮J, J⟯ M)} {Φ : Diffeotopy J n M} :
     Φ ∈ sliceSubgroup (S ⊓ T) ↔ Φ ∈ sliceSubgroup S ∧ Φ ∈ sliceSubgroup T := by
   simp only [mem_sliceSubgroup, Subgroup.mem_inf, forall_and]
 
-/-- The final diffeomorphism of a diffeotopy through `S` lies in `S`. -/
+/-- The final diffeomorphism of a diffeotopy through {lean}`S` lies in {lean}`S`. -/
 theorem final_mem_of_mem_sliceSubgroup {S : Subgroup (M ≃ₘ^n⟮J, J⟯ M)} {Φ : Diffeotopy J n M}
     (hΦ : Φ ∈ sliceSubgroup S) : Φ.final ∈ S := by
   rw [final_def]

@@ -11,60 +11,63 @@ public import TauCeti.Geometry.Contact.Standard
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Geometry.Contact.Standard.Front
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Legendrian curves in the standard contact space `ℝ³`
+# Legendrian curves in the standard contact space $`\mathbb{R}^3`
 
 This file works out the Legendrian curves of the three-dimensional standard contact space, in its
-two coordinate presentations: `ℝ × ℝ × ℝ` with coordinates `(q, p, z)` and the one-jet form
-`dz - p dq` (`TauCeti.innerProductContactForm ℝ`), and with coordinates `(x, y, z)` and the form
-`dz - x dy` (`TauCeti.standardContactForm`).
+two coordinate presentations: $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` with coordinates
+$`(q, p, z)` and the one-jet form $`dz - p\,dq` ({lean}`TauCeti.innerProductContactForm ℝ`), and
+with coordinates $`(x, y, z)` and the form $`dz - x\,dy` ({name}`TauCeti.standardContactForm`).
 
-**Fronts.** A differentiable curve `t ↦ (q t, p t, z t)` is tangent to `ker (dz - p dq)`
-exactly when `z' = p q'` (`TauCeti.isHorizontalMap_innerProductContactForm_real_iff`, in
-`TauCeti.Geometry.Contact.Standard.Front`). Its **front** is its projection
-`t ↦ (q t, z t)` to the `(q, z)`-plane. For a Legendrian curve the front is immersed at `t`
-exactly when `q' ≠ 0` (`TauCeti.deriv_prodMk_ne_zero_iff_of_deriv_eq_mul`), and there the curve is
-recovered from its front as the slope `p = z' / q'`. Where the front is the graph of `z = f(q)`,
-the curve is the one-jet `(q, f'(q), f(q))` of `f`
-(`TauCeti.eq_deriv_of_deriv_eq_mul_of_eventuallyEq_comp`).
-Hence two Legendrian curves with the same front and continuous momenta agree wherever the front is
-immersed on a dense set of times (`TauCeti.eqOn_of_deriv_eq_mul_of_subset_closure`), in particular
-when the front is immersed outside a set of isolated times
-(`TauCeti.eqOn_of_deriv_eq_mul_of_eventually_ne`). The hypothesis
-cannot be dropped: the lines `t ↦ (0, t, 0)` and `t ↦ (0, 2 t, 0)` are different Legendrian
-embeddings with the same front, a single point
-(`TauCeti.exists_isLegendrianEmbedding_ne_and_front_eq`, from
-`TauCeti.isLegendrianEmbedding_innerProductContactForm_momentumLine`).
+*Fronts.* A differentiable curve $`t \mapsto (q t, p t, z t)` is tangent to $`\ker(dz - p\,dq)`
+exactly when $`z' = p q'` ({name}`TauCeti.isHorizontalMap_innerProductContactForm_real_iff`, in
+{module}`TauCeti.Geometry.Contact.Standard.Front`). Its *front* is its projection
+$`t \mapsto (q t, z t)` to the $`(q, z)`-plane. For a Legendrian curve the front is immersed at $`t`
+exactly when $`q' \ne 0` ({forward}`TauCeti.deriv_prodMk_ne_zero_iff_of_deriv_eq_mul`), and there
+the curve is recovered from its front as the slope $`p = z' / q'`. Where the front is the graph of
+$`z = f(q)`, the curve is the one-jet $`(q, f'(q), f(q))` of $`f`
+({forward}`TauCeti.eq_deriv_of_deriv_eq_mul_of_eventuallyEq_comp`). Hence two Legendrian curves with
+the same front and continuous momenta agree wherever the front is immersed on a dense set of times
+({forward}`TauCeti.eqOn_of_deriv_eq_mul_of_subset_closure`), in particular when the front is
+immersed outside a set of isolated times ({forward}`TauCeti.eqOn_of_deriv_eq_mul_of_eventually_ne`).
+The hypothesis cannot be dropped: the lines $`t \mapsto (0, t, 0)` and $`t \mapsto (0, 2 t, 0)` are
+different Legendrian embeddings with the same front, a single point
+({forward}`TauCeti.exists_isLegendrianEmbedding_ne_and_front_eq`, from
+{name}`TauCeti.isLegendrianEmbedding_innerProductContactForm_momentumLine`).
 
-**The `y`-axis.** In `(ℝ³, dz - x dy)` the `y`-axis `{x = z = 0}` is a Legendrian embedding of
-`ℝ` (`TauCeti.isLegendrianEmbedding_standardContactForm_yAxis`). The coordinate swap
-`(q, p, z) ↦ (p, q, z)` carries the zero section `{p = z = 0}` of the one-jet space onto it and is
-a strict contactomorphism: it pulls `dz - x dy` back to `dz - p dq` exactly
-(`TauCeti.mpullback_standardContactForm_swap`). The map `(q, p, z) ↦ (-p, q, z)` also carries the
-zero section onto the `y`-axis, but it pulls `dz - x dy` back to `dz + p dq`
-(`TauCeti.mpullback_standardContactForm_neg_swap_apply`), so it is not strict for these forms
-(`TauCeti.mpullback_standardContactForm_neg_swap_ne`). Likewise, for the contact form
-`eˣ (dz - x dy)`, which has the same kernel, the swap pulls the form back to `eᵖ (dz - p dq)`
-(`TauCeti.mpullback_swap_apply_of_eq_smul_standardContactForm`, for any rescaling of
-`dz - x dy`), a contactomorphism of the
-kernels that is not strict (`TauCeti.mpullback_swap_ne_of_eq_exp_smul_standardContactForm`).
-Strictness is a property of the chosen contact forms, not of the contact structures.
+*The $`y`-axis.* In $`(\mathbb{R}^3, dz - x dy)` the $`y`-axis $`\{x = z = 0\}` is a Legendrian
+embedding of $`\mathbb{R}` ({forward}`TauCeti.isLegendrianEmbedding_standardContactForm_yAxis`). The
+coordinate swap $`(q, p, z) \mapsto (p, q, z)` carries the zero section $`\{p = z = 0\}` of the
+one-jet space onto it and is a strict contactomorphism: it pulls $`dz - x\,dy` back to $`dz - p\,dq`
+exactly ({forward}`TauCeti.mpullback_standardContactForm_swap`). The map
+$`(q, p, z) \mapsto (-p, q, z)` also carries the zero section onto the $`y`-axis, but it pulls
+$`dz - x\,dy` back to $`dz + p\,dq`
+({forward}`TauCeti.mpullback_standardContactForm_neg_swap_apply`), so it is not strict for these
+forms ({forward}`TauCeti.mpullback_standardContactForm_neg_swap_ne`). Likewise, for the contact form
+$`e^x (dz - x\,dy)`, which has the same kernel, the swap pulls the form back to $`e^p (dz - p\,dq)`
+({forward}`TauCeti.mpullback_swap_apply_of_eq_smul_standardContactForm`, for any rescaling of
+$`dz - x\,dy`), a contactomorphism of the kernels that is not strict
+({forward}`TauCeti.mpullback_swap_ne_of_eq_exp_smul_standardContactForm`). Strictness is a property
+of the chosen contact forms, not of the contact structures.
 
-**Isotropic submanifolds are curves.** A smooth map into `(ℝ³, ker (dz - x dy))` that is tangent
-to the contact structure and immersive at some point has a source of dimension at most one: no
-surface is tangent to the standard contact structure
-(`TauCeti.IsHorizontalMap.finrank_le_one_of_standardContactForm`). A curve tangent to it has zero
-conformal symplectic normal space wherever it is immersive
-(`TauCeti.IsHorizontalMap.subsingleton_conformalSymplecticNormal_of_standardContactForm`), whereas
-that of a point is the whole contact plane.
+*Isotropic submanifolds are curves.* A smooth map into $`(\mathbb{R}^3, \ker(dz - x(dy)))` that is
+tangent to the contact structure and immersive at some point has a source of dimension at most one:
+no surface is tangent to the standard contact structure
+({forward}`TauCeti.IsHorizontalMap.finrank_le_one_of_standardContactForm`). A curve tangent to it
+has zero conformal symplectic normal space wherever it is immersive
+({forward}`TauCeti.IsHorizontalMap.subsingleton_conformalSymplecticNormal_of_standardContactForm`),
+whereas that of a point is the whole contact plane.
 
 ## References
 
-* H. Geiges, *Contact geometry*, in *Handbook of Differential Geometry*, Vol. II, Elsevier, 2006,
+* H. Geiges, _Contact geometry_, in _Handbook of Differential Geometry_, Vol. II, Elsevier, 2006,
   315–382 (arXiv:math/0307242), Lemma 2.45 (Legendrian curves and their fronts, in the
-  coordinates `(x, y) = (-p, q)`).
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
+  coordinates $`(x, y) = (-p, q)`).
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
   Monographs 53, American Mathematical Society, 1997, Section 43.
 -/
 
@@ -79,9 +82,9 @@ namespace TauCeti
 
 /-! ### Fronts of Legendrian curves -/
 
-/-- **The front of a Legendrian curve is immersed exactly where `q' ≠ 0`.** If `z' = p q'` at `t`,
-the front `s ↦ (q s, z s)` has nonzero velocity at `t` exactly when `q' ≠ 0` there: a vertical
-front velocity `(0, z')` with `z' ≠ 0` is impossible. -/
+/-- *The front of a Legendrian curve is immersed exactly where $`q' \ne 0`.* If $`z' = p q'` at
+{lean}`t`, the front $`s \mapsto (q s, z s)` has nonzero velocity at {lean}`t` exactly when
+$`q' \ne 0` there: a vertical front velocity $`(0, z')` with $`z' \ne 0` is impossible. -/
 theorem deriv_prodMk_ne_zero_iff_of_deriv_eq_mul {q p z : ℝ → ℝ} {t : ℝ}
     (hq : DifferentiableAt ℝ q t) (hz : DifferentiableAt ℝ z t)
     (h : deriv z t = p t * deriv q t) :
@@ -92,10 +95,11 @@ theorem deriv_prodMk_ne_zero_iff_of_deriv_eq_mul {q p z : ℝ → ℝ} {t : ℝ}
     exact h' ⟨hq0, by rw [hq0, mul_zero]⟩
   · exact fun hq0 h' ↦ hq0 h'.1
 
-/-- **Where the front is a graph, a Legendrian curve is a one-jet.** If `z' = p q'` at `t`,
-`q' ≠ 0` there, and near `t` the front lies on the graph of a function `f` differentiable at
-`q t`, that is `z = f ∘ q` near `t`, then `p t = f'(q t)`: the point `(q t, p t, z t)` of the curve
-is the one-jet `(q t, f'(q t), f(q t))` of `f`. -/
+/-- *Where the front is a graph, a Legendrian curve is a one-jet.* If $`z' = p q'` at {lean}`t`,
+$`q' \ne 0` there, and near {lean}`t` the front lies on the graph of a function {lean}`f`
+differentiable at {lean}`q t`, that is $`z = f \circ q` near {lean}`t`, then $`p(t) = f'(q(t))`: the
+point {lean}`(q t, p t, z t)` of the curve is the one-jet $`(q(t), f'(q(t)), f(q(t)))` of {lean}`f`.
+-/
 theorem eq_deriv_of_deriv_eq_mul_of_eventuallyEq_comp {q p z f : ℝ → ℝ} {t : ℝ}
     (hq : DifferentiableAt ℝ q t) (hf : DifferentiableAt ℝ f (q t)) (hzf : z =ᶠ[𝓝 t] f ∘ q)
     (h : deriv z t = p t * deriv q t) (hq0 : deriv q t ≠ 0) : p t = deriv f (q t) := by
@@ -103,11 +107,11 @@ theorem eq_deriv_of_deriv_eq_mul_of_eventuallyEq_comp {q p z f : ℝ → ℝ} {t
     rw [hzf.deriv_eq, deriv_comp t hf hq]
   exact mul_right_cancel₀ hq0 (h.symm.trans hz)
 
-/-- **A Legendrian curve is determined by its front.** Let `(q, p₁, z)` and `(q, p₂, z)` be curves
-with the same front `(q, z)`, both satisfying `z' = pᵢ q'` on a set `U`, with `p₁` and `p₂`
-continuous on `U`. If the times of `U` where the front is immersed, `q' ≠ 0`, are dense in `U`,
-then `p₁ = p₂` on `U`: the momentum is the slope `z' / q'` of the front there, and extends by
-continuity. -/
+/-- *A Legendrian curve is determined by its front.* Let $`(q, p_1, z)` and $`(q, p_2, z)` be curves
+with the same front $`(q, z)`, both satisfying $`z' = p_i q'` on a set {lean}`U`, with {lean}`p₁`
+and {lean}`p₂` continuous on {lean}`U`. If the times of {lean}`U` where the front is immersed,
+$`q' \ne 0`, are dense in {lean}`U`, then $`p_1 = p_2` on {lean}`U`: the momentum is the slope
+$`z' / q'` of the front there, and extends by continuity. -/
 theorem eqOn_of_deriv_eq_mul_of_subset_closure {q p₁ p₂ z : ℝ → ℝ} {U : Set ℝ}
     (h₁ : ∀ t ∈ U, deriv z t = p₁ t * deriv q t) (h₂ : ∀ t ∈ U, deriv z t = p₂ t * deriv q t)
     (hp₁ : ContinuousOn p₁ U) (hp₂ : ContinuousOn p₂ U)
@@ -116,10 +120,11 @@ theorem eqOn_of_deriv_eq_mul_of_subset_closure {q p₁ p₂ z : ℝ → ℝ} {U 
     (fun t ht ↦ mul_right_cancel₀ ht.2 ((h₁ t ht.1).symm.trans (h₂ t ht.1))) hp₁ hp₂
     (fun _ ht ↦ ht.1) hU
 
-/-- **A Legendrian curve is determined by its front when the front is immersed outside isolated
-times.** Let `(q, p₁, z)` and `(q, p₂, z)` be curves with the same front `(q, z)`, both satisfying
-`z' = pᵢ q'` on an open set `U`, with `p₁` and `p₂` continuous on `U`. If every time of `U` where
-the front fails to be immersed, `q' = 0`, is isolated among such times, then `p₁ = p₂` on `U`. -/
+/-- *A Legendrian curve is determined by its front when the front is immersed outside isolated
+times.* Let $`(q, p_1, z)` and $`(q, p_2, z)` be curves with the same front $`(q, z)`, both
+satisfying $`z' = p_i q'` on an open set {lean}`U`, with {lean}`p₁` and {lean}`p₂` continuous on
+{lean}`U`. If every time of {lean}`U` where the front fails to be immersed, $`q' = 0`, is isolated
+among such times, then $`p_1 = p_2` on {lean}`U`. -/
 theorem eqOn_of_deriv_eq_mul_of_eventually_ne {q p₁ p₂ z : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
     (h₁ : ∀ t ∈ U, deriv z t = p₁ t * deriv q t) (h₂ : ∀ t ∈ U, deriv z t = p₂ t * deriv q t)
     (hp₁ : ContinuousOn p₁ U) (hp₂ : ContinuousOn p₂ U)
@@ -134,8 +139,9 @@ theorem eqOn_of_deriv_eq_mul_of_eventually_ne {q p₁ p₂ z : ℝ → ℝ} {U :
 
 /-! ### Lines through the origin -/
 
-/-- A line `t ↦ t • v` of `ℝ × ℝ × ℝ`, with `v ≠ 0`, along which `v` lies in the kernel of a
-contact form, is a Legendrian embedding of `ℝ` for that kernel. -/
+/-- A line $`t \mapsto t \cdot v` of $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`, with
+$`v \ne 0`, along which {lean}`v` lies in the kernel of a contact form, is a Legendrian embedding of
+$`\mathbb{R}` for that kernel. -/
 private theorem isLegendrianEmbedding_smul {α : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1}
     (hα : α.IsContactForm) {v : ℝ × ℝ × ℝ} (hv : v ≠ 0)
     (hvα : ∀ t : ℝ, (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) (t • v)) ∈ α.kerDistribution (t • v)) :
@@ -151,10 +157,11 @@ private theorem isLegendrianEmbedding_smul {α : SmoothForm 𝓘(ℝ, ℝ × ℝ
   rw [L.mfderiv_eq, ContinuousLinearMap.toSpanSingleton_apply]
   exact Submodule.smul_mem _ s (hvα t)
 
-/-- **Fronts do not determine Legendrian curves without an immersion condition.** The lines
-`t ↦ (0, t, 0)` and `t ↦ (0, 2 t, 0)` of `ℝ × ℝ × ℝ` are Legendrian embeddings of `ℝ` for the
-kernel of `dz - p dq`, with the same front `t ↦ (q, z) = (0, 0)`, a single point, but they are
-different curves. Their fronts are immersed at no time. -/
+/-- *Fronts do not determine Legendrian curves without an immersion condition.* The lines
+$`t \mapsto (0, t, 0)` and $`t \mapsto (0, 2 t, 0)` of
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` are Legendrian embeddings of $`\mathbb{R}` for the
+kernel of $`dz - p\,dq`, with the same front $`t \mapsto (q, z) = (0, 0)`, a single point, but they
+are different curves. Their fronts are immersed at no time. -/
 theorem exists_isLegendrianEmbedding_ne_and_front_eq :
     ∃ γ₁ γ₂ : ℝ → ℝ × ℝ × ℝ,
       IsLegendrianEmbedding 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution γ₁ ∧
@@ -164,9 +171,9 @@ theorem exists_isLegendrianEmbedding_ne_and_front_eq :
     isLegendrianEmbedding_innerProductContactForm_momentumLine two_ne_zero, fun _ ↦ ⟨rfl, rfl⟩,
     fun h ↦ by simpa using congrArg (fun γ ↦ (γ 1).2.1) h⟩
 
-/-- **The `y`-axis is Legendrian.** In `(ℝ³, dz - x dy)`, the `y`-axis `t ↦ (0, t, 0)` is a
-Legendrian embedding of `ℝ` for the standard contact structure, the kernel of `dz - x dy`
-(`TauCeti.kerDistribution_standardContactForm`). -/
+/-- *The $`y`-axis is Legendrian.* In $`(\mathbb{R}^3, dz - x dy)`, the $`y`-axis
+$`t \mapsto (0, t, 0)` is a Legendrian embedding of $`\mathbb{R}` for the standard contact
+structure, the kernel of $`dz - x\,dy` ({name}`TauCeti.kerDistribution_standardContactForm`). -/
 theorem isLegendrianEmbedding_standardContactForm_yAxis :
     IsLegendrianEmbedding 𝓘(ℝ, ℝ) standardContactForm.kerDistribution
       (fun t : ℝ ↦ ((0 : ℝ), t, (0 : ℝ))) := by
@@ -177,9 +184,9 @@ theorem isLegendrianEmbedding_standardContactForm_yAxis :
   exact isLegendrianEmbedding_smul isContactForm_standardContactForm (by simp) fun t ↦
     SmoothForm.mem_kerDistribution.2 ((standardContactForm_apply _ _).trans (by simp))
 
-/-! ### Strict and non-strict models of the `y`-axis -/
+/-! ### Strict and non-strict models of the $`y`-axis -/
 
-/-- The map `(q, p, z) ↦ (-p, q, z)` as a continuous linear map. -/
+/-- The map $`(q, p, z) \mapsto (-p, q, z)` as a continuous linear map. -/
 private def negSwapCLM : (ℝ × ℝ × ℝ) →L[ℝ] ℝ × ℝ × ℝ :=
   (-(ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))).prod
     ((ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)).prod
@@ -189,9 +196,10 @@ private theorem coe_negSwapCLM : ⇑negSwapCLM = fun x : ℝ × ℝ × ℝ ↦ (
   funext x
   simp [negSwapCLM]
 
-/-- **A strict model of the `y`-axis.** The coordinate swap `(q, p, z) ↦ (p, q, z)`, which carries
-the zero section `{p = z = 0}` of the one-jet space onto the `y`-axis, pulls the standard contact
-form `dz - x dy` back to the one-jet form `dz - p dq` exactly: it is a strict contactomorphism. -/
+/-- *A strict model of the $`y`-axis.* The coordinate swap $`(q, p, z) \mapsto (p, q, z)`, which
+carries the zero section $`\{p = z = 0\}` of the one-jet space onto the $`y`-axis, pulls the
+standard contact form $`dz - x\,dy` back to the one-jet form $`dz - p\,dq` exactly: it is a strict
+contactomorphism. -/
 theorem mpullback_standardContactForm_swap :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (fun x : ℝ × ℝ × ℝ ↦ (x.2.1, x.1, x.2.2))
       standardContactForm.val = (innerProductContactForm ℝ).val := by
@@ -203,8 +211,8 @@ theorem mpullback_standardContactForm_swap :
   rw [← mpullback_innerProductContactForm_real, ← mpullback_comp hs hs]
   exact mpullback_id _
 
-/-- The map `(q, p, z) ↦ (-p, q, z)`, which also carries the zero section of the one-jet space onto
-the `y`-axis, pulls the standard contact form `dz - x dy` back to `dz + p dq`. -/
+/-- The map $`(q, p, z) \mapsto (-p, q, z)`, which also carries the zero section of the one-jet
+space onto the $`y`-axis, pulls the standard contact form $`dz - x\,dy` back to $`dz + p\,dq`. -/
 theorem mpullback_standardContactForm_neg_swap_apply (x : ℝ × ℝ × ℝ)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) x) :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (fun x : ℝ × ℝ × ℝ ↦ (-x.2.1, x.1, x.2.2))
@@ -218,8 +226,8 @@ theorem mpullback_standardContactForm_neg_swap_apply (x : ℝ × ℝ × ℝ)
   rw [mpullback_apply_one, standardContactForm_apply, hd]
   ring
 
-/-- The map `(q, p, z) ↦ (-p, q, z)` is not a strict contactomorphism from `dz - p dq` to
-`dz - x dy`: it pulls `dz - x dy` back to `dz + p dq`, not to `dz - p dq`. -/
+/-- The map $`(q, p, z) \mapsto (-p, q, z)` is not a strict contactomorphism from $`dz - p\,dq` to
+$`dz - x\,dy`: it pulls $`dz - x\,dy` back to $`dz + p\,dq`, not to $`dz - p\,dq`. -/
 theorem mpullback_standardContactForm_neg_swap_ne :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (fun x : ℝ × ℝ × ℝ ↦ (-x.2.1, x.1, x.2.2))
       standardContactForm.val ≠ (innerProductContactForm ℝ).val := by
@@ -234,10 +242,11 @@ theorem mpullback_standardContactForm_neg_swap_ne :
     Real.inner_apply, hv] at h'
   norm_num at h'
 
-/-- **Strictness depends on the contact form.** For a rescaled form `β = g • (dz - x dy)`, such as
-the contact form `eˣ (dz - x dy)`, which has the same kernel as `dz - x dy`, the coordinate swap
-`(q, p, z) ↦ (p, q, z)` pulls `β` back to `(g ∘ swap) • (dz - p dq)`, so `eˣ (dz - x dy)` to
-`eᵖ (dz - p dq)`. Here `β` is given through its values. -/
+/-- *Strictness depends on the contact form.* For a rescaled form $`\beta = g \cdot (dz - x dy)`,
+such as the contact form $`e^x (dz - x\,dy)`, which has the same kernel as $`dz - x\,dy`, the
+coordinate swap $`(q, p, z) \mapsto (p, q, z)` pulls {lean}`β` back to
+$`(g \circ \operatorname{swap}) \cdot (dz - p\,dq)`, so $`e^x (dz - x\,dy)` to $`e^p (dz - p\,dq)`.
+Here {lean}`β` is given through its values. -/
 theorem mpullback_swap_apply_of_eq_smul_standardContactForm
     {β : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1} {g : ℝ × ℝ × ℝ → ℝ}
     (hβ : ∀ y : ℝ × ℝ × ℝ, β.val y = g y • standardContactForm.val y)
@@ -251,9 +260,9 @@ theorem mpullback_swap_apply_of_eq_smul_standardContactForm
   rw [mpullback_apply_one] at h ⊢
   rw [hβ, _root_.smul_apply, smul_eq_mul, h]
 
-/-- For the contact form `β = eˣ (dz - x dy)`, the coordinate swap `(q, p, z) ↦ (p, q, z)` is a
-contactomorphism of the kernels which is not strict: it does not pull `β` back to `dz - p dq`.
-Here `β` is given through its values. -/
+/-- For the contact form $`\beta = e^x (dz - x\,dy)`, the coordinate swap
+$`(q, p, z) \mapsto (p, q, z)` is a contactomorphism of the kernels which is not strict: it does not
+pull {lean}`β` back to $`dz - p\,dq`. Here {lean}`β` is given through its values. -/
 theorem mpullback_swap_ne_of_eq_exp_smul_standardContactForm
     {β : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1}
     (hβ : ∀ y : ℝ × ℝ × ℝ, β.val y = Real.exp y.1 • standardContactForm.val y) :
@@ -270,11 +279,11 @@ theorem mpullback_swap_ne_of_eq_exp_smul_standardContactForm
     Real.inner_apply, hv] at h'
   norm_num at h'
 
-/-! ### Isotropic submanifolds of `ℝ³` -/
+/-! ### Isotropic submanifolds of $`\mathbb{R}^3` -/
 
-/-- **No surface is tangent to the standard contact structure of `ℝ³`.** A map into `ℝ³` that is
-tangent to `ker (dz - x dy)`, of class `C²` at `y` and with injective differential at `y`, has a
-source of dimension at most one. -/
+/-- *No surface is tangent to the standard contact structure of $`\mathbb{R}^3`.* A map into
+$`\mathbb{R}^3` that is tangent to $`\ker(dz - x\,dy)`, of class $`C^2` at {lean}`y` and with
+injective differential at {lean}`y`, has a source of dimension at most one. -/
 theorem IsHorizontalMap.finrank_le_one_of_standardContactForm {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
@@ -286,11 +295,12 @@ theorem IsHorizontalMap.finrank_le_one_of_standardContactForm {E' H' N : Type*}
   simp only [Module.finrank_prod, Module.finrank_self] at h
   omega
 
-/-- **Curves tangent to the standard contact structure of `ℝ³` have zero conformal symplectic
-normal spaces.** A map from a one-dimensional manifold into `ℝ³` that is tangent to
-`ker (dz - x dy)`, of class `C²` at `y` and with injective differential at `y`, has zero conformal
-symplectic normal space at `y`. By contrast, the conformal symplectic normal space of a point is
-the whole contact plane (`TauCeti.conformalSymplecticNormalEquivOfDisjoint`). -/
+/-- *Curves tangent to the standard contact structure of $`\mathbb{R}^3` have zero conformal
+symplectic normal spaces.* A map from a one-dimensional manifold into $`\mathbb{R}^3` that is
+tangent to $`\ker(dz - x\,dy)`, of class $`C^2` at {lean}`y` and with injective differential at
+{lean}`y`, has zero conformal symplectic normal space at {lean}`y`. By contrast, the conformal
+symplectic normal space of a point is the whole contact plane
+({name}`TauCeti.conformalSymplecticNormalEquivOfDisjoint`). -/
 theorem IsHorizontalMap.subsingleton_conformalSymplecticNormal_of_standardContactForm
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]

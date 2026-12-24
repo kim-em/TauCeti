@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Convex.Cone.Face.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary faces of pointed cones
 
-Mathlib's `ConvexCone.Salient` records that a convex cone contains no line. This file
+Mathlib's {name}`ConvexCone.Salient` records that a convex cone contains no line. This file
 characterises salience through the face lattice of a pointed cone: when scalar multiplication has
 no zero divisors, the zero cone is a face exactly when the cone is salient. It also records that a
 face of a cone cuts out a face of every smaller cone, and that a face is the intersection of the
@@ -18,15 +21,15 @@ cone with the linear span of the face.
 
 ## Main declarations
 
-* `PointedCone.bot_isFaceOf_iff`: the zero cone is a face of a pointed cone if and only if the
-  cone is salient.
-* `PointedCone.IsFaceOf.salient_of_bot`: a pointed cone having the zero cone as a face is salient;
-  this direction needs no hypothesis on scalar multiplication.
-* `ConvexCone.Salient.bot_isFaceOf`: the zero cone is a face of a salient pointed cone.
-* `PointedCone.IsFaceOf.inf_of_le`: a face of a cone meets a smaller cone in a face of the
+* {forward}`PointedCone.bot_isFaceOf_iff`: the zero cone is a face of a pointed cone if and only if
+  the cone is salient.
+* {forward}`PointedCone.IsFaceOf.salient_of_bot`: a pointed cone having the zero cone as a face is
+  salient; this direction needs no hypothesis on scalar multiplication.
+* {forward}`ConvexCone.Salient.bot_isFaceOf`: the zero cone is a face of a salient pointed cone.
+* {forward}`PointedCone.IsFaceOf.inf_of_le`: a face of a cone meets a smaller cone in a face of the
   smaller cone.
-* `PointedCone.IsFaceOf.mem_of_mem_span`: a point of a cone in the linear span of a face lies in
-  the face.
+* {forward}`PointedCone.IsFaceOf.mem_of_mem_span`: a point of a cone in the linear span of a face
+  lies in the face.
 -/
 
 public section
@@ -38,7 +41,7 @@ namespace PointedCone.IsFaceOf
 
 variable {F τ : PointedCone R V}
 
-/-- A face `F` of a cone `τ` meets a cone `C ≤ τ` in a face of `C`. -/
+/-- A face {lean}`F` of a cone {lean}`τ` meets a cone $`C \le \tau` in a face of {lean}`C`. -/
 theorem inf_of_le (hF : F.IsFaceOf τ) (hC : C ≤ τ) : (C ⊓ F).IsFaceOf C := by
   simpa [inf_eq_left.2 hC] using (PointedCone.IsFaceOf.refl C).inf hF
 

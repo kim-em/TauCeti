@@ -9,71 +9,80 @@ public import TauCeti.Geometry.Contact.Hamiltonian
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearization of contact Hamiltonian vector fields at their zeros
 
-Let `α` be a contact form on a finite-dimensional manifold `M`, with Reeb vector field `R_α` and
-contact distribution `ξ = ker α`, and let `X_f` be the contact Hamiltonian vector field of a
-function `f`, defined by `α(X_f) = f` and `ι_(X_f) dα = (R_α f) α - df`
-(`TauCeti.SmoothForm.contactHamiltonianVectorField`).
+Let $`\alpha` be a contact form on a finite-dimensional manifold $`M`, with Reeb vector field
+$`R_{\alpha}` and contact distribution $`\xi = \ker \alpha`, and let $`X_f` be the contact
+Hamiltonian vector field of a function $`f`, defined by $`\alpha(X_f) = f` and
+$`\iota_{X_f} d\alpha = (R_{\alpha} f) \alpha - df`
+({name}`TauCeti.SmoothForm.contactHamiltonianVectorField`).
 
-The field `X_f` vanishes at `p` exactly when `f` vanishes at `p` and `df_p` vanishes on the contact
-hyperplane `ξ_p` (`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`).
-In particular `X_f` vanishes wherever `f` vanishes to second order, that is wherever `f` and `df`
-both vanish.
+The field $`X_f` vanishes at $`p` exactly when $`f` vanishes at $`p` and $`df_p` vanishes on the
+contact hyperplane $`\xi_p`
+({name}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_eq_zero_iff`). In particular
+$`X_f` vanishes wherever $`f` vanishes to second order, that is wherever $`f` and $`df` both vanish.
 
-At such a point `p`, read `X_f` in the preferred chart at `p` and let `L` be the derivative of its
-coordinate expression at the chart image of `p`, the linearization of `X_f` at `p`. Differentiate
-the two defining equations at `p` along `w`. Every term carrying a derivative of a test vector
-field is multiplied by `X_f(p) = 0` or by `(R_α f)(p) = 0` and drops out. Differentiating
-`α(X_f) = f` gives `α_p(L w) = df_p(w) = 0`
-(`apply_fderiv_mpullbackWithin_contactHamiltonianVectorField`), so `L` takes values in `ξ_p`.
-Differentiating `dα(X_f, Y) = (R_α f) α(Y) - df(Y)` gives, in terms of the critical Hessian
-`Hess f (p)` of `f` at `p` (`TauCeti.criticalHessian`),
+At such a point $`p`, read $`X_f` in the preferred chart at $`p` and let $`L` be the derivative of
+its coordinate expression at the chart image of $`p`, the linearization of $`X_f` at $`p`.
+Differentiate the two defining equations at $`p` along $`w`. Every term carrying a derivative of a
+test vector field is multiplied by $`X_f(p) = 0` or by $`(R_{\alpha} f)(p) = 0` and drops out.
+Differentiating $`\alpha(X_f) = f` gives $`\alpha_p(L w) = df_p(w) = 0`
+({forward (full := TauCeti.SmoothForm.IsContactForm.apply_fderiv_mpullbackWithin_contactHamiltonianVectorField)}`apply_fderiv_mpullbackWithin_contactHamiltonianVectorField`),
+so $`L` takes values in $`\xi_p`. Differentiating
+$`d\alpha(X_f, Y) = (R_{\alpha} f) \alpha(Y) - df(Y)` gives, in terms of the critical Hessian
+$`\operatorname{Hess} f(p)` of $`f` at $`p` ({name}`TauCeti.criticalHessian`),
 
-`dα_p(L w, u) = Hess f (p) (w, R_α(p)) α_p(u) - Hess f (p) (w, u)`
+$`d\alpha_p(L w, u) = \operatorname{Hess} f(p)(w, R_{\alpha}(p))\, \alpha_p(u) - \operatorname{Hess} f(p)(w, u)`
 
-(`mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left`). On the contact hyperplane
-this reads `dα_p(L w, u) = -Hess f (p) (w, u)` for `u ∈ ξ_p`. Since `dα_p` is nondegenerate on
-`ξ_p`, these properties determine `L`: `L w = k` exactly when `k ∈ ξ_p` and
-`dα_p(k, u) = -Hess f (p) (w, u)` for every `u ∈ ξ_p`
-(`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`). So if the Hessian of `f` at
-`p` is `-dα_p(K ·, ·)` on `T_p M × ξ_p` for a linear map `K` into `ξ_p`, then the linearization
-of `X_f` at `p` is `K`. In particular `L w = 0` exactly when `Hess f (p) (w, ·)` vanishes on `ξ_p`
-(`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff`).
+({forward (full := TauCeti.SmoothForm.IsContactForm.mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left)}`mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left`).
+On the contact hyperplane this reads $`d\alpha_p(L w, u) = -\operatorname{Hess} f(p)(w, u)` for
+$`u \in \xi_p`. Since $`d\alpha_p` is nondegenerate on $`\xi_p`, these properties determine $`L`:
+$`L w = k` exactly when $`k \in \xi_p` and $`d\alpha_p(k, u) = -\operatorname{Hess} f(p)(w, u)` for
+every $`u \in \xi_p`
+({forward (full := TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff)}`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`).
+So if the Hessian of $`f` at $`p` is $`-d\alpha_p(K \cdot, \cdot)` on $`T_p M \times \xi_p` for a
+linear map $`K` into $`\xi_p`, then the linearization of $`X_f` at $`p` is $`K`. In particular
+$`L w = 0` exactly when $`\operatorname{Hess} f(p)(w, \cdot)` vanishes on $`\xi_p`
+({forward (full := TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff)}`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff`).
 
-This is the pointwise computation behind the correction step of the isotropic neighbourhood
-theorem. There, a quadratic Hamiltonian `H(s) = -½ dα(K s, s)` in the normal directions of an
-isotropic submanifold `N`, extended so that `H` and `dH` vanish on `N`, is used to realize a
-prescribed normal map: its contact Hamiltonian vector field vanishes on `N`, and the results here
-identify its linearization at the points of `N` from the Hessian of `H`.
+This is the pointwise computation behind the correction step of the isotropic neighbourhood theorem.
+There, a quadratic Hamiltonian $`H(s) = -\tfrac{1}{2} d\alpha(K s, s)` in the normal directions of
+an isotropic submanifold $`N`, extended so that $`H` and $`dH` vanish on $`N`, is used to realize a
+prescribed normal map: its contact Hamiltonian vector field vanishes on $`N`, and the results here
+identify its linearization at the points of $`N` from the Hessian of $`H`.
 
-The chart computation of the linearization (`TauCeti.mvfderiv_apply_vectorField_of_eq_zero`) and
-its convention follow the symplectic analogue
-`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv` in
-`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.Manifold`, which identifies the Hessian at a
-critical point through the linearization of the Hamiltonian vector field.
+The chart computation of the linearization ({name}`TauCeti.mvfderiv_apply_vectorField_of_eq_zero`)
+and its convention follow the symplectic analogue
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.Manifold")}`TauCeti.SmoothTwoForm.IsNondegenerate.criticalHessian_apply_eq_eval₂_fderiv`
+in {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ConstantOrbit.Manifold`, which
+identifies the Hessian at a critical point through the linearization of the Hamiltonian vector
+field.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothForm.IsContactForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothForm.IsContactForm`.
 
-* `apply_fderiv_mpullbackWithin_contactHamiltonianVectorField`: at a second-order zero of `f`,
-  the linearization of `X_f` takes values in `ξ_p`.
-* `mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left`: the formula for
-  `dα_p(L w, u)` through the critical Hessian of `f`.
-* `fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`: the linearization is the
-  unique map into `ξ_p` with `dα_p(L w, ·) = -Hess f (p) (w, ·)` on `ξ_p`.
-* `fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff`: the kernel of the
-  linearization.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.apply_fderiv_mpullbackWithin_contactHamiltonianVectorField)}`apply_fderiv_mpullbackWithin_contactHamiltonianVectorField`:
+  at a second-order zero of $`f`, the linearization of $`X_f` takes values in $`\xi_p`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left)}`mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left`:
+  the formula for $`d\alpha_p(L w, u)` through the critical Hessian of $`f`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff)}`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`:
+  the linearization is the unique map into $`\xi_p` with
+  $`d\alpha_p(L w, \cdot) = -\operatorname{Hess} f(p)(w, \cdot)` on $`\xi_p`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff)}`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff`:
+  the kernel of the linearization.
 
 ## References
 
-* Hansjörg Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced
+* Hansjörg Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced
   Mathematics 109 (2008), Sections 2.3 (contact Hamiltonians) and 2.5 (isotropic submanifolds
   and their neighbourhoods).
-* Andreas Kriegl and Peter W. Michor, *The Convenient Setting of Global Analysis*, Mathematical
+* Andreas Kriegl and Peter W. Michor, _The Convenient Setting of Global Analysis_, Mathematical
   Surveys and Monographs 53, American Mathematical Society (1997), Section 43.
 -/
 
@@ -92,10 +101,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [I.Boundaryless]
 
-/-- **The linearization of a contact Hamiltonian vector field takes values in the contact
-hyperplane.** Let `α` be a contact form on a boundaryless finite-dimensional manifold and `f` a
-`C²` function with `f(p) = 0` and `df_p = 0`. Let `L` be the derivative at the chart image of `p`
-of the coordinate expression of `X_f` in the preferred chart at `p`. Then `α_p(L w) = 0`. -/
+/-- *The linearization of a contact Hamiltonian vector field takes values in the contact
+hyperplane.* Let {lean}`α` be a contact form on a boundaryless finite-dimensional manifold and
+{lean}`f` a $`C^2` function with $`f(p) = 0` and $`df_p = 0`. Let $`L` be the derivative at the
+chart image of {lean}`p` of the coordinate expression of $`X_f` in the preferred chart at {lean}`p`.
+Then $`\alpha_p(L w) = 0`. -/
 theorem apply_fderiv_mpullbackWithin_contactHamiltonianVectorField (hα : α.IsContactForm)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hf0 : f p = 0) (hcrit : mvfderiv I f p = 0)
     (w : TangentSpace I p) :
@@ -110,12 +120,14 @@ theorem apply_fderiv_mpullbackWithin_contactHamiltonianVectorField (hα : α.IsC
     _root_.zero_apply] at h
   exact h.symm
 
-/-- **The linearization of a contact Hamiltonian vector field at a second-order zero.** Let `α` be
-a contact form on a boundaryless finite-dimensional manifold and `f` a `C²` function with
-`f(p) = 0` and `df_p = 0`. Let `L` be the derivative at the chart image of `p` of the coordinate
-expression of `X_f` in the preferred chart at `p`. Then, in terms of the critical Hessian of `f`,
+/-- *The linearization of a contact Hamiltonian vector field at a second-order zero.* Let {lean}`α`
+be a contact form on a boundaryless finite-dimensional manifold and {lean}`f` a $`C^2` function with
+$`f(p) = 0` and $`df_p = 0`. Let $`L` be the derivative at the chart image of {lean}`p` of the
+coordinate expression of $`X_f` in the preferred chart at {lean}`p`. Then, in terms of the critical
+Hessian of {lean}`f`,
 
-`dα_p(L w, u) = Hess f (p) (w, R_α(p)) α_p(u) - Hess f (p) (w, u)`. -/
+$`d\alpha_p(L w, u) = \operatorname{Hess} f(p)(w, R_{\alpha}(p))\, \alpha_p(u) - \operatorname{Hess} f(p)(w, u)`.
+-/
 theorem mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left
     (hα : α.IsContactForm)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hf0 : f p = 0) (hcrit : mvfderiv I f p = 0)
@@ -158,9 +170,10 @@ theorem mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left
   simp only [_root_.sub_apply, _root_.smul_apply, smul_eq_mul]
   ring
 
-/-- **The linearization of a contact Hamiltonian vector field on the contact hyperplane.** At a
-point `p` where the `C²` function `f` and its differential vanish, the linearization `L` of `X_f`
-at `p` satisfies `dα_p(L w, u) = -Hess f (p) (w, u)` for every `u ∈ ξ_p`. -/
+/-- *The linearization of a contact Hamiltonian vector field on the contact hyperplane.* At a point
+{lean}`p` where the $`C^2` function {lean}`f` and its differential vanish, the linearization $`L` of
+$`X_f` at {lean}`p` satisfies $`d\alpha_p(L w, u) = -\operatorname{Hess} f(p)(w, u)` for every
+$`u \in \xi_p`. -/
 theorem mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left_of_mem
     (hα : α.IsContactForm)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hf0 : f p = 0) (hcrit : mvfderiv I f p = 0)
@@ -171,11 +184,12 @@ theorem mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left_of_m
   rw [hα.mextDeriv_fderiv_mpullbackWithin_contactHamiltonianVectorField_left hf hf0 hcrit,
     mem_kerDistribution.1 hu, mul_zero, zero_sub]
 
-/-- **Characterization of the linearization of a contact Hamiltonian vector field.** At a point `p`
-where the `C²` function `f` and its differential vanish, the linearization `L` of `X_f` at `p`
-sends `w` to `k` exactly when `k` lies in the contact hyperplane `ξ_p` and
-`dα_p(k, u) = -Hess f (p) (w, u)` for every `u ∈ ξ_p`. The two conditions determine `k`, since
-`dα_p` is nondegenerate on `ξ_p`. -/
+/-- *Characterization of the linearization of a contact Hamiltonian vector field.* At a point
+{lean}`p` where the $`C^2` function {lean}`f` and its differential vanish, the linearization $`L` of
+$`X_f` at {lean}`p` sends {lean}`w` to {lean}`k` exactly when {lean}`k` lies in the contact
+hyperplane $`\xi_p` and $`d\alpha_p(k, u) = -\operatorname{Hess} f(p)(w, u)` for every
+$`u \in \xi_p`. The two conditions determine {lean}`k`, since $`d\alpha_p` is nondegenerate on
+$`\xi_p`. -/
 theorem fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff (hα : α.IsContactForm)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hf0 : f p = 0) (hcrit : mvfderiv I f p = 0)
     (w k : TangentSpace I p) :
@@ -192,9 +206,10 @@ theorem fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff (hα :
   rintro rfl
   exact ⟨mem_kerDistribution.2 hL, hLu⟩
 
-/-- **The kernel of the linearization of a contact Hamiltonian vector field.** At a point `p` where
-the `C²` function `f` and its differential vanish, the linearization `L` of `X_f` at `p` kills `w`
-exactly when `Hess f (p) (w, ·)` vanishes on the contact hyperplane `ξ_p`. -/
+/-- *The kernel of the linearization of a contact Hamiltonian vector field.* At a point {lean}`p`
+where the $`C^2` function {lean}`f` and its differential vanish, the linearization $`L` of $`X_f` at
+{lean}`p` kills {lean}`w` exactly when $`\operatorname{Hess} f(p)(w, \cdot)` vanishes on the contact
+hyperplane $`\xi_p`. -/
 theorem fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_zero_iff
     (hα : α.IsContactForm)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hf0 : f p = 0) (hcrit : mvfderiv I f p = 0)

@@ -15,18 +15,23 @@ import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.Geometry.Hodge.Conjugation
 import TauCeti.LinearAlgebra.LinearMap.PseudoInverse
 public import TauCeti.RingTheory.IsTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational subspaces in an abstract complexification
 
-This file develops the `ℤ → ℚ → ℂ` base-change tower used by pure and mixed Hodge structures.
-Given abstract models `Vℚ` and `Vℂ` of the rational and complex scalar extensions of an integral
-module `Vℤ`, `TauCeti.Hodge.rationalToComplexLinearEquiv` canonically identifies `ℂ ⊗[ℚ] Vℚ` with
-`Vℂ`. Rational subspaces and rational linear maps can therefore be complexified directly inside
-the chosen ambient complex spaces.
+This file develops the $`\mathbb{Z} \to \mathbb{Q} \to \mathbb{C}` base-change tower used by pure
+and mixed Hodge structures. Given abstract models $`V_{\mathbb{Q}}` and $`V_{\mathbb{C}}` of the
+rational and complex scalar extensions of an integral module $`V_{\mathbb{Z}}`,
+{forward}`TauCeti.Hodge.rationalToComplexLinearEquiv` canonically identifies
+$`\mathbb{C} \otimes_{\mathbb{Q}} V_{\mathbb{Q}}` with $`V_{\mathbb{C}}`. Rational subspaces and
+rational linear maps can therefore be complexified directly inside the chosen ambient complex
+spaces.
 
-The constructions use Mathlib's `IsBaseChange` interface rather than requiring the ambient spaces
-to be definitionally equal to concrete tensor products. This is essential for geometric Hodge
+The constructions use Mathlib's {name}`IsBaseChange` interface rather than requiring the ambient
+spaces to be definitionally equal to concrete tensor products. This is essential for geometric Hodge
 structures, whose rational and complex cohomology spaces arrive as abstract base-change models.
 
 Rationality of a subspace is what makes its complexification stable under the lattice-induced
@@ -35,49 +40,54 @@ imposed later as structure data.
 
 ## Main declarations
 
-* `TauCeti.Hodge.rationalToComplexMap`: the canonical structure map from an abstract
+* {forward}`TauCeti.Hodge.rationalToComplexMap`: the canonical structure map from an abstract
   rationalification to an abstract complexification.
-* `TauCeti.Hodge.isBaseChange_rationalToComplexMap`: the complex space is the base change of the
-  rational space along this structure map.
-* `TauCeti.Hodge.rationalToComplexLinearEquiv`: the canonical tower equivalence between the
+* {forward}`TauCeti.Hodge.isBaseChange_rationalToComplexMap`: the complex space is the base change
+  of the rational space along this structure map.
+* {forward}`TauCeti.Hodge.rationalToComplexLinearEquiv`: the canonical tower equivalence between the
   concrete rational base change and the abstract complexification.
-* `TauCeti.Hodge.rationalToComplexSubmodule`: the complexification of a rational subspace inside
-  the chosen ambient complexification.
-* `TauCeti.Hodge.rationalToComplexSubmoduleEquiv`: the canonical identification of the concrete
-  complexification `ℂ ⊗[ℚ] W` of a rational subspace with that complexified subspace.
-* `TauCeti.Hodge.rationalMapToComplex`: scalar extension of a rational linear map between two
-  abstract base-change models.
-* `TauCeti.Hodge.range_rationalMapToComplex` and `TauCeti.Hodge.ker_rationalMapToComplex`: that
-  scalar extension has the complexified range and the complexified kernel as its range and
-  kernel.
-* `TauCeti.Hodge.isIdempotentElem_rationalMapToComplex`: that scalar extension preserves
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule`: the complexification of a rational subspace
+  inside the chosen ambient complexification.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmoduleEquiv`: the canonical identification of the
+  concrete complexification $`\mathbb{C} \otimes_{\mathbb{Q}} W` of a rational subspace with that
+  complexified subspace.
+* {forward}`TauCeti.Hodge.rationalMapToComplex`: scalar extension of a rational linear map between
+  two abstract base-change models.
+* {forward}`TauCeti.Hodge.range_rationalMapToComplex` and
+  {forward}`TauCeti.Hodge.ker_rationalMapToComplex`: that scalar extension has the complexified
+  range and the complexified kernel as its range and kernel.
+* {forward}`TauCeti.Hodge.isIdempotentElem_rationalMapToComplex`: that scalar extension preserves
   idempotents.
-* `TauCeti.Hodge.disjoint_rationalToComplexSubmodule` and
-  `TauCeti.Hodge.rationalToComplexSubmodule_inf`: complexification of rational subspaces preserves
-  disjointness and meets.
-* `TauCeti.Hodge.rationalMapToComplex_commutes_conj`: that scalar extension commutes with lattice
-  conjugation, for arbitrary complex models.
-* `TauCeti.Hodge.latticeConj_rationalToComplexLinearEquiv_one_tmul`: lattice conjugation fixes
-  every purely rational vector of the ambient complexification.
-* `TauCeti.Hodge.rationalBasis` and `TauCeti.Hodge.latticeConjugation_toEquiv_rationalBasis`: the
-  basis of the complexification induced by a rational basis, which lattice conjugation fixes.
-* `TauCeti.Hodge.rationalToComplexSubmodule_conj`: the complexification of a rational subspace is
-  stable under lattice-induced conjugation.
-* `TauCeti.Hodge.rationalToComplexSubmodule_sup`: complexification preserves joins of rational
-  subspaces.
-* `TauCeti.Hodge.rationalToComplexSubmodule_eq_bot_iff`: only the zero subspace has trivial
+* {forward}`TauCeti.Hodge.disjoint_rationalToComplexSubmodule` and
+  {forward}`TauCeti.Hodge.rationalToComplexSubmodule_inf`: complexification of rational subspaces
+  preserves disjointness and meets.
+* {forward}`TauCeti.Hodge.rationalMapToComplex_commutes_conj`: that scalar extension commutes with
+  lattice conjugation, for arbitrary complex models.
+* {forward}`TauCeti.Hodge.latticeConj_rationalToComplexLinearEquiv_one_tmul`: lattice conjugation
+  fixes every purely rational vector of the ambient complexification.
+* {forward}`TauCeti.Hodge.rationalBasis` and
+  {forward}`TauCeti.Hodge.latticeConjugation_toEquiv_rationalBasis`: the basis of the
+  complexification induced by a rational basis, which lattice conjugation fixes.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_conj`: the complexification of a rational
+  subspace is stable under lattice-induced conjugation.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_sup`: complexification preserves joins of
+  rational subspaces.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_eq_bot_iff`: only the zero subspace has trivial
   complexification.
-* `TauCeti.Hodge.rationalToComplexSubmodule_le_iff`: an inclusion of rational subspaces can be
-  tested on their complexifications.
+* {forward}`TauCeti.Hodge.rationalToComplexSubmodule_le_iff`: an inclusion of rational subspaces can
+  be tested on their complexifications.
 
-The tower is available in two presentations. The structure map `rationalToComplexMap` and the
-witness `isBaseChange_rationalToComplexMap` describe `Vℂ` as the complex scalar extension of `Vℚ`;
-that is what a construction needs when it extends a `ℚ`-linear datum to a `ℂ`-linear one and is
-therefore determined by its values on rational vectors. The equivalence
-`rationalToComplexLinearEquiv` is the canonical `IsBaseChange.equiv` of this witness, used when a
-construction manipulates the concrete
-tensor product `ℂ ⊗[ℚ] Vℚ` as data, as the complexification of a rational subspace does. On purely
-rational vectors the two agree, by `rationalToComplexLinearEquiv_one_tmul`.
+The tower is available in two presentations. The structure map
+{forward (full := TauCeti.Hodge.rationalToComplexMap)}`rationalToComplexMap` and the witness
+{forward (full := TauCeti.Hodge.isBaseChange_rationalToComplexMap)}`isBaseChange_rationalToComplexMap`
+describe $`V_{\mathbb{C}}` as the complex scalar extension of $`V_{\mathbb{Q}}`; that is what a
+construction needs when it extends a $`\mathbb{Q}`-linear datum to a $`\mathbb{C}`-linear one and
+is therefore determined by its values on rational vectors. The equivalence
+{forward (full := TauCeti.Hodge.rationalToComplexLinearEquiv)}`rationalToComplexLinearEquiv` is the
+canonical {name}`IsBaseChange.equiv` of this witness, used when a construction manipulates the
+concrete tensor product $`\mathbb{C} \otimes_{\mathbb{Q}} V_{\mathbb{Q}}` as data, as the
+complexification of a rational subspace does. On purely rational vectors the two agree, by
+{forward (full := TauCeti.Hodge.rationalToComplexLinearEquiv_one_tmul)}`rationalToComplexLinearEquiv_one_tmul`.
 -/
 
 public section
@@ -94,8 +104,9 @@ variable [AddCommGroup Vℚ] [Module ℚ Vℚ]
 variable [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℚ : Vℤ →ₗ[ℤ] Vℚ} {ιℂ : Vℤ →ₗ[ℤ] Vℂ}
 
-/-- Lattice conjugation on the complexification `ℂ ⊗[ℚ] U` of a rational vector space conjugates
-the scalar factor of a pure tensor. It is the unique conjugate-linear map fixing `1 ⊗ₜ u`. -/
+/-- Lattice conjugation on the complexification $`\mathbb{C} \otimes_{\mathbb{Q}} U` of a rational
+vector space conjugates the scalar factor of a pure tensor. It is the unique conjugate-linear map
+fixing {lean}`(1 : ℂ) ⊗ₜ[ℚ] u`. -/
 @[simp]
 theorem latticeConj_ratTensorMap_tmul (U : Type*) [AddCommGroup U] [Module ℚ U]
     (z : ℂ) (u : U) :
@@ -106,8 +117,9 @@ theorem latticeConj_ratTensorMap_tmul (U : Type*) [AddCommGroup U] [Module ℚ U
   rw [hz, map_smulₛₗ, latticeConj_ι, ratTensorMap_apply, TensorProduct.smul_tmul', smul_eq_mul,
     mul_one]
 
-/-- On the canonical complexification `ℂ ⊗[ℚ] U` of a rational vector space, the complexification
-of a `ℚ`-linear map read as an integral map is its rational base change. -/
+/-- On the canonical complexification $`\mathbb{C} \otimes_{\mathbb{Q}} U` of a rational vector
+space, the complexification of a $`\mathbb{Q}`-linear map read as an integral map is its rational
+base change. -/
 theorem integralMapToComplex_ratTensorMap {U U' : Type*} [AddCommGroup U] [Module ℚ U]
     [AddCommGroup U'] [Module ℚ U'] (g : U →ₗ[ℚ] U') :
     integralMapToComplex (isBaseChange_ratTensorMap ℂ U) (ratTensorMap ℂ U')
@@ -118,10 +130,11 @@ theorem integralMapToComplex_ratTensorMap {U U' : Type*} [AddCommGroup U] [Modul
 
 noncomputable section RationalComplexMap
 
-/-- The `ℚ`-module structure on an abstract complexification, obtained by restricting its
-`ℂ`-module structure along `ℚ → ℂ`. It is local to this section, where it is needed to state that
-the rational-to-complex structure map is `ℚ`-linear, and has low priority so that `ℂ` itself keeps
-its `Algebra`-derived `ℚ`-module structure. -/
+/-- The $`\mathbb{Q}`-module structure on an abstract complexification, obtained by restricting its
+$`\mathbb{C}`-module structure along $`\mathbb{Q} \to \mathbb{C}`. It is local to this section,
+where it is needed to state that the rational-to-complex structure map is $`\mathbb{Q}`-linear, and
+has low priority so that $`\mathbb{C}` itself keeps its {name}`Algebra`-derived $`\mathbb{Q}`-module
+structure. -/
 local instance (priority := low) moduleRatOfComplex : Module ℚ Vℂ :=
   Module.restrictScalars ℚ ℂ Vℂ
 local instance ratComplexScalarTower : IsScalarTower ℚ ℂ Vℂ :=
@@ -132,10 +145,10 @@ local instance : IsScalarTower ℤ ℚ ℂ where
     ring
 local instance : IsScalarTower ℤ ℚ Vℂ := IsScalarTower.to₁₂₄ ℤ ℚ ℂ Vℂ
 
-/-- The canonical `ℚ`-linear structure map from an abstract rationalification to an abstract
-complexification of the same integral module.
+/-- The canonical $`\mathbb{Q}`-linear structure map from an abstract rationalification to an
+abstract complexification of the same integral module.
 
-It is the unique map whose composite with the integral structure map `ιℚ` is `ιℂ`. -/
+It is the unique map whose composite with the integral structure map {lean}`ιℚ` is {lean}`ιℂ`. -/
 noncomputable def rationalToComplexMap (hℚ : IsBaseChange ℚ ιℚ) (ιℂ : Vℤ →ₗ[ℤ] Vℂ) :
     Vℚ →ₗ[ℚ] Vℂ :=
   hℚ.lift ιℂ
@@ -155,8 +168,8 @@ theorem rationalToComplexMap_restrictScalars_comp (hℚ : IsBaseChange ℚ ιℚ
     (rationalToComplexMap hℚ ιℂ).restrictScalars ℤ ∘ₗ ιℚ = ιℂ :=
   hℚ.lift_comp ιℂ
 
-/-- The rational-to-complex structure map is the unique `ℚ`-linear map extending `ιℂ` along
-`ιℚ`. -/
+/-- The rational-to-complex structure map is the unique $`\mathbb{Q}`-linear map extending
+{lean}`ιℂ` along {lean}`ιℚ`. -/
 theorem eq_rationalToComplexMap_of_restrictScalars_comp_eq (hℚ : IsBaseChange ℚ ιℚ)
     (ιℂ : Vℤ →ₗ[ℤ] Vℂ) (f : Vℚ →ₗ[ℚ] Vℂ)
     (hf : f.restrictScalars ℤ ∘ₗ ιℚ = ιℂ) : f = rationalToComplexMap hℚ ιℂ := by
@@ -224,8 +237,8 @@ theorem rationalToComplexLinearEquiv_one_tmul_mem (hℚ : IsBaseChange ℚ ιℚ
   rw [rationalToComplexSubmodule_eq_span]
   exact Submodule.subset_span ⟨x, hx, rfl⟩
 
-/-- Complexification of rational subspaces reflects inclusions: `ℂ` is faithfully flat over `ℚ`,
-so an inclusion of rational subspaces may be tested on the complexifications. -/
+/-- Complexification of rational subspaces reflects inclusions: $`\mathbb{C}` is faithfully flat
+over $`\mathbb{Q}`, so an inclusion of rational subspaces may be tested on the complexifications. -/
 @[simp]
 theorem rationalToComplexSubmodule_le_iff (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (W₁ W₂ : Submodule ℚ Vℚ) :
@@ -248,8 +261,8 @@ theorem rationalToComplexSubmodule_bot (hℚ : IsBaseChange ℚ ιℚ)
     rationalToComplexSubmodule hℚ hℂ (⊥ : Submodule ℚ Vℚ) = ⊥ := by
   simp [rationalToComplexSubmodule]
 
-/-- A rational subspace is trivial as soon as its complexification is: `ℂ` is faithfully flat
-over `ℚ`. -/
+/-- A rational subspace is trivial as soon as its complexification is: $`\mathbb{C}` is faithfully
+flat over $`\mathbb{Q}`. -/
 @[simp]
 theorem rationalToComplexSubmodule_eq_bot_iff (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (W : Submodule ℚ Vℚ) :
@@ -280,8 +293,9 @@ theorem rationalToComplexSubmodule_sup (hℚ : IsBaseChange ℚ ιℚ)
     (Submodule.mem_sup_left (rationalToComplexLinearEquiv_one_tmul_mem hℚ hℂ hy))
     (Submodule.mem_sup_right (rationalToComplexLinearEquiv_one_tmul_mem hℚ hℂ hz))
 
-/-- The canonical equivalence from the concrete complexification `ℂ ⊗[ℚ] W` of a rational
-subspace onto the complexification of `W` inside the ambient complexification. -/
+/-- The canonical equivalence from the concrete complexification
+$`\mathbb{C} \otimes_{\mathbb{Q}} W` of a rational subspace onto the complexification of {lean}`W`
+inside the ambient complexification. -/
 noncomputable def rationalToComplexSubmoduleEquiv (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (W : Submodule ℚ Vℚ) :
     ℂ ⊗[ℚ] W ≃ₗ[ℂ] rationalToComplexSubmodule hℚ hℂ W :=
@@ -300,7 +314,8 @@ theorem coe_rationalToComplexSubmoduleEquiv (hℚ : IsBaseChange ℚ ιℚ)
     LinearEquiv.ofSubmodules_apply, Submodule.toBaseChange.toLinearEquiv_apply]
   rfl
 
-/-- Lattice conjugation fixes the image in `Vℂ` of a purely rational vector `1 ⊗ₜ x`. -/
+/-- Lattice conjugation fixes the image in {lean}`Vℂ` of a purely rational vector
+{lean}`(1 : ℂ) ⊗ₜ[ℚ] x`. -/
 theorem latticeConj_rationalToComplexLinearEquiv_one_tmul (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (x : Vℚ) :
     latticeConj hℂ (rationalToComplexLinearEquiv hℚ hℂ (1 ⊗ₜ[ℚ] x)) =
@@ -313,8 +328,8 @@ theorem latticeConj_rationalToComplexLinearEquiv_one_tmul (hℚ : IsBaseChange �
   | add x y hx hy =>
       simpa only [TensorProduct.tmul_add, map_add] using congrArg₂ (fun a b ↦ a + b) hx hy
 
-/-- Lattice conjugation of the image in `Vℂ` of a pure tensor `z ⊗ₜ x` with `x` rational
-conjugates the scalar. -/
+/-- Lattice conjugation of the image in {lean}`Vℂ` of a pure tensor {lean}`z ⊗ₜ[ℚ] x` with {lean}`x`
+rational conjugates the scalar. -/
 theorem latticeConj_rationalToComplexLinearEquiv_tmul (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (z : ℂ) (x : Vℚ) :
     latticeConj hℂ (rationalToComplexLinearEquiv hℚ hℂ (z ⊗ₜ[ℚ] x)) =
@@ -325,7 +340,7 @@ theorem latticeConj_rationalToComplexLinearEquiv_tmul (hℚ : IsBaseChange ℚ �
   rw [hz z, hz ((starRingEnd ℂ) z), map_smul, map_smulₛₗ, map_smul,
     latticeConj_rationalToComplexLinearEquiv_one_tmul]
 
-/-- Lattice conjugation fixes the image in `Vℂ` of a rational vector. -/
+/-- Lattice conjugation fixes the image in {lean}`Vℂ` of a rational vector. -/
 @[simp]
 theorem latticeConj_rationalToComplexMap (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (x : Vℚ) : latticeConj hℂ (rationalToComplexMap hℚ ιℂ x) = rationalToComplexMap hℚ ιℂ x := by
@@ -337,7 +352,8 @@ section RationalBasis
 attribute [local instance low] moduleRatOfComplex
 attribute [local instance] ratComplexScalarTower
 
-/-- The basis of the complexification `Vℂ` induced by a basis of the rational structure `Vℚ`. -/
+/-- The basis of the complexification {lean}`Vℂ` induced by a basis of the rational structure
+{lean}`Vℚ`. -/
 noncomputable def rationalBasis {ι : Type*} (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (b : Module.Basis ι ℚ Vℚ) : Module.Basis ι ℂ Vℂ :=
   (isBaseChange_rationalToComplexMap hℚ hℂ).basis b
@@ -384,9 +400,10 @@ variable [AddCommGroup V'ℚ] [Module ℚ V'ℚ]
 variable [AddCommGroup V'ℂ] [Module ℂ V'ℂ]
 variable {ι'ℚ : V'ℤ →ₗ[ℤ] V'ℚ} {ι'ℂ : V'ℤ →ₗ[ℤ] V'ℂ}
 
-/-- The complexification of rational linear maps between abstract rational and complex
-base-change models, bundled as a map that is linear along `ℚ → ℂ`, so that `map_add`, `map_sub`,
-`map_zsmul` and `map_smulₛₗ` (with the rational scalar acting through `ℚ → ℂ`) apply to it. -/
+/-- The complexification of rational linear maps between abstract rational and complex base-change
+models, bundled as a map that is linear along $`\mathbb{Q} \to \mathbb{C}`, so that {name}`map_add`,
+{name}`map_sub`, {name}`map_zsmul` and {name}`map_smulₛₗ` (with the rational scalar acting through
+$`\mathbb{Q} \to \mathbb{C}`) apply to it. -/
 noncomputable def rationalMapToComplex (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (h'ℚ : IsBaseChange ℚ ι'ℚ)
     (h'ℂ : IsBaseChange ℂ ι'ℂ) :
@@ -402,8 +419,8 @@ noncomputable def rationalMapToComplex (hℚ : IsBaseChange ℚ ιℚ)
       LinearMap.smul_apply, LinearEquiv.coe_toLinearMap]
     rw [← algebraMap_smul ℂ q, map_smul]
 
-/-- Complexification of a rational map sends the image of the pure tensor `z ⊗ₜ x` to the image
-of `z ⊗ₜ f x`. -/
+/-- Complexification of a rational map sends the image of the pure tensor {lean}`z ⊗ₜ[ℚ] x` to the
+image of {lean}`z ⊗ₜ[ℚ] f x`. -/
 @[simp]
 theorem rationalMapToComplex_rationalToComplexLinearEquiv_tmul
     (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
@@ -435,7 +452,7 @@ theorem rationalMapToComplex_id (hℚ : IsBaseChange ℚ ιℚ)
   ext x
   simp [rationalMapToComplex]
 
-/-- **The complexification of a rational map commutes with lattice conjugation.** The abstract
+/-- *The complexification of a rational map commutes with lattice conjugation.* The abstract
 base-change interface makes this a statement about arbitrary complex models, not only about the
 concrete tensor product. -/
 @[simp]
@@ -481,8 +498,8 @@ theorem rationalMapToComplex_comp
   ext x
   simp [rationalMapToComplex, LinearMap.baseChange_comp]
 
-/-- Extension of scalars along `ℚ → ℂ` preserves idempotents: the complexification of an
-idempotent rational endomorphism is idempotent. -/
+/-- Extension of scalars along $`\mathbb{Q} \to \mathbb{C}` preserves idempotents: the
+complexification of an idempotent rational endomorphism is idempotent. -/
 theorem isIdempotentElem_rationalMapToComplex (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     {e : Vℚ →ₗ[ℚ] Vℚ} (he : IsIdempotentElem e) :
     IsIdempotentElem (rationalMapToComplex hℚ hℂ hℚ hℂ e) := by
@@ -538,7 +555,7 @@ theorem range_rationalMapToComplex (hℚ : IsBaseChange ℚ ιℚ)
     map_rationalToComplexSubmodule]
 
 /-- The scalar extension of a rational linear map has the complexification of its kernel as its
-kernel: extension of scalars along `ℚ → ℂ` is exact. -/
+kernel: extension of scalars along $`\mathbb{Q} \to \mathbb{C}` is exact. -/
 @[simp]
 theorem ker_rationalMapToComplex (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (h'ℚ : IsBaseChange ℚ ι'ℚ)

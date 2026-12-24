@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Hodge.Mixed.Basic
 public import TauCeti.Geometry.Hodge.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of mixed Hodge structures
@@ -14,39 +17,41 @@ public import TauCeti.Geometry.Hodge.Morphism
 A morphism of mixed Hodge structures is a single rational linear map preserving the weight
 filtration, whose complexification preserves the Hodge filtration. Only the rational map is
 datum: the complex action is the canonical scalar extension
-`TauCeti.Hodge.rationalMapToComplex`, so compatibility with the complexified weight filtration
+{name}`TauCeti.Hodge.rationalMapToComplex`, so compatibility with the complexified weight filtration
 and with lattice conjugation are theorems rather than axioms.
 
-The conjugation-equivariance of the complex action is proved for an *arbitrary* complex
-base-change model in `TauCeti.Hodge.rationalMapToComplex_commutes_conj`; it is what lets a
+The conjugation-equivariance of the complex action is proved for an _arbitrary_ complex
+base-change model in {name}`TauCeti.Hodge.rationalMapToComplex_commutes_conj`; it is what lets a
 geometric instance, whose complex space is not literally a tensor product, use this morphism
 calculus.
 
 The principal construction here is the passage to the weight-graded pieces: a morphism of mixed
-Hodge structures induces, for each `k`, a morphism of the *pure* weight-`k` Hodge structures
-carried by the graded pieces `grᵂ_k`. This is functorial, and it is the form in which the mixed
-theory feeds Deligne's bigrading and the strictness theorem.
+Hodge structures induces, for each $`k`, a morphism of the _pure_ weight-$`k` Hodge structures
+carried by the graded pieces $`\operatorname{gr}^W_k`. This is functorial, and it is the form in
+which the mixed theory feeds Deligne's bigrading and the strictness theorem.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructure.Hom`: morphisms of mixed Hodge structures.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.id`, `…comp`: identity and composition.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.map_WC_le`: the complex action preserves the
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom`: morphisms of mixed Hodge structures.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.id`,
+  {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.comp`: identity and composition.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.map_WC_le`: the complex action preserves the
   complexified weight filtration.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.map_conjF_le`: the complex action preserves the conjugate
-  Hodge filtration.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.commutes_conj`: the complex action commutes with lattice
-  conjugation.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.ker_toLinearMap` and `…range_toLinearMap`: the kernel and
-  the range of the complex action are the complexifications of the rational kernel and range.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.gradedMap`: the induced map on the rational graded piece
-  `grᵂ_k`.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.gradedHom`: that induced map as a morphism of the pure
-  weight-`k` Hodge structures, together with its functoriality.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.map_conjF_le`: the complex action preserves the
+  conjugate Hodge filtration.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.commutes_conj`: the complex action commutes with
+  lattice conjugation.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.ker_toLinearMap` and
+  {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_toLinearMap`: the kernel and the range of
+  the complex action are the complexifications of the rational kernel and range.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.gradedMap`: the induced map on the rational graded
+  piece $`\operatorname{gr}^W_k`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.gradedHom`: that induced map as a morphism of the
+  pure weight-$`k` Hodge structures, together with its functoriality.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters–Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters–Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 
 public section
@@ -101,7 +106,7 @@ noncomputable instance : CoeFun (Hom source target) fun _ ↦ Vℂ → V'ℂ :=
   ⟨fun f ↦ f.toLinearMap⟩
 
 /-- The complex action of a morphism is the complexification of its rational map. This is the
-bridge to the whole `TauCeti.Hodge.rationalMapToComplex` API. -/
+bridge to the whole {name}`TauCeti.Hodge.rationalMapToComplex` API. -/
 theorem toLinearMap_def (f : Hom source target) :
     f.toLinearMap = rationalMapToComplex hℚ hℂ h'ℚ h'ℂ f.toRatLinearMap :=
   (rfl)
@@ -183,9 +188,11 @@ theorem ker_toLinearMap (f : Hom source target) :
 /-- The range of the complex action of a morphism of mixed Hodge structures is the
 complexification of the range of its rational map.
 
-Not `@[simp]`: it fires inside the left-hand sides of the strictness theorems
-`range_inf_F_eq_map_F` and `range_inf_WC_eq_map_WC`, leaving those statements out of simp normal
-form. -/
+Not {attr}`@[simp]`: it fires inside the left-hand sides of the strictness theorems
+{name (scope := "TauCeti.Geometry.Hodge.Mixed.Strictness")}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`
+and
+{name (scope := "TauCeti.Geometry.Hodge.Mixed.Strictness")}`TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_WC_eq_map_WC`,
+leaving those statements out of simp normal form. -/
 theorem range_toLinearMap (f : Hom source target) :
     LinearMap.range f.toLinearMap =
       rationalToComplexSubmodule h'ℚ h'ℂ (LinearMap.range f.toRatLinearMap) := by
@@ -330,9 +337,9 @@ noncomputable instance : AddCommGroup (Hom source target) :=
     (fun _ _ h ↦ ext (LinearMap.congr_fun h)) rfl (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
 
-/-- Morphisms of mixed Hodge structures form a `ℚ`-vector space, transported along the same
-injection: the datum of a morphism is a `ℚ`-linear map, and both filtrations are stable under
-rational scalars. -/
+/-- Morphisms of mixed Hodge structures form a $`\mathbb{Q}`-vector space, transported along the
+same injection: the datum of a morphism is a $`\mathbb{Q}`-linear map, and both filtrations are
+stable under rational scalars. -/
 noncomputable instance : Module ℚ (Hom source target) :=
   Function.Injective.module ℚ
     { toFun := fun f : Hom source target ↦ f.toRatLinearMap
@@ -412,7 +419,7 @@ theorem zsmul_apply (k : ℤ) (f : Hom source target) (x : Vℂ) : (k • f) x =
   simp [toLinearMap_def]
 
 /-- Rational multiples of morphisms are evaluated pointwise on complex vectors, the scalar acting
-through `ℚ → ℂ`. -/
+through $`\mathbb{Q} \to \mathbb{C}`. -/
 @[simp]
 theorem smul_apply (q : ℚ) (f : Hom source target) (x : Vℂ) : (q • f) x = (q : ℂ) • f x := by
   simp [toLinearMap_def]
@@ -459,7 +466,8 @@ theorem comp_zero (g : Hom target third) : g.comp (0 : Hom source target) = 0 :=
 
 section Graded
 
-/-- The map induced on the `k`-th rational graded piece `grᵂ_k` of the weight filtration. -/
+/-- The map induced on the {lean}`k`-th rational graded piece $`\operatorname{gr}^W_k` of the weight
+filtration. -/
 noncomputable def gradedMap (f : Hom source target) (k : ℤ) :
     weightGradedRat source.WQ k →ₗ[ℚ] weightGradedRat target.WQ k :=
   weightGradedRatMap source.WQ target.WQ f.toRatLinearMap f.map_mem_WQ k
@@ -485,9 +493,9 @@ theorem coe_restrictWC_apply (f : Hom source target) (k : ℤ)
     (f.restrictWC k x : V'ℂ) = f x :=
   (rfl)
 
-/-- The map induced on the `k`-th graded piece of the complexified weight filtration
-`TauCeti.Hodge.MixedHodgeStructure.WC`, spelled out in the unfolded form in which
-`TauCeti.Hodge.gradedComplexEquiv` presents that filtration. -/
+/-- The map induced on the {lean}`k`-th graded piece of the complexified weight filtration
+{name}`TauCeti.Hodge.MixedHodgeStructure.WC`, spelled out in the unfolded form in which
+{name}`TauCeti.Hodge.gradedComplexEquiv` presents that filtration. -/
 noncomputable def complexGradedMap (f : Hom source target) (k : ℤ) :
     weightGradedComplex (fun j ↦ rationalToComplexSubmodule hℚ hℂ (source.WQ j)) k →ₗ[ℂ]
       weightGradedComplex (fun j ↦ rationalToComplexSubmodule h'ℚ h'ℂ (target.WQ j)) k :=
@@ -501,7 +509,7 @@ theorem complexGradedMap_mk (f : Hom source target) (k : ℤ)
       Submodule.Quotient.mk (f.restrictWC k x) :=
   weightGradedComplexMap_mk _ _ f.toLinearMap (fun j x hx ↦ (f.restrictWC j ⟨x, hx⟩).property) k x
 
-/-- **The comparison `TauCeti.Hodge.gradedComplexEquiv` is natural in the morphism**: the square
+/-- *The comparison {name}`TauCeti.Hodge.gradedComplexEquiv` is natural in the morphism*: the square
 formed by the two induced maps and that comparison commutes. -/
 theorem gradedComplexEquiv_baseChange_gradedMap (f : Hom source target) (k : ℤ)
     (t : ℂ ⊗[ℚ] weightGradedRat source.WQ k) :
@@ -512,8 +520,8 @@ theorem gradedComplexEquiv_baseChange_gradedMap (f : Hom source target) (k : ℤ
   gradedComplexEquiv_baseChange_weightGradedRatMap hℚ hℂ h'ℚ h'ℂ source.WQ source.WQ_monotone
     target.WQ target.WQ_monotone f.toRatLinearMap f.map_mem_WQ k t
 
-/-- **A morphism of mixed Hodge structures induces a morphism of the pure Hodge structures carried
-by the weight-graded pieces.** -/
+/-- *A morphism of mixed Hodge structures induces a morphism of the pure Hodge structures carried
+by the weight-graded pieces.* -/
 noncomputable def gradedHom (f : Hom source target) (k : ℤ) :
     HodgeStructure.Hom (source.gradedHodgeStructure k) (target.gradedHodgeStructure k) where
   toIntLinearMap := (f.gradedMap k).restrictScalars ℤ

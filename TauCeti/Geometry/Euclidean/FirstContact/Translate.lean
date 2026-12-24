@@ -8,27 +8,32 @@ module
 public import TauCeti.Topology.Algebra.GroupAction.ContactTimes
 public import TauCeti.Geometry.Euclidean.FirstContact.Graph
 
+set_option doc.verso true
+
 /-!
 # First contact for translates of a closed set
 
-A closed barrier translated along a unit vector against a closed image has a last contact
-when the compact sweep and nonempty-contact assumptions hold. For each graph contained locally
-in the unshifted barrier whose translate by `t₀ • e` passes through `f x`, the height inequality
-holds for source points near `x` whenever the map is continuous at `x`.
+A closed barrier translated along a unit vector against a closed image has a last contact when the
+compact sweep and nonempty-contact assumptions hold. For each graph contained locally in the
+unshifted barrier whose translate by $`t_0 \cdot e` passes through $`f(x)`, the height inequality
+holds for source points near $`x` whenever the map is continuous at $`x`.
 
 If the last translate avoids the image of the source boundary, every source point mapped into
 that translate is interior in the source manifold. Differentiability there gives tangency to
-each differentiable local graph translated through `f x`.
+each differentiable local graph translated through $`f(x)`.
 
 The generic compactness and ordered-time attainment results are in
-`TauCeti.Topology.Algebra.GroupAction.ContactTimes`.
+{module}`TauCeti.Topology.Algebra.GroupAction.ContactTimes`.
 
 ## References
 
-* R. Brasca, [closed-barrier formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cfee5e52aa5576999d055c12bd0f004b0d7cba9f).
-* G. Franz, [first-contact formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9),
-  source of the translated-graph and tangency lemmas in `FirstContact.Graph`.
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 20.1.
+* R. Brasca, [closed-barrier
+  formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cfee5e52aa5576999d055c12bd0f004b0d7cba9f).
+* G. Franz, [first-contact
+  formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9),
+  source of the translated-graph and tangency lemmas in
+  {module}`TauCeti.Geometry.Euclidean.FirstContact.Graph`.
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 20.1.
 -/
 
 public section
@@ -41,8 +46,9 @@ section LocalGraph
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {e : F}
   {M : Type*} [TopologicalSpace M] {f : M → F} {S : Set F} {g : (ℝ ∙ e)ᗮ → ℝ} {T : ℝ}
 
-/-- If a graph lies locally in the unshifted barrier, its translate by `t₀ • e` passes through
-`f x`, and there are no later contacts, the height is at most `t₀` for source points near `x`. -/
+/-- If a graph lies locally in the unshifted barrier, its translate by $`t_0 \cdot e` passes through
+{lean}`f x`, and there are no later contacts, the height is at most {lean}`t₀` for source points
+near {lean}`x`. -/
 theorem ContinuousAt.eventually_heightAboveGraph_le_of_disjoint {x : M} {t₀ : ℝ}
     (hf : ContinuousAt f x) (he : ‖e‖ = 1) (ht₀ : t₀ < T)
     (hdisj : ∀ t ∈ Ioc t₀ T, Disjoint ((t • e) +ᵥ S) (range f))
@@ -70,10 +76,10 @@ theorem ContinuousAt.eventually_heightAboveGraph_le_of_disjoint {x : M} {t₀ : 
       simpa only [add_zero, mem_ofPred_eq] using hk)) hy
   exact disjoint_left.1 (hdisj t ⟨not_le.1 hlt, hyT.le⟩) hyS' (mem_range_self y)
 
-/-- A closed barrier against a closed image has a last contact in `[0,T)` under the compact
-sweep and endpoint-exclusion assumptions. For any graph contained locally in the unshifted
-barrier whose translate by `t₀ • e` passes through `f x`, the height is at most `t₀` for source
-points near `x`, provided the map is continuous at `x`. -/
+/-- A closed barrier against a closed image has a last contact in $`[0,T)` under the compact sweep
+and endpoint-exclusion assumptions. For any graph contained locally in the unshifted barrier whose
+translate by $`t_0 \cdot e` passes through $`f(x)`, the height is at most $`t_0` for source points
+near $`x`, provided the map is continuous at $`x`. -/
 theorem IsClosed.exists_firstContact_translate (hC : IsClosed (range f))
     (he : ‖e‖ = 1) (hS : IsClosed S) (hT : Disjoint ((T • e) +ᵥ S) (range f))
     (hcontact : ∃ t ∈ Icc 0 T, (((t • e) +ᵥ S) ∩ range f).Nonempty)
@@ -101,10 +107,10 @@ theorem IsClosed.exists_firstContact_translate (hC : IsClosed (range f))
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M]
 
-/-- If the last translate avoids the image of the source boundary, every source point mapped
-into it is interior in the source manifold. For each differentiable graph locally in the
-unshifted barrier whose translate by `t₀ • e` passes through `f x`, continuity at `x` gives the
-height inequality for source points near `x`; differentiability at `x` gives tangency. -/
+/-- If the last translate avoids the image of the source boundary, every source point mapped into it
+is interior in the source manifold. For each differentiable graph locally in the unshifted barrier
+whose translate by $`t_0 \cdot e` passes through $`f(x)`, continuity at $`x` gives the height
+inequality for source points near $`x`; differentiability at $`x` gives tangency. -/
 theorem IsClosed.exists_firstContact_translate_tangent (hC : IsClosed (range f))
     (he : ‖e‖ = 1) (hS : IsClosed S) (hT : Disjoint ((T • e) +ᵥ S) (range f))
     (hcontact : ∃ t ∈ Icc 0 T, (((t • e) +ᵥ S) ∩ range f).Nonempty)

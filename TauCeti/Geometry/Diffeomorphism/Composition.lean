@@ -8,22 +8,26 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Diffeomorphism.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of composition of diffeomorphisms
 
-For compact source manifolds with locally compact models, composition of `C^n` diffeomorphisms
-is jointly continuous for the weak Whitney topology, since the forgetful map to `C^n` maps is an
-embedding and composition of `C^n` maps is continuous
-(`ContMDiffMap.continuous_comp_manifoldWeakWhitney`). In particular the self-diffeomorphisms of
-a compact manifold form a topological monoid. Continuity of inversion is a separate matter, as
-it needs an inverse-function estimate.
+For compact source manifolds with locally compact models, composition of $`C^n` diffeomorphisms is
+jointly continuous for the weak Whitney topology, since the forgetful map to $`C^n` maps is an
+embedding and composition of $`C^n` maps is continuous
+({name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`). In particular the self-diffeomorphisms
+of a compact manifold form a topological monoid. Continuity of inversion is a separate matter, as it
+needs an inverse-function estimate.
 
 ## Main results
 
-* `Diffeomorph.continuous_trans`: composition of diffeomorphisms is jointly continuous.
-* `Diffeomorph.continuousMul`: the self-diffeomorphisms of a compact manifold have jointly
-  continuous multiplication; it is a scoped instance in `TauCeti.DiffeomorphWeakWhitney`.
+* {forward}`Diffeomorph.continuous_trans`: composition of diffeomorphisms is jointly continuous.
+* {forward}`Diffeomorph.continuousMul`: the self-diffeomorphisms of a compact manifold have jointly
+  continuous multiplication; it is a scoped instance in the namespace
+  TauCeti.DiffeomorphWeakWhitney.
 -/
 
 public section
@@ -44,8 +48,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H' P]
   {n : ℕ∞ω}
 
-/-- The underlying `C^n` map of a composite of diffeomorphisms is the composite of the underlying
-`C^n` maps. -/
+/-- The underlying $`C^n` map of a composite of diffeomorphisms is the composite of the underlying
+$`C^n` maps. -/
 @[simp]
 theorem toContMDiffMap_trans (f : M ≃ₘ^n⟮I, J⟯ N) (g : N ≃ₘ^n⟮J, I'⟯ P) :
     (f.trans g).toContMDiffMap = g.toContMDiffMap.comp f.toContMDiffMap := (rfl)

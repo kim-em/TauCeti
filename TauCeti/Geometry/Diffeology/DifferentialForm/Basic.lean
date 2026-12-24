@@ -12,58 +12,71 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 public import TauCeti.Analysis.Normed.Module.Alternating.Wedge.Specializations
 public import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential forms on diffeological spaces
 
-A *differential `k`-form* on a diffeological space `X`, with values in a real normed space `F`
-(`TauCeti.Diffeology.DifferentialForm X F k`), assigns to every plot `p : ℝⁿ → X` a smooth
-`k`-form `ω_p` on `ℝⁿ`, compatibly with smooth reparametrization: `ω_(p ∘ f) = f^* ω_p` for every
-smooth map `f : ℝᵐ → ℝⁿ`. The forms on plots are indexed by the plots only, so a form is
-determined by its values on plots (`TauCeti.Diffeology.DifferentialForm.ext`). The form on a plot at
-a point only depends on the germ of the plot there: if a plot agrees near `u` with another plot
-reparametrized by a map smooth near `u`, the two forms correspond at `u` under that map
-(`TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`).
+A _differential $`k`-form_ on a diffeological space $`X`, with values in a real normed space $`F`
+({forward}`TauCeti.Diffeology.DifferentialForm` applied to $`X`, $`F` and $`k`), assigns to every
+plot $`p : \mathbb{R}^n \to X` a smooth $`k`-form $`\omega_p` on $`\mathbb{R}^n`, compatibly with
+smooth reparametrization: $`\omega_{p \circ f} = f^* \omega_p` for every smooth map
+$`f : \mathbb{R}^m \to \mathbb{R}^n`. The forms on plots are indexed by the plots only, so a form is
+determined by its values on plots ({forward}`TauCeti.Diffeology.DifferentialForm.ext`). The form on
+a plot at a point only depends on the germ of the plot there: if a plot agrees near $`u` with
+another plot reparametrized by a map smooth near $`u`, the two forms correspond at $`u` under that
+map ({forward}`TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`).
 
 Forms of each degree form a real vector space. The exterior derivative acts plotwise,
-`(d ω)_p = d (ω_p)`, which is compatible with reparametrization because the flat exterior
-derivative commutes with pullback (`extDeriv_pullback`); it satisfies `d ∘ d = 0`
-(`TauCeti.Diffeology.DifferentialForm.extDeriv_extDeriv`). A smooth map `g : X → Y` pulls forms
-back by `(g^* ω)_p = ω_(g ∘ p)`; pullback is functorial and commutes with the exterior derivative.
-A continuous bilinear pairing `μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃` gives a plotwise paired wedge product
-(`TauCeti.Diffeology.DifferentialForm.wedgeWith`), which is bilinear, commutes with pullback and
-satisfies the Leibniz rule `d (σ ∧ τ) = dσ ∧ τ + (-1) ^ k σ ∧ dτ`
-(`TauCeti.Diffeology.DifferentialForm.toFun_extDeriv_wedgeWith_apply`). Real-valued forms have the
-wedge product `TauCeti.Diffeology.DifferentialForm.wedge`, the case of multiplication.
+$`(d \omega)_p = d (\omega_p)`, which is compatible with reparametrization because the flat exterior
+derivative commutes with pullback ({name}`extDeriv_pullback`); it satisfies $`d \circ d = 0`
+({forward}`TauCeti.Diffeology.DifferentialForm.extDeriv_extDeriv`). A smooth map $`g : X \to Y`
+pulls forms back by $`(g^* \omega)_p = \omega_{g \circ p}`; pullback is functorial and commutes with
+the exterior derivative. A continuous bilinear pairing $`\mu`, a continuous $`\mathbb{R}`-linear map
+from $`F_1` to the continuous $`\mathbb{R}`-linear maps from $`F_2` to $`F_3` gives a plotwise
+paired wedge product ({forward}`TauCeti.Diffeology.DifferentialForm.wedgeWith`), which is bilinear,
+commutes with pullback and satisfies the Leibniz rule
+$`d(\sigma \wedge \tau) = d\sigma \wedge \tau + (-1)^k \sigma \wedge d\tau`
+({forward}`TauCeti.Diffeology.DifferentialForm.toFun_extDeriv_wedgeWith_apply`). Real-valued forms
+have the wedge product {forward}`TauCeti.Diffeology.DifferentialForm.wedge`, the case of
+multiplication.
 
-On a finite-dimensional real normed space `E` with its standard diffeology, plotwise forms are
-exactly the smooth forms on `E`: a smooth form `ω` gives the plotwise form `p ↦ p^* ω`
-(`TauCeti.Diffeology.DifferentialForm.ofForm`), every plotwise form arises in this way from a
-unique smooth form (`TauCeti.Diffeology.DifferentialForm.toForm`), and the two exterior
-derivatives agree (`TauCeti.Diffeology.DifferentialForm.extDeriv_ofForm`).
+On a finite-dimensional real normed space $`E` with its standard diffeology, plotwise forms are
+exactly the smooth forms on $`E`: a smooth form $`\omega` gives the plotwise form
+$`p \mapsto p^* \omega` ({forward}`TauCeti.Diffeology.DifferentialForm.ofForm`), every plotwise form
+arises in this way from a unique smooth form
+({forward}`TauCeti.Diffeology.DifferentialForm.toForm`), and the two exterior derivatives agree
+({forward}`TauCeti.Diffeology.DifferentialForm.extDeriv_ofForm`).
 
-Plotwise forms are the forms on mapping spaces such as `C^∞(X, M)` with their functional
+Plotwise forms are the forms on mapping spaces such as $`C^{\infty}(X, M)` with their functional
 diffeology, where no manifold structure is available; fibre integration of forms on such spaces is
 the basis of transgression.
 
 ## Main declarations
 
-* `TauCeti.Diffeology.DifferentialForm`: differential forms on a diffeological space.
-* `TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`: locality of forms on plots.
-* `TauCeti.Diffeology.DifferentialForm.extDeriv`, `extDeriv_extDeriv`: the exterior derivative
-  and `d ∘ d = 0`.
-* `TauCeti.Diffeology.DifferentialForm.pullback`: pullback along a smooth map, with
-  `pullback_id`, `pullback_comp` and `pullback_extDeriv`.
-* `TauCeti.Diffeology.DifferentialForm.wedgeWith`, `toFun_extDeriv_wedgeWith_apply`: the wedge
-  product along a continuous bilinear pairing and the Leibniz rule.
-* `TauCeti.Diffeology.DifferentialForm.wedge`, `toFun_extDeriv_wedge_apply`: the wedge product
-  of real-valued forms and the Leibniz rule.
-* `TauCeti.Diffeology.DifferentialForm.ofForm`, `TauCeti.Diffeology.DifferentialForm.toForm`:
-  the identification of plotwise forms on a finite-dimensional normed space with smooth forms.
+* {forward}`TauCeti.Diffeology.DifferentialForm`: differential forms on a diffeological space.
+* {forward}`TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`: locality of forms on plots.
+* {forward}`TauCeti.Diffeology.DifferentialForm.extDeriv`, {name}`extDeriv_extDeriv`: the exterior
+  derivative and $`d \circ d = 0`.
+* {forward}`TauCeti.Diffeology.DifferentialForm.pullback`: pullback along a smooth map, with
+  {forward (full := TauCeti.Diffeology.DifferentialForm.pullback_id)}`pullback_id`,
+  {forward (full := TauCeti.Diffeology.DifferentialForm.pullback_comp)}`pullback_comp` and
+  {forward (full := TauCeti.Diffeology.DifferentialForm.pullback_extDeriv)}`pullback_extDeriv`.
+* {forward}`TauCeti.Diffeology.DifferentialForm.wedgeWith`,
+  {forward (full := TauCeti.Diffeology.DifferentialForm.toFun_extDeriv_wedgeWith_apply)}`toFun_extDeriv_wedgeWith_apply`:
+  the wedge product along a continuous bilinear pairing and the Leibniz rule.
+* {forward}`TauCeti.Diffeology.DifferentialForm.wedge`,
+  {forward (full := TauCeti.Diffeology.DifferentialForm.toFun_extDeriv_wedge_apply)}`toFun_extDeriv_wedge_apply`:
+  the wedge product of real-valued forms and the Leibniz rule.
+* {forward}`TauCeti.Diffeology.DifferentialForm.ofForm`,
+  {forward}`TauCeti.Diffeology.DifferentialForm.toForm`: the identification of plotwise forms on a
+  finite-dimensional normed space with smooth forms.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 6 (differential forms, their pullbacks, exterior
   derivative and wedge product).
 -/
@@ -81,16 +94,19 @@ local macro:max "𝔼" noWs n:superscript(term) : term =>
 variable (X : Type*) [DiffeologicalSpace X] (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
   (k : ℕ)
 
-/-- A **differential `k`-form** on a diffeological space `X` with values in a real normed space
-`F`: for every plot `p : ℝⁿ → X`, a smooth `k`-form `toFun p hp` on `ℝⁿ`, such that for every
-smooth map `f : ℝᵐ → ℝⁿ` the form on the plot `p ∘ f` is the pullback `f^* (toFun p hp)`. -/
+/-- A *differential {lean}`k`-form* on a diffeological space {lean}`X` with values in a real normed
+space {lean}`F`: for every plot $`p : \mathbb{R}^n \to X`, a smooth {lean}`k`-form
+{name}`TauCeti.Diffeology.DifferentialForm.toFun` applied to $`p` and $`hp` on $`\mathbb{R}^n`, such
+that for every smooth map $`f : \mathbb{R}^m \to \mathbb{R}^n` the form on the plot $`p \circ f` is
+the pullback $`f^* (\operatorname{toFun}(p, hp))`. -/
 structure DifferentialForm where
-  /-- The form on the domain `ℝⁿ` of a plot `p : ℝⁿ → X`. -/
+  /-- The form on the domain $`\mathbb{R}^n` of a plot $`p : \mathbb{R}^n \to X`. -/
   toFun : ∀ {n : ℕ} (p : 𝔼ⁿ → X), _root_.Diffeology.IsPlot p → 𝔼ⁿ → 𝔼ⁿ [⋀^Fin k]→L[ℝ] F
   /-- The form on the domain of each plot is smooth. -/
   contDiff_toFun' : ∀ {n : ℕ} (p : 𝔼ⁿ → X) (hp : _root_.Diffeology.IsPlot p),
     ContDiff ℝ ∞ (toFun p hp)
-  /-- The form on a reparametrized plot `p ∘ f` is the pullback along `f` of the form on `p`. -/
+  /-- The form on a reparametrized plot $`p \circ f` is the pullback along {lean}`f` of the form on
+  {lean}`p`. -/
   toFun_comp' : ∀ {n m : ℕ} (p : 𝔼ⁿ → X) (hp : _root_.Diffeology.IsPlot p) (f : 𝔼ᵐ → 𝔼ⁿ)
     (hf : ContDiff ℝ ∞ f) (x : 𝔼ᵐ),
     toFun (p ∘ f) (_root_.Diffeology.isPlot_reparam hp hf) x =
@@ -110,7 +126,8 @@ theorem differentiable_toFun (σ : DifferentialForm X F k) {n : ℕ} (p : 𝔼�
     (hp : _root_.Diffeology.IsPlot p) : Differentiable ℝ (σ.toFun p hp) :=
   (σ.contDiff_toFun p hp).differentiable (by simp)
 
-/-- The form on a reparametrized plot `p ∘ f` is the pullback along `f` of the form on `p`. -/
+/-- The form on a reparametrized plot $`p \circ f` is the pullback along {lean}`f` of the form on
+{lean}`p`. -/
 theorem toFun_comp (σ : DifferentialForm X F k) {n m : ℕ} (p : 𝔼ⁿ → X)
     (hp : _root_.Diffeology.IsPlot p) (f : 𝔼ᵐ → 𝔼ⁿ) (hf : ContDiff ℝ ∞ f) (x : 𝔼ᵐ) :
     σ.toFun (p ∘ f) (_root_.Diffeology.isPlot_reparam hp hf) x =
@@ -135,10 +152,10 @@ theorem ext {σ τ : DifferentialForm X F k}
   funext n p hp
   exact h p hp
 
-/-- **Locality of forms on plots.** If, on an open set `W` containing `u`, a plot `p` is a plot `q`
-reparametrized by a map `g` which is smooth on `W`, then at `u` the form on `p` is the pullback
-along `g` of the form on `q`. In particular, the form on a plot at a point only depends on the germ
-of the plot there. -/
+/-- *Locality of forms on plots.* If, on an open set {lean}`W` containing {lean}`u`, a plot
+{lean}`p` is a plot {lean}`q` reparametrized by a map {lean}`g` which is smooth on {lean}`W`, then
+at {lean}`u` the form on {lean}`p` is the pullback along {lean}`g` of the form on {lean}`q`. In
+particular, the form on a plot at a point only depends on the germ of the plot there. -/
 theorem toFun_apply_eq_of_eqOn (σ : DifferentialForm X F k) {n m : ℕ} {p : 𝔼ⁿ → X}
     (hp : _root_.Diffeology.IsPlot p) {q : 𝔼ᵐ → X} (hq : _root_.Diffeology.IsPlot q)
     {g : 𝔼ⁿ → 𝔼ᵐ} {W : Set 𝔼ⁿ} (hW : IsOpen W) (hg : ContDiffOn ℝ ∞ g W)
@@ -247,7 +264,7 @@ instance {R : Type*} [Semiring R] [Module R F] [SMulCommClass ℝ R F] [Continuo
 
 /-! ### The exterior derivative -/
 
-/-- The **exterior derivative** of a differential form on a diffeological space: on each plot, the
+/-- The *exterior derivative* of a differential form on a diffeological space: on each plot, the
 exterior derivative of the form on the domain of the plot. -/
 def extDeriv (σ : DifferentialForm X F k) : DifferentialForm X F (k + 1) where
   toFun p hp := _root_.extDeriv (σ.toFun p hp)
@@ -277,7 +294,7 @@ theorem extDeriv_smul {R : Type*} [Semiring R] [Module R F] [SMulCommClass ℝ R
       fderiv_const_smul (σ.differentiable_toFun p hp x) c,
       ContinuousAlternatingMap.alternatizeUncurryFin_smul, Pi.smul_apply]
 
-/-- The exterior derivative as a linear map over any scalar ring `R` acting on the values. -/
+/-- The exterior derivative as a linear map over any scalar ring {lean}`R` acting on the values. -/
 def extDerivₗ (R : Type*) [Semiring R] [Module R F] [SMulCommClass ℝ R F]
     [ContinuousConstSMul R F] : DifferentialForm X F k →ₗ[R] DifferentialForm X F (k + 1) where
   toFun σ := σ.extDeriv
@@ -302,7 +319,7 @@ theorem extDeriv_sub (σ τ : DifferentialForm X F k) :
     (σ - τ).extDeriv = σ.extDeriv - τ.extDeriv :=
   map_sub (extDerivₗ ℝ) σ τ
 
-/-- `d ∘ d = 0` for differential forms on a diffeological space. -/
+/-- $`d \circ d = 0` for differential forms on a diffeological space. -/
 @[simp]
 theorem extDeriv_extDeriv (σ : DifferentialForm X F k) : σ.extDeriv.extDeriv = 0 :=
   ext fun p hp ↦ _root_.extDeriv_extDeriv (σ.contDiff_toFun p hp) (by simp)
@@ -311,8 +328,8 @@ theorem extDeriv_extDeriv (σ : DifferentialForm X F k) : σ.extDeriv.extDeriv =
 
 variable {Y Z : Type*} [DiffeologicalSpace Y] [DiffeologicalSpace Z]
 
-/-- The **pullback** of a differential form on `Y` along a smooth map `g : X → Y`: on a plot `p`
-of `X`, the form of the plot `g ∘ p` of `Y`. -/
+/-- The *pullback* of a differential form on {lean}`Y` along a smooth map $`g : X \to Y`: on a plot
+$`p` of {lean}`X`, the form of the plot $`g \circ p` of {lean}`Y`. -/
 def pullback (g : X → Y) (hg : _root_.Diffeology.DSmooth g) (σ : DifferentialForm Y F k) :
     DifferentialForm X F k where
   toFun p hp := σ.toFun (g ∘ p) (hg _ p hp)
@@ -371,7 +388,8 @@ theorem pullback_extDeriv (g : X → Y) (hg : _root_.Diffeology.DSmooth g)
     (σ : DifferentialForm Y F k) : σ.extDeriv.pullback g hg = (σ.pullback g hg).extDeriv :=
   (rfl)
 
-/-- Pullback along a smooth map, as a linear map over any scalar ring `R` acting on the values. -/
+/-- Pullback along a smooth map, as a linear map over any scalar ring {lean}`R` acting on the
+values. -/
 def pullbackₗ (R : Type*) [Semiring R] [Module R F] [SMulCommClass ℝ R F]
     [ContinuousConstSMul R F] (g : X → Y) (hg : _root_.Diffeology.DSmooth g) :
     DifferentialForm Y F k →ₗ[R] DifferentialForm X F k where
@@ -392,9 +410,9 @@ section WedgeWith
 variable {F₁ F₂ F₃ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [NormedAddCommGroup F₃] [NormedSpace ℝ F₃] {l : ℕ}
 
-/-- The **paired wedge product** of differential forms on a diffeological space along a continuous
-bilinear pairing `μ`: on each plot, the paired wedge `ContinuousAlternatingMap.pairedWedge` of the
-forms on the domain of the plot. -/
+/-- The *paired wedge product* of differential forms on a diffeological space along a continuous
+bilinear pairing {lean}`μ`: on each plot, the paired wedge
+{name}`ContinuousAlternatingMap.pairedWedge` of the forms on the domain of the plot. -/
 def wedgeWith (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (σ : DifferentialForm X F₁ k)
     (τ : DifferentialForm X F₂ l) : DifferentialForm X F₃ (k + l) where
   toFun p hp x := ContinuousAlternatingMap.pairedWedge μ μ.continuous₂ (σ.toFun p hp x)
@@ -474,9 +492,10 @@ theorem pullback_wedgeWith {Y : Type*} [DiffeologicalSpace Y] (g : X → Y)
     (σ.wedgeWith μ τ).pullback g hg = (σ.pullback g hg).wedgeWith μ (τ.pullback g hg) :=
   (rfl)
 
-/-- **The Leibniz rule** `d (σ ∧ τ) = dσ ∧ τ + (-1) ^ k • σ ∧ dτ` for the paired wedge of a
-`k`-form `σ` and a form `τ`, evaluated on each plot. The degrees `k + 1 + l` and `k + (l + 1)` are
-identified with `k + l + 1` by `Fin.cast`. -/
+/-- *The Leibniz rule*
+$`d(\sigma \wedge \tau) = d\sigma \wedge \tau + (-1)^k \cdot \sigma \wedge d\tau` for the paired
+wedge of a {lean}`k`-form {lean}`σ` and a form {lean}`τ`, evaluated on each plot. The degrees
+$`k + 1 + l` and $`k + (l + 1)` are identified with $`k + l + 1` by {name}`Fin.cast`. -/
 theorem toFun_extDeriv_wedgeWith_apply (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (σ : DifferentialForm X F₁ k)
     (τ : DifferentialForm X F₂ l) {n : ℕ} (p : 𝔼ⁿ → X) (hp : _root_.Diffeology.IsPlot p) (x : 𝔼ⁿ)
     (v : Fin (k + l + 1) → 𝔼ⁿ) :
@@ -493,10 +512,10 @@ section Wedge
 
 variable {l : ℕ}
 
-/-- The **wedge product** of real-valued differential forms on a diffeological space: the paired
-wedge product `TauCeti.Diffeology.DifferentialForm.wedgeWith` for multiplication, which on each
-plot is the wedge product `ContinuousAlternatingMap.wedge` of the forms on the domain of the
-plot. -/
+/-- The *wedge product* of real-valued differential forms on a diffeological space: the paired wedge
+product {name}`TauCeti.Diffeology.DifferentialForm.wedgeWith` for multiplication, which on each plot
+is the wedge product {name}`ContinuousAlternatingMap.wedge` of the forms on the domain of the plot.
+-/
 def wedge (σ : DifferentialForm X ℝ k) (τ : DifferentialForm X ℝ l) :
     DifferentialForm X ℝ (k + l) :=
   σ.wedgeWith (ContinuousLinearMap.mul ℝ ℝ) τ
@@ -569,9 +588,10 @@ theorem pullback_wedge {Y : Type*} [DiffeologicalSpace Y] (g : X → Y)
     (σ.wedge τ).pullback g hg = (σ.pullback g hg).wedge (τ.pullback g hg) :=
   (rfl)
 
-/-- **The Leibniz rule** `d (σ ∧ τ) = dσ ∧ τ + (-1) ^ k • σ ∧ dτ` for a real-valued `k`-form `σ`,
-evaluated on each plot. The degrees `k + 1 + l` and `k + (l + 1)` are identified with
-`k + l + 1` by `Fin.cast`. -/
+/-- *The Leibniz rule*
+$`d(\sigma \wedge \tau) = d\sigma \wedge \tau + (-1)^k \cdot \sigma \wedge d\tau` for a real-valued
+{lean}`k`-form {lean}`σ`, evaluated on each plot. The degrees $`k + 1 + l` and $`k + (l + 1)` are
+identified with $`k + l + 1` by {name}`Fin.cast`. -/
 theorem toFun_extDeriv_wedge_apply (σ : DifferentialForm X ℝ k) (τ : DifferentialForm X ℝ l)
     {n : ℕ} (p : 𝔼ⁿ → X) (hp : _root_.Diffeology.IsPlot p) (x : 𝔼ⁿ)
     (v : Fin (k + l + 1) → 𝔼ⁿ) :
@@ -592,8 +612,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [DiffeologicalSp
   {F₁ F₂ F₃ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [NormedAddCommGroup F₃] [NormedSpace ℝ F₃] {l : ℕ}
 
-/-- The differential form on a normed space `E` with a compatible diffeology given by a smooth
-flat form `σ`: on a plot `p`, the pullback `p^* σ`. -/
+/-- The differential form on a normed space {lean}`E` with a compatible diffeology given by a smooth
+flat form {lean}`σ`: on a plot $`p`, the pullback $`p^* \sigma`. -/
 def ofForm (σ : E → E [⋀^Fin k]→L[ℝ] F) (hσ : ContDiff ℝ ∞ σ) : DifferentialForm E F k where
   toFun p _ x := (σ (p x)).compContinuousLinearMap (fderiv ℝ p x)
   contDiff_toFun' p hp := contDiff_iff_contDiffAt.2 fun x ↦
@@ -609,8 +629,8 @@ theorem toFun_ofForm (σ : E → E [⋀^Fin k]→L[ℝ] F) (hσ : ContDiff ℝ �
     (ofForm σ hσ).toFun p hp x = (σ (p x)).compContinuousLinearMap (fderiv ℝ p x) :=
   (rfl)
 
-/-- The exterior derivative of the plotwise form given by a smooth flat form `σ` is the plotwise
-form given by the flat exterior derivative of `σ`. -/
+/-- The exterior derivative of the plotwise form given by a smooth flat form {lean}`σ` is the
+plotwise form given by the flat exterior derivative of {lean}`σ`. -/
 @[simp]
 theorem extDeriv_ofForm (σ : E → E [⋀^Fin k]→L[ℝ] F) (hσ : ContDiff ℝ ∞ σ) :
     (ofForm σ hσ).extDeriv = ofForm (_root_.extDeriv σ) (contDiff_extDeriv hσ (by simp)) :=
@@ -647,8 +667,8 @@ theorem ofForm_sub (σ τ : E → E [⋀^Fin k]→L[ℝ] F) (hσ : ContDiff ℝ 
   ext
   simp
 
-/-- The paired wedge product of the plotwise forms given by smooth flat forms `σ` and `τ` is the
-plotwise form given by their pointwise paired wedge. -/
+/-- The paired wedge product of the plotwise forms given by smooth flat forms {lean}`σ` and
+{lean}`τ` is the plotwise form given by their pointwise paired wedge. -/
 @[simp]
 theorem wedgeWith_ofForm (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (σ : E → E [⋀^Fin k]→L[ℝ] F₁)
     (hσ : ContDiff ℝ ∞ σ) (τ : E → E [⋀^Fin l]→L[ℝ] F₂) (hτ : ContDiff ℝ ∞ τ) :
@@ -658,8 +678,8 @@ theorem wedgeWith_ofForm (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (σ : E → E
   ext fun _ _ ↦ funext fun _ ↦
     (ContinuousAlternatingMap.pairedWedge_compContinuousLinearMap _ _ _ _ _).symm
 
-/-- The wedge product of the real-valued plotwise forms given by smooth flat forms `σ` and `τ` is
-the plotwise form given by their pointwise wedge. -/
+/-- The wedge product of the real-valued plotwise forms given by smooth flat forms {lean}`σ` and
+{lean}`τ` is the plotwise form given by their pointwise wedge. -/
 @[simp]
 theorem wedge_ofForm (σ : E → E [⋀^Fin k]→L[ℝ] ℝ) (hσ : ContDiff ℝ ∞ σ)
     (τ : E → E [⋀^Fin l]→L[ℝ] ℝ) (hτ : ContDiff ℝ ∞ τ) :
@@ -668,10 +688,10 @@ theorem wedge_ofForm (σ : E → E [⋀^Fin k]→L[ℝ] ℝ) (hσ : ContDiff ℝ
 
 variable [FiniteDimensional ℝ E]
 
-/-- The smooth flat form on a finite-dimensional normed space `E` underlying a differential form
-on `E` with its standard diffeology. It is read off on the plot given by a linear
-identification of `E` with a Euclidean space, and does not depend on that choice
-(`TauCeti.Diffeology.DifferentialForm.ofForm_toForm`). -/
+/-- The smooth flat form on a finite-dimensional normed space {lean}`E` underlying a differential
+form on {lean}`E` with its standard diffeology. It is read off on the plot given by a linear
+identification of {lean}`E` with a Euclidean space, and does not depend on that choice
+({forward}`TauCeti.Diffeology.DifferentialForm.ofForm_toForm`). -/
 def toForm (σ : DifferentialForm E F k) : E → E [⋀^Fin k]→L[ℝ] F :=
   fun y ↦ (σ.toFun (toEuclidean (E := E)).symm
     (toEuclidean (E := E)).symm.contDiff.isPlot (toEuclidean y)).compContinuousLinearMap

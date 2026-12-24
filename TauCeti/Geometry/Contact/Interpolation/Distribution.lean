@@ -19,63 +19,70 @@ import TauCeti.Geometry.Manifold.Distribution.Complement
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Projection.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact structures which agree to first order along a set
 
-Let `ξ₀` and `ξ₁` be smooth hyperplane fields on a manifold `M`, given by their hyperplanes alone,
-and let `ξ₀` be a contact structure along a set `K`: its Levi form is nondegenerate at every point
-of `K`, as for a contact structure (`TauCeti.IsContactDistribution`). Suppose that `ξ₀` and `ξ₁`
-agree to first order along `K`: at every `x ∈ K` the hyperplanes agree, `ξ₁ x = ξ₀ x`, and so do
-their Levi forms, with values in the common contact line `T_x M ⧸ ξ₀ x`. This file proves that `ξ₀`
-and `ξ₁` are then related near `K` by a contactomorphism fixing `K`
-(`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`, in
-the namespace `TauCeti`): a smooth partial diffeomorphism `φ` of `M`, whose source and target are
-open neighbourhoods of `K`, which fixes every point of `K` and whose differential carries `ξ₀` onto
-`ξ₁` on its source. At every point `x` of `K` its differential induces the identity on the contact
-line `T_x M ⧸ ξ₀ x`. Neither hyperplane field needs to be the kernel of a global one-form or to be
-coorientable, and neither `K` nor `M` needs to be compact.
+Let $`\xi_0` and $`\xi_1` be smooth hyperplane fields on a manifold $`M`, given by their hyperplanes
+alone, and let $`\xi_0` be a contact structure along a set $`K`: its Levi form is nondegenerate at
+every point of $`K`, as for a contact structure ({name}`TauCeti.IsContactDistribution`). Suppose
+that $`\xi_0` and $`\xi_1` agree to first order along $`K`: at every $`x \in K` the hyperplanes
+agree, $`\xi_1 x = \xi_0 x`, and so do their Levi forms, with values in the common contact line
+$`T_x M / \xi_0 x`. This file proves that $`\xi_0` and $`\xi_1` are then related near $`K` by a
+contactomorphism fixing $`K`
+({forward (full := TauCeti.IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq)}`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`,
+in the namespace TauCeti): a smooth partial diffeomorphism $`\varphi` of $`M`, whose source and
+target are open neighbourhoods of $`K`, which fixes every point of $`K` and whose differential
+carries $`\xi_0` onto $`\xi_1` on its source. At every point $`x` of $`K` its differential induces
+the identity on the contact line $`T_x M / \xi_0 x`. Neither hyperplane field needs to be the kernel
+of a global one-form or to be coorientable, and neither $`K` nor $`M` needs to be compact.
 
-This is the version for contact structures of the comparison of contact forms which agree to
-first order along a set
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`), the step of the
-Legendrian and isotropic neighbourhood theorems which compares two contact structures once their
+This is the version for contact structures of the comparison of contact forms which agree to first
+order along a set
+({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`), the step of
+the Legendrian and isotropic neighbourhood theorems which compares two contact structures once their
 first-order data along the submanifold have been identified. Without global defining forms the
 linear interpolation of forms is replaced by an interpolation of hyperplanes.
 
-* **The interpolation.** Choose a smooth line field `ℓ` complementary to `ξ₀`
-  (`TauCeti.IsContMDiffDistribution.exists_isCompl`, which uses a Riemannian metric; this is why
-  `M` is assumed Hausdorff and σ-compact). At each point `x`, the linear map which fixes `ξ₀ x` and
-  multiplies `ℓ x` by `s` (`Submodule.interpolationMap`) carries `ξ₁ x` to a subspace `ξ_s x`. Then
-  `ξ_1 = ξ₁`, `ξ_0 = ξ₀` wherever `ℓ` is transverse to `ξ₁`, and `ξ_s x = ξ₀ x` for every `s` at the
-  points `x` of `K`.
-* **Local defining forms.** If `α₀` and `α₁` define `ξ₀` and `ξ₁` near `x`, and `R` spans `ℓ` near
-  `x` with `α₁(R) ≠ 0`, then `ξ_s` is the kernel of `(1 - s) α₁(R) α₀ + s α₀(R) α₁` near `x`. At a
-  point of `K` the forms `α₁(R) α₀` and `α₀(R) α₁` have the same value and, since the Levi form of
-  a distribution computes the exterior derivative of its defining forms on it
-  (`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`), the same exterior
-  derivative on the contact hyperplane. So all of their interpolations with `s ∈ [0, 1]` are
-  contact near `x` (`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`).
-* **Gray stability.** On the open set `W` covered by these neighbourhoods, `s ↦ ξ_s`, reparametrized
-  by a smooth step function, is a smooth family of contact structures
-  (`TauCeti.IsContactDistributionFamily`) which does not move along `K`. Relative Gray stability
-  (`TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`) on `W` gives the
-  partial diffeomorphism, which is then read in `M`.
-* **The contact line.** At a point of `K` the two rescaled forms `α₁(R) α₀` and `α₀(R) α₁` have
-  the same value, so the value of their interpolation does not depend on the time there. Gray's
-  isotopy then pulls it back exactly at that point, and so induces the identity on the contact
-  line (`TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`).
+* *The interpolation.* Choose a smooth line field $`\mathcal{l}` complementary to $`\xi_0`
+  ({name}`TauCeti.IsContMDiffDistribution.exists_isCompl`, which uses a Riemannian metric; this is
+  why $`M` is assumed Hausdorff and σ-compact). At each point $`x`, the linear map which fixes
+  $`\xi_0 x` and multiplies $`\mathcal{l} x` by $`s` ({name}`Submodule.interpolationMap`) carries
+  $`\xi_1 x` to a subspace $`\xi_s x`. Then $`\xi_1 = \xi_1`, $`\xi_0 = \xi_0` wherever
+  $`\mathcal{l}` is transverse to $`\xi_1`, and $`\xi_s x = \xi_0 x` for every $`s` at the points
+  $`x` of $`K`.
+* *Local defining forms.* If $`\alpha_0` and $`\alpha_1` define $`\xi_0` and $`\xi_1` near $`x`, and
+  $`R` spans $`\mathcal{l}` near $`x` with $`\alpha_1(R) \ne 0`, then $`\xi_s` is the kernel of
+  $`(1 - s) \alpha_1(R) \alpha_0 + s \alpha_0(R) \alpha_1` near $`x`. At a point of $`K` the forms
+  $`\alpha_1(R) \alpha_0` and $`\alpha_0(R) \alpha_1` have the same value and, since the Levi form
+  of a distribution computes the exterior derivative of its defining forms on it
+  ({name}`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`), the same exterior
+  derivative on the contact hyperplane. So all of their interpolations with $`s \in [0, 1]` are
+  contact near $`x` ({name}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`).
+* *Gray stability.* On the open set $`W` covered by these neighbourhoods, $`s \mapsto \xi_s`,
+  reparametrized by a smooth step function, is a smooth family of contact structures
+  ({name}`TauCeti.IsContactDistributionFamily`) which does not move along $`K`. Relative Gray
+  stability ({name}`TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`)
+  on $`W` gives the partial diffeomorphism, which is then read in $`M`.
+* *The contact line.* At a point of $`K` the two rescaled forms $`\alpha_1(R) \alpha_0` and
+  $`\alpha_0(R) \alpha_1` have the same value, so the value of their interpolation does not depend
+  on the time there. Gray's isotopy then pulls it back exactly at that point, and so induces the
+  identity on the contact line
+  ({name}`TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`).
 
 ## Main results
 
-* `IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`,
-  in the namespace `TauCeti`: two hyperplane fields which agree to first order along a set, along
-  which they are contact, are related near it by a partial diffeomorphism fixing it and inducing
-  the identity on the contact lines along it.
+* {forward (full := TauCeti.IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq)}`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`,
+  in the namespace TauCeti: two hyperplane fields which agree to first order along a set, along
+  which they are contact, are related near it by a partial diffeomorphism fixing it and inducing the
+  identity on the contact lines along it.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Theorem 2.2.2 (Gray stability) and Section 2.5 (the Legendrian and isotropic
   neighbourhood theorems, whose proofs compare two contact structures agreeing to first order
   along the submanifold).
@@ -99,29 +106,30 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {ξ₀ ξ₁ ℓ : Π x : M, Submodule ℝ (TangentSpace I x)}
 
 variable (ξ₁) in
-/-- The hyperplanes interpolating between `ξ₀` and `ξ₁` along a line field `ℓ` complementary to
-`ξ₀`: at `x`, the image of `ξ₁ x` under the map which fixes `ξ₀ x` and multiplies `ℓ x` by `s`. -/
+/-- The hyperplanes interpolating between {lean}`ξ₀` and {lean}`ξ₁` along a line field {lean}`ℓ`
+complementary to {lean}`ξ₀`: at {lean}`x`, the image of {lean}`ξ₁ x` under the map which fixes
+{lean}`ξ₀ x` and multiplies {lean}`ℓ x` by {lean}`s`. -/
 private def interpolation (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) (s : ℝ) (x : M) :
     Submodule ℝ (TangentSpace I x) :=
   (ξ₁ x).map ((ξ₀ x).interpolationMap (ℓ x) (hc x) s)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- At `s = 1` the interpolation is `ξ₁`. -/
+/-- At $`s = 1` the interpolation is {lean}`ξ₁`. -/
 private theorem interpolation_one (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) (x : M) :
     interpolation ξ₁ hc 1 x = ξ₁ x := by
   rw [interpolation, Submodule.interpolationMap_one, Submodule.map_id]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- Where `ξ₁` and `ξ₀` agree, every interpolation agrees with them. -/
+/-- Where {lean}`ξ₁` and {lean}`ξ₀` agree, every interpolation agrees with them. -/
 private theorem interpolation_of_eq (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) {x : M}
     (hx : ξ₁ x = ξ₀ x) (s : ℝ) : interpolation ξ₁ hc s x = ξ₀ x := by
   rw [interpolation, hx, Submodule.map_interpolationMap_left]
 
-/-- **Defining forms of hyperplane fields with the same first-order data at a point.** Let `α₀`
-and `α₁` be local defining forms of smooth hyperplane fields `ξ₀` and `ξ₁` near `x`, where the
-hyperplanes and the Levi forms of `ξ₀` and `ξ₁` agree. For every vector `r` at `x`, the forms
-`α₁(r) α₀` and `α₀(r) α₁` have the same value at `x` and the same exterior derivative on the
-hyperplane. -/
+/-- *Defining forms of hyperplane fields with the same first-order data at a point.* Let {lean}`α₀`
+and {lean}`α₁` be local defining forms of smooth hyperplane fields {lean}`ξ₀` and {lean}`ξ₁` near
+{lean}`x`, where the hyperplanes and the Levi forms of {lean}`ξ₀` and {lean}`ξ₁` agree. For every
+vector {lean}`r` at {lean}`x`, the forms $`\alpha_1(r) \alpha_0` and $`\alpha_0(r) \alpha_1` have
+the same value at {lean}`x` and the same exterior derivative on the hyperplane. -/
 private theorem apply_eq_and_mextDeriv_eq
     (hξ₀ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₀)
     (hξ₁ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₁) {x : M} (hx : ξ₁ x = ξ₀ x)
@@ -158,10 +166,11 @@ private theorem apply_eq_and_mextDeriv_eq
   exact hmul w'
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- **Membership in the interpolation, read in local defining forms.** Let `α₀` and `α₁` be
-one-forms whose kernels at `y` are `ξ₀ y` and `ξ₁ y`, and let `ℓ y` be spanned by a vector `r` with
-`α₁(r) ≠ 0`. Then a vector `v` lies in the interpolation at `s` exactly when
-`(1 - s) α₁(r) α₀(v) + s α₀(r) α₁(v) = 0`. -/
+/-- *Membership in the interpolation, read in local defining forms.* Let {lean}`α₀` and {lean}`α₁`
+be one-forms whose kernels at {lean}`y` are {lean}`ξ₀ y` and {lean}`ξ₁ y`, and let {lean}`ℓ y` be
+spanned by a vector {lean}`r` with $`\alpha_1(r) \ne 0`. Then a vector {lean}`v` lies in the
+interpolation at {lean}`s` exactly when
+$`(1 - s) \alpha_1(r) \alpha_0(v) + s \alpha_0(r) \alpha_1(v) = 0`. -/
 private theorem mem_interpolation_iff (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) {y : M}
     {α₀ α₁ : RoughForm I M ℝ 1} (h₀ : α₀.ker y = ξ₀ y) (h₁ : α₁.ker y = ξ₁ y)
     {r : TangentSpace I y} (hr : ℓ y = ℝ ∙ r) (hr₁ : α₁ y ![r] ≠ 0) (s : ℝ)
@@ -174,13 +183,15 @@ private theorem mem_interpolation_iff (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) {y
   simp only [LinearMap.mem_ker, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
     RoughForm.eval_apply, mul_assoc]
 
-/-- **The interpolation between rescaled local defining forms is contact near `x`.** Let the
-hyperplanes and the Levi forms of the smooth hyperplane fields `ξ₀` and `ξ₁` agree at `x`, where
-the Levi form of `ξ₀` is nondegenerate, let `α₀` be a local defining form of `ξ₀` which does not
-vanish at `x`, `α₁` a local defining form of `ξ₁`, and `r` a vector at `x`. If the smooth functions
-`a` and `b` take the values `α₀(r)` and `α₁(r) ≠ 0` at `x`, then the forms
-`b α₀ + s (a α₁ - b α₀)`, `s ∈ [0, 1]`, are contact on a neighbourhood of `x`: the forms `b α₀`
-and `a α₁` agree to first order at `x`, in particular they have the same value there. -/
+/-- *The interpolation between rescaled local defining forms is contact near {lean}`x`.* Let the
+hyperplanes and the Levi forms of the smooth hyperplane fields {lean}`ξ₀` and {lean}`ξ₁` agree at
+{lean}`x`, where the Levi form of {lean}`ξ₀` is nondegenerate, let {lean}`α₀` be a local defining
+form of {lean}`ξ₀` which does not vanish at {lean}`x`, {lean}`α₁` a local defining form of
+{lean}`ξ₁`, and {lean}`r` a vector at {lean}`x`. If the smooth functions {lean}`a` and {lean}`b`
+take the values $`\alpha_0(r)` and $`\alpha_1(r) \ne 0` at {lean}`x`, then the forms
+$`b \alpha_0 + s (a \alpha_1 - b \alpha_0)`, $`s \in [0, 1]`, are contact on a neighbourhood of
+{lean}`x`: the forms $`b \alpha_0` and $`a \alpha_1` agree to first order at {lean}`x`, in
+particular they have the same value there. -/
 private theorem exists_isOpen_forall_isContactFormAt_interpolation
     (hξ₀ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₀)
     (hξ₁ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₁) {x : M}
@@ -230,15 +241,15 @@ private theorem exists_isOpen_forall_isContactFormAt_interpolation
 
 variable [T2Space M]
 
-/-- **Local defining families of the interpolation.** Let the hyperplanes and the Levi forms of
-the smooth hyperplane fields `ξ₀` and `ξ₁` agree at `x`, where the Levi form of `ξ₀` is
-nondegenerate. Then on an open
-neighbourhood of `x` the interpolation at `0` is `ξ₀`, and the interpolations reparametrized by
-the smooth step function are the kernels of the slices of a smooth family of one-forms on `M`,
-which are contact there. The family interpolates linearly between local defining forms `α₀` of
-`ξ₀` and `α₁` of `ξ₁`, rescaled to agree on a local generator `R` of `ℓ`: between `α₁(R) α₀` and
-`α₀(R) α₁`. These two forms have the same value at `x`, so the value of the family at `x` does not
-depend on the time. -/
+/-- *Local defining families of the interpolation.* Let the hyperplanes and the Levi forms of the
+smooth hyperplane fields {lean}`ξ₀` and {lean}`ξ₁` agree at {lean}`x`, where the Levi form of
+{lean}`ξ₀` is nondegenerate. Then on an open neighbourhood of {lean}`x` the interpolation at $`0` is
+{lean}`ξ₀`, and the interpolations reparametrized by the smooth step function are the kernels of the
+slices of a smooth family of one-forms on {lean}`M`, which are contact there. The family
+interpolates linearly between local defining forms $`\alpha_0` of {lean}`ξ₀` and $`\alpha_1` of
+{lean}`ξ₁`, rescaled to agree on a local generator $`R` of {lean}`ℓ`: between
+$`\alpha_1(R) \alpha_0` and $`\alpha_0(R) \alpha_1`. These two forms have the same value at
+{lean}`x`, so the value of the family at {lean}`x` does not depend on the time. -/
 private theorem exists_isOpen_isContactFormAt_kerDistribution_eq
     (hE : finrank ℝ E - 1 + 1 = finrank ℝ E)
     (hξ₀ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₀)
@@ -311,12 +322,13 @@ private theorem exists_isOpen_isContactFormAt_kerDistribution_eq
 variable [SigmaCompactSpace M] [I.Boundaryless]
 
 omit [SigmaCompactSpace M] in
-/-- **Gray's isotopy of the interpolation induces the identity on the contact line where the two
-hyperplane fields agree.** Let the reparametrized interpolations form a smooth family of contact
-structures on an open set `W`, and let `x ∈ W` be a point where `ξ₁ x = ξ₀ x`. Suppose that near
-`x` they are, at all times, the kernels of the slices of a smooth family of one-forms `α` on `M`
-which are contact there, whose value at `x` does not depend on the time. Then the differential at
-`x` of Gray's isotopy from time `0` to time `1` induces the identity on `T_x M ⧸ ξ₀ x`. -/
+/-- *Gray's isotopy of the interpolation induces the identity on the contact line where the two
+hyperplane fields agree.* Let the reparametrized interpolations form a smooth family of contact
+structures on an open set {lean}`W`, and let $`x \in W` be a point where {lean}`ξ₁ x = ξ₀ x`.
+Suppose that near {lean}`x` they are, at all times, the kernels of the slices of a smooth family of
+one-forms {lean}`α` on {lean}`M` which are contact there, whose value at {lean}`x` does not depend
+on the time. Then the differential at {lean}`x` of Gray's isotopy from time $`0` to time $`1`
+induces the identity on $`T_x M / \xi_0 x`. -/
 private theorem mkQ_mfderiv_grayPartialDiffeomorph_interpolation
     (hc : ∀ x, IsCompl (ξ₀ x) (ℓ x)) {W : Opens M}
     (hfam : IsContactDistributionFamily (I := I)
@@ -346,8 +358,8 @@ private theorem mkQ_mfderiv_grayPartialDiffeomorph_interpolation
   rwa [Real.smoothTransition.zero, interpolation_of_eq hc hx] at h
 
 /-- The nondegenerate case of
-`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`:
-`K` contains a point `x₀` and `M` has positive dimension. -/
+{forward}`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`:
+{lean}`K` contains a point {lean}`x₀` and {lean}`M` has positive dimension. -/
 private theorem exists_partialDiffeomorph_of_mem_of_finrank_pos
     (hξ₀ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₀)
     (hξ₁ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₁) {K : Set M}
@@ -409,15 +421,16 @@ private theorem exists_partialDiffeomorph_of_mem_of_finrank_pos
   exact mkQ_mfderiv_grayPartialDiffeomorph_interpolation hc hfam (hKW hx) (hK x hx) (hU x hx)
     (hxU x hx) (hα x hx).1 (hα x hx).2 v
 
-/-- **Contact structures agreeing to first order along a set are related by a contactomorphism
-fixing it.** Let `ξ₀` and `ξ₁` be smooth hyperplane fields on a Hausdorff σ-compact boundaryless
-manifold, and let `K` be a set at each point `x` of which `ξ₀` is a contact structure, that is,
-its Levi form is nondegenerate, the hyperplanes agree, `ξ₁ x = ξ₀ x`, and so do the Levi forms,
-read in the common contact line `T_x M ⧸ ξ₀ x`. Then there is a smooth partial diffeomorphism `φ`
-of `M`, whose source and target are open neighbourhoods of `K`, which fixes every point of `K` and
-whose differential carries `ξ₀` onto `ξ₁` at every point of its source. No contact form,
-coorientation or compactness is assumed, and `ξ₀` need only be contact along `K`. At every point
-`x` of `K` the differential of `φ` induces the identity on the contact line `T_x M ⧸ ξ₀ x`. -/
+/-- *Contact structures agreeing to first order along a set are related by a contactomorphism fixing
+it.* Let {lean}`ξ₀` and {lean}`ξ₁` be smooth hyperplane fields on a Hausdorff σ-compact boundaryless
+manifold, and let {lean}`K` be a set at each point $`x` of which {lean}`ξ₀` is a contact structure,
+that is, its Levi form is nondegenerate, the hyperplanes agree, $`\xi_1 x = \xi_0 x`, and so do the
+Levi forms, read in the common contact line $`T_x M / \xi_0 x`. Then there is a smooth partial
+diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open neighbourhoods of
+{lean}`K`, which fixes every point of {lean}`K` and whose differential carries {lean}`ξ₀` onto
+{lean}`ξ₁` at every point of its source. No contact form, coorientation or compactness is assumed,
+and {lean}`ξ₀` need only be contact along {lean}`K`. At every point $`x` of {lean}`K` the
+differential of $`\varphi` induces the identity on the contact line $`T_x M / \xi_0 x`. -/
 theorem IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq
     (hξ₀ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₀)
     (hξ₁ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ₁) {K : Set M}

@@ -9,28 +9,31 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Order.Interval.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality instances for standard simplices
 
 Standard simplices on a vertex type with at least two elements contain an embedded copy of the
-closed unit interval `[0, 1]`, so they are infinite over densely ordered strict ordered rings and
-uncountable over `ℝ`.
+closed unit interval $`[0, 1]`, so they are infinite over densely ordered strict ordered rings and
+uncountable over $`\mathbb{R}`.
 
 ## Main results
 
-* `Convexity.StdSimplex.instInfinite`: `Infinite (StdSimplex R X)` over a densely ordered strict
-  ordered ring when `X` is nontrivial.
-* `Convexity.StdSimplex.instUncountableReal`: `Uncountable (StdSimplex ℝ X)` when `X` is
-  nontrivial.
+* {forward}`Convexity.StdSimplex.instInfinite`: $`\operatorname{StdSimplex}(R, X)` is infinite over
+  a densely ordered strict ordered ring when $`X` is nontrivial.
+* {forward}`Convexity.StdSimplex.instUncountableReal`:
+  {forward_lean (ns := Convexity.StdSimplex)}`Uncountable (StdSimplex ℝ X)` when $`X` is nontrivial.
 -/
 
 public section
 
 namespace Convexity.StdSimplex
 
-/-- Embed the closed unit interval `[0, 1]` injectively as the edge between two distinct vertices
-of `StdSimplex R X`. -/
+/-- Embed the closed unit interval $`[0, 1]` injectively as the edge between two distinct vertices
+of {lean}`StdSimplex R X`. -/
 private theorem exists_injective_icc_to_stdSimplex {R X : Type*} [Ring R] [PartialOrder R]
     [IsStrictOrderedRing R] [Nontrivial X] :
     ∃ g : Set.Icc (0 : R) 1 → StdSimplex R X, Function.Injective g := by
@@ -40,15 +43,15 @@ private theorem exists_injective_icc_to_stdSimplex {R X : Type*} [Ring R] [Parti
     fin_cases i <;> fin_cases j <;> simp_all
   exact ⟨fun t ↦ (equivIcc.symm t).map ![x, y], (map_injective hinj).comp equivIcc.symm.injective⟩
 
-/-- Over a densely ordered strict ordered ring (such as `ℚ` or `ℝ`), any standard simplex on a
-type with at least two vertices is infinite. -/
+/-- Over a densely ordered strict ordered ring (such as $`\mathbb{Q}` or $`\mathbb{R}`), any
+standard simplex on a type with at least two vertices is infinite. -/
 instance instInfinite {R X : Type*} [Ring R] [PartialOrder R] [IsStrictOrderedRing R]
     [DenselyOrdered R] [Nontrivial X] : Infinite (StdSimplex R X) := by
   obtain ⟨g, hg⟩ := exists_injective_icc_to_stdSimplex (R := R) (X := X)
   have : Infinite (Set.Icc (0 : R) 1) := Set.Icc.infinite zero_lt_one
   exact Infinite.of_injective g hg
 
-/-- Over `ℝ`, any standard simplex on a type with at least two vertices is uncountable. -/
+/-- Over $`\mathbb{R}`, any standard simplex on a type with at least two vertices is uncountable. -/
 instance instUncountableReal {X : Type*} [Nontrivial X] : Uncountable (StdSimplex ℝ X) := by
   obtain ⟨g, hg⟩ := exists_injective_icc_to_stdSimplex (R := ℝ) (X := X)
   refine ⟨fun hcount ↦ ?_⟩

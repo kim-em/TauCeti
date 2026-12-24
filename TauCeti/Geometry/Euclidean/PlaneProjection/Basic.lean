@@ -10,35 +10,43 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections of the plane onto lines through the origin
 
-For an angle `θ`, `TauCeti.planeLineProj θ` is the orthogonal projection of the Euclidean plane
-`EuclideanSpace ℝ (Fin 2)` onto the line through the origin in the direction `(cos θ, sin θ)`,
-with the line identified with `ℝ`: it is the inner product with `(cos θ, sin θ)`, so
-`planeLineProj θ x = cos θ * x 0 + sin θ * x 1`. These are the projections of the projection
-theorems of Marstrand, Kaufman and Mattila, which describe the dimension and the length of
-`planeLineProj θ '' A` for almost every `θ`.
+For an angle $`\theta`, {forward_lean}`TauCeti.planeLineProj θ` is the orthogonal projection of the
+Euclidean plane {lean}`EuclideanSpace ℝ (Fin 2)` onto the line through the origin in the direction
+$`(\cos \theta, \sin \theta)`, with the line identified with $`\mathbb{R}`: it is the inner product
+with $`(\cos \theta, \sin \theta)`, so
+{forward_lean (ns := TauCeti)}`planeLineProj θ x = Real.cos θ * x 0 + Real.sin θ * x 1`. These are
+the projections of the projection theorems of Marstrand, Kaufman and Mattila, which describe the
+dimension and the length of {forward_lean (ns := TauCeti)}`planeLineProj θ '' A` for almost every
+$`\theta`.
 
 ## Main results
 
-* `TauCeti.planeLineProj_apply`: the coordinate formula.
-* `TauCeti.norm_planeLineProj`, `TauCeti.lipschitzWith_planeLineProj`: each projection is a
-  linear map of norm `1`, hence `1`-Lipschitz.
-* `TauCeti.dimH_image_planeLineProj_le`: `dimH (planeLineProj θ '' A) ≤ min (dimH A) 1`.
-* `TauCeti.planeLineProj_polar`, `TauCeti.exists_planeLineProj_eq_norm_mul_cos`: in polar
-  coordinates, the projection of `r (cos φ, sin φ)` in direction `θ` is `r cos (θ - φ)`.
-* `TauCeti.planeLineProj_add_pi`: `planeLineProj (θ + π) = -planeLineProj θ`, so the images in
-  the directions `θ` and `θ + π` are reflections of each other and have the same Hausdorff
-  dimension and length (`TauCeti.dimH_image_planeLineProj_add_pi`,
-  `TauCeti.volume_image_planeLineProj_add_pi`).
+* {forward}`TauCeti.planeLineProj_apply`: the coordinate formula.
+* {forward}`TauCeti.norm_planeLineProj`, {forward}`TauCeti.lipschitzWith_planeLineProj`: each
+  projection is a linear map of norm $`1`, hence $`1`-Lipschitz.
+* {forward}`TauCeti.dimH_image_planeLineProj_le`:
+  {forward_lean (ns := TauCeti)}`dimH (planeLineProj θ '' A) ≤ min (dimH A) 1`.
+* {forward}`TauCeti.planeLineProj_polar`, {forward}`TauCeti.exists_planeLineProj_eq_norm_mul_cos`:
+  in polar coordinates, the projection of $`r(\cos \varphi, \sin \varphi)` in direction $`\theta` is
+  $`r \cos (\theta - \varphi)`.
+* {forward}`TauCeti.planeLineProj_add_pi`:
+  {forward_lean (ns := TauCeti)}`planeLineProj (θ + π) = -planeLineProj θ`, so the images in the
+  directions $`\theta` and $`\theta + \pi` are reflections of each other and have the same Hausdorff
+  dimension and length ({forward}`TauCeti.dimH_image_planeLineProj_add_pi`,
+  {forward}`TauCeti.volume_image_planeLineProj_add_pi`).
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   Section 3.5.
-* M. Hochman, *Lectures on fractal geometry and dynamics*, notes of 27 June 2012, Section 7.1.
+* M. Hochman, _Lectures on fractal geometry and dynamics_, notes of 27 June 2012, Section 7.1.
 -/
 
 public section
@@ -49,8 +57,8 @@ open scoped ENNReal NNReal Pointwise Real
 namespace TauCeti
 
 /-- The orthogonal projection of the Euclidean plane onto the line through the origin in the
-direction `(cos θ, sin θ)`, the line being identified with `ℝ`: the inner product with
-`(cos θ, sin θ)`. -/
+direction $`(\cos \theta, \sin \theta)`, the line being identified with $`\mathbb{R}`: the inner
+product with $`(\cos \theta, \sin \theta)`. -/
 noncomputable def planeLineProj (θ : ℝ) : StrongDual ℝ (EuclideanSpace ℝ (Fin 2)) :=
   innerSL ℝ !₂[Real.cos θ, Real.sin θ]
 
@@ -83,22 +91,22 @@ theorem lipschitzWith_planeLineProj (θ : ℝ) : LipschitzWith 1 (planeLineProj 
   simpa [h] using (planeLineProj θ).lipschitzWith
 
 /-- Projecting onto a line does not increase the Hausdorff dimension, which is moreover at most
-`1`, the dimension of the line. -/
+$`1`, the dimension of the line. -/
 theorem dimH_image_planeLineProj_le (θ : ℝ) (A : Set (EuclideanSpace ℝ (Fin 2))) :
     dimH (planeLineProj θ '' A) ≤ min (dimH A) 1 :=
   le_min ((lipschitzWith_planeLineProj θ).dimH_image_le A)
     ((dimH_mono (subset_univ _)).trans Real.dimH_univ.le)
 
-/-- In polar coordinates, the projection of `r (cos φ, sin φ)` in the direction `θ` is
-`r cos (θ - φ)`. -/
+/-- In polar coordinates, the projection of $`r(\cos \varphi, \sin \varphi)` in the direction
+{lean}`θ` is $`r \cos (\theta - \varphi)`. -/
 theorem planeLineProj_polar (θ r φ : ℝ) :
     planeLineProj θ !₂[r * Real.cos φ, r * Real.sin φ] = r * Real.cos (θ - φ) := by
   rw [planeLineProj_apply, Real.cos_sub]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   ring
 
-/-- Every point of the plane is `‖x‖ (cos φ, sin φ)` for some angle `φ`, so its projection in the
-direction `θ` is `‖x‖ cos (θ - φ)`. -/
+/-- Every point of the plane is $`\|x\| (\cos \varphi, \sin \varphi)` for some angle $`\varphi`, so
+its projection in the direction $`\theta` is $`\|x\| \cos (\theta - \varphi)`. -/
 theorem exists_planeLineProj_eq_norm_mul_cos (x : EuclideanSpace ℝ (Fin 2)) :
     ∃ φ : ℝ, ∀ θ, planeLineProj θ x = ‖x‖ * Real.cos (θ - φ) := by
   let z : ℂ := ⟨x 0, x 1⟩
@@ -115,7 +123,8 @@ theorem planeLineProj_add_pi (θ : ℝ) : planeLineProj (θ + π) = -planeLinePr
   simp only [planeLineProj_apply, Real.cos_add_pi, Real.sin_add_pi, neg_apply]
   ring
 
-/-- The image in the direction `θ + π` is the reflection of the image in the direction `θ`. -/
+/-- The image in the direction $`\theta + \pi` is the reflection of the image in the direction
+{lean}`θ`. -/
 theorem image_planeLineProj_add_pi (θ : ℝ) (A : Set (EuclideanSpace ℝ (Fin 2))) :
     planeLineProj (θ + π) '' A = -(planeLineProj θ '' A) := by
   rw [planeLineProj_add_pi, ← image_neg_eq_neg, image_image]

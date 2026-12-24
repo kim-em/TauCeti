@@ -19,59 +19,64 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gray's isotopy corrected to the identity on the contact hyperplanes
 
-Let `α_t = ι_t^* α` be a smooth family of contact forms on a Hausdorff, second countable,
-finite-dimensional manifold `M` without boundary, represented by a one-form `α` on `ℝ × M`, and let
-`i : Q → M` be a smooth embedding with closed image which is isotropic, `i^* α_0 = 0`. Suppose
-that along `i(Q)` the first-order contact data of the family do not move: the values
-`(α_t)_{i q}` and the restrictions of `(dα_t)_{i q}` to the contact hyperplanes do not depend on
-`t`. Gray's isotopy `φ_{s,t}` then fixes `i(Q)` pointwise, pulls `α_t` back to a positive multiple
-of `α_s`, and to `α_s` itself along `i(Q)`
-(`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_grayVectorField_apply_of_forall_apply_eq`).
-Its differentials `G_u = dφ_{s,u}(i q)` preserve `α_s` and `dα_s` on the contact hyperplane
-(`TauCeti.Geometry.Contact.Gray.Stationary`), but they need not be the identity there, so
-Gray's isotopy can act nontrivially on the conformal symplectic normal spaces of `i(Q)`.
+Let $`\alpha_t = \iota_t^* \alpha` be a smooth family of contact forms on a Hausdorff, second
+countable, finite-dimensional manifold $`M` without boundary, represented by a one-form $`\alpha` on
+$`\mathbb{R} \times M`, and let $`i : Q \to M` be a smooth embedding with closed image which is
+isotropic, $`i^* \alpha_0 = 0`. Suppose that along $`i(Q)` the first-order contact data of the
+family do not move: the values $`(\alpha_t)_{i q}` and the restrictions of $`(d\alpha_t)_{i q}` to
+the contact hyperplanes do not depend on $`t`. Gray's isotopy $`\varphi_{s,t}` then fixes $`i(Q)`
+pointwise, pulls $`\alpha_t` back to a positive multiple of $`\alpha_s`, and to $`\alpha_s` itself
+along $`i(Q)`
+({name}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_grayVectorField_apply_of_forall_apply_eq`).
+Its differentials $`G_u = d\varphi_{s,u}(i q)` preserve $`\alpha_s` and $`d\alpha_s` on the contact
+hyperplane ({module}`TauCeti.Geometry.Contact.Gray.Stationary`), but they need not be the identity
+there, so Gray's isotopy can act nontrivially on the conformal symplectic normal spaces of $`i(Q)`.
 
-This file corrects it. There is a partial diffeomorphism `φ` fixing `i(Q)` pointwise, pulling
-`α_t` back to a positive multiple of `α_s` and to `α_s` itself along `i(Q)`, whose differential at
-every point of `i(Q)` is the identity on the contact hyperplane
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_self`). So it
-induces the identity on the contact lines and on the conformal symplectic normal spaces. This is
-the correcting step of the isotropic neighbourhood theorem of contact geometry: there the first
+This file corrects it. There is a partial diffeomorphism $`\varphi` fixing $`i(Q)` pointwise,
+pulling $`\alpha_t` back to a positive multiple of $`\alpha_s` and to $`\alpha_s` itself along
+$`i(Q)`, whose differential at every point of $`i(Q)` is the identity on the contact hyperplane
+({forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_self`).
+So it induces the identity on the contact lines and on the conformal symplectic normal spaces. This
+is the correcting step of the isotropic neighbourhood theorem of contact geometry: there the first
 germ, built by Gray's isotopy of an interpolation, induces a conformal symplectic normal map that is
 only homotopic to the prescribed one, through the path of normal maps of the isotopy, and an
 additional contact flow undoes that path.
 
-**The correction.** Let `R` be the Reeb vector of `α_s` at `i q` and `π v = v - α_s(v) R` the
-projection along it. The corrected normal maps `B_u = G_u π + (1 - π)` agree with `G_u` on the
-contact hyperplane, fix `R`, preserve `α_s` and are invertible, with `B_s = 1`. Their inverses solve
-the linear equation `A' = L A`, `A(s) = 1`, for the generator `L_u = -B_u⁻¹ B_u'`. Differentiating
-the invariance of `α_s` and of `dα_s` shows that `L_u` takes values in the contact hyperplane, is
-symmetric for `dα_s` (`dα_s(L v, w) = dα_s(L w, v)`), and kills the tangent vectors of `i(Q)`,
-since `i(Q)` is isotropic and fixed by the isotopy. In tangent coordinates `L` is a smooth function
-of `(u, q)`: the normal maps are differentials of the jointly smooth isotopy
-(`ContMDiffAt.mfderiv`), their time derivatives are smooth by the regularity of parameter
-derivatives (`TauCeti.Manifold.contMDiffAt_deriv_fst_of_contMDiffAt`), the Reeb projection is
-smooth along `i`, and inversion is smooth. So `L` is realized along `i(Q)` by a contactomorphism
-germ `θ` of `α_s` fixing `i(Q)`
-(`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`), with
-differential `B_t⁻¹` along `i(Q)`, and `φ = φ_{s,t} ∘ θ` has differential `G_t B_t⁻¹`, the
-identity on the contact hyperplane.
+*The correction.* Let $`R` be the Reeb vector of $`\alpha_s` at $`i q` and
+$`\pi v = v - \alpha_s(v) R` the projection along it. The corrected normal maps
+$`B_u = G_u \pi + (1 - \pi)` agree with $`G_u` on the contact hyperplane, fix $`R`, preserve
+$`\alpha_s` and are invertible, with $`B_s = 1`. Their inverses solve the linear equation
+$`A' = L A`, $`A(s) = 1`, for the generator $`L_u = -B_u^{-1} B_u'`. Differentiating the invariance
+of $`\alpha_s` and of $`d\alpha_s` shows that $`L_u` takes values in the contact hyperplane, is
+symmetric for $`d\alpha_s` ($`d\alpha_s(L v, w) = d\alpha_s(L w, v)`), and kills the tangent vectors
+of $`i(Q)`, since $`i(Q)` is isotropic and fixed by the isotopy. In tangent coordinates $`L` is a
+smooth function of $`(u, q)`: the normal maps are differentials of the jointly smooth isotopy
+({name}`ContMDiffAt.mfderiv`), their time derivatives are smooth by the regularity of parameter
+derivatives ({name}`TauCeti.Manifold.contMDiffAt_deriv_fst_of_contMDiffAt`), the Reeb projection is
+smooth along $`i`, and inversion is smooth. So $`L` is realized along $`i(Q)` by a contactomorphism
+germ $`\theta` of $`\alpha_s` fixing $`i(Q)`
+({name}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`),
+with differential $`B_t^{-1}` along $`i(Q)`, and $`\varphi = \varphi_{s,t} \circ \theta` has
+differential $`G_t B_t^{-1}`, the identity on the contact hyperplane.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_self`: Gray's
-  isotopy along an isotropic submanifold of stationary first-order data, corrected to have the
-  identity as differential on the contact hyperplanes along the submanifold.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_self`:
+  Gray's isotopy along an isotropic submanifold of stationary first-order data, corrected to have
+  the identity as differential on the contact hyperplanes along the submanifold.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, Theorem 2.5.8, and its proof).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -118,35 +123,36 @@ private theorem mul_neg_ringInverse_mul_mul {R : Type*} [Ring R] {C D G G' P : R
 
 /-! ### The data along the submanifold, in the model space -/
 
-/-- The value of `α_s` at `i q`, as a covector on the model space. -/
+/-- The value of $`\alpha_s` at {lean}`i q`, as a covector on the model space. -/
 private def formAt (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s : ℝ) (q : Q) : E →L[ℝ] ℝ :=
   degreeOneEquiv (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α) (i q)
 
-/-- The exterior derivative of `α_s` at `i q`, as a bilinear form on the model space. -/
+/-- The exterior derivative of $`\alpha_s` at {lean}`i q`, as a bilinear form on the model space. -/
 private def leviAt (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s : ℝ) (q : Q) : E →L[ℝ] E →L[ℝ] ℝ :=
   SmoothTwoForm.flat
     (mextDerivₗ I 1 (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α)) (i q)
 
-/-- The Reeb vector of `α_s` at `i q`. -/
+/-- The Reeb vector of $`\alpha_s` at {lean}`i q`. -/
 private def reebAt (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s : ℝ) (q : Q) : E :=
   (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α).reebVectorField (i q)
 
-/-- The projection `v ↦ v - α_s(v) R` along the Reeb vector `R` of `α_s` at `i q`. -/
+/-- The projection $`v \mapsto v - \alpha_s(v) R` along the Reeb vector $`R` of $`\alpha_s` at
+{lean}`i q`. -/
 private def reebProjAlong (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s : ℝ) (q : Q) : E →L[ℝ] E :=
   1 - (formAt α i s q).smulRight (reebAt α i s q)
 
-/-- The differential at `i q` of Gray's isotopy from time `s` to time `u`: Gray's isotopy fixes
-`i q`, so this is an endomorphism of `T_{i q} M`, read on the model space. -/
+/-- The differential at {lean}`i q` of Gray's isotopy from time {lean}`s` to time {lean}`u`: Gray's
+isotopy fixes {lean}`i q`, so this is an endomorphism of $`T_{i q} M`, read on the model space. -/
 private def grayNormalMap (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s u : ℝ) (q : Q) : E →L[ℝ] E :=
   mfderiv I I (timeDependentFlowOf α.grayVectorField s u) (i q)
 
-/-- The normal map `G` of Gray's isotopy corrected to fix the Reeb vector `R` of `α_s`:
-`v ↦ G (v - α_s(v) R) + α_s(v) R`. On the contact hyperplane it is `G`. -/
+/-- The normal map $`G` of Gray's isotopy corrected to fix the Reeb vector $`R` of $`\alpha_s`:
+$`v \mapsto G (v - \alpha_s(v) R) + \alpha_s(v) R`. On the contact hyperplane it is $`G`. -/
 private def correctedNormalMap (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s u : ℝ) (q : Q) : E →L[ℝ] E :=
   grayNormalMap α i s u q * reebProjAlong α i s q + (1 - reebProjAlong α i s q)
@@ -156,8 +162,8 @@ private def grayNormalMapDeriv (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × 
     (i : SmoothEmbedding J I ∞ Q M) (s u : ℝ) (q : Q) : E →L[ℝ] E :=
   deriv (fun u ↦ grayNormalMap α i s u q) u
 
-/-- The generator `L = -B⁻¹ B'` of the inverse path of the corrected normal maps `B`: the
-solution of `A' = L A`, `A(s) = 1`, is `A(u) = B(u)⁻¹`. -/
+/-- The generator $`L = -B^{-1} B'` of the inverse path of the corrected normal maps $`B`: the
+solution of $`A' = L A`, $`A(s) = 1`, is $`A(u) = B(u)^{-1}`. -/
 private def correctionGenerator (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (i : SmoothEmbedding J I ∞ Q M) (s u : ℝ) (q : Q) : E →L[ℝ] E :=
   -Ring.inverse (correctedNormalMap α i s u q) *
@@ -243,7 +249,7 @@ private theorem reebProjAlong_reebAt (s : ℝ) (q : Q) :
   rw [reebProjAlong_apply, formAt_reebAt hc, one_smul, sub_self]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The exterior derivative of `α_s` does not see the Reeb component. -/
+/-- The exterior derivative of $`\alpha_s` does not see the Reeb component. -/
 private theorem leviAt_reebProjAlong_right (s : ℝ) (q : Q) (a w : E) :
     leviAt α i s q a (reebProjAlong α i s q w) = leviAt α i s q a w := by
   rw [reebProjAlong_apply, map_sub, map_smul, leviAt_reebAt_right hc, smul_zero, sub_zero]
@@ -276,7 +282,8 @@ private theorem mem_grayPartialDiffeomorph_source_apply (q : Q) (s u : ℝ) :
   mem_grayPartialDiffeomorph_source hc (kerDistribution_eq_of_forall_apply_eq (hx q)) s u
 
 
-/-- The normal maps preserve the values of all the forms `α_r`, equal along the submanifold. -/
+/-- The normal maps preserve the values of all the forms $`\alpha_r`, equal along the submanifold.
+-/
 private theorem formAt_grayNormalMap (q : Q) (s u r : ℝ) (w : E) :
     formAt α i r q (grayNormalMap α i s u q w) = formAt α i r q w := by
   have h := apply_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq hc (hx q) s u w
@@ -318,7 +325,7 @@ private theorem hasDerivAt_grayNormalMap (q : Q) (s u : ℝ) :
     ((contMDiff_grayVectorField hc).of_le (by simp)) (grayVectorField_apply_eq_zero hc hx q) s
     u).differentiableAt.hasDerivAt
 
-/-- A time derivative of a quantity `u ↦ f (G_u w)` which does not depend on time vanishes. -/
+/-- A time derivative of a quantity $`u \mapsto f(G_u w)` which does not depend on time vanishes. -/
 private theorem apply_grayNormalMapDeriv_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (q : Q) (s u : ℝ) (f : E →L[ℝ] F) (w : E)
     (hf : ∀ u, f (grayNormalMap α i s u q w) = f w) : f (grayNormalMapDeriv α i s u q w) = 0 := by
@@ -356,7 +363,7 @@ private theorem correctedNormalMap_of_formAt_eq_zero {s u : ℝ} {q : Q} {v : E}
 
 include hc hx
 
-/-- The corrected normal map preserves the value of `α_s`. -/
+/-- The corrected normal map preserves the value of $`\alpha_s`. -/
 private theorem formAt_correctedNormalMap (s u : ℝ) (q : Q) (v : E) :
     formAt α i s q (correctedNormalMap α i s u q v) = formAt α i s q v := by
   rw [correctedNormalMap_apply, map_add, map_sub, formAt_grayNormalMap hc hx,
@@ -379,7 +386,7 @@ private theorem correctedNormalMap_ringInverse_apply (s u : ℝ) (q : Q) (v : E)
   congrArg (fun X : E →L[ℝ] E ↦ X v)
     (Ring.mul_inverse_cancel _ (isUnit_correctedNormalMap hc hx s u q))
 
-/-- The inverse of the corrected normal map preserves the value of `α_s`. -/
+/-- The inverse of the corrected normal map preserves the value of $`\alpha_s`. -/
 private theorem formAt_ringInverse_correctedNormalMap (s u : ℝ) (q : Q) (v : E) :
     formAt α i s q (Ring.inverse (correctedNormalMap α i s u q) v) = formAt α i s q v := by
   have h := formAt_correctedNormalMap hc hx s u q (Ring.inverse (correctedNormalMap α i s u q) v)
@@ -410,7 +417,7 @@ private theorem correctionGenerator_mfderiv {s u : ℝ} {q : Q} {v : TangentSpac
     correctionGenerator α i s u q (mfderiv J I i q v) = 0 :=
   correctionGenerator_eq_zero hv (grayNormalMapDeriv_mfderiv hc hx q s u v)
 
-/-- The inverses of the corrected normal maps solve `A' = L A`. -/
+/-- The inverses of the corrected normal maps solve $`A' = L A`. -/
 private theorem hasDerivAt_ringInverse_correctedNormalMap (s u : ℝ) (q : Q) :
     HasDerivAt (fun u ↦ Ring.inverse (correctedNormalMap α i s u q))
       (correctionGenerator α i s u q * Ring.inverse (correctedNormalMap α i s u q)) u := by
@@ -432,7 +439,7 @@ variable (hd : ∀ q u, ∀ v ∈ RoughForm.ker
 
 include hd
 
-/-- The normal maps preserve `dα_s` on the contact hyperplane. -/
+/-- The normal maps preserve $`d\alpha_s` on the contact hyperplane. -/
 private theorem leviAt_grayNormalMap (q : Q) (s u : ℝ) {a b : E} (ha : formAt α i s q a = 0)
     (hb : formAt α i s q b = 0) :
     leviAt α i s q (grayNormalMap α i s u q a) (grayNormalMap α i s u q b) =
@@ -459,7 +466,7 @@ private theorem leviAt_grayNormalMap (q : Q) (s u : ℝ) {a b : E} (ha : formAt 
           ![a, b] := (hd q s _ (h0 ha) _ (h0 hb)).symm
     _ = leviAt α i s q a b := (leviAt_apply s q a b).symm
 
-/-- Differentiating the invariance of `dα_s` on the contact hyperplane. -/
+/-- Differentiating the invariance of $`d\alpha_s` on the contact hyperplane. -/
 private theorem leviAt_grayNormalMapDeriv_add (q : Q) (s u : ℝ) {a b : E}
     (ha : formAt α i s q a = 0) (hb : formAt α i s q b = 0) :
     leviAt α i s q (grayNormalMapDeriv α i s u q a) (grayNormalMap α i s u q b) +
@@ -475,7 +482,7 @@ private theorem leviAt_grayNormalMapDeriv_add (q : Q) (s u : ℝ) {a b : E}
   rw [hconst] at h
   exact h.unique (hasDerivAt_const u (B a b))
 
-/-- The inverse of the corrected normal map is adjoint to it for `dα_s` on the contact
+/-- The inverse of the corrected normal map is adjoint to it for $`d\alpha_s` on the contact
 hyperplane. -/
 private theorem leviAt_ringInverse_correctedNormalMap (q : Q) (s u : ℝ) {c b : E}
     (hc' : formAt α i s q c = 0) (hb : formAt α i s q b = 0) :
@@ -489,7 +496,7 @@ private theorem leviAt_ringInverse_correctedNormalMap (q : Q) (s u : ℝ) {c b :
       (correctedNormalMap_ringInverse_apply hc hx s u q c)
   rw [← leviAt_grayNormalMap hc hx hd q s u hc'0 hb, hcc]
 
-/-- The generator is symmetric for `dα_s`: `dα_s(L v, w) = dα_s(L w, v)`. -/
+/-- The generator is symmetric for $`d\alpha_s`: $`d\alpha_s(L v, w) = d\alpha_s(L w, v)`. -/
 private theorem leviAt_correctionGenerator_comm (s u : ℝ) (q : Q) (v w : E) :
     leviAt α i s q (correctionGenerator α i s u q v) w =
       leviAt α i s q (correctionGenerator α i s u q w) v := by
@@ -516,13 +523,14 @@ end Corrected
 section Coordinates
 
 variable (i) in
-/-- An endomorphism field along `p ↦ i p.2`, read in the tangent coordinates at `p₀`. -/
+/-- An endomorphism field along {lean}`fun p : ℝ × Q ↦ i p.2`, read in the tangent coordinates at
+{lean}`p₀`. -/
 private def alongCoord (X : ℝ × Q → E →L[ℝ] E) (p₀ p : ℝ × Q) : E →L[ℝ] E :=
   inTangentCoordinates I I (fun p : ℝ × Q ↦ i p.2) (fun p ↦ i p.2) X p₀ p
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Reading an endomorphism along `p ↦ i p.2` in the tangent coordinates at `p₀` conjugates it by
-the changes of coordinates. -/
+/-- Reading an endomorphism along {lean}`fun p : ℝ × Q ↦ i p.2` in the tangent coordinates at
+{lean}`p₀` conjugates it by the changes of coordinates. -/
 private theorem alongCoord_eq_mul {p₀ p : ℝ × Q} (hp : i p.2 ∈ (chartAt H (i p₀.2)).source)
     (X : ℝ × Q → E →L[ℝ] E) :
     alongCoord i X p₀ p = tangentCoordChange I (i p.2) (i p₀.2) (i p.2) * X p *
@@ -530,7 +538,7 @@ private theorem alongCoord_eq_mul {p₀ p : ℝ × Q} (hp : i p.2 ∈ (chartAt H
   inTangentCoordinates_eq _ _ X hp hp
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M] in
-/-- Near `p₀`, the points `i p.2` lie in the chart at `i p₀.2`. -/
+/-- Near {lean}`p₀`, the points $`i(p_2)` lie in the chart at {lean}`i p₀.2`. -/
 private theorem eventually_mem_chartAt_source (p₀ : ℝ × Q) :
     ∀ᶠ p in 𝓝 p₀, i p.2 ∈ (chartAt H (i p₀.2)).source :=
   (i.contMDiff.continuous.comp continuous_snd).continuousAt.preimage_mem_nhds
@@ -660,8 +668,9 @@ private theorem grayNormalMap_ringInverse_correctedNormalMap {s u : ℝ} {q : Q}
     (correctedNormalMap_ringInverse_apply hc hx s u q v)
 
 omit [IsManifold J ∞ Q] in
-/-- Following a partial diffeomorphism which fixes `i(Q)` and pulls `α_s` back to a positive
-multiple of itself, equal to `α_s` along `i(Q)`, by Gray's isotopy from `s` to `t`. -/
+/-- Following a partial diffeomorphism which fixes $`i(Q)` and pulls $`\alpha_s` back to a positive
+multiple of itself, equal to $`\alpha_s` along $`i(Q)`, by Gray's isotopy from {lean}`s` to
+{lean}`t`. -/
 private theorem trans_grayPartialDiffeomorph (s t : ℝ) (θ : PartialDiffeomorph I I M M ∞)
     (hθs : range i ⊆ θ.source) (hθt : range i ⊆ θ.target) (hθfix : ∀ q, θ (i q) = i q)
     (hθ : ∀ x ∈ θ.source, ∃ c : ℝ, 0 < c ∧
@@ -718,17 +727,17 @@ private theorem trans_grayPartialDiffeomorph (s t : ℝ) (θ : PartialDiffeomorp
     rw [PartialDiffeomorph.coe_trans, h, one_mul, one_smul]
 
 variable (i) in
-/-- **Gray's isotopy corrected to the identity on the contact hyperplanes along an isotropic
-submanifold.** Let `α_t` be a smooth family of contact forms on a Hausdorff, second countable,
-finite-dimensional manifold `M` without boundary, and let `i : Q → M` be a smooth embedding with
-closed image, isotropic for `α_0`, along which the first-order contact data of the family do not
-move: the values `(α_t)_{i q}` and the restrictions of `(dα_t)_{i q}` to the contact hyperplane
-`ξ_{i q}` do not depend on `t`. Then for all times `s` and `t` there is a partial diffeomorphism
-`φ` of `M`, whose source and target contain `i(Q)`, which fixes `i(Q)` pointwise, pulls `α_t` back
-to a positive multiple of `α_s` on its source and to `α_s` itself along `i(Q)`, and whose
-differential at every point of `i(Q)` is the identity on the contact hyperplane. In particular `φ`
-induces the identity on the contact lines and on the conformal symplectic normal spaces of
-`i(Q)`. -/
+/-- *Gray's isotopy corrected to the identity on the contact hyperplanes along an isotropic
+submanifold.* Let $`\alpha_t` be a smooth family of contact forms on a Hausdorff, second countable,
+finite-dimensional manifold {lean}`M` without boundary, and let $`i : Q \to M` be a smooth embedding
+with closed image, isotropic for $`\alpha_0`, along which the first-order contact data of the family
+do not move: the values $`(\alpha_t)_{i q}` and the restrictions of $`(d\alpha_t)_{i q}` to the
+contact hyperplane $`\xi_{i q}` do not depend on {lean}`t`. Then for all times {lean}`s` and
+{lean}`t` there is a partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target contain
+$`i(Q)`, which fixes $`i(Q)` pointwise, pulls $`\alpha_t` back to a positive multiple of $`\alpha_s`
+on its source and to $`\alpha_s` itself along $`i(Q)`, and whose differential at every point of
+$`i(Q)` is the identity on the contact hyperplane. In particular $`\varphi` induces the identity on
+the contact lines and on the conformal symplectic normal spaces of $`i(Q)`. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_self
     [SecondCountableTopology M] [FiniteDimensional ℝ E'] [J.Boundaryless]
     (hi : _root_.IsClosed (range i))

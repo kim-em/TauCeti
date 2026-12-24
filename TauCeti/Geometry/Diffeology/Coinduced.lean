@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeology.Subduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinduced and quotient diffeologies
 
-This file constructs the diffeology coinduced by an arbitrary map `q : X → Q` from a
-diffeological space. A map from an open subset of a Cartesian space to `Q` is a plot precisely
-when, near each point, it either lifts through `q` to a plot of `X` or is constant. This is the
-finest diffeology making `q` smooth, and a function out of `Q` is diffeologically smooth exactly
-when its composite with `q` is smooth.
+This file constructs the diffeology coinduced by an arbitrary map $`q : X \to Q` from a
+diffeological space. A map from an open subset of a Cartesian space to $`Q` is a plot precisely
+when, near each point, it either lifts through $`q` to a plot of $`X` or is constant. This is the
+finest diffeology making $`q` smooth, and a function out of $`Q` is diffeologically smooth exactly
+when its composite with $`q` is smooth.
 
-When `q` is surjective, the constant case is subsumed by lifts, so the coinduced diffeology is the
-quotient diffeology: its plots are the maps that locally lift through `q`. The surjection `q` is
-then a subduction, and a diffeology on `Q` makes `q` a subduction exactly when it is the coinduced
+When $`q` is surjective, the constant case is subsumed by lifts, so the coinduced diffeology is the
+quotient diffeology: its plots are the maps that locally lift through $`q`. The surjection $`q` is
+then a subduction, and a diffeology on $`Q` makes $`q` a subduction exactly when it is the coinduced
 diffeology.
 
-The D-topology of the coinduced diffeology is the topology coinduced by `q` from the D-topology of
-`X`. Every subduction is a quotient map for the D-topologies. When the source carries its
-D-topology, the target carries its D-topology exactly when the subduction is a quotient map
-for the given topologies (`IsSubduction.isDTopologyCompatible_iff`).
+The D-topology of the coinduced diffeology is the topology coinduced by $`q` from the D-topology of
+$`X`. Every subduction is a quotient map for the D-topologies. When the source carries its
+D-topology, the target carries its D-topology exactly when the subduction is a quotient map for the
+given topologies
+({forward (full := TauCeti.Diffeology.IsSubduction.isDTopologyCompatible_iff)}`IsSubduction.isDTopologyCompatible_iff`).
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Articles 1.43--1.51, and Chapter 2 for the D-topology.
 -/
 
@@ -137,7 +141,7 @@ theorem LocallyLiftsOrConst.isPlotOn [DiffeologicalSpace Q] {n : ℕ} {q : X →
 
 /-- The diffeology coinduced by a map. Its plots are the maps that, near each point, lift through
 the map to plots of the source or are constant. This is the pushforward diffeology of
-Iglesias-Zemmour, *Diffeology*, Article 1.43. -/
+Iglesias-Zemmour, _Diffeology_, Article 1.43. -/
 @[instance_reducible]
 def coinducedDiffeology (q : X → Q) : DiffeologicalSpace Q :=
   DiffeologicalSpace.ofCorePlotsOn {

@@ -12,32 +12,38 @@ public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
 public import TauCeti.Geometry.Sphere.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar circles and arclength parametrizations
 
 This file provides two parametrizations of circles in Euclidean planes:
 
-* `TauCeti.circleSphereHomeomorph` identifies `AddCircle (2 * π)` with the unit sphere in the
-  Euclidean plane through cosine and sine. It is complex exponentiation followed by the inverse
-  of `TauCeti.EuclideanSpace.sphereHomeomorphCircle`, using real orthonormal coordinates.
-  The inner product of two such vectors is the cosine of their angle difference, allowing
-  circular kernels to be read as kernels on the planar sphere. The point with complex polar
-  coordinates `(r, θ)` is `r` times the unit vector at the angle `θ`
-  (`TauCeti.orthonormalBasisOneI_repr_polarCoord_symm`).
-* `Orientation.circleCurve` parametrizes the circle of center `c`, starting radial vector `e`, and
-  radius `R` in any oriented two-dimensional real inner product space `E` by
-  `s ↦ c + R • (cos (s / R) • e + sin (s / R) • J e) = c + R • o.rotation (s / R) e` using
-  Mathlib's `Orientation.rotation` and `Orientation.rightAngleRotation`. It records periodicity,
-  sphere membership, derivatives, chord-vector formulas (`Orientation.circleCurve_add_two_mul_sub`),
-  the tangent-chord area-form identity (`Orientation.areaForm_deriv_circleCurve_sub`), injectivity
-  on `[0, 2 π R)`, and the characterization of double normals as diameters
-  (`Orientation.inner_circleCurve_sub_deriv_eq_zero_iff`). In the complex plane with its standard
-  orientation and starting vector `1`, it is Mathlib's `circleMap` reparametrized by arclength,
-  `s ↦ circleMap c R (s / R)` (`Complex.orientation_circleCurve_one`).
+* {forward}`TauCeti.circleSphereHomeomorph` identifies $`\operatorname{AddCircle}(2 \pi)` with the
+  unit sphere in the Euclidean plane through cosine and sine. It is complex exponentiation followed
+  by the inverse of {name}`TauCeti.EuclideanSpace.sphereHomeomorphCircle`, using real orthonormal
+  coordinates. The inner product of two such vectors is the cosine of their angle difference,
+  allowing circular kernels to be read as kernels on the planar sphere. The point with complex polar
+  coordinates $`(r, \theta)` is $`r` times the unit vector at the angle $`\theta`
+  ({forward}`TauCeti.orthonormalBasisOneI_repr_polarCoord_symm`).
+* {forward}`Orientation.circleCurve` parametrizes the circle of center $`c`, starting radial vector
+  $`e`, and radius $`R` in any oriented two-dimensional real inner product space $`E` by
+  $`s \mapsto c + R \cdot (\cos(s / R) \cdot e + \sin(s / R) \cdot J e) = c + R \cdot \operatorname{rotation}_o(s / R)(e)`
+  using Mathlib's {name}`Orientation.rotation` and {name}`Orientation.rightAngleRotation`. It
+  records periodicity, sphere membership, derivatives, chord-vector formulas
+  ({forward}`Orientation.circleCurve_add_two_mul_sub`), the tangent-chord area-form identity
+  ({forward}`Orientation.areaForm_deriv_circleCurve_sub`), injectivity on $`[0, 2 \pi R)`, and the
+  characterization of double normals as diameters
+  ({forward}`Orientation.inner_circleCurve_sub_deriv_eq_zero_iff`). In the complex plane with its
+  standard orientation and starting vector $`1`, it is Mathlib's {name}`circleMap` reparametrized by
+  arclength, {forward_lean}`fun s ↦ circleMap c R (s / R)`
+  ({forward}`Complex.orientation_circleCurve_one`).
 
-It also records the derivative of a rotating curve `s ↦ o.rotation (θ s) (c s)`
-(`Orientation.hasDerivAt_rotation`).
+It also records the derivative of a rotating curve $`s \mapsto` the rotation
+{name}`Orientation.rotation` for $`o` of $`c(s)` by the angle $`\theta(s)`
+({forward}`Orientation.hasDerivAt_rotation`).
 -/
 
 public section
@@ -73,8 +79,8 @@ theorem circleSphereHomeomorph_coe (t : ℝ) :
   rw [coe_circleSphereHomeomorph, WithLp.ext_iff, Complex.orthonormalBasisOneI_repr_apply, ht]
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
 
-/-- In real orthonormal coordinates, the complex number with polar coordinates `p = (r, θ)` is `r`
-times the unit vector at the angle `θ`. -/
+/-- In real orthonormal coordinates, the complex number with polar coordinates $`p = (r, \theta)` is
+$`r` times the unit vector at the angle $`\theta`. -/
 theorem orthonormalBasisOneI_repr_polarCoord_symm (p : ℝ × ℝ) :
     Complex.orthonormalBasisOneI.repr (Complex.polarCoord.symm p) =
       p.1 • (circleSphereHomeomorph p.2 : EuclideanSpace ℝ (Fin 2)) := by
@@ -107,7 +113,7 @@ theorem inner_circleSphereHomeomorph (a b : AddCircle (2 * π)) :
 
 end TauCeti
 
-/-! ### Arclength parametrization of circles in an oriented Euclidean plane -/
+/-! ## Arclength parametrization of circles in an oriented Euclidean plane -/
 
 namespace Orientation
 
@@ -118,9 +124,10 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2)]
 
-/-- The curve `s ↦ c + R • (cos (s / R) • e + sin (s / R) • J e)` in the plane `E` oriented by `o`.
-For a unit vector `e` and `R > 0`, this is the positively oriented arclength parametrization of the
-circle of center `c` and radius `R` starting at `c + R • e`. -/
+/-- The curve $`s \mapsto c + R \cdot (\cos (s / R) \cdot e + \sin (s / R) \cdot J e)` in the plane
+{lean}`E` oriented by {lean}`o`. For a unit vector {lean}`e` and $`R > 0`, this is the positively
+oriented arclength parametrization of the circle of center {lean}`c` and radius {lean}`R` starting
+at $`c + R \cdot e`. -/
 def circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) : E :=
   c + R • (Real.cos (s / R) • e + Real.sin (s / R) • o.rightAngleRotation e)
 
@@ -129,8 +136,8 @@ theorem circleCurve_def (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) :
       c + R • (Real.cos (s / R) • e + Real.sin (s / R) • o.rightAngleRotation e) :=
   (rfl)
 
-/-- `o.circleCurve` rotates the starting radial vector `e` by the angle `s / R` around `c` and
-scales by `R`. -/
+/-- {lean}`o.circleCurve` rotates the starting radial vector {lean}`e` by the angle $`s / R` around
+{lean}`c` and scales by {lean}`R`. -/
 theorem circleCurve_eq_add_smul_rotation (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) :
     o.circleCurve c e R s = c + R • o.rotation (s / R : ℝ) e := by
   rw [circleCurve_def, o.rotation_apply, Real.Angle.cos_coe, Real.Angle.sin_coe]
@@ -140,7 +147,8 @@ theorem circleCurve_zero (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) :
     o.circleCurve c e R 0 = c + R • e := by
   simp [circleCurve]
 
-/-- Quarter a turn `π R / 2` from `0` along `o.circleCurve c e R` lands at `c + R • J e`. -/
+/-- Quarter a turn $`\pi R / 2` from $`0` along {lean}`o.circleCurve c e R` lands at
+$`c + R \cdot J e`. -/
 theorem circleCurve_pi_mul_div_two (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) :
     o.circleCurve c e R (Real.pi * R / 2) = c + R • o.rightAngleRotation e := by
   rcases eq_or_ne R 0 with rfl | hR
@@ -148,7 +156,8 @@ theorem circleCurve_pi_mul_div_two (o : Orientation ℝ E (Fin 2)) (c e : E) (R 
   · have hdiv : (Real.pi * R / 2) / R = Real.pi / 2 := by field_simp
     simp [circleCurve_def, hdiv]
 
-/-- Half a turn `π R` along `o.circleCurve c e R` negates the radial vector from `c`. -/
+/-- Half a turn $`\pi R` along {lean}`o.circleCurve c e R` negates the radial vector from {lean}`c`.
+-/
 theorem circleCurve_add_pi_mul_sub_center (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) :
     o.circleCurve c e R (s + Real.pi * R) - c = -(o.circleCurve c e R s - c) := by
   rcases eq_or_ne R 0 with rfl | hR
@@ -157,26 +166,28 @@ theorem circleCurve_add_pi_mul_sub_center (o : Orientation ℝ E (Fin 2)) (c e :
     simp only [circleCurve_def, hdiv, Real.cos_add_pi, Real.sin_add_pi, add_sub_cancel_left,
       neg_smul, ← neg_add, smul_neg]
 
-/-- Half a turn `π R` from `0` along `o.circleCurve c e R` lands at `c - R • e`. -/
+/-- Half a turn $`\pi R` from $`0` along {lean}`o.circleCurve c e R` lands at $`c - R \cdot e`. -/
 theorem circleCurve_pi_mul (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) :
     o.circleCurve c e R (Real.pi * R) = c - R • e := by
   have h := o.circleCurve_add_pi_mul_sub_center c e R 0
   rw [zero_add, circleCurve_zero, add_sub_cancel_left, sub_eq_iff_eq_add', ← sub_eq_add_neg] at h
   exact h
 
-/-- For any vector `e` and radius `R`, `o.circleCurve c e R` lies on `Metric.sphere c ‖R • e‖`. -/
+/-- For any vector {lean}`e` and radius {lean}`R`, {lean}`o.circleCurve c e R` lies on
+{lean}`Metric.sphere c ‖R • e‖`. -/
 theorem circleCurve_mem_sphere_norm_smul (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) :
     o.circleCurve c e R s ∈ Metric.sphere c ‖R • e‖ := by
   rw [Metric.mem_sphere, dist_eq_norm, circleCurve_eq_add_smul_rotation, add_sub_cancel_left,
     norm_smul, LinearIsometryEquiv.norm_map, ← norm_smul]
 
-/-- For a unit vector `e` and `R ≥ 0`, `o.circleCurve c e R` lies on `Metric.sphere c R`. -/
+/-- For a unit vector {lean}`e` and $`R \ge 0`, {lean}`o.circleCurve c e R` lies on
+{lean}`Metric.sphere c R`. -/
 theorem circleCurve_mem_sphere (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 ≤ R) (s : ℝ) :
     o.circleCurve c e R s ∈ Metric.sphere c R := by
   simpa [norm_smul, he, Real.norm_of_nonneg hR] using o.circleCurve_mem_sphere_norm_smul c e R s
 
-/-- `o.circleCurve c e R` has period `2 π R`. -/
+/-- {lean}`o.circleCurve c e R` has period $`2 \pi R`. -/
 theorem periodic_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) :
     Periodic (o.circleCurve c e R) (2 * Real.pi * R) := fun s ↦ by
   rcases eq_or_ne R 0 with rfl | hR
@@ -184,9 +195,11 @@ theorem periodic_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ)
   · have hdiv : (s + 2 * Real.pi * R) / R = s / R + 2 * Real.pi := by field_simp
     simp only [circleCurve_def, hdiv, Real.cos_add_two_pi, Real.sin_add_two_pi]
 
-/-- **Derivative of a rotating curve.** If `θ` and `c` have derivatives `θ'` and `c'` at `t`, then
-`s ↦ o.rotation (θ s) (c s)` has derivative `θ' J (o.rotation (θ t) (c t)) + o.rotation (θ t) c'`
-at `t`, where `J` is the quarter turn `o.rightAngleRotation`. -/
+/-- *Derivative of a rotating curve.* If {lean}`θ` and {lean}`c` have derivatives {lean}`θ'` and
+{lean}`c'` at {lean}`t`, then $`s \mapsto` the rotation {name}`Orientation.rotation` for $`o` of
+$`c(s)` by the angle $`\theta(s)` has derivative
+$`\theta' J(\operatorname{rotation}_o(\theta(t))(c(t))) + \operatorname{rotation}_o(\theta(t))(c')`
+at {lean}`t`, where $`J` is the quarter turn {lean}`o.rightAngleRotation`. -/
 theorem hasDerivAt_rotation (o : Orientation ℝ E (Fin 2)) {θ : ℝ → ℝ} {c : ℝ → E} {θ' t : ℝ}
     {c' : E} (hθ : HasDerivAt θ θ' t) (hc : HasDerivAt c c' t) :
     HasDerivAt (fun s ↦ o.rotation (θ s) (c s))
@@ -200,7 +213,7 @@ theorem hasDerivAt_rotation (o : Orientation ℝ E (Fin 2)) {θ : ℝ → ℝ} {
       rightAngleRotation_rightAngleRotation]
     module
 
-/-- Derivative of `o.circleCurve c e R` when `R ≠ 0`. -/
+/-- Derivative of {lean}`o.circleCurve c e R` when $`R \ne 0`. -/
 theorem hasDerivAt_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ} (hR : R ≠ 0)
     (s : ℝ) :
     HasDerivAt (o.circleCurve c e R)
@@ -220,13 +233,13 @@ theorem deriv_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ} (h
       -Real.sin (s / R) • e + Real.cos (s / R) • o.rightAngleRotation e :=
   (o.hasDerivAt_circleCurve c e hR s).deriv
 
-/-- When `R ≠ 0`, the velocity vector of `o.circleCurve c e R` at `0` is `J e`. -/
+/-- When $`R \ne 0`, the velocity vector of {lean}`o.circleCurve c e R` at $`0` is $`J e`. -/
 theorem deriv_circleCurve_zero (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ} (hR : R ≠ 0) :
     deriv (o.circleCurve c e R) 0 = o.rightAngleRotation e := by
   simp [o.deriv_circleCurve c e hR 0]
 
-/-- When `R ≠ 0`, the tangent vector of `o.circleCurve` at `s` is the quarter turn of the rotated
-radial vector `o.rotation (s / R) e`. -/
+/-- When $`R \ne 0`, the tangent vector of {lean}`o.circleCurve` at {lean}`s` is the quarter turn of
+the rotated radial vector {lean}`o.rotation (s / R) e`. -/
 theorem deriv_circleCurve_eq_rightAngleRotation_rotation (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (hR : R ≠ 0) (s : ℝ) :
     deriv (o.circleCurve c e R) s = o.rightAngleRotation (o.rotation (s / R : ℝ) e) := by
@@ -234,8 +247,8 @@ theorem deriv_circleCurve_eq_rightAngleRotation_rotation (o : Orientation ℝ E 
     map_add, map_smul, map_smul, o.rightAngleRotation_rightAngleRotation, smul_neg, neg_smul]
   abel
 
-/-- The velocity vector of `o.circleCurve` is `R⁻¹` times the quarter turn of the radial vector
-`χ(s) - c`. -/
+/-- The velocity vector of {lean}`o.circleCurve` is $`R^{-1}` times the quarter turn of the radial
+vector $`\chi(s) - c`. -/
 theorem deriv_circleCurve_eq_smul_rightAngleRotation (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R s : ℝ) :
     deriv (o.circleCurve c e R) s = R⁻¹ • o.rightAngleRotation (o.circleCurve c e R s - c) := by
@@ -245,21 +258,22 @@ theorem deriv_circleCurve_eq_smul_rightAngleRotation (o : Orientation ℝ E (Fin
   · rw [o.deriv_circleCurve_eq_rightAngleRotation_rotation c e hR s,
       circleCurve_eq_add_smul_rotation, add_sub_cancel_left, map_smul, inv_smul_smul₀ hR]
 
-/-- The radial vector from `c` to `o.circleCurve c e R s` is orthogonal to the tangent there. -/
+/-- The radial vector from {lean}`c` to {lean}`o.circleCurve c e R s` is orthogonal to the tangent
+there. -/
 theorem inner_sub_center_deriv_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) (R s : ℝ) :
     ⟪o.circleCurve c e R s - c, deriv (o.circleCurve c e R) s⟫ = 0 := by
   rw [o.deriv_circleCurve_eq_smul_rightAngleRotation c e R s, real_inner_smul_right,
     o.inner_rightAngleRotation_right, o.areaForm_apply_self, neg_zero, mul_zero]
 
-/-- `o.circleCurve` has unit speed whenever `‖e‖ = 1` and `R ≠ 0`. -/
+/-- {lean}`o.circleCurve` has unit speed whenever $`\|e\| = 1` and $`R \ne 0`. -/
 theorem norm_deriv_circleCurve (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : R ≠ 0) (s : ℝ) :
     ‖deriv (o.circleCurve c e R) s‖ = 1 := by
   rw [o.deriv_circleCurve_eq_rightAngleRotation_rotation c e hR s,
     LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map, he]
 
-/-- Two arclength parameters give the same point of `o.circleCurve` (`e ≠ 0`, `R ≠ 0`) if and only
-if they differ by an integer multiple of `2 π R`. -/
+/-- Two arclength parameters give the same point of {lean}`o.circleCurve` ($`e \ne 0`, $`R \ne 0`)
+if and only if they differ by an integer multiple of $`2 \pi R`. -/
 theorem circleCurve_eq_iff (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} {R : ℝ} (he : e ≠ 0)
     (hR : R ≠ 0) (t s : ℝ) :
     o.circleCurve c e R t = o.circleCurve c e R s ↔ ∃ k : ℤ, t - s = k * (2 * Real.pi * R) := by
@@ -272,7 +286,7 @@ theorem circleCurve_eq_iff (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} {R : 
   rw [zsmul_eq_mul, ← sub_div, eq_div_iff hR]
   exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
-/-- For `e ≠ 0`, `o.circleCurve` is injective on `[0, 2 π R)`. -/
+/-- For $`e \ne 0`, {lean}`o.circleCurve` is injective on $`[0, 2 \pi R)`. -/
 theorem injOn_circleCurve_Ico (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} (he : e ≠ 0) (R : ℝ) :
     InjOn (o.circleCurve c e R) (Ico 0 (2 * Real.pi * R)) := by
   intro t ht s hs hts
@@ -289,8 +303,8 @@ theorem injOn_circleCurve_Ico (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} (h
   simp at hk
   linarith
 
-/-- On `o.circleCurve`, the area form of the tangent vector with the chord `χ(t) - χ(s)` equals
-`(2 R)⁻¹ ‖χ(t) - χ(s)‖²`. -/
+/-- On {lean}`o.circleCurve`, the area form of the tangent vector with the chord
+$`\chi(t) - \chi(s)` equals $`(2 R)^{-1} \|\chi(t) - \chi(s)\|^2`. -/
 theorem areaForm_deriv_circleCurve_sub (o : Orientation ℝ E (Fin 2)) (c e : E) (R s t : ℝ) :
     o.areaForm (deriv (o.circleCurve c e R) s)
         (o.circleCurve c e R t - o.circleCurve c e R s) =
@@ -312,8 +326,8 @@ theorem areaForm_deriv_circleCurve_sub (o : Orientation ℝ E (Fin 2)) (c e : E)
     field_simp
     ring
 
-/-- Advancing the parameter of `o.circleCurve c e R` by `2 R α` produces the chord
-`(2 R sin α) • J (o.rotation (s / R + α) e)`. -/
+/-- Advancing the parameter of {lean}`o.circleCurve c e R` by $`2 R \alpha` produces the chord
+$`(2 R \sin \alpha) \cdot J(\operatorname{rotation}_o(s / R + \alpha)(e))`. -/
 theorem circleCurve_add_two_mul_sub (o : Orientation ℝ E (Fin 2)) (c e : E) (R s α : ℝ) :
     o.circleCurve c e R (s + 2 * R * α) - o.circleCurve c e R s =
       (2 * R * Real.sin α) • o.rightAngleRotation (o.rotation (s / R + α : ℝ) e) := by
@@ -327,9 +341,10 @@ theorem circleCurve_add_two_mul_sub (o : Orientation ℝ E (Fin 2)) (c e : E) (R
       hadd, hsub]
     module
 
-/-- **Double normals of a circle are diameters.** For two distinct points `χ(b) ≠ χ(a)` of
-`o.circleCurve c e R`, the chord `χ(b) - χ(a)` is orthogonal to the tangent `χ'(a)` (and hence to
-both tangents) if and only if `χ(b)` and `χ(a)` are antipodal across `c`. -/
+/-- *Double normals of a circle are diameters.* For two distinct points $`\chi(b) \ne \chi(a)` of
+{lean}`o.circleCurve c e R`, the chord $`\chi(b) - \chi(a)` is orthogonal to the tangent $`\chi'(a)`
+(and hence to both tangents) if and only if $`\chi(b)` and $`\chi(a)` are antipodal across
+{lean}`c`. -/
 theorem inner_circleCurve_sub_deriv_eq_zero_iff (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R a b : ℝ} (hne : o.circleCurve c e R b ≠ o.circleCurve c e R a) :
     ⟪o.circleCurve c e R b - o.circleCurve c e R a, deriv (o.circleCurve c e R) a⟫ = 0 ↔
@@ -384,7 +399,8 @@ namespace Complex
 attribute [local instance] Complex.finrank_real_complex_fact
 
 /-- In the complex plane with its standard orientation, the arclength parametrization of the circle
-of center `c` and radius `R` starting at `c + R` is `circleMap c R (· / R)`. -/
+of center {lean}`c` and radius {lean}`R` starting at $`c + R` is
+$`\operatorname{circleMap}(c, R, \cdot / R)`. -/
 theorem orientation_circleCurve_one (c : ℂ) (R s : ℝ) :
     Complex.orientation.circleCurve c 1 R s = circleMap c R (s / R) := by
   simp only [Orientation.circleCurve_def, Complex.rightAngleRotation, circleMap, Complex.exp_mul_I,

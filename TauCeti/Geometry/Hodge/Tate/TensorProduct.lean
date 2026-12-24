@@ -8,38 +8,47 @@ module
 public import TauCeti.Geometry.Hodge.TensorProduct.Basic
 public import TauCeti.Geometry.Hodge.Tate.Basic
 public import TauCeti.Geometry.Hodge.Tate.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate twist as a tensor product
 
-The Tate twist `V(m)` of a pure Hodge structure `V` of weight `n` is classically defined as the
-tensor product `V ⊗ ℤ(m)` with the rank-one Tate structure. The construction
-`TauCeti.Hodge.HodgeStructureOn.tateTwist` instead keeps the underlying complex vector space `W`
-and shifts the filtration, `F^p(V(m)) = F^{p+m}(V)`. This file compares the two on the complex
-side: Mathlib's right unitor `TensorProduct.rid ℂ W : W ⊗[ℂ] ℂ ≃ₗ[ℂ] W` intertwines the
-conjugations, and the complex Hodge components and the Hodge filtration of `V(m)` are the pullbacks
-of those of `V ⊗ ℤ(m)` along its inverse.
+The Tate twist $`V(m)` of a pure Hodge structure $`V` of weight $`n` is classically defined as the
+tensor product $`V \otimes \mathbb{Z}(m)` with the rank-one Tate structure. The construction
+{name}`TauCeti.Hodge.HodgeStructureOn.tateTwist` instead keeps the underlying complex vector space
+$`W` and shifts the filtration, $`F^p(V(m)) = F^{p+m}(V)`. This file compares the two on the complex
+side: Mathlib's right unitor {name}`TensorProduct.rid`, the $`\mathbb{C}`-linear equivalence
+$`W \otimes_{\mathbb{C}} \mathbb{C} \simeq_{\mathbb{C}} W`, intertwines the conjugations, and the
+complex Hodge components and the Hodge filtration of $`V(m)` are the pullbacks of those of
+$`V \otimes \mathbb{Z}(m)` along its inverse.
 
-Consequently the weight and filtration shift of `tateTwist` are those of `V ⊗ ℤ(m)`, the Hodge
-numbers of `V ⊗ ℤ(m)` are those of `V` translated by `m`, and the Hodge components and filtration
-of `ℤ(k + m)` are those of `ℤ(k) ⊗ ℤ(m)` along the right unitor `ℂ ⊗[ℂ] ℂ ≃ₗ[ℂ] ℂ`.
+Consequently the weight and filtration shift of
+{name (full := TauCeti.Hodge.HodgeStructureOn.tateTwist)}`tateTwist` are those of
+$`V \otimes \mathbb{Z}(m)`, the Hodge numbers of $`V \otimes \mathbb{Z}(m)` are those of $`V`
+translated by $`m`, and the Hodge components and filtration of $`\mathbb{Z}(k + m)` are those of
+$`\mathbb{Z}(k) \otimes \mathbb{Z}(m)` along the right unitor a $`\mathbb{C}`-linear equivalence
+from $`\mathbb{C} \otimes_{\mathbb{C}} \mathbb{C}` to $`\mathbb{C}`.
 
-The convention follows Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1, and
-Peters–Steenbrink, *Mixed Hodge Structures*, §2.1. The comparison of components adapts the
-decomposition argument of `TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap`.
+The convention follows Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1, and
+Peters–Steenbrink, _Mixed Hodge Structures_, §2.1. The comparison of components adapts the
+decomposition argument of
+{name (scope := "TauCeti.Geometry.Hodge.InternalHom.Basic")}`TauCeti.Hodge.HodgeStructureOn.internalHom_piece_eq_comap`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.Conjugation.rid_symm_map_conj`: the right unitor intertwines a conjugation with
-  its tensor product with the conjugation of the Tate complexification.
-* `TauCeti.Hodge.HodgeStructureOn.tateTwist_piece_eq_comap` and
-  `TauCeti.Hodge.HodgeStructureOn.tateTwist_F_eq_comap`: the components and the filtration of
-  `V(m)` are the pullbacks of those of `V ⊗ ℤ(m)` along the inverse right unitor.
-* `TauCeti.Hodge.HodgeStructureOn.tensorProduct_tate_hodgeNumber`: the Hodge numbers of
-  `V ⊗ ℤ(m)` are those of `V` shifted by `m`.
-* `TauCeti.Hodge.tate_add_piece_eq_comap` and `TauCeti.Hodge.tate_add_F_eq_comap`: the Hodge
-  components and filtration of `ℤ(k + m)` are the pullbacks of those of `ℤ(k) ⊗ ℤ(m)` along the
-  inverse right unitor.
+* {forward}`TauCeti.Hodge.Conjugation.rid_symm_map_conj`: the right unitor intertwines a conjugation
+  with its tensor product with the conjugation of the Tate complexification.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_piece_eq_comap` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_F_eq_comap`: the components and the filtration
+  of $`V(m)` are the pullbacks of those of $`V \otimes \mathbb{Z}(m)` along the inverse right
+  unitor.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tensorProduct_tate_hodgeNumber`: the Hodge numbers of
+  $`V \otimes \mathbb{Z}(m)` are those of $`V` shifted by $`m`.
+* {forward}`TauCeti.Hodge.tate_add_piece_eq_comap` and {forward}`TauCeti.Hodge.tate_add_F_eq_comap`:
+  the Hodge components and filtration of $`\mathbb{Z}(k + m)` are the pullbacks of those of
+  $`\mathbb{Z}(k) \otimes \mathbb{Z}(m)` along the inverse right unitor.
 -/
 
 public section
@@ -54,8 +63,9 @@ variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 
 namespace Conjugation
 
-/-- The inverse right unitor `W ≃ₗ[ℂ] W ⊗[ℂ] ℂ` intertwines a conjugation `ω` of `W` with the
-tensor product of `ω` and the conjugation of the Tate complexification `ℂ`. -/
+/-- The inverse right unitor {lean}`W ≃ₗ[ℂ] W ⊗[ℂ] ℂ` intertwines a conjugation {lean}`ω` of
+{lean}`W` with the tensor product of {lean}`ω` and the conjugation of the Tate complexification
+$`\mathbb{C}`. -/
 theorem rid_symm_map_conj (ω : Conjugation W) (x : W) :
     (TensorProduct.rid ℂ W).symm (ω.toEquiv x) =
       (ω.tensorProduct (latticeConjugation isBaseChange_tateLatticeMap)).toEquiv
@@ -68,8 +78,8 @@ namespace HodgeStructureOn
 
 variable {ω : Conjugation W} {n : ℤ}
 
-/-- Every Hodge component of `V ⊗ ℤ(m)` is carried by the right unitor into the component of `V`
-of degree shifted by `m`. -/
+/-- Every Hodge component of $`V \otimes \mathbb{Z}(m)` is carried by the right unitor into the
+component of $`V` of degree shifted by {lean}`m`. -/
 private theorem tensorProduct_tate_piece_le_comap (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tensorProduct (tate m)).piece p ≤
       (hs.piece (p + m)).comap (TensorProduct.rid ℂ W).toLinearMap := by
@@ -86,9 +96,9 @@ private theorem tensorProduct_tate_piece_le_comap (hs : HodgeStructureOn W ω n)
     rw [hz, zero_smul]
     exact Submodule.zero_mem _
 
-/-- **The Tate twist is the tensor product with `ℤ(m)`: components.** The degree-`p` component
-of `V(m)` is the pullback of the degree-`p` component of `V ⊗ ℤ(m)` along the inverse right
-unitor `W ≃ₗ[ℂ] W ⊗[ℂ] ℂ`. -/
+/-- *The Tate twist is the tensor product with $`\mathbb{Z}(m)`: components.* The degree-{lean}`p`
+component of $`V(m)` is the pullback of the degree-{lean}`p` component of $`V \otimes \mathbb{Z}(m)`
+along the inverse right unitor {lean}`W ≃ₗ[ℂ] W ⊗[ℂ] ℂ`. -/
 theorem tateTwist_piece_eq_comap (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tateTwist m).piece p =
       ((hs.tensorProduct (tate m)).piece p).comap (TensorProduct.rid ℂ W).symm.toLinearMap := by
@@ -103,9 +113,9 @@ theorem tateTwist_piece_eq_comap (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     ((hs.tensorProduct (tate m)).comap (TensorProduct.rid ℂ W).symm
       ω.rid_symm_map_conj).iSup_piece_eq_top).mp hpiece) p, comap_piece]
 
-/-- **The Tate twist is the tensor product with `ℤ(m)`: filtration.** The filtration step
-`F^p(V(m)) = F^{p+m}(V)` is the pullback of the step `F^p(V ⊗ ℤ(m))` along the inverse right
-unitor `W ≃ₗ[ℂ] W ⊗[ℂ] ℂ`. -/
+/-- *The Tate twist is the tensor product with $`\mathbb{Z}(m)`: filtration.* The filtration step
+$`F^p(V(m)) = F^{p+m}(V)` is the pullback of the step $`F^p(V \otimes \mathbb{Z}(m))` along the
+inverse right unitor {lean}`W ≃ₗ[ℂ] W ⊗[ℂ] ℂ`. -/
 theorem tateTwist_F_eq_comap (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tateTwist m).F p =
       ((hs.tensorProduct (tate m)).F p).comap (TensorProduct.rid ℂ W).symm.toLinearMap := by
@@ -116,7 +126,7 @@ theorem tateTwist_F_eq_comap (hs : HodgeStructureOn W ω n) (m p : ℤ) :
   refine iSup_congr fun _ ↦ ?_
   rw [hs.tateTwist_piece_eq_comap m q, Submodule.comap_equiv_eq_map_symm, LinearEquiv.symm_symm]
 
-/-- The Hodge numbers of `V ⊗ ℤ(m)` are those of `V` shifted by `m`. -/
+/-- The Hodge numbers of $`V \otimes \mathbb{Z}(m)` are those of $`V` shifted by {lean}`m`. -/
 @[simp]
 theorem tensorProduct_tate_hodgeNumber (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tensorProduct (tate m)).hodgeNumber p = hs.hodgeNumber (p + m) := by
@@ -125,8 +135,8 @@ theorem tensorProduct_tate_hodgeNumber (hs : HodgeStructureOn W ω n) (m p : ℤ
 
 end HodgeStructureOn
 
-/-- The Hodge components of the Tate structure `ℤ(k + m)` are the pullbacks of those of
-`ℤ(k) ⊗ ℤ(m)` along the inverse right unitor `ℂ ≃ₗ[ℂ] ℂ ⊗[ℂ] ℂ`. -/
+/-- The Hodge components of the Tate structure $`\mathbb{Z}(k + m)` are the pullbacks of those of
+$`\mathbb{Z}(k) \otimes \mathbb{Z}(m)` along the inverse right unitor {lean}`ℂ ≃ₗ[ℂ] ℂ ⊗[ℂ] ℂ`. -/
 theorem tate_add_piece_eq_comap (k m p : ℤ) :
     (tate (k + m)).piece p =
       (((tate k).tensorProduct (tate m)).piece p).comap
@@ -136,8 +146,8 @@ theorem tate_add_piece_eq_comap (k m p : ℤ) :
   have hiff : p = -(k + m) ↔ p + m = -k := by omega
   simp only [hiff]
 
-/-- The Hodge filtration of the Tate structure `ℤ(k + m)` is the pullback of that of
-`ℤ(k) ⊗ ℤ(m)` along the inverse right unitor `ℂ ≃ₗ[ℂ] ℂ ⊗[ℂ] ℂ`. -/
+/-- The Hodge filtration of the Tate structure $`\mathbb{Z}(k + m)` is the pullback of that of
+$`\mathbb{Z}(k) \otimes \mathbb{Z}(m)` along the inverse right unitor {lean}`ℂ ≃ₗ[ℂ] ℂ ⊗[ℂ] ℂ`. -/
 theorem tate_add_F_eq_comap (k m p : ℤ) :
     (tate (k + m)).F p =
       (((tate k).tensorProduct (tate m)).F p).comap (TensorProduct.rid ℂ ℂ).symm.toLinearMap := by

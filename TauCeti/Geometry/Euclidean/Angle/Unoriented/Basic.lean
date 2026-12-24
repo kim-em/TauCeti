@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle between unit vectors
 
-For unit vectors `x` and `y` of a real inner product space, the unoriented angle `∠ x y` is
-`arccos ⟪x, y⟫`: the normalising factor `‖x‖ * ‖y‖` in the definition of the angle is `1`.
+For unit vectors $`x` and $`y` of a real inner product space, the unoriented angle $`\angle(x, y)`
+is $`\arccos \langle x, y \rangle`: the normalising factor $`\|x\| \cdot \|y\|` in the definition of
+the angle is $`1`.
 
 ## Main results
 
-* `InnerProductGeometry.angle_eq_arccos_inner_of_norm_eq_one`: the angle between unit vectors is
-  the arccosine of their inner product.
+* {forward}`InnerProductGeometry.angle_eq_arccos_inner_of_norm_eq_one`: the angle between unit
+  vectors is the arccosine of their inner product.
 -/
 
 public section
@@ -25,8 +29,8 @@ namespace InnerProductGeometry
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The angle between unit vectors `x` and `y` is `arccos ⟪x, y⟫`. This is the inverse of
-`InnerProductGeometry.inner_eq_cos_angle_of_norm_eq_one`. -/
+/-- The angle between unit vectors {lean}`x` and {lean}`y` is $`\arccos \langle x, y \rangle`. This
+is the inverse of {name}`InnerProductGeometry.inner_eq_cos_angle_of_norm_eq_one`. -/
 theorem angle_eq_arccos_inner_of_norm_eq_one {x y : V} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
     angle x y = Real.arccos (inner ℝ x y) := by
   rw [inner_eq_cos_angle_of_norm_eq_one hx hy,

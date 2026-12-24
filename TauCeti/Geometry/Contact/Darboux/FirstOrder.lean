@@ -13,52 +13,55 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact charts with prescribed first-order data
 
-Let `D` and `D'` be contact structures on manifolds `M` and `M'` of the same dimension `2 n + 1`,
-with Levi forms `L_D` and `L_D'` taking values in the contact lines `T M ⧸ D` and `T M' ⧸ D'`. At
-a point the first-order data of a local contactomorphism are a linear isomorphism of the contact
-hyperplanes together with an isomorphism of the contact lines, the first conformally symplectic
-for the Levi forms with respect to the second. This file proves that every such pair is realized,
-which is the case of a point in the isotropic neighbourhood theorem, where the conformal
+Let $`D` and $`D'` be contact structures on manifolds $`M` and $`M'` of the same dimension
+$`2 n + 1`, with Levi forms $`L_D` and $`L_D'` taking values in the contact lines $`T M / D` and
+$`T M' / D'`. At a point the first-order data of a local contactomorphism are a linear isomorphism
+of the contact hyperplanes together with an isomorphism of the contact lines, the first conformally
+symplectic for the Levi forms with respect to the second. This file proves that every such pair is
+realized, which is the case of a point in the isotropic neighbourhood theorem, where the conformal
 symplectic normal space of a point is the whole contact hyperplane.
 
-The data are given by a single linear map `T : T_x M → T_x' M'` carrying `D x` onto `D' x'` with
-`L_D' (T u, T v)` equal to the image of `L_D (u, v)` under the map of contact lines induced by `T`.
-If `x` and `x'` are interior points, there is a partial diffeomorphism `φ` with `φ x = x'` whose
-differential carries `D` onto `D'` on its source, agrees with `T` on `D x`, and agrees with `T`
-modulo `D' x'`
-(`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint`,
-and `TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq` on boundaryless
-manifolds).
-No contact form or coorientation is chosen, and the map of contact lines may reverse any
-coorientation.
+The data are given by a single linear map $`T : T_x M \to T_x' M'` carrying $`D(x)` onto $`D'(x')`
+with $`L_{D'}(T(u), T(v))` equal to the image of $`L_D (u, v)` under the map of contact lines
+induced by $`T`. If $`x` and $`x'` are interior points, there is a partial diffeomorphism $`\varphi`
+with $`\varphi x = x'` whose differential carries $`D` onto $`D'` on its source, agrees with $`T` on
+$`D(x)`, and agrees with $`T` modulo $`D'(x')`
+({forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint`,
+and {forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq` on
+boundaryless manifolds). No contact form or coorientation is chosen, and the map of contact lines
+may reverse any coorientation.
 
-The proof reads everything in contact Darboux charts `c₁` and `c₂` centred at `x` and `x'`
-(`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`). At the centre the
-contact hyperplane is `z = 0`, and by the naturality of the Levi form
-(`TauCeti.distributionLeviForm_restrict_mfderiv`) together with
-`TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`, the Levi form is read as the
-standard symplectic form `ω` with values in `ℝ` through the `z` coordinate. So `T` becomes a
-linear map `S` of `V × V × ℝ` which preserves `z = 0` and is conformally symplectic there with
-multiplier `c`, the `z` coordinate of `S (0, 0, 1)`. The contact lift of its restriction
-(`TauCeti.conformalContactLift`, `TauCeti.exists_conformalContactLift_of_linearMap`) is a
-contactomorphism of the standard contact space fixing the origin whose differential there agrees
-with `S` on `z = 0` and in the `z` coordinate. The partial diffeomorphism is `c₂⁻¹ ∘ F ∘ c₁`.
+The proof reads everything in contact Darboux charts $`c_1` and $`c_2` centred at $`x` and $`x'`
+({name}`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`). At the centre the
+contact hyperplane is $`z = 0`, and by the naturality of the Levi form
+({name}`TauCeti.distributionLeviForm_restrict_mfderiv`) together with
+{name}`TauCeti.SmoothForm.liftQ_distributionLeviForm_kerDistribution`, the Levi form is read as the
+standard symplectic form $`\omega` with values in $`\mathbb{R}` through the $`z` coordinate. So $`T`
+becomes a linear map $`S` of $`V \times V \times \mathbb{R}` which preserves $`z = 0` and is
+conformally symplectic there with multiplier $`c`, the $`z` coordinate of $`S(0, 0, 1)`. The contact
+lift of its restriction ({name}`TauCeti.conformalContactLift`,
+{name}`TauCeti.exists_conformalContactLift_of_linearMap`) is a contactomorphism of the standard
+contact space fixing the origin whose differential there agrees with $`S` on $`z = 0` and in the
+$`z` coordinate. The partial diffeomorphism is $`c_2^{-1} \circ F \circ c_1`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint`,
-  `TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq`: contact charts with
-  prescribed first-order data.
+* {forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint`,
+  {forward}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq`: contact charts
+  with prescribed first-order data.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Theorem 2.5.1 (Darboux) and Section 2.5 (the isotropic neighbourhood theorem).
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Proposition 3.5 (the conformal symplectic normal bundle with
   values in the contact line).
 -/
@@ -79,8 +82,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ V] in
-/-- In a chart of a contact structure `D` onto the standard contact space, centred at `x`, a
-tangent vector at `x` lies in `D x` exactly when the `z` coordinate of its image vanishes. -/
+/-- In a chart of a contact structure {lean}`D` onto the standard contact space, centred at
+{lean}`x`, a tangent vector at {lean}`x` lies in {lean}`D x` exactly when the $`z` coordinate of its
+image vanishes. -/
 private theorem mem_iff_snd_snd_eq_zero {D : Π x : M, Submodule ℝ (TangentSpace I x)}
     (c : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞) {x : M} (hx : x ∈ c.source)
     (hcx : c x = 0) (hcD : ∀ y ∈ c.source, D y = ((innerProductContactForm V).kerDistribution
@@ -95,9 +99,10 @@ private theorem mem_iff_snd_snd_eq_zero {D : Π x : M, Submodule ℝ (TangentSpa
   -- at `c x` or in the model space `V × V × ℝ`, which are the same type by definition.
   exact Iff.rfl
 
-/-- In a chart of a contact structure `D` onto the standard contact space, centred at `x`, the
-Levi form of `D` at `x` is read as the standard symplectic form, with values in `ℝ` through the
-`z` coordinate: if `[w] = L_D(u, v)`, then `ω(d c u, d c v)` is the `z` coordinate of `d c w`. -/
+/-- In a chart of a contact structure {lean}`D` onto the standard contact space, centred at
+{lean}`x`, the Levi form of {lean}`D` at {lean}`x` is read as the standard symplectic form, with
+values in $`\mathbb{R}` through the $`z` coordinate: if $`[w] = L_D(u, v)`, then
+$`\omega(d c u, d c v)` is the $`z` coordinate of $`d c(w)`. -/
 private theorem stdSymplecticForm_mfderiv_eq_of_mkQ_eq
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsContactDistribution I ∞ D)
     (c : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞) {x : M} (hx : x ∈ c.source)
@@ -142,10 +147,11 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finite
 variable {D : Π x : M, Submodule ℝ (TangentSpace I x)}
   {D' : Π x : M', Submodule ℝ (TangentSpace I' x)} {x : M} {x' : M'}
 
-/-- Read in contact charts centred at `x` and `x'`, a linear map `T` carrying `D x` onto `D' x'`
-and conformally symplectic for the Levi forms is realized to first order at the origin by the
-contact lift of a conformally symplectic linear equivalence: the differential of the lift agrees
-with `T` on `D x`, and in the `z` coordinate everywhere. -/
+/-- Read in contact charts centred at {lean}`x` and {lean}`x'`, a linear map {lean}`T` carrying
+{lean}`D x` onto {lean}`D' x'` and conformally symplectic for the Levi forms is realized to first
+order at the origin by the contact lift of a conformally symplectic linear equivalence: the
+differential of the lift agrees with {lean}`T` on {lean}`D x`, and in the $`z` coordinate
+everywhere. -/
 private theorem exists_conformalContactLift_of_charts
     (hD : IsContactDistribution I ∞ D) (hD' : IsContactDistribution I' ∞ D')
     (c₁ : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞) (hx₁ : x ∈ c₁.source)
@@ -199,8 +205,8 @@ private theorem exists_conformalContactLift_of_charts
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ V] [FiniteDimensional ℝ E']
   [IsManifold I' ∞ M'] in
-/-- The chain rule for the composite `c₂⁻¹ ∘ F ∘ c₁` of a chart, a diffeomorphism of the standard
-contact space and an inverse chart. -/
+/-- The chain rule for the composite $`c_2^{-1} \circ F \circ c_1` of a chart, a diffeomorphism of
+the standard contact space and an inverse chart. -/
 private theorem mfderiv_trans_trans_symm_apply
     (c₁ : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞) (F : (V × V × ℝ) ≃ₘ[ℝ] V × V × ℝ)
     (c₂ : PartialDiffeomorph I' 𝓘(ℝ, V × V × ℝ) M' (V × V × ℝ) ∞) {y : M}
@@ -221,9 +227,9 @@ private theorem mfderiv_trans_trans_symm_apply
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ V] [FiniteDimensional ℝ E']
   [IsManifold I' ∞ M'] in
-/-- If `c₁` and `c₂` are charts carrying `D` and `D'` to the standard contact structure and `F`
-is a contactomorphism of the standard contact structure, then `c₂⁻¹ ∘ F ∘ c₁` carries `D` onto
-`D'` at every point of its source. -/
+/-- If {lean}`c₁` and {lean}`c₂` are charts carrying {lean}`D` and {lean}`D'` to the standard
+contact structure and {lean}`F` is a contactomorphism of the standard contact structure, then
+$`c_2^{-1} \circ F \circ c_1` carries {lean}`D` onto {lean}`D'` at every point of its source. -/
 private theorem comap_mfderiv_trans_trans_symm
     (c₁ : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞)
     (hc₁D : ∀ y ∈ c₁.source, D y = ((innerProductContactForm V).kerDistribution
@@ -267,9 +273,10 @@ private theorem comap_mfderiv_trans_trans_symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ V] [FiniteDimensional ℝ E']
   [IsManifold I' ∞ M'] in
-/-- Given contact charts centred at `x` and `x'` and the contact lift `F` of a conformally
-symplectic linear equivalence, the composite `c₂⁻¹ ∘ F ∘ c₁` is a partial diffeomorphism carrying
-`D` onto `D'`, with differential at `x` read in the charts as that of `F` at the origin. -/
+/-- Given contact charts centred at {lean}`x` and {lean}`x'` and the contact lift $`F` of a
+conformally symplectic linear equivalence, the composite $`c_2^{-1} \circ F \circ c_1` is a partial
+diffeomorphism carrying {lean}`D` onto {lean}`D'`, with differential at {lean}`x` read in the charts
+as that of $`F` at the origin. -/
 private theorem exists_partialDiffeomorph_of_conformalContactLift
     (c₁ : PartialDiffeomorph I 𝓘(ℝ, V × V × ℝ) M (V × V × ℝ) ∞) (hx₁ : x ∈ c₁.source)
     (hc₁x : c₁ x = 0) (hc₁D : ∀ y ∈ c₁.source, D y = ((innerProductContactForm V).kerDistribution
@@ -315,16 +322,18 @@ private theorem exists_partialDiffeomorph_of_conformalContactLift
   · rw [mfderiv_trans_trans_symm_apply c₁ F c₂ hx, ← hP₁]
     exact (hsymm _ hc₂0 _).trans (congrArg P₂.inverse (hdF _))
 
-/-- **Contact charts with prescribed first-order data**, the point case of the isotropic
-neighbourhood theorem. Let `D` and `D'` be contact structures on manifolds of the same dimension,
-let `x` and `x'` be interior points, and let `T : T_x M → T_x' M'` be a linear map
-carrying `D x` onto `D' x'` (it maps `D x` into `D' x'`, and only vectors of `D x` into `D' x'`)
-which is conformally symplectic for the Levi forms: `L_D' (T u, T v)` is the image of
-`L_D (u, v)` under the map of contact lines induced by `T`. Then there is a partial
-diffeomorphism `φ` from `M` to `M'`, defined near `x`, with `φ x = x'`, whose differential carries
-`D` onto `D'` at every point of its source, agrees with `T` on `D x`, and agrees with `T` modulo
-`D' x'`: `dφ_x v` and `T v` have the same image in `T_x' M' ⧸ D' x'`. So `φ` induces exactly the
-restriction of `T` to `D x` and the map of contact lines induced by `T`. -/
+/-- *Contact charts with prescribed first-order data*, the point case of the isotropic neighbourhood
+theorem. Let {lean}`D` and {lean}`D'` be contact structures on manifolds of the same dimension, let
+{lean}`x` and {lean}`x'` be interior points, and let $`T : T_x M \to T_x' M'` be a linear map
+carrying {lean}`D x` onto {lean}`D' x'` (it maps {lean}`D x` into {lean}`D' x'`, and only vectors of
+{lean}`D x` into {lean}`D' x'`) which is conformally symplectic for the Levi forms:
+$`L_{D'}(T(u), T(v))` is the image of $`L_D (u, v)` under the map of contact lines induced by
+{lean}`T`. Then there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`M'`, defined
+near {lean}`x`, with $`\varphi x = x'`, whose differential carries {lean}`D` onto {lean}`D'` at
+every point of its source, agrees with {lean}`T` on {lean}`D x`, and agrees with {lean}`T` modulo
+{lean}`D' x'`: $`d\varphi_x(v)` and $`T(v)` have the same image in $`T_x' M' / D' x'`. So $`\varphi`
+induces exactly the restriction of {lean}`T` to {lean}`D x` and the map of contact lines induced by
+{lean}`T`. -/
 theorem IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint
     (hD : IsContactDistribution I ∞ D) (hD' : IsContactDistribution I' ∞ D')
     (hx : I.IsInteriorPoint x) (hx' : I'.IsInteriorPoint x')
@@ -356,10 +365,10 @@ theorem IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInte
   · refine (Submodule.Quotient.eq _).2 ?_
     rw [hmem₂, hdφ, map_sub, hP₂i.self_apply_inverse, Prod.snd_sub, Prod.snd_sub, h₂, sub_self]
 
-/-- **Contact charts with prescribed first-order data** on boundaryless manifolds, where every
-point is interior: the case of
-`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint` for
-arbitrary points `x` and `x'`. -/
+/-- *Contact charts with prescribed first-order data* on boundaryless manifolds, where every point
+is interior: the case of
+{name}`TauCeti.IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq_of_isInteriorPoint`
+for arbitrary points {lean}`x` and {lean}`x'`. -/
 theorem IsContactDistribution.exists_partialDiffeomorph_mkQ_mfderiv_eq
     [BoundarylessManifold I M] [BoundarylessManifold I' M']
     (hD : IsContactDistribution I ∞ D) (hD' : IsContactDistribution I' ∞ D')

@@ -12,56 +12,61 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Cartan.Map
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendrian first-jet neighbourhoods inducing a given identification of contact lines
 
-Let `D` be a contact structure on a manifold `M` of dimension `2 n + 1`, given by its hyperplanes
-alone, let `ι : Λ → M` be a Legendrian embedding, and let `V` be a smooth real line bundle over
-`Λ` identified with the contact line `TM ⧸ D` along `ι` by linear maps
-`λ q : T_(ι q) M → V q` with kernel `D (ι q)`. The Legendrian neighbourhood theorem modelled on
-first jets (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`)
-gives a partial diffeomorphism `φ` from the total space of the first-jet bundle `J¹V` to `M`,
-defined near the zero section, with `φ (0_q) = ι q` and carrying the Cartan contact structure onto
-`D`. Its differential at the zero jet `0_q` identifies the contact line of `J¹V` there, which the
-`V q`-valued Cartan form `θ` identifies with `V q`, with `TM ⧸ D` at `ι q`; but this identification
-need not be `λ q`.
+Let $`D` be a contact structure on a manifold $`M` of dimension $`2n + 1`, given by its hyperplanes
+alone, let $`\iota : \Lambda \to M` be a Legendrian embedding, and let $`V` be a smooth real line
+bundle over $`\Lambda` identified with the contact line $`TM \mathbin{/} D` along $`\iota` by linear
+maps $`\lambda(q) : T_{\iota(q)} M \to V(q)` with kernel $`D(\iota(q))`. The Legendrian
+neighbourhood theorem modelled on first jets
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_map_mfderiv_cartanDistribution_eq`) gives
+a partial diffeomorphism $`\varphi` from the total space of the first-jet bundle $`J^1V` to $`M`,
+defined near the zero section, with $`\varphi (0_q) = \iota q` and carrying the Cartan contact
+structure onto $`D`. Its differential at the zero jet $`0_q` identifies the contact line of $`J^1V`
+there, which the $`V(q)`-valued Cartan form $`\theta` identifies with $`V(q)`, with
+$`TM \mathbin{/} D` at $`\iota q`; but this identification need not be $`\lambda(q)`.
 
-This file proves that when `λ` is smooth, `φ` can be chosen to induce exactly `λ`: at every zero
-jet,
+This file proves that when $`\lambda` is smooth, $`\varphi` can be chosen to induce exactly
+$`\lambda`: at every zero jet,
 
-`λ q (dφ_(0_q) w) = θ_(0_q) w`
+$`\lambda(q)(d\varphi_{0_q}(w)) = \theta_{0_q}(w)`
 
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`).
-So the canonical line-valued forms correspond along `Λ`: the Cartan form of `J¹V` is the pullback
-of the quotient map `TM → TM ⧸ D ≅ V` read through `λ`.
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`). So the
+canonical line-valued forms correspond along $`\Lambda`: the Cartan form of $`J^1V` is the pullback
+of the quotient map $`TM \to TM \mathbin{/} D \cong V` read through $`\lambda`.
 
-The correction is a change of trivialization of the model. Since `dφ_(0_q)` carries the Cartan
-hyperplane, the kernel of `θ_(0_q)`, onto `D (ι q)`, the kernel of `λ q`, and both maps take values
-in the line `V q`, there is a unique `g q ≠ 0` with `λ q ∘ dφ_(0_q) = g q • θ_(0_q)`. Read in a
-first-jet chart, `g q` is the value of the smooth family `λ ∘ dφ` on the vertical vector
-`(0, 1, 0)`, on which the Cartan form takes the value `1`, so `g` is smooth. Multiplication by
-`(g q)⁻¹` is then a smooth automorphism `Φ` of `V`, and its first-jet prolongation `J¹Φ` is a
-diffeomorphism of `J¹V` fixing the zero section, preserving the Cartan structure and satisfying
-`θ (dJ¹Φ w) = Φ (θ w)`
-(`TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`). The composite `φ ∘ J¹Φ` has all the
-properties of `φ` and induces `λ`.
+The correction is a change of trivialization of the model. Since $`d\varphi_{0_q}` carries the
+Cartan hyperplane, the kernel of $`\theta_{0_q}`, onto $`D(\iota(q))`, the kernel of $`\lambda(q)`,
+and both maps take values in the line $`V(q)`, there is a unique $`g q \ne 0` with
+$`\lambda(q) \circ d\varphi_{0_q} = g(q) \cdot \theta_{0_q}`. Read in a first-jet chart, $`g(q)` is
+the value of the smooth family $`\lambda \circ d\varphi` on the vertical vector $`(0, 1, 0)`, on
+which the Cartan form takes the value $`1`, so $`g` is smooth. Multiplication by $`(g q)^{-1}` is
+then a smooth automorphism $`\Phi` of $`V`, and its first-jet prolongation $`J^1\Phi` is a
+diffeomorphism of $`J^1V` fixing the zero section, preserving the Cartan structure and satisfying
+$`\theta(dJ^1\Phi(w)) = \Phi(\theta(w))`
+({name}`TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`). The composite
+$`\varphi \circ J^1\Phi` has all the properties of $`\varphi` and induces $`\lambda`.
 
-As for the uncorrected theorem, neither compactness of `Λ` nor closedness of `ι(Λ)` is assumed,
-and `V`, hence the contact line along `ι`, may be nontrivial.
+As for the uncorrected theorem, neither compactness of $`\Lambda` nor closedness of
+$`\iota(\Lambda)` is assumed, and $`V`, hence the contact line along $`\iota`, may be nontrivial.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`:
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`:
   the Legendrian neighbourhood theorem modelled on first jets of a line bundle, by a
   contactomorphism inducing a given smooth identification of that line bundle with the contact
   line.
 
 ## References
 
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Theorem 3.13 (the Legendrian neighbourhood theorem).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (neighbourhood theorems for Legendrian submanifolds).
 -/
 
@@ -93,9 +98,10 @@ variable {F G M : Type*}
 
 omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [FiniteDimensional ℝ E]
   [∀ q, IsTopologicalAddGroup (V q)] [∀ q, ContinuousSMul ℝ (V q)] in
-/-- At a first jet `j` in its source, a partial diffeomorphism `φ` from `J¹V` to `M` carrying the
-Cartan distribution onto `D` carries the Cartan form at `j` to a nonzero multiple of every linear
-map `l : T_(φ j) M → V_(π j)` with kernel `D (φ j)`. -/
+/-- At a first jet {lean}`j` in its source, a partial diffeomorphism {lean}`φ` from $`J^1V` to
+{lean}`M` carrying the Cartan distribution onto {lean}`D` carries the Cartan form at {lean}`j` to a
+nonzero multiple of every linear map $`l : T_{\varphi j} M \to V_{\pi j}` with kernel
+{lean}`D (φ j)`. -/
 private theorem exists_ne_zero_smul_cartanForm
     (φ : PartialDiffeomorph (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) J
       (TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V)) M ∞)
@@ -136,10 +142,11 @@ private theorem exists_ne_zero_smul_cartanForm
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] [∀ q, IsTopologicalAddGroup (V q)]
   [∀ q, ContinuousSMul ℝ (V q)] in
-/-- **The ratio is smooth.** Let `A q` be linear maps from the tangent spaces of `J¹V` along the
-zero section to those of `M` along `ι`, smooth in tangent coordinates at `q₀`, and let `λ` be
-smooth at `q₀` in the trivialization of `V` at `q₀`. If `λ q ∘ A q = c q • θ_(0_q)` for every `q`,
-then `c` is smooth at `q₀`. -/
+/-- *The ratio is smooth.* Let $`A(q)` be linear maps from the tangent spaces of $`J^1V` along the
+zero section to those of {lean}`M` along {lean}`ι`, smooth in tangent coordinates at {lean}`q₀`, and
+let $`\lambda` be smooth at {lean}`q₀` in the trivialization of {lean}`V` at {lean}`q₀`. If
+$`\lambda(q) \circ A(q) = c(q) \cdot \theta_{0_q}` for every $`q`, then {lean}`c` is smooth at
+{lean}`q₀`. -/
 private theorem contMDiffAt_of_lam_comp_eq_smul_cartanForm {ι : Λ → M} (hι : Continuous ι)
     {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q} {q₀ : Λ}
     (hlam : ContMDiffAt I (J.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞ (fun q ↦ TotalSpace.mk' (F →L[ℝ] ℝ)
@@ -176,21 +183,21 @@ private theorem contMDiffAt_of_lam_comp_eq_smul_cartanForm {ι : Λ → M} (hι 
 
 /-! ### Rescaling the fibres of the line bundle -/
 
-/-- Multiplication by a nonzero scalar `c q` on the fibre of `V` over `q`. -/
+/-- Multiplication by a nonzero scalar {lean}`c q` on the fibre of {lean}`V` over {lean}`q`. -/
 private def smulEquiv (c : Λ → ℝ) (hc : ∀ q, c q ≠ 0) (q : Λ) : V q ≃L[ℝ] V q :=
   ContinuousLinearEquiv.smulLeft (Units.mk0 (c q) (hc q))
 
 omit [TopologicalSpace Λ] [IsManifold I ∞ Λ] [TopologicalSpace (TotalSpace ℝ V)]
   [∀ q, IsTopologicalAddGroup (V q)] [FiberBundle ℝ V] [VectorBundle ℝ ℝ V]
   [ContMDiffVectorBundle ∞ ℝ V I] in
-/-- `smulEquiv c hc q` multiplies by `c q`. -/
+/-- {name}`smulEquiv` applied to {lean}`c`, {lean}`hc` and {lean}`q` multiplies by {lean}`c q`. -/
 private theorem smulEquiv_apply (c : Λ → ℝ) (hc : ∀ q, c q ≠ 0) (q : Λ) (v : V q) :
     smulEquiv c hc q v = c q • v :=
   (ContinuousLinearEquiv.smulLeft_apply_apply _ _).trans (Units.smul_mk0 _ _)
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] in
-/-- The prolongation of multiplication by `(g q)⁻¹` fixes the zero jet over `q`, and its
-differential there multiplies the Cartan form by `(g q)⁻¹`. -/
+/-- The prolongation of multiplication by {lean}`(g q)⁻¹` fixes the zero jet over {lean}`q`, and its
+differential there multiplies the Cartan form by {lean}`(g q)⁻¹`. -/
 private theorem cartanForm_mfderiv_totalSpaceMap_smulEquiv {g : Λ → ℝ} (hg0 : ∀ q, (g q)⁻¹ ≠ 0)
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) ∞ (fun q ↦ TotalSpace.mk' (ℝ →L[ℝ] ℝ)
       (E := fun q ↦ V q →L[ℝ] V q) q (smulEquiv (V := V) (fun q ↦ (g q)⁻¹) hg0 q : V q →L[ℝ] V q)))
@@ -232,11 +239,12 @@ variable [I.Boundaryless] [J.Boundaryless]
 
 omit [FiniteDimensional ℝ F] [IsManifold J ∞ M] [FiniteDimensional ℝ E] [I.Boundaryless]
   [J.Boundaryless] in
-/-- **Rescaling the model.** Let `φ` be a partial diffeomorphism from `J¹V` to `M` with the
-properties of the Legendrian neighbourhood theorem, with `λ q ∘ dφ_(0_q) = g q • θ_(0_q)` along
-the zero section for a smooth nowhere vanishing function `g`. Precomposing `φ` with the
-prolongation of multiplication by `g⁻¹` gives a partial diffeomorphism with the same properties
-which induces `λ` itself. -/
+/-- *Rescaling the model.* Let {lean}`φ` be a partial diffeomorphism from $`J^1V` to {lean}`M` with
+the properties of the Legendrian neighbourhood theorem, with
+$`\lambda(q) \circ d\varphi_{0_q} = g(q) \cdot \theta_{0_q}` along the zero section for a smooth
+nowhere vanishing function {lean}`g`. Precomposing {lean}`φ` with the prolongation of multiplication
+by $`g^{-1}` gives a partial diffeomorphism with the same properties which induces $`\lambda`
+itself. -/
 private theorem exists_partialDiffeomorph_of_apply_mfderiv_eq_smul {ι : Λ → M}
     {lam : Π q, TangentSpace J (ι q) →L[ℝ] V q}
     (φ : PartialDiffeomorph (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) J
@@ -309,17 +317,19 @@ private theorem exists_partialDiffeomorph_of_apply_mfderiv_eq_smul {ι : Λ → 
 
 /-! ### The neighbourhood theorem -/
 
-/-- **The Legendrian neighbourhood theorem for contact structures, inducing a given identification
-of contact lines.** Let `D` be a contact structure on a Hausdorff second-countable manifold `M` of
-dimension `2 n + 1`, given by its hyperplanes alone, and let `ι : Λ → M` be a smooth embedding of a
-nonempty `n`-manifold which is Legendrian for `D`. Let `V` be a smooth real line bundle over `Λ`
-identified with the contact line `TM ⧸ D` along `ι`: `λ q : T_(ι q) M →L V q` is a linear map with
-kernel `D (ι q)`, depending smoothly on `q` in the preferred local frames of `V`. Then there is a
-partial diffeomorphism `φ` from the total space of the first-jet bundle `J¹V` to `M`, whose source
-contains the zero section, with `φ (0_q) = ι q` for every `q`, whose differential carries the
-Cartan contact structure of `J¹V` onto `D` at every point of its source, and which induces `λ` on
-contact lines along the zero section: `λ q (dφ_(0_q) w)` is the Cartan form of `w`. The contact
-line `V` may be a nontrivial line bundle. Neither compactness of `Λ` nor closedness of `ι(Λ)` is
+/-- *The Legendrian neighbourhood theorem for contact structures, inducing a given identification of
+contact lines.* Let {lean}`D` be a contact structure on a Hausdorff second-countable manifold
+{lean}`M` of dimension $`2n + 1`, given by its hyperplanes alone, and let $`\iota : \Lambda \to M`
+be a smooth embedding of a nonempty $`n`-manifold which is Legendrian for {lean}`D`. Let {lean}`V`
+be a smooth real line bundle over {lean}`Λ` identified with the contact line $`TM \mathbin{/} D`
+along {lean}`ι`: $`\lambda(q)`, continuous from $`T_{\iota(q)} M` to $`V(q)`, is a linear map with
+kernel $`D(\iota(q))`, depending smoothly on $`q` in the preferred local frames of {lean}`V`. Then
+there is a partial diffeomorphism $`\varphi` from the total space of the first-jet bundle $`J^1V` to
+{lean}`M`, whose source contains the zero section, with $`\varphi (0_q) = \iota q` for every $`q`,
+whose differential carries the Cartan contact structure of $`J^1V` onto {lean}`D` at every point of
+its source, and which induces $`\lambda` on contact lines along the zero section:
+$`\lambda(q)(d\varphi_{0_q}(w))` is the Cartan form of $`w`. The contact line {lean}`V` may be a
+nontrivial line bundle. Neither compactness of {lean}`Λ` nor closedness of $`\iota(\Lambda)` is
 needed. -/
 theorem exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm [T2Space M]
     [SecondCountableTopology M] [Nonempty Λ] (hD : IsContactDistribution J ∞ D)

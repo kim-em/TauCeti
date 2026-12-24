@@ -10,12 +10,15 @@ public import Mathlib.Order.Filter.Extr
 public import TauCeti.Geometry.Convex.Cone.Farkas
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong duality for standard-form linear programs
 
 For a feasible real primal program whose objective is bounded below,
-`Matrix.linearProgramming_duality` gives a primal minimizer and a dual maximizer with equal
+{forward}`Matrix.linearProgramming_duality` gives a primal minimizer and a dual maximizer with equal
 objective values. For any feasible pair, the objectives agree exactly when every complementary
 slackness product vanishes. A feasible pair whose primal cost is at most its dual value
 certifies both optima.
@@ -27,8 +30,8 @@ infimum of the feasible primal costs gives attainment.
 
 ## References
 
-* J. M. Borwein and A. S. Lewis, *Convex Analysis and Nonlinear Optimization*, Corollary 5.3.7.
-* S. Boyd and L. Vandenberghe, *Convex Optimization*, §§5.2.4 and 5.5.2.
+* J. M. Borwein and A. S. Lewis, _Convex Analysis and Nonlinear Optimization_, Corollary 5.3.7.
+* S. Boyd and L. Vandenberghe, _Convex Optimization_, §§5.2.4 and 5.5.2.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace Matrix
 variable {K I J : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [Fintype I] [Fintype J]
 
-/-- If the primal is feasible and every primal cost is at least `L`, there is a dual-feasible
-point with objective value at least `L`. -/
+/-- If the primal is feasible and every primal cost is at least {lean}`L`, there is a dual-feasible
+point with objective value at least {lean}`L`. -/
 theorem exists_dual_of_primal_lower_bound
     (A : Matrix I J K) (b : I → K) (c : J → K) (L : K)
     (hfeas : ∃ x, 0 ≤ x ∧ A *ᵥ x = b)
@@ -64,8 +67,8 @@ theorem exists_dual_of_primal_lower_bound
     rw [dotProduct_neg, dotProduct_comm b z]
     linarith
 
-/-- If the dual is feasible and every dual objective value is at most `U`, there is a
-primal-feasible point with cost at most `U`. -/
+/-- If the dual is feasible and every dual objective value is at most {lean}`U`, there is a
+primal-feasible point with cost at most {lean}`U`. -/
 theorem exists_primal_of_dual_upper_bound
     (A : Matrix I J K) (b : I → K) (c : J → K) (U : K)
     (hfeas : ∃ y, Aᵀ *ᵥ y ≤ c)

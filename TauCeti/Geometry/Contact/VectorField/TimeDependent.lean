@@ -10,77 +10,83 @@ public import TauCeti.Geometry.Contact.Hamiltonian.TimeDependent
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Opens
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of time-dependent sections of the contact line
 
-Let `D` be a smooth contact structure on a Hausdorff boundaryless manifold `M`, given by its
-hyperplanes alone, so that its contact line `L = TM ⧸ D` may be nontrivial and `D` need not be the
-kernel of any global one-form. A section of `L` is the class `[V]` of a smooth vector field `V`, and
-it is the class of a unique contact vector field `X_V` (`TauCeti.contactVectorField`,
-`TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`).
-For a contact form this is the contact Hamiltonian vector field of `α(V)`. This file studies the
-flow of the contact vector fields `X_u = X_{V_u}` of a time-dependent section `[V_u]`, given by a
-jointly smooth time-dependent vector field `V`. It is the line-valued form of the time-dependent
-contact Hamiltonian flows of `TauCeti.Geometry.Contact.Hamiltonian.TimeDependent`, and needs no
+Let $`D` be a smooth contact structure on a Hausdorff boundaryless manifold $`M`, given by its
+hyperplanes alone, so that its contact line $`L = TM / D` may be nontrivial and $`D` need not be the
+kernel of any global one-form. A section of $`L` is the class $`[V]` of a smooth vector field $`V`,
+and it is the class of a unique contact vector field $`X_V` ({name}`TauCeti.contactVectorField`,
+{name}`TauCeti.IsContactDistribution.exists_preservesDistribution_sub_mem`). For a contact form this
+is the contact Hamiltonian vector field of $`\alpha(V)`. This file studies the flow of the contact
+vector fields $`X_u = X_{V_u}` of a time-dependent section $`[V_u]`, given by a jointly smooth
+time-dependent vector field $`V`. It is the line-valued form of the time-dependent contact
+Hamiltonian flows of {module}`TauCeti.Geometry.Contact.Hamiltonian.TimeDependent`, and needs no
 coorientation.
 
-* **Locality.** The arguments are local, and use that `X_V` restricts to open subsets: if `D` is
-  the kernel of a contact form `γ` on an open subset `U`, then on `U` the field `X_V` is the contact
-  Hamiltonian vector field of `γ(V)`, the function representing `[V]` in the trivialization of `L`
-  given by `γ`
-  (`TauCeti.IsContactDistribution.contactVectorField_eq_contactHamiltonianVectorField_of_opens`).
-  Such forms exist near every point (`TauCeti.IsContactDistribution.exists_opens_isContactForm`).
-* **Regularity.** The fields `(u, x) ↦ X_u(x)` are jointly smooth
-  (`TauCeti.IsContactDistribution.contMDiff_contactVectorField_uncurry`): near each point they are
-  contact Hamiltonian vector fields of a local contact form.
-* **The flow preserves `D`.** Wherever the time-dependent flow `φ_{s,t}` of `X_u` is defined, its
-  differential maps `D` onto `D`
-  (`TauCeti.IsContactDistribution.map_mfderiv_timeDependentFlowOf_contactVectorField`). Over short
-  times and near a point the flow stays in an open set carrying a contact form `γ`, where it
-  rescales `γ`; the composition law propagates this along whole trajectories. Near a set `K` of
-  zeros of all the `X_u`, each time map is a partial diffeomorphism fixing `K` and preserving `D`
-  (`exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`, in the namespace
-  `TauCeti.IsContactDistribution`).
-* **Second-order zeros.** Suppose that in a contact form `γ` on an open subset defining `D` the
-  functions `G_u = γ(V_u)` vanish together with their differentials at `p`. Then every `X_u`
-  vanishes at `p` (`TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero` for
-  each `u`), the differential of the flow at `p` preserves `γ_p`, so it induces the identity on the
-  contact line
-  (`apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`), and the differentials
-  `A(u) = dφ_{s,u}(p)` solve `A' = L_t A` for the linearization `L_t`, which takes values in `D p`
-  and is determined by `dγ_p(L_t w, v) = -Hess G_t (p) (w, v)` for `v ∈ D p`
-  (`hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`, both in the namespace
-  `TauCeti.IsContactDistribution`).
+* *Locality.* The arguments are local, and use that $`X_V` restricts to open subsets: if $`D` is the
+  kernel of a contact form $`\gamma` on an open subset $`U`, then on $`U` the field $`X_V` is the
+  contact Hamiltonian vector field of $`\gamma(V)`, the function representing $`[V]` in the
+  trivialization of $`L` given by $`\gamma`
+  ({name}`TauCeti.IsContactDistribution.contactVectorField_eq_contactHamiltonianVectorField_of_opens`).
+  Such forms exist near every point
+  ({name}`TauCeti.IsContactDistribution.exists_opens_isContactForm`).
+* *Regularity.* The fields $`(u, x) \mapsto X_u(x)` are jointly smooth
+  ({forward}`TauCeti.IsContactDistribution.contMDiff_contactVectorField_uncurry`): near each point
+  they are contact Hamiltonian vector fields of a local contact form.
+* *The flow preserves $`D`.* Wherever the time-dependent flow $`\varphi_{s,t}` of $`X_u` is defined,
+  its differential maps $`D` onto $`D`
+  ({forward}`TauCeti.IsContactDistribution.map_mfderiv_timeDependentFlowOf_contactVectorField`).
+  Over short times and near a point the flow stays in an open set carrying a contact form $`\gamma`,
+  where it rescales $`\gamma`; the composition law propagates this along whole trajectories. Near a
+  set $`K` of zeros of all the $`X_u`, each time map is a partial diffeomorphism fixing $`K` and
+  preserving $`D`
+  ({forward (full := TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero)}`exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`,
+  in the namespace {name}`TauCeti.IsContactDistribution`).
+* *Second-order zeros.* Suppose that in a contact form $`\gamma` on an open subset defining $`D` the
+  functions $`G_u = \gamma(V_u)` vanish together with their differentials at $`p`. Then every $`X_u`
+  vanishes at $`p` ({name}`TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero`
+  for each $`u`), the differential of the flow at $`p` preserves $`\gamma_p`, so it induces the
+  identity on the contact line
+  ({forward (full := TauCeti.IsContactDistribution.apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens)}`apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`),
+  and the differentials $`A(u) = d\varphi_{s,u}(p)` solve $`A' = L_t A` for the linearization
+  $`L_t`, which takes values in $`D_p` and is determined by
+  $`d\gamma_p(L_t w, v) = -\operatorname{Hess} G_t(p)(w, v)` for $`v \in D p`
+  ({forward (full := TauCeti.IsContactDistribution.hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens)}`hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`,
+  both in the namespace {name}`TauCeti.IsContactDistribution`).
 
 This is the flow which corrects the conformal symplectic normal map in the isotropic
 neighbourhood theorem for contact structures whose contact line may be nontrivial. There the
-section of `L` vanishes to second order along the isotropic
+section of $`L` vanishes to second order along the isotropic
 submanifold, so its flow fixes the submanifold and its contact line, and its normal maps are
 computed in any local contact form from the Hessians of the local Hamiltonians.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.IsContactDistribution`.
+All declarations are in the namespace {name}`TauCeti.IsContactDistribution`.
 
-* `contMDiff_contactVectorField_uncurry`: the contact vector fields of a time-dependent section are
-  jointly smooth.
-* `map_mfderiv_timeDependentFlowOf_contactVectorField`: their flow preserves the contact
-  structure.
-* `exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`: the time maps near a
-  set of zeros.
-* `apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`,
-  `hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`: the differential of the
-  flow at a second-order zero of the section.
+* {forward (full := TauCeti.IsContactDistribution.contMDiff_contactVectorField_uncurry)}`contMDiff_contactVectorField_uncurry`:
+  the contact vector fields of a time-dependent section are jointly smooth.
+* {forward (full := TauCeti.IsContactDistribution.map_mfderiv_timeDependentFlowOf_contactVectorField)}`map_mfderiv_timeDependentFlowOf_contactVectorField`:
+  their flow preserves the contact structure.
+* {forward (full := TauCeti.IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero)}`exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero`:
+  the time maps near a set of zeros.
+* {forward (full := TauCeti.IsContactDistribution.apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens)}`apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens`,
+  {forward (full := TauCeti.IsContactDistribution.hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens)}`hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens`:
+  the differential of the flow at a second-order zero of the section.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.3 (contact vector fields and their flows) and Section 2.5 (the isotropic
   neighbourhood theorem).
-* P. Libermann, C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, D. Reidel, 1987,
+* P. Libermann, C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, D. Reidel, 1987,
   Chapter V, Section 13 (infinitesimal automorphisms of a contact structure).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, J. Differential Geom. 16
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, J. Differential Geom. 16
   (1981), 125–128.
 -/
 
@@ -122,8 +128,9 @@ private theorem contMDiff_apply_restrict {U : Opens M} (γ : SmoothForm I U ℝ 
 variable (hD : IsContactDistribution I ∞ D)
 include hD
 
-/-- On an open subset carrying a contact form `γ` with kernel `D`, the contact vector fields of a
-time-dependent section are the contact Hamiltonian vector fields of its `γ`-components. -/
+/-- On an open subset carrying a contact form {lean}`γ` with kernel {lean}`D`, the contact vector
+fields of a time-dependent section are the contact Hamiltonian vector fields of its
+{lean}`γ`-components. -/
 private theorem contactVectorField_eq_of_opens {U : Opens M} {γ : SmoothForm I U ℝ 1}
     (hγ : γ.IsContactForm)
     (hγD : ∀ y : U,
@@ -134,7 +141,7 @@ private theorem contactVectorField_eq_of_opens {U : Opens M} {γ : SmoothForm I 
   funext <| hD.contactVectorField_eq_contactHamiltonianVectorField_of_opens
     (contMDiff_slice hV u) hγ hγD
 
-/-- The same identification at a point, with the tangent vector read in `M`. -/
+/-- The same identification at a point, with the tangent vector read in {lean}`M`. -/
 private theorem contactVectorField_apply_eq_of_opens {U : Opens M} {γ : SmoothForm I U ℝ 1}
     (hγ : γ.IsContactForm)
     (hγD : ∀ y : U,
@@ -145,10 +152,10 @@ private theorem contactVectorField_apply_eq_of_opens {U : Opens M} {γ : SmoothF
   rw [Manifold.mfderiv_subtype_val_apply]
   exact congrFun (contactVectorField_eq_of_opens hV hD hγ hγD u) y
 
-/-- **The contact vector fields of a time-dependent section are jointly smooth.** For a smooth
-contact structure `D` and a jointly smooth time-dependent vector field `V`, the contact vector
-fields `X_u` of the sections `[V_u]` of the contact line form a jointly smooth time-dependent
-vector field. No contact form or coorientation of `D` is needed. -/
+/-- *The contact vector fields of a time-dependent section are jointly smooth.* For a smooth contact
+structure {lean}`D` and a jointly smooth time-dependent vector field {lean}`V`, the contact vector
+fields $`X_u` of the sections $`[V_u]` of the contact line form a jointly smooth time-dependent
+vector field. No contact form or coorientation of {lean}`D` is needed. -/
 theorem IsContactDistribution.contMDiff_contactVectorField_uncurry :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun p : ℝ × M ↦
@@ -163,10 +170,11 @@ theorem IsContactDistribution.contMDiff_contactVectorField_uncurry :
 
 variable [I.Boundaryless]
 
-/-- **The local step: the flow preserves `D` inside an open subset carrying a contact form.** If
-the flow of the restriction of the contact vector fields `X_u` to an open subset `U`, on which `D`
-is the kernel of a contact form, runs from `(s, z)` up to time `t`, then the differential of the
-flow of `X_u` on `M` maps `D` at `z` into `D` at the image of `z`. -/
+/-- *The local step: the flow preserves {lean}`D` inside an open subset carrying a contact form.* If
+the flow of the restriction of the contact vector fields $`X_u` to an open subset {lean}`U`, on
+which {lean}`D` is the kernel of a contact form, runs from $`(s, z)` up to time {lean}`t`, then the
+differential of the flow of $`X_u` on {lean}`M` maps {lean}`D` at {lean}`z` into {lean}`D` at the
+image of {lean}`z`. -/
 private theorem mfderiv_timeDependentFlowOf_mem_of_opens {U : Opens M} {γ : SmoothForm I U ℝ 1}
     (hγ : γ.IsContactForm)
     (hγD : ∀ y : U,
@@ -195,11 +203,12 @@ private theorem mfderiv_timeDependentFlowOf_mem_of_opens {U : Opens M} {γ : Smo
   simp only [_root_.smul_apply, smul_eq_mul, h0, mul_zero] at h
   exact h
 
-/-- **The flow of the contact vector fields of a time-dependent section preserves the contact
-structure.** For a smooth contact structure `D` on a boundaryless manifold and a jointly smooth
-time-dependent vector field `V`, wherever the flow `φ` of the contact vector fields `X_u` of the
-sections `[V_u]` of the contact line runs from `(s, x)` up to time `t`, its differential maps the
-hyperplane `D x` onto `D (φ_{s,t} x)`. No contact form, coorientation or compactness is needed. -/
+/-- *The flow of the contact vector fields of a time-dependent section preserves the contact
+structure.* For a smooth contact structure {lean}`D` on a boundaryless manifold and a jointly smooth
+time-dependent vector field {lean}`V`, wherever the flow $`\varphi` of the contact vector fields
+$`X_u` of the sections $`[V_u]` of the contact line runs from $`(s, x)` up to time {lean}`t`, its
+differential maps the hyperplane {lean}`D x` onto $`D (\varphi_{s,t} x)`. No contact form,
+coorientation or compactness is needed. -/
 theorem IsContactDistribution.map_mfderiv_timeDependentFlowOf_contactVectorField {s t : ℝ}
     {x : M} (h : ((s, t), x) ∈ timeDependentFlowDomain fun u ↦ contactVectorField I D (V u)) :
     (D x).map
@@ -229,12 +238,13 @@ theorem IsContactDistribution.map_mfderiv_timeDependentFlowOf_contactVectorField
   have h' := mfderiv_timeDependentFlowOf_mem_of_opens hV hD hγ hγD hback hv
   rwa [← (timeDependentFlowOf_restrict_opens hX₁ hback).2, hback'] at h'
 
-/-- **The time maps of the flow near a set of zeros.** For a smooth contact structure `D` on a
-boundaryless manifold, a jointly smooth time-dependent vector field `V`, and a set `K` of points at
-which every contact vector field `X_u` of `[V_u]` vanishes, the time map `φ_{s,t}` of the flow of
-`X_u` is a smooth partial diffeomorphism whose source and target are open neighbourhoods of `K`,
-which fixes every point of `K` and whose differential maps `D` onto `D` at every point of its
-source. Neither `K` nor `M` need be compact. -/
+/-- *The time maps of the flow near a set of zeros.* For a smooth contact structure {lean}`D` on a
+boundaryless manifold, a jointly smooth time-dependent vector field {lean}`V`, and a set {lean}`K`
+of points at which every contact vector field $`X_u` of $`[V_u]` vanishes, the time map
+$`\varphi_{s,t}` of the flow of $`X_u` is a smooth partial diffeomorphism whose source and target
+are open neighbourhoods of {lean}`K`, which fixes every point of {lean}`K` and whose differential
+maps {lean}`D` onto {lean}`D` at every point of its source. Neither {lean}`K` nor {lean}`M` need be
+compact. -/
 theorem IsContactDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_contactVectorField_eq_zero
     {K : Set M} (hK : ∀ p ∈ K, ∀ u, contactVectorField I D (V u) p = 0) (s t : ℝ) :
     ∃ φ : PartialDiffeomorph I I M M ∞,
@@ -269,7 +279,7 @@ variable {U : Opens M} {γ : SmoothForm I U ℝ 1} (hγ : γ.IsContactForm)
 include hγ hγD hp
 
 /-- The differential of the flow at a second-order zero is that of the flow of the contact
-Hamiltonian fields of the `γ`-components, computed in the open subset. -/
+Hamiltonian fields of the {lean}`γ`-components, computed in the open subset. -/
 private theorem mfderiv_timeDependentFlowOf_apply_eq_of_opens (s t : ℝ) (v : E) :
     mfderiv I I (timeDependentFlowOf (fun u ↦ contactVectorField I D (V u)) s t) p v =
       mfderiv I I (timeDependentFlowOf (fun u ↦ γ.contactHamiltonianVectorField
@@ -283,11 +293,12 @@ private theorem mfderiv_timeDependentFlowOf_apply_eq_of_opens (s t : ℝ) (v : E
   exact congrArg (fun Y ↦ mfderiv I I (timeDependentFlowOf Y s t) p v)
     (funext (contactVectorField_eq_of_opens hV hD hγ hγD))
 
-/-- **At a second-order zero the flow induces the identity on the contact line.** If, in a contact
-form `γ` on an open subset defining `D`, the `γ`-components of the sections `[V_u]` vanish
-together with their differentials at `p`, then the flow `φ` of the contact vector fields fixes `p`
-(`TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero`), and its differential
-at `p` preserves `γ_p`: `γ_p(dφ_{s,t}(p) v) = γ_p(v)`. -/
+/-- *At a second-order zero the flow induces the identity on the contact line.* If, in a contact
+form {lean}`γ` on an open subset defining {lean}`D`, the {lean}`γ`-components of the sections
+$`[V_u]` vanish together with their differentials at {lean}`p`, then the flow $`\varphi` of the
+contact vector fields fixes {lean}`p`
+({name}`TauCeti.IsContactDistribution.contactVectorField_eq_zero_of_jet_eq_zero`), and its
+differential at {lean}`p` preserves $`\gamma_p`: $`\gamma_p(d\varphi_{s,t}(p) v) = \gamma_p(v)`. -/
 theorem IsContactDistribution.apply_mfderiv_timeDependentFlowOf_contactVectorField_of_opens
     (s t : ℝ) (v : E) :
     γ.val p ![(mfderiv I I (timeDependentFlowOf (fun u ↦ contactVectorField I D (V u)) s t) p v :
@@ -296,13 +307,14 @@ theorem IsContactDistribution.apply_mfderiv_timeDependentFlowOf_contactVectorFie
   exact hγ.apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField
     ((contMDiff_apply_restrict hV γ).of_le (by simp)) hp s t v
 
-/-- **The variational equation of the flow at a second-order zero of a section.** If, in a contact
-form `γ` on an open subset defining `D`, the `γ`-components `G_u` of the sections `[V_u]` vanish
-together with their differentials at `p`, then the differentials `A(u) = dφ_{s,u}(p)` of the flow
-of the contact vector fields have derivative `B` at time `t` exactly when every `B w` lies in the
-contact hyperplane and `dγ_p(B w, v) = -Hess G_t (p) (A(t) w, v)` for every `v` in it. So `A`
-solves `A' = L_t A` for the linearization `L_t`, determined by the Hessian of `G_t` at `p` through
-the Levi form `dγ_p`. -/
+/-- *The variational equation of the flow at a second-order zero of a section.* If, in a contact
+form {lean}`γ` on an open subset defining {lean}`D`, the {lean}`γ`-components $`G_u` of the sections
+$`[V_u]` vanish together with their differentials at {lean}`p`, then the differentials
+$`A(u) = d\varphi_{s,u}(p)` of the flow of the contact vector fields have derivative {lean}`B` at
+time {lean}`t` exactly when every $`B w` lies in the contact hyperplane and
+$`d\gamma_p(B w, v) = -\operatorname{Hess} G_t(p)(A(t) w, v)` for every $`v` in it. So $`A` solves
+$`A' = L_t A` for the linearization $`L_t`, determined by the Hessian of $`G_t` at {lean}`p` through
+the Levi form $`d\gamma_p`. -/
 theorem IsContactDistribution.hasDerivAt_mfderiv_timeDependentFlowOf_contactVectorField_iff_of_opens
     (s t : ℝ) (B : E →L[ℝ] E) :
     HasDerivAt (fun u ↦ (mfderiv I I

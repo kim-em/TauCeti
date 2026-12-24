@@ -8,51 +8,54 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import TauCeti.Geometry.Hodge.Polarization
 public import TauCeti.Geometry.Hodge.RationalSubstructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of rational Hodge substructures
 
 A polarization of a pure Hodge structure splits off every rational Hodge substructure: the
 orthogonal complement of the substructure for the rationalified polarizing form is again a rational
-Hodge substructure, and the two are complementary both over `ℚ` and after complexification. This is
-the semisimplicity statement for polarizable rational Hodge structures in the form the theory uses
-it — a subobject of a polarizable Hodge structure is a direct summand.
+Hodge substructure, and the two are complementary both over $`\mathbb{Q}` and after
+complexification. This is the semisimplicity statement for polarizable rational Hodge structures in
+the form the theory uses it — a subobject of a polarizable Hodge structure is a direct summand.
 
 Two facts about the polarizing form drive the argument, and neither of them needs the Hermitian
-Hodge metric. First, the Hodge–Riemann orthogonality of the components says the form pairs `H^{p,q}`
-only against `H^{q,p}`, so the orthogonal complement of a component-spanned subspace is again
-component-spanned: `TauCeti.Hodge.IsPolarization.orthogonal_le_iSup_inf_piece`, proved through the
-Hodge projections `TauCeti.Hodge.HodgeStructureOn.proj`. Second, on a component the Hodge–Riemann
-positivity makes the pairing of a vector with its conjugate nonzero; since the complexification of
-a rational subspace is conjugation-stable, no nonzero vector of it is orthogonal to all of it,
-which is `TauCeti.Hodge.IsPolarization.disjoint_orthogonal`.
+Hodge metric. First, the Hodge–Riemann orthogonality of the components says the form pairs
+$`H^{p,q}` only against $`H^{q,p}`, so the orthogonal complement of a component-spanned subspace is
+again component-spanned: {forward}`TauCeti.Hodge.IsPolarization.orthogonal_le_iSup_inf_piece`,
+proved through the Hodge projections {name}`TauCeti.Hodge.HodgeStructureOn.proj`. Second, on a
+component the Hodge–Riemann positivity makes the pairing of a vector with its conjugate nonzero;
+since the complexification of a rational subspace is conjugation-stable, no nonzero vector of it is
+orthogonal to all of it, which is {forward}`TauCeti.Hodge.IsPolarization.disjoint_orthogonal`.
 
 Rationality of the complement is not an extra hypothesis but a computation: the complexification of
-the rational orthogonal complement *is* the complex orthogonal complement
-(`TauCeti.Hodge.RationalHodgeSubstructure.rationalToComplexSubmodule_orthogonal`). One inclusion is
-the compatibility of the two scalar extensions of the integral form; the reverse holds because both
-subspaces complement the substructure, the rational one by Mathlib's
-`LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint` applied over `ℚ`.
+the rational orthogonal complement _is_ the complex orthogonal complement
+({forward}`TauCeti.Hodge.RationalHodgeSubstructure.rationalToComplexSubmodule_orthogonal`). One
+inclusion is the compatibility of the two scalar extensions of the integral form; the reverse holds
+because both subspaces complement the substructure, the rational one by Mathlib's
+{name}`LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint` applied over $`\mathbb{Q}`.
 
-The treatment follows Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2, and
-Peters–Steenbrink, *Mixed Hodge Structures*, §2.
+The treatment follows Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2, and
+Peters–Steenbrink, _Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsPolarization.orthogonal_le_iSup_inf_piece`: the orthogonal complement of a
-  component-spanned subspace is component-spanned.
-* `TauCeti.Hodge.IsPolarization.disjoint_orthogonal`: a conjugation-stable component-spanned
-  subspace meets its orthogonal complement trivially.
-* `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`: the orthogonal complement of a rational
-  Hodge substructure, again a rational Hodge substructure.
-* `TauCeti.Hodge.RationalHodgeSubstructure.isCompl_orthogonal`: it is a complement in the lattice
-  of rational Hodge substructures, with
-  `TauCeti.Hodge.RationalHodgeSubstructure.isCompl_WQ_orthogonal_WQ` and
-  `TauCeti.Hodge.RationalHodgeSubstructure.isCompl_WC_orthogonal_WC` the same statement for the
-  rational subspace and after complexification.
-* `TauCeti.Hodge.RationalHodgeSubstructure.bilinForm_orthogonal_top_eq_bot`: the
+* {forward}`TauCeti.Hodge.IsPolarization.orthogonal_le_iSup_inf_piece`: the orthogonal complement of
+  a component-spanned subspace is component-spanned.
+* {forward}`TauCeti.Hodge.IsPolarization.disjoint_orthogonal`: a conjugation-stable
+  component-spanned subspace meets its orthogonal complement trivially.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`: the orthogonal complement of a
+  rational Hodge substructure, again a rational Hodge substructure.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isCompl_orthogonal`: it is a complement in the
+  lattice of rational Hodge substructures, with
+  {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isCompl_WQ_orthogonal_WQ` and
+  {forward}`TauCeti.Hodge.RationalHodgeSubstructure.isCompl_WC_orthogonal_WC` the same statement for
+  the rational subspace and after complexification.
+* {forward}`TauCeti.Hodge.RationalHodgeSubstructure.bilinForm_orthogonal_top_eq_bot`: the
   rationalified polarizing form is nondegenerate.
-* `TauCeti.Hodge.exists_isCompl_of_isPolarizable`: every rational Hodge substructure of a
+* {forward}`TauCeti.Hodge.exists_isCompl_of_isPolarizable`: every rational Hodge substructure of a
   polarizable pure Hodge structure has an orthogonal direct-sum complement.
 -/
 
@@ -103,7 +106,7 @@ theorem proj_mem_orthogonal (hQ : IsPolarization hℂ hs Qint) {A : Submodule �
   intro w hw
   simpa using hker hw
 
-/-- **The orthogonal complement of a sub-Hodge structure is a sub-Hodge structure.** The orthogonal
+/-- *The orthogonal complement of a sub-Hodge structure is a sub-Hodge structure.* The orthogonal
 complement of a subspace spanned by its intersections with the Hodge components is again spanned by
 its intersections with the Hodge components. -/
 theorem orthogonal_le_iSup_inf_piece (hQ : IsPolarization hℂ hs Qint) {A : Submodule ℂ Vℂ}
@@ -112,7 +115,7 @@ theorem orthogonal_le_iSup_inf_piece (hQ : IsPolarization hℂ hs Qint) {A : Sub
       ⨆ p, LinearMap.BilinForm.orthogonal (bilinForm hℂ Qint) A ⊓ hs.piece p :=
   fun x hx ↦ hs.mem_iSup_of_proj_mem fun p ↦ ⟨hQ.proj_mem_orthogonal hA hx p, hs.proj_mem p x⟩
 
-/-- **A polarization is nondegenerate on a sub-Hodge structure.** A conjugation-stable subspace
+/-- *A polarization is nondegenerate on a sub-Hodge structure.* A conjugation-stable subspace
 spanned by its intersections with the Hodge components meets its orthogonal complement trivially:
 a nonzero vector of a Hodge component pairs nontrivially with its conjugate, which conjugation
 stability keeps inside the subspace. -/
@@ -197,10 +200,10 @@ private theorem disjoint_WQ_orthogonal_WQ :
 
 variable [Module.Finite ℚ Vℚ]
 
-/-- **A polarization splits a rational Hodge substructure off over `ℚ`.** Stated for the
-orthogonal complement as a plain subspace; `isCompl_WQ_orthogonal_WQ` is the same statement for
-the rational Hodge substructure `orthogonal P W`, which is only available once the complement has
-been shown to be one. -/
+/-- *A polarization splits a rational Hodge substructure off over $`\mathbb{Q}`.* Stated for the
+orthogonal complement as a plain subspace; {forward}`isCompl_WQ_orthogonal_WQ` is the same statement
+for the rational Hodge substructure {lean}`orthogonal P W`, which is only available once the
+complement has been shown to be one. -/
 private theorem isCompl_orthogonal_WQ :
     IsCompl W.WQ (LinearMap.BilinForm.orthogonal (bilinForm hℚ P.Qint) W.WQ) :=
   (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (isRefl_bilinForm P)).2
@@ -216,7 +219,7 @@ private theorem isCompl_WC_rationalToComplexSubmodule_orthogonal :
   rw [codisjoint_iff, WC_def, ← rationalToComplexSubmodule_sup,
     (isCompl_orthogonal_WQ P W).sup_eq_top, rationalToComplexSubmodule_top]
 
-/-- **The orthogonal complement of a rational Hodge substructure is defined over `ℚ`:** the
+/-- *The orthogonal complement of a rational Hodge substructure is defined over $`\mathbb{Q}`:* the
 complexification of the rational orthogonal complement is the complex orthogonal complement. Both
 subspaces complement the complexified substructure and one contains the other, so they agree. -/
 theorem rationalToComplexSubmodule_orthogonal :
@@ -227,7 +230,7 @@ theorem rationalToComplexSubmodule_orthogonal :
     (isCompl_WC_rationalToComplexSubmodule_orthogonal P W).symm.codisjoint
     (disjoint_WC_orthogonal P W)).1 (rationalToComplexSubmodule_orthogonal_le P W)
 
-/-- **The orthogonal complement of a rational Hodge substructure** for a chosen polarization: the
+/-- *The orthogonal complement of a rational Hodge substructure* for a chosen polarization: the
 orthogonal complement of its rational subspace. It is again a rational Hodge substructure, because
 its complexification is the complex orthogonal complement, and that is spanned by its intersections
 with the Hodge components. -/
@@ -249,17 +252,17 @@ theorem orthogonal_WC : (orthogonal P W).WC = LinearMap.BilinForm.orthogonal P.Q
   rw [WC_def, orthogonal_WQ]
   exact rationalToComplexSubmodule_orthogonal P W
 
-/-- **A polarization splits a rational Hodge substructure off**, over `ℚ`. -/
+/-- *A polarization splits a rational Hodge substructure off*, over $`\mathbb{Q}`. -/
 theorem isCompl_WQ_orthogonal_WQ : IsCompl W.WQ (orthogonal P W).WQ :=
   isCompl_orthogonal_WQ P W
 
-/-- **A polarization splits a rational Hodge substructure off** in the lattice of rational Hodge
+/-- *A polarization splits a rational Hodge substructure off* in the lattice of rational Hodge
 substructures: the orthogonal complement is a complement there, not merely a complementary
 subspace. -/
 theorem isCompl_orthogonal : IsCompl W (orthogonal P W) :=
   isCompl_iff_WQ.2 (isCompl_WQ_orthogonal_WQ P W)
 
-/-- **A polarization splits a rational Hodge substructure off**, after complexification. -/
+/-- *A polarization splits a rational Hodge substructure off*, after complexification. -/
 theorem isCompl_WC_orthogonal_WC : IsCompl W.WC (orthogonal P W).WC := by
   rw [orthogonal_WC, ← rationalToComplexSubmodule_orthogonal P W]
   exact isCompl_WC_rationalToComplexSubmodule_orthogonal P W
@@ -276,9 +279,9 @@ theorem bilinForm_orthogonal_top_eq_bot :
 
 end RationalHodgeSubstructure
 
-/-- **Semisimplicity of polarizable rational Hodge structures.** Every rational Hodge substructure
-of a polarizable pure Hodge structure has a complement, both over `ℚ` and after complexification,
-orthogonal to it for some polarization. -/
+/-- *Semisimplicity of polarizable rational Hodge structures.* Every rational Hodge substructure of
+a polarizable pure Hodge structure has a complement, both over $`\mathbb{Q}` and after
+complexification, orthogonal to it for some polarization. -/
 theorem exists_isCompl_of_isPolarizable [Module.Finite ℚ Vℚ] (h : IsPolarizable hℂ hs)
     (W : RationalHodgeSubstructure hℚ hs) :
     ∃ P : Polarization hℂ hs, ∃ W' : RationalHodgeSubstructure hℚ hs,

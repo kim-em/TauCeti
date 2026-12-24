@@ -11,66 +11,75 @@ import Mathlib.Analysis.Matrix.MeasurableSpace
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Data.Fintype.Fin
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant measure on affine flats
 
-An affine `k`-flat of `ℝ^d = EuclideanSpace ℝ (Fin d)` is parametrized as `ϑ (L_k + y)`, where
-`L_k` is the span of the first `k` coordinate vectors, `ϑ` is an orthogonal matrix and `y` is a
-point of the complementary coordinates `i ≥ k`. The coordinate flat `L_k + y` is
-`TauCeti.standardFlat k y`, its rotation by `ϑ` is `TauCeti.affineFlat k ϑ y`, and the **flat
-measure** `TauCeti.flatMeasure d k` on the parameters `(ϑ, y)` is the product of the rotation
-probability `TauCeti.rotationMeasure d` and Lebesgue measure on the coordinates `i ≥ k`. No
-quotient by the stabilizer of a flat is taken: the parameters describe each flat many times, and
-the flat measure is a measure on the parameters.
+An affine $`k`-flat of $`\mathbb{R}^d` = {forward_lean}`EuclideanSpace ℝ (Fin d)` is parametrized as
+$`\vartheta (L_k + y)`, where $`L_k` is the span of the first $`k` coordinate vectors, $`\vartheta`
+is an orthogonal matrix and $`y` is a point of the complementary coordinates $`i \ge k`. The
+coordinate flat $`L_k + y` is {forward_lean}`TauCeti.standardFlat k y`, its rotation by $`\vartheta`
+is {forward_lean}`TauCeti.affineFlat k ϑ y`, and the *flat measure*
+{forward_lean}`TauCeti.flatMeasure d k` on the parameters $`(\vartheta, y)` is the product of the
+rotation probability {forward_lean}`TauCeti.rotationMeasure d` and Lebesgue measure on the
+coordinates $`i \ge k`. No quotient by the stabilizer of a flat is taken: the parameters describe
+each flat many times, and the flat measure is a measure on the parameters.
 
-A rigid motion `x ↦ η x + s` carries the flat with parameters `(ϑ, y)` to the flat with
-parameters `(η ϑ, y + π((η ϑ)⁻¹ s))`, where `π` keeps the coordinates `i ≥ k`. This map of the
-parameters is a left translation in `ϑ` followed by a translation in `y` depending on `ϑ`, so
-it preserves the flat measure. Every affine isometry of `ℝ^d` is a rigid motion. The flat
-`ϑ (L_k + y)` meets the closed ball of radius `r` about `0` exactly when the Euclidean norm of
-`y` is at most `r`; hence the flats meeting the closed unit ball have flat measure `ω_{d-k}`, the
-volume of the unit ball of `ℝ^{d-k}`. For `k ≥ d` there are no coordinates `i ≥ k`, every flat
-is the whole space, and this value is `ω_0 = 1`.
+A rigid motion $`x \mapsto \eta x + s` carries the flat with parameters $`(\vartheta, y)` to the
+flat with parameters $`(\eta \vartheta, y + \pi((\eta \vartheta)^{-1} s))`, where $`\pi` keeps the
+coordinates $`i \ge k`. This map of the parameters is a left translation in $`\vartheta` followed by
+a translation in $`y` depending on $`\vartheta`, so it preserves the flat measure. Every affine
+isometry of $`\mathbb{R}^d` is a rigid motion. The flat $`\vartheta (L_k + y)` meets the closed ball
+of radius $`r` about $`0` exactly when the Euclidean norm of $`y` is at most $`r`; hence the flats
+meeting the closed unit ball have flat measure $`\omega_{d-k}`, the volume of the unit ball of
+$`\mathbb{R}^{d-k}`. For $`k \ge d` there are no coordinates $`i \ge k`, every flat is the whole
+space, and this value is $`\omega_0 = 1`.
 
-The direction of the flat `ϑ (L_k + y)` is the rotated coordinate subspace `ϑ L_k`
-(`TauCeti.rotateSubspace`), so two flats that are translates of each other have the same rotated
-coordinate subspace. For fixed `ϑ`, `y` and `ϑ'`, the offsets `y'` for which `ϑ (L_k + y)` and
-`ϑ' (L_k + y')` meet lie in an affine subspace whose direction is an image of `ϑ L_k`, of dimension
-at most `k`; for `2k < d` this is less than the dimension `d - k` of the offsets, so these offsets
-form a Lebesgue null set. These facts give the general position of Poisson flat processes.
+The direction of the flat $`\vartheta (L_k + y)` is the rotated coordinate subspace $`\vartheta L_k`
+({name}`TauCeti.rotateSubspace`), so two flats that are translates of each other have the same
+rotated coordinate subspace. For fixed $`\vartheta`, $`y` and $`\vartheta'`, the offsets $`y'` for
+which $`\vartheta (L_k + y)` and $`\vartheta' (L_k + y')` meet lie in an affine subspace whose
+direction is an image of $`\vartheta L_k`, of dimension at most $`k`; for $`2k < d` this is less
+than the dimension $`d - k` of the offsets, so these offsets form a Lebesgue null set. These facts
+give the general position of Poisson flat processes.
 
 ## Main definitions
 
-* `TauCeti.standardFlat`: the coordinate flat `L_k + y`.
-* `TauCeti.affineFlat`: the affine flat `ϑ (L_k + y)`.
-* `TauCeti.flatMeasure`: the invariant measure on affine `k`-flats, in the parameters `(ϑ, y)`.
+* {forward}`TauCeti.standardFlat`: the coordinate flat $`L_k + y`.
+* {forward}`TauCeti.affineFlat`: the affine flat $`\vartheta (L_k + y)`.
+* {forward}`TauCeti.flatMeasure`: the invariant measure on affine $`k`-flats, in the parameters
+  $`(\vartheta, y)`.
 
 ## Main results
 
-* `TauCeti.image_motion_affineFlat`, `AffineIsometryEquiv.image_affineFlat`: the image of
-  an affine flat under a rigid motion or an affine isometry, in the parameters.
-* `TauCeti.measurePreserving_flatMeasure_motion`: a rigid motion acts on the parameters of the
-  flats by a map that preserves the flat measure.
-* `TauCeti.affineFlat_inter_closedBall_nonempty_iff`: the flat `ϑ (L_k + y)` meets the closed
-  ball of radius `r` about `0` if and only if `‖y‖ ≤ r`.
-* `TauCeti.flatMeasure_setOf_affineFlat_inter_closedBall_nonempty`: the flats meeting the closed
-  unit ball have flat measure `ω_{d-k}`.
-* `TauCeti.flatMeasure_spec`: every affine isometry acts on the parameters by a measure-preserving
-  map, and the flats meeting the closed unit ball have flat measure `ω_{d-k}`.
-* `TauCeti.sub_mem_rotateSubspace_coordSubspace_iff`: the direction of `ϑ (L_k + y)` is `ϑ L_k`.
-* `TauCeti.rotateSubspace_coordSubspace_eq_of_image_add_affineFlat`: flats that are translates of
-  each other have the same direction.
-* `TauCeti.measurableSet_setOf_affineFlat_inter_nonempty`: the pairs of parameters whose flats meet
-  form a measurable set.
-* `TauCeti.volume_setOf_affineFlat_inter_nonempty`: for `2k < d`, the offsets of the flats with a
-  given rotation that meet a fixed flat form a Lebesgue null set.
+* {forward}`TauCeti.image_motion_affineFlat`, {forward}`AffineIsometryEquiv.image_affineFlat`: the
+  image of an affine flat under a rigid motion or an affine isometry, in the parameters.
+* {forward}`TauCeti.measurePreserving_flatMeasure_motion`: a rigid motion acts on the parameters of
+  the flats by a map that preserves the flat measure.
+* {forward}`TauCeti.affineFlat_inter_closedBall_nonempty_iff`: the flat $`\vartheta (L_k + y)` meets
+  the closed ball of radius $`r` about $`0` if and only if $`\|y\| \le r`.
+* {forward}`TauCeti.flatMeasure_setOf_affineFlat_inter_closedBall_nonempty`: the flats meeting the
+  closed unit ball have flat measure $`\omega_{d-k}`.
+* {forward}`TauCeti.flatMeasure_spec`: every affine isometry acts on the parameters by a
+  measure-preserving map, and the flats meeting the closed unit ball have flat measure
+  $`\omega_{d-k}`.
+* {forward}`TauCeti.sub_mem_rotateSubspace_coordSubspace_iff`: the direction of
+  $`\vartheta (L_k + y)` is $`\vartheta L_k`.
+* {forward}`TauCeti.rotateSubspace_coordSubspace_eq_of_image_add_affineFlat`: flats that are
+  translates of each other have the same direction.
+* {forward}`TauCeti.measurableSet_setOf_affineFlat_inter_nonempty`: the pairs of parameters whose
+  flats meet form a measurable set.
+* {forward}`TauCeti.volume_setOf_affineFlat_inter_nonempty`: for $`2k < d`, the offsets of the flats
+  with a given rotation that meet a fixed flat form a Lebesgue null set.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 13.2.12
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 13.2.12
   and (13.9), p. 588.
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, (6.3.6)–(6.3.7),
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, (6.3.6)–(6.3.7),
   p. 144.
 -/
 
@@ -85,26 +94,26 @@ namespace TauCeti
 
 variable {d k : ℕ}
 
-/-- The **coordinate flat** `L_k + y` of `ℝ^d`: the points whose coordinates `i ≥ k` are the
-coordinates `y i` of `y`. -/
+/-- The *coordinate flat* $`L_k + y` of $`\mathbb{R}^d`: the points whose coordinates $`i \ge k` are
+the coordinates $`y(i)` of {lean}`y`. -/
 def standardFlat (k : ℕ) (y : {i : Fin d // k ≤ i.val} → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | ∀ i, x.ofLp i.val = y i}
 
-/-- The coordinate flat `L_k + y` is the set of points whose coordinates `i ≥ k` are those of
-`y`. -/
+/-- The coordinate flat $`L_k + y` is the set of points whose coordinates $`i \ge k` are those of
+{lean}`y`. -/
 theorem standardFlat_def (k : ℕ) (y : {i : Fin d // k ≤ i.val} → ℝ) :
     standardFlat k y = {x | ∀ i, x.ofLp i.val = y i} :=
   (rfl)
 
-/-- A point lies on the coordinate flat `L_k + y` if and only if its coordinates `i ≥ k` are
-those of `y`. -/
+/-- A point lies on the coordinate flat $`L_k + y` if and only if its coordinates $`i \ge k` are
+those of {lean}`y`. -/
 @[simp]
 theorem mem_standardFlat {y : {i : Fin d // k ≤ i.val} → ℝ} {x : EuclideanSpace ℝ (Fin d)} :
     x ∈ standardFlat k y ↔ ∀ i, x.ofLp i.val = y i := by
   rw [standardFlat_def, mem_ofPred_eq]
 
-/-- Translating the coordinate flat `L_k + y` by a vector `v` gives the coordinate flat through
-`y` plus the coordinates `i ≥ k` of `v`. -/
+/-- Translating the coordinate flat $`L_k + y` by a vector {lean}`v` gives the coordinate flat
+through {lean}`y` plus the coordinates $`i \ge k` of {lean}`v`. -/
 theorem image_add_right_standardFlat (y : {i : Fin d // k ≤ i.val} → ℝ)
     (v : EuclideanSpace ℝ (Fin d)) :
     (· + v) '' standardFlat k y = standardFlat k (y + fun i ↦ v.ofLp i.val) := by
@@ -112,20 +121,21 @@ theorem image_add_right_standardFlat (y : {i : Fin d // k ≤ i.val} → ℝ)
   simp only [image_add_right, mem_preimage, mem_standardFlat, WithLp.ofLp_add, WithLp.ofLp_neg,
     Pi.add_apply, Pi.neg_apply, add_neg_eq_iff_eq_add]
 
-/-- The **affine flat** `ϑ (L_k + y)` of `ℝ^d`: the image of the coordinate flat `L_k + y` under
-the rotation given by the orthogonal matrix `ϑ`. -/
+/-- The *affine flat* $`\vartheta (L_k + y)` of $`\mathbb{R}^d`: the image of the coordinate flat
+$`L_k + y` under the rotation given by the orthogonal matrix $`\vartheta`. -/
 def affineFlat (k : ℕ) (g : Matrix.orthogonalGroup (Fin d) ℝ)
     (y : {i : Fin d // k ≤ i.val} → ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   toLinearIsometryEquiv g '' standardFlat k y
 
-/-- The affine flat `ϑ (L_k + y)` is the image of `L_k + y` under the rotation `ϑ`. -/
+/-- The affine flat $`\vartheta (L_k + y)` is the image of $`L_k + y` under the rotation
+$`\vartheta`. -/
 theorem affineFlat_def (k : ℕ) (g : Matrix.orthogonalGroup (Fin d) ℝ)
     (y : {i : Fin d // k ≤ i.val} → ℝ) :
     affineFlat k g y = toLinearIsometryEquiv g '' standardFlat k y :=
   (rfl)
 
-/-- A point lies on the affine flat `ϑ (L_k + y)` if and only if its inverse rotation has
-coordinates `y` for `i ≥ k`. -/
+/-- A point lies on the affine flat $`\vartheta (L_k + y)` if and only if its inverse rotation has
+coordinates {lean}`y` for $`i \ge k`. -/
 @[simp]
 theorem mem_affineFlat {g : Matrix.orthogonalGroup (Fin d) ℝ}
     {y : {i : Fin d // k ≤ i.val} → ℝ} {x : EuclideanSpace ℝ (Fin d)} :
@@ -133,14 +143,15 @@ theorem mem_affineFlat {g : Matrix.orthogonalGroup (Fin d) ℝ}
   rw [affineFlat_def, LinearIsometryEquiv.image_eq_preimage_symm,
     mem_preimage, mem_standardFlat]
 
-/-- The affine flat with rotation `1` is the coordinate flat. -/
+/-- The affine flat with rotation $`1` is the coordinate flat. -/
 @[simp]
 theorem affineFlat_one (y : {i : Fin d // k ≤ i.val} → ℝ) :
     affineFlat k 1 y = standardFlat k y := by
   rw [affineFlat_def, map_one, LinearIsometryEquiv.coe_one, image_id]
 
-/-- A rigid motion `x ↦ η x + s` carries the affine flat with parameters `(ϑ, y)` to the affine
-flat with parameters `(η ϑ, y + π((η ϑ)⁻¹ s))`, where `π` keeps the coordinates `i ≥ k`. -/
+/-- A rigid motion $`x \mapsto \eta x + s` carries the affine flat with parameters $`(\vartheta, y)`
+to the affine flat with parameters $`(\eta \vartheta, y + \pi((\eta \vartheta)^{-1} s))`, where
+$`\pi` keeps the coordinates $`i \ge k`. -/
 theorem image_motion_affineFlat (h g : Matrix.orthogonalGroup (Fin d) ℝ)
     (s : EuclideanSpace ℝ (Fin d)) (y : {i : Fin d // k ≤ i.val} → ℝ) :
     motion h s '' affineFlat k g y =
@@ -153,9 +164,10 @@ theorem image_motion_affineFlat (h g : Matrix.orthogonalGroup (Fin d) ℝ)
   rw [affineFlat_def, affineFlat_def, ← image_comp, hcomp, image_comp,
     image_add_right_standardFlat]
 
-/-- An affine isometry `f` of `ℝ^d` carries the affine flat with parameters `(ϑ, y)` to the affine
-flat with parameters `(A ϑ, y + π((A ϑ)⁻¹ f(0)))`, where `A` is the orthogonal matrix of the linear
-part of `f` and `π` keeps the coordinates `i ≥ k`. -/
+/-- An affine isometry {lean}`f` of $`\mathbb{R}^d` carries the affine flat with parameters
+$`(\vartheta, y)` to the affine flat with parameters
+$`(A \vartheta, y + \pi((A \vartheta)^{-1} f(0)))`, where $`A` is the orthogonal matrix of the
+linear part of {lean}`f` and $`\pi` keeps the coordinates $`i \ge k`. -/
 theorem _root_.AffineIsometryEquiv.image_affineFlat
     (f : EuclideanSpace ℝ (Fin d) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin d))
     (g : Matrix.orthogonalGroup (Fin d) ℝ) (y : {i : Fin d // k ≤ i.val} → ℝ) :
@@ -168,9 +180,9 @@ theorem _root_.AffineIsometryEquiv.image_affineFlat
     (Matrix.UnitaryGroup.ofLinearIsometryEquiv f.linearIsometryEquiv) g (f 0) y
   rwa [f.motion_ofLinearIsometryEquiv] at h
 
-/-- The coordinate flat `L_k + y` meets the closed ball of radius `r` about `0` if and only if
-the Euclidean norm of `y` is at most `r`: the point of the flat nearest to `0` has the
-coordinates of `y` for `i ≥ k` and `0` for `i < k`. -/
+/-- The coordinate flat $`L_k + y` meets the closed ball of radius {lean}`r` about $`0` if and only
+if the Euclidean norm of {lean}`y` is at most {lean}`r`: the point of the flat nearest to $`0` has
+the coordinates of {lean}`y` for $`i \ge k` and $`0` for $`i < k`. -/
 theorem standardFlat_inter_closedBall_nonempty_iff (y : {i : Fin d // k ≤ i.val} → ℝ) (r : ℝ) :
     (standardFlat k y ∩ closedBall 0 r).Nonempty ↔ ‖WithLp.toLp 2 y‖ ≤ r := by
   have hmem (x : EuclideanSpace ℝ (Fin d)) : x ∈ standardFlat k y ↔
@@ -191,8 +203,8 @@ theorem standardFlat_inter_closedBall_nonempty_iff (y : {i : Fin d // k ≤ i.va
       rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← hsplit]
       simp
 
-/-- The affine flat `ϑ (L_k + y)` meets the closed ball of radius `r` about `0` if and only if the
-Euclidean norm of `y` is at most `r`. -/
+/-- The affine flat $`\vartheta (L_k + y)` meets the closed ball of radius {lean}`r` about $`0` if
+and only if the Euclidean norm of {lean}`y` is at most {lean}`r`. -/
 theorem affineFlat_inter_closedBall_nonempty_iff (g : Matrix.orthogonalGroup (Fin d) ℝ)
     (y : {i : Fin d // k ≤ i.val} → ℝ) (r : ℝ) :
     (affineFlat k g y ∩ closedBall 0 r).Nonempty ↔ ‖WithLp.toLp 2 y‖ ≤ r := by
@@ -200,9 +212,9 @@ theorem affineFlat_inter_closedBall_nonempty_iff (g : Matrix.orthogonalGroup (Fi
     map_zero]
   exact standardFlat_inter_closedBall_nonempty_iff y r
 
-/-- The **invariant measure on affine `k`-flats** of `ℝ^d`, in the parameters `(ϑ, y)` of the flat
-`ϑ (L_k + y)`: the product of the rotation probability on `O(d)` and Lebesgue measure on the
-coordinates `i ≥ k`. -/
+/-- The *invariant measure on affine {lean}`k`-flats* of $`\mathbb{R}^d`, in the parameters
+$`(\vartheta, y)` of the flat $`\vartheta (L_k + y)`: the product of the rotation probability on
+$`O(d)` and Lebesgue measure on the coordinates $`i \ge k`. -/
 def flatMeasure (d k : ℕ) :
     Measure (Matrix.orthogonalGroup (Fin d) ℝ × ({i : Fin d // k ≤ i.val} → ℝ)) :=
   (rotationMeasure d).prod volume
@@ -222,9 +234,9 @@ theorem flatMeasure_prod (S : Set (Matrix.orthogonalGroup (Fin d) ℝ))
     flatMeasure d k (S ×ˢ A) = rotationMeasure d S * volume A := by
   rw [flatMeasure_def, Measure.prod_prod]
 
-/-- A rigid motion `x ↦ η x + s` acts on the parameters of the affine `k`-flats by
-`(ϑ, y) ↦ (η ϑ, y + π((η ϑ)⁻¹ s))` (`TauCeti.image_motion_affineFlat`), and this map preserves
-the flat measure. -/
+/-- A rigid motion $`x \mapsto \eta x + s` acts on the parameters of the affine {lean}`k`-flats by
+$`(\vartheta, y) \mapsto (\eta \vartheta, y + \pi((\eta \vartheta)^{-1} s))`
+({name}`TauCeti.image_motion_affineFlat`), and this map preserves the flat measure. -/
 theorem measurePreserving_flatMeasure_motion (h : Matrix.orthogonalGroup (Fin d) ℝ)
     (s : EuclideanSpace ℝ (Fin d)) :
     MeasurePreserving (fun p : Matrix.orthogonalGroup (Fin d) ℝ × ({i : Fin d // k ≤ i.val} → ℝ) ↦
@@ -243,8 +255,9 @@ theorem measurePreserving_flatMeasure_motion (h : Matrix.orthogonalGroup (Fin d)
   exact (measurePreserving_mul_left (rotationMeasure d) h).skew_product hm
     (ae_of_all _ fun _ ↦ (measurePreserving_add_right volume _).map_eq)
 
-/-- The affine `k`-flats of `ℝ^d` that meet the closed unit ball have flat measure `ω_{d-k}`, the
-volume of the unit ball of `ℝ^{d-k}`; for `k ≥ d` this is `ω_0 = 1`. -/
+/-- The affine {lean}`k`-flats of $`\mathbb{R}^d` that meet the closed unit ball have flat measure
+$`\omega_{d-k}`, the volume of the unit ball of $`\mathbb{R}^{d-k}`; for $`k \ge d` this is
+$`\omega_0 = 1`. -/
 theorem flatMeasure_setOf_affineFlat_inter_closedBall_nonempty (d k : ℕ) :
     flatMeasure d k {p | (affineFlat k p.1 p.2 ∩ closedBall 0 1).Nonempty} =
       unitBallVolume (d - k) := by
@@ -259,10 +272,11 @@ theorem flatMeasure_setOf_affineFlat_inter_closedBall_nonempty (d k : ℕ) :
     (PiLp.volume_preserving_toLp _).measure_preimage measurableSet_closedBall.nullMeasurableSet]
   simp [volume_closedBall_eq_unitBallVolume_mul, hcard]
 
-/-- **The flat measure.** Every affine isometry `f` of `ℝ^d` acts on the parameters `(ϑ, y)` of
-the affine `k`-flats by a map `T` that preserves the flat measure and satisfies
-`affineFlat (T p) = f '' affineFlat p`, and the affine `k`-flats meeting the closed unit ball have
-flat measure `ω_{d-k}`, the volume of the unit ball of `ℝ^{d-k}`. -/
+/-- *The flat measure.* Every affine isometry $`f` of $`\mathbb{R}^d` acts on the parameters
+$`(\vartheta, y)` of the affine {lean}`k`-flats by a map $`T` that preserves the flat measure and
+satisfies $`\operatorname{affineFlat}(T(p)) = f(\operatorname{affineFlat}(p))`, and the affine
+{lean}`k`-flats meeting the closed unit ball have flat measure $`\omega_{d-k}`, the volume of the
+unit ball of $`\mathbb{R}^{d-k}`. -/
 theorem flatMeasure_spec (d k : ℕ) :
     (∀ f : EuclideanSpace ℝ (Fin d) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin d), ∃ T,
       MeasurePreserving T (flatMeasure d k) (flatMeasure d k) ∧
@@ -284,8 +298,9 @@ theorem affineFlat_nonempty (g : Matrix.orthogonalGroup (Fin d) ℝ)
   intro i
   simp [i.property]
 
-/-- The direction of the affine flat `ϑ (L_k + y)` is the rotated coordinate subspace `ϑ L_k`:
-for a point `x` of the flat, `x'` lies on the flat exactly when `x' - x` lies in `ϑ L_k`. -/
+/-- The direction of the affine flat $`\vartheta (L_k + y)` is the rotated coordinate subspace
+$`\vartheta L_k`: for a point {lean}`x` of the flat, {lean}`x'` lies on the flat exactly when
+$`x' - x` lies in $`\vartheta L_k`. -/
 theorem sub_mem_rotateSubspace_coordSubspace_iff {g : Matrix.orthogonalGroup (Fin d) ℝ}
     {y : {i : Fin d // k ≤ i.val} → ℝ} {x x' : EuclideanSpace ℝ (Fin d)}
     (hx : x ∈ affineFlat k g y) :
@@ -299,7 +314,7 @@ theorem sub_mem_rotateSubspace_coordSubspace_iff {g : Matrix.orthogonalGroup (Fi
   · rw [h ⟨i, hi⟩, hx ⟨i, hi⟩, sub_self]
 
 /-- Two affine flats that are translates of each other have the same direction: if
-`ϑ (L_k + y) + x = ϑ' (L_k + y')`, then `ϑ L_k = ϑ' L_k`. -/
+$`\vartheta (L_k + y) + x = \vartheta' (L_k + y')`, then $`\vartheta L_k = \vartheta' L_k`. -/
 theorem rotateSubspace_coordSubspace_eq_of_image_add_affineFlat
     {g g' : Matrix.orthogonalGroup (Fin d) ℝ} {y y' : {i : Fin d // k ≤ i.val} → ℝ}
     {x : EuclideanSpace ℝ (Fin d)} (h : (· + x) '' affineFlat k g y = affineFlat k g' y') :
@@ -318,7 +333,7 @@ theorem rotateSubspace_coordSubspace_eq_of_image_add_affineFlat
     _ ↔ v ∈ (rotateSubspace g' (coordSubspace d k)).toSubmodule := by
         rw [← sub_mem_rotateSubspace_coordSubspace_iff hzx, add_right_comm, add_sub_cancel_left]
 
-/-- The pairs of parameters whose affine `k`-flats meet form a measurable set. -/
+/-- The pairs of parameters whose affine {lean}`k`-flats meet form a measurable set. -/
 theorem measurableSet_setOf_affineFlat_inter_nonempty :
     MeasurableSet {p : (Matrix.orthogonalGroup (Fin d) ℝ × ({i : Fin d // k ≤ i.val} → ℝ)) ×
       (Matrix.orthogonalGroup (Fin d) ℝ × ({i : Fin d // k ≤ i.val} → ℝ)) |
@@ -353,8 +368,9 @@ theorem measurableSet_setOf_affineFlat_inter_nonempty :
   exact isClosedMap_fst_of_compactSpace _ ((hclosed.preimage (continuous_fst.fst.prodMk hval)).inter
     (hclosed.preimage (continuous_fst.snd.prodMk hval)))
 
-/-- For `2k < d`, the affine `k`-flats `ϑ' (L_k + y')` that meet a fixed affine `k`-flat
-`ϑ (L_k + y)` have offsets `y'` of Lebesgue measure zero, whatever the rotation `ϑ'`. -/
+/-- For $`2k < d`, the affine {lean}`k`-flats $`\vartheta' (L_k + y')` that meet a fixed affine
+{lean}`k`-flat $`\vartheta (L_k + y)` have offsets $`y'` of Lebesgue measure zero, whatever the
+rotation $`\vartheta'`. -/
 theorem volume_setOf_affineFlat_inter_nonempty (hk : 2 * k < d)
     (g g' : Matrix.orthogonalGroup (Fin d) ℝ) (y : {i : Fin d // k ≤ i.val} → ℝ) :
     volume {y' : {i : Fin d // k ≤ i.val} → ℝ |

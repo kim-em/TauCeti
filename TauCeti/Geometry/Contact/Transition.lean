@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Proportional
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Topology.LocallyConstant.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition functions for contact forms
@@ -21,19 +24,19 @@ transverse field. In particular, contactness depends only on the hyperplane fiel
 the same hyperplanes as a contact form is contact. Multipliers of either sign are allowed:
 preservation of a chosen coorientation would additionally require positivity.
 
-On a compact manifold, multiplying a form `β` with the kernel of a nowhere-vanishing form `α` by a
-suitable locally constant nowhere-vanishing function `c`, a nonzero constant of the sign of the
-transition function on each of the sets where that sign is constant, turns it into `f α` with `f`
-above any given bound (`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`). This is how
-Barraud, Damian, Humilière and Oancea, in their proof of Corollary E, reduce the contact forms
-defining the contact structure of the boundary of a Liouville domain to the forms `f α` with
-`f > 1`.
+On a compact manifold, multiplying a form $`\beta` with the kernel of a nowhere-vanishing form
+$`\alpha` by a suitable locally constant nowhere-vanishing function $`c`, a nonzero constant of the
+sign of the transition function on each of the sets where that sign is constant, turns it into
+$`f \alpha` with $`f` above any given bound
+({forward}`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`). This is how Barraud, Damian,
+Humilière and Oancea, in their proof of Corollary E, reduce the contact forms defining the contact
+structure of the boundary of a Liouville domain to the forms $`f \alpha` with $`f > 1`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, proof of Corollary E.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1.
 -/
 
@@ -75,11 +78,12 @@ theorem IsContactForm.isContactForm_of_kerDistribution_eq (hα : α.IsContactFor
     (kerDistribution_eq_iff_existsUnique_fun_smul hα.apply_ne_zero).mp hker
   exact (isContactForm_iff_of_eq_smul (hf.of_le (by simp)) hf₀ hmul).mpr hα
 
-/-- **Rescaling a form with the kernel of `α` above a bound.** Let `α` be a nowhere-vanishing
-one-form on a compact manifold and `β` a smooth one-form with the same kernel, `ker β = ker α`, such
-as another contact form defining the same contact structure. For every `a`, there is a locally
-constant nowhere-vanishing function `c`, a nonzero constant on each connected component, such that
-`c β = f α` for a smooth function `f > a`. -/
+/-- *Rescaling a form with the kernel of {lean}`α` above a bound.* Let {lean}`α` be a
+nowhere-vanishing one-form on a compact manifold and {lean}`β` a smooth one-form with the same
+kernel, $`\ker \beta = \ker \alpha`, such as another contact form defining the same contact
+structure. For every {lean}`a`, there is a locally constant nowhere-vanishing function $`c`, a
+nonzero constant on each connected component, such that $`c \beta = f \alpha` for a smooth function
+$`f > a`. -/
 theorem exists_isLocallyConstant_smul_eq_smul [CompactSpace M] (hα : ∀ x, α.val x ≠ 0)
     (hβ : β.kerDistribution = α.kerDistribution) (a : ℝ) :
     ∃ c f : M → ℝ, IsLocallyConstant c ∧ (∀ x, c x ≠ 0) ∧ ContMDiff I 𝓘(ℝ) ∞ f ∧

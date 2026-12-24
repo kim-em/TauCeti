@@ -8,29 +8,35 @@ module
 public import TauCeti.Geometry.Hodge.Tate.Twist
 public import TauCeti.Geometry.Hodge.WeightOne.Lattice.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homological Hodge structure of a lattice with a complex structure
 
-For a complex torus `V_ℝ / Λ`, the lattice `Λ = H₁` carries the **homological** Hodge structure:
-weight `-1`, with `H^{-1,0}` the `+i`-eigenspace of the complex structure `J` and `H^{0,-1}` the
-`-i`-eigenspace. Its Weil operator is `C = -J`. It is the Tate twist by one of the effective
-weight-one structure `TauCeti.AlmostComplexStructure.latticeHodgeStructure` of `-J`.
+For a complex torus $`V_{\mathbb{R}} / \Lambda`, the lattice $`\Lambda = H_1` carries the
+*homological* Hodge structure: weight $`-1`, with $`H^{-1,0}` the $`+i`-eigenspace of the complex
+structure $`J` and $`H^{0,-1}` the $`-i`-eigenspace. Its Weil operator is $`C = -J`. It is the Tate
+twist by one of the effective weight-one structure
+{name}`TauCeti.AlmostComplexStructure.latticeHodgeStructure` of $`-J`.
 
-The construction follows the Stanford VIGRE notes, *Complex theory of abelian varieties*,
-Definitions 1.13–1.14, and Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.
+The construction follows the Stanford VIGRE notes, _Complex theory of abelian varieties_,
+Definitions 1.13–1.14, and Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.RiemannForm.homological`: the weight `-1` Hodge structure, with
-  `homological_def` identifying it with the Tate twist.
-* `TauCeti.AlmostComplexStructure.RiemannForm.homological_F`: its Hodge filtration is `⊤` in
-  degrees `≤ -1`, the `-i`-eigenspace of `J` in degree `0`, and `⊥` above.
-* `TauCeti.AlmostComplexStructure.RiemannForm.homological_piece_neg_one`,
-  `TauCeti.AlmostComplexStructure.RiemannForm.homological_piece_zero`: `H^{-1,0}` and `H^{0,-1}`
-  are the `+i`- and `-i`-eigenspaces of `J`.
-* `TauCeti.AlmostComplexStructure.RiemannForm.homological_weilOperator`: the Weil operator is
-  `-J`.
+* {forward}`TauCeti.AlmostComplexStructure.RiemannForm.homological`: the weight $`-1` Hodge
+  structure, with
+  {forward (full := TauCeti.AlmostComplexStructure.RiemannForm.homological_def)}`homological_def`
+  identifying it with the Tate twist.
+* {forward}`TauCeti.AlmostComplexStructure.RiemannForm.homological_F`: its Hodge filtration is
+  $`\top` in degrees $`\le -1`, the $`-i`-eigenspace of $`J` in degree $`0`, and $`\bot` above.
+* {forward}`TauCeti.AlmostComplexStructure.RiemannForm.homological_piece_neg_one`,
+  {forward}`TauCeti.AlmostComplexStructure.RiemannForm.homological_piece_zero`: $`H^{-1,0}` and
+  $`H^{0,-1}` are the $`+i`- and $`-i`-eigenspaces of $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.RiemannForm.homological_weilOperator`: the Weil operator
+  is $`-J`.
 -/
 
 public section
@@ -49,19 +55,20 @@ namespace RiemannForm
 
 variable (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ)
 
-/-- The **homological Hodge structure** of a lattice with a complex structure `J` on its
-realification: the weight `-1` structure on `Λ = H₁` with `H^{-1,0}` the `+i`-eigenspace of `J`
-(`homological_piece_neg_one`) and Weil operator `-J` (`homological_weilOperator`). It is the Tate
-twist by one of the weight-one structure of `-J`. -/
+/-- The *homological Hodge structure* of a lattice with a complex structure {lean}`J` on its
+realification: the weight $`-1` structure on $`\Lambda = H_1` with $`H^{-1,0}` the $`+i`-eigenspace
+of {lean}`J` ({forward}`homological_piece_neg_one`) and Weil operator $`-J`
+({forward}`homological_weilOperator`). It is the Tate twist by one of the weight-one structure of
+$`-J`. -/
 noncomputable def homological : Hodge.HodgeStructure hℂ (-1) :=
   ((-J).latticeHodgeStructure hℂ).tateTwist 1
 
-/-- The homological structure is the Tate twist by one of the weight-one structure of `-J`. -/
+/-- The homological structure is the Tate twist by one of the weight-one structure of $`-J`. -/
 theorem homological_def : homological J hℂ = ((-J).latticeHodgeStructure hℂ).tateTwist 1 :=
   (rfl)
 
-/-- The Hodge filtration of the homological structure is top in degrees at most `-1`, the
-`-i`-eigenspace of `J` in degree zero, and bottom in positive degrees. -/
+/-- The Hodge filtration of the homological structure is top in degrees at most $`-1`, the
+$`-i`-eigenspace of {lean}`J` in degree zero, and bottom in positive degrees. -/
 @[simp]
 theorem homological_F (p : ℤ) :
     (homological J hℂ).F p = if p ≤ -1 then ⊤ else if p = 0 then
@@ -71,12 +78,12 @@ theorem homological_F (p : ℤ) :
   split_ifs <;> first | rfl | omega
 
 /-- The Hodge components of the homological structure are those of the weight-one structure of
-`-J`, shifted by one. -/
+$`-J`, shifted by one. -/
 theorem homological_piece (p : ℤ) :
     (homological J hℂ).piece p = ((-J).latticeHodgeStructure hℂ).piece (p + 1) := by
   rw [homological_def, Hodge.HodgeStructureOn.tateTwist_piece]
 
-/-- The component `H^{-1,0}` of the homological structure is the `+i`-eigenspace of `J`. -/
+/-- The component $`H^{-1,0}` of the homological structure is the $`+i`-eigenspace of {lean}`J`. -/
 @[simp]
 theorem homological_piece_neg_one :
     (homological J hℂ).piece (-1) =
@@ -85,7 +92,7 @@ theorem homological_piece_neg_one :
     latticeComplexification_neg]
   simp [Module.End.eigenspace_neg]
 
-/-- The component `H^{0,-1}` of the homological structure is the `-i`-eigenspace of `J`. -/
+/-- The component $`H^{0,-1}` of the homological structure is the $`-i`-eigenspace of {lean}`J`. -/
 @[simp]
 theorem homological_piece_zero :
     (homological J hℂ).piece 0 =
@@ -93,14 +100,14 @@ theorem homological_piece_zero :
   rw [homological_piece, zero_add, latticeHodgeStructure_piece_one, latticeComplexification_neg,
     Module.End.eigenspace_neg]
 
-/-- Every Hodge component of the homological structure other than `H^{-1,0}` and `H^{0,-1}`
+/-- Every Hodge component of the homological structure other than $`H^{-1,0}` and $`H^{0,-1}`
 vanishes. -/
 theorem homological_piece_eq_bot {p : ℤ} (hp : p ≠ -1) (hp' : p ≠ 0) :
     (homological J hℂ).piece p = ⊥ := by
   rw [homological_piece]
   exact (-J).latticeHodgeStructure_piece_eq_bot hℂ (by omega) (by omega)
 
-/-- **The Weil operator of the homological structure is `C = -J`.** -/
+/-- *The Weil operator of the homological structure is $`C = -J`.* -/
 @[simp]
 theorem homological_weilOperator :
     (homological J hℂ).weilOperator = -J.latticeComplexification hℂ := by

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # The minimal graph equation on the polar cover
 
@@ -24,7 +26,7 @@ preserves the equation.
 
 * T. H. Colding and W. P. Minicozzi II, *The space of embedded minimal surfaces of fixed
   genus in a 3-manifold IV*, Section 0.
-* T. H. Colding and W. P. Minicozzi II, *A Course in Minimal Surfaces*, Section 1.9.
+* T. H. Colding and W. P. Minicozzi II, _A Course in Minimal Surfaces_, Section 1.9.
 -/
 
 public noncomputable section

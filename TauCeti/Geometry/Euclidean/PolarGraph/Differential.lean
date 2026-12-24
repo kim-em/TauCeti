@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Complex.PolarCoord
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # The polar parametrization and deck invariance
 
-The Cartesian polar parametrization agrees with the covering projection on positive radii.
-Integral deck translations preserve the pullback Euclidean inner product. The formula
-`dr² + r² dθ²` for that inner product is `TauCeti.inner_fderivComplexPolarCoordSymm`.
+The Cartesian polar parametrization agrees with the covering projection on positive radii. Integral
+deck translations preserve the pullback Euclidean inner product. The formula
+$`dr^2 + r^2\, d\theta^2` for that inner product is
+{name}`TauCeti.inner_fderivComplexPolarCoordSymm`.
 -/
 
 public noncomputable section

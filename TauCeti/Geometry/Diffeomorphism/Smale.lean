@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Sphere
 public import Mathlib.Topology.Homotopy.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Smale conjecture for the three-sphere
 
-The reference homomorphism from the orthogonal group of `ℝ⁴` to the smooth
+The reference homomorphism from the orthogonal group of $`\mathbb{R}^4` to the smooth
 self-diffeomorphisms of the round three-sphere is already continuous for the weak Whitney
 topology.  This file records the sharp Smale conjecture: that this particular inclusion, rather
 than merely some homotopy equivalence between the two spaces, is itself a homotopy equivalence.
 
-The proposition is the formal shape of Hatcher's theorem.  It records the canonical map whose
-homotopy inverse compares the homotopy type of `Diff (S³)` with that of `O(4)`.  Continuity of the
-displayed map is supplied by `TauCeti.continuous_orthogonalToDiffSphere`.
+The proposition is the formal shape of Hatcher's theorem. It records the canonical map whose
+homotopy inverse compares the homotopy type of $`\operatorname{Diff}(S^3)` with that of $`O(4)`.
+Continuity of the displayed map is supplied by {name}`TauCeti.continuous_orthogonalToDiffSphere`.
 
 ## Main definitions
 
-* `TauCeti.SmaleConjecture`: the inclusion `O(4) → Diff(S³)` is a homotopy equivalence.
+* {forward}`TauCeti.SmaleConjecture`: the inclusion $`O(4) \to \operatorname{Diff}(S^3)` is a
+  homotopy equivalence.
 
 ## References
 
-* A. Hatcher, *A proof of the Smale conjecture, Diff(S³) ≃ O(4)*, Ann. of Math. 117 (1983),
+* A. Hatcher, _A proof of the Smale conjecture, Diff(S³) ≃ O(4)_, Ann. of Math. 117 (1983),
   553–607.
-* R. Kirby, *Problems in Low-Dimensional Topology*, Problem 4.34.
+* R. Kirby, _Problems in Low-Dimensional Topology_, Problem 4.34.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace TauCeti
 
 open scoped EuclideanSpace TauCeti.DiffeomorphWeakWhitney
 
-/-- **Smale's conjecture for the three-sphere:** the canonical continuous inclusion of the
-orthogonal group `O(4)` into the weak-Whitney space of smooth self-diffeomorphisms of the round
+/-- *Smale's conjecture for the three-sphere:* the canonical continuous inclusion of the
+orthogonal group $`O(4)` into the weak-Whitney space of smooth self-diffeomorphisms of the round
 three-sphere is a homotopy equivalence. -/
 def SmaleConjecture : Prop :=
   ∃ e : ContinuousMap.HomotopyEquiv (Matrix.orthogonalGroup (Fin 4) ℝ)

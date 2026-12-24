@@ -13,41 +13,50 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Metrizable.Basic
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and homeomorphisms between standard simplices
 
-An equivalence of vertex types induces `Equiv.stdSimplexHomeomorph`, preserving
+An equivalence of vertex types induces {forward}`Equiv.stdSimplexHomeomorph`, preserving
 barycentric weights under reindexing. No finiteness assumption on the vertex types is needed.
 
-An affine map `Convexity.StdSimplex.affineMapMk v` out of a standard simplex is determined by the
-images `v m` of the vertices. When the source has finitely many vertices and the target is a
-standard simplex, the weights of the image of `w` are the bilinear expressions
-`∑ m, w.weights m * (v m).weights n`. Every affine map between standard simplices is continuous,
-with no finiteness assumption on the vertex types; `Convexity.StdSimplex.continuousAffineMapMk`
-bundles it as a continuous map. This makes affine simplices, such as the simplices of a
-barycentric subdivision, available as continuous maps between topological standard simplices.
+An affine map {name}`Convexity.StdSimplex.affineMapMk` of $`v` out of a standard simplex is
+determined by the images $`v(m)` of the vertices. When the source has finitely many vertices and the
+target is a standard simplex, the weights of the image of $`w` are the bilinear expressions
+$`\sum_m w.\operatorname{weights}(m) \cdot v(m).\operatorname{weights}(n)`. Every affine map between
+standard simplices is continuous, with no finiteness assumption on the vertex types;
+{forward}`Convexity.StdSimplex.continuousAffineMapMk` bundles it as a continuous map. This makes
+affine simplices, such as the simplices of a barycentric subdivision, available as continuous maps
+between topological standard simplices.
 
-The facet of the standard simplex `Δⁿ⁺¹` opposite the vertex `j` is included by
-`Convexity.StdSimplex.faceInclusion j : C(Δⁿ, Δⁿ⁺¹)`, the vertex map `j.succAbove`, and composites
-of facet inclusions agree when the composites of their vertex maps do
-(`Convexity.StdSimplex.faceInclusion_comp_faceInclusion`).
+The facet of the standard simplex $`\Delta^{n+1}` opposite the vertex $`j` is included by
+{forward}`Convexity.StdSimplex.faceInclusion` $`j : C(\Delta^n, \Delta^{n+1})`, the vertex map
+{name}`Fin.succAbove` of $`j`, and composites of facet inclusions agree when the composites of their
+vertex maps do ({forward}`Convexity.StdSimplex.faceInclusion_comp_faceInclusion`).
 
-The prefix sums `TauCeti.prefixSum N x.weights` of the weights depend continuously on a point `x`
-of `StdSimplex R (Fin n)` (`Convexity.StdSimplex.continuous_prefixSum_weights`).
+The prefix sums $`\operatorname{prefixSum}(N, x.\operatorname{weights})` ({name}`TauCeti.prefixSum`)
+of the weights depend continuously on a point $`x` of the standard simplex
+{name}`Convexity.StdSimplex` over $`R` on the vertex type $`\operatorname{Fin}(n)`
+({forward}`Convexity.StdSimplex.continuous_prefixSum_weights`).
 
-The unconditional series sum of the weights of a point of `StdSimplex R α` equals `1`
-(`Convexity.StdSimplex.tsum_weights`). Over finitely many vertices, the weight vectors of the
-points of a standard simplex form a closed set whenever the coefficients carry an order-closed
-topology with continuous addition (`Convexity.StdSimplex.isClosed_range_toFun_comp_weights`); no
-ring structure is needed, so this also covers `ℝ≥0`.
+The unconditional series sum of the weights of a point of
+{forward_lean (ns := Convexity)}`StdSimplex R α` equals $`1`
+({forward}`Convexity.StdSimplex.tsum_weights`). Over finitely many vertices, the weight vectors of
+the points of a standard simplex form a closed set whenever the coefficients carry an order-closed
+topology with continuous addition
+({forward}`Convexity.StdSimplex.isClosed_range_toFun_comp_weights`); no ring structure is needed, so
+this also covers $`\mathbb{R}\ge0`.
 
-A standard simplex over a Hausdorff ring is Hausdorff (`Convexity.StdSimplex.t2Space`), so
+A standard simplex over a Hausdorff ring is Hausdorff ({forward}`Convexity.StdSimplex.t2Space`), so
 continuous surjections onto it from compact spaces are quotient maps. Over a finite vertex type, a
 standard simplex over a (pseudo)metrizable ring is (pseudo)metrizable
-(`Convexity.StdSimplex.pseudoMetrizableSpace`). Normalization `Convexity.StdSimplex.normalize` is
-continuous on nonzero nonnegative weight vectors (`Convexity.StdSimplex.continuous_normalize`).
-`TauCeti.continuousAt_normalizeWeights` gives continuity of weight normalization at any vector
+({forward}`Convexity.StdSimplex.pseudoMetrizableSpace`). Normalization
+{name}`Convexity.StdSimplex.normalize` is continuous on nonzero nonnegative weight vectors
+({forward}`Convexity.StdSimplex.continuous_normalize`).
+{name}`TauCeti.continuousAt_normalizeWeights` gives continuity of weight normalization at any vector
 with nonzero total.
 -/
 
@@ -57,7 +66,7 @@ open scoped Topology
 
 namespace Convexity.StdSimplex
 
-/-- The weights of a point of a standard simplex have series sum `1`. -/
+/-- The weights of a point of a standard simplex have series sum $`1`. -/
 @[simp]
 theorem tsum_weights {R α : Type*} [LE R] [AddCommMonoid R] [One R] [TopologicalSpace R]
     (s : StdSimplex R α) : ∑' a, s.weights a = 1 :=
@@ -69,7 +78,7 @@ section Semiring
 
 /-- Over finitely many vertices, the weight vectors of the points of a standard simplex form a
 closed set of functions. The argument is the closed-range part of Mathlib's
-`Convexity.StdSimplex.isClosedEmbedding_toFun_comp_weights`, which assumes a topological ring;
+{name}`Convexity.StdSimplex.isClosedEmbedding_toFun_comp_weights`, which assumes a topological ring;
 it needs only an order-closed topology and continuous addition. -/
 theorem isClosed_range_toFun_comp_weights [Semiring R] [TopologicalSpace R]
     [OrderClosedTopology R] [ContinuousAdd R] [Finite M] :
@@ -81,7 +90,7 @@ theorem isClosed_range_toFun_comp_weights [Semiring R] [TopologicalSpace R]
 
 variable [Semiring R] [IsStrictOrderedRing R]
 
-/-- The weights of the affine map with vertices `v`, evaluated at a point with finitely many
+/-- The weights of the affine map with vertices {lean}`v`, evaluated at a point with finitely many
 vertices, are the corresponding convex combinations of the weights of the vertices. -/
 @[simp]
 lemma weights_affineMapMk_apply [Fintype M] (v : M → StdSimplex R N) (w : StdSimplex R M)
@@ -141,7 +150,7 @@ lemma continuous_affineMapMk (v : M → StdSimplex R N) :
   simp only [Function.comp_def, weights_affineMapMk_apply]
   fun_prop
 
-/-- The affine map with vertices `v` between standard simplices, as a continuous map. -/
+/-- The affine map with vertices {lean}`v` between standard simplices, as a continuous map. -/
 noncomputable def continuousAffineMapMk (v : M → StdSimplex R N) :
     C(StdSimplex R M, StdSimplex R N) :=
   ⟨affineMapMk v, continuous_affineMapMk v⟩
@@ -151,7 +160,7 @@ lemma continuousAffineMapMk_apply (v : M → StdSimplex R N) (w : StdSimplex R M
     continuousAffineMapMk v w = affineMapMk v w := (rfl)
 
 /-- The prefix sums of the weights of a continuously varying point of a standard simplex on
-`Fin n` vary continuously. -/
+{lean}`Fin n` vary continuously. -/
 @[fun_prop]
 lemma continuous_prefixSum_weights {n : ℕ} {Z : Type*} [TopologicalSpace Z]
     {f : Z → StdSimplex R (Fin n)} (hf : Continuous f) (N : ℕ) :
@@ -165,7 +174,7 @@ instance t2Space [T2Space R] : T2Space (StdSimplex R N) :=
     (fun _ _ h ↦ ext (DFunLike.coe_injective h)) (continuous_pi (continuous_weights_apply R))
 
 /-- A standard simplex on a finite type over a pseudometrizable ring is pseudometrizable (and hence
-metrizable via `t2Space` whenever `R` is metrizable). -/
+metrizable via {name}`t2Space` whenever {lean}`R` is metrizable). -/
 instance pseudoMetrizableSpace [Finite M] [TopologicalSpace.PseudoMetrizableSpace R] :
     TopologicalSpace.PseudoMetrizableSpace (StdSimplex R M) :=
   (isEmbedding_toFun_comp_weights R M).isInducing.pseudoMetrizableSpace
@@ -174,7 +183,7 @@ section Normalize
 
 /-- Normalization of finite nonnegative weight vectors with nonzero sum is continuous for the
 standard simplex topology. For arbitrary topological
-division semirings, see `TauCeti.continuousAt_normalizeWeights`. -/
+division semirings, see {name}`TauCeti.continuousAt_normalizeWeights`. -/
 theorem continuous_normalize {R : Type*} [DivisionRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [ContinuousInv₀ R] {ι : Type*} [Fintype ι] :
     Continuous (fun x : {w : ι → R // (∀ i, 0 ≤ w i) ∧ ∑ i, w i ≠ 0} ↦
@@ -192,7 +201,7 @@ end Normalize
 
 section Facets
 
-/-- The inclusion of the facet of the standard simplex opposite the vertex `j`. -/
+/-- The inclusion of the facet of the standard simplex opposite the vertex {lean}`j`. -/
 noncomputable def faceInclusion {n : ℕ} (j : Fin (n + 2)) :
     C(StdSimplex R (Fin (n + 1)), StdSimplex R (Fin (n + 2))) :=
   ⟨map j.succAbove, continuous_map R _⟩
@@ -203,7 +212,7 @@ lemma faceInclusion_apply {n : ℕ} (j : Fin (n + 2)) (z : StdSimplex R (Fin (n 
     faceInclusion j z = z.map j.succAbove :=
   (rfl)
 
-/-- The facet inclusion sends the vertex `k` to the vertex `j.succAbove k`. -/
+/-- The facet inclusion sends the vertex {lean}`k` to the vertex {lean}`j.succAbove k`. -/
 lemma faceInclusion_single {n : ℕ} (j : Fin (n + 2)) (k : Fin (n + 1)) :
     faceInclusion j (single (R := R) k) = single (j.succAbove k) :=
   map_single _ _

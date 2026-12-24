@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Hodge.Mixed.Bigrading
 public import TauCeti.Geometry.Hodge.Mixed.Substructure
 public import TauCeti.Geometry.Hodge.SubquotientModel
 import TauCeti.LinearAlgebra.Submodule.Independent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of mixed Hodge structures
@@ -24,18 +27,18 @@ subobject construction, while cokernels use the quotient by the range.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsHodgeBigrading.map_mkQ`: a Hodge bigrading descends through a subspace spanned
-  by its intersections with the bigrading pieces.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.quotient`: the induced mixed Hodge structure
-  on the quotient by a sub-mixed Hodge structure.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.projection`: the quotient projection as a
-  morphism of mixed Hodge structures.
-* `TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.lift`: the universal factorization of a
+* {forward}`TauCeti.Hodge.IsHodgeBigrading.map_mkQ`: a Hodge bigrading descends through a subspace
+  spanned by its intersections with the bigrading pieces.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.quotient`: the induced mixed Hodge
+  structure on the quotient by a sub-mixed Hodge structure.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.projection`: the quotient projection as
+  a morphism of mixed Hodge structures.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.IsSubstructure.lift`: the universal factorization of a
   morphism annihilating the substructure through the quotient projection.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters–Steenbrink, *Mixed Hodge Structures*, Chapter 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters–Steenbrink, _Mixed Hodge Structures_, Chapter 3.
 -/
 
 public section
@@ -55,7 +58,7 @@ namespace IsHodgeBigrading
 variable {WQ : ℤ → Submodule ℚ Vℚ} {F : ℤ → Submodule ℂ Vℂ}
 variable {I : ℤ × ℤ → Submodule ℂ Vℂ}
 
-/-- **Descending a Hodge bigrading to a quotient.** If a rational subspace is spanned by its
+/-- *Descending a Hodge bigrading to a quotient.* If a rational subspace is spanned by its
 intersections with the bigrading pieces, then the images of those pieces form a Hodge bigrading
 for the image filtrations on the quotient. -/
 theorem map_mkQ (h : IsHodgeBigrading hℚ hℂ WQ F I) {U : Submodule ℚ Vℚ}
@@ -207,7 +210,7 @@ theorem quotientHom_ext {f g : hU.quotient.Hom target}
   obtain ⟨y, rfl⟩ := U.mkQ_surjective x
   simpa using congrArg (fun q ↦ q.toRatLinearMap y) hfg
 
-/-- The quotient lift is the unique morphism whose composite with the projection is `f`. -/
+/-- The quotient lift is the unique morphism whose composite with the projection is {lean}`f`. -/
 theorem eq_lift {f : mhs.Hom target} {hf : U ≤ LinearMap.ker f.toRatLinearMap}
     {g : hU.quotient.Hom target} (hg : g.comp hU.projection = f) : g = hU.lift f hf := by
   apply hU.quotientHom_ext

@@ -7,17 +7,19 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
 
+set_option doc.verso true
+
 /-!
 # Barycenters of faces under maps of vertices
 
-Mathlib's `Convexity.StdSimplex.subBarycenter S hS` is the barycenter of the face of a standard
-simplex spanned by a nonempty finite set `S` of vertices. This file records that a map of
-vertices that is injective on `S`, acting on the standard simplex by `Convexity.StdSimplex.map`,
-sends the barycenter of the face spanned by `S` to the barycenter of the face spanned by the image
-of `S`, both for `Finset.image` and, in the case of an embedding, for `Finset.map`. For instance,
-the inclusion of a facet of the standard simplex sends barycenters of faces of the facet to
-barycenters of the corresponding faces of the simplex, which is how barycentric subdivision
-restricts to faces.
+Mathlib's {name}`Convexity.StdSimplex.subBarycenter` of $`S` and $`hS` is the barycenter of the face
+of a standard simplex spanned by a nonempty finite set $`S` of vertices. This file records that a
+map of vertices that is injective on $`S`, acting on the standard simplex by
+{name}`Convexity.StdSimplex.map`, sends the barycenter of the face spanned by $`S` to the barycenter
+of the face spanned by the image of $`S`, both for {name}`Finset.image` and, in the case of an
+embedding, for {name}`Finset.map`. For instance, the inclusion of a facet of the standard simplex
+sends barycenters of faces of the facet to barycenters of the corresponding faces of the simplex,
+which is how barycentric subdivision restricts to faces.
 -/
 
 public section
@@ -26,8 +28,8 @@ namespace Convexity.StdSimplex
 
 variable {K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A map of vertices that is injective on `S` sends the barycenter of the face spanned by `S`
-to the barycenter of the face spanned by the image of `S`. -/
+/-- A map of vertices that is injective on {lean}`S` sends the barycenter of the face spanned by
+{lean}`S` to the barycenter of the face spanned by the image of {lean}`S`. -/
 lemma map_subBarycenter_of_injOn [DecidableEq N] {f : M → N} {S : Finset M}
     (hf : Set.InjOn f S) (hS : S.Nonempty) :
     (subBarycenter (K := K) S hS).map f = subBarycenter (S.image f) (hS.image f) := by
@@ -35,8 +37,8 @@ lemma map_subBarycenter_of_injOn [DecidableEq N] {f : M → N} {S : Finset M}
   simp [weights_subBarycenter, Finsupp.mapDomain_finsetSum, Finset.sum_image hf,
     Finset.card_image_of_injOn hf]
 
-/-- An injective map of vertices sends the barycenter of the face spanned by `S` to the
-barycenter of the face spanned by the image of `S`. -/
+/-- An injective map of vertices sends the barycenter of the face spanned by {lean}`S` to the
+barycenter of the face spanned by the image of {lean}`S`. -/
 @[simp]
 lemma map_subBarycenter (f : M ↪ N) (S : Finset M) (hS : S.Nonempty) :
     (subBarycenter (K := K) S hS).map f = subBarycenter (S.map f) hS.map := by

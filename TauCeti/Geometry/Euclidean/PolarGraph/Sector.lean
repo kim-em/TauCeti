@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjacent separation on annular polar sectors
 
@@ -21,7 +23,7 @@ namespace TauCeti.PolarGraph
 
 open Set
 
-/-- The portion of the polar cover with radius in `(r,R)` and angle in `I`. -/
+/-- The portion of the polar cover with radius in $`(r,R)` and angle in {lean}`I`. -/
 def annularSector (r R : ℝ) (I : Set ℝ) : Set PolarPoint :=
   {p | radius p ∈ Ioo r R ∧ angle p ∈ I}
 

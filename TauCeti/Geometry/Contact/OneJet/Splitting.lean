@@ -10,64 +10,76 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Cartan.Splitting
 import TauCeti.Geometry.Contact.OneJet.Levi
 import TauCeti.Geometry.Manifold.Distribution.Levi
 import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted one-jet model of a connection on a real line bundle
 
-Let `V → M` be a smooth real line bundle, possibly nontrivial, over a smooth boundaryless
-finite-dimensional manifold, and let `∇` be a smooth covariant derivative on `V`. On the total
-space of the direct sum `V ⊕ Hom(TM, V)`, with tautological fibre coordinates `z` and `p`, the
-`V`-valued one-form `θ_∇ = ∇z - p` (`TauCeti.FirstJetBundle.splitCartanForm`) has kernel a
-hyperplane field `ξ_∇` (`TauCeti.FirstJetBundle.splitCartanDistribution`). This file shows that
-`ξ_∇` is a contact structure
-(`TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`). Since `θ_∇` is onto the
-fibres of `V` (`TauCeti.FirstJetBundle.splitCartanForm_surjective`), it identifies the contact line
-of `ξ_∇` with the pullback of `V`, so there need be no global contact form defining `ξ_∇`.
+Let $`V \to M` be a smooth real line bundle, possibly nontrivial, over a smooth boundaryless
+finite-dimensional manifold, and let $`\nabla` be a smooth covariant derivative on $`V`. On the
+total space of the direct sum $`V \oplus \operatorname{Hom}(TM, V)`, with tautological fibre
+coordinates $`z` and $`p`, the $`V`-valued one-form $`\theta_\nabla = \nabla z - p`
+({name}`TauCeti.FirstJetBundle.splitCartanForm`) has kernel a hyperplane field $`\xi_\nabla`
+({name}`TauCeti.FirstJetBundle.splitCartanDistribution`). This file shows that $`\xi_\nabla` is a
+contact structure ({forward}`TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`).
+Since $`\theta_\nabla` is onto the fibres of $`V`
+({name}`TauCeti.FirstJetBundle.splitCartanForm_surjective`), it identifies the contact line of
+$`\xi_\nabla` with the pullback of $`V`, so there need be no global contact form defining
+$`\xi_\nabla`.
 
-The connection splitting `Φ_∇ : J¹V ≃ V ⊕ Hom(TM, V)` pulls `θ_∇` back to the Cartan form of
-`J¹V`, so its differential carries the Cartan distribution onto `ξ_∇`
-(`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). The Cartan
-distribution is a contact structure
-(`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`), and contact structures
-correspond along diffeomorphisms (`TauCeti.isContactDistribution_comap_mfderiv_iff_of_surjective`).
+The connection splitting $`\Phi_\nabla : J^1V \simeq V \oplus \operatorname{Hom}(TM, V)` pulls
+$`\theta_\nabla` back to the Cartan form of $`J^1V`, so its differential carries the Cartan
+distribution onto $`\xi_\nabla`
+({name}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). The
+Cartan distribution is a contact structure
+({name}`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`), and contact structures
+correspond along diffeomorphisms
+({name}`TauCeti.isContactDistribution_comap_mfderiv_iff_of_surjective`).
 
-Since `θ_∇` identifies the contact line with `V`, it reads the Levi form of `ξ_∇` as a `V`-valued
-alternating form. Along the zero section this is the **tautological pairing** between `TₓM` and
-`Hom(TₓM, Vₓ)`. Write the tangent vectors at the zero vector over `x` in the canonical splitting
-`TₓM × (Vₓ × Hom(TₓM, Vₓ))` (`TauCeti.Bundle.zeroSectionTangentEquiv`); there `θ_∇` sends
-`(a, (v, B))` to `v` (`TauCeti.FirstJetBundle.splitCartanForm_zeroSection`), so `ξ_∇` consists of
-the vectors `(a, (0, B))`. On two of them,
+Since $`\theta_\nabla` identifies the contact line with $`V`, it reads the Levi form of
+$`\xi_\nabla` as a $`V`-valued alternating form. Along the zero section this is the *tautological
+pairing* between $`T_xM` and $`\operatorname{Hom}(T_xM, V_x)`. Write the tangent vectors at the zero
+vector over $`x` in the canonical splitting
+$`T_xM \times (V_x \times \operatorname{Hom}(T_xM, V_x))`
+({name}`TauCeti.Bundle.zeroSectionTangentEquiv`); there $`\theta_\nabla` sends $`(a, (v, B))` to
+$`v` ({name}`TauCeti.FirstJetBundle.splitCartanForm_zeroSection`), so $`\xi_\nabla` consists of the
+vectors $`(a, (0, B))`. On two of them,
 
-`θ_∇ (L_ξ∇ ((a, (0, B)), (a', (0, B')))) = B' a - B a'`
+$`\theta_\nabla(L_{\xi_\nabla}((a, (0, B)), (a', (0, B')))) = B'(a) - B(a')`
 
-(`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_splitCartanDistribution_zeroSection`). The
-proof transports the same formula for the Cartan distribution of `J¹V`
-(`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`) along `Φ_∇`,
-which fixes the zero section and whose differential there sends `(a, j¹B)` to `(a, (0, B))`
-(`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`). In particular
-the pairing does not depend on the connection.
+({forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_splitCartanDistribution_zeroSection`).
+The proof transports the same formula for the Cartan distribution of $`J^1V`
+({name}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_cartanDistribution_zeroSection`) along
+$`\Phi_\nabla`, which fixes the zero section and whose differential there sends $`(a, j^1B)` to
+$`(a, (0, B))`
+({name}`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`). In
+particular the pairing does not depend on the connection.
 
-For a second smooth covariant derivative `∇'`, the fibre shift `(v, A) ↦ (v, A - (∇ - ∇') v)`
-pulls `θ_∇'` back to `θ_∇`
-(`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`), so the
-contact manifolds `(V ⊕ Hom(TM, V), ξ_∇)` and `(V ⊕ Hom(TM, V), ξ_∇')` are contactomorphic by a
-diffeomorphism fixing the zero section. The trivial line bundle, where the model forms are
-`dz + z a - λ` on `T*M × ℝ`, is treated in coordinates in
-`TauCeti.Geometry.Contact.OneJet.TrivialLine`.
+For a second smooth covariant derivative $`\nabla'`, the fibre shift
+$`(v, A) \mapsto (v, A - (\nabla - \nabla') v)` pulls $`\theta_{\nabla'}` back to $`\theta_\nabla`
+({name}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`), so the
+contact manifolds $`(V \oplus \operatorname{Hom}(TM, V), \xi_\nabla)` and
+$`(V \oplus \operatorname{Hom}(TM, V), \xi_{\nabla'})` are contactomorphic by a diffeomorphism
+fixing the zero section. The trivial line bundle, where the model forms are $`dz + z a - \lambda` on
+$`T\cdot M \times \mathbb{R}`, is treated in coordinates in
+{module -checked}`TauCeti.Geometry.Contact.OneJet.TrivialLine`.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`: the kernel of `∇z - p`
-  is a contact structure.
-* `TauCeti.FirstJetBundle.liftQ_distributionLeviForm_splitCartanDistribution_zeroSection`: along
-  the zero section, its Levi form is the tautological pairing of `TₓM` and `Hom(TₓM, Vₓ)`.
+* {forward}`TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`: the kernel of
+  $`\nabla z - p` is a contact structure.
+* {forward}`TauCeti.FirstJetBundle.liftQ_distributionLeviForm_splitCartanDistribution_zeroSection`:
+  along the zero section, its Levi form is the tautological pairing of $`T_xM` and
+  $`\operatorname{Hom}(T_xM, V_x)`.
 
 ## References
 
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Section 3 (the one-jet model of a Legendrian submanifold with
   values in its contact line).
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §17 (connections and first jets).
 -/
 
@@ -89,10 +101,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffVectorBundle ∞ ℝ V I]
   {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[ℝ] V x)}
 
-/-- **The twisted one-jet model is a contact manifold.** For a smooth covariant derivative `∇` on
-a smooth real line bundle `V` over a smooth boundaryless finite-dimensional manifold, the kernel of
-the `V`-valued one-form `∇z - p` on the total space of `V ⊕ Hom(TM, V)` is a contact structure of
-every class `C^n`, `n ≤ ∞`. -/
+/-- *The twisted one-jet model is a contact manifold.* For a smooth covariant derivative $`\nabla`
+on a smooth real line bundle {lean}`V` over a smooth boundaryless finite-dimensional manifold, the
+kernel of the {lean}`V`-valued one-form $`\nabla z - p` on the total space of
+$`V \oplus \operatorname{Hom}(TM, V)` is a contact structure of every class $`C^n`, $`n \le \infty`.
+-/
 theorem isContactDistribution_splitCartanDistribution (hcov : IsCovariantDerivativeOn ℝ cov)
     (hsm : ∀ x, ContMDiffCovariantDerivativeOn ℝ ∞ cov (trivializationAt ℝ V x).baseSet)
     {n : ℕ∞ω} [ENat.LEInfty n] :
@@ -113,9 +126,10 @@ section ZeroSection
 -- The splitting of a smooth connection needs `V` of class `C^(∞ + 1)`, which is `C^∞` but is not
 -- found by instance search; the helper below takes it as an instance argument.
 
-/-- The differential of the connection splitting carries the Levi form of the Cartan distribution
-at `j` to that of `ker (∇z - p)` at `q = Φ_∇ j`: if `w` represents the Levi form on `u` and `v`,
-then `dΦ_∇ w` represents the Levi form on their images `u'` and `v'`. -/
+/-- The differential of the connection splitting carries the Levi form of the Cartan distribution at
+{lean}`j` to that of $`\ker (\nabla z - p)` at $`q = \Phi_\nabla(j)`: if {lean}`w` represents the
+Levi form on {lean}`u` and {lean}`v`, then $`d\Phi_\nabla(w)` represents the Levi form on their
+images {lean}`u'` and {lean}`v'`. -/
 private theorem distributionLeviForm_splitCartanDistribution_of_mfderiv
     [ContMDiffVectorBundle (∞ + 1) ℝ V I] (hcov : IsCovariantDerivativeOn ℝ cov)
     (hsm : ∀ x, ContMDiffCovariantDerivativeOn ℝ ∞ cov (trivializationAt ℝ V x).baseSet)
@@ -153,14 +167,15 @@ private theorem distributionLeviForm_splitCartanDistribution_of_mfderiv
   exacts [Subtype.ext (hu.trans (hloc.coe_mfderivRestrictEquiv_apply _ _ _).symm),
     Subtype.ext (hv.trans (hloc.coe_mfderivRestrictEquiv_apply _ _ _).symm)]
 
-/-- **Along the zero section, the Levi form of `ker (∇z - p)` is the tautological pairing.** For
-a smooth covariant derivative `∇` on a smooth real line bundle `V`, possibly nontrivial, write the
-tangent vectors of `V ⊕ Hom(TM, V)` at the zero vector over `x` in the canonical splitting
-`TₓM × (Vₓ × Hom(TₓM, Vₓ))` along the zero section. The vectors `(a, (0, B))` and `(a', (0, B'))`,
-for `a, a' ∈ TₓM` and `B, B' : TₓM →L Vₓ`, lie in `ξ_∇ = ker (∇z - p)`, and `∇z - p` carries the
-Levi form of `ξ_∇` on them to `B' a - B a' ∈ Vₓ`. So the Levi form pairs the tangent vector `a` of
-the zero section with the vertical vector `B` to `B a`, and it vanishes on pairs of vectors tangent
-to the zero section. It does not depend on `∇`. -/
+/-- *Along the zero section, the Levi form of $`\ker (\nabla z - p)` is the tautological pairing.*
+For a smooth covariant derivative $`\nabla` on a smooth real line bundle {lean}`V`, possibly
+nontrivial, write the tangent vectors of $`V \oplus \operatorname{Hom}(TM, V)` at the zero vector
+over {lean}`x` in the canonical splitting $`T_xM \times (V_x \times \operatorname{Hom}(T_xM, V_x))`
+along the zero section. The vectors $`(a, (0, B))` and $`(a', (0, B'))`, for $`a, a' \in T_xM` and
+$`B, B' : T_xM \to L V_x`, lie in $`\xi_\nabla = \ker(\nabla z - p)`, and $`\nabla z - p` carries
+the Levi form of $`\xi_\nabla` on them to $`B' a - B a' \in V_x`. So the Levi form pairs the tangent
+vector {lean}`a` of the zero section with the vertical vector {lean}`B` to {lean}`B a`, and it
+vanishes on pairs of vectors tangent to the zero section. It does not depend on $`\nabla`. -/
 theorem liftQ_distributionLeviForm_splitCartanDistribution_zeroSection
     (hcov : IsCovariantDerivativeOn ℝ cov)
     (hsm : ∀ x, ContMDiffCovariantDerivativeOn ℝ ∞ cov (trivializationAt ℝ V x).baseSet) (x : M)

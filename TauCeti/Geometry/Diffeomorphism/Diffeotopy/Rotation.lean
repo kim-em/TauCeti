@@ -11,51 +11,57 @@ import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation diffeotopies of a unit sphere
 
-A smooth path `R` of linear isometries of a finite-dimensional real inner product space `E`,
-starting at the identity, moves the unit sphere of `E` through diffeomorphisms:
-`TauCeti.unitSphereDiffeotopy R` is the diffeotopy of the sphere which at time `t` applies `R t`.
-Its inverse at time `t` is `(R t)⁻¹`, which depends smoothly on `t` as well
-(`ContDiff.linearIsometryEquiv_symm_apply`). The construction follows the boost diffeotopy
-`TauCeti.sphereBoostDiffeotopy`, with the boosts replaced by the linear isometries `R t`.
+A smooth path $`R` of linear isometries of a finite-dimensional real inner product space $`E`,
+starting at the identity, moves the unit sphere of $`E` through diffeomorphisms:
+{forward}`TauCeti.unitSphereDiffeotopy` applied to $`R` is the diffeotopy of the sphere which at
+time $`t` applies $`R(t)`. Its inverse at time $`t` is $`(R t)^{-1}`, which depends smoothly on $`t`
+as well ({name}`ContDiff.linearIsometryEquiv_symm_apply`). The construction follows the boost
+diffeotopy
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.SphereBoost")}`TauCeti.sphereBoostDiffeotopy`,
+with the boosts replaced by the linear isometries $`R(t)`.
 
-A linear isometry `e` acts on a point `x` of the sphere and on a vector `v` tangent to the sphere at
-`x` by `(x, v) ↦ (e x, e v)`. Composing the plane rotations of
-`TauCeti.exists_contDiff_path_apply_eq`, the rotations reached by diffeotopies of a sphere of
-dimension at least two act transitively on the pairs `(x, v)` with `x` and `v` orthonormal
-(`TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`). So the diffeotopies of such a sphere
-can move a point and a unit tangent vector there to any other point and unit tangent vector, as
-needed to match the first-order data of two curves in the sphere. On the circle this fails: a
+A linear isometry $`e` acts on a point $`x` of the sphere and on a vector $`v` tangent to the sphere
+at $`x` by $`(x, v) \mapsto (e x, e v)`. Composing the plane rotations of
+{name}`TauCeti.exists_contDiff_path_apply_eq`, the rotations reached by diffeotopies of a sphere of
+dimension at least two act transitively on the pairs $`(x, v)` with $`x` and $`v` orthonormal
+({forward}`TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`). So the diffeotopies of such a
+sphere can move a point and a unit tangent vector there to any other point and unit tangent vector,
+as needed to match the first-order data of two curves in the sphere. On the circle this fails: a
 rotation of the circle cannot reverse the direction of a tangent vector.
 
-More globally, every linear isometry of determinant `1` is reached: such an isometry is joined to
+More globally, every linear isometry of determinant $`1` is reached: such an isometry is joined to
 the identity by an analytic path of linear isometries
-(`LinearIsometryEquiv.exists_contDiff_path_of_det_eq_one`), so its restriction to the sphere is the
-final map of a rotation diffeotopy
-(`TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`). Two linear isometries of the same
-determinant therefore induce diffeotopic diffeomorphisms of the sphere.
+({name}`LinearIsometryEquiv.exists_contDiff_path_of_det_eq_one`), so its restriction to the sphere
+is the final map of a rotation diffeotopy
+({forward}`TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`). Two linear isometries of the
+same determinant therefore induce diffeotopic diffeomorphisms of the sphere.
 
 ## Main definitions
 
-* `TauCeti.unitSphereDiffeotopy R hR hR₀`: the diffeotopy of the unit sphere applying the linear
-  isometry `R t` at time `t`.
+* {forward}`TauCeti.unitSphereDiffeotopy` applied to $`R`, hR and hR₀: the diffeotopy of the unit
+  sphere applying the linear isometry $`R(t)` at time $`t`.
 
 ## Main results
 
-* `TauCeti.coe_unitSphereDiffeotopy_apply`, `TauCeti.coe_unitSphereDiffeotopy_final_apply`: the
-  rotation diffeotopy at time `t` is `R t`, and it ends at `R 1`.
-* `TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`: in a sphere of dimension at least two,
-  any orthonormal pair `(x, v)` is carried to any other orthonormal pair `(y, w)` by a linear
-  isometry which is the final map of a diffeotopy of the sphere.
-* `TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`: every linear isometry of determinant
-  `1` is the final map of a rotation diffeotopy of the sphere.
+* {forward}`TauCeti.coe_unitSphereDiffeotopy_apply`,
+  {forward}`TauCeti.coe_unitSphereDiffeotopy_final_apply`: the rotation diffeotopy at time $`t` is
+  $`R(t)`, and it ends at $`R(1)`.
+* {forward}`TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`: in a sphere of dimension at
+  least two, any orthonormal pair $`(x, v)` is carried to any other orthonormal pair $`(y, w)` by a
+  linear isometry which is the final map of a diffeotopy of the sphere.
+* {forward}`TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`: every linear isometry of
+  determinant $`1` is the final map of a rotation diffeotopy of the sphere.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for diffeotopies.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for diffeotopies.
 -/
 
 public section
@@ -70,8 +76,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {m : ℕ∞ω}
 
-/-- The **rotation diffeotopy** of the unit sphere along a smooth path `R` of linear isometries
-starting at the identity: at time `t` it applies `R t`. -/
+/-- The *rotation diffeotopy* of the unit sphere along a smooth path {lean}`R` of linear isometries
+starting at the identity: at time $`t` it applies $`R(t)`. -/
 def unitSphereDiffeotopy (R : ℝ → E ≃ₗᵢ[ℝ] E) (hR : ContDiff ℝ m fun p : ℝ × E => R p.1 p.2)
     (hR₀ : ∀ x, R 0 x = x) : Diffeotopy (𝓡 n) m (sphere (0 : E) 1) where
   toDiffeomorph :=
@@ -98,20 +104,20 @@ def unitSphereDiffeotopy (R : ℝ → E ≃ₗᵢ[ℝ] E) (hR : ContDiff ℝ m f
 variable (R : ℝ → E ≃ₗᵢ[ℝ] E) (hR : ContDiff ℝ m fun p : ℝ × E => R p.1 p.2)
   (hR₀ : ∀ x, R 0 x = x)
 
-/-- At time `t` the rotation diffeotopy applies `R t`. -/
+/-- At time $`t` the rotation diffeotopy applies $`R(t)`. -/
 @[simp]
 theorem coe_unitSphereDiffeotopy_apply (p : I × sphere (0 : E) 1) :
     (unitSphereDiffeotopy (n := n) R hR hR₀ p : E) = R p.1 p.2 :=
   LinearIsometryEquiv.coe_unitSphereEquiv_apply (R p.1) p.2
 
-/-- The rotation diffeotopy ends at `R 1`. -/
+/-- The rotation diffeotopy ends at {lean}`R 1`. -/
 theorem coe_unitSphereDiffeotopy_final_apply (x : sphere (0 : E) 1) :
     ((unitSphereDiffeotopy (n := n) R hR hR₀).final x : E) = R 1 x := by
   rw [Diffeotopy.final_apply, coe_unitSphereDiffeotopy_apply, Set.Icc.coe_one]
 
 /-! ### Transitivity on orthonormal pairs -/
 
-/-- The linear isometry `e` restricts on the unit sphere to the final map of a diffeotopy. -/
+/-- The linear isometry {lean}`e` restricts on the unit sphere to the final map of a diffeotopy. -/
 private def IsFinalRotation (n : ℕ) [Fact (finrank ℝ E = n + 1)] (m : ℕ∞ω) (e : E ≃ₗᵢ[ℝ] E) :
     Prop :=
   ∃ Φ : Diffeotopy (𝓡 n) m (sphere (0 : E) 1), ∀ z, (Φ.final z : E) = e z
@@ -124,8 +130,8 @@ private theorem IsFinalRotation.trans {e₁ e₂ : E ≃ₗᵢ[ℝ] E} (h₁ : I
   rw [Diffeotopy.final_trans, _root_.Diffeomorph.coe_trans, Function.comp_apply, hΨ, hΦ,
     LinearIsometryEquiv.trans_apply]
 
-/-- A plane rotation sending the unit vector `a` to the unit vector `b ≠ -a` and fixing every
-vector orthogonal to both is the final map of a rotation diffeotopy. -/
+/-- A plane rotation sending the unit vector {lean}`a` to the unit vector $`b \ne -a` and fixing
+every vector orthogonal to both is the final map of a rotation diffeotopy. -/
 private theorem exists_isFinalRotation_apply_eq {a b : E} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
     (hab : a ≠ -b) :
     ∃ e : E ≃ₗᵢ[ℝ] E, IsFinalRotation n m e ∧ e a = b ∧
@@ -134,9 +140,9 @@ private theorem exists_isFinalRotation_apply_eq {a b : E} (ha : ‖a‖ = 1) (hb
   exact ⟨R 1, ⟨unitSphereDiffeotopy R (hR.of_le le_top) hR₀,
     coe_unitSphereDiffeotopy_final_apply R _ hR₀⟩, h₁, h₂⟩
 
-/-- **Diffeotopies of a sphere act transitively on orthonormal pairs.** In a unit sphere of
-dimension at least two, for orthonormal pairs `(x, v)` and `(y, w)` there is a diffeotopy of the
-sphere whose final map is the restriction of a linear isometry `e` with `e x = y` and `e v = w`. -/
+/-- *Diffeotopies of a sphere act transitively on orthonormal pairs.* In a unit sphere of dimension
+at least two, for orthonormal pairs $`(x, v)` and $`(y, w)` there is a diffeotopy of the sphere
+whose final map is the restriction of a linear isometry $`e` with $`e(x) = y` and $`e(v) = w`. -/
 theorem exists_diffeotopy_final_apply_eq_and_apply_eq (hn : 2 ≤ n) {x v y w : E}
     (hx : ‖x‖ = 1) (hv : ‖v‖ = 1) (hxv : ⟪x, v⟫ = 0) (hy : ‖y‖ = 1) (hw : ‖w‖ = 1)
     (hyw : ⟪y, w⟫ = 0) :
@@ -182,7 +188,7 @@ theorem exists_diffeotopy_final_apply_eq_and_apply_eq (hn : 2 ≤ n) {x v y w : 
 
 /-! ### Isometries of determinant one -/
 
-/-- **Rotations of a sphere are diffeotopic to the identity.** A linear isometry of determinant `1`
+/-- *Rotations of a sphere are diffeotopic to the identity.* A linear isometry of determinant $`1`
 restricts on the unit sphere to the final map of a rotation diffeotopy. -/
 theorem exists_diffeotopy_final_apply_eq_of_det_eq_one {e : E ≃ₗᵢ[ℝ] E}
     (he : (LinearEquiv.det e.toLinearEquiv : ℝ) = 1) :

@@ -8,64 +8,73 @@ module
 public import TauCeti.Geometry.Contact.Contactomorphism
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact lifts of conformally symplectic linear maps
 
-Let `V` be a real inner product space and let `α = dz - ⟪p, dq⟫` be the standard contact form
-`TauCeti.innerProductContactForm` on `V × V × ℝ`, with coordinates `(q, p, z)`. Its exterior
-derivative is the standard symplectic form `ω` of the `(q, p)` coordinates
-(`TauCeti.stdSymplecticForm`). A linear map `A` of `V × V` is *conformally symplectic with
-multiplier `c`* when `ω(A u, A w) = c ω(u, w)` for all `u` and `w`.
+Let $`V` be a real inner product space and let $`\alpha = dz - \langle p, dq \rangle` be the
+standard contact form {name}`TauCeti.innerProductContactForm` on $`V \times V \times \mathbb{R}`,
+with coordinates $`(q, p, z)`. Its exterior derivative is the standard symplectic form $`\omega` of
+the $`(q, p)` coordinates ({name}`TauCeti.stdSymplecticForm`). A linear map $`A` of $`V \times V` is
+*conformally symplectic with multiplier $`c`* when $`\omega(A u, A w) = c \omega(u, w)` for all $`u`
+and $`w`.
 
-Every such map lifts to a polynomial map of `V × V × ℝ` fixing the origin. Writing
-`w = (q, p)`, the **contact lift** (`TauCeti.conformalContactLift A c`) is
+Every such map lifts to a polynomial map of $`V \times V \times \mathbb{R}` fixing the origin.
+Writing $`w = (q, p)`, the *contact lift* ({forward}`TauCeti.conformalContactLift` applied to $`A`
+and $`c`) is
 
-`(q, p, z) ↦ (A w, c z + (⟪(A w).2, (A w).1⟫ - c ⟪p, q⟫) / 2)`,
+$`(q, p, z) \mapsto (A(w), c z + (\langle A(w)_2, A(w)_1 \rangle - c \langle p, q \rangle) / 2)`,
 
-and it pulls the standard contact form back to `c α`
-(`TauCeti.mpullback_conformalContactLift_innerProductContactForm`). The quadratic correction in
-the `z` coordinate is what makes this exact: without it the pullback would be
-`c dz - ⟪(A w).2, d(A w).1⟫`, which differs from `c α` by a nonzero exact form in general. The lift
-fixes the origin, and its differential there is `A` on the
-contact hyperplane `V × V × {0}` and multiplication by `c` on the `z`-axis
-(`TauCeti.fderiv_conformalContactLift_zero_apply`). So for `c ≠ 0` every conformally symplectic
-continuous linear equivalence of the contact hyperplane with multiplier `c`, together with
-multiplication by the same `c` on the contact line, is the differential at the origin of a
+and it pulls the standard contact form back to $`c \alpha`
+({forward}`TauCeti.mpullback_conformalContactLift_innerProductContactForm`). The quadratic
+correction in the $`z` coordinate is what makes this exact: without it the pullback would be
+$`c\, dz - \langle A(w)_2, d(A(w)_1) \rangle`, which differs from $`c \alpha` by a nonzero exact
+form in general. The lift fixes the origin, and its differential there is $`A` on the contact
+hyperplane $`V \times V \times \{0\}` and multiplication by $`c` on the $`z`-axis
+({forward}`TauCeti.fderiv_conformalContactLift_zero_apply`). So for $`c \ne 0` every conformally
+symplectic continuous linear equivalence of the contact hyperplane with multiplier $`c`, together
+with multiplication by the same $`c` on the contact line, is the differential at the origin of a
 contactomorphism of the standard contact structure.
 
-The lifts compose like the linear maps they lift: the lift of `A ∘ B` with multiplier `c d` is the
-lift of `A` with `c` after the lift of `B` with `d` (`TauCeti.conformalContactLift_comp`), and the
-identity with multiplier `1` lifts to the identity. Hence the lift of a continuous linear
-equivalence with nonzero multiplier is a diffeomorphism
-(`TauCeti.conformalContactLiftDiffeomorph`), with inverse the lift of the inverse map; it is a
-contactomorphism when `A` is conformally symplectic
-(`TauCeti.isContactomorphism_conformalContactLiftDiffeomorph`). A conformally symplectic map with
-nonzero multiplier is injective (`TauCeti.SymplecticForm.injective_of_map_eq_mul`), so in finite
-dimension it is a linear equivalence. Hence a linear map of `V × V × ℝ` preserving the hyperplane
-`z = 0` and conformally symplectic on it agrees, on the hyperplane and in the `z` coordinate, with
-the differential at the origin of such a contactomorphism
-(`TauCeti.exists_conformalContactLift_of_linearMap`).
+The lifts compose like the linear maps they lift: the lift of $`A \circ B` with multiplier $`c d` is
+the lift of $`A` with $`c` after the lift of $`B` with $`d`
+({forward}`TauCeti.conformalContactLift_comp`), and the identity with multiplier $`1` lifts to the
+identity. Hence the lift of a continuous linear equivalence with nonzero multiplier is a
+diffeomorphism ({forward}`TauCeti.conformalContactLiftDiffeomorph`), with inverse the lift of the
+inverse map; it is a contactomorphism when $`A` is conformally symplectic
+({forward}`TauCeti.isContactomorphism_conformalContactLiftDiffeomorph`). A conformally symplectic
+map with nonzero multiplier is injective ({name}`TauCeti.SymplecticForm.injective_of_map_eq_mul`),
+so in finite dimension it is a linear equivalence. Hence a linear map of
+$`V \times V \times \mathbb{R}` preserving the hyperplane $`z = 0` and conformally symplectic on it
+agrees, on the hyperplane and in the $`z` coordinate, with the differential at the origin of such a
+contactomorphism ({forward}`TauCeti.exists_conformalContactLift_of_linearMap`).
 
 ## Main definitions
 
-* `TauCeti.conformalContactLift A c`: the contact lift of `A` with multiplier `c`.
-* `TauCeti.conformalContactLiftDiffeomorph A hc`: the lift of a continuous linear equivalence with
-  nonzero multiplier, as a diffeomorphism.
+* {forward}`TauCeti.conformalContactLift` applied to $`A` and $`c`: the contact lift of $`A` with
+  multiplier $`c`.
+* {forward}`TauCeti.conformalContactLiftDiffeomorph` applied to $`A` and a proof of
+  $`c \neq 0`: the lift of a continuous linear equivalence with nonzero multiplier, as a
+  diffeomorphism.
 
 ## Main results
 
-* `TauCeti.mpullback_conformalContactLift_innerProductContactForm`: the lift of a conformally
-  symplectic map with multiplier `c` pulls `α` back to `c α`.
-* `TauCeti.fderiv_conformalContactLift_zero_apply`: the differential of the lift at the origin.
-* `TauCeti.conformalContactLift_comp`: lifts compose.
-* `TauCeti.isContactomorphism_conformalContactLiftDiffeomorph`: the lift is a contactomorphism.
-* `TauCeti.exists_conformalContactLift_of_linearMap`: first-order realization of a linear map
-  preserving the contact hyperplane at the origin.
+* {forward}`TauCeti.mpullback_conformalContactLift_innerProductContactForm`: the lift of a
+  conformally symplectic map with multiplier $`c` pulls $`\alpha` back to $`c \alpha`.
+* {forward}`TauCeti.fderiv_conformalContactLift_zero_apply`: the differential of the lift at the
+  origin.
+* {forward}`TauCeti.conformalContactLift_comp`: lifts compose.
+* {forward}`TauCeti.isContactomorphism_conformalContactLiftDiffeomorph`: the lift is a
+  contactomorphism.
+* {forward}`TauCeti.exists_conformalContactLift_of_linearMap`: first-order realization of a linear
+  map preserving the contact hyperplane at the origin.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the linear conformal symplectic data of the contact neighbourhood
   theorems).
 -/
@@ -80,11 +89,11 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The **contact lift** of a linear map `A` of `V × V` with multiplier `c`: the map
-`(q, p, z) ↦ (A w, c z + (⟪(A w).2, (A w).1⟫ - c ⟪p, q⟫) / 2)` of the standard contact space,
-where `w = (q, p)`. When `A` is conformally symplectic with multiplier `c`, it pulls the standard
-contact form back to `c` times itself
-(`TauCeti.mpullback_conformalContactLift_innerProductContactForm`). -/
+/-- The *contact lift* of a linear map {lean}`A` of $`V \times V` with multiplier {lean}`c`: the map
+$`(q, p, z) \mapsto (A(w), c z + (\langle A(w)_2, A(w)_1 \rangle - c \langle p, q \rangle) / 2)` of
+the standard contact space, where $`w = (q, p)`. When {lean}`A` is conformally symplectic with
+multiplier {lean}`c`, it pulls the standard contact form back to {lean}`c` times itself
+({forward}`TauCeti.mpullback_conformalContactLift_innerProductContactForm`). -/
 def conformalContactLift (A : V × V →L[ℝ] V × V) (c : ℝ) (x : V × V × ℝ) : V × V × ℝ :=
   ((A (x.1, x.2.1)).1, (A (x.1, x.2.1)).2,
     c * x.2.2 + (⟪(A (x.1, x.2.1)).2, (A (x.1, x.2.1)).1⟫ - c * ⟪x.2.1, x.1⟫) / 2)
@@ -97,19 +106,19 @@ theorem conformalContactLift_apply (A : V × V →L[ℝ] V × V) (c : ℝ) (x : 
       c * x.2.2 + (⟪(A (x.1, x.2.1)).2, (A (x.1, x.2.1)).1⟫ - c * ⟪x.2.1, x.1⟫) / 2) :=
   (rfl)
 
-/-- The `q` coordinate of the contact lift is the first component of `A (q, p)`. -/
+/-- The $`q` coordinate of the contact lift is the first component of $`A(q, p)`. -/
 @[simp]
 theorem conformalContactLift_fst (A : V × V →L[ℝ] V × V) (c : ℝ) (x : V × V × ℝ) :
     (conformalContactLift A c x).1 = (A (x.1, x.2.1)).1 :=
   (rfl)
 
-/-- The `p` coordinate of the contact lift is the second component of `A (q, p)`. -/
+/-- The $`p` coordinate of the contact lift is the second component of $`A(q, p)`. -/
 @[simp]
 theorem conformalContactLift_snd_fst (A : V × V →L[ℝ] V × V) (c : ℝ) (x : V × V × ℝ) :
     (conformalContactLift A c x).2.1 = (A (x.1, x.2.1)).2 :=
   (rfl)
 
-/-- The `z` coordinate of the contact lift. -/
+/-- The $`z` coordinate of the contact lift. -/
 @[simp]
 theorem conformalContactLift_snd_snd (A : V × V →L[ℝ] V × V) (c : ℝ) (x : V × V × ℝ) :
     (conformalContactLift A c x).2.2 =
@@ -124,15 +133,16 @@ theorem conformalContactLift_zero (A : V × V →L[ℝ] V × V) (c : ℝ) :
   rw [conformalContactLift_apply, h, map_zero]
   simp
 
-/-- The identity with multiplier `1` lifts to the identity. -/
+/-- The identity with multiplier $`1` lifts to the identity. -/
 @[simp]
 theorem conformalContactLift_id :
     conformalContactLift (ContinuousLinearMap.id ℝ (V × V)) 1 = id := by
   funext x
   simp [conformalContactLift_apply, real_inner_comm x.1 x.2.1]
 
-/-- **Contact lifts compose like the linear maps they lift**: the lift of `A ∘ B` with multiplier
-`c d` is the lift of `A` with multiplier `c` after the lift of `B` with multiplier `d`. -/
+/-- *Contact lifts compose like the linear maps they lift*: the lift of $`A \circ B` with multiplier
+$`c d` is the lift of {lean}`A` with multiplier {lean}`c` after the lift of {lean}`B` with
+multiplier {lean}`d`. -/
 theorem conformalContactLift_comp (A B : V × V →L[ℝ] V × V) (c d : ℝ) :
     conformalContactLift A c ∘ conformalContactLift B d =
       conformalContactLift (A ∘L B) (c * d) := by
@@ -141,21 +151,21 @@ theorem conformalContactLift_comp (A B : V × V →L[ℝ] V × V) (c d : ℝ) :
     Prod.mk.injEq, true_and]
   ring
 
-/-- The linear map `(q, p, z) ↦ (q, p)` onto the `(q, p)` coordinates. -/
+/-- The linear map $`(q, p, z) \mapsto (q, p)` onto the $`(q, p)` coordinates. -/
 private def qpProj : V × V × ℝ →L[ℝ] V × V :=
   (ContinuousLinearMap.fst ℝ V (V × ℝ)).prod
     ((ContinuousLinearMap.fst ℝ V ℝ).comp (ContinuousLinearMap.snd ℝ V (V × ℝ)))
 
-/-- `TauCeti.qpProj` forgets the `z` coordinate. -/
+/-- {name}`TauCeti.qpProj` forgets the $`z` coordinate. -/
 @[simp]
 private theorem qpProj_apply (x : V × V × ℝ) : qpProj x = (x.1, x.2.1) :=
   (rfl)
 
-/-- The linear map `(q, p) ↦ (q, p, 0)` onto the hyperplane `z = 0`. -/
+/-- The linear map $`(q, p) \mapsto (q, p, 0)` onto the hyperplane $`z = 0`. -/
 private def qpIncl : V × V →L[ℝ] V × V × ℝ :=
   (ContinuousLinearMap.fst ℝ V V).prod ((ContinuousLinearMap.snd ℝ V V).prod 0)
 
-/-- `TauCeti.qpIncl` adds the `z` coordinate `0`. -/
+/-- {name}`TauCeti.qpIncl` adds the $`z` coordinate $`0`. -/
 @[simp]
 private theorem qpIncl_apply (w : V × V) : qpIncl w = (w.1, w.2, 0) :=
   (rfl)
@@ -199,8 +209,8 @@ theorem contDiff_conformalContactLift (A : V × V →L[ℝ] V × V) (c : ℝ) {n
         (contDiff_const.mul ((contDiff_fst.comp contDiff_snd).inner ℝ contDiff_fst))).div_const
           2)))
 
-/-- **The differential of the contact lift at the origin** is `A` on the `(q, p)` coordinates and
-multiplication by `c` on the `z` coordinate. -/
+/-- *The differential of the contact lift at the origin* is {lean}`A` on the $`(q, p)` coordinates
+and multiplication by {lean}`c` on the $`z` coordinate. -/
 theorem fderiv_conformalContactLift_zero_apply (A : V × V →L[ℝ] V × V) (c : ℝ)
     (v : V × V × ℝ) :
     fderiv ℝ (conformalContactLift A c) 0 v =
@@ -210,9 +220,10 @@ theorem fderiv_conformalContactLift_zero_apply (A : V × V →L[ℝ] V × V) (c 
   rw [hL.fderiv, hLv, h₀, map_zero]
   simp
 
-/-- **The contact lift of a conformally symplectic map pulls `α` back to `c α`.** If
-`ω(A u, A w) = c ω(u, w)` for the standard symplectic form `ω` of `V × V`, then the contact lift
-of `A` with multiplier `c` pulls the standard contact form `α = dz - ⟪p, dq⟫` back to `c α`. -/
+/-- *The contact lift of a conformally symplectic map pulls $`\alpha` back to $`c \alpha`.* If
+$`\omega(A u, A w) = c \omega(u, w)` for the standard symplectic form $`\omega` of $`V \times V`,
+then the contact lift of {lean}`A` with multiplier {lean}`c` pulls the standard contact form
+$`\alpha = dz - \langle p, dq \rangle` back to $`c \alpha`. -/
 theorem mpullback_conformalContactLift_innerProductContactForm
     (hA : ∀ u w, stdSymplecticForm (A u) (A w) = c * stdSymplecticForm u w) :
     mpullback 𝓘(ℝ, V × V × ℝ) 𝓘(ℝ, V × V × ℝ) (conformalContactLift A c)
@@ -250,9 +261,9 @@ theorem mpullback_conformalContactLift_innerProductContactForm
   rw [real_inner_comm (A (x.1, x.2.1)).1, real_inner_comm x.1 (v 0).2.1]
   linear_combination (1 / 2 : ℝ) * hAv
 
-/-- The contact lift of a continuous linear equivalence `A` of `V × V` with a nonzero multiplier
-`c`, as a diffeomorphism of `V × V × ℝ`. Its inverse is the lift of `A⁻¹` with multiplier
-`c⁻¹`. -/
+/-- The contact lift of a continuous linear equivalence {lean}`A` of $`V \times V` with a nonzero
+multiplier {lean}`c`, as a diffeomorphism of $`V \times V \times \mathbb{R}`. Its inverse is the
+lift of $`A^{-1}` with multiplier $`c^{-1}`. -/
 def conformalContactLiftDiffeomorph (A : (V × V) ≃L[ℝ] V × V) (hc : c ≠ 0) :
     (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ) where
   toFun := conformalContactLift A c
@@ -266,23 +277,23 @@ def conformalContactLiftDiffeomorph (A : (V × V) ≃L[ℝ] V × V) (hc : c ≠ 
   contMDiff_toFun := (contDiff_conformalContactLift _ _).contMDiff
   contMDiff_invFun := (contDiff_conformalContactLift _ _).contMDiff
 
-/-- The diffeomorphism `TauCeti.conformalContactLiftDiffeomorph A hc` is the contact lift of
-`A`. -/
+/-- The diffeomorphism {lean}`TauCeti.conformalContactLiftDiffeomorph A hc` is the contact lift of
+{lean}`A`. -/
 @[simp]
 theorem coe_conformalContactLiftDiffeomorph (A : (V × V) ≃L[ℝ] V × V) (hc : c ≠ 0) :
     ⇑(conformalContactLiftDiffeomorph A hc) = conformalContactLift (A : V × V →L[ℝ] V × V) c :=
   (rfl)
 
-/-- The inverse of `TauCeti.conformalContactLiftDiffeomorph A hc` is the contact lift of `A⁻¹`
-with multiplier `c⁻¹`. -/
+/-- The inverse of {lean}`TauCeti.conformalContactLiftDiffeomorph A hc` is the contact lift of
+$`A^{-1}` with multiplier $`c^{-1}`. -/
 @[simp]
 theorem coe_conformalContactLiftDiffeomorph_symm (A : (V × V) ≃L[ℝ] V × V) (hc : c ≠ 0) :
     ⇑(conformalContactLiftDiffeomorph A hc).symm =
       conformalContactLift (A.symm : V × V →L[ℝ] V × V) c⁻¹ :=
   (rfl)
 
-/-- The contact lift of a conformally symplectic linear equivalence with multiplier `c ≠ 0` pulls
-the standard contact form back to `c` times itself. -/
+/-- The contact lift of a conformally symplectic linear equivalence with multiplier $`c \ne 0` pulls
+the standard contact form back to {lean}`c` times itself. -/
 theorem mpullback_conformalContactLiftDiffeomorph_innerProductContactForm
     (A : (V × V) ≃L[ℝ] V × V) (hc : c ≠ 0)
     (hA : ∀ u w, stdSymplecticForm (A u) (A w) = c * stdSymplecticForm u w) :
@@ -293,7 +304,7 @@ theorem mpullback_conformalContactLiftDiffeomorph_innerProductContactForm
   rw [SmoothForm.coe_mpullback, coe_conformalContactLiftDiffeomorph]
   exact mpullback_conformalContactLift_innerProductContactForm hA
 
-/-- The contact lift of a conformally symplectic linear equivalence with multiplier `c ≠ 0` is a
+/-- The contact lift of a conformally symplectic linear equivalence with multiplier $`c \ne 0` is a
 contactomorphism of the standard contact structure. -/
 theorem isContactomorphism_conformalContactLiftDiffeomorph (A : (V × V) ≃L[ℝ] V × V)
     (hc : c ≠ 0) (hA : ∀ u w, stdSymplecticForm (A u) (A w) = c * stdSymplecticForm u w) :
@@ -303,11 +314,12 @@ theorem isContactomorphism_conformalContactLiftDiffeomorph (A : (V × V) ≃L[�
     mpullback_conformalContactLiftDiffeomorph_innerProductContactForm A hc hA]
   exact SmoothForm.kerDistribution_smul hc
 
-/-- **First-order realization on the standard contact space.** Let `S` be a linear map of
-`V × V × ℝ` with `S y` in the hyperplane `z = 0` exactly when `y` is, and conformally symplectic on
-that hyperplane with multiplier `c = (S (0, 0, 1)).2.2`. Then `c ≠ 0`, and `S` agrees on the
-hyperplane, and in its `z` coordinate everywhere, with the differential at the origin of the
-contact lift of a conformally symplectic linear equivalence with multiplier `c`. -/
+/-- *First-order realization on the standard contact space.* Let {lean}`S` be a linear map of
+$`V \times V \times \mathbb{R}` with $`S(y)` in the hyperplane $`z = 0` exactly when $`y` is, and
+conformally symplectic on that hyperplane with multiplier $`c` equal to the $`z` coordinate of
+$`S(0, 0, 1)`. Then $`c \ne 0`, and {lean}`S` agrees on the hyperplane, and in its $`z` coordinate
+everywhere, with the differential at the origin of the contact lift of a conformally symplectic
+linear equivalence with multiplier $`c`. -/
 theorem exists_conformalContactLift_of_linearMap [FiniteDimensional ℝ V]
     (S : V × V × ℝ →ₗ[ℝ] V × V × ℝ) (hS : ∀ y : V × V × ℝ, (S y).2.2 = 0 ↔ y.2.2 = 0)
     (hSω : ∀ u v : V × V × ℝ, u.2.2 = 0 → v.2.2 = 0 →

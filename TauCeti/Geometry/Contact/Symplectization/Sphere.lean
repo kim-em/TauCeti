@@ -11,55 +11,64 @@ public import TauCeti.Geometry.Manifold.Instances.Cylinder
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.Flow.NormedSpace
 import TauCeti.Geometry.Symplectic.Liouville.Collar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectization of the contact sphere is the punctured symplectic vector space
 
-Let `ω` be a linear symplectic form on a finite-dimensional real inner product space `E` of
-dimension `n + 1`, with radial primitive `λₓ(v) = ω(x, v) / 2`
-(`TauCeti.SymplecticForm.radialPrimitive`), so that `dλ = ω`, and Liouville field `Z(x) = x / 2`.
-Its restriction `α = λ|S` to the unit sphere `S` is the contact form of the sphere
-(`TauCeti.SymplecticForm.sphereContactForm`). This file identifies the symplectization
-`(ℝ × S, d(eˢ α))` of the contact sphere with the punctured space `(E ∖ {0}, ω)`.
+Let $`\omega` be a linear symplectic form on a finite-dimensional real inner product space $`E` of
+dimension $`n + 1`, with radial primitive $`\lambda_x(v) = \omega(x, v) / 2`
+({name}`TauCeti.SymplecticForm.radialPrimitive`), so that $`d\lambda = \omega`, and Liouville field
+$`Z(x) = x / 2`. Its restriction $`\alpha = \lambda|_S` to the unit sphere $`S` is the contact form
+of the sphere ({name}`TauCeti.SymplecticForm.sphereContactForm`). This file identifies the
+symplectization $`(\mathbb{R} \times S, d(e^s \alpha))` of the contact sphere with the punctured
+space $`(E \setminus \{0\}, \omega)`.
 
 The identification is the flow-out of the sphere along the Liouville field, whose flow is the
-dilation `x ↦ e^(s/2) x`:
+dilation $`x \mapsto e^{s/2} x`:
 
-`Φ(s, y) = e^(s/2) y`.
+$`\Phi(s, y) = e^{s/2} y`.
 
-It is a diffeomorphism from `ℝ × S` onto the punctured space `E ∖ {0}`
-(`TauCeti.sphereSymplectizationDiffeomorph`), with inverse `x ↦ (2 log ‖x‖, x / ‖x‖)`
-(`TauCeti.sphereSymplectizationDiffeomorph_symm_apply_fst`,
-`TauCeti.coe_sphereSymplectizationDiffeomorph_symm_apply_snd`): it is the polar coordinate
-diffeomorphism `TauCeti.sphereProdRealDiffeomorph` with the logarithmic radius read at half speed.
-Since `λ` is homogeneous of degree two, `Φ` pulls `λ` back to the symplectization form `eˢ α`
-(`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`), and so it
-pulls `ω = dλ` back to the symplectic form `d(eˢ α)`
-(`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_constSmooth`). The half speed
-matches the Liouville field `x / 2`: since `λ` scales by `c²` under `x ↦ c x`, the dilation
-`(s, y) ↦ eˢ y` would pull `λ` back to `e^(2s) α` instead.
+It is a diffeomorphism from $`\mathbb{R} \times S` onto the punctured space $`E \setminus \{0\}`
+({forward}`TauCeti.sphereSymplectizationDiffeomorph`), with inverse
+$`x \mapsto (2 \log \|x\|, x / \|x\|)`
+({forward}`TauCeti.sphereSymplectizationDiffeomorph_symm_apply_fst`,
+{forward}`TauCeti.coe_sphereSymplectizationDiffeomorph_symm_apply_snd`): it is the polar coordinate
+diffeomorphism {name}`TauCeti.sphereProdRealDiffeomorph` with the logarithmic radius read at half
+speed. Since $`\lambda` is homogeneous of degree two, $`\Phi` pulls $`\lambda` back to the
+symplectization form $`e^s \alpha`
+({forward}`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`), and
+so it pulls $`\omega = d\lambda` back to the symplectic form $`d(e^s \alpha)`
+({forward}`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_constSmooth`). The half
+speed matches the Liouville field $`x / 2`: since $`\lambda` scales by $`c^2` under
+$`x \mapsto c x`, the dilation $`(s, y) \mapsto e^s y` would pull $`\lambda` back to
+$`e^{2s} \alpha` instead.
 
-For `E = ℝ^(2m+2)` with coordinates `(x, y)` and `ω = 2 Σⱼ dxⱼ ∧ dyⱼ`, the contact form is
-`α = Σⱼ (xⱼ dyⱼ - yⱼ dxⱼ)` on `S^(2m+1)`, and the symplectization of the standard contact sphere is
-`ℝ^(2m+2) ∖ {0}` with this form.
+For $`E = \mathbb{R}^{2m+2}` with coordinates $`(x, y)` and $`\omega = 2 \Sigma_j dx_j \land dy_j`,
+the contact form is $`\alpha = \Sigma_j (x_j dy_j - y_j dx_j)` on $`S^{2m+1}`, and the
+symplectization of the standard contact sphere is $`\mathbb{R}^{2m+2} \setminus \{0\}` with this
+form.
 
 ## Main definitions
 
-* `TauCeti.sphereSymplectizationDiffeomorph`: the diffeomorphism `(s, y) ↦ e^(s/2) y` from
-  `ℝ × S` onto the punctured space.
+* {forward}`TauCeti.sphereSymplectizationDiffeomorph`: the diffeomorphism
+  $`(s, y) \mapsto e^{s/2} y` from $`\mathbb{R} \times S` onto the punctured space.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`: it pulls the
-  radial primitive `λ` back to the symplectization form `eˢ α` of the contact sphere.
-* `TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_constSmooth`: it pulls `ω`
-  back to the symplectic form `d(eˢ α)`.
+* {forward}`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`: it
+  pulls the radial primitive $`\lambda` back to the symplectization form $`e^s \alpha` of the
+  contact sphere.
+* {forward}`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_constSmooth`: it pulls
+  $`\omega` back to the symplectic form $`d(e^s \alpha)`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Example 2.1.7 and Section 5.4 (the symplectization of the standard contact sphere).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their symplectizations).
 -/
 
@@ -75,11 +84,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The symplectization collar of the unit sphere**: the diffeomorphism `(s, y) ↦ e^(s/2) y`
-from `ℝ × S` onto the punctured space `E ∖ {0}`, with inverse `x ↦ (2 log ‖x‖, x / ‖x‖)`. It is
-the flow-out of the sphere along the Liouville field `x / 2` of a linear symplectic form, and it
-identifies the symplectization of the contact sphere with the punctured space
-(`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`). -/
+/-- *The symplectization collar of the unit sphere*: the diffeomorphism $`(s, y) \mapsto e^{s/2} y`
+from $`\mathbb{R} \times S` onto the punctured space $`E \setminus \{0\}`, with inverse
+$`x \mapsto (2 \log \|x\|, x / \|x\|)`. It is the flow-out of the sphere along the Liouville field
+$`x / 2` of a linear symplectic form, and it identifies the symplectization of the contact sphere
+with the punctured space
+({forward}`TauCeti.SymplecticForm.mpullback_sphereSymplectizationDiffeomorph_radialPrimitive`). -/
 def sphereSymplectizationDiffeomorph :
     Diffeomorph (𝓘(ℝ).prod (𝓡 n)) 𝓘(ℝ, E) (ℝ × sphere (0 : E) 1) (puncturedSpace E) (⊤ : ℕ∞) :=
   ((Diffeomorph.prodComm 𝓘(ℝ) (𝓡 n) ℝ (sphere (0 : E) 1) _).trans
@@ -87,7 +97,7 @@ def sphereSymplectizationDiffeomorph :
       ((ContinuousLinearEquiv.smulLeft (Units.mk0 (2⁻¹ : ℝ) (by norm_num))).toDiffeomorph))).trans
     sphereProdRealDiffeomorph
 
-/-- The collar `sphereSymplectizationDiffeomorph` sends `(s, y)` to `e^(s/2) y`. -/
+/-- The collar {name}`sphereSymplectizationDiffeomorph` sends $`(s, y)` to $`e^{s/2} y`. -/
 @[simp]
 theorem coe_sphereSymplectizationDiffeomorph_apply (p : ℝ × sphere (0 : E) 1) :
     (sphereSymplectizationDiffeomorph (n := n) p : E) = Real.exp (p.1 / 2) • (p.2 : E) := by
@@ -99,7 +109,7 @@ theorem sphereSymplectizationDiffeomorph_symm_apply_fst (v : puncturedSpace E) :
     (sphereSymplectizationDiffeomorph (n := n) |>.symm v).1 = 2 * Real.log ‖(v : E)‖ := by
   simp [sphereSymplectizationDiffeomorph, ContinuousLinearEquiv.symm_apply_eq]
 
-/-- The inverse of the collar sends `x` to the direction `x / ‖x‖` on the sphere. -/
+/-- The inverse of the collar sends $`x` to the direction $`x / \|x\|` on the sphere. -/
 @[simp]
 theorem coe_sphereSymplectizationDiffeomorph_symm_apply_snd (v : puncturedSpace E) :
     ((sphereSymplectizationDiffeomorph (n := n) |>.symm v).2 : E) = ‖(v : E)‖⁻¹ • (v : E) := by
@@ -109,10 +119,10 @@ namespace SymplecticForm
 
 variable [FiniteDimensional ℝ E] (ω : SymplecticForm E)
 
-/-- **The symplectization of the contact sphere is the punctured space: primitives.** The collar
-`Φ(s, y) = e^(s/2) y` pulls the radial primitive `λₓ(v) = ω(x, v) / 2`, restricted to the punctured
-space, back to the symplectization form `eˢ α` of the contact form `α = λ|S` of the unit sphere:
-`Φ^* λ = eˢ α`. -/
+/-- *The symplectization of the contact sphere is the punctured space: primitives.* The collar
+$`\Phi(s, y) = e^{s/2} y` pulls the radial primitive $`\lambda_x(v) = \omega(x, v) / 2`, restricted
+to the punctured space, back to the symplectization form $`e^s \alpha` of the contact form
+$`\alpha = \lambda|_S` of the unit sphere: $`\Phi^* \lambda = e^s \alpha`. -/
 theorem mpullback_sphereSymplectizationDiffeomorph_radialPrimitive :
     SmoothForm.mpullback (sphereSymplectizationDiffeomorph (n := n))
         (sphereSymplectizationDiffeomorph (n := n)).contMDiff
@@ -134,11 +144,12 @@ theorem mpullback_sphereSymplectizationDiffeomorph_radialPrimitive :
   exact mpullback_flowOf_comp_apply_eq_symplectization (contMDiff_dilation _ _)
     contMDiff_coe_sphere hZα ((isCompleteVectorField_dilation _).mem_flowDomain _ _)
 
-/-- **The symplectization of the contact sphere is the punctured space.** The collar
-`Φ(s, y) = e^(s/2) y` pulls the constant symplectic form `ω`, restricted to the punctured space,
-back to the symplectization form `d(eˢ α)` of the contact form `α = λ|S` of the unit sphere. So
-`Φ` is a symplectomorphism from the symplectization `(ℝ × S, d(eˢ α))` of the contact sphere onto
-`(E ∖ {0}, ω)`. -/
+/-- *The symplectization of the contact sphere is the punctured space.* The collar
+$`\Phi(s, y) = e^{s/2} y` pulls the constant symplectic form {lean}`ω`, restricted to the punctured
+space, back to the symplectization form $`d(e^s \alpha)` of the contact form $`\alpha = \lambda|_S`
+of the unit sphere. So $`\Phi` is a symplectomorphism from the symplectization
+$`(\mathbb{R} \times S, d(e^s \alpha))` of the contact sphere onto $`(E \setminus \{0\}, \omega)`.
+-/
 theorem mpullback_sphereSymplectizationDiffeomorph_constSmooth :
     SmoothForm.mpullback (sphereSymplectizationDiffeomorph (n := n))
         (sphereSymplectizationDiffeomorph (n := n)).contMDiff

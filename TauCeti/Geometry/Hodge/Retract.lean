@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.Geometry.Hodge.Category
 public import TauCeti.Geometry.Hodge.InducedPolarization
 public import TauCeti.Geometry.Hodge.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational Hodge substructures as categorical retracts
@@ -31,23 +34,23 @@ the form used to split a substructure off an independent family, where the compl
 supremum of the other members rather than an orthogonal complement.
 
 This is the categorical form of the orthogonal-complement argument proving semisimplicity of
-polarizable pure Hodge structures. See Voisin, *Hodge Theory and Complex Algebraic Geometry I*,
-§7.1.2, and Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+polarizable pure Hodge structures. See Voisin, _Hodge Theory and Complex Algebraic Geometry I_,
+§7.1.2, and Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.ofSubstructure`: the polarizable object induced on a
-  rational Hodge substructure.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.substructureInclusion`: its inclusion into the
-  ambient object.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.substructureLift`: the factorization of a morphism
-  through a substructure containing its rational image.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.substructureRetractionOfIsCompl`: the retraction
-  supplied by a complementary rational Hodge substructure.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.substructureRetraction`: the retraction supplied by
-  a polarization.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.isSplitMono_substructureInclusion`: the categorical
-  splitting.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.ofSubstructure`: the polarizable object
+  induced on a rational Hodge substructure.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.substructureInclusion`: its inclusion into
+  the ambient object.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.substructureLift`: the factorization of a
+  morphism through a substructure containing its rational image.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.substructureRetractionOfIsCompl`: the
+  retraction supplied by a complementary rational Hodge substructure.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.substructureRetraction`: the retraction
+  supplied by a polarization.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.isSplitMono_substructureInclusion`: the
+  categorical splitting.
 -/
 
 public section
@@ -214,8 +217,8 @@ theorem substructureLift_comp_substructureInclusion {X Y : PolarizableHodgeStruc
 
 variable (W' : RationalHodgeSubstructure X.isBaseChangeRat X.hs)
 
-/-- The categorical retraction onto `W` along a complementary rational Hodge substructure
-`W'`. -/
+/-- The categorical retraction onto {lean}`W` along a complementary rational Hodge substructure
+{lean}`W'`. -/
 noncomputable def substructureRetractionOfIsCompl (h : IsCompl W W') :
     X ⟶ ofSubstructure X W :=
   Hom.ofIsMorphism
@@ -235,7 +238,7 @@ noncomputable def substructureRetractionOfIsCompl (h : IsCompl W W') :
       exact hc
 
 /-- The rational map of the retraction along a complement is the corresponding subspace
-projection with codomain restricted to `W`. -/
+projection with codomain restricted to {lean}`W`. -/
 @[simp]
 theorem substructureRetractionOfIsCompl_toRatLinearMap (h : IsCompl W W') :
     (substructureRetractionOfIsCompl X W W' h).hom.toRatLinearMap =

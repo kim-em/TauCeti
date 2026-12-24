@@ -9,32 +9,40 @@ public import TauCeti.Algebra.Group.Submonoid.Closure
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict dual chambers of additive monoids
 
-For an additive monoid `P` mapped into a real normed space by `i`, the positive chamber consists
+For an additive monoid $`P` mapped into a real normed space by $`i`, the positive chamber consists
 of the continuous real functionals that are strictly positive on the image of every nonzero
-element of `P`; the negative chamber is defined by strict negativity. Both are convex. For a
+element of $`P`; the negative chamber is defined by strict negativity. Both are convex. For a
 finitely generated monoid, positivity can be tested on its nonzero generators, so both chambers
 are open. Neither the construction nor openness requires finite dimension, injectivity of the
 monoid map, or a saturated monoid.
 
-The finite test is `AddSubmonoid.forall_pos_iff_of_closure_eq`; the topological and convexity
+The finite test is {name}`AddSubmonoid.forall_pos_iff_of_closure_eq`; the topological and convexity
 arguments use Mathlib's continuous evaluation map and convex half-spaces.
 
 ## Main results
 
-* `AddSubmonoid.positiveChamber`, `AddSubmonoid.negativeChamber`: the strict dual chambers.
-* `AddSubmonoid.convex_positiveChamber`, `AddSubmonoid.convex_negativeChamber`: convexity.
-* `AddSubmonoid.isOpen_positiveChamber`, `AddSubmonoid.isOpen_negativeChamber`: openness for
-  finitely generated monoids.
+* {forward}`AddSubmonoid.positiveChamber`, {forward}`AddSubmonoid.negativeChamber`: the strict dual
+  chambers.
+* {forward}`AddSubmonoid.convex_positiveChamber`, {forward}`AddSubmonoid.convex_negativeChamber`:
+  convexity.
+* {forward}`AddSubmonoid.isOpen_positiveChamber`, {forward}`AddSubmonoid.isOpen_negativeChamber`:
+  openness for finitely generated monoids.
 
 ## Provenance
 
-Adapted from `Mei/Geometry/Convex/Cone/Chamber.lean` in
+Adapted from [Mei/Geometry/Convex/Cone/Chamber.lean][Chamber] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[Chamber]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Cone/Chamber.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -47,12 +55,12 @@ variable {M V : Type*} [AddCommMonoid M] [NormedAddCommGroup V] [NormedSpace ℝ
   (P : AddSubmonoid M) (i : M →+ V)
 
 /-- The continuous real functionals that are strictly positive on the image of every nonzero
-element of the monoid `P`. -/
+element of the monoid {lean}`P`. -/
 def positiveChamber : Set (V →L[ℝ] ℝ) :=
   {θ | ∀ n ∈ P, n ≠ 0 → 0 < θ (i n)}
 
 /-- The continuous real functionals that are strictly negative on the image of every nonzero
-element of the monoid `P`. -/
+element of the monoid {lean}`P`. -/
 def negativeChamber : Set (V →L[ℝ] ℝ) :=
   {θ | ∀ n ∈ P, n ≠ 0 → θ (i n) < 0}
 

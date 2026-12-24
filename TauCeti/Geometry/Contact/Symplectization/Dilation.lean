@@ -8,42 +8,48 @@ module
 public import TauCeti.Geometry.Contact.Symplectization.Trivialization
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Fiberwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre dilations of the symplectization of a contact structure
 
-Let `ξ` be a contact structure on a finite-dimensional manifold `M`, with no defining one-form or
-coorientation chosen. Its symplectization is the complement `ξ⁰ ∖ 0` of the zero section in the
-annihilator line `ξ⁰ ⊂ T*M`, with the tautological one-form `θ_z(v) = z(dπ v)`
-(`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`) and the symplectic form `dθ`.
+Let $`\xi` be a contact structure on a finite-dimensional manifold $`M`, with no defining one-form
+or coorientation chosen. Its symplectization is the complement $`\xi^0 \setminus 0` of the zero
+section in the annihilator line $`\xi^0 \subset T\cdot M`, with the tautological one-form
+$`\theta_z(v) = z(d\pi\, v)` ({name}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`) and
+the symplectic form $`d\theta`.
 
-For a nonzero real number `c`, multiplying the covectors of `ξ⁰` by `c` is a diffeomorphism
-`δ_c` of the line bundle `ξ⁰` (`TauCeti.vectorBundleScalarDiffeomorph` for the constant function
-`c`). This file proves that the symplectization is *homogeneous*:
+For a nonzero real number $`c`, multiplying the covectors of $`\xi^0` by $`c` is a diffeomorphism
+$`\delta_c` of the line bundle $`\xi^0` ({name}`TauCeti.vectorBundleScalarDiffeomorph` for the
+constant function $`c`). This file proves that the symplectization is _homogeneous_:
 
-* `δ_c` pulls `θ` back to `c θ`, and hence `dθ` back to `c dθ`
-  (`IsContactDistribution.mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm`);
-* `δ_c` maps `ξ⁰ ∖ 0` onto itself
-  (`TauCeti.IsContactDistribution.vectorBundleScalarDiffeomorph_mem_annihilatorPunctured_iff`).
+* $`\delta_c` pulls $`\theta` back to $`c \theta`, and hence $`d\theta` back to $`c\, d\theta`
+  ({forward (full := TauCeti.IsContactDistribution.mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm)}`IsContactDistribution.mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm`);
+* $`\delta_c` maps $`\xi^0 \setminus 0` onto itself
+  ({forward}`TauCeti.IsContactDistribution.vectorBundleScalarDiffeomorph_mem_annihilatorPunctured_iff`).
 
-In particular the positive dilations `δ_(eˢ)`, `s ∈ ℝ`, multiply `θ` by `eˢ`, while the fibre
-negation `δ_(-1)` pulls `θ` back to `-θ`.
+In particular the positive dilations $`\delta_{e^s}`, $`s \in \mathbb{R}`, multiply $`\theta` by
+$`e^s`, while the fibre negation $`\delta_{-1}` pulls $`\theta` back to $`-\theta`.
 
-When `ξ = ker α` for a one-form `α`, the trivialization `κ_α : (t, x) ↦ eᵗ α_x` of one half of
-`ξ⁰ ∖ 0` (`TauCeti.SmoothForm.symplectizationToAnnihilator`) turns these dilations into explicit
-maps of `ℝ × M`. For `c > 0`, `δ_c` is the translation `t ↦ t + log c` of the real coordinate
-(`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator`), the time
-`log c` map of the Liouville field `∂_t` of the symplectization form `eᵗ α`. For `c < 0`, `δ_c`
-exchanges the halves of `α` and `-α`
-(`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_neg`): when
-`ξ` is coorientable the two halves of `ξ⁰ ∖ 0` are exchanged by `ℓ ↦ -ℓ`, which pulls `θ` back
-to `-θ`.
+When $`\xi = \ker \alpha` for a one-form $`\alpha`, the trivialization
+$`\kappa_{\alpha} : (t, x) \mapsto e^t \alpha_x` of one half of $`\xi^0 \setminus 0`
+({name}`TauCeti.SmoothForm.symplectizationToAnnihilator`) turns these dilations into explicit maps
+of $`\mathbb{R} \times M`. For $`c > 0`, $`\delta_c` is the translation $`t \mapsto t + \log c` of
+the real coordinate
+({forward}`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator`), the time
+$`\log c` map of the Liouville field $`\partial_t` of the symplectization form $`e^t \alpha`. For
+$`c < 0`, $`\delta_c` exchanges the halves of $`\alpha` and $`-\alpha`
+({forward}`TauCeti.SmoothForm.vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_neg`):
+when $`\xi` is coorientable the two halves of $`\xi^0 \setminus 0` are exchanged by
+$`\mathcal{l} \mapsto -\mathcal{l}`, which pulls $`\theta` back to $`-\theta`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   Appendix 4 (the symplectification of a contact manifold and its homogeneity).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization of a contact structure).
 -/
 
@@ -68,13 +74,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hα : α.kerDistribution = ξ) {k : ℕ} (hD : IsContMDiffDistribution I ∞ k ξ)
   (hk : k + 1 = finrank ℝ E)
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle` at smoothness $`\infty`. -/
 local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := IsManifold.of_le (n := ∞) (by simp)
 
-/-- **Dilations in contact-form trivializations.** If `c α_x = a β_x` at the point `x` with
-`a > 0`, then multiplying the covector `κ_α (t, x) = eᵗ α_x` by `c` gives the covector
-`κ_β (t + log a, x) = e^(t + log a) β_x`. -/
+/-- *Dilations in contact-form trivializations.* If $`c \alpha_x = a \beta_x` at the point $`x` with
+$`a > 0`, then multiplying the covector $`\kappa_{\alpha} (t, x) = e^t \alpha_x` by {lean}`c` gives
+the covector $`\kappa_{\beta}(t + \log a, x) = e^{t + \log a} \beta_x`. -/
 theorem vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_smul_eq
     {β : SmoothForm I M ℝ 1} (hβ : β.kerDistribution = ξ) {c a : ℝ} (hc : c ≠ 0) (ha : 0 < a)
     (p : ℝ × M) (h : c • α.val p.2 = a • β.val p.2) :
@@ -99,8 +105,9 @@ theorem vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_smul_eq
   exact ((congrArg (c * ·) (symplectizationToAnnihilator_snd_apply hα p v)).trans (key v)).trans
     (symplectizationToAnnihilator_snd_apply hβ (p.1 + Real.log a, p.2) v).symm
 
-/-- **Positive dilations are translations of the trivialized symplectization.** For `c > 0`,
-multiplying the covector `κ_α (t, x) = eᵗ α_x` by `c` gives `κ_α (t + log c, x)`. -/
+/-- *Positive dilations are translations of the trivialized symplectization.* For $`c > 0`,
+multiplying the covector $`\kappa_{\alpha} (t, x) = e^t \alpha_x` by {lean}`c` gives
+$`\kappa_{\alpha}(t + \log c, x)`. -/
 theorem vectorBundleScalarDiffeomorph_symplectizationToAnnihilator {c : ℝ} (hc : 0 < c)
     (p : ℝ × M) :
     letI := hD.annihilatorFiberBundle hk
@@ -111,9 +118,9 @@ theorem vectorBundleScalarDiffeomorph_symplectizationToAnnihilator {c : ℝ} (hc
       α.symplectizationToAnnihilator hα (p.1 + Real.log c, p.2) :=
   vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_smul_eq hα hD hk hα hc.ne' hc p rfl
 
-/-- **Negative dilations exchange the two halves of the trivialized symplectization.** For `c < 0`,
-multiplying the covector `κ_α (t, x) = eᵗ α_x` by `c` gives the covector
-`κ_(-α) (t + log(-c), x) = e^(t + log(-c)) (-α_x)` of the opposite half. -/
+/-- *Negative dilations exchange the two halves of the trivialized symplectization.* For $`c < 0`,
+multiplying the covector $`\kappa_{\alpha} (t, x) = e^t \alpha_x` by {lean}`c` gives the covector
+$`\kappa_{-\alpha} (t + \log(-c), x) = e^{t + \log(-c)} (-\alpha_x)` of the opposite half. -/
 theorem vectorBundleScalarDiffeomorph_symplectizationToAnnihilator_of_neg {c : ℝ} (hc : c < 0)
     (p : ℝ × M) :
     letI := hD.annihilatorFiberBundle hk
@@ -137,12 +144,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [Nonempty M] {ξ : Π x : M, Submodule ℝ (TangentSpace I x)}
   (hξ : IsContactDistribution I ∞ ξ)
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := IsManifold.of_le (n := ∞) (by simp)
 
-/-- **The tautological one-form is homogeneous.** Multiplying the covectors of the annihilator
-line `ξ⁰` by a nonzero real number `c` pulls the tautological one-form `θ` back to `c θ`. -/
+/-- *The tautological one-form is homogeneous.* Multiplying the covectors of the annihilator line
+$`\xi^0` by a nonzero real number {lean}`c` pulls the tautological one-form $`\theta` back to
+$`c \theta`. -/
 theorem mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm {c : ℝ} (hc : c ≠ 0) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -168,9 +176,9 @@ theorem mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm {c : �
       (funext fun z ↦ by simp [annihilatorInclusion_apply]),
     mpullback_vectorBundleScalarDiffeomorph_liouvilleForm hc, map_smul]
 
-/-- **The symplectic form of the symplectization is homogeneous.** Multiplying the covectors of
-the annihilator line `ξ⁰` by a nonzero real number `c` pulls the symplectic form `dθ` back to
-`c dθ`. -/
+/-- *The symplectic form of the symplectization is homogeneous.* Multiplying the covectors of the
+annihilator line $`\xi^0` by a nonzero real number {lean}`c` pulls the symplectic form $`d\theta`
+back to $`c\, d\theta`. -/
 theorem mpullback_vectorBundleScalarDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm {c : ℝ}
     (hc : c ≠ 0) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -190,9 +198,9 @@ theorem mpullback_vectorBundleScalarDiffeomorph_mextDerivₗ_annihilatorLiouvill
   rw [← SmoothForm.mextDerivₗ_mpullback,
     mpullback_vectorBundleScalarDiffeomorph_annihilatorLiouvilleForm hξ hc, map_smul]
 
-/-- **Dilations preserve the symplectization.** Multiplying a covector of the annihilator line
-`ξ⁰` by a nonzero real number `c` gives a nonzero covector exactly when the covector is nonzero,
-so the dilation by `c` maps `ξ⁰ ∖ 0` onto itself. -/
+/-- *Dilations preserve the symplectization.* Multiplying a covector of the annihilator line
+$`\xi^0` by a nonzero real number {lean}`c` gives a nonzero covector exactly when the covector is
+nonzero, so the dilation by {lean}`c` maps $`\xi^0 \setminus 0` onto itself. -/
 theorem vectorBundleScalarDiffeomorph_mem_annihilatorPunctured_iff {c : ℝ} (hc : c ≠ 0)
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one

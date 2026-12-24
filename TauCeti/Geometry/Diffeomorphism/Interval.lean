@@ -14,51 +14,54 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Icc.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 import TauCeti.Geometry.Manifold.Instances.Icc
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of an interval that are the identity near its ends
 
-The `C^n` diffeomorphisms of a closed interval `[a, b]`, `a < b`, `n ≠ 0`, that are the identity
-on a neighbourhood of the two endpoints form a contractible space for the weak Whitney topology.
-This is the one-dimensional case of Smale's theorem that the diffeomorphisms of the square `[0, 1]²`
-equal to the identity near the boundary form a contractible space. The contraction is the straight
-line to the identity: at time `t ∈ [0, 1]` a diffeomorphism `f` is moved to
+The $`C^n` diffeomorphisms of a closed interval $`[a, b]`, $`a < b`, $`n \ne 0`, that are the
+identity on a neighbourhood of the two endpoints form a contractible space for the weak Whitney
+topology. This is the one-dimensional case of Smale's theorem that the diffeomorphisms of the square
+$`[0, 1]^2` equal to the identity near the boundary form a contractible space. The contraction is
+the straight line to the identity: at time $`t \in [0, 1]` a diffeomorphism $`f` is moved to
 
-`x ↦ (1 - t) f x + t x`
+$`x \mapsto (1 - t) f x + t x`
 
-(`TauCeti.straightenIcc`). The contraction is smooth in the time parameter and the point jointly
-(`TauCeti.contMDiff_straightenIcc`), it fixes the identity at all times, and it is continuous in
-the diffeomorphism (`TauCeti.continuous_straightenIcc`).
+({forward}`TauCeti.straightenIcc`). The contraction is smooth in the time parameter and the point
+jointly ({forward}`TauCeti.contMDiff_straightenIcc`), it fixes the identity at all times, and it is
+continuous in the diffeomorphism ({forward}`TauCeti.continuous_straightenIcc`).
 
-Each intermediate map is a diffeomorphism. Extend the displacement `x ↦ f x - x` of `f` by zero to
-all of `ℝ`, which is `C^n` because it vanishes near both endpoints, and write `F x = x + d x`.
-Then `F` is a bijection of `ℝ` with inverse given by the displacement of `f⁻¹`, so its derivative
-never vanishes; it is `1` far out, so it is positive everywhere. Hence
-`x ↦ x + (1 - t) d x = (1 - t) F x + t x` has positive derivative and is the identity far out,
-so it is a homeomorphism of `ℝ` with `C^n` inverse by the inverse function theorem
-(`Homeomorph.contDiff_symm_deriv`), and it restricts to a diffeomorphism of `[a, b]`.
+Each intermediate map is a diffeomorphism. Extend the displacement $`x \mapsto f x - x` of $`f` by
+zero to all of $`\mathbb{R}`, which is $`C^n` because it vanishes near both endpoints, and write
+$`F(x) = x + d(x)`. Then $`F` is a bijection of $`\mathbb{R}` with inverse given by the displacement
+of $`f^{-1}`, so its derivative never vanishes; it is $`1` far out, so it is positive everywhere.
+Hence $`x \mapsto x + (1 - t) d x = (1 - t) F x + t x` has positive derivative and is the identity
+far out, so it is a homeomorphism of $`\mathbb{R}` with $`C^n` inverse by the inverse function
+theorem ({name}`Homeomorph.contDiff_symm_deriv`), and it restricts to a diffeomorphism of $`[a, b]`.
 
 Continuity in the diffeomorphism is checked on the real functions: composition with the inclusion
-`[a, b] → ℝ` is an embedding of the interval-valued `C^n` maps into the real ones
-(`ContMDiffMap.isEmbedding_subtypeValIcc_comp`), and on real functions the contraction is the
-affine expression `x ↦ x + (1 - t) (f x - x)`.
+$`[a, b] \to \mathbb{R}` is an embedding of the interval-valued $`C^n` maps into the real ones
+({name}`ContMDiffMap.isEmbedding_subtypeValIcc_comp`), and on real functions the contraction is the
+affine expression $`x \mapsto x + (1 - t) (f x - x)`.
 
 ## Main definitions
 
-* `TauCeti.straightenIcc`: the straight-line contraction `x ↦ (1 - t) f x + t x` of a
-  diffeomorphism of `[a, b]` equal to the identity near both endpoints.
-* `TauCeti.straighteningHomotopyIcc`: the contraction as a homotopy from the identity to the
-  constant map at the identity, fixing the identity.
+* {forward}`TauCeti.straightenIcc`: the straight-line contraction $`x \mapsto (1 - t) f x + t x` of
+  a diffeomorphism of $`[a, b]` equal to the identity near both endpoints.
+* {forward}`TauCeti.straighteningHomotopyIcc`: the contraction as a homotopy from the identity to
+  the constant map at the identity, fixing the identity.
 
 ## Main results
 
-* `TauCeti.continuous_straightenIcc`: the contraction is jointly continuous.
-* `TauCeti.contractibleSpace_nhdsFixingSubgroup_Icc`: the diffeomorphisms of `[a, b]` equal to
-  the identity near the endpoints form a contractible space.
+* {forward}`TauCeti.continuous_straightenIcc`: the contraction is jointly continuous.
+* {forward}`TauCeti.contractibleSpace_nhdsFixingSubgroup_Icc`: the diffeomorphisms of $`[a, b]`
+  equal to the identity near the endpoints form a contractible space.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626.
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626.
 -/
 
 public section
@@ -72,8 +75,8 @@ namespace TauCeti
 
 variable {a b : ℝ} [Fact (a < b)] {n : ℕ∞ω}
 
-/-- The displacement `x ↦ f x - x` of a self-map of `[a, b]`, extended to `ℝ` by its values at the
-endpoints. -/
+/-- The displacement $`x \mapsto f x - x` of a self-map of $`[a, b]`, extended to $`\mathbb{R}` by
+its values at the endpoints. -/
 private def displacementIcc (f : Icc a b → Icc a b) : ℝ → ℝ :=
   IccExtend (Fact.out : a < b).le fun p ↦ (f p : ℝ) - p
 
@@ -81,8 +84,8 @@ private theorem displacementIcc_val (f : Icc a b → Icc a b) (p : Icc a b) :
     displacementIcc f p = (f p : ℝ) - p :=
   IccExtend_val _ _ p
 
-/-- A diffeomorphism of `[a, b]` equal to the identity near both endpoints is the identity within
-some distance `ε` of them. -/
+/-- A diffeomorphism of $`[a, b]` equal to the identity near both endpoints is the identity within
+some distance $`\varepsilon` of them. -/
 private theorem exists_pos_forall_apply_eq {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup ((𝓡∂ 1).boundary (Icc a b))) :
     ∃ ε > 0, ∀ p : Icc a b, ((p : ℝ) < a + ε ∨ b - ε < p) → f p = p := by
@@ -102,7 +105,7 @@ private theorem exists_pos_forall_apply_eq {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, �
     linarith [min_le_right ε₁ ε₂]
 
 /-- The displacement of a diffeomorphism equal to the identity near the endpoints vanishes within
-some distance `ε` of them, and outside `[a, b]`, and it is `C^n`. -/
+some distance $`\varepsilon` of them, and outside $`[a, b]`, and it is $`C^n`. -/
 private theorem exists_displacementIcc {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup ((𝓡∂ 1).boundary (Icc a b))) :
     ContDiff ℝ n (displacementIcc f) ∧
@@ -130,9 +133,9 @@ private theorem exists_displacementIcc {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡�
     exact (hon.contDiffAt hxI).congr_of_eventuallyEq (Eventually.of_forall fun y ↦ by
       rw [displacementIcc, IccExtend])
 
-/-- The extended map `x ↦ x + d x` of a diffeomorphism equal to the identity near the endpoints
-has positive derivative: its inverse is the extended map of the inverse diffeomorphism, and the
-derivative is `1` far out. -/
+/-- The extended map $`x \mapsto x + d x` of a diffeomorphism equal to the identity near the
+endpoints has positive derivative: its inverse is the extended map of the inverse diffeomorphism,
+and the derivative is $`1` far out. -/
 private theorem one_add_deriv_displacementIcc_pos (hn : n ≠ 0)
     {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup ((𝓡∂ 1).boundary (Icc a b))) (x : ℝ) :
@@ -165,13 +168,14 @@ private theorem one_add_deriv_displacementIcc_pos (hn : n ≠ 0)
   exact Function.LeftInverse.one_add_deriv_pos hinv (hd.differentiable hn) (hd'.differentiable hn)
     (x₀ := a - 1) (by rw [hone]; exact zero_lt_one) x
 
-/-- The real straight-line map `x ↦ x + (1 - t) d x`, from the extended map of `f` at `t = 0` to the
-identity at `t = 1`. -/
+/-- The real straight-line map $`x \mapsto x + (1 - t) d x`, from the extended map of {lean}`f` at
+$`t = 0` to the identity at $`t = 1`. -/
 private def straightenReal (f : Icc a b → Icc a b) (t : ℝ) (x : ℝ) : ℝ :=
   x + (1 - t) * displacementIcc f x
 
-/-- For a diffeomorphism equal to the identity near the endpoints and `t ∈ [0, 1]`, the real
-straight-line map is an order isomorphism of `ℝ` with `C^n` inverse, fixing `a` and `b`. -/
+/-- For a diffeomorphism equal to the identity near the endpoints and $`t \in [0, 1]`, the real
+straight-line map is an order isomorphism of $`\mathbb{R}` with $`C^n` inverse, fixing {lean}`a` and
+{lean}`b`. -/
 private theorem exists_orderIso_straightenReal (hn : n ≠ 0)
     {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup ((𝓡∂ 1).boundary (Icc a b))) (t : unitInterval) :
@@ -203,8 +207,8 @@ private theorem exists_orderIso_straightenReal (hn : n ≠ 0)
     (by rw [OrderIso.coe_toHomeomorph, he]; exact hF)
   rwa [OrderIso.coe_toHomeomorph_symm] at hsymm
 
-/-- The straight-line map `x ↦ (1 - t) f x + t x`, `t ∈ [0, 1]`, of a diffeomorphism of `[a, b]`
-equal to the identity near the endpoints is a diffeomorphism. -/
+/-- The straight-line map $`x \mapsto (1 - t) f x + t x`, $`t \in [0, 1]`, of a diffeomorphism of
+$`[a, b]` equal to the identity near the endpoints is a diffeomorphism. -/
 private theorem exists_diffeomorph_convexComb (hn : n ≠ 0)
     {f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup ((𝓡∂ 1).boundary (Icc a b))) (t : unitInterval) :
@@ -229,11 +233,11 @@ private theorem exists_diffeomorph_convexComb (hn : n ≠ 0)
             contMDiff_invFun := contMDiff_iff_comp_subtypeVal_Icc.mpr
               ⟨continuous_induced_rng.mpr hinv.continuous, hinv⟩ }, hval⟩
 
-/-- **The straight-line contraction of the diffeomorphisms of an interval that are the identity
-near its endpoints.** For `n ≠ 0`, a `C^n` diffeomorphism `f` of `[a, b]` equal to the identity
-near both endpoints and a time `t ∈ [0, 1]` give the diffeomorphism `x ↦ (1 - t) f x + t x`
-(`TauCeti.straightenIcc_apply`), again equal to the identity near the endpoints. It is `f` at time
-`0` and the identity at time `1`. -/
+/-- *The straight-line contraction of the diffeomorphisms of an interval that are the identity near
+its endpoints.* For $`n \ne 0`, a $`C^n` diffeomorphism {lean}`f` of $`[a, b]` equal to the identity
+near both endpoints and a time $`t \in [0, 1]` give the diffeomorphism
+$`x \mapsto (1 - t) f x + t x` ({forward}`TauCeti.straightenIcc_apply`), again equal to the identity
+near the endpoints. It is {lean}`f` at time $`0` and the identity at time $`1`. -/
 def straightenIcc (hn : n ≠ 0)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b)))
     (t : unitInterval) :
@@ -243,7 +247,7 @@ def straightenIcc (hn : n ≠ 0)
     filter_upwards [Diffeomorph.mem_nhdsFixingSubgroup_iff.mp f.property] with p hp
     rw [(exists_diffeomorph_convexComb hn f.property t).choose_spec p, hp, Icc.convexComb_eq]⟩
 
-/-- The straight-line contraction at time `t` is `x ↦ (1 - t) f x + t x`. -/
+/-- The straight-line contraction at time {lean}`t` is $`x \mapsto (1 - t) f x + t x`. -/
 @[simp]
 theorem straightenIcc_apply (hn : n ≠ 0)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b)))
@@ -252,14 +256,14 @@ theorem straightenIcc_apply (hn : n ≠ 0)
       Icc.convexComb ((f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b) p) p t :=
   (exists_diffeomorph_convexComb hn f.property t).choose_spec p
 
-/-- At time `0` the straight-line contraction is the diffeomorphism itself. -/
+/-- At time $`0` the straight-line contraction is the diffeomorphism itself. -/
 @[simp]
 theorem straightenIcc_zero (hn : n ≠ 0)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b))) :
     straightenIcc hn f 0 = f :=
   Subtype.ext (Diffeomorph.ext fun p ↦ by rw [straightenIcc_apply, Icc.convexComb_zero])
 
-/-- At time `1` the straight-line contraction is the identity. -/
+/-- At time $`1` the straight-line contraction is the identity. -/
 @[simp]
 theorem straightenIcc_one (hn : n ≠ 0)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b))) :
@@ -274,8 +278,8 @@ theorem straightenIcc_one_left (hn : n ≠ 0) (t : unitInterval) :
   Subtype.ext (Diffeomorph.ext fun p ↦ by
     rw [straightenIcc_apply, OneMemClass.coe_one, Diffeomorph.one_apply, Icc.convexComb_eq])
 
-/-- **The straight-line contraction is smooth in the time parameter**: for a fixed `f`, the map
-`(t, x) ↦ (1 - t) f x + t x` is jointly `C^n`. -/
+/-- *The straight-line contraction is smooth in the time parameter*: for a fixed {lean}`f`, the map
+$`(t, x) \mapsto (1 - t) f x + t x` is jointly $`C^n`. -/
 theorem contMDiff_straightenIcc (hn : n ≠ 0)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b))) :
     ContMDiff ((𝓡∂ 1).prod (𝓡∂ 1)) (𝓡∂ 1) n fun q : unitInterval × Icc a b ↦
@@ -284,7 +288,7 @@ theorem contMDiff_straightenIcc (hn : n ≠ 0)
   exact ContMDiff.convexComb ((f : Icc a b ≃ₘ^n⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc a b).contMDiff.comp contMDiff_snd)
     contMDiff_snd contMDiff_fst
 
-/-- **The straight-line contraction is continuous** in the diffeomorphism and the time jointly,
+/-- *The straight-line contraction is continuous* in the diffeomorphism and the time jointly,
 for the weak Whitney topology. -/
 theorem continuous_straightenIcc (hn : n ≠ 0) :
     Continuous fun q : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n)
@@ -317,8 +321,8 @@ theorem continuous_straightenIcc (hn : n ≠ 0) :
   ring
 
 variable (a b) in
-/-- **The straight-line contraction as a homotopy.** It joins the identity map of the group of
-diffeomorphisms of `[a, b]` equal to the identity near the endpoints to the constant map at the
+/-- *The straight-line contraction as a homotopy.* It joins the identity map of the group of
+diffeomorphisms of $`[a, b]` equal to the identity near the endpoints to the constant map at the
 identity diffeomorphism, and fixes the identity diffeomorphism throughout. -/
 def straighteningHomotopyIcc (hn : n ≠ 0) :
     ContinuousMap.HomotopyRel
@@ -333,7 +337,8 @@ def straighteningHomotopyIcc (hn : n ≠ 0) :
     obtain rfl := mem_singleton_iff.mp hf
     exact straightenIcc_one_left hn t
 
-/-- The straight-line homotopy at time `t` is the straight-line contraction at time `t`. -/
+/-- The straight-line homotopy at time {lean}`t` is the straight-line contraction at time {lean}`t`.
+-/
 @[simp]
 theorem straighteningHomotopyIcc_apply (hn : n ≠ 0) (t : unitInterval)
     (f : Diffeomorph.nhdsFixingSubgroup (I := 𝓡∂ 1) (n := n) ((𝓡∂ 1).boundary (Icc a b))) :
@@ -341,8 +346,8 @@ theorem straighteningHomotopyIcc_apply (hn : n ≠ 0) (t : unitInterval)
   (rfl)
 
 variable (a b) in
-/-- **Smale's theorem for the interval.** For `a < b` and `n ≠ 0`, the `C^n` diffeomorphisms of
-`[a, b]` that are the identity on a neighbourhood of the endpoints form a contractible space in the
+/-- *Smale's theorem for the interval.* For $`a < b` and $`n \ne 0`, the $`C^n` diffeomorphisms of
+$`[a, b]` that are the identity on a neighbourhood of the endpoints form a contractible space in the
 weak Whitney topology. -/
 theorem contractibleSpace_nhdsFixingSubgroup_Icc (hn : n ≠ 0) :
     ContractibleSpace

@@ -13,61 +13,71 @@ public import TauCeti.Geometry.Hodge.TensorProduct.Basic
 public import TauCeti.Geometry.Hodge.WeilOperator
 
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge structures as representations of the Deligne torus
 
-A pure Hodge structure of weight `n` on a complex vector space `W` with conjugation `ω` gives an
-action of the Deligne torus `S = Res_{ℂ/ℝ} 𝔾ₘ` on `W`. In the homology convention of Deligne and
-Milne, the point `(z₁, z₂)` of `S(ℂ) ≃ ℂˣ × ℂˣ` (`TauCeti.DeligneTorus.complexSplitting`) acts on
-the Hodge component `H^{p,q}` by `z₁^{-p} z₂^{-q}`, that is through the character `(-p, -q)` of
-`TauCeti.DeligneTorus.characterGroup`. On real points `z ∈ S(ℝ) = ℂˣ`, which sit in `S(ℂ)` as
-`(z, conj z)`, the action is `z^{-p} conj(z)^{-q}` and commutes with `ω`: the action is defined
-over `ℝ`. The cocharacter `μ(z) = (z, 1)` acts on `H^{p,q}` by `z^{-p}`, the weight
-`w(r) = (r⁻¹, r⁻¹)` acts on all of `W` by `r^n`, and the real point `-i` acts by the Weil operator.
+A pure Hodge structure of weight $`n` on a complex vector space $`W` with conjugation $`\omega`
+gives an action of the Deligne torus $`S = \operatorname{Res}_{\mathbb{C}/\mathbb{R}} \mathbb{G}_m`
+on $`W`. In the homology convention of Deligne and Milne, the point $`(z_1, z_2)` of
+$`S(\mathbb{C}) \simeq \mathbb{C}^x \times \mathbb{C}^x`
+({name}`TauCeti.DeligneTorus.complexSplitting`) acts on the Hodge component $`H^{p,q}` by
+$`z_1^{-p} z_2^{-q}`, that is through the character $`(-p, -q)` of
+{name}`TauCeti.DeligneTorus.characterGroup`. On real points $`z \in S(\mathbb{R}) = \mathbb{C}^x`,
+which sit in $`S(\mathbb{C})` as $`(z, \operatorname{conj}(z))`, the action is
+$`z^{-p} \operatorname{conj}(z)^{-q}` and commutes with $`\omega`: the action is defined over
+$`\mathbb{R}`. The cocharacter $`\mu(z) = (z, 1)` acts on $`H^{p,q}` by $`z^{-p}`, the weight
+$`w(r) = (r^{-1}, r^{-1})` acts on all of $`W` by $`r^n`, and the real point $`-i` acts by the Weil
+operator.
 
-The Hodge components are recovered from the action of `μ` as its eigenspaces, so a Hodge structure
-of weight `n` is determined by its action. The construction is compatible with Tate twists (the
-`m`-th twist multiplies the action by the character `(m, m)`, the `m`-th power of the norm on real
-points), duals (the dual structure carries the contragredient action) and tensor products (the
-tensor product structure carries the tensor product action).
+The Hodge components are recovered from the action of $`\mu` as its eigenspaces, so a Hodge
+structure of weight $`n` is determined by its action. The construction is compatible with Tate
+twists (the $`m`-th twist multiplies the action by the character $`(m, m)`, the $`m`-th power of the
+norm on real points), duals (the dual structure carries the contragredient action) and tensor
+products (the tensor product structure carries the tensor product action).
 
 ## Main definitions
 
-* `TauCeti.Hodge.HodgeStructureOn.complexDeligneAction`: the action `h_ℂ` of `S(ℂ)` on `W`.
-* `TauCeti.Hodge.HodgeStructureOn.deligneAction`: the action `h` of `S(ℝ)` on `W`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction`: the action $`h_{\mathbb{C}}` of
+  $`S(\mathbb{C})` on $`W`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.deligneAction`: the action $`h` of $`S(\mathbb{R})` on
+  $`W`.
 
 ## Main results
 
-* `TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_apply_of_mem`: `h_ℂ` acts on `H^{p,n-p}`
-  through the character `(-p, p - n)`.
-* `TauCeti.Hodge.HodgeStructureOn.conj_complexDeligneAction`: conjugating `h_ℂ(f)` by `ω` gives
-  `h_ℂ` of the complex conjugate point, and
-  `TauCeti.Hodge.HodgeStructureOn.conj_deligneAction`: the real action commutes with `ω`.
-* `TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_mu_apply_of_mem`,
-  `TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_weight`: `μ(z)` acts on `H^{p,n-p}` by
-  `z^{-p}` and the weight `w(r)` acts by `r^n`.
-* `TauCeti.Hodge.HodgeStructureOn.weightCocharacter_mulVec_eq_complexDeligneAction_weight`:
+* {forward}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_apply_of_mem`: $`h_{\mathbb{C}}`
+  acts on $`H^{p,n-p}` through the character $`(-p, p - n)`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.conj_complexDeligneAction`: conjugating
+  $`h_{\mathbb{C}}(f)` by $`\omega` gives $`h_{\mathbb{C}}` of the complex conjugate point, and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.conj_deligneAction`: the real action commutes with
+  $`\omega`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_mu_apply_of_mem`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.complexDeligneAction_weight`: $`\mu(z)` acts on
+  $`H^{p,n-p}` by $`z^{-p}` and the weight $`w(r)` acts by $`r^n`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weightCocharacter_mulVec_eq_complexDeligneAction_weight`:
   in any complex basis, the weight action agrees with the complex points of the rational
-  constant-weight `TauCeti.GeneralLinear.weightCocharacter`.
-* `TauCeti.Hodge.HodgeStructureOn.deligneAction_realPointsMulEquiv_symm_apply_of_mem`: the real
-  point `z` acts on `H^{p,n-p}` by `z^{-p} conj(z)^{p-n}`.
-* `TauCeti.Hodge.HodgeStructureOn.deligneAction_neg_I`: the real point `-i` acts by the Weil
-  operator.
-* `TauCeti.Hodge.HodgeStructureOn.mem_piece_iff_complexDeligneAction_mu` and
-  `TauCeti.Hodge.HodgeStructureOn.eq_of_complexDeligneAction_mu`: the Hodge components are the
-  eigenspaces of `μ`, so the action of `μ` determines the Hodge structure.
-* `TauCeti.Hodge.HodgeStructureOn.tateTwist_complexDeligneAction`,
-  `TauCeti.Hodge.HodgeStructureOn.tateTwist_deligneAction`,
-  `TauCeti.Hodge.HodgeStructureOn.dual_complexDeligneAction`,
-  `TauCeti.Hodge.HodgeStructureOn.tensorProduct_complexDeligneAction`: compatibility with Tate
-  twists, duals and tensor products.
+  constant-weight {name}`TauCeti.GeneralLinear.weightCocharacter`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.deligneAction_realPointsMulEquiv_symm_apply_of_mem`: the
+  real point $`z` acts on $`H^{p,n-p}` by $`z^{-p} \operatorname{conj}(z)^{p-n}`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.deligneAction_neg_I`: the real point $`-i` acts by the
+  Weil operator.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.mem_piece_iff_complexDeligneAction_mu` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.eq_of_complexDeligneAction_mu`: the Hodge components are
+  the eigenspaces of $`\mu`, so the action of $`\mu` determines the Hodge structure.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_complexDeligneAction`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_deligneAction`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.dual_complexDeligneAction`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.tensorProduct_complexDeligneAction`: compatibility with
+  Tate twists, duals and tensor products.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
-* P. Deligne, *Travaux de Shimura*, Séminaire Bourbaki, exposé 389 (1971), §1.1.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
+* P. Deligne, _Travaux de Shimura_, Séminaire Bourbaki, exposé 389 (1971), §1.1.
 -/
 
 public section
@@ -84,11 +94,12 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ}
 
-/-! ### The action of `S(ℂ)` -/
+/-! ### The action of $`S(\mathbb{C})` -/
 
-/-- **The action `h_ℂ` of the Deligne torus over `ℂ`** attached to a pure Hodge structure of
-weight `n`: the point `(z₁, z₂)` of `S(ℂ) ≃ ℂˣ × ℂˣ` acts on `H^{p,q}` by `z₁^{-p} z₂^{-q}`, that
-is through the character `(-p, -q) = (-p, p - n)`. -/
+/-- *The action $`h_{\mathbb{C}}` of the Deligne torus over $`\mathbb{C}`* attached to a pure Hodge
+structure of weight {lean}`n`: the point $`(z_1, z_2)` of
+$`S(\mathbb{C}) \simeq \mathbb{C}^x \times \mathbb{C}^x` acts on $`H^{p,q}` by $`z_1^{-p} z_2^{-q}`,
+that is through the character $`(-p, -q) = (-p, p - n)`. -/
 noncomputable def complexDeligneAction (hs : HodgeStructureOn W ω n) :
     WithConv (DeligneTorus.S →ₐ[ℝ] ℂ) →* Module.End ℂ W where
   toFun f := hs.pieceSMul fun p ↦ characterGroup ℂ (.ofAdd (-p, p - n)) f
@@ -97,28 +108,30 @@ noncomputable def complexDeligneAction (hs : HodgeStructureOn W ω n) :
     simp only [map_mul, Units.val_mul]
     exact hs.pieceSMul_mul _ _
 
-/-- `h_ℂ(f)` is `pieceSMul` of the characters `(-p, p - n)` evaluated at `f`. -/
+/-- $`h_{\mathbb{C}}(f)` is {name}`pieceSMul` of the characters $`(-p, p - n)` evaluated at
+{lean}`f`. -/
 theorem complexDeligneAction_apply (hs : HodgeStructureOn W ω n)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) :
     hs.complexDeligneAction f =
       hs.pieceSMul fun p ↦ characterGroup ℂ (.ofAdd (-p, p - n)) f :=
   (rfl)
 
-/-- `h_ℂ(f)` acts on the Hodge component `H^{p,n-p}` through the character `(-p, p - n)`. -/
+/-- $`h_{\mathbb{C}}(f)` acts on the Hodge component $`H^{p,n-p}` through the character
+$`(-p, p - n)`. -/
 theorem complexDeligneAction_apply_of_mem (hs : HodgeStructureOn W ω n)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) {p : ℤ} {x : W} (hx : x ∈ hs.piece p) :
     hs.complexDeligneAction f x = (characterGroup ℂ (.ofAdd (-p, p - n)) f : ℂ) • x := by
   rw [complexDeligneAction_apply, hs.pieceSMul_apply_of_mem _ hx]
 
-/-- **The Hodge cocharacter** `μ(z) = (z, 1)` acts on the Hodge component `H^{p,n-p}` by
-`z^{-p}`. -/
+/-- *The Hodge cocharacter* $`\mu(z) = (z, 1)` acts on the Hodge component $`H^{p,n-p}` by
+$`z^{-p}`. -/
 theorem complexDeligneAction_mu_apply_of_mem (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W}
     (hx : x ∈ hs.piece p) (z : ℂˣ) :
     hs.complexDeligneAction (mu ℂ z) x = ((z ^ (-p) : ℂˣ) : ℂ) • x := by
   rw [hs.complexDeligneAction_apply_of_mem _ hx, characterGroup_mu]
 
-/-- **The weight** `w(r) = (r⁻¹, r⁻¹)` acts on a pure Hodge structure of weight `n` by the scalar
-`r^n`. -/
+/-- *The weight* $`w(r) = (r^{-1}, r^{-1})` acts on a pure Hodge structure of weight {lean}`n` by
+the scalar $`r^n`. -/
 @[simp]
 theorem complexDeligneAction_weight (hs : HodgeStructureOn W ω n) (r : ℂˣ) (x : W) :
     hs.complexDeligneAction (weight ℂ r) x = ((r ^ n : ℂˣ) : ℂ) • x := by
@@ -129,8 +142,8 @@ theorem complexDeligneAction_weight (hs : HodgeStructureOn W ω n) (r : ℂˣ) (
     rw [hs.complexDeligneAction_apply_of_mem _ hy, characterGroup_weight, hexp]
   · rw [map_add, hy, hz, smul_add]
 
-/-- **`h_ℂ` is defined over `ℝ`**: conjugating `h_ℂ(f)` by the conjugation `ω` gives `h_ℂ` of the
-complex conjugate of the point `f`. -/
+/-- *$`h_{\mathbb{C}}` is defined over $`\mathbb{R}`*: conjugating $`h_{\mathbb{C}}(f)` by the
+conjugation {lean}`ω` gives $`h_{\mathbb{C}}` of the complex conjugate of the point {lean}`f`. -/
 theorem conj_complexDeligneAction (hs : HodgeStructureOn W ω n)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) (x : W) :
     ω.toEquiv (hs.complexDeligneAction f (ω.toEquiv x)) =
@@ -146,23 +159,24 @@ theorem conj_complexDeligneAction (hs : HodgeStructureOn W ω n)
       characterGroup_conj, h₁, h₂, Units.coe_star, Complex.star_def]
   · rw [map_add, map_add, map_add, hy, hz, map_add]
 
-/-! ### The action of `S(ℝ)` -/
+/-! ### The action of $`S(\mathbb{R})` -/
 
-/-- **The action `h` of the real points of the Deligne torus** attached to a pure Hodge structure:
-the restriction of `h_ℂ` along `S(ℝ) → S(ℂ)`. The real point `z ∈ S(ℝ) = ℂˣ` acts on `H^{p,q}` by
-`z^{-p} conj(z)^{-q}`. -/
+/-- *The action $`h` of the real points of the Deligne torus* attached to a pure Hodge structure:
+the restriction of $`h_{\mathbb{C}}` along $`S(\mathbb{R}) \to S(\mathbb{C})`. The real point
+$`z \in S(\mathbb{R}) = \mathbb{C}^x` acts on $`H^{p,q}` by $`z^{-p} \operatorname{conj}(z)^{-q}`.
+-/
 noncomputable def deligneAction (hs : HodgeStructureOn W ω n) :
     WithConv (DeligneTorus.S →ₐ[ℝ] ℝ) →* Module.End ℂ W :=
   hs.complexDeligneAction.comp (AlgHom.mapValue (Algebra.ofId ℝ ℂ))
 
-/-- `h` is `h_ℂ` on the image of a real point in `S(ℂ)`. -/
+/-- $`h` is $`h_{\mathbb{C}}` on the image of a real point in $`S(\mathbb{C})`. -/
 theorem deligneAction_apply (hs : HodgeStructureOn W ω n)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℝ)) :
     hs.deligneAction f = hs.complexDeligneAction (AlgHom.mapValue (Algebra.ofId ℝ ℂ) f) :=
   (rfl)
 
-/-- The real point `z ∈ S(ℝ) = ℂˣ` acts on the Hodge component `H^{p,n-p}` by
-`z^{-p} conj(z)^{p-n}`. -/
+/-- The real point $`z \in S(\mathbb{R}) = \mathbb{C}^x` acts on the Hodge component $`H^{p,n-p}` by
+$`z^{-p} \operatorname{conj}(z)^{p-n}`. -/
 theorem deligneAction_realPointsMulEquiv_symm_apply_of_mem (hs : HodgeStructureOn W ω n)
     (z : ℂˣ) {p : ℤ} {x : W} (hx : x ∈ hs.piece p) :
     hs.deligneAction (realPointsMulEquiv.symm z) x =
@@ -170,7 +184,7 @@ theorem deligneAction_realPointsMulEquiv_symm_apply_of_mem (hs : HodgeStructureO
   rw [deligneAction_apply, hs.complexDeligneAction_apply_of_mem _ hx, characterGroup_apply,
     complexSplitting_real, MulEquiv.apply_symm_apply]
 
-/-- **The real action commutes with the conjugation**: `h(f)` is the complexification of a real
+/-- *The real action commutes with the conjugation*: $`h(f)` is the complexification of a real
 linear map. -/
 @[simp]
 theorem conj_deligneAction (hs : HodgeStructureOn W ω n)
@@ -183,17 +197,17 @@ theorem conj_deligneAction (hs : HodgeStructureOn W ω n)
   rw [deligneAction_apply]
   conv_rhs => rw [← hreal, ← hs.conj_complexDeligneAction, ω.apply_apply]
 
-/-- **The weight on real points**: `w(r)` for `r ∈ ℝˣ` acts by `r^n`. -/
+/-- *The weight on real points*: $`w(r)` for $`r \in \mathbb{R}^x` acts by $`r^n`. -/
 @[simp]
 theorem deligneAction_weight (hs : HodgeStructureOn W ω n) (r : ℝˣ) (x : W) :
     hs.deligneAction (weight ℝ r) x = ((r ^ n : ℝˣ) : ℂ) • x := by
   rw [deligneAction_apply, mapValue_weight, hs.complexDeligneAction_weight]
   simp
 
-/-- In any complex basis `c`, the complex points of the rational
-`GeneralLinear.weightCocharacter` with constant weight `n` act as the complex Deligne action
-restricted to the inverse diagonal. In particular, one can take `c` to be a basis obtained by
-extending scalars from a rational form. -/
+/-- In any complex basis {lean}`c`, the complex points of the rational
+{name}`GeneralLinear.weightCocharacter` with constant weight {lean}`n` act as the complex Deligne
+action restricted to the inverse diagonal. In particular, one can take {lean}`c` to be a basis
+obtained by extending scalars from a rational form. -/
 theorem weightCocharacter_mulVec_eq_complexDeligneAction_weight
     (hs : HodgeStructureOn W ω n) {N : ℕ} (c : Module.Basis (Fin N) ℂ W) (r : ℂˣ) (x : W) :
     (GeneralLinear.pointsMulEquiv N
@@ -203,8 +217,8 @@ theorem weightCocharacter_mulVec_eq_complexDeligneAction_weight
   rw [c.pointsMulEquiv_pointsHom_weightCocharacter_const_mulVec,
     hs.complexDeligneAction_weight]
 
-/-- **The Weil operator is `h(-i)`**: the real point `-i` acts on `H^{p,n-p}` by
-`(-i)^{-p} i^{p-n} = i^{2p-n}`. -/
+/-- *The Weil operator is $`h(-i)`*: the real point $`-i` acts on $`H^{p,n-p}` by
+$`(-i)^{-p} i^{p-n} = i^{2p-n}`. -/
 theorem deligneAction_neg_I (hs : HodgeStructureOn W ω n) :
     hs.deligneAction (realPointsMulEquiv.symm
       (Units.mk0 (-Complex.I) (neg_ne_zero.2 Complex.I_ne_zero))) = hs.weilOperator := by
@@ -217,10 +231,10 @@ theorem deligneAction_neg_I (hs : HodgeStructureOn W ω n) :
   congr 1
   ring
 
-/-! ### The Hodge components are the eigenspaces of `μ` -/
+/-! ### The Hodge components are the eigenspaces of $`\mu` -/
 
-/-- **The Hodge components are the eigenspaces of `μ`**: a vector lies in `H^{p,n-p}` exactly when
-every `μ(z)` acts on it by `z^{-p}`. -/
+/-- *The Hodge components are the eigenspaces of $`\mu`*: a vector lies in $`H^{p,n-p}` exactly when
+every $`\mu(z)` acts on it by $`z^{-p}`. -/
 theorem mem_piece_iff_complexDeligneAction_mu (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W} :
     x ∈ hs.piece p ↔ ∀ z : ℂˣ, hs.complexDeligneAction (mu ℂ z) x = ((z ^ (-p) : ℂˣ) : ℂ) • x := by
   refine ⟨fun hx z ↦ hs.complexDeligneAction_mu_apply_of_mem hx z, fun h ↦ ?_⟩
@@ -242,8 +256,8 @@ theorem mem_piece_iff_complexDeligneAction_mu (hs : HodgeStructureOn W ω n) {p 
   · rw [hproj q hq]
     exact zero_mem _
 
-/-- **A Hodge structure is determined by its action**: two pure Hodge structures of the same
-weight on the same space with conjugation, on which every `μ(z)` acts in the same way, are
+/-- *A Hodge structure is determined by its action*: two pure Hodge structures of the same
+weight on the same space with conjugation, on which every $`\mu(z)` acts in the same way, are
 equal. -/
 theorem eq_of_complexDeligneAction_mu {hs hs' : HodgeStructureOn W ω n}
     (h : ∀ z : ℂˣ, hs.complexDeligneAction (mu ℂ z) = hs'.complexDeligneAction (mu ℂ z)) :
@@ -253,8 +267,8 @@ theorem eq_of_complexDeligneAction_mu {hs hs' : HodgeStructureOn W ω n}
 
 /-! ### Tate twists, duals and tensor products -/
 
-/-- **Tate twists**: the action of the `m`-th Tate twist is the action of the original structure
-multiplied by the character `(m, m)`. -/
+/-- *Tate twists*: the action of the {lean}`m`-th Tate twist is the action of the original structure
+multiplied by the character $`(m, m)`. -/
 theorem tateTwist_complexDeligneAction (hs : HodgeStructureOn W ω n) (m : ℤ)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) :
     (hs.tateTwist m).complexDeligneAction f =
@@ -267,8 +281,8 @@ theorem tateTwist_complexDeligneAction (hs : HodgeStructureOn W ω n) (m : ℤ)
     hs.complexDeligneAction_apply_of_mem _ hx', hpair, characterGroup_add_apply, Units.val_mul,
     mul_smul]
 
-/-- **Tate twists on real points**: the real point `z` acts on the `m`-th Tate twist as on the
-original structure, multiplied by `|z|^{2m}`, the `m`-th power of the norm. -/
+/-- *Tate twists on real points*: the real point {lean}`z` acts on the {lean}`m`-th Tate twist as on
+the original structure, multiplied by $`|z|^{2m}`, the {lean}`m`-th power of the norm. -/
 theorem tateTwist_deligneAction (hs : HodgeStructureOn W ω n) (m : ℤ) (z : ℂˣ) :
     (hs.tateTwist m).deligneAction (realPointsMulEquiv.symm z) =
       ((Complex.normSq z : ℂ) ^ m) • hs.deligneAction (realPointsMulEquiv.symm z) := by
@@ -278,8 +292,8 @@ theorem tateTwist_deligneAction (hs : HodgeStructureOn W ω n) (m : ℤ) (z : �
   simp only [Units.val_mul, Units.val_zpow_eq_zpow_val, Units.coe_star, ← mul_zpow,
     Complex.star_def, Complex.mul_conj]
 
-/-- **Duals**: the dual Hodge structure carries the contragredient action,
-`h_ℂ(f) φ = φ ∘ h_ℂ(f⁻¹)`. -/
+/-- *Duals*: the dual Hodge structure carries the contragredient action,
+$`h_{\mathbb{C}}(f) \varphi = \varphi \circ h_{\mathbb{C}}(f^{-1})`. -/
 theorem dual_complexDeligneAction (hs : HodgeStructureOn W ω n)
     (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) :
     hs.dual.complexDeligneAction f = (hs.complexDeligneAction f⁻¹).dualMap := by
@@ -300,7 +314,7 @@ section TensorProduct
 variable {W₁ : Type u} {W₂ : Type v} [AddCommGroup W₁] [Module ℂ W₁] [AddCommGroup W₂]
   [Module ℂ W₂] {ω₁ : Conjugation W₁} {ω₂ : Conjugation W₂} {n₁ n₂ : ℤ}
 
-/-- **Tensor products**: the tensor product Hodge structure carries the tensor product action. -/
+/-- *Tensor products*: the tensor product Hodge structure carries the tensor product action. -/
 theorem tensorProduct_complexDeligneAction (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (f : WithConv (DeligneTorus.S →ₐ[ℝ] ℂ)) :
     (hs₁.tensorProduct hs₂).complexDeligneAction f =

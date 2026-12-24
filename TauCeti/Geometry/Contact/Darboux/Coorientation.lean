@@ -10,56 +10,63 @@ public import TauCeti.Geometry.Manifold.Distribution.Coorientation
 import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Orientation.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact Darboux charts respecting a coorientation
 
-Let `ξ` be a smooth contact distribution on a manifold `M` modelled on a finite-dimensional
+Let $`\xi` be a smooth contact distribution on a manifold $`M` modelled on a finite-dimensional
 space. The contact Darboux theorem for contact structures
-(`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`) gives, around every
-interior point, a chart onto an open subset of `ℝⁿ × ℝⁿ × ℝ` carrying `ξ` onto the kernel of the
-standard contact form `α_std = dz - Σᵢ pᵢ dqᵢ`. Such a chart pulls `α_std` back to a covector field
-`φ^* α_std` annihilating `ξ`, and since `ξ` need not be cooriented nothing fixes its sign. This
-file shows that the chart can be chosen to carry a given coorientation of `ξ` to the coorientation
-of `α_std`.
+({name}`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`) gives, around every
+interior point, a chart onto an open subset of $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`
+carrying $`\xi` onto the kernel of the standard contact form
+$`\alpha_{\mathrm{std}} = dz - \sum_i p_i \, dq_i`. Such a chart pulls $`\alpha_{\mathrm{std}}` back
+to a covector field $`\varphi^* \alpha_{\mathrm{std}}` annihilating $`\xi`, and since $`\xi` need
+not be cooriented nothing fixes its sign. This file shows that the chart can be chosen to carry a
+given coorientation of $`\xi` to the coorientation of $`\alpha_{\mathrm{std}}`.
 
 The coorientation can be given in two ways.
 
-* By a covector field `σ`, annihilating `ξ` on a neighbourhood `V` of a point `x₀`, continuous
-  at `x₀` and nonzero at `x₀`. If `x₀` is an interior point, there is a Darboux chart around `x₀`,
-  with source in `V`, pulling `α_std` back to `g σ` for a positive function `g`
-  (`TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul_of_isInteriorPoint`). Only the
-  values of `σ` near `x₀` matter, so this applies to a coorientation of `ξ` given on a
-  neighbourhood of `x₀` only.
-* By a coorientation `o` of `ξ` in the sense of `TauCeti.IsCoorientation`, an orientation of each
-  annihilator line `ξ⁰_x` varying continuously with `x`. Around every interior point there is a
-  Darboux chart such that at each point `x` of its source the covector `φ^* α_std` is a positively
-  oriented basis vector of `ξ⁰_x` for `o x`
-  (`TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq_of_isInteriorPoint`).
+* By a covector field $`\sigma`, annihilating $`\xi` on a neighbourhood $`V` of a point $`x_0`,
+  continuous at $`x_0` and nonzero at $`x_0`. If $`x_0` is an interior point, there is a Darboux
+  chart around $`x_0`, with source in $`V`, pulling $`\alpha_{\mathrm{std}}` back to $`g \sigma` for
+  a positive function $`g`
+  ({forward}`TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul_of_isInteriorPoint`). Only
+  the values of $`\sigma` near $`x_0` matter, so this applies to a coorientation of $`\xi` given on
+  a neighbourhood of $`x_0` only.
+* By a coorientation $`o` of $`\xi` in the sense of {name}`TauCeti.IsCoorientation`, an orientation
+  of each annihilator line $`\xi^0_x` varying continuously with $`x`. Around every interior point
+  there is a Darboux chart such that at each point $`x` of its source the covector
+  $`\varphi^* \alpha_{\mathrm{std}}` is a positively oriented basis vector of $`\xi^0_x` for $`o(x)`
+  ({forward}`TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq_of_isInteriorPoint`).
 
-In both cases the chart still carries `ξ` onto `ker α_std`. The opposite coorientation of `ξ`
-gives a chart reversing the given one. The proof takes near the point a one-form `α` defining `ξ`,
-which is a contact form there (`TauCeti.IsContactDistribution.exists_isContactFormAt`), and replaces
-it by `-α` if needed. Then `α` is a positive multiple of `σ` near the point
-(`TauCeti.eventually_exists_pos_smul_of_pos_smul`), and the Darboux theorem for one-forms
-(`TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint`) gives a chart pulling `α_std`
-back to a positive multiple of `α`, hence of `σ`.
+In both cases the chart still carries $`\xi` onto $`\ker \alpha_{\mathrm{std}}`. The opposite
+coorientation of $`\xi` gives a chart reversing the given one. The proof takes near the point a
+one-form $`\alpha` defining $`\xi`, which is a contact form there
+({name}`TauCeti.IsContactDistribution.exists_isContactFormAt`), and replaces it by $`-\alpha` if
+needed. Then $`\alpha` is a positive multiple of $`\sigma` near the point
+({name}`TauCeti.eventually_exists_pos_smul_of_pos_smul`), and the Darboux theorem for one-forms
+({name}`TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint`) gives a chart pulling
+$`\alpha_{\mathrm{std}}` back to a positive multiple of $`\alpha`, hence of $`\sigma`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul_of_isInteriorPoint`,
-  `TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul`: Darboux charts pulling `α_std` back
-  to a positive multiple of a given annihilating covector field.
-* `TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq_of_isInteriorPoint`,
-  `TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq`: Darboux charts carrying a
-  given coorientation of a contact structure to the coorientation of `α_std`.
+* {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul_of_isInteriorPoint`,
+  {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_pos_smul`: Darboux charts pulling
+  $`\alpha_{\mathrm{std}}` back to a positive multiple of a given annihilating covector field.
+* {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq_of_isInteriorPoint`,
+  {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_orientation_eq`: Darboux charts
+  carrying a given coorientation of a contact structure to the coorientation of
+  $`\alpha_{\mathrm{std}}`.
 
 ## References
 
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Theorem 3.11 (Darboux charts for a contact structure with a
   fixed coorientation).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 (coorientations) and Theorem 2.5.1.
 -/
 
@@ -79,10 +86,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsContactDistribution
 
-/-- Near a point `x₀` at which an annihilating covector field `σ` of a contact distribution is
-continuous and nonzero, there are an open set `U ∋ x₀` inside the domain of `σ` and a one-form
-`α`, smooth on `U` and a contact form at `x₀`, which is a positive multiple of `σ` at every point
-of `U`, where `σ` has kernel `D`. -/
+/-- Near a point {lean}`x₀` at which an annihilating covector field {lean}`σ` of a contact
+distribution is continuous and nonzero, there are an open set $`U \ni x_0` inside the domain of
+{lean}`σ` and a one-form $`\alpha`, smooth on $`U` and a contact form at {lean}`x₀`, which is a
+positive multiple of {lean}`σ` at every point of $`U`, where {lean}`σ` has kernel {lean}`D`. -/
 private theorem exists_roughForm_pos_smul (hD : IsContactDistribution I ∞ D) {x₀ : M}
     {V : Set M} (hV : V ∈ 𝓝 x₀) {σ : Π x : M, TangentSpace I x →L[ℝ] ℝ}
     (hσ : ContinuousAt (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -133,13 +140,16 @@ private theorem exists_roughForm_pos_smul (hD : IsContactDistribution I ∞ D) {
   · rw [(hc y hy).2, ContinuousLinearMap.toLinearMap_smul, LinearMap.ker_smul _ _ (hc y hy).1.ne',
       RoughForm.ker_evalL, (hαD y (hWc y hy).2.1).1]
 
-/-- **Contact Darboux charts with a prescribed coorientation.** Let `D` be a smooth contact
-distribution, `x₀` an interior point, and `σ` a covector field which annihilates `D` on a
-neighbourhood `V` of `x₀`, and is continuous and nonzero at `x₀`. Then there are `n` with
-`dim E = 2n + 1`, a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with
-`x₀ ∈ chart.source ⊆ V` and `chart x₀ = 0`, and a function `g`, positive on `chart.source`, such
-that `chart` pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back to `g σ` and carries `D x` onto
-its kernel at every `x ∈ chart.source`. -/
+/-- *Contact Darboux charts with a prescribed coorientation.* Let {lean}`D` be a smooth contact
+distribution, {lean}`x₀` an interior point, and {lean}`σ` a covector field which annihilates
+{lean}`D` on a neighbourhood {lean}`V` of {lean}`x₀`, and is continuous and nonzero at {lean}`x₀`.
+Then there are $`n` with $`\dim E = 2n + 1`, a smooth partial diffeomorphism $`\operatorname{chart}`
+from {lean}`M` to $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with
+$`x_0 \in \operatorname{source}(\operatorname{chart}) \subseteq V` and
+$`\operatorname{chart}(x_0) = 0`, and a function $`g`, positive on
+$`\operatorname{source}(\operatorname{chart})`, such that $`\operatorname{chart}` pulls the standard
+contact form $`dz - \Sigma_i p_i dq_i` back to $`g \sigma` and carries $`D(x)` onto its kernel at
+every $`x \in \operatorname{source}(\operatorname{chart})`. -/
 theorem exists_darbouxChart_pos_smul_of_isInteriorPoint (hD : IsContactDistribution I ∞ D)
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) {V : Set M} (hV : V ∈ 𝓝 x₀)
     {σ : Π x : M, TangentSpace I x →L[ℝ] ℝ}
@@ -178,10 +188,10 @@ theorem exists_darbouxChart_pos_smul_of_isInteriorPoint (hD : IsContactDistribut
     hpull x hx v, ← (hc x (hsU hx)).2.2]
   exact (mul_eq_zero_iff_left (hpos x hx).ne').symm
 
-/-- **Contact Darboux charts with a prescribed coorientation**, on a boundaryless manifold: a
-Darboux chart around `x₀` pulling the standard contact form back to a positive multiple of a
-covector field `σ` which annihilates the contact structure near `x₀`, and is continuous and
-nonzero at `x₀`. -/
+/-- *Contact Darboux charts with a prescribed coorientation*, on a boundaryless manifold: a Darboux
+chart around {lean}`x₀` pulling the standard contact form back to a positive multiple of a covector
+field {lean}`σ` which annihilates the contact structure near {lean}`x₀`, and is continuous and
+nonzero at {lean}`x₀`. -/
 theorem exists_darbouxChart_pos_smul [BoundarylessManifold I M] (hD : IsContactDistribution I ∞ D)
     {x₀ : M} {V : Set M} (hV : V ∈ 𝓝 x₀) {σ : Π x : M, TangentSpace I x →L[ℝ] ℝ}
     (hσ : ContinuousAt (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -202,13 +212,16 @@ theorem exists_darbouxChart_pos_smul [BoundarylessManifold I M] (hD : IsContactD
   hD.exists_darbouxChart_pos_smul_of_isInteriorPoint BoundarylessManifold.isInteriorPoint hV hσ
     hσD hσ₀
 
-/-- **The contact Darboux theorem for cooriented contact structures.** Let `D` be a smooth
-contact distribution with a coorientation `o`. Around every interior point `x₀` there are `n` with
-`dim E = 2n + 1` and a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with
-`x₀ ∈ chart.source` and `chart x₀ = 0` such that at every `x ∈ chart.source`
-the differential of `chart` carries `D x` onto the kernel of the standard contact form
-`α_std = dz - Σᵢ pᵢ dqᵢ`, and the covector `v ↦ α_std (d chart_x v)` is a basis vector of the
-annihilator line of `D x` which is positively oriented for `o x`. -/
+/-- *The contact Darboux theorem for cooriented contact structures.* Let {lean}`D` be a smooth
+contact distribution with a coorientation {lean}`o`. Around every interior point {lean}`x₀` there
+are $`n` with $`\dim E = 2n + 1` and a smooth partial diffeomorphism $`\operatorname{chart}` from
+{lean}`M` to $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with
+$`x_0 \in \operatorname{source}(\operatorname{chart})` and $`\operatorname{chart}(x_0) = 0` such
+that at every $`x \in \operatorname{source}(\operatorname{chart})` the differential of
+$`\operatorname{chart}` carries $`D(x)` onto the kernel of the standard contact form
+$`\alpha_{\mathrm{std}} = dz - \sum_i p_i \, dq_i`, and the covector
+$`v \mapsto \alpha_{\mathrm{std}}(d\operatorname{chart}_x(v))` is a basis vector of the annihilator
+line of $`D(x)` which is positively oriented for $`o(x)`. -/
 theorem exists_darbouxChart_orientation_eq_of_isInteriorPoint (hD : IsContactDistribution I ∞ D)
     {o : Π x : M, Orientation ℝ (CotangentBundle.annihilatorSpace I D x) (Fin 1)}
     (ho : IsCoorientation I D o) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -243,7 +256,7 @@ theorem exists_darbouxChart_orientation_eq_of_isInteriorPoint (hD : IsContactDis
   · rw [Basis.isUnitSMul_apply, Submodule.coe_smul, smul_apply, hβ,
       smul_eq_mul, (hchart x hx).2.1 v]
 
-/-- **The contact Darboux theorem for cooriented contact structures**, on a boundaryless manifold:
+/-- *The contact Darboux theorem for cooriented contact structures*, on a boundaryless manifold:
 around every point there is a Darboux chart carrying the given coorientation of the contact
 structure to the coorientation of the standard contact form. -/
 theorem exists_darbouxChart_orientation_eq [BoundarylessManifold I M]

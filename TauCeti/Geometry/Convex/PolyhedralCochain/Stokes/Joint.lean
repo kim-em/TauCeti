@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Stokes.Facet
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Skeleton
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Stokes for wall presentations near a joint
@@ -21,15 +24,20 @@ module, and the formula retains repeated contributions from walls with unbounded
 nonpointed supports as well.
 
 Globally, the coboundary of a finite presentation supported on the walls of a complex splits over
-the joints of the complex (`PolyhedralCochain.coboundary_ofFinsupp_eq_sum_joints`): each joint
-contributes, on a chosen oriented cell, the signed incidence sum of the walls bounding it,
-measured on a pair of vectors positively oriented for that cell.
+the joints of the complex
+({forward (full := TauCeti.PolyhedralCochain.coboundary_ofFinsupp_eq_sum_joints)}`PolyhedralCochain.coboundary_ofFinsupp_eq_sum_joints`):
+each joint contributes, on a chosen oriented cell, the signed incidence sum of the walls bounding
+it, measured on a pair of vectors positively oriented for that cell.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Meridian.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean][Joint] and
+[Mei/Geometry/Convex/PolyhedralCochain/Meridian.lean][Meridian] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright: Mei contributors.
+
+[Joint]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Joint.lean
+[Meridian]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Meridian.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -113,7 +121,7 @@ theorem exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_
   rw [← Finset.sum_smul, (hstokes σ hσ).2, Finset.sum_smul]
   simp only [mul_smul]
 
-/-- A sufficiently small complementary triangle containing `p` in its interior computes
+/-- A sufficiently small complementary triangle containing {lean}`p` in its interior computes
 the joint incidence of a finite wall presentation by the signed edge sum when its vertices
 avoid every wall in the presentation support. The edges are transverse to every supported wall,
 and the triangle is transverse to the entire boundary presentation. -/

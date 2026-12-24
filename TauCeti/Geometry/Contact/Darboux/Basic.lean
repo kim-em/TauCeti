@@ -20,77 +20,87 @@ import TauCeti.Analysis.Normed.Module.Alternating.ContactNormalForm
 import TauCeti.Analysis.ODE.ScalarLinear
 import TauCeti.Dynamics.Flow.RestPoint
 import TauCeti.Geometry.Contact.Symplectization.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contact Moser lemma and Darboux's theorem for contact forms
 
-Let `α₀`, `α₁` be `C^(r+1)` one-forms (`r ≥ 1`) on an open subset `W` of a finite-dimensional real
-normed space, which agree at a point `x₀` together with their exterior derivatives, and let `α₁`
-be a contact form at `x₀` (`TauCeti.IsContactFormAt`). The **contact Moser lemma**
-(`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_extDeriv_eq`)
-gives a `C^r` diffeomorphism `ψ` of the space and a function `g` with
+Let $`\alpha_0`, $`\alpha_1` be $`C^{r+1}` one-forms ($`r \ge 1`) on an open subset $`W` of a
+finite-dimensional real normed space, which agree at a point $`x_0` together with their exterior
+derivatives, and let $`\alpha_1` be a contact form at $`x_0` ({name}`TauCeti.IsContactFormAt`). The
+*contact Moser lemma*
+({forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_extDeriv_eq`)
+gives a $`C^r` diffeomorphism $`\psi` of the space and a function $`g` with
 
-`ψ^* α₁ = g • α₀`, `g > 0`,
+$`\psi^* \alpha_1 = g \cdot \alpha_0`, $`g > 0`,
 
-on a neighbourhood of `x₀`. So `ψ` carries the contact structure `ker α₀` to `ker α₁` near `x₀`,
-preserving the coorientations. Moreover `ψ` fixes, near `x₀`, every point at which `α₀` and `α₁`
-agree; in particular `ψ x₀ = x₀`.
+on a neighbourhood of $`x_0`. So $`\psi` carries the contact structure $`\ker \alpha_0` to
+$`\ker \alpha_1` near $`x_0`, preserving the coorientations. Moreover $`\psi` fixes, near $`x_0`,
+every point at which $`\alpha_0` and $`\alpha_1` agree; in particular $`\psi x_0 = x_0`.
 
-Every contact form `α` at `x₀` has the same value and exterior derivative at `x₀` as its
+Every contact form $`\alpha` at $`x_0` has the same value and exterior derivative at $`x_0` as its
 osculating model
 
-`α_lin(x) = α(x₀) + ½ ι_{x - x₀} dα(x₀)`,
+$`\alpha_{\mathrm{lin}}(x) = \alpha(x_0) + \tfrac{1}{2} \iota_{x - x_0} d\alpha(x_0)`,
 
-a constant plus the radial primitive `ContinuousLinearMap.liouvilleFormCLM` of `dα(x₀)`, so its
-exterior derivative is the constant form `dα(x₀)`
-(`ContinuousLinearMap.extDeriv_liouvilleFormCLM_apply_of_skew`). Hence **Darboux's theorem**
-(`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul`): some `C^r`
-diffeomorphism fixing `x₀` pulls `α` back to a positive multiple of `α_lin` near `x₀`. In linear
-coordinates in which `α(x₀)` and `dα(x₀)` are the standard covector `dz` and the standard
-symplectic form `Σᵢ dqᵢ ∧ dpᵢ` (`Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`), the
-model is `dz + ½ Σᵢ (qᵢ dpᵢ - pᵢ dqᵢ)`.
+a constant plus the radial primitive {name}`ContinuousLinearMap.liouvilleFormCLM` of
+$`d\alpha(x_0)`, so its exterior derivative is the constant form $`d\alpha(x_0)`
+({name}`ContinuousLinearMap.extDeriv_liouvilleFormCLM_apply_of_skew`). Hence *Darboux's theorem*
+({forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul`): some
+$`C^r` diffeomorphism fixing $`x_0` pulls $`\alpha` back to a positive multiple of
+$`\alpha_{\mathrm{lin}}` near $`x_0`. In linear coordinates in which $`\alpha(x_0)` and
+$`d\alpha(x_0)` are the standard covector $`dz` and the standard symplectic form
+$`\Sigma_i dq_i \land dp_i` ({name}`Module.Dual.IsContact.exists_linearEquiv_eq_stdContact`), the
+model is $`dz + \tfrac{1}{2} \Sigma_i (q_i dp_i - p_i dq_i)`.
 
 The proof is Moser's deformation argument along the straight-line family
-`αₜ = (1 - t) α₀ + t α₁`, which is contact near `x₀` for all `t ∈ [0, 1]`. The contact Moser field
-`Yₜ` and the conformal factor `σₜ` are determined by
+$`\alpha_t = (1 - t) \alpha_0 + t \alpha_1`, which is contact near $`x_0` for all $`t \in [0, 1]`.
+The contact Moser field $`Y_t` and the conformal factor $`\sigma_t` are determined by
 
-`αₜ(Yₜ) = 0`, `ι_{Yₜ} dαₜ + α₁ - α₀ = -σₜ αₜ`.
+$`\alpha_t(Y_t) = 0`, $`\iota_{Y_t} d\alpha_t + \alpha_1 - \alpha_0 = -\sigma_t \alpha_t`.
 
-Pairing the unknown `(σₜ, Yₜ)` with `(s, w) ∈ ℝ × V` turns this system into the Moser contraction
-equation for the bilinear form `((s, v), (s', w)) ↦ s αₜ(w) - s' αₜ(v) + dαₜ(v, w)` on `ℝ × V`,
-the symplectization form of `αₜ` (`ContinuousAlternatingMap.symplectizationFormCLM`). It is
-invertible where `αₜ` is contact (`TauCeti.IsContactFormAt.isInvertible_symplectizationFormCLM`),
-so the contraction equation is solved by `TauCeti.exists_contDiffOn_moserField`. The field `Yₜ`
-vanishes wherever `α₀` and `α₁` agree, in particular at `x₀`, so its time-dependent flow `ψₜ`
-exists near `x₀` up to time one
-(`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn`). Since `αₜ(Yₜ) = 0`,
-Cartan's formula gives `∂ₜ αₜ + L_{Yₜ} αₜ = -σₜ αₜ`, so the pullbacks `Pₜ = ψₜ^* αₜ` at a point
-`x` satisfy the linear equation `∂ₜ Pₜ = -σₜ(ψₜ x) Pₜ`. Integrating,
-`ψ₁^* α₁ = exp (-∫₀¹ σₜ(ψₜ x) dt) • α₀` at `x`.
+Pairing the unknown $`(\sigma_t, Y_t)` with $`(s, w) \in \mathbb{R} \times V` turns this system into
+the Moser contraction equation for the bilinear form
+$`((s, v), (s', w)) \mapsto s \alpha_t(w) - s' \alpha_t(v) + d\alpha_t(v, w)` on
+$`\mathbb{R} \times V`, the symplectization form of $`\alpha_t`
+({name}`ContinuousAlternatingMap.symplectizationFormCLM`). It is invertible where $`\alpha_t` is
+contact ({name}`TauCeti.IsContactFormAt.isInvertible_symplectizationFormCLM`), so the contraction
+equation is solved by {name}`TauCeti.exists_contDiffOn_moserField`. The field $`Y_t` vanishes
+wherever $`\alpha_0` and $`\alpha_1` agree, in particular at $`x_0`, so its time-dependent flow
+$`\psi_t` exists near $`x_0` up to time one
+({name}`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn`). Since
+$`\alpha_t(Y_t) = 0`, Cartan's formula gives
+$`\partial_t \alpha_t + L_{Y_t} \alpha_t = -\sigma_t \alpha_t`, so the pullbacks
+$`P_t = \psi_t^* \alpha_t` at a point $`x` satisfy the linear equation
+$`\partial_t P_t = -\sigma_t(\psi_t(x)) P_t`. Integrating,
+$`\psi_1^* \alpha_1 = \exp\left(-\int_0^1 \sigma_t(\psi_t(x)) \, dt\right) \cdot \alpha_0` at $`x`.
 
-Taking for `α₀` instead the standard contact form `dz - Σᵢ pᵢ dqᵢ`
-(`TauCeti.innerProductContactForm`), pulled back along affine coordinates centred at `x₀` in which
-`α(x₀)` and `dα(x₀)` are standard
-(`ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`), gives a **Darboux chart**
-(`TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`): a `C^r`
-diffeomorphism `Φ : V ≃ ℝⁿ × ℝⁿ × ℝ` with `Φ x₀ = 0` pulling the standard contact form back to a
-positive multiple of `α` near `x₀`. So near `x₀` the contact structure `ker α` is the standard one
-in the coordinates `Φ`, with matching coorientations.
+Taking for $`\alpha_0` instead the standard contact form $`dz - \Sigma_i p_i dq_i`
+({name}`TauCeti.innerProductContactForm`), pulled back along affine coordinates centred at $`x_0` in
+which $`\alpha(x_0)` and $`d\alpha(x_0)` are standard
+({name}`ContinuousAlternatingMap.exists_continuousLinearEquiv_stdContact`), gives a *Darboux chart*
+({forward}`TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`): a
+$`C^r` diffeomorphism $`\Phi : V \simeq \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with
+$`\Phi x_0 = 0` pulling the standard contact form back to a positive multiple of $`\alpha` near
+$`x_0`. So near $`x_0` the contact structure $`\ker \alpha` is the standard one in the coordinates
+$`\Phi`, with matching coorientations.
 
 ## Main results
 
-* `TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_extDeriv_eq`:
+* {forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_extDeriv_eq`:
   the contact Moser lemma.
-* `TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul`: Darboux's
+* {forward}`TauCeti.exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul`: Darboux's
   theorem, conformal to the osculating model form.
-* `TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`: a Darboux
-  chart to the standard contact form, up to a positive factor.
+* {forward}`TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`: a
+  Darboux chart to the standard contact form, up to a positive factor.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.5.1 (Darboux's theorem by Moser's trick).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5.
 -/
 
@@ -105,9 +115,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### The contact Moser lemma -/
 
-/-- The pullbacks `ψₜ^* αₜ` at `x` along a family of maps moving with a contact Moser field `Yₜ`
-for the straight-line family `αₜ = (1 - t) α₀ + t α₁`, with conformal factor `σₜ`, solve the
-linear equation `∂ₜ (ψₜ^* αₜ) = -σₜ(ψₜ x) ψₜ^* αₜ`. -/
+/-- The pullbacks $`\psi_t^* \alpha_t` at {lean}`x` along a family of maps moving with a contact
+Moser field $`Y_t` for the straight-line family $`\alpha_t = (1 - t) \alpha_0 + t \alpha_1`, with
+conformal factor $`\sigma_t`, solve the linear equation
+$`\partial_t (\psi_t^* \alpha_t) = -\sigma_t(\psi_t(x)) \, \psi_t^* \alpha_t`. -/
 private theorem hasDerivAt_compContinuousLinearMap_fderiv_contactMoser
     {α₀ α₁ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {ψ Y : ℝ → V → V} {σ : ℝ → V → ℝ} {U : Set V} {x : V}
     {t : ℝ} (hU : IsOpen U) (hmem : ψ t x ∈ U) (hα₀ : ∀ y ∈ U, DifferentiableAt ℝ α₀ y)
@@ -160,11 +171,13 @@ private theorem hasDerivAt_compContinuousLinearMap_fderiv_contactMoser
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The contact Moser field.** For one-forms `α₀`, `α₁` which agree at `x₀` together with their
-exterior derivatives, with `α₁` contact there, the straight-line family `αₜ = (1 - t) α₀ + t α₁`
-has, on an open time neighbourhood `T` of `[0, 1]` and an open neighbourhood `U` of `x₀`, a jointly
-`C^r` field `Yₜ` and a continuous factor `σₜ` with `αₜ(Yₜ) = 0` and
-`ι_{Yₜ} dαₜ = -(α₁ - α₀) - σₜ αₜ`. The field vanishes wherever `α₀` and `α₁` agree. -/
+/-- *The contact Moser field.* For one-forms {lean}`α₀`, {lean}`α₁` which agree at {lean}`x₀`
+together with their exterior derivatives, with {lean}`α₁` contact there, the straight-line family
+$`\alpha_t = (1 - t) \alpha_0 + t \alpha_1` has, on an open time neighbourhood $`T` of $`[0, 1]` and
+an open neighbourhood $`U` of {lean}`x₀`, a jointly $`C^r` field $`Y_t` and a continuous factor
+$`\sigma_t` with $`\alpha_t(Y_t) = 0` and
+$`\iota_{Y_t} d\alpha_t = -(\alpha_1 - \alpha_0) - \sigma_t \alpha_t`. The field vanishes wherever
+{lean}`α₀` and {lean}`α₁` agree. -/
 private theorem exists_contDiffOn_contactMoserField
     {α₀ α₁ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞}
     (hW : IsOpen W) (hx₀ : x₀ ∈ W) (hα₀ : ContDiffOn ℝ (r + 1) α₀ W)
@@ -248,12 +261,13 @@ private theorem exists_contDiffOn_contactMoserField
     dsimp only
     rw [← h, Prod.snd_zero]
 
-/-- **The contact Moser lemma**, local form. Let `α₀`, `α₁` be `C^(r+1)` one-forms (`r ≥ 1`) on an
-open subset `W` of a finite-dimensional real normed space, which agree at `x₀ ∈ W` together with
-their exterior derivatives, and let `α₁` be a contact form at `x₀`. Then some `C^r` diffeomorphism
-`ψ` of the space pulls `α₁` back to a positive multiple `g • α₀` of `α₀` on a neighbourhood of
-`x₀`. Moreover `ψ` fixes, near `x₀`, every point at which `α₀` and `α₁` agree; in particular
-`ψ x₀ = x₀`. -/
+/-- *The contact Moser lemma*, local form. Let {lean}`α₀`, {lean}`α₁` be $`C^{r+1}` one-forms
+($`r \ge 1`) on an open subset {lean}`W` of a finite-dimensional real normed space, which agree at
+$`x_0 \in W` together with their exterior derivatives, and let {lean}`α₁` be a contact form at
+{lean}`x₀`. Then some $`C^r` diffeomorphism $`\psi` of the space pulls {lean}`α₁` back to a positive
+multiple $`g \cdot \alpha_0` of {lean}`α₀` on a neighbourhood of {lean}`x₀`. Moreover $`\psi` fixes,
+near {lean}`x₀`, every point at which {lean}`α₀` and {lean}`α₁` agree; in particular
+$`\psi x_0 = x_0`. -/
 theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_extDeriv_eq
     {α₀ α₁ : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} (hr : 1 ≤ r)
     (hW : IsOpen W) (hx₀ : x₀ ∈ W) (hα₀ : ContDiffOn ℝ (r + 1) α₀ W)
@@ -299,13 +313,14 @@ theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul_of_
   ext v
   simp
 
-/-- **Darboux's theorem for contact forms.** Let `α` be a `C^(r+1)` one-form (`r ≥ 1`) on an open
-subset `W` of a finite-dimensional real normed space, which is a contact form at `x₀ ∈ W`. Then
-some `C^r` diffeomorphism `ψ` of the space fixing `x₀` pulls `α` back, on a neighbourhood of
-`x₀`, to a positive multiple `g • α_lin` of the osculating model form
-`α_lin(x) = α(x₀) + ½ ι_{x - x₀} dα(x₀)`, whose exterior derivative is the constant form
-`dα(x₀)`. Its second summand is the radial primitive `ContinuousLinearMap.liouvilleFormCLM` of
-`dα(x₀)`, evaluated at `x - x₀`. -/
+/-- *Darboux's theorem for contact forms.* Let {lean}`α` be a $`C^{r+1}` one-form ($`r \ge 1`) on an
+open subset {lean}`W` of a finite-dimensional real normed space, which is a contact form at
+$`x_0 \in W`. Then some $`C^r` diffeomorphism $`\psi` of the space fixing {lean}`x₀` pulls {lean}`α`
+back, on a neighbourhood of {lean}`x₀`, to a positive multiple $`g \cdot \alpha_{\mathrm{lin}}` of
+the osculating model form
+$`\alpha_{\mathrm{lin}}(x) = \alpha(x_0) + \tfrac{1}{2} \iota_{x - x_0} d\alpha(x_0)`, whose
+exterior derivative is the constant form $`d\alpha(x_0)`. Its second summand is the radial primitive
+{name}`ContinuousLinearMap.liouvilleFormCLM` of $`d\alpha(x_0)`, evaluated at $`x - x_0`. -/
 theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul
     {α : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W)
     (hx₀ : x₀ ∈ W) (hα : ContDiffOn ℝ (r + 1) α W) (hc : IsContactFormAt (I := 𝓘(ℝ, V)) α x₀) :
@@ -340,13 +355,14 @@ theorem exists_diffeomorph_eventually_compContinuousLinearMap_fderiv_eq_smul
 /-! ### Darboux charts to the standard contact form -/
 
 open _root_.ContinuousAlternatingMap in
-/-- **The contact Darboux theorem**, local form. Let `α` be a `C^(r+1)` one-form (`r ≥ 1`) on an
-open subset `W` of a finite-dimensional real normed space, which is a contact form at `x₀ ∈ W`:
-`α(x₀) ≠ 0` and `dα(x₀)` is nondegenerate on `ker α(x₀)`. Then there are `n` and a `C^r`
-diffeomorphism `Φ` of the space onto `ℝⁿ × ℝⁿ × ℝ` with `Φ x₀ = 0` which, near `x₀`, pulls the
-standard contact form `dz - Σᵢ pᵢ dqᵢ` back to a positive multiple `g α` of `α`. So `Φ` is a chart
-near `x₀` carrying the contact structure `ker α` to the standard one and preserving
-coorientations. -/
+/-- *The contact Darboux theorem*, local form. Let {lean}`α` be a $`C^{r+1}` one-form ($`r \ge 1`)
+on an open subset {lean}`W` of a finite-dimensional real normed space, which is a contact form at
+$`x_0 \in W`: $`\alpha(x_0) \ne 0` and $`d\alpha(x_0)` is nondegenerate on $`\ker \alpha(x_0)`. Then
+there are $`n` and a $`C^r` diffeomorphism $`\Phi` of the space onto
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`\Phi x_0 = 0` which, near {lean}`x₀`,
+pulls the standard contact form $`dz - \Sigma_i p_i dq_i` back to a positive multiple $`g \alpha` of
+{lean}`α`. So $`\Phi` is a chart near {lean}`x₀` carrying the contact structure $`\ker \alpha` to
+the standard one and preserving coorientations. -/
 theorem exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul
     {α : V → V [⋀^Fin 1]→L[ℝ] ℝ} {W : Set V} {x₀ : V} {r : ℕ∞} (hr : 1 ≤ r) (hW : IsOpen W)
     (hx₀ : x₀ ∈ W) (hα : ContDiffOn ℝ (r + 1) α W) (hc : IsContactFormAt (I := 𝓘(ℝ, V)) α x₀) :

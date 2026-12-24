@@ -18,28 +18,30 @@ set_option doc.verso true
 
 Let $`U` be an open subset of a finite-dimensional complex vector space $`E`, the base, and let
 $`s : U \to \mathbb{C}` be holomorphic. The node chart is the hypersurface
-$`N_s = \{(b, x, y) \in U \times \mathbb{C} \times \mathbb{C} \mid xy = s(b)\}`, the local model of a nodal family near a node with
-smoothing parameter $`s`. This file makes it a complex analytic space: the closed analytic subspace
-of the open set $`U \times \mathbb{C} \times \mathbb{C}` of $`E \times \mathbb{C} \times \mathbb{C}`
-cut out by the principal ideal $`(xy - s(b))`. No condition is imposed on $`s`: it may vanish
-identically (a permanent node) or to higher order, as in $`xy = b^2`, where the total space is
-singular.
+$`N_s = \{(b, x, y) \in U \times \mathbb{C} \times \mathbb{C} \mid xy = s(b)\}`, the local model of
+a nodal family near a node with smoothing parameter $`s`. This file makes it a complex analytic
+space: the closed analytic subspace of the open set $`U \times \mathbb{C} \times \mathbb{C}` of
+$`E \times \mathbb{C} \times \mathbb{C}` cut out by the principal ideal $`(xy - s(b))`. No condition
+is imposed on $`s`: it may vanish identically (a permanent node) or to higher order, as in
+$`xy = b^2`, where the total space is singular.
 
 ## Main definitions
 
 * {forward}`TauCeti.holomorphicStructureSheaf.nodeChartAmbient` of $`U`: the open set
   $`U \times \mathbb{C} \times \mathbb{C}`.
-* {forward}`TauCeti.holomorphicStructureSheaf.nodeChartEquation` applied to hs: the holomorphic function
-  $`xy - s(b)` on it, and {forward}`TauCeti.holomorphicStructureSheaf.nodeChartIdeal` applied to hs the ideal it
-  generates.
-* {forward}`TauCeti.ComplexAnalyticSpace.nodeChart` applied to hs: the node chart $`N_s` as a complex analytic space.
-* {forward}`TauCeti.ComplexAnalyticSpace.nodeChartProjection` applied to hs: its projection $`(b, x, y) \mapsto b` to
-  the base $`U`, as a morphism of complex analytic spaces; the base is the closed analytic subspace
-  of $`U` cut out by the zero ideal.
-* {forward}`TauCeti.ComplexAnalyticSpace.nodeChartStalkEquiv` applied to hs and a point $`p`: the stalk of $`N_s` at a point $`p` is
-  the local ring $`\mathcal{O}_{E \times \mathbb{C} \times \mathbb{C}, p} / (xy - s(b))` of the
-  hypersurface, for the local equation {name}`TauCeti.holomorphicStructureSheaf.smoothingEquation`
-  studied in {module}`TauCeti.Geometry.ComplexAnalyticSpace.Node.VanishingIdeal`, {module}`TauCeti.Geometry.ComplexAnalyticSpace.Node.Flat` and {module}`TauCeti.Geometry.ComplexAnalyticSpace.OffNodeChart`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeChartEquation` applied to hs: the holomorphic
+  function $`xy - s(b)` on it, and {forward}`TauCeti.holomorphicStructureSheaf.nodeChartIdeal`
+  applied to hs the ideal it generates.
+* {forward}`TauCeti.ComplexAnalyticSpace.nodeChart` applied to hs: the node chart $`N_s` as a
+  complex analytic space.
+* {forward}`TauCeti.ComplexAnalyticSpace.nodeChartProjection` applied to hs: its projection
+  $`(b, x, y) \mapsto b` to the base $`U`, as a morphism of complex analytic spaces; the base is the
+  closed analytic subspace of $`U` cut out by the zero ideal.
+* {forward}`TauCeti.ComplexAnalyticSpace.nodeChartStalkEquiv` applied to hs and a point $`p`: the
+  stalk of $`N_s` at a point $`p` is the local ring
+  $`\mathcal{O}_{E \times \mathbb{C} \times \mathbb{C}, p} / (xy - s(b))` of the hypersurface, for
+  the local equation {name}`TauCeti.holomorphicStructureSheaf.smoothingEquation` studied in
+  Node.VanishingIdeal, Node.Flat and OffNodeChart.
 
 ## Main results
 
@@ -244,16 +246,17 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
   {s : U → ℂ} (hs : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ) ω s)
 
 /-- *The node chart as a complex analytic space.* The hypersurface
-$`N_s = \{(b, x, y) \in U \times \mathbb{C} \times \mathbb{C} \mid xy = s(b)\}` with the quotient $`(\mathcal{O} / (xy - s(b)))|_{N_s}`
-of the holomorphic functions of $`U \times \mathbb{C} \times \mathbb{C}`, in universe $`u`.
+$`N_s = \{(b, x, y) \in U \times \mathbb{C} \times \mathbb{C} \mid xy = s(b)\}` with the quotient
+$`(\mathcal{O} / (xy - s(b)))|_{N_s}` of the holomorphic functions of
+$`U \times \mathbb{C} \times \mathbb{C}`, in universe $`u`.
 
 The body is exposed so that the points and stalks of the node chart are definitionally those of the
 closed analytic subspace cut out by $`xy - s(b)`, as the statements below require. -/
 @[expose] def nodeChart : ComplexAnalyticSpace.{u} :=
   ofClosedAnalyticSubspace (nodeChartIdeal hs) (nodeChartIdeal_fg hs)
 
-/-- The underlying object over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` of the node chart is the closed analytic subspace
-cut out by $`xy - s(b)`. -/
+/-- The underlying object over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` of the node
+chart is the closed analytic subspace cut out by $`xy - s(b)`. -/
 @[simp]
 theorem nodeChart_obj :
     (nodeChart.{u} hs).obj = closedAnalyticSubspace.toOver.{u} (nodeChartIdeal hs) :=

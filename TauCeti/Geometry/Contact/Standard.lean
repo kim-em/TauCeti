@@ -15,59 +15,65 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard contact forms
 
-On `ℝ³ = ℝ × ℝ × ℝ` with coordinates `(x, y, z)`, the one-form `α = dz - x dy`
-(`TauCeti.standardContactForm`) is a contact form (`TauCeti.isContactForm_standardContactForm`).
-Its exterior derivative is `dα = -dx ∧ dy`, and its kernel is the standard contact distribution
-`TauCeti.standardContactDistribution ℝ`, spanned at `(x, y, z)` by `(1, 0, 0)` and `(0, 1, x)`
-(`TauCeti.kerDistribution_standardContactForm`). On this frame `dα` takes the value `-1`, which is
-the nondegeneracy of `dα` on the kernel. Hence the standard distribution is a contact structure
-in the intrinsic sense of `TauCeti.IsContactDistribution`
-(`TauCeti.isContactDistribution_standardContactDistribution`).
+On $`\mathbb{R}^3 = \mathbb{R} \times \mathbb{R} \times \mathbb{R}` with coordinates $`(x, y, z)`,
+the one-form $`\alpha = dz - x dy` ({forward}`TauCeti.standardContactForm`) is a contact form
+({forward}`TauCeti.isContactForm_standardContactForm`). Its exterior derivative is
+$`d\alpha = -dx \land dy`, and its kernel is the standard contact distribution
+{lean}`TauCeti.standardContactDistribution ℝ`, spanned at $`(x, y, z)` by $`(1, 0, 0)` and
+$`(0, 1, x)` ({forward}`TauCeti.kerDistribution_standardContactForm`). On this frame $`d\alpha`
+takes the value $`-1`, which is the nondegeneracy of $`d\alpha` on the kernel. Hence the standard
+distribution is a contact structure in the intrinsic sense of {name}`TauCeti.IsContactDistribution`
+({forward}`TauCeti.isContactDistribution_standardContactDistribution`).
 
-The constant vector field `∂_z` (`TauCeti.standardReebField`) satisfies the Reeb equations
-`α(∂_z) = 1` and `ι_{∂_z} dα = 0`, so it is the Reeb vector field of `α`
-(`TauCeti.reebVectorField_standardContactForm`). Equivalently, it is the vector field
-corresponding to `α` itself under the contact flat equivalence
-(`TauCeti.contactFlatEquiv_symm_standardContactForm`).
+The constant vector field $`\partial_z` ({forward}`TauCeti.standardReebField`) satisfies the Reeb
+equations $`\alpha(\partial_z) = 1` and $`\iota_{\partial_z} d\alpha = 0`, so it is the Reeb vector
+field of $`\alpha` ({forward}`TauCeti.reebVectorField_standardContactForm`). Equivalently, it is the
+vector field corresponding to $`\alpha` itself under the contact flat equivalence
+({forward}`TauCeti.contactFlatEquiv_symm_standardContactForm`).
 
-The Reeb field depends on the contact form, not only on the distribution: the form `eˣ (dz - x dy)`
-has the same kernel but Reeb vector field `e^(-x) (∂_y + (x + 1) ∂_z)`
-(`TauCeti.reebVectorField_of_eq_exp_smul_standardContactForm`). In the normalized rescaling law
-`R_(f α) = (R_α + z) / f` this is the correction term `z = ∂_y + x ∂_z` of `f = eˣ`, the vector of
-the contact plane with `dα(z, w) = w_x = d(eˣ)(w) / eˣ`
-(`TauCeti.exp_smul_reebVectorField_sub_reebVectorField_of_eq_exp_smul_standardContactForm`).
+The Reeb field depends on the contact form, not only on the distribution: the form
+$`e^x (dz - x dy)` has the same kernel but Reeb vector field
+$`e^{-x} (\partial_y + (x + 1) \partial_z)`
+({forward}`TauCeti.reebVectorField_of_eq_exp_smul_standardContactForm`). In the normalized rescaling
+law $`R_{f \alpha} = (R_{\alpha} + z) / f` this is the correction term
+$`z = \partial_y + x \partial_z` of $`f = e^x`, the vector of the contact plane with
+$`d\alpha(z, w) = w_x = d(e^x)(w) / e^x`
+({forward}`TauCeti.exp_smul_reebVectorField_sub_reebVectorField_of_eq_exp_smul_standardContactForm`).
 
-The form is assembled from the constant forms `dz` and `dy` and the coordinate function `x`, so its
-exterior derivative is computed by the Leibniz rule `d(x dy) = dx ∧ dy`.
+The form is assembled from the constant forms $`dz` and $`dy` and the coordinate function $`x`, so
+its exterior derivative is computed by the Leibniz rule $`d(x dy) = dx \land dy`.
 
-In every dimension, let `V` be a real inner product space and give `V × V × ℝ` the coordinates
-`(q, p, z)`. The one-form `α = dz - ⟪p, dq⟫` (`TauCeti.innerProductContactForm`) is a contact form
-(`TauCeti.isContactForm_innerProductContactForm`), and no finite-dimensionality is needed. For
-`V = EuclideanSpace ℝ (Fin n)` it is the standard form `dz - Σᵢ pᵢ dqᵢ` on `ℝ^(2n+1)`
-(`TauCeti.innerProductContactForm_euclideanSpace_apply`). Its exterior derivative
-`Σᵢ dqᵢ ∧ dpᵢ` is the standard symplectic form `TauCeti.stdSymplecticForm` of the `(q, p)`
-coordinates
-(`TauCeti.mextDeriv_innerProductContactForm_apply`), and its kernel at `(q, p, z)` consists of
-the vectors
-`(u, v, w)` with `w = ⟪p, u⟫` (`TauCeti.mem_kerDistribution_innerProductContactForm`). For finite
-dimensional `V` its Reeb vector field is the constant field `∂_z = (0, 0, 1)`
-(`TauCeti.reebVectorField_innerProductContactForm`). The proof of
-contactness tests a kernel vector `(u, v, w)` against the kernel vectors `(0, u, 0)` and
-`(v, 0, ⟪p, v⟫)`, on which `dα` takes the values `‖u‖²` and `-‖v‖²`.
+In every dimension, let $`V` be a real inner product space and give $`V \times V \times \mathbb{R}`
+the coordinates $`(q, p, z)`. The one-form $`\alpha = dz - \langle p, dq \rangle`
+({forward}`TauCeti.innerProductContactForm`) is a contact form
+({forward}`TauCeti.isContactForm_innerProductContactForm`), and no finite-dimensionality is needed.
+For {forward_lean}`V = EuclideanSpace ℝ (Fin n)` it is the standard form $`dz - \Sigma_i p_i dq_i`
+on $`\mathbb{R}^{2n+1}` ({forward}`TauCeti.innerProductContactForm_euclideanSpace_apply`). Its
+exterior derivative $`\Sigma_i dq_i \land dp_i` is the standard symplectic form
+{name}`TauCeti.stdSymplecticForm` of the $`(q, p)` coordinates
+({forward}`TauCeti.mextDeriv_innerProductContactForm_apply`), and its kernel at $`(q, p, z)`
+consists of the vectors $`(u, v, w)` with $`w = \langle p, u \rangle`
+({forward}`TauCeti.mem_kerDistribution_innerProductContactForm`). For finite dimensional $`V` its
+Reeb vector field is the constant field $`\partial_z = (0, 0, 1)`
+({forward}`TauCeti.reebVectorField_innerProductContactForm`). The proof of contactness tests a
+kernel vector $`(u, v, w)` against the kernel vectors $`(0, u, 0)` and
+$`(v, 0, \langle p, v \rangle)`, on which $`d\alpha` takes the values $`\|u\|^2` and $`-\|v\|^2`.
 
-For `V = ℝ` this is the form `dz - x dy` above in the coordinates `(q, p, z) = (y, x, z)`
-(`TauCeti.mpullback_innerProductContactForm_real`). The linear map
-`(q, p, z) ↦ (q, -p, -z)` preserves the contact structure and reverses its coorientation,
-pulling `α` back to `-α`
-(`TauCeti.mpullback_innerProductContactForm_neg`).
+For $`V = \mathbb{R}` this is the form $`dz - x dy` above in the coordinates
+$`(q, p, z) = (y, x, z)` ({forward}`TauCeti.mpullback_innerProductContactForm_real`). The linear map
+$`(q, p, z) \mapsto (q, -p, -z)` preserves the contact structure and reverses its coorientation,
+pulling $`\alpha` back to $`-\alpha` ({forward}`TauCeti.mpullback_innerProductContactForm_neg`).
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.1, in particular Example 2.1.3.
 -/
 
@@ -79,12 +85,14 @@ open scoped Manifold InnerProductSpace ContDiff
 
 namespace TauCeti
 
-/-- The coordinate one-form `dy` on `ℝ × ℝ × ℝ`, reading the middle coordinate. -/
+/-- The coordinate one-form $`dy` on $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`, reading the
+middle coordinate. -/
 private def standardDy : (ℝ × ℝ × ℝ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ (ℝ × ℝ × ℝ) ℝ (0 : Fin 1)
     ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)))
 
-/-- The coordinate one-form `dz` on `ℝ × ℝ × ℝ`, reading the last coordinate. -/
+/-- The coordinate one-form $`dz` on $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`, reading the
+last coordinate. -/
 private def standardDz : (ℝ × ℝ × ℝ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ (ℝ × ℝ × ℝ) ℝ (0 : Fin 1)
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)))
@@ -95,7 +103,7 @@ private theorem standardDy_apply (u : Fin 1 → ℝ × ℝ × ℝ) : standardDy 
 private theorem standardDz_apply (u : Fin 1 → ℝ × ℝ × ℝ) : standardDz u = (u 0).2.2 :=
   ContinuousAlternatingMap.ofSubsingleton_apply_apply ..
 
-/-- The one-form `-x dy` on `ℝ × ℝ × ℝ`. -/
+/-- The one-form $`-x dy` on $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}`. -/
 private def standardNegXDy : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1 :=
   ⟨fun p ↦ (-p.1) • (SmoothForm.const standardDy).val p,
     ((SmoothForm.const standardDy).isSmoothForm.fun_smul
@@ -111,13 +119,14 @@ private theorem mvfderiv_neg_fst (p : ℝ × ℝ × ℝ) (v : TangentSpace 𝓘(
     hasFDerivAt_fst.neg
   simp [mvfderiv_eq_fderiv, h.fderiv, NormedSpace.fromTangentSpace_apply]
 
-/-- The **standard contact form** `dz - x dy` on `ℝ³ = ℝ × ℝ × ℝ`, with coordinates
-`p = (x, y, z)`. -/
+/-- The *standard contact form* $`dz - x dy` on
+$`\mathbb{R}^3 = \mathbb{R} \times \mathbb{R} \times \mathbb{R}`, with coordinates $`p = (x, y, z)`.
+-/
 def standardContactForm : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1 :=
   SmoothForm.const standardDz + standardNegXDy
 
-/-- The standard contact form evaluates a tangent vector `v = (a, b, c)` at `p = (x, y, z)` as
-`c - x b`. -/
+/-- The standard contact form evaluates a tangent vector $`v = (a, b, c)` at $`p = (x, y, z)` as
+$`c - x b`. -/
 @[simp]
 theorem standardContactForm_apply (p : ℝ × ℝ × ℝ)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
@@ -128,7 +137,7 @@ theorem standardContactForm_apply (p : ℝ × ℝ × ℝ)
   rw [standardDz_apply, standardDy_apply, smul_eq_mul, neg_mul, ← sub_eq_add_neg,
     Matrix.cons_val_zero (α := ℝ × ℝ × ℝ) v ![]]
 
-/-- The exterior derivative of the standard contact form is `-dx ∧ dy`. -/
+/-- The exterior derivative of the standard contact form is $`-dx \land dy`. -/
 theorem mextDeriv_standardContactForm_apply (p : ℝ × ℝ × ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
     mextDeriv standardContactForm.val p ![v, w] = w.1 * v.2.1 - v.1 * w.2.1 := by
@@ -155,7 +164,7 @@ theorem kerDistribution_standardContactForm :
   rw [SmoothForm.mem_kerDistribution, standardContactForm_apply, sub_eq_zero]
   exact mem_standardContactDistribution.symm
 
-/-- The standard form `dz - x dy` on `ℝ³` is a contact form. -/
+/-- The standard form $`dz - x dy` on $`\mathbb{R}^3` is a contact form. -/
 theorem isContactForm_standardContactForm : standardContactForm.IsContactForm := by
   refine SmoothForm.isContactForm_iff.2 fun p ↦ ?_
   -- Name the tangent vectors used below, so that they keep their tangent-space type.
@@ -174,46 +183,47 @@ theorem isContactForm_standardContactForm : standardContactForm.IsContactForm :=
   -- definition the zero vector `(0, 0, 0)` of `ℝ × ℝ × ℝ`.
   exact Prod.ext h₂ (Prod.ext h₁ (by rw [hv, h₁, mul_zero]; rfl))
 
-/-- **The standard contact structure.** The distribution `ker (dz - x dy)` on `ℝ³`, spanned at
-`(x, y, z)` by `(1, 0, 0)` and `(0, 1, x)`, is a contact structure of every class `C^n`. -/
+/-- *The standard contact structure.* The distribution $`\ker (dz - x dy)` on $`\mathbb{R}^3`,
+spanned at $`(x, y, z)` by $`(1, 0, 0)` and $`(0, 1, x)`, is a contact structure of every class
+$`C^n`. -/
 theorem isContactDistribution_standardContactDistribution {n : ℕ∞ω} [ENat.LEInfty n] :
     IsContactDistribution 𝓘(ℝ, ℝ × ℝ × ℝ) n (standardContactDistribution ℝ) :=
   kerDistribution_standardContactForm ▸
     isContactForm_standardContactForm.isContactDistribution_kerDistribution
 
-/-- The Reeb vector field `∂_z` of `dz - x dy`, characterized by
-`TauCeti.standardContactForm_apply_standardReebField` and
-`TauCeti.mextDeriv_standardContactForm_standardReebField`. -/
+/-- The Reeb vector field $`\partial_z` of $`dz - x dy`, characterized by
+{forward}`TauCeti.standardContactForm_apply_standardReebField` and
+{forward}`TauCeti.mextDeriv_standardContactForm_standardReebField`. -/
 def standardReebField (p : ℝ × ℝ × ℝ) : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p :=
   ((0, 0, 1) : ℝ × ℝ × ℝ)
 
-/-- In coordinates, the Reeb vector field of `dz - x dy` is the constant vector `(0, 0, 1)`. -/
+/-- In coordinates, the Reeb vector field of $`dz - x dy` is the constant vector $`(0, 0, 1)`. -/
 theorem standardReebField_apply (p : ℝ × ℝ × ℝ) :
     standardReebField p = ((0, 0, 1) : ℝ × ℝ × ℝ) :=
   (rfl)
 
-/-- The `x`-coordinate of the Reeb vector field of `dz - x dy` is `0`. -/
+/-- The $`x`-coordinate of the Reeb vector field of $`dz - x dy` is $`0`. -/
 @[simp]
 theorem standardReebField_fst (p : ℝ × ℝ × ℝ) : (standardReebField p).1 = 0 :=
   (rfl)
 
-/-- The `y`-coordinate of the Reeb vector field of `dz - x dy` is `0`. -/
+/-- The $`y`-coordinate of the Reeb vector field of $`dz - x dy` is $`0`. -/
 @[simp]
 theorem standardReebField_snd_fst (p : ℝ × ℝ × ℝ) : (standardReebField p).2.1 = 0 :=
   (rfl)
 
-/-- The `z`-coordinate of the Reeb vector field of `dz - x dy` is `1`. -/
+/-- The $`z`-coordinate of the Reeb vector field of $`dz - x dy` is $`1`. -/
 @[simp]
 theorem standardReebField_snd_snd (p : ℝ × ℝ × ℝ) : (standardReebField p).2.2 = 1 :=
   (rfl)
 
-/-- The form `dz - x dy` takes the value `1` on its Reeb vector field `∂_z`. -/
+/-- The form $`dz - x dy` takes the value $`1` on its Reeb vector field $`\partial_z`. -/
 theorem standardContactForm_apply_standardReebField (p : ℝ × ℝ × ℝ) :
     standardContactForm.val p ![standardReebField p] = 1 := by
   simp
 
-/-- The contraction of the Reeb vector field `∂_z` with the exterior derivative of `dz - x dy`
-vanishes. -/
+/-- The contraction of the Reeb vector field $`\partial_z` with the exterior derivative of
+$`dz - x dy` vanishes. -/
 @[simp]
 theorem mextDeriv_standardContactForm_standardReebField (p : ℝ × ℝ × ℝ)
     (w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
@@ -221,27 +231,27 @@ theorem mextDeriv_standardContactForm_standardReebField (p : ℝ × ℝ × ℝ)
   rw [mextDeriv_standardContactForm_apply]
   simp [standardReebField]
 
-/-- The Reeb vector field of the standard contact form `dz - x dy` is `∂_z`. -/
+/-- The Reeb vector field of the standard contact form $`dz - x dy` is $`\partial_z`. -/
 theorem reebVectorField_standardContactForm (p : ℝ × ℝ × ℝ) :
     standardContactForm.reebVectorField p = standardReebField p :=
   (isContactForm_standardContactForm.eq_reebVectorField_iff.2
     ⟨standardContactForm_apply_standardReebField p,
       mextDeriv_standardContactForm_standardReebField p⟩).symm
 
-/-- For the standard contact form `dz - x dy` on `ℝ³`, the vector field corresponding to the form
-itself under the contact flat equivalence is its Reeb vector field `∂_z`. -/
+/-- For the standard contact form $`dz - x dy` on $`\mathbb{R}^3`, the vector field corresponding to
+the form itself under the contact flat equivalence is its Reeb vector field $`\partial_z`. -/
 theorem contactFlatEquiv_symm_standardContactForm :
     ⇑(isContactForm_standardContactForm.contactFlatEquiv.symm standardContactForm) =
       standardReebField :=
   isContactForm_standardContactForm.contactFlatEquiv_symm_self.trans
     (funext reebVectorField_standardContactForm)
 
-/-- For the contact form `eˣ (dz - x dy)`, the correction term `eˣ R_(eˣ α) - R_α` of the
-normalized rescaling law
-(`TauCeti.SmoothForm.IsContactForm.eq_smul_reebVectorField_sub_reebVectorField_iff`) is the
-vector `∂_y + x ∂_z` of the contact plane: it lies in `ker α` and
-`dα(∂_y + x ∂_z, w) = w_x = d(eˣ)(w) / eˣ`. Here `β` is the one-form `eˣ (dz - x dy)`, given
-through its values. -/
+/-- For the contact form $`e^x (dz - x dy)`, the correction term $`e^x R_{e^x \alpha} - R_{\alpha}`
+of the normalized rescaling law
+({name}`TauCeti.SmoothForm.IsContactForm.eq_smul_reebVectorField_sub_reebVectorField_iff`) is the
+vector $`\partial_y + x \partial_z` of the contact plane: it lies in $`\ker \alpha` and
+$`d\alpha(\partial_y + x \partial_z, w) = w_x = d(e^x)(w) / e^x`. Here {lean}`β` is the one-form
+$`e^x (dz - x dy)`, given through its values. -/
 theorem exp_smul_reebVectorField_sub_reebVectorField_of_eq_exp_smul_standardContactForm
     {β : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1}
     (hβ : ∀ q : ℝ × ℝ × ℝ, β.val q = Real.exp q.1 • standardContactForm.val q) (p : ℝ × ℝ × ℝ) :
@@ -263,9 +273,10 @@ theorem exp_smul_reebVectorField_sub_reebVectorField_of_eq_exp_smul_standardCont
   · rw [mextDeriv_standardContactForm_apply, mvfderiv_eq_fderiv, hd.fderiv, hz]
     simp [NormedSpace.fromTangentSpace_apply]
 
-/-- The Reeb vector field of the contact form `eˣ (dz - x dy)` is `e^(-x) (∂_y + (x + 1) ∂_z)`.
-This form has the same kernel as `dz - x dy`, but a different Reeb field. Here `β` is the one-form
-`eˣ (dz - x dy)`, given through its values. -/
+/-- The Reeb vector field of the contact form $`e^x (dz - x dy)` is
+$`e^{-x} (\partial_y + (x + 1) \partial_z)`. This form has the same kernel as $`dz - x dy`, but a
+different Reeb field. Here {lean}`β` is the one-form $`e^x (dz - x dy)`, given through its values.
+-/
 theorem reebVectorField_of_eq_exp_smul_standardContactForm
     {β : SmoothForm 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) ℝ 1}
     (hβ : ∀ q : ℝ × ℝ × ℝ, β.val q = Real.exp q.1 • standardContactForm.val q) (p : ℝ × ℝ × ℝ) :
@@ -288,7 +299,8 @@ section InnerProductSpace
 
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The family of covectors `(u, v, w) ↦ w - ⟪p, u⟫` at the points `(q, p, z)`. -/
+/-- The family of covectors $`(u, v, w) \mapsto w - \langle p, u \rangle` at the points
+$`(q, p, z)`. -/
 private def innerProductContactFormFun (x : V × V × ℝ) : (V × V × ℝ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ (V × V × ℝ) ℝ (0 : Fin 1)
     ((ContinuousLinearMap.snd ℝ V ℝ).comp (ContinuousLinearMap.snd ℝ V (V × ℝ)) -
@@ -304,11 +316,12 @@ private theorem contDiff_innerProductContactFormFun : ContDiff ℝ ∞ (innerPro
       ((innerSL ℝ : V →L[ℝ] V →L[ℝ] ℝ).contDiff.comp
         (contDiff_fst.comp contDiff_snd)).clm_comp contDiff_const
 
-/-- The **standard contact form** `α = dz - ⟪p, dq⟫` on `V × V × ℝ`, with coordinates
-`(q, p, z)`. For `V = EuclideanSpace ℝ (Fin n)` this is the form `dz - Σᵢ pᵢ dqᵢ` on `ℝ^(2n+1)`
-(`TauCeti.innerProductContactForm_euclideanSpace_apply`). Its exterior derivative is the standard
-symplectic form `TauCeti.stdSymplecticForm` of the `(q, p)` coordinates
-(`TauCeti.mextDeriv_innerProductContactForm_apply`). -/
+/-- The *standard contact form* $`\alpha = dz - \langle p, dq \rangle` on
+$`V \times V \times \mathbb{R}`, with coordinates $`(q, p, z)`. For
+{forward_lean}`V = EuclideanSpace ℝ (Fin n)` this is the form $`dz - \Sigma_i p_i dq_i` on
+$`\mathbb{R}^{2n+1}` ({forward}`TauCeti.innerProductContactForm_euclideanSpace_apply`). Its exterior
+derivative is the standard symplectic form {name}`TauCeti.stdSymplecticForm` of the $`(q, p)`
+coordinates ({forward}`TauCeti.mextDeriv_innerProductContactForm_apply`). -/
 def innerProductContactForm : SmoothForm 𝓘(ℝ, V × V × ℝ) (V × V × ℝ) ℝ 1 :=
   ⟨innerProductContactFormFun V,
     (isSmoothForm_modelSpace_iff.mpr (contDiff_innerProductContactFormFun V)).mem_smoothBundleForms⟩
@@ -317,15 +330,16 @@ private theorem innerProductContactForm_toRoughForm :
     (innerProductContactForm V).val = innerProductContactFormFun V :=
   (rfl)
 
-/-- The standard contact form evaluates a tangent vector `(u, v, w)` at `(q, p, z)` as
-`w - ⟪p, u⟫`. -/
+/-- The standard contact form evaluates a tangent vector $`(u, v, w)` at $`(q, p, z)` as
+$`w - \langle p, u \rangle`. -/
 @[simp]
 theorem innerProductContactForm_apply (x : V × V × ℝ) (v : TangentSpace 𝓘(ℝ, V × V × ℝ) x) :
     (innerProductContactForm V).val x ![v] = v.2.2 - ⟪x.2.1, v.1⟫_ℝ :=
   innerProductContactFormFun_apply V x ![v]
 
 /-- The scalar function obtained by evaluating the standard contact form on a fixed vector has
-derivative `δx ↦ -⟪δp, u⟫`: only the momentum coordinate of the base point varies. -/
+derivative $`\delta x \mapsto -\langle \delta p, u \rangle`: only the momentum coordinate of the
+base point varies. -/
 private theorem hasFDerivAt_innerProductContactFormFun_apply
     (v : Fin 1 → V × V × ℝ) (x : V × V × ℝ) :
     HasFDerivAt (fun y ↦ innerProductContactFormFun V y v)
@@ -351,7 +365,7 @@ private theorem extDeriv_innerProductContactFormFun_apply (x : V × V × ℝ) (v
   simp [Fin.removeNth, stdSymplecticForm_apply, real_inner_comm (v 1).1, neg_add_eq_sub]
 
 /-- The exterior derivative of the standard contact form is the standard symplectic form of the
-`(q, p)` coordinates: `d(dz - ⟪p, dq⟫) = Σᵢ dqᵢ ∧ dpᵢ`. -/
+$`(q, p)` coordinates: $`d(dz - \langle p, dq \rangle) = \Sigma_i dq_i \land dp_i`. -/
 theorem mextDeriv_innerProductContactForm_apply (x : V × V × ℝ)
     (v w : TangentSpace 𝓘(ℝ, V × V × ℝ) x) :
     mextDeriv (innerProductContactForm V).val x ![v, w] =
@@ -359,14 +373,15 @@ theorem mextDeriv_innerProductContactForm_apply (x : V × V × ℝ)
   (congrArg (fun A ↦ A ![v, w]) (mextDeriv_eq_extDeriv (innerProductContactForm V).val x)).trans
     (extDeriv_innerProductContactFormFun_apply V x ![v, w])
 
-/-- A tangent vector `(u, v, w)` lies in the kernel of the standard contact form at `(q, p, z)`
-exactly when `w = ⟪p, u⟫`. -/
+/-- A tangent vector $`(u, v, w)` lies in the kernel of the standard contact form at $`(q, p, z)`
+exactly when $`w = \langle p, u \rangle`. -/
 theorem mem_kerDistribution_innerProductContactForm {x : V × V × ℝ}
     {v : TangentSpace 𝓘(ℝ, V × V × ℝ) x} :
     v ∈ (innerProductContactForm V).kerDistribution x ↔ v.2.2 = ⟪x.2.1, v.1⟫_ℝ := by
   rw [SmoothForm.mem_kerDistribution, innerProductContactForm_apply, sub_eq_zero]
 
-/-- The standard form `dz - ⟪p, dq⟫` on `V × V × ℝ` is a contact form. -/
+/-- The standard form $`dz - \langle p, dq \rangle` on $`V \times V \times \mathbb{R}` is a contact
+form. -/
 theorem isContactForm_innerProductContactForm : (innerProductContactForm V).IsContactForm := by
   refine SmoothForm.isContactForm_iff.2 fun x ↦ ⟨?_, fun v hv hvw ↦ ?_⟩
   · -- The form takes the value `1` on `∂_z`.
@@ -388,8 +403,8 @@ theorem isContactForm_innerProductContactForm : (innerProductContactForm V).IsCo
   -- The zero tangent vector is by definition the zero of `V × V × ℝ`.
   exact Prod.ext h₁ (Prod.ext h₂ hv)
 
-/-- The Reeb vector field of the standard contact form `dz - ⟪p, dq⟫` on `V × V × ℝ` is the
-constant vector field `∂_z = (0, 0, 1)`. -/
+/-- The Reeb vector field of the standard contact form $`dz - \langle p, dq \rangle` on
+$`V \times V \times \mathbb{R}` is the constant vector field $`\partial_z = (0, 0, 1)`. -/
 @[simp]
 theorem reebVectorField_innerProductContactForm [FiniteDimensional ℝ V] (x : V × V × ℝ) :
     (innerProductContactForm V).reebVectorField x = ((0, 0, 1) : V × V × ℝ) := by
@@ -404,7 +419,8 @@ theorem reebVectorField_innerProductContactForm [FiniteDimensional ℝ V] (x : V
   · rw [mextDeriv_innerProductContactForm_apply, he]
     simp [stdSymplecticForm_apply]
 
-/-- On `ℝ^(2n+1) = ℝⁿ × ℝⁿ × ℝ`, the standard contact form is `dz - Σᵢ pᵢ dqᵢ`. -/
+/-- On $`\mathbb{R}^{2n+1} = \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`, the standard
+contact form is $`dz - \Sigma_i p_i dq_i`. -/
 theorem innerProductContactForm_euclideanSpace_apply {n : ℕ}
     (x : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) × ℝ)
     (v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) × ℝ) x) :
@@ -412,8 +428,8 @@ theorem innerProductContactForm_euclideanSpace_apply {n : ℕ}
       v.2.2 - ∑ i, x.2.1 i * v.1 i := by
   simp [PiLp.inner_apply, mul_comm]
 
-/-- On `ℝ^(2n+1) = ℝⁿ × ℝⁿ × ℝ`, the exterior derivative of the standard contact form is
-`Σᵢ dqᵢ ∧ dpᵢ`. -/
+/-- On $`\mathbb{R}^{2n+1} = \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`, the exterior
+derivative of the standard contact form is $`\Sigma_i dq_i \land dp_i`. -/
 theorem mextDeriv_innerProductContactForm_euclideanSpace_apply {n : ℕ}
     (x : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) × ℝ)
     (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) × ℝ) x) :
@@ -421,8 +437,10 @@ theorem mextDeriv_innerProductContactForm_euclideanSpace_apply {n : ℕ}
       ∑ i, (v.1 i * w.2.1 i - v.2.1 i * w.1 i) := by
   simp [mextDeriv_innerProductContactForm_apply, PiLp.inner_apply, Finset.sum_sub_distrib, mul_comm]
 
-/-- A continuous linear map `L` pulls the inner product contact form back to any one-form `β`
-taking the value `(L w).2.2 - ⟪(L x).2.1, (L w).1⟫` on each tangent vector `w` at `x`. -/
+/-- A continuous linear map {lean}`L` pulls the inner product contact form back to any one-form
+{lean}`β` taking the value {lean}`fun (x w : V × V × ℝ) => (L w).2.2 - ⟪(L x).2.1, (L w).1⟫_ℝ` on
+each tangent vector $`w` at $`x`.
+-/
 private theorem mpullback_innerProductContactForm_linear_eq {f : V × V × ℝ → V × V × ℝ}
     (L : (V × V × ℝ) →L[ℝ] V × V × ℝ) (hf : f = L)
     (β : RoughForm 𝓘(ℝ, V × V × ℝ) (V × V × ℝ) ℝ 1)
@@ -442,9 +460,9 @@ private theorem mpullback_innerProductContactForm_linear_eq {f : V × V × ℝ �
   conv_rhs => rw [hv]
   exact hβ x (v 0)
 
-/-- For `V = ℝ`, the standard contact form is the form `dz - x dy` of
-`TauCeti.standardContactForm` in the coordinates `(q, p, z) = (y, x, z)`: pulling `dz - p dq` back
-along `(x, y, z) ↦ (y, x, z)` gives `dz - x dy`. -/
+/-- For $`V = \mathbb{R}`, the standard contact form is the form $`dz - x dy` of
+{name}`TauCeti.standardContactForm` in the coordinates $`(q, p, z) = (y, x, z)`: pulling
+$`dz - p dq` back along $`(x, y, z) \mapsto (y, x, z)` gives $`dz - x dy`. -/
 theorem mpullback_innerProductContactForm_real :
     mpullback 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (fun p : ℝ × ℝ × ℝ ↦ (p.2.1, p.1, p.2.2))
       (innerProductContactForm ℝ).val = standardContactForm.val := by
@@ -458,8 +476,8 @@ theorem mpullback_innerProductContactForm_real :
       obtain ⟨a, b, c⟩ := w
       simp [L, mul_comm]
 
-/-- For every real `c`, the linear map `(q, p, z) ↦ (q, c p, c z)` pulls the standard contact
-form `α` back to `c α`. -/
+/-- For every real {lean}`c`, the linear map $`(q, p, z) \mapsto (q, c p, c z)` pulls the standard
+contact form $`\alpha` back to $`c \alpha`. -/
 theorem mpullback_innerProductContactForm_smul (c : ℝ) :
     mpullback 𝓘(ℝ, V × V × ℝ) 𝓘(ℝ, V × V × ℝ) (fun x : V × V × ℝ ↦ (x.1, c • x.2))
       (innerProductContactForm V).val = (c • innerProductContactForm V).val := by
@@ -472,8 +490,8 @@ theorem mpullback_innerProductContactForm_smul (c : ℝ) :
       obtain ⟨a, b, d⟩ := w
       simp [L, inner_smul_left, mul_sub]
 
-/-- The linear map `(q, p, z) ↦ (q, -p, -z)` reverses the coorientation of the standard contact
-structure: it pulls the standard contact form `α` back to `-α`. -/
+/-- The linear map $`(q, p, z) \mapsto (q, -p, -z)` reverses the coorientation of the standard
+contact structure: it pulls the standard contact form $`\alpha` back to $`-\alpha`. -/
 theorem mpullback_innerProductContactForm_neg :
     mpullback 𝓘(ℝ, V × V × ℝ) 𝓘(ℝ, V × V × ℝ) (fun x : V × V × ℝ ↦ (x.1, -x.2.1, -x.2.2))
       (innerProductContactForm V).val = (-innerProductContactForm V).val := by

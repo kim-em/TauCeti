@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Euclidean.PolarGraph.Descent
 
+set_option doc.verso true
+
 /-!
 # Failures of adjacent-sheet tests on disconnected polar domains
 

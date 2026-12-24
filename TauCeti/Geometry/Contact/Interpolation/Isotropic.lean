@@ -22,80 +22,88 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gray's isotopy along an isotropic submanifold, corrected to first order
 
-Let `α₀` and `α₁` be one-forms on a Hausdorff, second countable, finite-dimensional manifold `M`
-without boundary, and let `i : Q → M` be a smooth embedding with closed image which is isotropic
-for `α₀`, with `α₀` contact along it. Suppose that the two forms agree to first order along `i(Q)`
-up to a positive function `c`: `α₁ = c α₀` and `dα₁ = c dα₀` on the contact hyperplanes
-`ξ = ker α₀` at the points of `i(Q)`. Relative Gray stability
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`) gives a partial
-diffeomorphism `Θ` fixing `i(Q)` which pulls `α₁` back to a positive multiple of `α₀`, equal to
-`c α₀` along `i(Q)`. Its differential along `i(Q)` preserves `ξ` and `dα₀` on it, but it need not
-be the identity there. This file corrects `Θ` so that it is
-(`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul`, in the namespace
-`TauCeti.SmoothForm`): there is a partial diffeomorphism `φ` with the same properties whose
-differential at every point `i q` is the identity on the contact hyperplane `ξ_{i q}`. Neither `Q`
-nor `M` need be compact.
+Let $`\alpha_0` and $`\alpha_1` be one-forms on a Hausdorff, second countable, finite-dimensional
+manifold $`M` without boundary, and let $`i : Q \to M` be a smooth embedding with closed image which
+is isotropic for $`\alpha_0`, with $`\alpha_0` contact along it. Suppose that the two forms agree to
+first order along $`i(Q)` up to a positive function $`c`: $`\alpha_1 = c \alpha_0` and
+$`d\alpha_1 = c \, d\alpha_0` on the contact hyperplanes $`\xi = \ker \alpha_0` at the points of
+$`i(Q)`. Relative Gray stability
+({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`) gives a partial
+diffeomorphism $`\Theta` fixing $`i(Q)` which pulls $`\alpha_1` back to a positive multiple of
+$`\alpha_0`, equal to $`c \alpha_0` along $`i(Q)`. Its differential along $`i(Q)` preserves $`\xi`
+and $`d\alpha_0` on it, but it need not be the identity there. This file corrects $`\Theta` so that
+it is
+({forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul)}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul`,
+in the namespace {name}`TauCeti.SmoothForm`): there is a partial diffeomorphism $`\varphi` with the
+same properties whose differential at every point $`i(q)` is the identity on the contact hyperplane
+$`\xi_{i q}`. Neither $`Q` nor $`M` need be compact.
 
-**The correcting flow.** Restricting to an open neighbourhood of `i(Q)`, every interpolation
-`α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, may be assumed contact
-(`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt`). Let
-`φ_{s,t}` be the flow of the Gray vector field `Y_t` of the segment, reparametrized by a smooth
-step function `σ`, so that `Θ = φ_{0,1}`. Along `i(Q)` the slices of the segment are the multiples
-`(1 + σ(t) (c - 1)) α₀`, with `dα_t` the same multiple of `dα₀` on `ξ`, so `Y_t` vanishes there and
-the differentials of `φ_{s,t}` at `i q` preserve `α₀` and `dα₀` on `ξ`
-(`TauCeti.SmoothForm.apply_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq_smul`,
-`mextDeriv_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq_smul`). The linearization
-`Λ_t` of `Y_t` at `i q` therefore takes values in `ξ` and is infinitesimally symplectic on it
-(`TauCeti.SmoothForm.apply_fderiv_mpullbackWithin_grayVectorField_of_forall_apply_eq_smul`,
-`TauCeti.SmoothForm.mextDeriv_fderiv_mpullbackWithin_grayVectorField_add_eq_zero`); it kills the
-tangent space of `Q`, since `φ_{s,t}` fixes `i(Q)` pointwise
-(`TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`); and it is jointly smooth in
-`t` and `q` in tangent coordinates
-(`TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`). Let `π` be
-the projection onto `ξ` along the Reeb vector of `α₀` (`TauCeti.SmoothForm.reebProj`). The family
-`L u = -Λ_{1-u} ∘ π` then satisfies the hypotheses of the contact flow with prescribed
-linearization
-(`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`): the
-projection `π` makes `dα₀(L ·, ·)` symmetric on the whole tangent space, and the isotropy of
-`i` makes `L` kill the tangent space of `Q`. That theorem gives a partial diffeomorphism `Γ` fixing
-`i(Q)`, pulling `α₀` back to a positive multiple of itself, equal to `α₀` along `i(Q)`, with
-differential `A(1)` at `i q` for the solution of `A' = L A`, `A(0) = 1`. That solution is
-`A(u) = dφ_{1,1-u} ∘ π + (1 - π)`, because `dφ_{1,1-u}` preserves `ξ`, so on `ξ` the differential
-of `Γ` is that of `φ_{1,0}`, the inverse of `dΘ`
-(`exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField`). The
-composite `φ = Θ ∘ Γ` has the required properties.
+*The correcting flow.* Restricting to an open neighbourhood of $`i(Q)`, every interpolation
+$`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, may be assumed contact
+({forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt)}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt`).
+Let $`\varphi_{s,t}` be the flow of the Gray vector field $`Y_t` of the segment, reparametrized by a
+smooth step function $`\sigma`, so that $`\Theta = \varphi_{0,1}`. Along $`i(Q)` the slices of the
+segment are the multiples $`(1 + \sigma(t) (c - 1)) \alpha_0`, with $`d\alpha_t` the same multiple
+of $`d\alpha_0` on $`\xi`, so $`Y_t` vanishes there and the differentials of $`\varphi_{s,t}` at
+$`i(q)` preserve $`\alpha_0` and $`d\alpha_0` on $`\xi`
+({name}`TauCeti.SmoothForm.apply_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq_smul`,
+{name (full := TauCeti.SmoothForm.mextDeriv_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq_smul)}`mextDeriv_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq_smul`).
+The linearization $`\Lambda_t` of $`Y_t` at $`i(q)` therefore takes values in $`\xi` and is
+infinitesimally symplectic on it
+({name}`TauCeti.SmoothForm.apply_fderiv_mpullbackWithin_grayVectorField_of_forall_apply_eq_smul`,
+{name}`TauCeti.SmoothForm.mextDeriv_fderiv_mpullbackWithin_grayVectorField_add_eq_zero`); it kills
+the tangent space of $`Q`, since $`\varphi_{s,t}` fixes $`i(Q)` pointwise
+({name}`TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`); and it is jointly smooth
+in $`t` and $`q` in tangent coordinates
+({name}`TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`). Let
+$`\pi` be the projection onto $`\xi` along the Reeb vector of $`\alpha_0`
+({name}`TauCeti.SmoothForm.reebProj`). The family $`L u = -\Lambda_{1-u} \circ \pi` then satisfies
+the hypotheses of the contact flow with prescribed linearization
+({name}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`):
+the projection $`\pi` makes $`d\alpha_0(L \cdot, \cdot)` symmetric on the whole tangent space, and
+the isotropy of $`i` makes $`L` kill the tangent space of $`Q`. That theorem gives a partial
+diffeomorphism $`\Gamma` fixing $`i(Q)`, pulling $`\alpha_0` back to a positive multiple of itself,
+equal to $`\alpha_0` along $`i(Q)`, with differential $`A(1)` at $`i(q)` for the solution of
+$`A' = L A`, $`A(0) = 1`. That solution is $`A(u) = d\varphi_{1,1-u} \circ \pi + (1 - \pi)`, because
+$`d\varphi_{1,1-u}` preserves $`\xi`, so on $`\xi` the differential of $`\Gamma` is that of
+$`\varphi_{1,0}`, the inverse of $`d\Theta`
+({forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField)}`exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField`).
+The composite $`\varphi = \Theta \circ \Gamma` has the required properties.
 
-This is the correcting step of the isotropic neighbourhood theorem of contact geometry: there `α₁`
-is the pullback of the target contact form by a first identification of the full first-order data
-along the submanifold, and `φ` turns that identification into a contactomorphism germ whose
-differential along the submanifold is the given one on the contact hyperplanes, so that it induces
-exactly the prescribed map of conformal symplectic normal bundles.
+This is the correcting step of the isotropic neighbourhood theorem of contact geometry: there
+$`\alpha_1` is the pullback of the target contact form by a first identification of the full
+first-order data along the submanifold, and $`\varphi` turns that identification into a
+contactomorphism germ whose differential along the submanifold is the given one on the contact
+hyperplanes, so that it induces exactly the prescribed map of conformal symplectic normal bundles.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothForm`.
 
-* `exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField`: along
-  a closed isotropic embedding where a smooth family of contact forms is proportional to first
+* {forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField)}`exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField`:
+  along a closed isotropic embedding where a smooth family of contact forms is proportional to first
   order, the inverse of the linearized Gray isotopy is realized on the contact hyperplanes by a
   partial diffeomorphism pulling the initial form back to a positive multiple of itself.
-* `exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt`:
+* {forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt)}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt`:
   relative Gray stability along a closed isotropic embedding, for a segment of contact forms, by a
   partial diffeomorphism whose differential along the submanifold is the identity on the contact
   hyperplanes.
-* `exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul`: the same for two
-  forms agreeing to first order along the submanifold up to a positive function, with only the
-  first assumed contact, and only along the submanifold.
+* {forward (full := TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul)}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul`:
+  the same for two forms agreeing to first order along the submanifold up to a positive function,
+  with only the first assumed contact, and only along the submanifold.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Theorem 2.2.2 (Gray stability) and Section 2.5 (the isotropic neighbourhood theorem).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -126,9 +134,9 @@ variable {α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1}
 include hc h₀
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- The generator `L u q = -Λ_{1-u}(i q) ∘ π` of the correcting flow, where `Λ_τ(x)` is the
-linearization of the Gray vector field at its zero `x` and `π` the projection along the Reeb
-vector, is smooth in tangent coordinates. -/
+/-- The generator $`L u q = -\Lambda_{1-u}(i q) \circ \pi` of the correcting flow, where
+$`\Lambda_{\tau}(x)` is the linearization of the Gray vector field at its zero $`x` and $`\pi` the
+projection along the Reeb vector, is smooth in tangent coordinates. -/
 private theorem contMDiffAt_inTangentCoordinates_neg_comp_reebProj (i : SmoothEmbedding J I ∞ Q M)
     (hz : ∀ u q, α.grayVectorField u (i q) = 0) (p₀ : ℝ × Q) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, E →L[ℝ] E) ∞
@@ -161,8 +169,10 @@ private theorem contMDiffAt_inTangentCoordinates_neg_comp_reebProj (i : SmoothEm
   exact map_neg ((trivializationAt E (TangentSpace I) (i p₀.2)).continuousLinearMapAt ℝ (i p.2)) _
 
 omit [T2Space M] [I.Boundaryless] hc h₀ in
-/-- At a contact point, `dα(-Λ (π v), w)` is symmetric in `v` and `w` when `Λ` is infinitesimally
-symplectic on `ker α`, where `π` is the projection along the Reeb vector. -/
+/-- At a contact point, $`d\alpha(-\Lambda(\pi(v)), w)` is symmetric in {lean}`v` and {lean}`w` when
+{lean}`Λ` is infinitesimally symplectic on $`\ker \alpha`, where $`\pi` is the projection along the
+Reeb vector.
+-/
 private theorem mextDeriv_neg_comp_reebProj_comm {x : M} (hα₀ : IsContactFormAt α₀.val x)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
     (hΛ : ∀ v w : TangentSpace I x, α₀.val x ![v] = 0 → α₀.val x ![w] = 0 →
@@ -193,11 +203,12 @@ private theorem mextDeriv_neg_comp_reebProj_comm {x : M} (hα₀ : IsContactForm
     LinearMap.neg_apply, LinearMap.neg_apply, hπ _ w, hπ _ v, key]
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q] in
-/-- **The inverse of the linearized Gray isotopy solves the correcting equation on `ker α₀`.** At a
-point `x` where the slices of the family are proportional, the solution of `A' = L A`, `A(0) = 1`,
-for the generator `L u = -Λ_{1-u}(x) ∘ π`, agrees on `ker α₀` with the differential of the Gray
-flow from `1` to `0`: it is `A u = dφ_{1,1-u}(x) ∘ π + (1 - π)`, as `dφ_{1,τ}(x)` preserves
-`ker α₀`. -/
+/-- *The inverse of the linearized Gray isotopy solves the correcting equation on $`\ker \alpha_0`.*
+At a point {lean}`x` where the slices of the family are proportional, the solution of $`A' = L A`,
+$`A(0) = 1`, for the generator $`L u = -\Lambda_{1-u}(x) \circ \pi`, agrees on $`\ker \alpha_0` with
+the differential of the Gray flow from $`1` to $`0`: it is
+$`A(u) = d\varphi_{1,1-u}(x) \circ \pi + (1 - \pi)`, as $`d\varphi_{1,\tau}(x)` preserves
+$`\ker \alpha_0`. -/
 private theorem exists_hasDerivAt_neg_comp_reebProj {x : M} {f : ℝ → ℝ}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).val x =
       f u • α₀.val x) :
@@ -257,15 +268,16 @@ private theorem exists_hasDerivAt_neg_comp_reebProj {x : M} {f : ℝ → ℝ}
     subst hG
     exact key v hPv
 
-/-- **The inverse of the linearized Gray isotopy along an isotropic submanifold is realized by a
-contact flow.** Let `α_t` be a smooth family of contact forms on a Hausdorff, second countable,
-finite-dimensional manifold without boundary, with `α_0 = α₀`, and let `i : Q → M` be a smooth
-embedding with closed image, isotropic for `α₀`, along which the slices are proportional to first
-order on the contact hyperplanes: `α_u = f q u • α₀` and `dα_u = f q u • dα₀` on `ker α₀` at
-`i q`. Then there is a partial diffeomorphism `Γ` whose source and target contain `i(Q)`, which
-fixes `i(Q)` pointwise, pulls `α₀` back to a positive multiple of itself on its source and to `α₀`
-itself along `i(Q)`, and whose differential at `i q` agrees on `ker α₀` with that of the flow
-`φ_{1,0}` of the Gray vector field from time `1` to time `0`. No compactness is assumed. -/
+/-- *The inverse of the linearized Gray isotopy along an isotropic submanifold is realized by a
+contact flow.* Let $`\alpha_t` be a smooth family of contact forms on a Hausdorff, second countable,
+finite-dimensional manifold without boundary, with $`\alpha_0 = \alpha_0`, and let $`i : Q \to M` be
+a smooth embedding with closed image, isotropic for {lean}`α₀`, along which the slices are
+proportional to first order on the contact hyperplanes: $`\alpha_u = f q u \cdot \alpha_0` and
+$`d\alpha_u = f(q, u) \cdot d\alpha_0` on $`\ker \alpha_0` at $`i(q)`. Then there is a partial
+diffeomorphism $`\Gamma` whose source and target contain $`i(Q)`, which fixes $`i(Q)` pointwise,
+pulls {lean}`α₀` back to a positive multiple of itself on its source and to {lean}`α₀` itself along
+$`i(Q)`, and whose differential at $`i(q)` agrees on $`\ker \alpha_0` with that of the flow
+$`\varphi_{1,0}` of the Gray vector field from time $`1` to time $`0`. No compactness is assumed. -/
 theorem exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_grayVectorField
     [SecondCountableTopology M] (i : SmoothEmbedding J I ∞ Q M) (hi : _root_.IsClosed (range i))
     (hiso : ∀ q t, α₀.val (i q) ![mfderiv J I i q t] = 0) {f : Q → ℝ → ℝ}
@@ -324,10 +336,11 @@ theorem exists_partialDiffeomorph_mfderiv_apply_eq_mfderiv_timeDependentFlowOf_g
   exact hA₁ v (RoughForm.mem_ker.1 hv)
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ Q] in
-/-- Composing Gray's partial isotopy `Θ = φ_{0,1}` with a partial diffeomorphism `Γ` which realizes
-`dφ_{1,0}` on `ker α₀` along `i(Q)` gives a partial diffeomorphism pulling `α_1` back to a positive
-multiple of `α₀`, equal to `(f q 1 / f q 0) • α₀` at `i q`, with identity differential on
-`ker α₀` along `i(Q)`. -/
+/-- Composing Gray's partial isotopy $`\Theta = \varphi_{0,1}` with a partial diffeomorphism
+{lean}`Γ` which realizes $`d\varphi_{1,0}` on $`\ker \alpha_0` along $`i(Q)` gives a partial
+diffeomorphism pulling $`\alpha_1` back to a positive multiple of {lean}`α₀`, equal to
+$`(f q 1 / f q 0) \cdot \alpha_0` at $`i(q)`, with identity differential on $`\ker \alpha_0` along
+$`i(Q)`. -/
 private theorem exists_trans_grayPartialDiffeomorph (i : SmoothEmbedding J I ∞ Q M)
     {f : Q → ℝ → ℝ}
     (hx : ∀ q u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).val (i q) =
@@ -397,15 +410,17 @@ private theorem exists_trans_grayPartialDiffeomorph (i : SmoothEmbedding J I ∞
 
 end Correction
 
-/-- **Relative Gray stability along an isotropic submanifold, with identity differential on the
-contact hyperplanes.** Let `M` be a Hausdorff, second countable, finite-dimensional manifold
-without boundary, and let every interpolation `α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, of two one-forms
-be a contact form. Let `i : Q → M` be a smooth embedding with closed image, isotropic for `α₀`,
-along which `α₁ = c q • α₀` and `dα₁ = c q • dα₀` on the contact hyperplanes `ker α₀`. Then there
-is a smooth partial diffeomorphism `φ` of `M`, whose source and target contain `i(Q)`, which fixes
-every point of `i(Q)`, pulls `α₁` back to a positive multiple of `α₀` on its source and to exactly
-`c q • α₀` at `i q`, and whose differential at `i q` is the identity on the contact hyperplane
-`ker α₀`. Neither `Q` nor `M` need be compact. -/
+/-- *Relative Gray stability along an isotropic submanifold, with identity differential on the
+contact hyperplanes.* Let {lean}`M` be a Hausdorff, second countable, finite-dimensional manifold
+without boundary, and let every interpolation $`\alpha_0 + s (\alpha_1 - \alpha_0)`,
+$`s \in [0, 1]`, of two one-forms be a contact form. Let $`i : Q \to M` be a smooth embedding with
+closed image, isotropic for {lean}`α₀`, along which $`\alpha_1 = c q \cdot \alpha_0` and
+$`d\alpha_1 = c(q) \cdot d\alpha_0` on the contact hyperplanes $`\ker \alpha_0`. Then there is a
+smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target contain $`i(Q)`,
+which fixes every point of $`i(Q)`, pulls {lean}`α₁` back to a positive multiple of {lean}`α₀` on
+its source and to exactly $`c q \cdot \alpha_0` at $`i(q)`, and whose differential at $`i(q)` is the
+identity on the contact hyperplane $`\ker \alpha_0`. Neither {lean}`Q` nor {lean}`M` need be
+compact. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt
     [SecondCountableTopology M] (i : SmoothEmbedding J I ∞ Q M) (hi : _root_.IsClosed (range i))
     (hiso : ∀ q t, α₀.val (i q) ![mfderiv J I i q t] = 0)
@@ -456,11 +471,11 @@ theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_i
   congr 1
   simp
 
-/-- The case of `exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul` in which
-every interpolation of the two forms is contact on an open neighbourhood `W` of `i(Q)`: restrict
-both forms and `i` to `W`, apply
-`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt` there, and
-read the result in `M`. -/
+/-- The case of {forward}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul`
+in which every interpolation of the two forms is contact on an open neighbourhood {lean}`W` of
+$`i(Q)`: restrict both forms and {lean}`i` to {lean}`W`, apply
+{name}`exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_forall_isContactFormAt`
+there, and read the result in {lean}`M`. -/
 private theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_opens
     [SecondCountableTopology M] (i : SmoothEmbedding J I ∞ Q M) (hi : _root_.IsClosed (range i))
     (hiso : ∀ q t, α₀.val (i q) ![mfderiv J I i q t] = 0) {W : Opens M} (hiW : range i ⊆ W)
@@ -522,15 +537,16 @@ private theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_
     exact (hΦd v).trans (hφd q v (RoughForm.mem_ker.2 ((congrArg (fun T ↦ T ![v])
       (coe_mpullback_subtype_val_apply α₀ (iW q))).trans (RoughForm.mem_ker.1 hv))))
 
-/-- **Relative Gray stability along an isotropic submanifold for contact forms agreeing to first
-order, with identity differential on the contact hyperplanes.** Let `M` be a Hausdorff, second
-countable, finite-dimensional manifold without boundary, and let `i : Q → M` be a smooth embedding
-with closed image, isotropic for a one-form `α₀` which is contact along it. Let `α₁ = c q • α₀` at
-`i q`, with `dα₁ = c q • dα₀` on the contact hyperplanes `ker α₀`, for a positive function `c`.
-Then there is a smooth partial diffeomorphism `φ` of `M`, whose source and target contain `i(Q)`,
-which fixes every point of `i(Q)`, pulls `α₁` back to a positive multiple of `α₀` on its source and
-to exactly `c q • α₀` at `i q`, and whose differential at `i q` is the identity on `ker α₀`.
-Neither `Q` nor `M` need be compact. -/
+/-- *Relative Gray stability along an isotropic submanifold for contact forms agreeing to first
+order, with identity differential on the contact hyperplanes.* Let {lean}`M` be a Hausdorff, second
+countable, finite-dimensional manifold without boundary, and let $`i : Q \to M` be a smooth
+embedding with closed image, isotropic for a one-form {lean}`α₀` which is contact along it. Let
+$`\alpha_1 = c q \cdot \alpha_0` at $`i(q)`, with $`d\alpha_1 = c(q) \cdot d\alpha_0` on the contact
+hyperplanes $`\ker \alpha_0`, for a positive function {lean}`c`. Then there is a smooth partial
+diffeomorphism $`\varphi` of {lean}`M`, whose source and target contain $`i(Q)`, which fixes every
+point of $`i(Q)`, pulls {lean}`α₁` back to a positive multiple of {lean}`α₀` on its source and to
+exactly $`c q \cdot \alpha_0` at $`i(q)`, and whose differential at $`i(q)` is the identity on
+$`\ker \alpha_0`. Neither {lean}`Q` nor {lean}`M` need be compact. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_apply_eq_of_eq_smul
     [SecondCountableTopology M] (i : SmoothEmbedding J I ∞ Q M) (hi : _root_.IsClosed (range i))
     (hiso : ∀ q t, α₀.val (i q) ![mfderiv J I i q t] = 0)

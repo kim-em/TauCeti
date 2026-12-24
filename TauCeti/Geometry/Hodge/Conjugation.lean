@@ -16,6 +16,9 @@ public import TauCeti.RingTheory.TensorProduct.IsBaseChange
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Basic.Complex.ConjZPow
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and maps on complexifications
@@ -23,88 +26,99 @@ import TauCeti.LinearAlgebra.Basis.Semilinear
 This file packages a conjugation on a complex vector space as a conjugate-linear involution and
 bundles the canonical conjugation on the tensor complexification of a real vector space. It also
 constructs the canonical conjugation on any abstract complexification of an integral module using
-Mathlib's `IsBaseChange` interface: it transports coordinatewise conjugation on `ℂ ⊗[ℤ] V` to an
-arbitrary complex base-change model and is uniquely characterized by fixing the image of `V`. The
-same interface canonically complexifies integral linear maps between abstract complexification
-models.
+Mathlib's {name}`IsBaseChange` interface: it transports coordinatewise conjugation on
+$`\mathbb{C} \otimes_{\mathbb{Z}} V` to an arbitrary complex base-change model and is uniquely
+characterized by fixing the image of $`V`. The same interface canonically complexifies integral
+linear maps between abstract complexification models.
 
 ## Main declarations
 
-* `TauCeti.Hodge.Conjugation`: a conjugate-linear involution of a complex vector space.
-* `TauCeti.Hodge.complexificationConjugation`: the canonical conjugation on the complexification
-  of a real vector space, bundled as a Hodge conjugation.
-* `LinearMap.map_eigenspace_baseChange`: canonical conjugation carries each eigenspace of a
+* {forward}`TauCeti.Hodge.Conjugation`: a conjugate-linear involution of a complex vector space.
+* {forward}`TauCeti.Hodge.complexificationConjugation`: the canonical conjugation on the
+  complexification of a real vector space, bundled as a Hodge conjugation.
+* {forward}`LinearMap.map_eigenspace_baseChange`: canonical conjugation carries each eigenspace of a
   complexified real-linear endomorphism to the eigenspace of the conjugate eigenvalue.
-* `Module.Basis.complexificationConjugation_toEquiv_baseChange`: canonical conjugation fixes the
-  complexification of a real basis.
-* `TauCeti.Hodge.Conjugation.tensorPiEquiv_complexificationConjugation`: in a basis fixed by a
-  conjugation, the coordinate identification `ℂ ⊗[ℝ] (ι → ℝ) ≃ W` intertwines the canonical
+* {forward}`Module.Basis.complexificationConjugation_toEquiv_baseChange`: canonical conjugation
+  fixes the complexification of a real basis.
+* {forward}`TauCeti.Hodge.Conjugation.tensorPiEquiv_complexificationConjugation`: in a basis fixed
+  by a conjugation, the coordinate identification
+  $`\mathbb{C} \otimes_{\mathbb{R}} (\iota \to \mathbb{R}) \simeq W` intertwines the canonical
   conjugation of the complexification with it.
-* `TauCeti.Hodge.Conjugation.tensorProduct`: the tensor product of two conjugations.
-* `TauCeti.Hodge.Conjugation.tensorProduct_toEquiv_tmul`: its action on pure tensors.
-* `TauCeti.Hodge.Conjugation.internalHom`: conjugation on the space of complex-linear maps,
+* {forward}`TauCeti.Hodge.Conjugation.tensorProduct`: the tensor product of two conjugations.
+* {forward}`TauCeti.Hodge.Conjugation.tensorProduct_toEquiv_tmul`: its action on pure tensors.
+* {forward}`TauCeti.Hodge.Conjugation.internalHom`: conjugation on the space of complex-linear maps,
   acting by conjugating the input and output.
-* `TauCeti.Hodge.Conjugation.pi`: the product of a family of conjugations, acting coordinatewise.
-* `TauCeti.Hodge.Conjugation.conjFiltration`: the conjugate of a complex filtration.
-* `TauCeti.Hodge.concreteLatticeConj`: conjugation on the tensor model `ℂ ⊗[ℤ] V`.
-* `TauCeti.Hodge.latticeConj`: conjugation on an abstract complex base-change model.
-* `TauCeti.Hodge.latticeConj_unique`: uniqueness among conjugate-linear maps fixing the integral
-  module.
-* `TauCeti.Hodge.Conjugation.restrict`: the conjugation induced on a stable complex subspace.
-* `TauCeti.Hodge.Conjugation.quotient`: the conjugation induced on the quotient by a stable
+* {forward}`TauCeti.Hodge.Conjugation.pi`: the product of a family of conjugations, acting
+  coordinatewise.
+* {forward}`TauCeti.Hodge.Conjugation.conjFiltration`: the conjugate of a complex filtration.
+* {forward}`TauCeti.Hodge.concreteLatticeConj`: conjugation on the tensor model
+  $`\mathbb{C} \otimes_{\mathbb{Z}} V`.
+* {forward}`TauCeti.Hodge.latticeConj`: conjugation on an abstract complex base-change model.
+* {forward}`TauCeti.Hodge.latticeConj_unique`: uniqueness among conjugate-linear maps fixing the
+  integral module.
+* {forward}`TauCeti.Hodge.Conjugation.restrict`: the conjugation induced on a stable complex
+  subspace.
+* {forward}`TauCeti.Hodge.Conjugation.quotient`: the conjugation induced on the quotient by a stable
   complex subspace.
-* `TauCeti.Hodge.Conjugation.map_comap_eq_comap_map`: a linear map intertwining two conjugations
-  exchanges conjugation with taking preimages of subspaces.
-* `TauCeti.Hodge.Conjugation.map_prod`: a conjugation acting componentwise on a product carries a
-  product subspace to the product of the conjugate subspaces.
-* `TauCeti.Hodge.Conjugation.twist`: the twisted real structure `W_ℝ(p)`, the subspace on which a
-  conjugation acts by the sign `(-1) ^ p`, equal to `c ^ p • W_ℝ` for every nonzero purely
-  imaginary `c` (`TauCeti.Hodge.Conjugation.mem_twist_iff_exists`).
-* `TauCeti.Hodge.Conjugation.twistProj`: the projection `x ↦ (x + (-1) ^ p ω x) / 2` onto the real
-  twist `W_ℝ(p)` along `W_ℝ(p + 1)`: the real part relative to the signed conjugation
-  `(-1) ^ p ω`, whose real points are `W_ℝ(p)` (`TauCeti.Hodge.Conjugation.twist_eq_realPoints`),
-  and for `p = 0` the real part (`TauCeti.Hodge.Conjugation.twistProj_zero`); additive maps
-  intertwining or anti-intertwining two conjugations carry it to `twistProj p` or
-  `twistProj (p + 1)`
-  (`TauCeti.Hodge.Conjugation.map_twistProj`,
-  `TauCeti.Hodge.Conjugation.map_twistProj_of_conj_eq_neg`). Multiplication by a purely
-  imaginary scalar carries `W_ℝ(p)` into `W_ℝ(p + 1)`
-  (`TauCeti.Hodge.Conjugation.smul_mem_twist_add_one`), and every vector is
-  `π_p x + i π_p (-i x)` (`TauCeti.Hodge.Conjugation.twistProj_add_I_smul_twistProj_neg_I_smul`), so
-  `W` is the complexification of each real twist.
-* `TauCeti.Hodge.Conjugation.dual`: the twisted transpose of a conjugation, again a conjugation,
-  on the complex dual space, with its pointwise description
-  `TauCeti.Hodge.Conjugation.dual_toEquiv_apply`.
-* `TauCeti.Hodge.Conjugation.map_dualAnnihilator`: a conjugation carries dual annihilators to
-  dual annihilators of conjugated subspaces.
-* `TauCeti.Hodge.latticeConjugation`: the abstract map bundled as a `Conjugation`.
-* `TauCeti.Hodge.integralMapToComplex`: complexification of an integral linear map between abstract
-  complexification models.
-* `TauCeti.Hodge.tensorLatticeMap` and `TauCeti.Hodge.isBaseChange_tensorLatticeMap`: the tensor
-  product of two complexifications is a complexification of the tensor product of the lattices.
-* `TauCeti.Hodge.tensorLatticeMap_injective`: a flat tensor product lattice embeds in the tensor
-  product of its complexifications.
-* `TauCeti.Hodge.latticeConjugation_tensorProduct`: its lattice conjugation is the tensor product
-  of the two lattice conjugations.
-* `TauCeti.Hodge.dualLatticeMap` and `TauCeti.Hodge.isBaseChange_dualLatticeMap`: the complex
-  dual of a complexification of a finite free lattice is a complexification of the dual lattice.
-* `TauCeti.Hodge.latticeConjugation_dual`: its lattice conjugation is the twisted transpose of the
-  lattice conjugation, and `TauCeti.Hodge.integralMapToComplex_dualMap` says that complexifying
-  the transpose of an integral map gives the transpose of its complexification.
-* `TauCeti.Hodge.homLatticeMap` and `TauCeti.Hodge.isBaseChange_homLatticeMap`: the space of
-  complex-linear maps between two complexifications, the source lattice being finite free, is a
-  complexification of the space of integral linear maps between the lattices.
-* `TauCeti.Hodge.integralMapToComplex_dualTensorHom` and
-  `TauCeti.Hodge.integralMapToComplex_dualTensorHomEquiv_symm`: contraction and its inverse
+* {forward}`TauCeti.Hodge.Conjugation.map_comap_eq_comap_map`: a linear map intertwining two
+  conjugations exchanges conjugation with taking preimages of subspaces.
+* {forward}`TauCeti.Hodge.Conjugation.map_prod`: a conjugation acting componentwise on a product
+  carries a product subspace to the product of the conjugate subspaces.
+* {forward}`TauCeti.Hodge.Conjugation.twist`: the twisted real structure $`W_{\mathbb{R}}(p)`, the
+  subspace on which a conjugation acts by the sign $`(-1)^p`, equal to $`c^p \cdot W_{\mathbb{R}}`
+  for every nonzero purely imaginary $`c`
+  ({forward}`TauCeti.Hodge.Conjugation.mem_twist_iff_exists`).
+* {forward}`TauCeti.Hodge.Conjugation.twistProj`: the projection
+  $`x \mapsto (x + (-1)^p \omega x) / 2` onto the real twist $`W_{\mathbb{R}}(p)` along
+  $`W_{\mathbb{R}}(p + 1)`: the real part relative to the signed conjugation $`(-1)^p \omega`, whose
+  real points are $`W_{\mathbb{R}}(p)` ({forward}`TauCeti.Hodge.Conjugation.twist_eq_realPoints`),
+  and for $`p = 0` the real part ({forward}`TauCeti.Hodge.Conjugation.twistProj_zero`); additive
+  maps intertwining or anti-intertwining two conjugations carry it to
+  {forward}`TauCeti.Hodge.Conjugation.twistProj` at $`p` or
+  {forward}`TauCeti.Hodge.Conjugation.twistProj` at $`p + 1`
+  ({forward}`TauCeti.Hodge.Conjugation.map_twistProj`,
+  {forward}`TauCeti.Hodge.Conjugation.map_twistProj_of_conj_eq_neg`). Multiplication by a purely
+  imaginary scalar carries $`W_{\mathbb{R}}(p)` into $`W_{\mathbb{R}}(p + 1)`
+  ({forward}`TauCeti.Hodge.Conjugation.smul_mem_twist_add_one`), and every vector is
+  $`\pi_p(x) + i \pi_p(-i x)`
+  ({forward}`TauCeti.Hodge.Conjugation.twistProj_add_I_smul_twistProj_neg_I_smul`), so $`W` is the
+  complexification of each real twist.
+* {forward}`TauCeti.Hodge.Conjugation.dual`: the twisted transpose of a conjugation, again a
+  conjugation, on the complex dual space, with its pointwise description
+  {forward}`TauCeti.Hodge.Conjugation.dual_toEquiv_apply`.
+* {forward}`TauCeti.Hodge.Conjugation.map_dualAnnihilator`: a conjugation carries dual annihilators
+  to dual annihilators of conjugated subspaces.
+* {forward}`TauCeti.Hodge.latticeConjugation`: the abstract map bundled as a
+  {forward (full := TauCeti.Hodge.Conjugation)}`Conjugation`.
+* {forward}`TauCeti.Hodge.integralMapToComplex`: complexification of an integral linear map between
+  abstract complexification models.
+* {forward}`TauCeti.Hodge.tensorLatticeMap` and
+  {forward}`TauCeti.Hodge.isBaseChange_tensorLatticeMap`: the tensor product of two
+  complexifications is a complexification of the tensor product of the lattices.
+* {forward}`TauCeti.Hodge.tensorLatticeMap_injective`: a flat tensor product lattice embeds in the
+  tensor product of its complexifications.
+* {forward}`TauCeti.Hodge.latticeConjugation_tensorProduct`: its lattice conjugation is the tensor
+  product of the two lattice conjugations.
+* {forward}`TauCeti.Hodge.dualLatticeMap` and {forward}`TauCeti.Hodge.isBaseChange_dualLatticeMap`:
+  the complex dual of a complexification of a finite free lattice is a complexification of the dual
+  lattice.
+* {forward}`TauCeti.Hodge.latticeConjugation_dual`: its lattice conjugation is the twisted transpose
+  of the lattice conjugation, and {forward}`TauCeti.Hodge.integralMapToComplex_dualMap` says that
+  complexifying the transpose of an integral map gives the transpose of its complexification.
+* {forward}`TauCeti.Hodge.homLatticeMap` and {forward}`TauCeti.Hodge.isBaseChange_homLatticeMap`:
+  the space of complex-linear maps between two complexifications, the source lattice being finite
+  free, is a complexification of the space of integral linear maps between the lattices.
+* {forward}`TauCeti.Hodge.integralMapToComplex_dualTensorHom` and
+  {forward}`TauCeti.Hodge.integralMapToComplex_dualTensorHomEquiv_symm`: contraction and its inverse
   commute with complexification.
-* `TauCeti.Hodge.latticeConjugation_internalHom`: its lattice conjugation is the internal-hom
-  conjugation, and `TauCeti.Hodge.integralMapToComplex_lcomp_comp_llcomp` says that complexifying
-  pre- and post-composition by integral maps gives pre- and post-composition by their
-  complexifications.
+* {forward}`TauCeti.Hodge.latticeConjugation_internalHom`: its lattice conjugation is the
+  internal-hom conjugation, and {forward}`TauCeti.Hodge.integralMapToComplex_lcomp_comp_llcomp` says
+  that complexifying pre- and post-composition by integral maps gives pre- and post-composition by
+  their complexifications.
 
 The base-change design follows the discussion by Johan Commelin, Andrew Yang, Kevin Buzzard, and
-Joël Riou in the `#mathlib4` Zulip thread *Complexifications with a view towards Hodge theory*. The
-opposed-filtration formulation that consumes this conjugation is Deligne's, *Théorie de Hodge II*,
+Joël Riou in the #mathlib4 Zulip thread _Complexifications with a view towards Hodge theory_. The
+opposed-filtration formulation that consumes this conjugation is Deligne's, _Théorie de Hodge II_,
 §1.2.1.
 -/
 
@@ -156,8 +170,8 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℝ V]
 
-/-- Canonical conjugation carries the `z`-eigenspace of a complexified real-linear endomorphism
-to its conjugate-eigenvalue eigenspace. -/
+/-- Canonical conjugation carries the {lean}`z`-eigenspace of a complexified real-linear
+endomorphism to its conjugate-eigenvalue eigenspace. -/
 @[simp]
 theorem map_eigenspace_baseChange (f : V →ₗ[ℝ] V) (z : ℂ) :
     (Module.End.eigenspace (f.baseChange ℂ) z).map
@@ -195,7 +209,8 @@ universe u
 
 variable {V : Type u} [AddCommGroup V] [Module ℝ V] {ι : Type*}
 
-/-- The complexification of a real basis is fixed by the conjugation of `ℂ ⊗[ℝ] V`. -/
+/-- The complexification of a real basis is fixed by the conjugation of
+$`\mathbb{C} \otimes_{\mathbb{R}} V`. -/
 theorem complexificationConjugation_toEquiv_baseChange (e : Module.Basis ι ℝ V) (i : ι) :
     (Hodge.complexificationConjugation V).toEquiv (e.baseChange ℂ i) = e.baseChange ℂ i := by
   rw [Module.Basis.baseChange_apply, Hodge.complexificationConjugation_toEquiv_tmul, map_one]
@@ -229,8 +244,9 @@ theorem repr_toEquiv_of_fixed (ω : Conjugation W) {ι : Type*} (e : Module.Basi
     e.repr (ω.toEquiv x) i = starRingEnd ℂ (e.repr x i) :=
   e.repr_map_of_forall_map_eq ω.toEquiv.toLinearMap he x i
 
-/-- In a basis `e` of `W` fixed by a conjugation `ω`, the identification
-`ℂ ⊗[ℝ] (ι → ℝ) ≃ W` intertwines the canonical conjugation of the complexification with `ω`. -/
+/-- In a basis {lean}`e` of {lean}`W` fixed by a conjugation {lean}`ω`, the identification
+$`\mathbb{C} \otimes_{\mathbb{R}} (\iota \to \mathbb{R}) \simeq W` intertwines the canonical
+conjugation of the complexification with {lean}`ω`. -/
 theorem tensorPiEquiv_complexificationConjugation (ω : Conjugation W) {ι : Type*} [Fintype ι]
     [DecidableEq ι] (e : Module.Basis ι ℂ W) (he : ∀ i, ω.toEquiv (e i) = e i)
     (x : ℂ ⊗[ℝ] (ι → ℝ)) :
@@ -268,7 +284,7 @@ variable {W₁ : Type u} {W₂ : Type v} [AddCommGroup W₁] [Module ℂ W₁]
   [AddCommGroup W₂] [Module ℂ W₂]
 
 /-- The conjugation on the internal hom of two complex vector spaces with conjugation. It sends
-`f : W₁ →ₗ[ℂ] W₂` to `x ↦ ω₂ (f (ω₁ x))`. -/
+$`f` in {lean}`W₁ →ₗ[ℂ] W₂` to $`x \mapsto \omega_2(f(\omega_1(x)))`. -/
 def internalHom (ω₁ : Conjugation W₁) (ω₂ : Conjugation W₂) :
     Conjugation (W₁ →ₗ[ℂ] W₂) where
   toEquiv := ω₁.toEquiv.arrowCongr ω₂.toEquiv
@@ -421,11 +437,12 @@ theorem quotient_toEquiv_mk (ω : Conjugation W) {U : Submodule ℂ W}
       Submodule.Quotient.mk (ω.toEquiv x) :=
   (rfl)
 
-/-- The real twist `ω.twist p` of a conjugation `ω`: the real subspace of vectors on which `ω`
-acts as the sign `(-1) ^ p`. For `p = 0` it is the space of real points of `ω`
-(`TauCeti.Hodge.Conjugation.twist_zero`); for every nonzero purely imaginary `c`, such as `2πi`,
-it is `c ^ p` times the real points (`TauCeti.Hodge.Conjugation.mem_twist_iff_exists`). It is
-the twisted real structure `W_ℝ(p) = (2πi)ᵖ W_ℝ`. -/
+/-- The real twist {lean}`ω.twist p` of a conjugation {lean}`ω`: the real subspace of vectors on
+which {lean}`ω` acts as the sign $`(-1)^p`. For $`p = 0` it is the space of real points of {lean}`ω`
+({forward}`TauCeti.Hodge.Conjugation.twist_zero`); for every nonzero purely imaginary $`c`, such as
+$`2\pi i`, it is $`c^p` times the real points
+({forward}`TauCeti.Hodge.Conjugation.mem_twist_iff_exists`). It is the twisted real structure
+$`W_{\mathbb{R}}(p) = (2\pi i)^p W_{\mathbb{R}}`. -/
 def twist (ω : Conjugation W) (p : ℤ) : Submodule ℝ W where
   carrier := {x | ω.toEquiv x = p.negOnePow • x}
   add_mem' {x y} (hx : ω.toEquiv x = _) (hy : ω.toEquiv y = _) := by
@@ -437,7 +454,7 @@ def twist (ω : Conjugation W) (p : ℤ) : Submodule ℝ W where
     rw [Set.mem_ofPred_eq, ← Complex.coe_smul, map_smulₛₗ, Complex.conj_ofReal, hx,
       smul_comm]
 
-/-- Membership in a real twist: conjugation acts by the sign `(-1) ^ p`. -/
+/-- Membership in a real twist: conjugation acts by the sign $`(-1)^p`. -/
 @[simp]
 theorem mem_twist (ω : Conjugation W) {p : ℤ} {x : W} :
     x ∈ ω.twist p ↔ ω.toEquiv x = p.negOnePow • x :=
@@ -479,8 +496,8 @@ theorem toEquiv_real_smul (ω : Conjugation W) (r : ℝ) (x : W) :
     ω.toEquiv (r • x) = r • ω.toEquiv x := by
   rw [← Complex.coe_smul, map_smulₛₗ, Complex.conj_ofReal, Complex.coe_smul]
 
-/-- The real twist `ω.twist p` is the space of real points of the signed conjugation
-`(-1) ^ p ω`. -/
+/-- The real twist {lean}`ω.twist p` is the space of real points of the signed conjugation
+$`(-1)^p \omega`. -/
 theorem twist_eq_realPoints (ω : Conjugation W) (p : ℤ) :
     ω.twist p = realPoints (p.negOnePow • ω.toEquiv.toLinearMap) := by
   ext x
@@ -489,14 +506,15 @@ theorem twist_eq_realPoints (ω : Conjugation W) (p : ℤ) :
   · rw [h, smul_smul, Int.units_mul_self, one_smul]
   · rw [← h, smul_smul, Int.units_mul_self, one_smul, h]
 
-/-- The signed conjugation `(-1) ^ p ω` is involutive. -/
+/-- The signed conjugation $`(-1)^p \omega` is involutive. -/
 private theorem involutive_negOnePow_smul (ω : Conjugation W) (p : ℤ) :
     Function.Involutive (p.negOnePow • ω.toEquiv.toLinearMap) := fun x ↦ by
   rcases Int.units_eq_one_or p.negOnePow with h | h <;> simp [h]
 
-/-- The projection `x ↦ (x + (-1) ^ p ω x) / 2` of `W` onto the real twist `ω.twist p`, along
-`ω.twist (p + 1)`: the real part `TauCeti.conjRealPart` relative to the signed conjugation
-`(-1) ^ p ω`. For `p = 0` it is the real part `x ↦ (x + ω x) / 2`. -/
+/-- The projection $`x \mapsto (x + (-1)^p \omega x) / 2` of {lean}`W` onto the real twist
+{lean}`ω.twist p`, along {lean}`ω.twist (p + 1)`: the real part {name}`TauCeti.conjRealPart`
+relative to the signed conjugation $`(-1)^p \omega`. For $`p = 0` it is the real part
+$`x \mapsto (x + \omega x) / 2`. -/
 noncomputable def twistProj (ω : Conjugation W) (p : ℤ) : W →ₗ[ℝ] W where
   toFun := conjRealPart (p.negOnePow • ω.toEquiv.toLinearMap)
   map_add' x y := by
@@ -508,7 +526,7 @@ noncomputable def twistProj (ω : Conjugation W) (p : ℤ) : W →ₗ[ℝ] W whe
       toEquiv_real_smul, smul_comm p.negOnePow r, smul_comm (2⁻¹ : ℝ) r, smul_add]
 
 /-- The projection to a real twist is the real part relative to the signed conjugation
-`(-1) ^ p ω`. -/
+$`(-1)^p \omega`. -/
 theorem twistProj_eq_conjRealPart (ω : Conjugation W) (p : ℤ) (x : W) :
     ω.twistProj p x = conjRealPart (p.negOnePow • ω.toEquiv.toLinearMap) x :=
   (rfl)
@@ -517,18 +535,18 @@ theorem twistProj_apply (ω : Conjugation W) (p : ℤ) (x : W) :
     ω.twistProj p x = (2⁻¹ : ℝ) • (x + p.negOnePow • ω.toEquiv x) :=
   conjRealPart_def x
 
-/-- The projection to the untwisted real twist is the real part `TauCeti.conjRealPart`. -/
+/-- The projection to the untwisted real twist is the real part {name}`TauCeti.conjRealPart`. -/
 theorem twistProj_zero (ω : Conjugation W) (x : W) :
     ω.twistProj 0 x = conjRealPart ω.toEquiv.toLinearMap x := by
   rw [twistProj_eq_conjRealPart, Int.negOnePow_zero, one_smul]
 
-/-- Twice the projection to a real twist is `x + (-1) ^ p ω x`. -/
+/-- Twice the projection to a real twist is $`x + (-1)^p \omega x`. -/
 theorem two_nsmul_twistProj (ω : Conjugation W) (p : ℤ) (x : W) :
     2 • ω.twistProj p x = x + p.negOnePow • ω.toEquiv x := by
   rw [twistProj_apply, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
   norm_num
 
-/-- Conjugation acts on the projection to a real twist by the sign `(-1) ^ p`. -/
+/-- Conjugation acts on the projection to a real twist by the sign $`(-1)^p`. -/
 theorem conj_twistProj (ω : Conjugation W) (p : ℤ) (x : W) :
     ω.toEquiv (ω.twistProj p x) = p.negOnePow • ω.twistProj p x := by
   rcases Int.units_eq_one_or p.negOnePow with h | h <;>
@@ -544,7 +562,7 @@ theorem twistProj_of_mem (ω : Conjugation W) {p : ℤ} {x : W} (hx : x ∈ ω.t
     ω.twistProj p x = x := by
   rw [twistProj_eq_conjRealPart, conjRealPart_of_mem (ω.twist_eq_realPoints p ▸ hx)]
 
-/-- The projections to the real twists `ω.twist p` and `ω.twist (p - 1)` add up to the
+/-- The projections to the real twists {lean}`ω.twist p` and {lean}`ω.twist (p - 1)` add up to the
 identity. -/
 theorem twistProj_add_twistProj_sub_one (ω : Conjugation W) (p : ℤ) (x : W) :
     ω.twistProj p x + ω.twistProj (p - 1) x = x := by
@@ -552,7 +570,8 @@ theorem twistProj_add_twistProj_sub_one (ω : Conjugation W) (p : ℤ) (x : W) :
     simp only [twistProj_apply, Int.negOnePow_sub, Int.negOnePow_one, h, Units.smul_def,
       Units.val_mul, Units.val_neg, Units.val_one] <;> module
 
-/-- The projection to the real twist `ω.twist p` kills the real twist `ω.twist (p + 1)`. -/
+/-- The projection to the real twist {lean}`ω.twist p` kills the real twist {lean}`ω.twist (p + 1)`.
+-/
 theorem twistProj_eq_zero_of_mem (ω : Conjugation W) {p : ℤ} {x : W}
     (hx : x ∈ ω.twist (p + 1)) : ω.twistProj p x = 0 := by
   have h := ω.twistProj_add_twistProj_sub_one (p + 1) x
@@ -568,7 +587,7 @@ theorem map_twistProj {W' : Type v} [AddCommGroup W'] [Module ℂ W'] {F : Type*
     map_add, Units.smul_def, map_zsmul, hf]
 
 /-- An additive map anti-intertwining two conjugations carries the projection to the real twist
-`ω.twist p` to the projection to `ω'.twist (p + 1)`. -/
+{lean}`ω.twist p` to the projection to {lean}`ω'.twist (p + 1)`. -/
 theorem map_twistProj_of_conj_eq_neg {W' : Type v} [AddCommGroup W'] [Module ℂ W'] {F : Type*}
     [FunLike F W W'] [AddMonoidHomClass F W W'] (ω : Conjugation W) (ω' : Conjugation W') {f : F}
     (hf : ∀ x, ω'.toEquiv (f x) = -f (ω.toEquiv x)) (p : ℤ) (x : W) :
@@ -582,15 +601,15 @@ theorem toEquiv_smul_of_conj_eq_neg (ω : Conjugation W) {c : ℂ} (hc : starRin
     (x : W) : ω.toEquiv (c • x) = -(c • ω.toEquiv x) := by
   rw [map_smulₛₗ, hc, neg_smul]
 
-/-- Multiplication by a purely imaginary scalar carries the real twist `ω.twist p` into
-`ω.twist (p + 1)`. -/
+/-- Multiplication by a purely imaginary scalar carries the real twist {lean}`ω.twist p` into
+{lean}`ω.twist (p + 1)`. -/
 theorem smul_mem_twist_add_one (ω : Conjugation W) {c : ℂ} (hc : starRingEnd ℂ c = -c) {p : ℤ}
     {x : W} (hx : x ∈ ω.twist p) : c • x ∈ ω.twist (p + 1) :=
   ω.map_mem_twist_add_one ω (f := DistribSMul.toAddMonoidHom W c)
     (ω.toEquiv_smul_of_conj_eq_neg hc) hx
 
-/-- Every vector is `π_p x + i π_p (-i x)`, where `π_p` is the projection to the real twist
-`ω.twist p`: the space is the complexification of each of its real twists. -/
+/-- Every vector is $`\pi_p(x) + i \pi_p(-i x)`, where $`\pi_p` is the projection to the real twist
+{lean}`ω.twist p`: the space is the complexification of each of its real twists. -/
 theorem twistProj_add_I_smul_twistProj_neg_I_smul (ω : Conjugation W) (p : ℤ) (x : W) :
     ω.twistProj p x + Complex.I • ω.twistProj p (-Complex.I • x) = x := by
   have h := ω.map_twistProj_of_conj_eq_neg ω (f := DistribSMul.toAddMonoidHom W Complex.I)
@@ -600,9 +619,9 @@ theorem twistProj_add_I_smul_twistProj_neg_I_smul (ω : Conjugation W) (p : ℤ)
   rw [h, add_comm]
   simpa using ω.twistProj_add_twistProj_sub_one (p + 1) x
 
-/-- For a nonzero purely imaginary `c`, the real twist `ω.twist p` consists of the vectors
-`c ^ p • y` with `y` a real point of `ω`. With `c = 2πi` this is the description
-`W_ℝ(p) = (2πi)ᵖ W_ℝ`. -/
+/-- For a nonzero purely imaginary {lean}`c`, the real twist {lean}`ω.twist p` consists of the
+vectors $`c^p \cdot y` with $`y` a real point of {lean}`ω`. With $`c = 2\pi i` this is the
+description $`W_{\mathbb{R}}(p) = (2\pi i)^p W_{\mathbb{R}}`. -/
 theorem mem_twist_iff_exists (ω : Conjugation W) {c : ℂ} (hc : starRingEnd ℂ c = -c)
     (hc0 : c ≠ 0) {p : ℤ} {x : W} :
     x ∈ ω.twist p ↔ ∃ y, ω.toEquiv y = y ∧ x = c ^ p • y := by
@@ -620,9 +639,10 @@ theorem mem_twist_iff_exists (ω : Conjugation W) {c : ℂ} (hc : starRingEnd �
   · rintro ⟨y, hy, rfl⟩
     rw [map_smulₛₗ, hy, Complex.conj_zpow_of_conj_eq_neg hc, smul_smul]
 
-/-- The twisted transpose of a conjugation `ω`: a functional `φ` acts by conjugating the values
-of `φ` along `ω`. It is again an involution, so it packages as a conjugation on the dual space;
-see `TauCeti.Hodge.Conjugation.dual_toEquiv_apply` for its pointwise description. -/
+/-- The twisted transpose of a conjugation {lean}`ω`: a functional $`\varphi` acts by conjugating
+the values of $`\varphi` along {lean}`ω`. It is again an involution, so it packages as a conjugation
+on the dual space; see {forward}`TauCeti.Hodge.Conjugation.dual_toEquiv_apply` for its pointwise
+description. -/
 def dual (ω : Conjugation W) : Conjugation (Module.Dual ℂ W) where
   toEquiv := ω.toEquiv.arrowCongr (starLinearEquiv ℂ)
   involutive φ := by
@@ -667,7 +687,7 @@ section Concrete
 
 variable {V : Type u} [AddCommGroup V]
 
-/-- The canonical complexification `ℂ ⊗[ℤ] V` of an integral module. -/
+/-- The canonical complexification $`\mathbb{C} \otimes_{\mathbb{Z}} V` of an integral module. -/
 abbrev Complexification (V : Type u) [AddCommGroup V] :=
   TensorProduct ℤ ℂ V
 
@@ -675,7 +695,9 @@ abbrev Complexification (V : Type u) [AddCommGroup V] :=
 def complexificationMap : V →ₗ[ℤ] Complexification V :=
   (TensorProduct.mk ℤ ℂ V) 1
 
-/-- The canonical map from an integral module to its complexification sends `v` to `1 ⊗ₜ v`. -/
+/-- The canonical map from an integral module to its complexification sends {lean}`v` to
+{lean}`(1 : ℂ) ⊗ₜ[ℤ] v`.
+-/
 theorem complexificationMap_apply (v : V) : complexificationMap v = (1 : ℂ) ⊗ₜ[ℤ] v := by
   unfold complexificationMap
   rfl
@@ -690,8 +712,8 @@ private noncomputable def concreteLatticeConjIntLinear :=
   TensorProduct.map (starRingEnd ℂ).toAddMonoidHom.toIntLinearMap
     (LinearMap.id : V →ₗ[ℤ] V)
 
-/-- Lattice-induced conjugation on the tensor model `ℂ ⊗[ℤ] V`, acting by complex conjugation on
-the scalar tensor factor and by the identity on the integral module. -/
+/-- Lattice-induced conjugation on the tensor model $`\mathbb{C} \otimes_{\mathbb{Z}} V`, acting by
+complex conjugation on the scalar tensor factor and by the identity on the integral module. -/
 noncomputable def concreteLatticeConj :
     Complexification V →ₛₗ[starRingEnd ℂ] Complexification V where
   toFun := concreteLatticeConjIntLinear
@@ -808,16 +830,17 @@ noncomputable def latticeConjugation (hℂ : IsBaseChange ℂ ιℂ) : Conjugati
   toEquiv := LinearEquiv.ofInvolutive (latticeConj hℂ) (latticeConj_involutive hℂ)
   involutive := latticeConj_involutive hℂ
 
-/-- The equivalence underlying bundled lattice conjugation applies as `latticeConj`. -/
+/-- The equivalence underlying bundled lattice conjugation applies as {name}`latticeConj`. -/
 @[simp]
 theorem latticeConjugation_toEquiv_apply (hℂ : IsBaseChange ℂ ιℂ) (x : Vℂ) :
     (latticeConjugation hℂ).toEquiv x = latticeConj hℂ x := by
   simp [latticeConjugation]
 
-/-- The linear map underlying bundled lattice conjugation is `latticeConj`, bridging the bundled
-spelling used by `HodgeStructureOn` and the bare spelling used by the base-change API. This is not
-a `simp` lemma: rewriting with it discards the equivalence, and with it `simp`'s ability to see
-that conjugating a subspace preserves `⊤`. -/
+/-- The linear map underlying bundled lattice conjugation is {name}`latticeConj`, bridging the
+bundled spelling used by the Hodge structure API and the bare spelling used by the base-change API.
+This is not a {tactic}`simp` lemma: rewriting with it discards the equivalence, and with it
+{tactic}`simp`'s ability to see that conjugating a subspace preserves {lean}`(⊤ : Submodule ℂ Vℂ)`.
+-/
 theorem latticeConjugation_toLinearMap (hℂ : IsBaseChange ℂ ιℂ) :
     (latticeConjugation hℂ).toEquiv.toLinearMap = latticeConj hℂ :=
   (rfl)
@@ -853,15 +876,15 @@ theorem integralMapToComplex_apply_ι (h₁ : IsBaseChange ℂ ι₁) (ι₂ : V
     integralMapToComplex h₁ ι₂ f (ι₁ x) = ι₂ (f x) :=
   h₁.lift_eq (ι₂ ∘ₗ f) x
 
-/-- The integral structure map `φ ↦ integralMapToComplex h₁ ι₂ φ` of the space of complex-linear
-maps between two complexifications: an integral linear map between the lattices extends
-complex-linearly to the complexifications (`TauCeti.Hodge.homLatticeMap_apply`).
+/-- The integral structure map {lean}`fun φ => integralMapToComplex h₁ ι₂ φ` of the space of
+complex-linear maps between two complexifications: an integral linear map between the lattices
+extends complex-linearly to the complexifications ({forward}`TauCeti.Hodge.homLatticeMap_apply`).
 
-It is Mathlib's `IsBaseChange.linearMapLeftRightHom`, restated through
-`AddMonoidHom.toIntLinearMap` so that both spaces of linear maps carry their canonical `ℤ`-module
-structures: a space of linear maps also carries the `ℤ`-module structure of `LinearMap.module`,
-which is equal but not reducibly defeq to the canonical one that the lattice API of this file is
-stated for. -/
+It is Mathlib's {name}`IsBaseChange.linearMapLeftRightHom`, restated through
+{name}`AddMonoidHom.toIntLinearMap` so that both spaces of linear maps carry their canonical
+$`\mathbb{Z}`-module structures: a space of linear maps also carries the $`\mathbb{Z}`-module
+structure of {name}`LinearMap.module`, which is equal but not reducibly defeq to the canonical one
+that the lattice API of this file is stated for. -/
 noncomputable def homLatticeMap (h₁ : IsBaseChange ℂ ι₁) (ι₂ : V₂ →ₗ[ℤ] W₂) :
     (V₁ →ₗ[ℤ] V₂) →ₗ[ℤ] (W₁ →ₗ[ℂ] W₂) :=
   (h₁.linearMapLeftRightHom ι₂).toAddMonoidHom.toIntLinearMap
@@ -929,8 +952,8 @@ theorem integralMapToComplex_comp (h₁ : IsBaseChange ℂ ι₁) (h₂ : IsBase
       integralMapToComplex h₂ ι₃ g ∘ₗ integralMapToComplex h₁ ι₂ f :=
   h₁.algHom_ext _ _ fun x ↦ by simp
 
-/-- Complexification preserves injectivity of integral linear maps, because `ℂ` is flat over
-`ℤ`. -/
+/-- Complexification preserves injectivity of integral linear maps, because $`\mathbb{C}` is flat
+over $`\mathbb{Z}`. -/
 theorem integralMapToComplex_injective (h₁ : IsBaseChange ℂ ι₁) (h₂ : IsBaseChange ℂ ι₂)
     {f : V₁ →ₗ[ℤ] V₂} (hf : Function.Injective f) :
     Function.Injective (integralMapToComplex h₁ ι₂ f) := by
@@ -965,8 +988,8 @@ variable {ι'ℂ : V' →ₗ[ℤ] V'ℂ} (hℂ : IsBaseChange ℂ ιℂ) (h'ℂ 
 /-- A conjugation acting componentwise on a product carries a product subspace to the product of
 the conjugate subspaces.
 
-The hypothesis is what `TauCeti.Hodge.latticeConjugation_prodMap_toEquiv_apply` supplies for the
-canonical conjugation of a product of complexifications. -/
+The hypothesis is what {forward}`TauCeti.Hodge.latticeConjugation_prodMap_toEquiv_apply` supplies
+for the canonical conjugation of a product of complexifications. -/
 theorem Conjugation.map_prod {W : Type*} {W' : Type*} [AddCommGroup W] [Module ℂ W]
     [AddCommGroup W'] [Module ℂ W'] {ω : Conjugation W} {ω' : Conjugation W'}
     {Ω : Conjugation (W × W')}
@@ -1013,13 +1036,15 @@ variable {V' : Type*} {V'ℂ : Type*} [AddCommGroup V']
 variable [AddCommGroup V'ℂ] [Module ℂ V'ℂ] {ι'ℂ : V' →ₗ[ℤ] V'ℂ}
 
 variable (ιℂ ι'ℂ) in
-/-- The integral structure map `v ⊗ v' ↦ ιℂ v ⊗ ι'ℂ v'` of a tensor product of two
-complexifications.
+/-- The integral structure map
+$`v \otimes v' \mapsto \iota_{\mathbb{C}}(v) \otimes \iota'_{\mathbb{C}}(v')` of a tensor product of
+two complexifications.
 
-It is the map of `IsBaseChange.tensorProduct`, restated through `AddMonoidHom.toIntLinearMap` so
-that both sides carry their canonical `ℤ`-module structures: a tensor product also carries the
-`ℤ`-module structure induced from a factor, which is equal but not reducibly defeq to the
-canonical one that the lattice API of this file is stated for. -/
+It is the map of {name}`IsBaseChange.tensorProduct`, restated through
+{name}`AddMonoidHom.toIntLinearMap` so that both sides carry their canonical $`\mathbb{Z}`-module
+structures: a tensor product also carries the $`\mathbb{Z}`-module structure induced from a factor,
+which is equal but not reducibly defeq to the canonical one that the lattice API of this file is
+stated for. -/
 noncomputable def tensorLatticeMap : V ⊗[ℤ] V' →ₗ[ℤ] Vℂ ⊗[ℂ] V'ℂ :=
   (TensorProduct.mapOfCompatibleSMul ℂ ℤ ℤ Vℂ V'ℂ ∘ₗ
     TensorProduct.map ιℂ ι'ℂ).toAddMonoidHom.toIntLinearMap
@@ -1080,13 +1105,15 @@ section Dual
 variable {V : Type u} {Vℂ : Type v} [AddCommGroup V]
 variable [AddCommGroup Vℂ] [Module ℂ Vℂ] {ιℂ : V →ₗ[ℤ] Vℂ}
 
-/-- The integral structure map `f ↦ (ιℂ v ↦ f v)` of the complex dual of a complexification: an
-integral functional on the lattice extends complex-linearly to the complexification.
+/-- The integral structure map $`f \mapsto (\iota_{\mathbb{C}}(v) \mapsto f(v))` of the complex dual
+of a complexification: an integral functional on the lattice extends complex-linearly to the
+complexification.
 
-It is Mathlib's `IsBaseChange.toDual`, restated through `AddMonoidHom.toIntLinearMap` so that the
-dual space carries its canonical `ℤ`-module structure: the space of complex functionals also
-carries the `ℤ`-module structure of `LinearMap.module`, which is equal but not reducibly defeq to
-the canonical one that the lattice API of this file is stated for. -/
+It is Mathlib's {name}`IsBaseChange.toDual`, restated through {name}`AddMonoidHom.toIntLinearMap` so
+that the dual space carries its canonical $`\mathbb{Z}`-module structure: the space of complex
+functionals also carries the $`\mathbb{Z}`-module structure of {name}`LinearMap.module`, which is
+equal but not reducibly defeq to the canonical one that the lattice API of this file is stated for.
+-/
 noncomputable def dualLatticeMap (hℂ : IsBaseChange ℂ ιℂ) :
     Module.Dual ℤ V →ₗ[ℤ] Module.Dual ℂ Vℂ :=
   hℂ.toDual.toAddMonoidHom.toIntLinearMap
@@ -1165,8 +1192,8 @@ theorem isBaseChange_homLatticeMap (h₁ : IsBaseChange ℂ ι₁) (h₂ : IsBas
     IsBaseChange ℂ (homLatticeMap h₁ ι₂) :=
   h₁.linearMapLeftRight h₂
 
-/-- Complexifying the integral contraction `V* ⊗ W → Hom(V, W)` gives the complex
-contraction between the complexifications. -/
+/-- Complexifying the integral contraction $`V^* \otimes W \to \operatorname{Hom}(V, W)` gives the
+complex contraction between the complexifications. -/
 @[simp]
 theorem integralMapToComplex_dualTensorHom (h₁ : IsBaseChange ℂ ι₁)
     (h₂ : IsBaseChange ℂ ι₂) :
@@ -1229,8 +1256,8 @@ variable [AddCommGroup V₃] [AddCommGroup V₄]
 variable [AddCommGroup W₃] [Module ℂ W₃] [AddCommGroup W₄] [Module ℂ W₄]
 variable {ι₃ : V₃ →ₗ[ℤ] W₃}
 
-/-- Complexifying the map `φ ↦ g ∘ φ ∘ f` of pre- and post-composition by integral linear maps
-gives pre- and post-composition by their complexifications. -/
+/-- Complexifying the map $`\varphi \mapsto g \circ \varphi \circ f` of pre- and post-composition by
+integral linear maps gives pre- and post-composition by their complexifications. -/
 theorem integralMapToComplex_lcomp_comp_llcomp (h₁ : IsBaseChange ℂ ι₁)
     (h₂ : IsBaseChange ℂ ι₂) (h₃ : IsBaseChange ℂ ι₃) (ι₄ : V₄ →ₗ[ℤ] W₄)
     (f : V₃ →ₗ[ℤ] V₁) (g : V₂ →ₗ[ℤ] V₄) :

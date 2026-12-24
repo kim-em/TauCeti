@@ -9,6 +9,9 @@ public import TauCeti.Dynamics.Flow.ClosedOrbit
 public import TauCeti.Geometry.Contact.Flat
 public import TauCeti.Geometry.Contact.Flow
 import TauCeti.Dynamics.Flow.PeriodBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A positive lower bound for Reeb periods
@@ -18,14 +21,17 @@ common positive lower bound. The bound applies to multiply covered trajectories 
 ones, and does not require nondegeneracy. It follows from the compact-flow period bound because
 the Reeb field is smooth, complete and nowhere zero.
 
-Both integral-curve (`IsContactForm.exists_pos_period_le`) and bundled closed-orbit
-(`IsContactForm.exists_pos_period_le_closedOrbit`) formulations are provided, supplying the
-lower-period input to finiteness arguments for Reeb orbits of bounded action.
+Both integral-curve
+({forward (full := TauCeti.SmoothForm.IsContactForm.exists_pos_period_le)}`IsContactForm.exists_pos_period_le`)
+and bundled closed-orbit
+({forward (full := TauCeti.SmoothForm.IsContactForm.exists_pos_period_le_closedOrbit)}`IsContactForm.exists_pos_period_le_closedOrbit`)
+formulations are provided, supplying the lower-period input to finiteness arguments for Reeb orbits
+of bounded action.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, E. Zehnder,
-  *Compactness results in Symplectic Field Theory*, Section 2.3 (periodic Reeb orbits).
+  _Compactness results in Symplectic Field Theory_, Section 2.3 (periodic Reeb orbits).
 -/
 
 public section

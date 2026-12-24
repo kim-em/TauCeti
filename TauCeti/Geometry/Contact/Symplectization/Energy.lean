@@ -16,61 +16,72 @@ import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.MeasureTheory.Function.Jacobian.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ω-energy and the end energy of maps into a cylinder `ℝ × V`
+# The ω-energy and the end energy of maps into a cylinder $`\mathbb{R} \times V`
 
-Let `(α, ω)` be a stable Hamiltonian structure on a manifold `V`
-(`TauCeti.SmoothForm.IsStableHamiltonian`), with characteristic vector field `R`
-(`TauCeti.SmoothForm.characteristicVectorField`). Holomorphic curves in the cylinder `ℝ × V`, for
-almost complex structures sending `∂_a` to `R` and compatible with `ω` on `ker α`
-(`Module.Dual.IsCylindricalComplexStructure`), have two energies, which Bourgeois, Eliashberg,
-Hofer, Wysocki and Zehnder use in their compactness theorem. For a map `u = (a, f)` from a domain
-with coordinates `(s, t)`:
+Let $`(\alpha, \omega)` be a stable Hamiltonian structure on a manifold $`V`
+({name}`TauCeti.SmoothForm.IsStableHamiltonian`), with characteristic vector field $`R`
+({name}`TauCeti.SmoothForm.characteristicVectorField`). Holomorphic curves in the cylinder
+$`\mathbb{R} \times V`, for almost complex structures sending $`\partial_a` to $`R` and compatible
+with $`\omega` on $`\ker \alpha` ({name}`Module.Dual.IsCylindricalComplexStructure`), have two
+energies, which Bourgeois, Eliashberg, Hofer, Wysocki and Zehnder use in their compactness theorem.
+For a map $`u = (a, f)` from a domain with coordinates $`(s, t)`:
 
-* the **ω-energy** `E_ω(u) = ∫ f^*ω` (`TauCeti.SmoothForm.omegaEnergy`);
-* the **end energy** (the `λ`-energy) `E_λ(u) = sup_φ ∫ (φ ∘ a) da ∧ f^*α`
-  (`TauCeti.SmoothForm.endEnergy`), the supremum over the smooth nonnegative compactly supported
-  functions `φ : ℝ → ℝ` of integral `1` (`TauCeti.endEnergyTestFunctions`).
+* the *ω-energy* $`E_{\omega}(u) = \int f^*\omega` ({forward}`TauCeti.SmoothForm.omegaEnergy`);
+* the *end energy* (the $`\lambda`-energy)
+  $`E_{\lambda}(u) = \sup_{\varphi} \int (\varphi \circ a)\, da \land f^*\alpha`
+  ({forward}`TauCeti.SmoothForm.endEnergy`), the supremum over the smooth nonnegative compactly
+  supported functions $`\varphi : \mathbb{R} \to \mathbb{R}` of integral $`1`
+  ({forward}`TauCeti.endEnergyTestFunctions`).
 
-As for `TauCeti.SmoothTwoForm.stdComplexLineEnergy`, a map is given together with a field `du` of
-candidate differentials, `du z : ℝ × ℝ → ℝ × T_{f z} V`, and integrands are read through their
-positive parts. The two densities, `(f^*ω)(∂_s, ∂_t)` (`TauCeti.SmoothForm.omegaEnergyDensity`) and
-`(da ∧ f^*α)(∂_s, ∂_t)` (`TauCeti.SmoothForm.endEnergyDensity`), add up to the symplectization form
-`ds ∧ α + ω` of the cylinder evaluated on `du(∂_s)` and `du(∂_t)`
-(`TauCeti.SmoothForm.endEnergyDensity_add_omegaEnergyDensity`).
+As for
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Energy")}`TauCeti.SmoothTwoForm.stdComplexLineEnergy`,
+a map is given together with a field $`du` of candidate differentials,
+$`du z : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times T_{f z} V`, and integrands are read
+through their positive parts. The two densities, $`(f^*\omega)(\partial_s, \partial_t)`
+({forward}`TauCeti.SmoothForm.omegaEnergyDensity`) and
+$`(da \land f^*\alpha)(\partial_s, \partial_t)` ({forward}`TauCeti.SmoothForm.endEnergyDensity`),
+add up to the symplectization form $`ds \land \alpha + \omega` of the cylinder evaluated on
+$`du(\partial_s)` and $`du(\partial_t)`
+({forward}`TauCeti.SmoothForm.endEnergyDensity_add_omegaEnergyDensity`).
 
-* **Positivity.** If `du(∂_t) = J du(∂_s)` for a cylindrical `J`, both densities are nonnegative
-  (`TauCeti.SmoothForm.endEnergyDensity_nonneg`, `TauCeti.SmoothForm.omegaEnergyDensity_nonneg`):
-  writing `du(∂_s) = (s, v)`, the end density is `s² + α(v)²` and the ω-density is `ω(u, J u)` for
-  the component `u` of `v` in `ker α`. So for holomorphic maps the positive parts lose nothing.
-* **Invariance.** Translating the `ℝ`-coordinate `a` by a constant does not change the end energy
-  (`TauCeti.SmoothForm.endEnergy_add_const`), since translates of test functions are test functions.
-  Both energies are invariant under injective orientation-preserving changes `ψ` of the domain
-  coordinates (`TauCeti.SmoothForm.omegaEnergy_restrict_image`,
-  `TauCeti.SmoothForm.endEnergy_restrict_image`): the densities are coefficients of two-forms,
-  multiplied by `det dψ` (`TauCeti.SmoothForm.omegaEnergyDensity_comp`,
-  `TauCeti.SmoothForm.endEnergyDensity_comp`).
-* **Additivity.** The ω-energy is additive in the domain measure
-  (`TauCeti.SmoothForm.omegaEnergy_add_measure`). The end energy, a supremum, is only subadditive
-  (`TauCeti.SmoothForm.endEnergy_add_measure_le`).
-* **Trivial cylinders.** Let `γ` be an integral curve of a vector field `R` with `α(R) = 1` along
-  `γ`, such as the characteristic vector field
-  (`TauCeti.SmoothForm.apply_characteristicVectorField`), and `c > 0`. The cylinder
-  `(s, t) ↦ (c s, γ (c t))` has derivative `TauCeti.trivialCylinderDeriv`
-  (`TauCeti.hasMFDerivAt_trivialCylinder`). Over `ℝ × [0, 1]` its ω-energy is `0`
-  (`TauCeti.SmoothForm.omegaEnergy_trivialCylinder`) and its end energy is
-  `c² ∫ φ(c s) ds = c` (`TauCeti.SmoothForm.endEnergy_trivialCylinder`), the action `∫₀ᶜ γ^*α` of
-  the trajectory. For a `T`-periodic orbit `γ` and `c = k T` this is the `k`-fold trivial cylinder,
-  which is `1`-periodic in `t` (`Function.Periodic.const_mul`) and has end energy `k T`, the action
-  of the orbit counted with covering multiplicity, while its ω-energy vanishes. So for varying
-  asymptotic orbits a bound on the ω-energy alone does not bound the end energy.
+* *Positivity.* If $`du(\partial_t) = J\, du(\partial_s)` for a cylindrical $`J`, both densities are
+  nonnegative ({forward}`TauCeti.SmoothForm.endEnergyDensity_nonneg`,
+  {forward}`TauCeti.SmoothForm.omegaEnergyDensity_nonneg`): writing $`du(\partial_s) = (s, v)`, the
+  end density is $`s^2 + \alpha(v)^2` and the ω-density is $`\omega(u, J u)` for the component $`u`
+  of $`v` in $`\ker \alpha`. So for holomorphic maps the positive parts lose nothing.
+* *Invariance.* Translating the $`\mathbb{R}`-coordinate $`a` by a constant does not change the end
+  energy ({forward}`TauCeti.SmoothForm.endEnergy_add_const`), since translates of test functions are
+  test functions. Both energies are invariant under injective orientation-preserving changes $`\psi`
+  of the domain coordinates ({forward}`TauCeti.SmoothForm.omegaEnergy_restrict_image`,
+  {forward}`TauCeti.SmoothForm.endEnergy_restrict_image`): the densities are coefficients of
+  two-forms, multiplied by $`\det d\psi` ({forward}`TauCeti.SmoothForm.omegaEnergyDensity_comp`,
+  {forward}`TauCeti.SmoothForm.endEnergyDensity_comp`).
+* *Additivity.* The ω-energy is additive in the domain measure
+  ({forward}`TauCeti.SmoothForm.omegaEnergy_add_measure`). The end energy, a supremum, is only
+  subadditive ({forward}`TauCeti.SmoothForm.endEnergy_add_measure_le`).
+* *Trivial cylinders.* Let $`\gamma` be an integral curve of a vector field $`R` with
+  $`\alpha(R) = 1` along $`\gamma`, such as the characteristic vector field
+  ({name}`TauCeti.SmoothForm.apply_characteristicVectorField`), and $`c > 0`. The cylinder
+  $`(s, t) \mapsto (c s, \gamma(c t))` has derivative {forward}`TauCeti.trivialCylinderDeriv`
+  ({forward}`TauCeti.hasMFDerivAt_trivialCylinder`). Over $`\mathbb{R} \times [0, 1]` its ω-energy
+  is $`0` ({forward}`TauCeti.SmoothForm.omegaEnergy_trivialCylinder`) and its end energy is
+  $`c^2 \int \varphi(c s)\, ds = c` ({forward}`TauCeti.SmoothForm.endEnergy_trivialCylinder`), the
+  action $`\int_0^c \gamma^*\alpha` of the trajectory. For a $`T`-periodic orbit $`\gamma` and
+  $`c = k T` this is the $`k`-fold trivial cylinder, which is $`1`-periodic in $`t`
+  ({name}`Function.Periodic.const_mul`) and has end energy $`k T`, the action of the orbit counted
+  with covering multiplicity, while its ω-energy vanishes. So for varying asymptotic orbits a bound
+  on the ω-energy alone does not bound the end energy.
 
 ## References
 
-* F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, E. Zehnder, *Compactness results in
-  symplectic field theory*, Geom. Topol. 7 (2003), 799–888, arXiv:math/0308183, §5.3 (the
-  energies `E_ω` and `E_λ` of holomorphic curves in the cylinder over a stable Hamiltonian
+* F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, E. Zehnder, *Compactness results in symplectic
+  field theory*, Geom. Topol. 7 (2003), 799–888, arXiv:math/0308183, §5.3 (the energies
+  $`E_{\omega}` and $`E_{\lambda}` of holomorphic curves in the cylinder over a stable Hamiltonian
   structure).
 * H. Hofer, *Pseudoholomorphic curves in symplectizations with applications to the Weinstein
   conjecture in dimension three*, Invent. Math. 114 (1993), 515–563 (the end energy as a supremum
@@ -89,8 +100,8 @@ namespace TauCeti
 /-! ### Test functions -/
 
 open scoped ContDiff in
-/-- The **test functions of the end energy**: the smooth nonnegative compactly supported functions
-`φ : ℝ → ℝ` of integral `1`. -/
+/-- The *test functions of the end energy*: the smooth nonnegative compactly supported functions
+$`\varphi : \mathbb{R} \to \mathbb{R}` of integral $`1`. -/
 def endEnergyTestFunctions : Set (ℝ → ℝ) :=
   {φ | ContDiff ℝ ∞ φ ∧ (∀ r, 0 ≤ φ r) ∧ HasCompactSupport φ ∧ ∫ r, φ r = 1}
 
@@ -120,8 +131,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Energy densities -/
 
-/-- The **ω-energy density** `(f^*ω)(∂_s, ∂_t)` of a map `f` into `V` with differential field
-`du`, whose second component is the differential of `f`. -/
+/-- The *ω-energy density* $`(f^*\omega)(\partial_s, \partial_t)` of a map {lean}`f` into $`V` with
+differential field {lean}`du`, whose second component is the differential of {lean}`f`. -/
 def omegaEnergyDensity (ω : SmoothForm I M ℝ 2) (f : ℝ × ℝ → M)
     (du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] ℝ × TangentSpace I (f z)) (z : ℝ × ℝ) : ℝ :=
   ω.bilinFormAt (f z) (du z stdComplexLineReal).2 (du z stdComplexLineImag).2
@@ -132,9 +143,9 @@ theorem omegaEnergyDensity_def (ω : SmoothForm I M ℝ 2) (f : ℝ × ℝ → M
       ω.bilinFormAt (f z) (du z stdComplexLineReal).2 (du z stdComplexLineImag).2 :=
   (rfl)
 
-/-- The **end-energy density** `(da ∧ f^*α)(∂_s, ∂_t)` of a map `u = (a, f)` into `ℝ × V` with
-differential field `du`, whose first component is the differential of `a` and whose second
-component is the differential of `f`. -/
+/-- The *end-energy density* $`(da \land f^*\alpha)(\partial_s, \partial_t)` of a map $`u = (a, f)`
+into $`\mathbb{R} \times V` with differential field {lean}`du`, whose first component is the
+differential of $`a` and whose second component is the differential of {lean}`f`. -/
 def endEnergyDensity (α : SmoothForm I M ℝ 1) (f : ℝ × ℝ → M)
     (du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] ℝ × TangentSpace I (f z)) (z : ℝ × ℝ) : ℝ :=
   (du z stdComplexLineReal).1 *
@@ -155,8 +166,9 @@ variable {α : SmoothForm I M ℝ 1} {ω : SmoothForm I M ℝ 2} {f : ℝ × ℝ
   {du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] ℝ × TangentSpace I (f z)}
 
 variable (α ω f du) in
-/-- The end-energy density and the ω-energy density are the two parts `ds ∧ α` and `ω` of the
-symplectization form of the cylinder `ℝ × V`, evaluated on `du(∂_s)` and `du(∂_t)`. -/
+/-- The end-energy density and the ω-energy density are the two parts $`ds \land \alpha` and
+{lean}`ω` of the symplectization form of the cylinder $`\mathbb{R} \times V`, evaluated on
+$`du(\partial_s)` and $`du(\partial_t)`. -/
 theorem endEnergyDensity_add_omegaEnergyDensity (z : ℝ × ℝ) :
     α.endEnergyDensity f du z + ω.omegaEnergyDensity f du z =
       Module.Dual.symplectizationForm (degreeOneEquiv α (f z) : TangentSpace I (f z) →ₗ[ℝ] ℝ)
@@ -167,9 +179,10 @@ section Positivity
 
 variable [FiniteDimensional ℝ E] {z : ℝ × ℝ} {J : AlmostComplexStructure (ℝ × TangentSpace I (f z))}
 
-/-- **The end-energy density of a holomorphic map is nonnegative.** If `α` is contact for `ω` at
-`f z` and `du(∂_t) = J du(∂_s)` for a cylindrical complex structure `J`, then the end-energy
-density at `z` is `s² + α(v)² ≥ 0`, where `du(∂_s) = (s, v)`. -/
+/-- *The end-energy density of a holomorphic map is nonnegative.* If {lean}`α` is contact for
+{lean}`ω` at {lean}`f z` and $`du(\partial_t) = J\, du(\partial_s)` for a cylindrical complex
+structure {lean}`J`, then the end-energy density at {lean}`z` is $`s^2 + \alpha(v)^2 \ge 0`, where
+$`du(\partial_s) = (s, v)`. -/
 theorem endEnergyDensity_nonneg
     (hc : Module.Dual.IsContact (degreeOneEquiv α (f z) : TangentSpace I (f z) →ₗ[ℝ] ℝ)
       (ω.bilinFormAt (f z)))
@@ -183,10 +196,10 @@ theorem endEnergyDensity_nonneg
   rw [endEnergyDensity_def, hdu, h]
   positivity
 
-/-- **The ω-energy density of a holomorphic map is nonnegative.** If `α` is contact for `ω` at
-`f z` and `du(∂_t) = J du(∂_s)` for a cylindrical complex structure `J`, then the ω-energy density
-at `z` is `ω(u, J u) ≥ 0`, where `u` is the component in `ker α` of the second coordinate of
-`du(∂_s)`. -/
+/-- *The ω-energy density of a holomorphic map is nonnegative.* If {lean}`α` is contact for
+{lean}`ω` at {lean}`f z` and $`du(\partial_t) = J\, du(\partial_s)` for a cylindrical complex
+structure {lean}`J`, then the ω-energy density at {lean}`z` is $`\omega(u, J u) \ge 0`, where $`u`
+is the component in $`\ker \alpha` of the second coordinate of $`du(\partial_s)`. -/
 theorem omegaEnergyDensity_nonneg
     (hc : Module.Dual.IsContact (degreeOneEquiv α (f z) : TangentSpace I (f z) →ₗ[ℝ] ℝ)
       (ω.bilinFormAt (f z)))
@@ -201,9 +214,9 @@ theorem omegaEnergyDensity_nonneg
 
 end Positivity
 
-/-- **Change of domain coordinates for the ω-energy density.** Precomposing the differential field
-with linear maps `L w` multiplies the density at `w` by `det (L w)`: the density is the coefficient
-of the two-form `f^*ω`. -/
+/-- *Change of domain coordinates for the ω-energy density.* Precomposing the differential field
+with linear maps {lean}`L w` multiplies the density at {lean}`w` by $`\det(L(w))`: the density is
+the coefficient of the two-form $`f^*\omega`. -/
 theorem omegaEnergyDensity_comp (ψ : ℝ × ℝ → ℝ × ℝ) (L : ℝ × ℝ → (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ)
     (w : ℝ × ℝ) :
     ω.omegaEnergyDensity (f ∘ ψ) (fun w ↦ du (ψ w) ∘ₗ L w) w =
@@ -216,9 +229,9 @@ theorem omegaEnergyDensity_comp (ψ : ℝ × ℝ → ℝ × ℝ) (L : ℝ × ℝ
   simp only [LinearMap.comp_apply, Function.comp_apply, h, stdComplexLineReal_eq,
     stdComplexLineImag_eq]
 
-/-- **Change of domain coordinates for the end-energy density.** Precomposing the differential
-field with linear maps `L w` multiplies the density at `w` by `det (L w)`: the density is the
-coefficient of the two-form `da ∧ f^*α`. -/
+/-- *Change of domain coordinates for the end-energy density.* Precomposing the differential field
+with linear maps {lean}`L w` multiplies the density at {lean}`w` by $`\det(L(w))`: the density is
+the coefficient of the two-form $`da \land f^*\alpha`. -/
 theorem endEnergyDensity_comp (ψ : ℝ × ℝ → ℝ × ℝ) (L : ℝ × ℝ → (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ)
     (w : ℝ × ℝ) :
     α.endEnergyDensity (f ∘ ψ) (fun w ↦ du (ψ w) ∘ₗ L w) w =
@@ -234,19 +247,20 @@ theorem endEnergyDensity_comp (ψ : ℝ × ℝ → ℝ × ℝ) (L : ℝ × ℝ �
 /-! ### The energies -/
 
 variable (ω f du) in
-/-- The **ω-energy** `E_ω(u) = ∫ f^*ω` of a map with differential field `du`, over a measure `μ`
-on the domain: the lower integral of the positive part of the ω-energy density. For holomorphic
-maps the density is nonnegative (`TauCeti.SmoothForm.omegaEnergyDensity_nonneg`), so nothing is
-truncated. -/
+/-- The *ω-energy* $`E_{\omega}(u) = \int f^*\omega` of a map with differential field {lean}`du`,
+over a measure {lean}`μ` on the domain: the lower integral of the positive part of the ω-energy
+density. For holomorphic maps the density is nonnegative
+({name}`TauCeti.SmoothForm.omegaEnergyDensity_nonneg`), so nothing is truncated. -/
 def omegaEnergy (μ : Measure (ℝ × ℝ)) : ℝ≥0∞ :=
   ∫⁻ z, ENNReal.ofReal (ω.omegaEnergyDensity f du z) ∂μ
 
 variable (α f du) in
-/-- The **end energy** `E_λ(u) = sup_φ ∫ (φ ∘ a) da ∧ f^*α` of a map `u = (a, f)` into `ℝ × V`
-with differential field `du`, over a measure `μ` on the domain: the supremum, over the test
-functions `φ` (`TauCeti.endEnergyTestFunctions`), of the lower integral of the positive part of
-`φ (a z)` times the end-energy density. For holomorphic maps the density is nonnegative
-(`TauCeti.SmoothForm.endEnergyDensity_nonneg`), so nothing is truncated. -/
+/-- The *end energy* $`E_{\lambda}(u) = \sup_{\varphi} \int (\varphi \circ a)\, da \land f^*\alpha`
+of a map $`u = (a, f)` into $`\mathbb{R} \times V` with differential field {lean}`du`, over a
+measure {lean}`μ` on the domain: the supremum, over the test functions $`\varphi`
+({name}`TauCeti.endEnergyTestFunctions`), of the lower integral of the positive part of
+$`\varphi(a(z))` times the end-energy density. For holomorphic maps the density is nonnegative
+({name}`TauCeti.SmoothForm.endEnergyDensity_nonneg`), so nothing is truncated. -/
 def endEnergy (a : ℝ × ℝ → ℝ) (μ : Measure (ℝ × ℝ)) : ℝ≥0∞ :=
   ⨆ φ ∈ endEnergyTestFunctions, ∫⁻ z, ENNReal.ofReal (φ (a z) * α.endEnergyDensity f du z) ∂μ
 
@@ -264,21 +278,21 @@ theorem endEnergy_def (a : ℝ × ℝ → ℝ) (μ : Measure (ℝ × ℝ)) :
 
 variable {a : ℝ × ℝ → ℝ}
 
-/-- **The ω-energy is additive** in the domain measure. -/
+/-- *The ω-energy is additive* in the domain measure. -/
 @[simp]
 theorem omegaEnergy_add_measure (μ ν : Measure (ℝ × ℝ)) :
     ω.omegaEnergy f du (μ + ν) = ω.omegaEnergy f du μ + ω.omegaEnergy f du ν := by
   simp only [omegaEnergy_def, lintegral_add_measure]
 
-/-- **The end energy is subadditive** in the domain measure. As a supremum over test functions it
+/-- *The end energy is subadditive* in the domain measure. As a supremum over test functions it
 is not additive in general: the two pieces may be bounded through different test functions. -/
 theorem endEnergy_add_measure_le (μ ν : Measure (ℝ × ℝ)) :
     α.endEnergy f du a (μ + ν) ≤ α.endEnergy f du a μ + α.endEnergy f du a ν := by
   simp only [endEnergy_def, lintegral_add_measure]
   exact iSup₂_le fun φ hφ ↦ add_le_add (le_iSup₂_of_le φ hφ le_rfl) (le_iSup₂_of_le φ hφ le_rfl)
 
-/-- **Translation invariance of the end energy.** Translating the `ℝ`-coordinate `a` of the map by
-a constant `c` does not change its end energy. -/
+/-- *Translation invariance of the end energy.* Translating the $`\mathbb{R}`-coordinate {lean}`a`
+of the map by a constant {lean}`c` does not change its end energy. -/
 @[simp]
 theorem endEnergy_add_const (c : ℝ) (μ : Measure (ℝ × ℝ)) :
     α.endEnergy f du (fun z ↦ a z + c) μ = α.endEnergy f du a μ := by
@@ -290,10 +304,10 @@ theorem endEnergy_add_const (c : ℝ) (μ : Measure (ℝ × ℝ)) :
       (le_of_eq ?_)
     simp only [add_neg_cancel_right]
 
-/-- **Invariance of the ω-energy under changes of domain coordinates.** For a change of
-coordinates `ψ` that is injective, differentiable and orientation preserving on a measurable set
-`s`, the ω-energy of `f` over `ψ '' s` is the ω-energy over `s` of `f ∘ ψ`, with the differential
-field `du ∘ ψ` precomposed with `dψ`. -/
+/-- *Invariance of the ω-energy under changes of domain coordinates.* For a change of coordinates
+{lean}`ψ` that is injective, differentiable and orientation preserving on a measurable set
+{lean}`s`, the ω-energy of {lean}`f` over $`\psi '' s` is the ω-energy over {lean}`s` of
+$`f \circ \psi`, with the differential field $`du \circ \psi` precomposed with $`d\psi`. -/
 theorem omegaEnergy_restrict_image {ψ : ℝ × ℝ → ℝ × ℝ} {s : Set (ℝ × ℝ)} (hs : MeasurableSet s)
     (hinj : InjOn ψ s) (hψ : ∀ w ∈ s, DifferentiableAt ℝ ψ w)
     (hdet : ∀ w ∈ s, 0 ≤ (fderiv ℝ ψ w).det) :
@@ -304,10 +318,12 @@ theorem omegaEnergy_restrict_image {ψ : ℝ × ℝ → ℝ × ℝ} {s : Set (�
   exact lintegral_ofReal_image_eq_lintegral_ofReal_of_eq_abs_det_mul hs hinj hψ fun w hw ↦ by
     rw [omegaEnergyDensity_comp, abs_of_nonneg (hdet w hw)]
 
-/-- **Invariance of the end energy under changes of domain coordinates.** For a change of
-coordinates `ψ` that is injective, differentiable and orientation preserving on a measurable set
-`s`, the end energy of `(a, f)` over `ψ '' s` is the end energy over `s` of `(a ∘ ψ, f ∘ ψ)`, with
-the differential field `du ∘ ψ` precomposed with `dψ`. -/
+/-- *Invariance of the end energy under changes of domain coordinates.* For a change of coordinates
+{lean}`ψ` that is injective, differentiable and orientation preserving on a measurable set
+{lean}`s`, the end energy of $`(a, f)` over $`\psi '' s` is the end energy over {lean}`s` of
+$`(a \circ \psi, f \circ \psi)`, with the differential field $`du \circ \psi` precomposed with
+$`d\psi`.
+-/
 theorem endEnergy_restrict_image {ψ : ℝ × ℝ → ℝ × ℝ} {s : Set (ℝ × ℝ)} (hs : MeasurableSet s)
     (hinj : InjOn ψ s) (hψ : ∀ w ∈ s, DifferentiableAt ℝ ψ w)
     (hdet : ∀ w ∈ s, 0 ≤ (fderiv ℝ ψ w).det) :
@@ -328,9 +344,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (R : (x : M) → TangentSpace I x) in
-/-- The differential of the cylinder `(s, t) ↦ (c s, γ (c t))` over an integral curve `γ` of a
-vector field `R`, at `z = (s, t)`: the linear map `(v₁, v₂) ↦ (c v₁, c v₂ R(γ (c t)))`
-(`TauCeti.hasMFDerivAt_trivialCylinder`). -/
+/-- The differential of the cylinder $`(s, t) \mapsto (c s, \gamma(c t))` over an integral curve
+{lean}`γ` of a vector field {lean}`R`, at $`z = (s, t)`: the linear map
+$`(v_1, v_2) \mapsto (c v_1, c v_2 R(\gamma(c t)))`
+({forward}`TauCeti.hasMFDerivAt_trivialCylinder`). -/
 def trivialCylinderDeriv (γ : ℝ → M) (c : ℝ) (z : ℝ × ℝ) :
     (ℝ × ℝ) →L[ℝ] ℝ × TangentSpace I (γ (c * z.2)) :=
   (c • ContinuousLinearMap.fst ℝ ℝ ℝ).prod
@@ -343,9 +360,9 @@ theorem trivialCylinderDeriv_apply (c : ℝ) (z v : ℝ × ℝ) :
     trivialCylinderDeriv R γ c z v = (c * v.1, (c * v.2) • R (γ (c * z.2))) := by
   simp [trivialCylinderDeriv]
 
-/-- **The derivative of a trivial cylinder.** If `γ` is an integral curve of `R`, the cylinder
-`(s, t) ↦ (c s, γ (c t))` into `ℝ × M` has derivative `TauCeti.trivialCylinderDeriv R γ c z` at
-`z`. -/
+/-- *The derivative of a trivial cylinder.* If {lean}`γ` is an integral curve of {lean}`R`, the
+cylinder $`(s, t) \mapsto (c s, \gamma(c t))` into $`\mathbb{R} \times M` has derivative
+{lean}`TauCeti.trivialCylinderDeriv R γ c z` at {lean}`z`. -/
 theorem hasMFDerivAt_trivialCylinder (hγ : IsMIntegralCurve γ R) (c : ℝ) (z : ℝ × ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod I) (fun z : ℝ × ℝ ↦ (c * z.1, γ (c * z.2))) z
       (trivialCylinderDeriv R γ c z) := by
@@ -365,20 +382,22 @@ namespace SmoothForm
 
 variable [IsManifold I 1 M]
 
-/-- **The ω-energy of a trivial cylinder vanishes**: the `V`-component of the differential field
-`TauCeti.trivialCylinderDeriv R γ c` vanishes in the `s`-direction, so the pullback of `ω` is zero.
-When `γ` is an integral curve of `R`, this field is the differential of the cylinder
-`(s, t) ↦ (c s, γ (c t))` (`TauCeti.hasMFDerivAt_trivialCylinder`). -/
+/-- *The ω-energy of a trivial cylinder vanishes*: the $`V`-component of the differential field
+{lean}`TauCeti.trivialCylinderDeriv R γ c` vanishes in the $`s`-direction, so the pullback of
+{lean}`ω` is zero. When {lean}`γ` is an integral curve of {lean}`R`, this field is the differential
+of the cylinder $`(s, t) \mapsto (c s, \gamma(c t))` ({name}`TauCeti.hasMFDerivAt_trivialCylinder`).
+-/
 theorem omegaEnergy_trivialCylinder (ω : SmoothForm I M ℝ 2) (c : ℝ) (μ : Measure (ℝ × ℝ)) :
     ω.omegaEnergy (fun z ↦ γ (c * z.2))
         (fun z ↦ (trivialCylinderDeriv R γ c z : (ℝ × ℝ) →ₗ[ℝ] ℝ × TangentSpace I (γ (c * z.2))))
         μ = 0 := by
   simp [omegaEnergy_def, omegaEnergyDensity_def, stdComplexLineReal_eq]
 
-/-- If `α(R) = 1` along `γ`, the end-energy density of the differential field
-`TauCeti.trivialCylinderDeriv R γ c` is `c²`. When `γ` is an integral curve of `R`, this field is
-the differential of the trivial cylinder `(s, t) ↦ (c s, γ (c t))`
-(`TauCeti.hasMFDerivAt_trivialCylinder`), so this is the cylinder's end-energy density. -/
+/-- If $`\alpha(R) = 1` along {lean}`γ`, the end-energy density of the differential field
+{lean}`TauCeti.trivialCylinderDeriv R γ c` is $`c^2`. When {lean}`γ` is an integral curve of
+{lean}`R`, this field is the differential of the trivial cylinder
+$`(s, t) \mapsto (c s, \gamma(c t))` ({name}`TauCeti.hasMFDerivAt_trivialCylinder`), so this is the
+cylinder's end-energy density. -/
 theorem endEnergyDensity_trivialCylinder {α : SmoothForm I M ℝ 1}
     (hR : ∀ t, α.val (γ t) ![R (γ t)] = 1) (c : ℝ) (z : ℝ × ℝ) :
     α.endEnergyDensity (fun z ↦ γ (c * z.2))
@@ -389,13 +408,14 @@ theorem endEnergyDensity_trivialCylinder {α : SmoothForm I M ℝ 1}
     degreeOneEquiv_coe_apply, hR, smul_eq_mul, zero_mul, sub_zero]
   ring
 
-/-- **The end energy of a trivial cylinder is its action.** Let `γ` be a curve along which
-`α(R) = 1` and `c > 0`. Over `ℝ × [0, 1]`, the differential field
-`TauCeti.trivialCylinderDeriv R γ c` has end energy `c`: for every test function `φ`,
-`∫ φ(c s) c² ds dt = c`. When `γ` is an integral curve of `R`, for instance of the characteristic
-vector field, this field is the differential of the cylinder `(s, t) ↦ (c s, γ (c t))`
-(`TauCeti.hasMFDerivAt_trivialCylinder`) and `c = ∫₀ᶜ γ^*α` is the action of `γ` over `[0, c]`,
-so the cylinder's end energy is that action. -/
+/-- *The end energy of a trivial cylinder is its action.* Let {lean}`γ` be a curve along which
+$`\alpha(R) = 1` and $`c > 0`. Over $`\mathbb{R} \times [0, 1]`, the differential field
+{lean}`TauCeti.trivialCylinderDeriv R γ c` has end energy {lean}`c`: for every test function
+$`\varphi`, $`\int \varphi(c s)\, c^2\, ds\, dt = c`. When {lean}`γ` is an integral curve of
+{lean}`R`, for instance of the characteristic vector field, this field is the differential of the
+cylinder $`(s, t) \mapsto (c s, \gamma(c t))` ({name}`TauCeti.hasMFDerivAt_trivialCylinder`) and
+$`c = \int_0^c \gamma^*\alpha` is the action of {lean}`γ` over $`[0, c]`, so the cylinder's end
+energy is that action. -/
 theorem endEnergy_trivialCylinder {α : SmoothForm I M ℝ 1} (hR : ∀ t, α.val (γ t) ![R (γ t)] = 1)
     {c : ℝ} (hc : 0 < c) :
     α.endEnergy (fun z ↦ γ (c * z.2))

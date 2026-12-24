@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Geometry.Hodge.BaseChange
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of an integral bilinear form
 
-This file specializes `IsBaseChange.bilinForm` to integral lattices and their rational and
+This file specializes {name}`IsBaseChange.bilinForm` to integral lattices and their rational and
 complex scalar extensions. The two extensions agree on purely rational vectors of the
 complexification.
 
-Two properties make the complex extension usable in Hodge theory. It is *real*: conjugating both
+Two properties make the complex extension usable in Hodge theory. It is _real_: conjugating both
 arguments conjugates the value, because lattice-induced conjugation fixes the integral vectors. And
 it is nondegenerate as soon as the integral form is: nondegeneracy is preserved first by
-localization from `ℤ` to `ℚ` and then by scalar extension from `ℚ` to `ℂ`.
+localization from $`\mathbb{Z}` to $`\mathbb{Q}` and then by scalar extension from $`\mathbb{Q}` to
+$`\mathbb{C}`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.bilinForm_latticeConj`: the complex extension commutes with lattice-induced
-  conjugation.
-* `TauCeti.Hodge.nondegenerate_bilinForm_complex`: the complex extension inherits
+* {forward}`TauCeti.Hodge.bilinForm_latticeConj`: the complex extension commutes with
+  lattice-induced conjugation.
+* {forward}`TauCeti.Hodge.nondegenerate_bilinForm_complex`: the complex extension inherits
   nondegeneracy from the integral form.
-* `TauCeti.Hodge.bilinForm_rationalToComplexLinearEquiv_one_tmul`: the complexified
+* {forward}`TauCeti.Hodge.bilinForm_rationalToComplexLinearEquiv_one_tmul`: the complexified
   form computes the rationalified one on purely rational vectors.
 -/
 

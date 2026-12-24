@@ -8,44 +8,52 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import TauCeti.Geometry.Hodge.BaseChange
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded pieces of a rational weight filtration
 
-A mixed Hodge structure carries an increasing weight filtration `W` on the rational model `Vℚ`
-and a decreasing Hodge filtration `F` on the complex model `Vℂ`, and asks that `F` induce a pure
-Hodge structure of weight `k` on each graded piece `grᵂ_k = W_k / W_{k-1}`. This file supplies
-the objects that condition is stated against.
+A mixed Hodge structure carries an increasing weight filtration $`W` on the rational model
+$`V_{\mathbb{Q}}` and a decreasing Hodge filtration $`F` on the complex model $`V_{\mathbb{C}}`, and
+asks that $`F` induce a pure Hodge structure of weight $`k` on each graded piece
+$`\operatorname{gr}^W_k = W_k / W_{k-1}`. This file supplies the objects that condition is stated
+against.
 
-The graded piece is taken **rationally**, and the pure structure lives on its complexification
-`ℂ ⊗[ℚ] grᵂ_k`. That model is preferred to the complex graded piece `(W_k)_ℂ / (W_{k-1})_ℂ`
-because it carries a canonical conjugation for free: `ℂ ⊗[ℚ] U` is a base change of the
-`ℚ`-vector space `U` along `ℤ → ℂ` (`TauCeti.isBaseChange_ratTensorMap`), so
-`TauCeti.Hodge.latticeConj` applies to it verbatim. The two models are identified by
-`TauCeti.Hodge.gradedComplexEquiv`, which says that complexification commutes with the graded
-quotient, and the Hodge filtration is transported across that identification.
+The graded piece is taken *rationally*, and the pure structure lives on its complexification
+$`\mathbb{C} \otimes_{\mathbb{Q}} \operatorname{gr}^W_k`. That model is preferred to the complex
+graded piece $`(W_k)_{\mathbb{C}} / (W_{k-1})_{\mathbb{C}}` because it carries a canonical
+conjugation for free: $`\mathbb{C} \otimes_{\mathbb{Q}} U` is a base change of the
+$`\mathbb{Q}`-vector space $`U` along $`\mathbb{Z} \to \mathbb{C}`
+({name}`TauCeti.isBaseChange_ratTensorMap`), so {name}`TauCeti.Hodge.latticeConj` applies to it
+verbatim. The two models are identified by {forward}`TauCeti.Hodge.gradedComplexEquiv`, which says
+that complexification commutes with the graded quotient, and the Hodge filtration is transported
+across that identification.
 
 ## Main declarations
 
-* `TauCeti.Hodge.weightGradedRat`, `TauCeti.Hodge.weightGradedComplex`: the rational and complex
-  graded pieces of a filtration.
-* `TauCeti.Hodge.gradedComplexEquiv`: complexification commutes with the weight-graded quotient.
-* `TauCeti.Hodge.weightGradedRatMap`, `TauCeti.Hodge.weightGradedComplexMap`: the maps induced on
-  the graded pieces by a linear map preserving every step of the filtration, together with their
-  functoriality and the naturality of `TauCeti.Hodge.gradedComplexEquiv` in that map.
-* `TauCeti.Hodge.complexGradedF`, `TauCeti.Hodge.gradedF`: the Hodge filtration induced on the
-  complex graded piece and on the complexified rational graded piece.
-* `TauCeti.Hodge.complexGradedConjugation`, `TauCeti.Hodge.gradedComplexConjugation`: the
-  conjugation induced on a complex graded piece by a conjugation stabilising the two filtration
-  steps it is built from, and its instance for a complexified rational filtration and lattice
-  conjugation.
-* `TauCeti.Hodge.gradedComplexEquiv_latticeConj`: the comparison of the two graded models
+* {forward}`TauCeti.Hodge.weightGradedRat`, {forward}`TauCeti.Hodge.weightGradedComplex`: the
+  rational and complex graded pieces of a filtration.
+* {forward}`TauCeti.Hodge.gradedComplexEquiv`: complexification commutes with the weight-graded
+  quotient.
+* {forward}`TauCeti.Hodge.weightGradedRatMap`, {forward}`TauCeti.Hodge.weightGradedComplexMap`: the
+  maps induced on the graded pieces by a linear map preserving every step of the filtration,
+  together with their functoriality and the naturality of
+  {forward}`TauCeti.Hodge.gradedComplexEquiv` in that map.
+* {forward}`TauCeti.Hodge.complexGradedF`, {forward}`TauCeti.Hodge.gradedF`: the Hodge filtration
+  induced on the complex graded piece and on the complexified rational graded piece.
+* {forward}`TauCeti.Hodge.complexGradedConjugation`,
+  {forward}`TauCeti.Hodge.gradedComplexConjugation`: the conjugation induced on a complex graded
+  piece by a conjugation stabilising the two filtration steps it is built from, and its instance for
+  a complexified rational filtration and lattice conjugation.
+* {forward}`TauCeti.Hodge.gradedComplexEquiv_latticeConj`: the comparison of the two graded models
   intertwines those conjugations.
-* `TauCeti.Hodge.gradedEquivOfEqBotOfEqTop`: across a step where the weight filtration jumps from
-  zero to everything, the complexified graded piece is the whole complex model, compatibly with
-  the conjugations and with the induced filtration.
+* {forward}`TauCeti.Hodge.gradedEquivOfEqBotOfEqTop`: across a step where the weight filtration
+  jumps from zero to everything, the complexified graded piece is the whole complex model,
+  compatibly with the conjugations and with the induced filtration.
 
-The conventions for opposed and induced filtrations follow Deligne, *Théorie de Hodge II*,
+The conventions for opposed and induced filtrations follow Deligne, _Théorie de Hodge II_,
 §1.2.1; the graded-piece comparison is the one used throughout Peters–Steenbrink, *Mixed Hodge
 Structures*, Ch. 3.
 -/
@@ -113,34 +121,35 @@ theorem map_range_lTensor_submoduleOf (hℚ : IsBaseChange ℚ ιℚ) (hℂ : Is
   simp only [Submodule.submoduleOf, Submodule.map_comap_subtype,
     inf_of_le_right (rationalToComplexSubmodule_mono hℚ hℂ hAB)]
 
-/-- The `k`-th graded piece `grᵂ_k = W_k / W_{k-1}` of an increasing rational filtration `W`.
-The lower step is viewed inside `W_k` through `Submodule.submoduleOf`. -/
+/-- The {lean}`k`-th graded piece $`\operatorname{gr}^W_k = W_k / W_{k-1}` of an increasing rational
+filtration $`W`. The lower step is viewed inside $`W_k` through {name}`Submodule.submoduleOf`. -/
 abbrev weightGradedRat (WQ : ℤ → Submodule ℚ Vℚ) (k : ℤ) : Type v :=
   WQ k ⧸ (WQ (k - 1)).submoduleOf (WQ k)
 
-/-- The `k`-th graded piece of an increasing complex filtration. -/
+/-- The {lean}`k`-th graded piece of an increasing complex filtration. -/
 abbrev weightGradedComplex (WC : ℤ → Submodule ℂ Vℂ) (k : ℤ) : Type w :=
   WC k ⧸ (WC (k - 1)).submoduleOf (WC k)
 
-/-- Two classes in the `k`-th complex graded piece agree exactly when their representatives differ
-by a vector of the step below. -/
+/-- Two classes in the {lean}`k`-th complex graded piece agree exactly when their representatives
+differ by a vector of the step below. -/
 @[simp]
 theorem weightGradedComplex_mk_eq_mk_iff (WC : ℤ → Submodule ℂ Vℂ) (k : ℤ) (x y : WC k) :
     (Submodule.Quotient.mk x : weightGradedComplex WC k) = Submodule.Quotient.mk y ↔
       (x : Vℂ) - (y : Vℂ) ∈ WC (k - 1) :=
   Submodule.Quotient.eq ((WC (k - 1)).submoduleOf (WC k))
 
-/-- A class in the `k`-th complex graded piece vanishes exactly when its representative already
-lies in the step below.
+/-- A class in the {lean}`k`-th complex graded piece vanishes exactly when its representative
+already lies in the step below.
 
-This is not a simp lemma: `Submodule.Quotient.mk_eq_zero` already simplifies its left-hand side,
-so the `simpNF` linter rejects the attribute here. -/
+This is not a simp lemma: {name}`Submodule.Quotient.mk_eq_zero` already simplifies its left-hand
+side, so the {name}`Batteries.Linter.simpNF` linter rejects the attribute here. -/
 theorem weightGradedComplex_mk_eq_zero_iff (WC : ℤ → Submodule ℂ Vℂ) (k : ℤ) (x : WC k) :
     (Submodule.Quotient.mk x : weightGradedComplex WC k) = 0 ↔ (x : Vℂ) ∈ WC (k - 1) :=
   Submodule.Quotient.mk_eq_zero ((WC (k - 1)).submoduleOf (WC k))
 
-/-- **Complexification commutes with the weight-graded quotient**: the complexification of the
-rational graded piece `grᵂ_k` is the graded piece of the complexified filtration. -/
+/-- *Complexification commutes with the weight-graded quotient*: the complexification of the
+rational graded piece $`\operatorname{gr}^W_k` is the graded piece of the complexified filtration.
+-/
 noncomputable def gradedComplexEquiv (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ) (k : ℤ) :
     ℂ ⊗[ℚ] weightGradedRat WQ k ≃ₗ[ℂ]
@@ -169,8 +178,8 @@ variable [AddCommGroup V'ℚ] [Module ℚ V'ℚ]
 variable [AddCommGroup V'ℂ] [Module ℂ V'ℂ]
 variable {ι'ℚ : V'ℤ →ₗ[ℤ] V'ℚ} {ι'ℂ : V'ℤ →ₗ[ℤ] V'ℂ}
 
-/-- The map induced on the `k`-th rational graded piece by a linear map carrying every step of one
-increasing filtration into the corresponding step of another. -/
+/-- The map induced on the {lean}`k`-th rational graded piece by a linear map carrying every step of
+one increasing filtration into the corresponding step of another. -/
 noncomputable def weightGradedRatMap (WQ : ℤ → Submodule ℚ Vℚ) (W'Q : ℤ → Submodule ℚ V'ℚ)
     (f : Vℚ →ₗ[ℚ] V'ℚ) (hf : ∀ k x, x ∈ WQ k → f x ∈ W'Q k) (k : ℤ) :
     weightGradedRat WQ k →ₗ[ℚ] weightGradedRat W'Q k :=
@@ -185,7 +194,7 @@ theorem weightGradedRatMap_mk (WQ : ℤ → Submodule ℚ Vℚ) (W'Q : ℤ → S
       Submodule.Quotient.mk ⟨f x, hf k x x.property⟩ :=
   (rfl)
 
-/-- The map induced on the `k`-th graded piece of a complex filtration by a complex-linear map
+/-- The map induced on the {lean}`k`-th graded piece of a complex filtration by a complex-linear map
 carrying every step into the corresponding step of another filtration. -/
 noncomputable def weightGradedComplexMap (WC : ℤ → Submodule ℂ Vℂ) (W'C : ℤ → Submodule ℂ V'ℂ)
     (g : Vℂ →ₗ[ℂ] V'ℂ) (hg : ∀ k x, x ∈ WC k → g x ∈ W'C k) (k : ℤ) :
@@ -248,11 +257,11 @@ theorem weightGradedRatMap_comp {V''ℚ : Type*} [AddCommGroup V''ℚ] [Module �
   simp only [weightGradedRatMap, hrestrict]
   exact Submodule.mapQ_comp _ _ _ _ _ _ _
 
-/-- **The comparison `TauCeti.Hodge.gradedComplexEquiv` is natural in the filtered map**: the
+/-- *The comparison {name}`TauCeti.Hodge.gradedComplexEquiv` is natural in the filtered map*: the
 square formed by the map induced on the rational graded pieces, its base change, and the map
 induced by the complexification on the graded pieces of the complexified filtrations, commutes.
 Preservation of the complexified filtration is not a separate hypothesis: it follows from the
-rational one by `TauCeti.Hodge.map_rationalToComplexSubmodule_le`. -/
+rational one by {name}`TauCeti.Hodge.map_rationalToComplexSubmodule_le`. -/
 theorem gradedComplexEquiv_baseChange_weightGradedRatMap (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (h'ℚ : IsBaseChange ℚ ι'ℚ) (h'ℂ : IsBaseChange ℂ ι'ℂ)
     (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ) (W'Q : ℤ → Submodule ℚ V'ℚ)
@@ -278,14 +287,15 @@ theorem gradedComplexEquiv_baseChange_weightGradedRatMap (hℚ : IsBaseChange �
 
 end Map
 
-/-- The Hodge filtration induced on the `k`-th complex graded piece: the image of `F^p ∩ W_k`
-under the quotient map `W_k → W_k / W_{k-1}`. -/
+/-- The Hodge filtration induced on the {lean}`k`-th complex graded piece: the image of
+$`F^p \cap W_k` under the quotient map $`W_k \to W_k / W_{k-1}`. -/
 noncomputable def complexGradedF (WC F : ℤ → Submodule ℂ Vℂ) (k p : ℤ) :
     Submodule ℂ (weightGradedComplex WC k) :=
   ((F p ⊓ WC k).submoduleOf (WC k)).map ((WC (k - 1)).submoduleOf (WC k)).mkQ
 
-/-- The Hodge filtration induced on the complexification of the rational graded piece `grᵂ_k`,
-transported from the complex graded piece along `gradedComplexEquiv`. -/
+/-- The Hodge filtration induced on the complexification of the rational graded piece
+$`\operatorname{gr}^W_k`, transported from the complex graded piece along
+{name}`gradedComplexEquiv`. -/
 noncomputable def gradedF (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ) (F : ℤ → Submodule ℂ Vℂ) (k p : ℤ) :
     Submodule ℂ (ℂ ⊗[ℚ] weightGradedRat WQ k) :=
@@ -307,7 +317,7 @@ theorem mem_complexGradedF_iff (WC F : ℤ → Submodule ℂ Vℂ) (k p : ℤ)
     exact ⟨y, ⟨hy, y.property⟩, rfl⟩
 
 /-- Membership in the filtration on a complexified rational graded piece is detected after
-transport to the complex graded piece and represented there by an element of `F p`. -/
+transport to the complex graded piece and represented there by an element of {lean}`F p`. -/
 @[simp]
 theorem mem_gradedF_iff (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ) (F : ℤ → Submodule ℂ Vℂ) (k p : ℤ)
@@ -358,8 +368,8 @@ theorem gradedF_of_eq_bot (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange �
   rw [gradedF, complexGradedF_of_eq_bot _ F hp, Submodule.comap_bot, LinearMap.ker_eq_bot]
   exact (gradedComplexEquiv hℚ hℂ WQ hWQ k).injective
 
-/-- Where the induced filtration on the `k`-th graded piece vanishes, the step of the Hodge
-filtration meets `W_k` inside `W_{k-1}`. -/
+/-- Where the induced filtration on the {lean}`k`-th graded piece vanishes, the step of the Hodge
+filtration meets $`W_k` inside $`W_{k-1}`. -/
 theorem inf_le_of_gradedF_eq_bot (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
     (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ) (F : ℤ → Submodule ℂ Vℂ) {k p : ℤ}
     (hp : gradedF hℚ hℂ WQ hWQ F k p = ⊥) :
@@ -376,7 +386,7 @@ theorem inf_le_of_gradedF_eq_bot (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseC
 
 /-- The Hodge filtration is separated as soon as its induced filtration is separated on every
 graded piece of a bounded weight filtration: a step that vanishes on the graded pieces of weight
-`≤ k` meets `W_k` trivially. -/
+$`\le k` meets $`W_k` trivially. -/
 theorem exists_eq_bot_of_forall_gradedF_eq_bot (hℚ : IsBaseChange ℚ ιℚ)
     (hℂ : IsBaseChange ℂ ιℂ) (WQ : ℤ → Submodule ℚ Vℚ) (hWQ : Monotone WQ)
     (F : ℤ → Submodule ℂ Vℂ) (hF : Antitone F) (hW_top : ∃ k, WQ k = ⊤)
@@ -408,8 +418,8 @@ section GradedConjugation
 
 variable (WC : ℤ → Submodule ℂ Vℂ) (ω : Conjugation Vℂ) (k : ℤ)
 
-/-- The conjugation induced on the `k`-th complex graded piece by a conjugation of the ambient
-space that stabilises the two steps `WC k` and `WC (k - 1)` the piece is built from. -/
+/-- The conjugation induced on the {lean}`k`-th complex graded piece by a conjugation of the ambient
+space that stabilises the two steps {lean}`WC k` and {lean}`WC (k - 1)` the piece is built from. -/
 noncomputable def complexGradedConjugation (hk : ∀ x ∈ WC k, ω.toEquiv x ∈ WC k)
     (hk₁ : ∀ x ∈ WC (k - 1), ω.toEquiv x ∈ WC (k - 1)) :
     Conjugation (weightGradedComplex WC k) :=
@@ -459,7 +469,7 @@ section RationalGradedConjugation
 
 variable (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ) (WQ : ℤ → Submodule ℚ Vℚ)
 
-/-- The conjugation induced on the `k`-th graded piece of a complexified rational weight
+/-- The conjugation induced on the {lean}`k`-th graded piece of a complexified rational weight
 filtration by lattice conjugation. Every step of the filtration is the complexification of a
 rational subspace, hence conjugation-stable. -/
 noncomputable def gradedComplexConjugation (k : ℤ) :
@@ -494,12 +504,13 @@ theorem map_gradedComplexConjugation_complexGradedF (F : ℤ → Submodule ℂ V
   rw [gradedComplexConjugation, map_complexGradedConjugation_complexGradedF]
   simp only [latticeConjugation_toLinearMap]
 
-/-- **The comparison `TauCeti.Hodge.gradedComplexEquiv` intertwines the conjugations**: the
+/-- *The comparison {name}`TauCeti.Hodge.gradedComplexEquiv` intertwines the conjugations*: the
 canonical conjugation of the complexified rational graded piece corresponds to the conjugation
 that lattice conjugation induces on the complex graded piece.
 
-This is what makes the pure Hodge structure carried by `ℂ ⊗[ℚ] grᵂ_k` transportable to the
-complex graded piece `(W_k)_ℂ / (W_{k-1})_ℂ`, where the Hodge filtration of a mixed Hodge
+This is what makes the pure Hodge structure carried by
+$`\mathbb{C} \otimes_{\mathbb{Q}} \operatorname{gr}^W_k` transportable to the complex graded piece
+$`(W_k)_{\mathbb{C}} / (W_{k-1})_{\mathbb{C}}`, where the Hodge filtration of a mixed Hodge
 structure lives. -/
 theorem gradedComplexEquiv_latticeConj (hWQ : Monotone WQ) (k : ℤ)
     (x : ℂ ⊗[ℚ] weightGradedRat WQ k) :
@@ -546,7 +557,7 @@ private theorem submoduleOf_rationalToComplexSubmodule_eq_bot :
   simp [Submodule.submoduleOf]
 
 /-- Across a step where the weight filtration jumps from zero to everything, the complexification
-of the rational graded piece `grᵂ_k` is the whole complex model. -/
+of the rational graded piece $`\operatorname{gr}^W_k` is the whole complex model. -/
 noncomputable def gradedEquivOfEqBotOfEqTop :
     ℂ ⊗[ℚ] weightGradedRat WQ k ≃ₗ[ℂ] Vℂ :=
   (gradedComplexEquiv hℚ hℂ WQ hWQ k).trans

@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Lie.InvariantForm.RankOne
 public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Center
 public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Decomposition
 public import TauCeti.Geometry.Lie.Adjoint.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of a compact Lie group
@@ -18,40 +21,41 @@ The Lie algebra of a compact finite-dimensional real smooth Lie group is the dir
 of its centre and derived ideal. The derived algebra is centreless and semisimple, and
 its Killing form is negative definite. On the whole Lie algebra the Killing form is
 nonpositive, with diagonal zero exactly on the centre. Unless it is abelian, the Lie algebra
-contains a copy of `so(3) ≅ 𝔰𝔲(2)`. The Lie algebra also has a root-plane decomposition, for a
+contains a copy of $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`. The Lie algebra also has a root-plane decomposition, for a
 separating invariant form, over an abelian subspace containing a regular element, and the subspace
 of any root-plane decomposition with nonzero roots is the direct sum of the centre and its part in
 the derived algebra. Connectedness is not required.
 
 ## Main results
 
-* `TauCeti.Lie.exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace`:
+* {forward}`TauCeti.Lie.exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace`:
   a symmetric positive invariant form exhibits the centre as the orthogonal complement of the
   derived ideal.
-* `TauCeti.Lie.isCompl_center_derivedSeries_one_of_compactSpace`,
-  `TauCeti.Lie.isCompl_center_derivedSeries_one_groupLieAlgebra`: the centre and derived ideal
-  complement one another.
-* `TauCeti.Lie.derivedSeries_one_eq_top_iff_center_eq_bot`: the Lie algebra is perfect exactly
-  when its centre is trivial.
-* `TauCeti.Lie.isSemisimple_derivedSeries_one_of_compactSpace`: the derived algebra is semisimple.
-* `TauCeti.Lie.hasCentralRadical_of_compactSpace`: the radical equals the centre.
-* `LeftInvariantDerivation.killingForm_self_nonpos`: the Killing form is nonpositive.
-* `LeftInvariantDerivation.killingForm_self_eq_zero_iff`: the diagonal of the Killing form
+* {forward}`TauCeti.Lie.isCompl_center_derivedSeries_one_of_compactSpace`,
+  {forward}`TauCeti.Lie.isCompl_center_derivedSeries_one_groupLieAlgebra`: the centre and derived
+  ideal complement one another.
+* {forward}`TauCeti.Lie.derivedSeries_one_eq_top_iff_center_eq_bot`: the Lie algebra is perfect
+  exactly when its centre is trivial.
+* {forward}`TauCeti.Lie.isSemisimple_derivedSeries_one_of_compactSpace`: the derived algebra is
+  semisimple.
+* {forward}`TauCeti.Lie.hasCentralRadical_of_compactSpace`: the radical equals the centre.
+* {forward}`LeftInvariantDerivation.killingForm_self_nonpos`: the Killing form is nonpositive.
+* {forward}`LeftInvariantDerivation.killingForm_self_eq_zero_iff`: the diagonal of the Killing form
   vanishes exactly on the centre.
-* `TauCeti.Lie.killingForm_derivedSeries_one_self_neg_of_compactSpace_of_ne_zero`:
+* {forward}`TauCeti.Lie.killingForm_derivedSeries_one_self_neg_of_compactSpace_of_ne_zero`:
   the derived algebra has negative-definite Killing form.
-* `TauCeti.Lie.exists_injective_lieHom_soThree_of_compactSpace`: a non-abelian Lie algebra of a
-  compact Lie group receives an injective homomorphism from `so(3) ≅ 𝔰𝔲(2)`.
-* `TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra`: the Lie algebra carries a
+* {forward}`TauCeti.Lie.exists_injective_lieHom_soThree_of_compactSpace`: a non-abelian Lie algebra
+  of a compact Lie group receives an injective homomorphism from $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.
+* {forward}`TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra`: the Lie algebra carries a
   separating invariant form and a root-plane decomposition, with two-dimensional planes, over an
   abelian subspace containing a regular element.
-* `TauCeti.IsRootPlaneDecomposition.isCompl_comap_center_comap_derivedSeries_of_compactSpace`:
-  the subspace `t` of a root-plane decomposition with nonzero roots is the direct sum of the
-  centre and of `t ∩ [𝔤, 𝔤]`.
+* {forward}`TauCeti.IsRootPlaneDecomposition.isCompl_comap_center_comap_derivedSeries_of_compactSpace`:
+  the subspace $`t` of a root-plane decomposition with nonzero roots is the direct sum of the centre
+  and of $`t \cap [\mathfrak{g}, \mathfrak{g}]`.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Definition 12.1.1, Lemma 12.1.2, Proposition 12.1.4, and Remark 12.2.14.
 -/
 
@@ -165,9 +169,9 @@ theorem killingForm_derivedSeries_one_self_neg_of_compactSpace_of_ne_zero
     exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace (I := I) (G := G)
   exact B.killingForm_derivedSeries_one_self_neg_of_posDef_of_ne_zero hsymm hpos hinv X hX
 
-/-- **A non-abelian Lie algebra of a compact Lie group contains `so(3) ≅ 𝔰𝔲(2)`.** If the Lie
+/-- *A non-abelian Lie algebra of a compact Lie group contains $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.* If the Lie
 algebra of a compact finite-dimensional real smooth Lie group is not abelian, it receives an
-injective Lie algebra homomorphism from `so(3)`. -/
+injective Lie algebra homomorphism from $`\operatorname{so}(3)`. -/
 theorem exists_injective_lieHom_soThree_of_compactSpace
     (hG : ¬IsLieAbelian (LeftInvariantDerivation I G)) :
     ∃ f : Orthogonal.so (Fin 3) ℝ →ₗ⁅ℝ⁆ LeftInvariantDerivation I G, Function.Injective f := by
@@ -175,10 +179,10 @@ theorem exists_injective_lieHom_soThree_of_compactSpace
     exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace (I := I) (G := G)
   exact B.exists_injective_lieHom_soThree hsymm hpos hinv hG
 
-/-- **A root-plane decomposition of the Lie algebra of a compact Lie group.** The Lie algebra `𝔤`
-of a compact Lie group carries a separating invariant form `B` and a root-plane decomposition
-`𝔤 = t + Σ F_k` for `B`, with planes of dimension two, over an abelian subspace `t` containing a
-regular element, at which no root vanishes. -/
+/-- *A root-plane decomposition of the Lie algebra of a compact Lie group.* The Lie algebra
+$`\mathfrak{g}` of a compact Lie group carries a separating invariant form $`B` and a root-plane
+decomposition $`\mathfrak{g} = t + \Sigma F_k` for $`B`, with planes of dimension two, over an
+abelian subspace $`t` containing a regular element, at which no root vanishes. -/
 theorem _root_.TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra :
     ∃ (B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)) (t : Submodule ℝ (GroupLieAlgebra I G))
       (r : ℕ) (α : Fin r → Module.Dual ℝ t) (F : Fin r → Submodule ℝ (GroupLieAlgebra I G))
@@ -207,10 +211,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **The torus splits into the centre and a semisimple part.** In a root-plane decomposition with
-nonzero roots over a subspace `t` of the Lie algebra `𝔤` of a compact Lie group, `t` is the direct
-sum of the centre of `𝔤`, which lies in `t`, and its part `t ∩ [𝔤, 𝔤]` in the derived algebra. No
-condition on the invariant form `B` of the decomposition is needed. -/
+/-- *The torus splits into the centre and a semisimple part.* In a root-plane decomposition with
+nonzero roots over a subspace {lean}`t` of the Lie algebra $`\mathfrak{g}` of a compact Lie group,
+{lean}`t` is the direct sum of the centre of $`\mathfrak{g}`, which lies in {lean}`t`, and its part
+$`t \cap [\mathfrak{g}, \mathfrak{g}]` in the derived algebra. No condition on the invariant form
+{lean}`B` of the decomposition is needed. -/
 theorem isCompl_comap_center_comap_derivedSeries_of_compactSpace
     {ι : Type*} [Finite ι] {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Module.Dual ℝ t}

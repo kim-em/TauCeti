@@ -21,98 +21,113 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Sphere
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contact form of the unit sphere of a symplectic vector space
 
-Let `ω` be a linear symplectic form on a finite-dimensional real inner product space `E`, with
-radial primitive `λₓ(v) = ω(x, v) / 2` (`TauCeti.SymplecticForm.radialPrimitive`, in
-`TauCeti.Geometry.Symplectic.Liouville.Radial.Basic`) and Liouville field `Z(x) = x / 2`. Then `Z`
-points outwards along the unit sphere `S = sphere 0 1`, since `⟪x, x / 2⟫ = 1 / 2` there. So the
-unit sphere is a hypersurface of restricted contact type with primitive `λ`
-(`TauCeti.SymplecticForm.isRestrictedContactType_sphere`), and the restriction
-`α = λ|S` (`TauCeti.SymplecticForm.sphereContactForm`) is a contact form on `S`
-(`TauCeti.SymplecticForm.isContactForm_sphereContactForm`). No compatibility between `ω` and the
-inner product is needed. For `E = ℝ^(2n+2)` with coordinates `(x, y)` and `ω = 2 Σⱼ dxⱼ ∧ dyⱼ`,
-`α` is the standard contact form `Σⱼ (xⱼ dyⱼ - yⱼ dxⱼ)` of `S^(2n+1)`.
+Let $`\omega` be a linear symplectic form on a finite-dimensional real inner product space $`E`,
+with radial primitive $`\lambda_x(v) = \omega(x, v) / 2`
+({name}`TauCeti.SymplecticForm.radialPrimitive`, in
+{module}`TauCeti.Geometry.Symplectic.Liouville.Radial.Basic`) and Liouville field $`Z(x) = x / 2`.
+Then $`Z` points outwards along the unit sphere $`S = \operatorname{sphere}(0, 1)`, since
+$`\langle x, x / 2 \rangle = 1 / 2` there. So the unit sphere is a hypersurface of restricted
+contact type with primitive $`\lambda`
+({forward}`TauCeti.SymplecticForm.isRestrictedContactType_sphere`), and the restriction
+$`\alpha = \lambda|_S` ({forward}`TauCeti.SymplecticForm.sphereContactForm`) is a contact form on
+$`S` ({forward}`TauCeti.SymplecticForm.isContactForm_sphereContactForm`). No compatibility between
+$`\omega` and the inner product is needed. For $`E = \mathbb{R}^{2n+2}` with coordinates $`(x, y)`
+and $`\omega = 2 \Sigma_j dx_j \land dy_j`, $`\alpha` is the standard contact form
+$`\Sigma_j (x_j \, dy_j - y_j \, dx_j)` of $`S^{2n+1}`.
 
-The Reeb vector field of `α` is computed through the map `K` determined by
-`ω(u, K v) = ⟪u, v⟫`: in ambient coordinates it is `R_α(x) = 2 K x`
-(`TauCeti.SymplecticForm.mvfderiv_reebVectorField_sphereContactForm`). When the inner product is
-the metric `ω(u, J v)` of a compatible complex structure `J`, then `K = J`, and the Reeb flow
-rotates each point along the complex line through it. For the standard form above `K x = J x / 2`,
-so `R_α(z) = i z` on `S^(2n+1) ⊂ ℂ^(n+1)`, the generator of the Hopf fibration.
+The Reeb vector field of $`\alpha` is computed through the map $`K` determined by
+$`\omega(u, K v) = \langle u, v \rangle`: in ambient coordinates it is $`R_{\alpha}(x) = 2 K x`
+({forward}`TauCeti.SymplecticForm.mvfderiv_reebVectorField_sphereContactForm`). When the inner
+product is the metric $`\omega(u, J v)` of a compatible complex structure $`J`, then $`K = J`, and
+the Reeb flow rotates each point along the complex line through it. For the standard form above
+$`K x = J x / 2`, so $`R_{\alpha}(z) = i z` on $`S^{2n+1} \subset \mathbb{C}^{n+1}`, the generator
+of the Hopf fibration.
 
-The inclusion of the sphere pulls `ω` back to `dα`
-(`TauCeti.SymplecticForm.mpullback_coe_sphere_constSmooth`), so the kernel of the form induced by
-`ω` on `S`, its characteristic line, is spanned by the Reeb vector of `α`
-(`TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`): it is a line, of the codimension
-one of `S` (`TauCeti.SymplecticForm.finrank_ker_bilinFormAt_mpullback_coe_sphere`). Read in `E`,
-the characteristic line at `x` is `ℝ (K x)`
-(`TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`). For `ℂⁿ` with
-`ω = Σⱼ dxⱼ ∧ dyⱼ`, `K` is multiplication by `i`, so the characteristic line of `S²ⁿ⁻¹` at `z` is
-`ℝ (i z)`, the tangent line of the Hopf circle `t ↦ e^{it} z` through `z`; this is the form in
-which the null directions of `Im ⟪·, ·⟫_ℂ` on `S²ⁿ⁺¹ ⊂ ℂⁿ⁺¹` are used to build the Fubini–Study
-form (`TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`).
+The inclusion of the sphere pulls $`\omega` back to $`d\alpha`
+({forward}`TauCeti.SymplecticForm.mpullback_coe_sphere_constSmooth`), so the kernel of the form
+induced by $`\omega` on $`S`, its characteristic line, is spanned by the Reeb vector of $`\alpha`
+({forward}`TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`): it is a line, of the
+codimension one of $`S`
+({forward}`TauCeti.SymplecticForm.finrank_ker_bilinFormAt_mpullback_coe_sphere`). Read in $`E`, the
+characteristic line at $`x` is $`\mathbb{R} (K x)`
+({forward}`TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`). For $`\mathbb{C}^n`
+with $`\omega = \Sigma_j dx_j \land dy_j`, $`K` is multiplication by $`i`, so the characteristic
+line of $`S^{2n-1}` at $`z` is $`\mathbb{R} (i z)`, the tangent line of the Hopf circle
+$`t \mapsto e^{it} z` through $`z`; this is the form in which the null directions of
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` on
+$`S^{2n+1} \subset \mathbb{C}^{n+1}` are used to build the Fubini–Study form
+({name (scope := "TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Symplectic")}`TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`).
 
-For `E = ℂ^ι` with its Kähler form `Ω(v, w) = Im ⟪v, w⟫_ℂ`, the contact form `λ|S` is invariant
-under the circle action `z ↦ u z` of the unit complex numbers
-(`TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`), since multiplication by `u` preserves
-the Hermitian inner product. It takes the value `Im a / 2` on a tangent vector reading as `a z`
-(`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`), so `1 / 2` on the
-generator `i z` of that action
-(`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`).
+For $`E = \mathbb{C}^{\iota}` with its Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`, the contact form
+$`\lambda|_S` is invariant under the circle action $`z \mapsto u z` of the unit complex numbers
+({forward}`TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`), since multiplication by $`u`
+preserves the Hermitian inner product. It takes the value $`\operatorname{Im} a / 2` on a tangent
+vector reading as $`a z`
+({forward}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`), so $`1 / 2` on the
+generator $`i z` of that action
+({forward}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`).
 
 When the inner product is a multiple of the metric of a compatible complex structure,
-`ω(v, J w) = c ⟪v, w⟫`, then `K = J / c`, and the Reeb orbits are the great circles
-`cos (2 t / c) x + sin (2 t / c) J x` of the complex lines through the points of `S`, the fibres
-of the Hopf fibration
-(`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`), since the
-solutions of `γ' = θ J γ` are rotations
-(`TauCeti.AlmostComplexStructure.eq_cos_smul_add_sin_smul_of_hasDerivAt`). Every orbit is closed
-with minimal period `|c| π`
-(`TauCeti.SymplecticForm.periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm`), and
-the Reeb periods of the sphere are exactly the multiples `k c π`
-(`TauCeti.SymplecticForm.exists_periodic_reebVectorField_sphereContactForm_iff`). For
-`ω = Σⱼ dqⱼ ∧ dpⱼ` on `ℝ²ⁿ` the scale is `c = 1` and the minimal period is `π`; for the standard
-form `ω = 2 Σⱼ dxⱼ ∧ dyⱼ` on `ℂⁿ⁺¹` it is `c = 2`, the Reeb flow is the Hopf flow `z ↦ e^{it} z`
-and the minimal period is `2π` (`TauCeti.Geometry.Contact.Sphere.Hopf`).
+$`\omega(v, J w) = c \langle v, w \rangle`, then $`K = J / c`, and the Reeb orbits are the great
+circles $`\cos (2 t / c) x + \sin (2 t / c) J x` of the complex lines through the points of $`S`,
+the fibres of the Hopf fibration
+({forward}`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`), since
+the solutions of $`\gamma' = \theta J \gamma` are rotations
+({name}`TauCeti.AlmostComplexStructure.eq_cos_smul_add_sin_smul_of_hasDerivAt`). Every orbit is
+closed with minimal period $`|c| \pi`
+({forward}`TauCeti.SymplecticForm.periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm`),
+and the Reeb periods of the sphere are exactly the multiples $`k c \pi`
+({forward}`TauCeti.SymplecticForm.exists_periodic_reebVectorField_sphereContactForm_iff`). For
+$`\omega = \Sigma_j dq_j \land dp_j` on $`\mathbb{R}^{2n}` the scale is $`c = 1` and the minimal
+period is $`\pi`; for the standard form $`\omega = 2 \Sigma_j dx_j \land dy_j` on
+$`\mathbb{C}^{n+1}` it is $`c = 2`, the Reeb flow is the Hopf flow $`z \mapsto e^{it} z` and the
+minimal period is $`2\pi` ({module -checked}`TauCeti.Geometry.Contact.Sphere.Hopf`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.sphereContactForm`: the restriction of the radial primitive to the unit
-  sphere.
+* {forward}`TauCeti.SymplecticForm.sphereContactForm`: the restriction of the radial primitive to
+  the unit sphere.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.isRestrictedContactType_sphere`: the unit sphere is of restricted
+* {forward}`TauCeti.SymplecticForm.isRestrictedContactType_sphere`: the unit sphere is of restricted
   contact type.
-* `TauCeti.SymplecticForm.isContactForm_sphereContactForm`: `λ|S` is a contact form.
-* `TauCeti.SymplecticForm.mvfderiv_reebVectorField_sphereContactForm`: its Reeb vector field.
-* `TauCeti.SymplecticForm.mpullback_coe_sphere_constSmooth`: the form induced by `ω` on the
-  sphere is the exterior derivative of its contact form.
-* `TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`: the characteristic line of the
-  sphere is spanned by its Reeb vector field.
-* `TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`: read in the ambient space,
-  the characteristic line at `x` is `ℝ (K x)`, the Hopf direction.
-* `TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`: for the Kähler form of `ℂ^ι`, it is
-  invariant under the circle action.
-* `TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`,
-  `TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`: for the Kähler form of
-  `ℂ^ι`, it takes the value `Im a / 2` on a vector reading as `a z`, so `1 / 2` on the generator
-  `i z` of the circle action.
-* `TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`: the Reeb
-  orbits of the unit sphere are the great circles `cos (2 t / c) x + sin (2 t / c) J x`.
-* `TauCeti.SymplecticForm.periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm`:
-  every Reeb orbit has the periods `k c π`, and no others.
-* `TauCeti.SymplecticForm.exists_periodic_reebVectorField_sphereContactForm_iff`: the Reeb periods
-  of the unit sphere are the multiples of `c π`.
+* {forward}`TauCeti.SymplecticForm.isContactForm_sphereContactForm`: $`\lambda|_S` is a contact
+  form.
+* {forward}`TauCeti.SymplecticForm.mvfderiv_reebVectorField_sphereContactForm`: its Reeb vector
+  field.
+* {forward}`TauCeti.SymplecticForm.mpullback_coe_sphere_constSmooth`: the form induced by $`\omega`
+  on the sphere is the exterior derivative of its contact form.
+* {forward}`TauCeti.SymplecticForm.ker_bilinFormAt_mpullback_coe_sphere`: the characteristic line of
+  the sphere is spanned by its Reeb vector field.
+* {forward}`TauCeti.SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere`: read in the ambient
+  space, the characteristic line at $`x` is $`\mathbb{R} (K x)`, the Hopf direction.
+* {forward}`TauCeti.SymplecticForm.mpullback_smul_sphereContactForm`: for the Kähler form of
+  $`\mathbb{C}^{\iota}`, it is invariant under the circle action.
+* {forward}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_smul`,
+  {forward}`TauCeti.SymplecticForm.sphereContactForm_apply_of_mvfderiv_eq_I_smul`: for the Kähler
+  form of $`\mathbb{C}^{\iota}`, it takes the value $`\operatorname{Im} a / 2` on a vector reading
+  as $`a z`, so $`1 / 2` on the generator $`i z` of the circle action.
+* {forward}`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`: the Reeb
+  orbits of the unit sphere are the great circles $`\cos (2 t / c) x + \sin (2 t / c) J x`.
+* {forward}`TauCeti.SymplecticForm.periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm`:
+  every Reeb orbit has the periods $`k c \pi`, and no others.
+* {forward}`TauCeti.SymplecticForm.exists_periodic_reebVectorField_sphereContactForm_iff`: the Reeb
+  periods of the unit sphere are the multiples of $`c \pi`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
-  Example 2.1.7 (the standard contact structure on `S^(2n+1)`) and Section 1.4.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
+  Example 2.1.7 (the standard contact structure on $`S^{2n+1}`) and Section 1.4.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type, star-shaped hypersurfaces).
 -/
 
@@ -130,8 +145,8 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- A nonzero multiple `x ↦ c • x` of the position field is transverse to the unit sphere: its
-inner product with the outward normal `x` is `c`. -/
+/-- A nonzero multiple $`x \mapsto c \cdot x` of the position field is transverse to the unit
+sphere: its inner product with the outward normal $`x` is {lean}`c`. -/
 theorem isTransverseAlong_smul_coe_sphere {c : ℝ} (hc : c ≠ 0) :
     IsTransverseAlong (I := 𝓘(ℝ, E)) (𝓡 n) (fun x : E ↦ c • x)
       ((↑) : sphere (0 : E) 1 → E) := by
@@ -148,9 +163,9 @@ namespace SymplecticForm
 
 variable [FiniteDimensional ℝ E] (ω : SymplecticForm E)
 
-/-- **The unit sphere of a symplectic vector space is of restricted contact type**, for the
-constant form `ω` and its radial primitive `λₓ(v) = ω(x, v) / 2`, with Liouville field
-`x ↦ x / 2`. -/
+/-- *The unit sphere of a symplectic vector space is of restricted contact type*, for the constant
+form {lean}`ω` and its radial primitive $`\lambda_x(v) = \omega(x, v) / 2`, with Liouville field
+$`x \mapsto x / 2`. -/
 theorem isRestrictedContactType_sphere :
     IsRestrictedContactType (𝓡 n) ω.constSmooth.val ω.radialPrimitive.val
       ((↑) : sphere (0 : E) 1 → E) :=
@@ -160,8 +175,9 @@ theorem isRestrictedContactType_sphere :
     ω.constSmooth_interior_two_inv_smul, isTransverseAlong_smul_coe_sphere (by norm_num)⟩
 
 variable (n) in
-/-- The restriction `λ|S` of the radial primitive `λₓ(v) = ω(x, v) / 2` to the unit sphere `S`.
-It is a contact form (`TauCeti.SymplecticForm.isContactForm_sphereContactForm`). -/
+/-- The restriction $`\lambda|_S` of the radial primitive $`\lambda_x(v) = \omega(x, v) / 2` to the
+unit sphere $`S`. It is a contact form
+({forward}`TauCeti.SymplecticForm.isContactForm_sphereContactForm`). -/
 def sphereContactForm : SmoothForm (𝓡 n) (sphere (0 : E) 1) ℝ 1 :=
   SmoothForm.mpullback (↑) contMDiff_coe_sphere ω.radialPrimitive
 
@@ -170,8 +186,8 @@ theorem sphereContactForm_def :
     ω.sphereContactForm n = SmoothForm.mpullback (↑) contMDiff_coe_sphere ω.radialPrimitive :=
   (rfl)
 
-/-- The contact form of the sphere evaluates a tangent vector `v` at `x` as `ω(x, v) / 2`, with
-`v` read in `E`. -/
+/-- The contact form of the sphere evaluates a tangent vector {lean}`v` at {lean}`x` as
+$`\omega(x, v) / 2`, with {lean}`v` read in {lean}`E`. -/
 @[simp]
 theorem sphereContactForm_apply (x : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) x) :
     (ω.sphereContactForm n).val x ![v] =
@@ -187,7 +203,7 @@ theorem sphereContactForm_apply (x : sphere (0 : E) 1) (v : TangentSpace (𝓡 n
       ((mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply _ _ _).trans
         (NormedSpace.fromTangentSpace_apply _ _)).symm)
 
-/-- The exterior derivative of the contact form of the sphere is the restriction of `ω`. -/
+/-- The exterior derivative of the contact form of the sphere is the restriction of {lean}`ω`. -/
 @[simp]
 theorem mextDeriv_sphereContactForm_apply (x : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) x) :
     mextDeriv (ω.sphereContactForm n).val x ![v, w] =
@@ -210,8 +226,8 @@ theorem mextDeriv_sphereContactForm_apply (x : sphere (0 : E) 1) (v w : TangentS
     ((mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply _ _ _).trans
       (NormedSpace.fromTangentSpace_apply _ _)).symm)
 
-/-- **The standard contact form of the sphere.** The restriction to the unit sphere of the radial
-primitive `λₓ(v) = ω(x, v) / 2` of a linear symplectic form is a contact form. -/
+/-- *The standard contact form of the sphere.* The restriction to the unit sphere of the radial
+primitive $`\lambda_x(v) = \omega(x, v) / 2` of a linear symplectic form is a contact form. -/
 theorem isContactForm_sphereContactForm : (ω.sphereContactForm n).IsContactForm := by
   refine (ω.isRestrictedContactType_sphere (n := n)).isContactType.isContactForm_mpullback
     ω.isNondegenerate_constSmooth contMDiff_coe_sphere (fun x ↦ ?_) ?_
@@ -221,9 +237,10 @@ theorem isContactForm_sphereContactForm : (ω.sphereContactForm n).IsContactForm
       mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, hvw]
   · rw [finrank_euclideanSpace_fin, (Fact.out : finrank ℝ E = n + 1)]
 
-/-- **The Reeb vector field of the sphere.** Let `K` be a map with `ω(u, K v) = ⟪u, v⟫` for all
-`u` and `v`, such as a compatible complex structure whose metric is the inner product. Then the
-Reeb vector field of the contact form `λ|S` is `x ↦ 2 K x`, read in `E`. -/
+/-- *The Reeb vector field of the sphere.* Let {lean}`K` be a map with
+$`\omega(u, K v) = \langle u, v \rangle` for all $`u` and $`v`, such as a compatible complex
+structure whose metric is the inner product. Then the Reeb vector field of the contact form
+$`\lambda|_S` is $`x \mapsto 2 K x`, read in {lean}`E`. -/
 theorem mvfderiv_reebVectorField_sphereContactForm {K : E → E}
     (hK : ∀ u v, ω u (K v) = ⟪u, v⟫_ℝ) (x : sphere (0 : E) 1) :
     mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) x ((ω.sphereContactForm n).reebVectorField x) =
@@ -251,9 +268,9 @@ theorem mvfderiv_reebVectorField_sphereContactForm {K : E → E}
     rw [mextDeriv_sphereContactForm_apply, hw, ← ω.neg_eq]
     simp only [map_smul, h, smul_zero, neg_zero]
 
-/-- **The form induced on the sphere is exact.** The inclusion of the unit sphere pulls the
-constant form `ω` back to `dα`, the exterior derivative of the contact form `α = λ|S` given by the
-radial primitive `λₓ(v) = ω(x, v) / 2`. -/
+/-- *The form induced on the sphere is exact.* The inclusion of the unit sphere pulls the constant
+form {lean}`ω` back to $`d\alpha`, the exterior derivative of the contact form
+$`\alpha = \lambda|_S` given by the radial primitive $`\lambda_x(v) = \omega(x, v) / 2`. -/
 theorem mpullback_coe_sphere_constSmooth :
     SmoothForm.mpullback ((↑) : sphere (0 : E) 1 → E) contMDiff_coe_sphere ω.constSmooth =
       mextDerivₗ (𝓡 n) 1 (ω.sphereContactForm n) := by
@@ -261,9 +278,9 @@ theorem mpullback_coe_sphere_constSmooth :
   rw [SmoothForm.eval₂_mpullback, eval₂_constSmooth_mfderiv_eq, SmoothBundleForm.eval₂_apply,
     mextDerivₗ_apply, mextDeriv_sphereContactForm_apply]
 
-/-- **The characteristic line of the sphere is spanned by its Reeb vector field.** At each point
-`x` of the unit sphere, the kernel of the form induced by `ω` is the line spanned by the Reeb
-vector of the contact form `λ|S`. -/
+/-- *The characteristic line of the sphere is spanned by its Reeb vector field.* At each point
+{lean}`x` of the unit sphere, the kernel of the form induced by {lean}`ω` is the line spanned by the
+Reeb vector of the contact form $`\lambda|_S`. -/
 theorem ker_bilinFormAt_mpullback_coe_sphere (x : sphere (0 : E) 1) :
     LinearMap.ker ((SmoothForm.mpullback ((↑) : sphere (0 : E) 1 → E) contMDiff_coe_sphere
         ω.constSmooth).bilinFormAt x) =
@@ -273,7 +290,7 @@ theorem ker_bilinFormAt_mpullback_coe_sphere (x : sphere (0 : E) 1) :
   rw [← ω.mextDerivₗ_radialPrimitive]
   exact SmoothForm.ker_bilinFormAt_mpullback_mextDerivₗ contMDiff_coe_sphere hα x
 
-/-- The characteristic line of the sphere is a line: the kernel of the form induced by `ω` has
+/-- The characteristic line of the sphere is a line: the kernel of the form induced by {lean}`ω` has
 dimension one, the codimension of the sphere. -/
 theorem finrank_ker_bilinFormAt_mpullback_coe_sphere (x : sphere (0 : E) 1) :
     finrank ℝ (LinearMap.ker ((SmoothForm.mpullback ((↑) : sphere (0 : E) 1 → E)
@@ -282,11 +299,11 @@ theorem finrank_ker_bilinFormAt_mpullback_coe_sphere (x : sphere (0 : E) 1) :
   exact finrank_span_singleton
     ((ω.isContactForm_sphereContactForm (n := n)).reebVectorField_ne_zero x)
 
-/-- **The characteristic line of the sphere is the Hopf direction.** Let `K` be a map with
-`ω(u, K v) = ⟪u, v⟫` for all `u` and `v`, such as a compatible complex structure whose metric is
-the inner product. Read in the ambient space, the characteristic line of the unit sphere at `x` is
-the line `ℝ (K x)`. For `ℂⁿ` with its standard symplectic form, `K x = i x`, and this is the
-direction of the Hopf circle through `x`. -/
+/-- *The characteristic line of the sphere is the Hopf direction.* Let {lean}`K` be a map with
+$`\omega(u, K v) = \langle u, v \rangle` for all $`u` and $`v`, such as a compatible complex
+structure whose metric is the inner product. Read in the ambient space, the characteristic line of
+the unit sphere at {lean}`x` is the line $`\mathbb{R} (K x)`. For $`\mathbb{C}^n` with its standard
+symplectic form, $`K x = i x`, and this is the direction of the Hopf circle through {lean}`x`. -/
 theorem map_ker_bilinFormAt_mpullback_coe_sphere {K : E → E} (hK : ∀ u v, ω u (K v) = ⟪u, v⟫_ℝ)
     (x : sphere (0 : E) 1) :
     (LinearMap.ker ((SmoothForm.mpullback ((↑) : sphere (0 : E) 1 → E) contMDiff_coe_sphere
@@ -310,9 +327,11 @@ namespace SymplecticForm
 variable {ι : Type*} [Fintype ι] {d : ℕ} [Fact (finrank ℝ (EuclideanSpace ℂ ι) = d + 1)]
   {Ω : SymplecticForm (EuclideanSpace ℂ ι)}
 
-/-- **The contact form of the sphere of `ℂ^ι` is invariant under the circle action.** For the
-Kähler form `Ω(v, w) = Im ⟪v, w⟫_ℂ` of `ℂ^ι`, the rotation `z ↦ u z` of the unit sphere by a unit
-complex number `u` pulls the contact form `λ|S` back to itself. -/
+/-- *The contact form of the sphere of $`\mathbb{C}^{\iota}` is invariant under the circle action.*
+For the Kähler form $`\Omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^{\iota}`, the rotation $`z \mapsto u z` of the unit sphere by a unit complex number
+{lean}`u` pulls the contact form $`\lambda|_S` back to itself.
+-/
 theorem mpullback_smul_sphereContactForm (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) (u : Circle) :
     SmoothForm.mpullback (fun z : sphere (0 : EuclideanSpace ℂ ι) 1 ↦ u • z)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓡 1) u) (Ω.sphereContactForm d) =
@@ -338,10 +357,11 @@ theorem mpullback_smul_sphereContactForm (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_�
   rw [hv, SmoothForm.mpullback_apply_one, sphereContactForm_apply, sphereContactForm_apply, hd, hL,
     hΩ, hΩ, Circle.coe_smul_sphere, inner_smul_smul_of_norm_eq_one (Circle.norm_coe u)]
 
-/-- **The contact form on a complex multiple of the position.** For the Kähler form
-`Ω(v, w) = Im ⟪v, w⟫_ℂ` of `ℂ^ι`, the contact form `λ|S` takes the value `Im a / 2` on a tangent
-vector at `z` that reads as `a z`, for a complex number `a`. Tangent to the sphere, `a z` is a
-velocity of the circle action exactly when `a` is purely imaginary. -/
+/-- *The contact form on a complex multiple of the position.* For the Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}` of $`\mathbb{C}^{\iota}`, the
+contact form $`\lambda|_S` takes the value $`\operatorname{Im} a / 2` on a tangent vector at
+{lean}`z` that reads as $`a z`, for a complex number {lean}`a`. Tangent to the sphere, $`a z` is a
+velocity of the circle action exactly when {lean}`a` is purely imaginary. -/
 theorem sphereContactForm_apply_of_mvfderiv_eq_smul (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im)
     {z : sphere (0 : EuclideanSpace ℂ ι) 1} {v : TangentSpace (𝓡 d) z} {a : ℂ}
     (hv : mvfderiv (𝓡 d) ((↑) : sphere (0 : EuclideanSpace ℂ ι) 1 → EuclideanSpace ℂ ι) z v =
@@ -351,9 +371,10 @@ theorem sphereContactForm_apply_of_mvfderiv_eq_smul (hΩ : ∀ v w, Ω v w = (�
     norm_eq_of_mem_sphere z]
   simp [div_eq_inv_mul]
 
-/-- **The contact form on the generator of the circle action.** For the Kähler form
-`Ω(v, w) = Im ⟪v, w⟫_ℂ` of `ℂ^ι`, the contact form `λ|S` takes the value `1 / 2` on a tangent
-vector at `z` that reads as `i z`, the velocity of the circle orbit `t ↦ e^(it) z`. -/
+/-- *The contact form on the generator of the circle action.* For the Kähler form
+$`\Omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}` of $`\mathbb{C}^{\iota}`, the
+contact form $`\lambda|_S` takes the value $`1 / 2` on a tangent vector at {lean}`z` that reads as
+$`i z`, the velocity of the circle orbit $`t \mapsto e^{it} z`. -/
 theorem sphereContactForm_apply_of_mvfderiv_eq_I_smul (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im)
     {z : sphere (0 : EuclideanSpace ℂ ι) 1} {v : TangentSpace (𝓡 d) z}
     (hv : mvfderiv (𝓡 d) ((↑) : sphere (0 : EuclideanSpace ℂ ι) 1 → EuclideanSpace ℂ ι) z v =
@@ -378,10 +399,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {n : ℕ} [Fact (finrank ℝ E = n + 1)] {ω : SymplecticForm E} {J : AlmostComplexStructure E}
 
 omit [FiniteDimensional ℝ E] in
-/-- The great circles `t ↦ cos (θ t) x + sin (θ t) J x` through the points of the unit sphere stay
-on it: if the inner product is a multiple of the metric `ω(·, J ·)`, then `J` is an isometry, so
-the vectors `x` and `J x` are orthonormal and the circle is the isometric image of the unit circle
-of `ℂ`. -/
+/-- The great circles $`t \mapsto \cos (\theta t) x + \sin (\theta t) J x` through the points of the
+unit sphere stay on it: if the inner product is a multiple of the metric $`\omega(\cdot, J \cdot)`,
+then {lean}`J` is an isometry, so the vectors {lean}`x` and {lean}`J x` are orthonormal and the
+circle is the isometric image of the unit circle of $`\mathbb{C}`. -/
 private theorem cos_smul_add_sin_smul_mem_sphere {c : ℝ}
     (hg : ∀ v w, ω v (J w) = c * ⟪v, w⟫) {x : E} (hx : x ∈ sphere (0 : E) 1) (θ : ℝ) :
     Real.cos θ • x + Real.sin θ • J x ∈ sphere (0 : E) 1 := by
@@ -392,11 +413,12 @@ private theorem cos_smul_add_sin_smul_mem_sphere {c : ℝ}
     Complex.norm_exp_ofReal_mul_I] at h
   rwa [mem_sphere_zero_iff_norm]
 
-/-- **The Reeb orbits of the unit sphere are great circles.** If the inner product of `E` is a
-multiple of the metric `ω(·, J ·)`, `ω(v, J w) = c ⟪v, w⟫`, a curve `γ` on the unit sphere is an
-integral curve of the Reeb vector field of the contact form `λ|S` exactly when it is the rotation
-`t ↦ cos (2 t / c) γ(0) + sin (2 t / c) J γ(0)` of its initial point along the complex line of `J`
-through it. These great circles are the fibres of the Hopf fibration. -/
+/-- *The Reeb orbits of the unit sphere are great circles.* If the inner product of {lean}`E` is a
+multiple of the metric $`\omega(\cdot, J \cdot)`, $`\omega(v, J w) = c \langle v, w \rangle`, a
+curve {lean}`γ` on the unit sphere is an integral curve of the Reeb vector field of the contact form
+$`\lambda|_S` exactly when it is the rotation
+$`t \mapsto \cos (2 t / c) \gamma(0) + \sin (2 t / c) J \gamma(0)` of its initial point along the
+complex line of {lean}`J` through it. These great circles are the fibres of the Hopf fibration. -/
 theorem isMIntegralCurve_reebVectorField_sphereContactForm_iff {c : ℝ}
     (hg : ∀ v w, ω v (J w) = c * ⟪v, w⟫) {γ : ℝ → sphere (0 : E) 1} :
     IsMIntegralCurve γ (ω.sphereContactForm n).reebVectorField ↔
@@ -434,10 +456,11 @@ theorem isMIntegralCurve_reebVectorField_sphereContactForm_iff {c : ℝ}
     rw [ω.mvfderiv_reebVectorField_sphereContactForm hK, smul_smul, ← div_eq_mul_inv]
     exact J.hasDerivAt_cos_smul_add_sin_smul (2 / c) (γ 0 : E) t
 
-/-- **The periods of a Reeb orbit of the unit sphere.** If the inner product of `E` is a multiple
-of the metric `ω(·, J ·)`, `ω(v, J w) = c ⟪v, w⟫`, every integral curve of the Reeb vector field of
-the contact form `λ|S` has period `T` exactly when `T` is an integer multiple of `c π`: every Reeb
-orbit is closed, with minimal period `|c| π`. -/
+/-- *The periods of a Reeb orbit of the unit sphere.* If the inner product of {lean}`E` is a
+multiple of the metric $`\omega(\cdot, J \cdot)`, $`\omega(v, J w) = c \langle v, w \rangle`, every
+integral curve of the Reeb vector field of the contact form $`\lambda|_S` has period {lean}`T`
+exactly when {lean}`T` is an integer multiple of $`c \pi`: every Reeb orbit is closed, with minimal
+period $`|c| \pi`. -/
 theorem periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm {c : ℝ}
     (hg : ∀ v w, ω v (J w) = c * ⟪v, w⟫) {γ : ℝ → sphere (0 : E) 1}
     (hγ : IsMIntegralCurve γ (ω.sphereContactForm n).reebVectorField) (T : ℝ) :
@@ -457,12 +480,13 @@ theorem periodic_iff_of_isMIntegralCurve_reebVectorField_sphereContactForm {c : 
   · rw [hk]
     field_simp
 
-/-- **The Reeb periods of the unit sphere.** If the inner product of `E` is a multiple of the
-metric `ω(·, J ·)`, `ω(v, J w) = c ⟪v, w⟫`, the Reeb vector field of the contact form `λ|S` of the
-unit sphere has a `T`-periodic integral curve exactly when `T` is an integer multiple of `c π`.
-For `ℝ²ⁿ` with `ω = Σ dqⱼ ∧ dpⱼ`, where `c = 1`, these are the periods `k π` of the closed Reeb
-orbits of `∂D²ⁿ`, the `k`-fold covers of the simple orbits of period `π`, which the slopes of the
-Hamiltonians defining `SH_*(D²ⁿ)` must avoid. -/
+/-- *The Reeb periods of the unit sphere.* If the inner product of {lean}`E` is a multiple of the
+metric $`\omega(\cdot, J \cdot)`, $`\omega(v, J w) = c \langle v, w \rangle`, the Reeb vector field
+of the contact form $`\lambda|_S` of the unit sphere has a {lean}`T`-periodic integral curve exactly
+when {lean}`T` is an integer multiple of $`c \pi`. For $`\mathbb{R}^{2n}` with
+$`\omega = \Sigma dq_j \land dp_j`, where $`c = 1`, these are the periods $`k \pi` of the closed
+Reeb orbits of $`\partial D^{2n}`, the $`k`-fold covers of the simple orbits of period $`\pi`, which
+the slopes of the Hamiltonians defining $`SH_*(D^{2n})` must avoid. -/
 theorem exists_periodic_reebVectorField_sphereContactForm_iff {c : ℝ}
     (hg : ∀ v w, ω v (J w) = c * ⟪v, w⟫) (T : ℝ) :
     (∃ γ : ℝ → sphere (0 : E) 1,

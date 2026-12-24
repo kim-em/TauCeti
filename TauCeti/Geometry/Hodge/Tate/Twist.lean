@@ -6,39 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.WeilOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate twists of pure Hodge structures
 
-The `m`-th Tate twist of a pure Hodge structure of weight `n` has weight `n - 2m` and
-filtration `F^p(V(m)) = F^{p+m}(V)`. The underlying lattice and complex vector space are unchanged:
-this presents `V ⊗ ℤ(m)` through the canonical identifications `V ⊗_ℤ ℤ ≃ V` and
-`V_ℂ ⊗_ℂ ℂ ≃ V_ℂ`. Thus the construction works directly with the abstract base-change
-interface and introduces no choice of tensor-product equivalence. Its complex Hodge components
-and filtration are those of the tensor product `TauCeti.Hodge.HodgeStructureOn.tensorProduct` with
-`ℤ(m)` along Mathlib's right unitor: see `TauCeti.Hodge.HodgeStructureOn.tateTwist_piece_eq_comap`
-and `TauCeti.Hodge.HodgeStructureOn.tateTwist_F_eq_comap` in
-`TauCeti.Geometry.Hodge.Tate.TensorProduct`.
+The $`m`-th Tate twist of a pure Hodge structure of weight $`n` has weight $`n - 2m` and filtration
+$`F^p(V(m)) = F^{p+m}(V)`. The underlying lattice and complex vector space are unchanged: this
+presents $`V \otimes \mathbb{Z}(m)` through the canonical identifications
+$`V \otimes_{\mathbb{Z}} \mathbb{Z} \simeq V` and
+$`V_{\mathbb{C}} \otimes_{\mathbb{C}} \mathbb{C} \simeq V_{\mathbb{C}}`. Thus the construction works
+directly with the abstract base-change interface and introduces no choice of tensor-product
+equivalence. Its complex Hodge components and filtration are those of the tensor product
+{name (scope := "TauCeti.Geometry.Hodge.TensorProduct.Basic")}`TauCeti.Hodge.HodgeStructureOn.tensorProduct`
+with $`\mathbb{Z}(m)` along Mathlib's right unitor: see
+{name (scope := "TauCeti.Geometry.Hodge.Tate.TensorProduct")}`TauCeti.Hodge.HodgeStructureOn.tateTwist_piece_eq_comap`
+and
+{name (scope := "TauCeti.Geometry.Hodge.Tate.TensorProduct")}`TauCeti.Hodge.HodgeStructureOn.tateTwist_F_eq_comap`
+in {module -checked}`TauCeti.Geometry.Hodge.Tate.TensorProduct`.
 
 The shift carries Hodge components and Hodge numbers by the same translation. It also acts on
-morphisms. A polarizing form for `V` polarizes `V(m)` unchanged: subtracting the even integer `2m`
-does not change the symmetry sign, while both the filtration indices and the exponent in the
+morphisms. A polarizing form for $`V` polarizes $`V(m)` unchanged: subtracting the even integer
+$`2m` does not change the symmetry sign, while both the filtration indices and the exponent in the
 Hodge–Riemann positivity relation shift compatibly.
 
-The convention follows Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §§7.1–7.2.
+The convention follows Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §§7.1–7.2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.tateTwist`: the Tate twist of a pure Hodge structure.
-* `TauCeti.Hodge.HodgeStructureOn.tateTwist_piece`: its component in degree `p` is the original
-  component in degree `p + m`.
-* `TauCeti.Hodge.HodgeStructureOn.tateTwist_weilOperator`: a Tate twist has the same Weil
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist`: the Tate twist of a pure Hodge structure.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_piece`: its component in degree $`p` is the
+  original component in degree $`p + m`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tateTwist_weilOperator`: a Tate twist has the same Weil
   operator.
-* `TauCeti.Hodge.HodgeStructure.Hom.tateTwist`: the induced operation on Hodge morphisms.
-* `TauCeti.Hodge.IsPolarization.tateTwist`: a polarizing form remains polarizing after twisting.
-* `TauCeti.Hodge.IsPolarization.of_F_eq_F_add`: the same for a structure that is a Tate twist only
-  up to the identification of propositionally equal weights.
-* `TauCeti.Hodge.Polarization.tateTwist`: the corresponding bundled polarization.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.tateTwist`: the induced operation on Hodge morphisms.
+* {forward}`TauCeti.Hodge.IsPolarization.tateTwist`: a polarizing form remains polarizing after
+  twisting.
+* {forward}`TauCeti.Hodge.IsPolarization.of_F_eq_F_add`: the same for a structure that is a Tate
+  twist only up to the identification of propositionally equal weights.
+* {forward}`TauCeti.Hodge.Polarization.tateTwist`: the corresponding bundled polarization.
 -/
 
 public section
@@ -54,9 +62,9 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ}
 
-/-- The `m`-th Tate twist of a pure Hodge structure of weight `n`.
+/-- The {lean}`m`-th Tate twist of a pure Hodge structure of weight {lean}`n`.
 
-Its weight is `n - 2m`, and its filtration is shifted by `m`. The unchanged underlying vector
+Its weight is $`n - 2m`, and its filtration is shifted by {lean}`m`. The unchanged underlying vector
 space is the canonical presentation of tensoring with the one-dimensional Tate structure. -/
 def tateTwist (hs : HodgeStructureOn W ω n) (m : ℤ) :
     HodgeStructureOn W ω (n - 2 * m) where
@@ -72,11 +80,12 @@ def tateTwist (hs : HodgeStructureOn W ω n) (m : ℤ) :
 /-- Weight normalization: a cast between Hodge structures whose weights are propositionally equal
 is determined by the filtrations.
 
-Weights that are equal only propositionally give *different* types `HodgeStructureOn W ω a` and
-`HodgeStructureOn W ω b`, so a normalization law such as `tateTwist_zero` or `tateTwist_add` can
-only be stated after transporting one side along the type equality `h`. Once the weights are
-identified by `hab`, definitional proof irrelevance makes `h` interchangeable with `rfl`, so no
-hypothesis relating `h` to `hab` is needed and the cast disappears. -/
+Weights that are equal only propositionally give _different_ types {lean}`HodgeStructureOn W ω a`
+and {lean}`HodgeStructureOn W ω b`, so a normalization law such as {forward}`tateTwist_zero` or
+{forward}`tateTwist_add` can only be stated after transporting one side along the type equality
+{lean}`h`. Once the weights are identified by {lean}`hab`, definitional proof irrelevance makes
+{lean}`h` interchangeable with {name}`rfl`, so no hypothesis relating {lean}`h` to {lean}`hab` is
+needed and the cast disappears. -/
 private theorem cast_eq_of_F {a b : ℤ} (hab : a = b)
     (h : HodgeStructureOn W ω a = HodgeStructureOn W ω b)
     (hs : HodgeStructureOn W ω a) (hs' : HodgeStructureOn W ω b)
@@ -115,7 +124,7 @@ theorem tateTwist_conjF (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tateTwist m).conjF p = hs.conjF (p + m) := by
   rw [conjF_def, conjF_def, tateTwist_F]
 
-/-- The `p`-th Hodge component of `V(m)` is the `(p+m)`-th component of `V`. -/
+/-- The {lean}`p`-th Hodge component of $`V(m)` is the $`(p+m)`-th component of $`V`. -/
 @[simp]
 theorem tateTwist_piece (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tateTwist m).piece p = hs.piece (p + m) := by
@@ -123,15 +132,16 @@ theorem tateTwist_piece (hs : HodgeStructureOn W ω n) (m p : ℤ) :
   congr 2
   ring
 
-/-- The Hodge numbers of a Tate twist are translated by `m`. -/
+/-- The Hodge numbers of a Tate twist are translated by {lean}`m`. -/
 @[simp]
 theorem tateTwist_hodgeNumber (hs : HodgeStructureOn W ω n) (m p : ℤ) :
     (hs.tateTwist m).hodgeNumber p = hs.hodgeNumber (p + m) := by
   rw [hodgeNumber_def, hodgeNumber_def, tateTwist_piece]
 
-/-- A Tate twist is effective exactly when its translated zeroth filtration step is the whole
-space. This is not a `simp` lemma: with `HodgeStructureOn.isEffective_iff` and
-`HodgeStructureOn.tateTwist_F` tagged, `simp` already normalizes the left-hand side. -/
+/-- A Tate twist is effective exactly when its translated zeroth filtration step is the whole space.
+This is not a {tactic}`simp` lemma: with {name}`HodgeStructureOn.isEffective_iff` and
+{name}`HodgeStructureOn.tateTwist_F` tagged, {tactic}`simp` already normalizes the left-hand side.
+-/
 theorem isEffective_tateTwist_iff (hs : HodgeStructureOn W ω n) (m : ℤ) :
     (hs.tateTwist m).IsEffective ↔ hs.F m = ⊤ := by
   rw [isEffective_iff, tateTwist_F, zero_add]
@@ -144,8 +154,8 @@ theorem isEffective_tateTwist_iff_F_eq_bot (hs : HodgeStructureOn W ω n) (m : �
   have hindex : n - 2 * m + 1 + m = n + 1 - m := by ring
   rw [hindex]
 
-/-- A Tate twist has the same Weil operator: on `V(m)^{p, n-2m-p} = V^{p+m, n-m-p}` both act by
-`i^(2p+2m-n)`. -/
+/-- A Tate twist has the same Weil operator: on $`V(m)^{p, n-2m-p} = V^{p+m, n-m-p}` both act by
+$`i^{2p+2m-n}`. -/
 @[simp]
 theorem tateTwist_weilOperator (hs : HodgeStructureOn W ω n) (m : ℤ) :
     (hs.tateTwist m).weilOperator = hs.weilOperator := by
@@ -238,8 +248,8 @@ theorem tateTwist (hQ : IsPolarization hℂ hs Q) (m : ℤ) :
     exact hQ.positive (p + m) x hx' hx0
 
 /-- A form polarizing a pure Hodge structure also polarizes every Hodge structure on the same
-complex vector space whose filtration is a translate of the original one by `m`, provided its
-weight is `n - 2m`. Such a structure is the Tate twist by `m` up to the identification of the
+complex vector space whose filtration is a translate of the original one by {lean}`m`, provided its
+weight is $`n - 2m`. Such a structure is the Tate twist by {lean}`m` up to the identification of the
 propositionally equal weights. -/
 theorem of_F_eq_F_add (hQ : IsPolarization hℂ hs Q) {n' : ℤ} {hs' : HodgeStructure hℂ n'}
     (m : ℤ) (hn : n' = n - 2 * m) (hF : ∀ p, hs'.F p = hs.F (p + m)) :

@@ -9,68 +9,79 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Flow.Eulerian
 import TauCeti.Geometry.Manifold.Instances.Icc.Curve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The velocity field of a diffeotopy
 
-Let `φ_t`, `t ∈ [0, 1]`, be a diffeotopy of a manifold `M`, with motion `(x, t) ↦ φ_t x` on the
-cylinder `M × [0, 1]` (`TauCeti.Diffeotopy.cylinderMap`). Its **velocity field** at time `t` is the
-time-dependent vector field
+Let $`\varphi_t`, $`t \in [0, 1]`, be a diffeotopy of a manifold $`M`, with motion
+$`(x, t) \mapsto \varphi_t x` on the cylinder $`M \times [0, 1]`
+({name}`TauCeti.Diffeotopy.cylinderMap`). Its *velocity field* at time $`t` is the time-dependent
+vector field
 
-`X_t = (∂ₜ φ_t) ∘ φ_t⁻¹`
+$`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`
 
-(`TauCeti.Diffeotopy.velocity`): at a point `x` it is the velocity of the trajectory through
-`φ_t⁻¹ x`, so that `X_t (φ_t y) = ∂ₜ φ_t y` (`TauCeti.Diffeotopy.velocity_apply`). This is the
-Eulerian description of the motion, in which the field is read at the current position; the
-time derivative `∂ₜ φ_t x` at the initial position `x` is its Lagrangian description. For a family
-`φ : ℝ → M ≃ M` extending the diffeotopy beyond `[0, 1]`, it is the Eulerian velocity field
-`TauCeti.eulerianField` of the family wherever the trajectories are differentiable
-(`TauCeti.Diffeotopy.velocity_eq_eulerianField`); it is defined from the diffeotopy alone, with
-one-sided time derivatives at the time ends.
+({forward}`TauCeti.Diffeotopy.velocity`): at a point $`x` it is the velocity of the trajectory
+through $`\varphi_t^{-1} x`, so that $`X_t (\varphi_t y) = \partial_t \varphi_t y`
+({forward}`TauCeti.Diffeotopy.velocity_apply`). This is the Eulerian description of the motion, in
+which the field is read at the current position; the time derivative $`\partial_t \varphi_t x` at
+the initial position $`x` is its Lagrangian description. For a family
+$`\varphi : \mathbb{R} \to M \simeq M` extending the diffeotopy beyond $`[0, 1]`, it is the Eulerian
+velocity field {name}`TauCeti.eulerianField` of the family wherever the trajectories are
+differentiable ({forward}`TauCeti.Diffeotopy.velocity_eq_eulerianField`); it is defined from the
+diffeotopy alone, with one-sided time derivatives at the time ends.
 
-Along a trajectory whose time is reparametrized by a curve `β : ℝ → [0, 1]`, the chain rule reads
-the velocity as `∂ₛ φ_{β s} x = β' s • X_{β s} (φ_{β s} x)`
-(`TauCeti.Diffeotopy.curveVelocity_comp_eq_deriv_smul_velocity`), also where `β` meets an end of
-`[0, 1]`. For the trajectory over real times clamped to `[0, 1]` this is the velocity field itself
-at interior times (`TauCeti.Diffeotopy.curveVelocity_projIcc_eq_velocity`).
+Along a trajectory whose time is reparametrized by a curve $`\beta : \mathbb{R} \to [0, 1]`, the
+chain rule reads the velocity as
+$`\partial_s \varphi_{\beta s} x = \beta' s \cdot X_{\beta s} (\varphi_{\beta s} x)`
+({forward}`TauCeti.Diffeotopy.curveVelocity_comp_eq_deriv_smul_velocity`), also where $`\beta` meets
+an end of $`[0, 1]`. For the trajectory over real times clamped to $`[0, 1]` this is the velocity
+field itself at interior times ({forward}`TauCeti.Diffeotopy.curveVelocity_projIcc_eq_velocity`).
 
 On spatial tangent vectors the motion acts by the differential of the time slice,
-`dΦ_(x, t) (v, 0) = dφ_t v` (`TauCeti.Diffeotopy.mfderiv_cylinderMap_inl`). Differentiating
-`φ_t ∘ φ_t⁻¹ = id` in time then expresses the velocity of the inverse diffeotopy through the
-velocity field: the time derivative of `φ_t⁻¹ x` is carried by `dφ_t` to `-X_t x`
-(`TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`), that is
+$`d\Phi_{(x, t)} (v, 0) = d\varphi_t v` ({name}`TauCeti.Diffeotopy.mfderiv_cylinderMap_inl`).
+Differentiating $`\varphi_t \circ \varphi_t^{-1} = id` in time then expresses the velocity of the
+inverse diffeotopy through the velocity field: the time derivative of $`\varphi_t^{-1} x` is carried
+by $`d\varphi_t` to $`-X_t x`
+({forward}`TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`), that is
 
-`∂ₜ (φ_t⁻¹ x) = -(dφ_t)⁻¹ (X_t x)`.
+$`\partial_t (\varphi_t^{-1} x) = -(d\varphi_t)^{-1} (X_t x)`.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.velocity`: the velocity field `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹` of a diffeotopy.
+* {forward}`TauCeti.Diffeotopy.velocity`: the velocity field
+  $`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}` of a diffeotopy.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.velocity_apply`: `X_t (φ_t y) = ∂ₜ φ_t y`.
-* `TauCeti.Diffeotopy.curveVelocity_comp_eq_deriv_smul_velocity`: the velocity of the
-  reparametrized trajectory `s ↦ φ_{β s} x` is `β' s • X_{β s} (φ_{β s} x)`.
-* `TauCeti.Diffeotopy.curveVelocity_projIcc_eq_velocity`: at interior times, the trajectory
-  `u ↦ φ_u x` has velocity `X_u (φ_u x)`.
-* `TauCeti.Diffeotopy.velocity_eq_eulerianField`: comparison with the Eulerian field of an
+* {forward}`TauCeti.Diffeotopy.velocity_apply`: $`X_t (\varphi_t y) = \partial_t \varphi_t y`.
+* {forward}`TauCeti.Diffeotopy.curveVelocity_comp_eq_deriv_smul_velocity`: the velocity of the
+  reparametrized trajectory $`s \mapsto \varphi_{\beta s} x` is
+  $`\beta' s \cdot X_{\beta s} (\varphi_{\beta s} x)`.
+* {forward}`TauCeti.Diffeotopy.curveVelocity_projIcc_eq_velocity`: at interior times, the trajectory
+  $`u \mapsto \varphi_u x` has velocity $`X_u (\varphi_u x)`.
+* {forward}`TauCeti.Diffeotopy.velocity_eq_eulerianField`: comparison with the Eulerian field of an
   extension of the diffeotopy to all times.
-* `TauCeti.Diffeotopy.velocity_refl`: the constant diffeotopy has zero velocity.
-* `TauCeti.Diffeotopy.velocity_eq_zero_of_forall_apply_eq`: the velocity field vanishes at the
-  points the motion fixes.
-* `TauCeti.Diffeotopy.apply_eq_self_of_velocity_eq_zero`: conversely, the motion fixes the points
-  of an open set on which the velocity field vanishes.
-* `TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`: the velocity of the inverse
-  diffeotopy, `dφ_t (∂ₜ (φ_t⁻¹ x)) = -X_t x`.
-* `TauCeti.Diffeotopy.velocity_trans`: the product velocity identity `X_(ψ φ) = X_ψ + (ψ_t)_* X_φ`.
-* `TauCeti.Diffeotopy.mfderiv_timeSlice_velocity_trans_symm`: the velocity of the corrected
-  isotopy `ψ_t⁻¹ ∘ φ_t`, `dψ_t (X_(ψ⁻¹ φ)) = X_φ ∘ ψ_t - X_ψ ∘ ψ_t`.
+* {forward}`TauCeti.Diffeotopy.velocity_refl`: the constant diffeotopy has zero velocity.
+* {forward}`TauCeti.Diffeotopy.velocity_eq_zero_of_forall_apply_eq`: the velocity field vanishes at
+  the points the motion fixes.
+* {forward}`TauCeti.Diffeotopy.apply_eq_self_of_velocity_eq_zero`: conversely, the motion fixes the
+  points of an open set on which the velocity field vanishes.
+* {forward}`TauCeti.Diffeotopy.mfderiv_timeSlice_mfderiv_cylinderMap_symm`: the velocity of the
+  inverse diffeotopy, $`d\varphi_t (\partial_t (\varphi_t^{-1} x)) = -X_t x`.
+* {forward}`TauCeti.Diffeotopy.velocity_trans`: the product velocity identity
+  $`X_{\psi \varphi} = X_{\psi} + (\psi_t)_* X_{\varphi}`.
+* {forward}`TauCeti.Diffeotopy.mfderiv_timeSlice_velocity_trans_symm`: the velocity of the corrected
+  isotopy $`\psi_t^{-1} \circ \varphi_t`,
+  $`d\psi_t (X_{\psi^{-1} \varphi}) = X_{\varphi} \circ \psi_t - X_{\psi} \circ \psi_t`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
-  University Press, 2017, Section 3.1 (the vector field `X_t` of an isotopy, with
-  `∂ₜ ψ_t = X_t ∘ ψ_t`).
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
+  University Press, 2017, Section 3.1 (the vector field $`X_t` of an isotopy, with
+  $`\partial_t \psi_t = X_t \circ \psi_t`).
 -/
 
 public section
@@ -90,29 +101,32 @@ namespace Diffeotopy
 
 variable (Φ : Diffeotopy J n M)
 
-/-- The **velocity field** `X_t = (∂ₜ φ_t) ∘ φ_t⁻¹` of a diffeotopy at time `t`: at `x` it is the
-time derivative of the motion `(y, t) ↦ φ_t y` at the point `(φ_t⁻¹ x, t)`, the velocity of the
-trajectory currently passing through `x`. -/
+/-- The *velocity field* $`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}` of a diffeotopy at
+time {lean}`t`: at {lean}`x` it is the time derivative of the motion $`(y, t) \mapsto \varphi_t y`
+at the point $`(\varphi_t^{-1} x, t)`, the velocity of the trajectory currently passing through
+{lean}`x`. -/
 def velocity (t : I) (x : M) : TangentSpace J x :=
   mfderiv (J.prod (𝓡∂ 1)) J Φ.cylinderMap (Φ.symm (t, x), t)
     ((0 : E), (1 : TangentSpace (𝓡∂ 1) t))
 
-/-- The velocity field unfolds to the time derivative of the motion at `(φ_t⁻¹ x, t)`. -/
+/-- The velocity field unfolds to the time derivative of the motion at $`(\varphi_t^{-1} x, t)`. -/
 theorem velocity_def (t : I) (x : M) :
     Φ.velocity t x = mfderiv (J.prod (𝓡∂ 1)) J Φ.cylinderMap (Φ.symm (t, x), t)
       ((0 : E), (1 : TangentSpace (𝓡∂ 1) t)) :=
   (rfl)
 
-/-- **The velocity field along the motion.** At the point `φ_t y` reached from `y`, the velocity
-field is the time derivative `∂ₜ φ_t y` of the trajectory of `y`. -/
+/-- *The velocity field along the motion.* At the point $`\varphi_t y` reached from {lean}`y`, the
+velocity field is the time derivative $`\partial_t \varphi_t y` of the trajectory of {lean}`y`. -/
 theorem velocity_apply (t : I) (y : M) :
     Φ.velocity t (Φ (t, y)) = mfderiv (J.prod (𝓡∂ 1)) J Φ.cylinderMap (y, t)
       ((0 : E), (1 : TangentSpace (𝓡∂ 1) t)) := by
   rw [velocity_def, symm_apply_mk_apply]
 
-/-- **The velocity of a reparametrized trajectory.** For a time reparametrization
-`β : ℝ → [0, 1]` differentiable at `s`, the curve `r ↦ φ_{β r} x` has at `s` the velocity
-`β' s • X_{β s} (φ_{β s} x)`, also where `β` meets an end of `[0, 1]`. -/
+/-- *The velocity of a reparametrized trajectory.* For a time reparametrization
+$`\beta : \mathbb{R} \to [0, 1]` differentiable at {lean}`s`, the curve
+$`r \mapsto \varphi_{\beta r} x` has at {lean}`s` the velocity
+$`\beta' s \cdot X_{\beta s} (\varphi_{\beta s} x)`, also where {lean}`β` meets an end of $`[0, 1]`.
+-/
 theorem curveVelocity_comp_eq_deriv_smul_velocity (hn : 1 ≤ n) (x : M) {β : ℝ → I} {s : ℝ}
     (hβ : MDifferentiableAt 𝓘(ℝ) (𝓡∂ 1) β s) :
     Manifold.curveVelocity J (fun r ↦ Φ (β r, x)) s =
@@ -136,8 +150,9 @@ theorem curveVelocity_comp_eq_deriv_smul_velocity (hn : 1 ≤ n) (x : M) {β : �
   -- rule is applied by `exact` rather than `rw`.
   exact (mfderiv_comp_apply s hΨ hc 1).trans ((congrArg _ hd).trans (map_smul _ _ _))
 
-/-- **The velocity of a trajectory at interior times.** At a time `t ∈ (0, 1)`, the trajectory
-`u ↦ φ_u x`, over real times clamped to `[0, 1]`, has the velocity `X_t (φ_t x)`. -/
+/-- *The velocity of a trajectory at interior times.* At a time $`t \in (0, 1)`, the trajectory
+$`u \mapsto \varphi_u x`, over real times clamped to $`[0, 1]`, has the velocity
+$`X_t (\varphi_t x)`. -/
 theorem curveVelocity_projIcc_eq_velocity (hn : 1 ≤ n) (x : M) {t : ℝ}
     (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
     Manifold.curveVelocity J (fun u ↦ Φ (Set.projIcc 0 1 zero_le_one u, x)) t =
@@ -150,10 +165,11 @@ theorem curveVelocity_projIcc_eq_velocity (hn : 1 ≤ n) (x : M) {t : ℝ}
   rw [Φ.curveVelocity_comp_eq_deriv_smul_velocity hn x (mdifferentiableAt_projIcc ht), h1,
     one_smul]
 
-/-- **The velocity field is the Eulerian field of an extension.** Let `φ : ℝ → M ≃ M` be a family
-of bijections which agrees with the diffeotopy at the times of `[0, 1]`. Where the trajectory
-`u ↦ φ_u (φ_t⁻¹ x)` is differentiable at `t`, the velocity field of the diffeotopy is the Eulerian
-velocity field `TauCeti.eulerianField` of the family. -/
+/-- *The velocity field is the Eulerian field of an extension.* Let
+$`\varphi : \mathbb{R} \to M \simeq M` be a family of bijections which agrees with the diffeotopy at
+the times of $`[0, 1]`. Where the trajectory $`u \mapsto \varphi_u (\varphi_t^{-1} x)` is
+differentiable at {lean}`t`, the velocity field of the diffeotopy is the Eulerian velocity field
+{name}`TauCeti.eulerianField` of the family. -/
 theorem velocity_eq_eulerianField (hn : 1 ≤ n) {φ : ℝ → M ≃ M}
     (hφ : ∀ (s : I) (y : M), φ s y = Φ (s, y)) {t : I} {x : M}
     (hd : MDifferentiableAt 𝓘(ℝ, ℝ) J (fun u ↦ φ u ((φ t).symm x)) t) :
@@ -188,8 +204,8 @@ theorem velocity_refl (t : I) : (refl J n M).velocity t = 0 := by
   -- the projection is computed by `rfl`.
   rfl
 
-/-- **The velocity field vanishes where nothing moves.** If the motion fixes a point `x` at every
-time, then the velocity field vanishes at `x` at every time. -/
+/-- *The velocity field vanishes where nothing moves.* If the motion fixes a point {lean}`x` at
+every time, then the velocity field vanishes at {lean}`x` at every time. -/
 theorem velocity_eq_zero_of_forall_apply_eq (hn : 1 ≤ n) {x : M} (h : ∀ s, Φ (s, x) = x)
     (t : I) : Φ.velocity t x = 0 := by
   have htraj : (fun s : I ↦ Φ.cylinderMap (x, s)) = fun _ ↦ x :=
@@ -207,10 +223,11 @@ theorem velocity_eq_zero_of_forall_apply_eq (hn : 1 ≤ n) {x : M} (h : ∀ s, �
   rw [htraj, mfderiv_const]
   rfl
 
-/-- **A diffeotopy fixes the open sets on which its velocity vanishes.** If the velocity field of
-a diffeotopy vanishes at every time on an open set `U`, then the motion fixes every point of `U`
-at every time. This is a converse of `TauCeti.Diffeotopy.velocity_eq_zero_of_forall_apply_eq`: for
-instance, an isotopy generated by Hamiltonians which are constant on `U` fixes `U` pointwise. -/
+/-- *A diffeotopy fixes the open sets on which its velocity vanishes.* If the velocity field of a
+diffeotopy vanishes at every time on an open set {lean}`U`, then the motion fixes every point of
+{lean}`U` at every time. This is a converse of
+{name}`TauCeti.Diffeotopy.velocity_eq_zero_of_forall_apply_eq`: for instance, an isotopy generated
+by Hamiltonians which are constant on {lean}`U` fixes {lean}`U` pointwise. -/
 theorem apply_eq_self_of_velocity_eq_zero [IsManifold J 1 M] [T2Space M] (hn : 1 ≤ n)
     {U : Set M} (hU : IsOpen U) (hX : ∀ t, ∀ y ∈ U, Φ.velocity t y = 0) {x : M} (hx : x ∈ U)
     (t : I) : Φ (t, x) = x := by
@@ -242,9 +259,9 @@ theorem apply_eq_self_of_velocity_eq_zero [IsManifold J 1 M] [T2Space M] (hn : 1
   have ht : Φ (t, x) = γ t := by simp [γ]
   rw [ht, hclosed t.property, ← hclosed (Set.left_mem_Icc.2 zero_le_one), hγ0]
 
-/-- **The velocity of the inverse diffeotopy.** Differentiating `φ_t (φ_t⁻¹ x) = x` in time, the
-differential of `φ_t` carries the time derivative `∂ₜ (φ_t⁻¹ x)` of the inverse diffeotopy to
-minus the velocity field `X_t x`. -/
+/-- *The velocity of the inverse diffeotopy.* Differentiating $`\varphi_t (\varphi_t^{-1} x) = x` in
+time, the differential of $`\varphi_t` carries the time derivative $`\partial_t (\varphi_t^{-1} x)`
+of the inverse diffeotopy to minus the velocity field $`X_t x`. -/
 theorem mfderiv_timeSlice_mfderiv_cylinderMap_symm (hn : 1 ≤ n) (t : I) (x : M) :
     mfderiv J J (Φ.timeSlice t) (Φ.symm (t, x))
         (mfderiv (J.prod (𝓡∂ 1)) J Φ.symm.cylinderMap (x, t)
@@ -265,9 +282,10 @@ theorem mfderiv_timeSlice_mfderiv_cylinderMap_symm (hn : 1 ≤ n) (t : I) (x : M
   have hinl := Φ.mfderiv_cylinderMap_inl hn (Φ.symm.cylinderMap (x, t), t) V
   exact eq_neg_of_add_eq_zero_left ((congrArg (· + _) hinl).symm.trans hsum)
 
-/-- **The product velocity identity.** The velocity field of the pointwise composite
-`t ↦ ψ_t ∘ φ_t` of two diffeotopies (`TauCeti.Diffeotopy.trans`) is `X_ψ + (ψ_t)_* X_φ`: at the
-point `ψ_t z`, it is the sum of `X_ψ (ψ_t z)` and of the image under `dψ_t` of `X_φ z`. -/
+/-- *The product velocity identity.* The velocity field of the pointwise composite
+$`t \mapsto \psi_t \circ \varphi_t` of two diffeotopies ({name}`TauCeti.Diffeotopy.trans`) is
+$`X_{\psi} + (\psi_t)_* X_{\varphi}`: at the point $`\psi_t z`, it is the sum of
+$`X_{\psi} (\psi_t z)` and of the image under $`d\psi_t` of $`X_{\varphi} z`. -/
 theorem velocity_trans (hn : 1 ≤ n) (Ψ : Diffeotopy J n M) (t : I) (z : M) :
     (Φ.trans Ψ).velocity t (Ψ.timeSlice t z) =
       Ψ.velocity t (Ψ.timeSlice t z) + mfderiv J J (Ψ.timeSlice t) z (Φ.velocity t z) := by
@@ -303,9 +321,11 @@ theorem velocity_trans (hn : 1 ≤ n) (Ψ : Diffeotopy J n M) (t : I) (z : M) :
   exact hl.trans (hc'.trans (hΨ.trans
     (congrArg₂ (· + ·) hvel.symm hinl)))
 
-/-- **The velocity field of a corrected isotopy.** The differential `dψ_t` carries the velocity
-field of the pointwise composite `t ↦ ψ_t⁻¹ ∘ φ_t` to the difference `X_φ - X_ψ` of the velocity
-fields: `dψ_t (X_(ψ⁻¹ φ) x) = X_φ (ψ_t x) - X_ψ (ψ_t x)`. -/
+/-- *The velocity field of a corrected isotopy.* The differential $`d\psi_t` carries the velocity
+field of the pointwise composite $`t \mapsto \psi_t^{-1} \circ \varphi_t` to the difference
+$`X_{\varphi} - X_{\psi}` of the velocity fields:
+$`d\psi_t (X_{\psi^{-1} \varphi} x) = X_{\varphi} (\psi_t x) - X_{\psi} (\psi_t x)`.
+-/
 theorem mfderiv_timeSlice_velocity_trans_symm (hn : 1 ≤ n) (Ψ : Diffeotopy J n M) (t : I)
     (x : M) : mfderiv J J (Ψ.timeSlice t) x ((Φ.trans Ψ.symm).velocity t x) =
       Φ.velocity t (Ψ.timeSlice t x) - Ψ.velocity t (Ψ.timeSlice t x) := by

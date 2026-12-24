@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Geometry.Contact.Distribution
 public import TauCeti.Geometry.Manifold.Distribution.Levi.Bundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of a contact structure as a bundle isomorphism
 
-Let `ξ` be a contact structure (`TauCeti.IsContactDistribution`) on a nonempty manifold `M`, a
-hyperplane field of rank `dim M - 1` with nondegenerate Levi form. Its contact line `L = TM ⧸ ξ` is
-a line bundle (`TauCeti.IsContMDiffDistribution.quotientPrebundle`, with `r = 1`). This file shows
-that the Levi form identifies `ξ` with `Hom(ξ, L)` as smooth vector bundles: the map of total
-spaces `(x, u) ↦ (x, L_ξ x (u, ·))` is a bundle diffeomorphism
-(`TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`). It is the case
-`r = 1` of `TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`.
+Let $`\xi` be a contact structure ({name}`TauCeti.IsContactDistribution`) on a nonempty manifold
+$`M`, a hyperplane field of rank $`\dim M - 1` with nondegenerate Levi form. Its contact line
+$`L = TM / \xi` is a line bundle ({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`, with
+$`r = 1`). This file shows that the Levi form identifies $`\xi` with $`\operatorname{Hom}(\xi, L)`
+as smooth vector bundles: the map of total spaces $`(x, u) \mapsto (x, L_{\xi} x (u, \cdot))` is a
+bundle diffeomorphism
+({forward}`TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`). It is the
+case $`r = 1` of {name}`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`: for a `C^m`
-  contact structure `ξ` and `n + 1 ≤ m`, the Levi form is a `C^n` bundle isomorphism
-  `ξ ≅ Hom(ξ, TM ⧸ ξ)`.
+* {forward}`TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`: for a
+  $`C^m` contact structure $`\xi` and $`n + 1 \le m`, the Levi form is a $`C^n` bundle isomorphism
+  $`\xi \cong \operatorname{Hom}(\xi, TM / \xi)`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.1 (contact structures as maximally non-integrable hyperplane fields).
 -/
 
@@ -44,10 +48,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I 2 M] {m n : ℕ∞ω} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- **The Levi form of a contact structure is a bundle isomorphism `ξ ≅ Hom(ξ, L)`.** For a `C^m`
-contact structure `ξ` on a nonempty manifold and `n + 1 ≤ m`, the map of total spaces
-`ξ → Hom(ξ, TM ⧸ ξ)`, `(x, u) ↦ (x, L_ξ x (u, ·))`, is a `C^n` diffeomorphism, that is a `C^n`
-isomorphism from `ξ` onto the Hom bundle into its contact line `L = TM ⧸ ξ`. -/
+/-- *The Levi form of a contact structure is a bundle isomorphism
+$`\xi \cong \operatorname{Hom}(\xi, L)`.* For a $`C^m` contact structure $`\xi` on a nonempty
+manifold and $`n + 1 \le m`, the map of total spaces $`\xi \to \operatorname{Hom}(\xi, TM / \xi)`,
+$`(x, u) \mapsto (x, L_{\xi} x (u, \cdot))`, is a $`C^n` diffeomorphism, that is a $`C^n`
+isomorphism from $`\xi` onto the Hom bundle into its contact line $`L = TM / \xi`. -/
 theorem IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL [Nonempty M]
     [IsManifold I (n + 1 + 1) M] (hD : IsContactDistribution I m D) (hnm : n + 1 ≤ m) :
     letI := (hD.isContMDiffDistribution.of_le hnm).fiberBundle

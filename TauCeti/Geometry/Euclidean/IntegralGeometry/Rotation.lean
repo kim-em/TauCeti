@@ -8,40 +8,47 @@ module
 public import TauCeti.Geometry.Euclidean.Volume.OrthogonalGroup
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 public import TauCeti.RepresentationTheory.Compact.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation probability and the uniform law on the sphere
 
-The orthogonal group `O(d)`, as the matrix group `Matrix.orthogonalGroup (Fin d) ℝ`, acts on
-`ℝ^d = EuclideanSpace ℝ (Fin d)` by `Matrix.UnitaryGroup.toLinearIsometryEquiv`. Its
-**rotation probability** `TauCeti.rotationMeasure d` is the Euclidean Haar measure
-`TauCeti.orthogonalGroupMeasure d` divided by its total mass. It is the normalized Haar measure
-of the compact group `O(d)`: a probability, invariant under left and right translation and under
-inversion, and the only left-invariant probability on `O(d)`.
+The orthogonal group $`O(d)`, as the matrix group {forward_lean}`Matrix.orthogonalGroup (Fin d) ℝ`,
+acts on $`\mathbb{R}^d` $`=` {forward_lean}`EuclideanSpace ℝ (Fin d)` by
+{name}`Matrix.UnitaryGroup.toLinearIsometryEquiv`. Its *rotation probability*
+{forward_lean}`TauCeti.rotationMeasure d` is the Euclidean Haar measure
+{forward_lean}`TauCeti.orthogonalGroupMeasure d` divided by its total mass. It is the normalized
+Haar measure of the compact group $`O(d)`: a probability, invariant under left and right translation
+and under inversion, and the only left-invariant probability on $`O(d)`.
 
-For a unit vector `e`, the law of `ϑ e` for a random rotation `ϑ` is the uniform law on the unit
-sphere, `TauCeti.uniformSphere d`, the normalized surface measure carried to `ℝ^d`. For the last
-basis vector this is the fibration `O(d) → S^{d-1}` of
-`TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`; right invariance moves the last
-basis vector to any unit vector.
+For a unit vector $`e`, the law of $`\vartheta e` for a random rotation $`\vartheta` is the uniform
+law on the unit sphere, {forward_lean}`TauCeti.uniformSphere d`, the normalized surface measure
+carried to $`\mathbb{R}^d`. For the last basis vector this is the fibration $`O(d) \to S^{d-1}` of
+{name}`TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`; right invariance moves the
+last basis vector to any unit vector.
 
 ## Main definitions
 
-* `TauCeti.rotationMeasure`: the normalized Haar measure of `O(d)`.
-* `TauCeti.uniformSphere`: the uniform law on the unit sphere, as a measure on `ℝ^d`.
+* {forward}`TauCeti.rotationMeasure`: the normalized Haar measure of $`O(d)`.
+* {forward}`TauCeti.uniformSphere`: the uniform law on the unit sphere, as a measure on
+  $`\mathbb{R}^d`.
 
 ## Main results
 
-* `TauCeti.rotationMeasure_spec`: `rotationMeasure d` is a left, right and inversion invariant
-  probability, and the only left-invariant probability on `O(d)`.
-* `TauCeti.map_rotationMeasure_eq_uniformSphere`: the image of `rotationMeasure d` under
-  `ϑ ↦ ϑ e` is `uniformSphere d` for every unit vector `e`.
+* {forward}`TauCeti.rotationMeasure_spec`: {forward_lean (ns := TauCeti)}`rotationMeasure d` is a
+  left, right and inversion invariant probability, and the only left-invariant probability on
+  $`O(d)`.
+* {forward}`TauCeti.map_rotationMeasure_eq_uniformSphere`: the image of
+  {forward_lean (ns := TauCeti)}`rotationMeasure d` under $`\vartheta \mapsto \vartheta e` is
+  {forward_lean (ns := TauCeti)}`uniformSphere d` for every unit vector $`e`.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 13.2.9,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 13.2.9,
   p. 584.
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, (6.3.11)–(6.3.12),
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, (6.3.11)–(6.3.12),
   p. 145.
 -/
 
@@ -54,8 +61,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The **rotation probability** on the orthogonal group `O(d)`: Tau Ceti's Euclidean Haar
-measure `TauCeti.orthogonalGroupMeasure d` divided by its total mass. -/
+/-- The *rotation probability* on the orthogonal group $`O(d)`: Tau Ceti's Euclidean Haar
+measure {lean}`TauCeti.orthogonalGroupMeasure d` divided by its total mass. -/
 def rotationMeasure (d : ℕ) : Measure (Matrix.orthogonalGroup (Fin d) ℝ) :=
   (orthogonalGroupMeasure d univ)⁻¹ • orthogonalGroupMeasure d
 
@@ -64,8 +71,9 @@ theorem rotationMeasure_def (d : ℕ) :
     rotationMeasure d = (orthogonalGroupMeasure d univ)⁻¹ • orthogonalGroupMeasure d :=
   (rfl)
 
-/-- The **uniform law on the unit sphere** of `ℝ^d`: Tau Ceti's normalized surface measure
-`TauCeti.Probability.uniformSphereMeasure` carried to `ℝ^d` by the inclusion of the sphere. -/
+/-- The *uniform law on the unit sphere* of $`\mathbb{R}^d`: Tau Ceti's normalized surface measure
+{name}`TauCeti.Probability.uniformSphereMeasure` carried to $`\mathbb{R}^d` by the inclusion of the
+sphere. -/
 def uniformSphere (d : ℕ) : Measure (EuclideanSpace ℝ (Fin d)) :=
   (Probability.uniformSphereMeasure (EuclideanSpace ℝ (Fin d))).map Subtype.val
 
@@ -86,7 +94,7 @@ instance instIsHaarMeasureRotationMeasure (d : ℕ) :
   exact Measure.IsHaarMeasure.smul _ (ENNReal.inv_ne_zero.2 (measure_ne_top _ _))
     (ENNReal.inv_ne_top.2 (NeZero.ne _))
 
-/-- The rotation probability is the normalized Haar measure `TauCeti.haarProb` of `O(d)`. -/
+/-- The rotation probability is the normalized Haar measure {name}`TauCeti.haarProb` of $`O(d)`. -/
 theorem rotationMeasure_eq_haarProb (d : ℕ) :
     rotationMeasure d = haarProb (Matrix.orthogonalGroup (Fin d) ℝ) :=
   Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
@@ -114,9 +122,9 @@ theorem uniformSphere_compl_sphere (d : ℕ) :
     isClosed_sphere.measurableSet.compl]
   simp
 
-/-- **The rotation probability.** `rotationMeasure d` is a probability on `O(d)`, invariant under
-left and right translation and under inversion, and it is the only left-invariant probability on
-`O(d)`. -/
+/-- *The rotation probability.* {lean}`rotationMeasure d` is a probability on $`O(d)`, invariant
+under left and right translation and under inversion, and it is the only left-invariant probability
+on $`O(d)`. -/
 theorem rotationMeasure_spec (d : ℕ) :
     IsProbabilityMeasure (rotationMeasure d) ∧ (rotationMeasure d).IsMulLeftInvariant ∧
       (rotationMeasure d).IsMulRightInvariant ∧ (rotationMeasure d).IsInvInvariant ∧
@@ -144,9 +152,9 @@ theorem map_orthogonalGroupLastColumn_rotationMeasure (n : ℕ) :
     map_orthogonalGroupLastColumn_orthogonalGroupMeasure, smul_smul,
     orthogonalGroupMeasure_univ_succ, hscalar, Probability.uniformSphereMeasure_def]
 
-/-- **The uniform law on the sphere from the rotation probability.** For a unit vector `e` of
-`ℝ^d`, the image of the rotation probability under the orbit map `ϑ ↦ ϑ e` is the uniform law on
-the unit sphere. -/
+/-- *The uniform law on the sphere from the rotation probability.* For a unit vector {lean}`e` of
+$`\mathbb{R}^d`, the image of the rotation probability under the orbit map
+$`\vartheta \mapsto \vartheta e` is the uniform law on the unit sphere. -/
 theorem map_rotationMeasure_eq_uniformSphere {d : ℕ} {e : EuclideanSpace ℝ (Fin d)}
     (he : ‖e‖ = 1) :
     (rotationMeasure d).map (fun g ↦ Matrix.UnitaryGroup.toLinearIsometryEquiv g e) =

@@ -12,44 +12,49 @@ import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.VectorField.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneity of connected manifolds
 
-For any two points `x` and `y` of a connected open subset `U` of a finite-dimensional
-Hausdorff boundaryless manifold `M`, some diffeotopy of `M` which fixes every point outside a
-compact subset of `U` carries `x` to `y`.
+For any two points $`x` and $`y` of a connected open subset $`U` of a finite-dimensional
+Hausdorff boundaryless manifold $`M`, some diffeotopy of $`M` which fixes every point outside a
+compact subset of $`U` carries $`x` to $`y`.
 In particular the diffeomorphisms of a connected manifold isotopic to the identity act
 transitively on it. On a smooth manifold, a single compactly supported smooth vector field
-suffices: its time-one flow carries `x` to `y`.
+suffices: its time-one flow carries $`x` to $`y`.
 
-Near a point `x`, take a bump function `ρ` in a chart around `x` and, for a nearby point `y`, the
-vector field `ρ • (y - x)` read in that chart (`TauCeti.bumpChartField`). Extended by zero, it is
-a compactly supported vector field on `M` whose flow line through `x` is the straight segment from
-`x` to `y` in the chart, so its compactly supported flow diffeotopy moves `x` to `y`. Diffeotopies
-compose and invert, and the points reachable in this way from a given point form an open and
-closed subset of `U`.
+Near a point $`x`, take a bump function $`\rho` in a chart around $`x` and, for a nearby point $`y`,
+the vector field $`\rho \cdot (y - x)` read in that chart ({name}`TauCeti.bumpChartField`). Extended
+by zero, it is a compactly supported vector field on $`M` whose flow line through $`x` is the
+straight segment from $`x` to $`y` in the chart, so its compactly supported flow diffeotopy moves
+$`x` to $`y`. Diffeotopies compose and invert, and the points reachable in this way from a given
+point form an open and closed subset of $`U`.
 
 This is the first step in comparing two ball embeddings in a connected manifold (the disc
 theorem): it moves the centre of one ball to the centre of the other.
 
 ## Main results
 
-* `TauCeti.eventually_exists_diffeotopy_final_apply_eq`: every point near `x` is reached from `x`
-  by a diffeotopy fixing everything outside a compact subset of a given neighbourhood of `x`.
-* `TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`: a point of a preconnected
-  open set `U` is carried to any other point of `U` by a diffeotopy fixing everything outside a
-  compact subset of `U`.
-* `TauCeti.exists_diffeotopy_final_apply_eq`: a point of a connected manifold is carried to any
-  other point by a compactly supported diffeotopy.
-* `TauCeti.eventually_exists_flowOf_one_eq`: every point near `x` is reached from `x` at time
-  one by a smooth vector field supported in a compact subset of a given neighborhood.
-* `TauCeti.exists_flowOf_one_eq`: on a preconnected smooth manifold, any point is reached from
-  any other at time one by a compactly supported smooth vector field (Milnor's Homogeneity Lemma).
+* {forward}`TauCeti.eventually_exists_diffeotopy_final_apply_eq`: every point near $`x` is reached
+  from $`x` by a diffeotopy fixing everything outside a compact subset of a given neighbourhood of
+  $`x`.
+* {forward}`TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`: a point of a preconnected
+  open set $`U` is carried to any other point of $`U` by a diffeotopy fixing everything outside a
+  compact subset of $`U`.
+* {forward}`TauCeti.exists_diffeotopy_final_apply_eq`: a point of a connected manifold is carried to
+  any other point by a compactly supported diffeotopy.
+* {forward}`TauCeti.eventually_exists_flowOf_one_eq`: every point near $`x` is reached from $`x` at
+  time one by a smooth vector field supported in a compact subset of a given neighborhood.
+* {forward}`TauCeti.exists_flowOf_one_eq`: on a preconnected smooth manifold, any point is reached
+  from any other at time one by a compactly supported smooth vector field (Milnor's Homogeneity
+  Lemma).
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia
   (1965), §4, Homogeneity Lemma; the flow of a cut-off constant vector field is the one used
   there.
 -/
@@ -76,8 +81,8 @@ section Diffeotopy
 variable {n : ℕ∞ω}
   [IsManifold I n M] {m : ℕ∞}
 
-/-- Every point near `x` is reached from `x` by a diffeotopy fixing everything outside a compact
-subset of a given open neighbourhood `U` of `x`. -/
+/-- Every point near {lean}`x` is reached from {lean}`x` by a diffeotopy fixing everything outside a
+compact subset of a given open neighbourhood {lean}`U` of {lean}`x`. -/
 theorem eventually_exists_diffeotopy_final_apply_eq (hm : 1 ≤ m)
     (hmn : (m : ℕ∞ω) + 1 ≤ n) {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) :
     ∀ᶠ y in 𝓝 x, ∃ (Φ : Diffeotopy I m M) (K : Set M), IsCompact K ∧ K ⊆ U ∧
@@ -109,10 +114,11 @@ theorem eventually_exists_diffeotopy_final_apply_eq (hm : 1 ≤ m)
   simp only [one_smul, hd, he, add_sub_cancel]
   exact e.left_inv hys
 
-/-- **Homogeneity lemma.** For two points `x` and `y` of a preconnected open subset `U` of a
-finite-dimensional Hausdorff boundaryless manifold, some diffeotopy fixing everything outside a
-compact subset of `U` has final map sending `x` to `y`. For a `C^n` manifold the diffeotopy is `C^m`
-for every `m` with `1 ≤ m` and `m + 1 ≤ n`; in particular it is smooth on a smooth manifold. -/
+/-- *Homogeneity lemma.* For two points {lean}`x` and {lean}`y` of a preconnected open subset
+{lean}`U` of a finite-dimensional Hausdorff boundaryless manifold, some diffeotopy fixing everything
+outside a compact subset of {lean}`U` has final map sending {lean}`x` to {lean}`y`. For a $`C^n`
+manifold the diffeotopy is $`C^m` for every {lean}`m` with $`1 \le m` and $`m + 1 \le n`; in
+particular it is smooth on a smooth manifold. -/
 theorem exists_diffeotopy_final_apply_eq_of_isPreconnected (hm : 1 ≤ m)
     (hmn : (m : ℕ∞ω) + 1 ≤ n) {U : Set M} (hU : IsOpen U) (hUc : IsPreconnected U) {x y : M}
     (hx : x ∈ U) (hy : y ∈ U) :
@@ -129,9 +135,10 @@ theorem exists_diffeotopy_final_apply_eq_of_isPreconnected (hm : 1 ≤ m)
     refine ⟨Φ.symm, K, hK, hKU, fun t z hz ↦ Φ.symm_apply_eq_self_iff.2 (hΦK t hz), ?_⟩
     rw [Diffeotopy.final_symm, ← hab, Diffeomorph.symm_apply_apply]
 
-/-- **Homogeneity lemma.** For two points `x` and `y` of a connected finite-dimensional Hausdorff
-boundaryless manifold, some compactly supported diffeotopy has final map sending `x` to `y`.
-For a `C^n` manifold the diffeotopy is `C^m` for every `m` with `1 ≤ m` and `m + 1 ≤ n`. -/
+/-- *Homogeneity lemma.* For two points {lean}`x` and {lean}`y` of a connected finite-dimensional
+Hausdorff boundaryless manifold, some compactly supported diffeotopy has final map sending {lean}`x`
+to {lean}`y`. For a $`C^n` manifold the diffeotopy is $`C^m` for every {lean}`m` with $`1 \le m` and
+$`m + 1 \le n`. -/
 theorem exists_diffeotopy_final_apply_eq [PreconnectedSpace M] (hm : 1 ≤ m)
     (hmn : (m : ℕ∞ω) + 1 ≤ n) (x y : M) :
     ∃ (Φ : Diffeotopy I m M) (K : Set M), IsCompact K ∧
@@ -147,9 +154,10 @@ section Smooth
 
 variable [IsManifold I ∞ M]
 
-/-- If `V` is a neighborhood of `x`, then every `y` near `x` is reached from `x` at time one
-by a smooth vector field vanishing outside a compact subset of `V`. This is the local step
-of Milnor's Homogeneity Lemma (*Topology from the Differentiable Viewpoint*, §4). -/
+/-- If {lean}`V` is a neighborhood of {lean}`x`, then every $`y` near {lean}`x` is reached from
+{lean}`x` at time one by a smooth vector field vanishing outside a compact subset of {lean}`V`. This
+is the local step of Milnor's Homogeneity Lemma (_Topology from the Differentiable Viewpoint_, §4).
+-/
 theorem eventually_exists_flowOf_one_eq {V : Set M} {x : M} (hV : V ∈ 𝓝 x) :
     ∀ᶠ y in 𝓝 x, ∃ v : (p : M) → TangentSpace I p,
       ContMDiff I I.tangent ∞ (fun p ↦ (⟨p, v p⟩ : TangentBundle I M)) ∧
@@ -176,9 +184,9 @@ theorem eventually_exists_flowOf_one_eq {V : Set M} {x : M} (hV : V ∈ 𝓝 x) 
   simpa only [flowOf_apply, v] using hflow
 
 /-- On a preconnected Hausdorff boundaryless smooth manifold of finite dimension, any point
-`y` is reached from `x` by the time-one flow of a compactly supported smooth vector field.
-Such a vector field is complete by `isCompleteVectorField_of_isCompact_of_eq_zero_off`.
-See Milnor's Homogeneity Lemma (*Topology from the Differentiable Viewpoint*, §4). -/
+{lean}`y` is reached from {lean}`x` by the time-one flow of a compactly supported smooth vector
+field. Such a vector field is complete by {name}`isCompleteVectorField_of_isCompact_of_eq_zero_off`.
+See Milnor's Homogeneity Lemma (_Topology from the Differentiable Viewpoint_, §4). -/
 theorem exists_flowOf_one_eq [PreconnectedSpace M] (x y : M) :
     ∃ v : (p : M) → TangentSpace I p,
       ContMDiff I I.tangent ∞ (fun p ↦ (⟨p, v p⟩ : TangentBundle I M)) ∧

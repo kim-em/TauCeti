@@ -10,44 +10,52 @@ public import TauCeti.LinearAlgebra.Dimension.BaseChange
 public import TauCeti.LinearAlgebra.Dimension.DirectSum
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge numbers
 
-The `p`-th **Hodge number** of a weight-`n` Hodge structure is the dimension
-`h^{p,n-p} = dim_ℂ H^{p,n-p}` of its `p`-th Hodge component. This file records the two facts that
-make the family of Hodge numbers a numerical invariant of the structure:
+The $`p`-th *Hodge number* of a weight-$`n` Hodge structure is the dimension
+$`h^{p,n-p} = \dim_{\mathbb{C}} H^{p,n-p}` of its $`p`-th Hodge component. This file records the two
+facts that make the family of Hodge numbers a numerical invariant of the structure:
 
-* **Hodge symmetry**, `h^{p,q} = h^{q,p}`: the conjugation carries `H^{p,n-p}` onto `H^{n-p,p}`.
-  It is only conjugate-linear, so it is not an isomorphism of complex vector spaces; it is an
-  isomorphism of the underlying *real* vector spaces
-  (`TauCeti.Hodge.HodgeStructureOn.pieceConjEquiv`, in `TauCeti/Geometry/Hodge/Structure.lean`),
-  and the two dimensions over `ℂ` are both half of the common dimension over `ℝ`.
-* **The Hodge numbers partition the dimension**, `∑ᶠ p, h^{p,n-p} = dim_ℂ V_ℂ`: only finitely many
-  Hodge components are nonzero because the filtration is bounded, and they decompose `V_ℂ` as an
-  internal direct sum.
+* *Hodge symmetry*, $`h^{p,q} = h^{q,p}`: the conjugation carries $`H^{p,n-p}` onto $`H^{n-p,p}`. It
+  is only conjugate-linear, so it is not an isomorphism of complex vector spaces; it is an
+  isomorphism of the underlying _real_ vector spaces
+  ({name}`TauCeti.Hodge.HodgeStructureOn.pieceConjEquiv`, in
+  {module}`TauCeti.Geometry.Hodge.Structure`), and the two dimensions over $`\mathbb{C}` are both
+  half of the common dimension over $`\mathbb{R}`.
+* *The Hodge numbers partition the dimension*,
+  $`\sum^{\mathrm{f}}_{p} h^{p,n-p} = \dim_{\mathbb{C}} V_{\mathbb{C}}`: only finitely many Hodge
+  components are nonzero because the filtration is bounded, and they decompose $`V_{\mathbb{C}}` as
+  an internal direct sum.
 
-For a Hodge structure carried on a lattice, `dim_ℂ V_ℂ` is in turn the rank of the lattice.
+For a Hodge structure carried on a lattice, $`\dim_{\mathbb{C}} V_{\mathbb{C}}` is in turn the rank
+of the lattice.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.hodgeNumber`: the Hodge number `h^{p,n-p}`.
-* `TauCeti.Hodge.HodgeStructureOn.finite_setOf_hodgeNumber_ne_zero`: only finitely many Hodge
-  numbers are nonzero.
-* `TauCeti.Hodge.HodgeStructureOn.hodgeNumber_symm`: Hodge symmetry.
-* `TauCeti.Hodge.HodgeStructureOn.finsum_hodgeNumber_eq_finrank`: the Hodge numbers sum to the
-  dimension.
-* `TauCeti.Hodge.finsum_hodgeNumber_eq_finrank_lattice`: the Hodge numbers of a Hodge structure
-  carried on a lattice sum to the rank of that lattice.
-* `TauCeti.Hodge.HodgeStructureOn.isEffective_iff_hodgeNumber_ne_zero`: a Hodge structure of
-  weight `n` is effective exactly when its Hodge numbers are supported in `[0, n]`.
-* `TauCeti.Hodge.HodgeType`: a weight and a symmetric, finitely supported family of Hodge numbers.
-* `TauCeti.Hodge.HodgeType.IsEffective`: a Hodge type whose Hodge numbers are supported in
-  `[0, weight]`.
-* `TauCeti.Hodge.HodgeStructureOn.hodgeType`: the Hodge type of a Hodge structure, effective
-  exactly when the structure is (`TauCeti.Hodge.HodgeStructureOn.hodgeType_isEffective_iff`).
+* {forward}`TauCeti.Hodge.HodgeStructureOn.hodgeNumber`: the Hodge number $`h^{p,n-p}`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.finite_setOf_hodgeNumber_ne_zero`: only finitely many
+  Hodge numbers are nonzero.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.hodgeNumber_symm`: Hodge symmetry.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.finsum_hodgeNumber_eq_finrank`: the Hodge numbers sum to
+  the dimension.
+* {forward}`TauCeti.Hodge.finsum_hodgeNumber_eq_finrank_lattice`: the Hodge numbers of a Hodge
+  structure carried on a lattice sum to the rank of that lattice.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isEffective_iff_hodgeNumber_ne_zero`: a Hodge structure
+  of weight $`n` is effective exactly when its Hodge numbers are supported in $`[0, n]`.
+* {forward}`TauCeti.Hodge.HodgeType`: a weight and a symmetric, finitely supported family of Hodge
+  numbers.
+* {forward}`TauCeti.Hodge.HodgeType.IsEffective`: a Hodge type whose Hodge numbers are supported in
+  {forward_lean (ns := TauCeti.Hodge.HodgeType)}`[0, weight]`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.hodgeType`: the Hodge type of a Hodge structure,
+  effective exactly when the structure is
+  ({forward}`TauCeti.Hodge.HodgeStructureOn.hodgeType_isEffective_iff`).
 
-See Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §6, and Peters–Steenbrink, *Mixed
+See Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §6, and Peters–Steenbrink, *Mixed
 Hodge Structures*, §2.
 -/
 
@@ -62,12 +70,13 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ}
 
-/-- The `p`-th **Hodge number** `h^{p,n-p}` of a weight-`n` Hodge structure: the complex dimension
-of its `p`-th Hodge component.
+/-- The {lean}`p`-th *Hodge number* $`h^{p,n-p}` of a weight-{lean}`n` Hodge structure: the complex
+dimension of its {lean}`p`-th Hodge component.
 
-This follows the convention of `Module.finrank`, so an infinite-dimensional component has Hodge
-number `0`; the statements that read the Hodge numbers as a dimension count, such as
-`finsum_hodgeNumber_eq_finrank`, therefore assume the ambient space is finite-dimensional. -/
+This follows the convention of {name}`Module.finrank`, so an infinite-dimensional component has
+Hodge number $`0`; the statements that read the Hodge numbers as a dimension count, such as
+{forward}`finsum_hodgeNumber_eq_finrank`, therefore assume the ambient space is finite-dimensional.
+-/
 noncomputable def hodgeNumber (hs : HodgeStructureOn W ω n) (p : ℤ) : ℕ :=
   Module.finrank ℂ (hs.piece p)
 
@@ -82,7 +91,7 @@ theorem finite_setOf_hodgeNumber_ne_zero (hs : HodgeStructureOn W ω n) :
   refine hs.finite_setOf_piece_ne_bot.subset fun p hp hbot ↦ hp ?_
   rw [hodgeNumber_def, hbot, finrank_bot]
 
-/-- **Hodge symmetry**: `h^{p,q} = h^{q,p}`, where `q = n - p`. -/
+/-- *Hodge symmetry*: $`h^{p,q} = h^{q,p}`, where $`q = n - p`. -/
 theorem hodgeNumber_symm (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.hodgeNumber p = hs.hodgeNumber (n - p) := by
   have h := (hs.pieceConjEquiv p).finrank_eq
@@ -90,7 +99,7 @@ theorem hodgeNumber_symm (hs : HodgeStructureOn W ω n) (p : ℤ) :
   simp only [hodgeNumber_def]
   omega
 
-/-- **The Hodge numbers partition the dimension**: the Hodge numbers of a weight-`n` Hodge
+/-- *The Hodge numbers partition the dimension*: the Hodge numbers of a weight-{lean}`n` Hodge
 structure on a finite-dimensional complex vector space sum to its dimension. -/
 theorem finsum_hodgeNumber_eq_finrank (hs : HodgeStructureOn W ω n) [FiniteDimensional ℂ W] :
     ∑ᶠ p, hs.hodgeNumber p = Module.finrank ℂ W :=
@@ -102,9 +111,9 @@ theorem hodgeNumber_eq_zero_iff [FiniteDimensional ℂ W] (hs : HodgeStructureOn
     hs.hodgeNumber p = 0 ↔ hs.piece p = ⊥ :=
   Submodule.finrank_eq_zero
 
-/-- **Effectivity in terms of Hodge numbers.** A pure Hodge structure of weight `n` on a
-finite-dimensional space is effective exactly when its Hodge numbers `h^{p,n-p}` are supported in
-`0 ≤ p ≤ n`. -/
+/-- *Effectivity in terms of Hodge numbers.* A pure Hodge structure of weight {lean}`n` on a
+finite-dimensional space is effective exactly when its Hodge numbers $`h^{p,n-p}` are supported in
+$`0 \le p \le n`. -/
 theorem isEffective_iff_hodgeNumber_ne_zero [FiniteDimensional ℂ W]
     (hs : HodgeStructureOn W ω n) :
     hs.IsEffective ↔ ∀ p, hs.hodgeNumber p ≠ 0 → p ∈ Set.Icc 0 n := by
@@ -112,11 +121,12 @@ theorem isEffective_iff_hodgeNumber_ne_zero [FiniteDimensional ℂ W]
 
 end HodgeStructureOn
 
-/-- The numerical type of a pure Hodge structure: a weight, Hodge numbers `h` of finite support,
-and the **Hodge symmetry** `h p = h (weight - p)`.
+/-- The numerical type of a pure Hodge structure: a weight, Hodge numbers
+{forward (full := TauCeti.Hodge.HodgeType.h)}`h` of finite support, and the *Hodge symmetry*
+$`h(p) = h(\operatorname{weight} - p)`.
 
 The symmetry is not an extra restriction on the types that occur, since conjugation exchanges the
-Hodge components `H^{p,q}` and `H^{q,p}` of any Hodge structure; it excludes the asymmetric
+Hodge components $`H^{p,q}` and $`H^{q,p}` of any Hodge structure; it excludes the asymmetric
 families of numbers that no Hodge structure realizes. -/
 @[ext]
 structure HodgeType where
@@ -126,12 +136,13 @@ structure HodgeType where
   h : ℤ → ℕ
   /-- All but finitely many Hodge numbers vanish. -/
   finite_support : {p | h p ≠ 0}.Finite
-  /-- Hodge symmetry: `h^{p,q} = h^{q,p}`. -/
+  /-- Hodge symmetry: $`h^{p,q} = h^{q,p}`. -/
   symm : ∀ p, h p = h (weight - p)
 
-/-- A Hodge type is **effective** when its Hodge numbers `h p` are supported in
-`0 ≤ p ≤ weight`. These are the Hodge types of effective Hodge structures
-(`TauCeti.Hodge.HodgeStructureOn.hodgeType_isEffective_iff`). -/
+/-- A Hodge type is *effective* when its Hodge numbers
+{forward_lean (ns := TauCeti.Hodge.HodgeType)}`h p` are supported in
+$`0 \le p \le \operatorname{weight}`. These are the Hodge types of effective Hodge structures
+({forward}`TauCeti.Hodge.HodgeStructureOn.hodgeType_isEffective_iff`). -/
 def HodgeType.IsEffective (t : HodgeType) : Prop :=
   ∀ p, t.h p ≠ 0 → p ∈ Set.Icc 0 t.weight
 
@@ -142,11 +153,11 @@ variable {ω : Conjugation W} {n : ℤ}
 
 /-- The Hodge type of a Hodge structure: its weight together with its own Hodge numbers.
 
-Both axioms of `HodgeType` hold for any Hodge structure: the support is finite because the Hodge
-filtration is bounded, and the symmetry is Hodge symmetry. Following the convention of
-`Module.finrank`, an infinite-dimensional Hodge component contributes the Hodge number `0`; the
-statements reading these numbers as a dimension count, such as
-`HodgeStructureOn.finsum_hodgeNumber_eq_finrank`, assume finite-dimensionality separately. -/
+Both axioms of {name}`HodgeType` hold for any Hodge structure: the support is finite because the
+Hodge filtration is bounded, and the symmetry is Hodge symmetry. Following the convention of
+{name}`Module.finrank`, an infinite-dimensional Hodge component contributes the Hodge number $`0`;
+the statements reading these numbers as a dimension count, such as
+{name}`HodgeStructureOn.finsum_hodgeNumber_eq_finrank`, assume finite-dimensionality separately. -/
 noncomputable def hodgeType (hs : HodgeStructureOn W ω n) : HodgeType where
   weight := n
   h := hs.hodgeNumber
@@ -173,7 +184,7 @@ variable {V : Type u} {Vℂ : Type v}
 variable [AddCommGroup V] [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℂ : V →ₗ[ℤ] Vℂ}
 
-/-- **The Hodge numbers of a Hodge structure on a lattice partition the rank of the lattice.** -/
+/-- *The Hodge numbers of a Hodge structure on a lattice partition the rank of the lattice.* -/
 theorem finsum_hodgeNumber_eq_finrank_lattice [Module.Free ℤ V] [Module.Finite ℤ V]
     {hℂ : IsBaseChange ℂ ιℂ} {n : ℤ} (hs : HodgeStructure hℂ n) :
     ∑ᶠ p, hs.hodgeNumber p = Module.finrank ℤ V := by

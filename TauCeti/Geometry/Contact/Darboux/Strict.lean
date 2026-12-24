@@ -19,44 +19,53 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Poincare
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Symplectic.Manifold.Darboux
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux charts for contact forms
 
-Let `α` be a contact form on a boundaryless manifold `M` of dimension `2 n + 1`. **Darboux's
-theorem for contact forms** says that `α` itself, and not only its kernel, is standard near every
-point: there is a smooth chart from `M` to `ℝⁿ × ℝⁿ × ℝ` which pulls the standard contact form
-`dz - Σᵢ pᵢ dqᵢ` (`TauCeti.innerProductContactForm`) back to `α`
-(`TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart`). The contact Darboux theorem of
-`TauCeti.Geometry.Contact.Darboux.Manifold` pulls the standard form back to a positive multiple of
-`α`, which identifies the contact structures; here the factor is `1`, so the chart is a strict
-contactomorphism onto its image.
+Let $`\alpha` be a contact form on a boundaryless manifold $`M` of dimension $`2 n + 1`. *Darboux's
+theorem for contact forms* says that $`\alpha` itself, and not only its kernel, is standard near
+every point: there is a smooth chart from $`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` which pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` ({name}`TauCeti.innerProductContactForm`) back to $`\alpha`
+({forward}`TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart`). The contact Darboux theorem
+of {module}`TauCeti.Geometry.Contact.Darboux.Manifold` pulls the standard form back to a positive
+multiple of $`\alpha`, which identifies the contact structures; here the factor is $`1`, so the
+chart is a strict contactomorphism onto its image.
 
-The proof straightens `α` along its Reeb flow `φ`.
+The proof straightens $`\alpha` along its Reeb flow $`\varphi`.
 
-1. In the chart at `x₀`, the contact hyperplane `K = ker α_{x₀}` of the model space gives a smooth
-   slice `ι : K → M` through `x₀` transverse to the Reeb field, so `d(ι^* α)` is nondegenerate
-   at `0` (`TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`).
+1. In the chart at $`x_0`, the contact hyperplane $`K = \ker \alpha_{x_0}` of the model space gives
+   a smooth slice $`\iota : K \to M` through $`x_0` transverse to the Reeb field, so
+   $`d(\iota^* \alpha)` is nondegenerate at $`0`
+   ({name}`TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`).
 2. Darboux's theorem for a closed two-form nondegenerate at a point
-   (`TauCeti.SmoothTwoForm.exists_darbouxChart_of_nondegenerate_of_isInteriorPoint`)
-   reparametrizes the slice by `ℝⁿ × ℝⁿ` so that `d(ι^* α)` is `Σᵢ dqᵢ ∧ dpᵢ` near `0`.
-3. Then `ι^* α + ⟪p, dq⟫` is closed near `0`, so by the Poincaré lemma
-   (`TauCeti.exists_mextDeriv_eq_nhds`) it is `dg` for a smooth function `g` with `g 0 = 0`.
-4. The local Reeb flow map `(w, t) ↦ φ_t(ι w)` is a local diffeomorphism pulling `α` back to
-   `dt + ι^* α` (`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`), and the change of
-   variables `t = z - g w` (`TauCeti.contactizationShift`) turns this into `dz - ⟪p, dq⟫`. The
-   chart is constructed as a local inverse of `(q, p, z) ↦ φ_{z - g(q, p)}(ι(q, p))`.
+   ({name}`TauCeti.SmoothTwoForm.exists_darbouxChart_of_nondegenerate_of_isInteriorPoint`)
+   reparametrizes the slice by $`\mathbb{R}^n \times \mathbb{R}^n` so that $`d(\iota^* \alpha)` is
+   $`\Sigma_i dq_i \land dp_i` near $`0`.
+3. Then $`\iota^* \alpha + \langle p, dq \rangle` is closed near $`0`, so by the Poincaré lemma
+   ({name}`TauCeti.exists_mextDeriv_eq_nhds`) it is $`dg` for a smooth function $`g` with
+   $`g(0) = 0`.
+4. The local Reeb flow map $`(w, t) \mapsto \varphi_t(\iota w)` is a local diffeomorphism pulling
+   $`\alpha` back to $`dt + \iota^* \alpha`
+   ({name}`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`), and the change of variables
+   $`t = z - g(w)` ({name}`TauCeti.contactizationShift`) turns this into
+   $`dz - \langle p, dq \rangle`. The chart is constructed as a local inverse of
+   $`(q, p, z) \mapsto \varphi_{z - g(q, p)}(\iota(q, p))`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart`: around every point, a smooth
-  chart pulling `dz - Σᵢ pᵢ dqᵢ` back to `α`.
-* `TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart_of_finrank_eq`: the same chart, in
-  prescribed dimension `2 n + 1`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart`: around every point, a
+  smooth chart pulling $`dz - \Sigma_i p_i dq_i` back to $`\alpha`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.exists_strictDarbouxChart_of_finrank_eq`: the same
+  chart, in prescribed dimension $`2 n + 1`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.5 (Darboux's theorem).
 -/
 
@@ -76,12 +85,13 @@ section Standard
 
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The linear map `(q, p) ↦ (q, p, 0)`. -/
+/-- The linear map $`(q, p) \mapsto (q, p, 0)`. -/
 private def zeroSectionCLM : (V × V) →L[ℝ] V × V × ℝ :=
   (ContinuousLinearMap.fst ℝ V V).prod ((ContinuousLinearMap.snd ℝ V V).prod 0)
 
-/-- The one-form `⟪p, dq⟫` on `V × V`, the restriction of `-(dz - ⟪p, dq⟫)` to `z = 0`. Its
-contactization `dz - ⟪p, dq⟫` is the standard contact form. -/
+/-- The one-form $`\langle p, dq \rangle` on $`V \times V`, the restriction of
+$`-(dz - \langle p, dq \rangle)` to $`z = 0`. Its contactization $`dz - \langle p, dq \rangle` is
+the standard contact form. -/
 private def stdPrimitive : SmoothForm 𝓘(ℝ, V × V) (V × V) ℝ 1 :=
   -SmoothForm.mpullback (zeroSectionCLM V) (zeroSectionCLM V).contMDiff
     (innerProductContactForm V)
@@ -97,7 +107,7 @@ private theorem stdPrimitive_apply (w : V × V) (u : TangentSpace 𝓘(ℝ, V ×
   rw [neg_eq_iff_eq_neg]
   exact key
 
-/-- `d⟪p, dq⟫ = -Σᵢ dqᵢ ∧ dpᵢ`. -/
+/-- $`d\langle p, dq \rangle = -\Sigma_i dq_i \land dp_i`. -/
 private theorem eval₂_mextDerivₗ_stdPrimitive (w : V × V) (u v : TangentSpace 𝓘(ℝ, V × V) w) :
     SmoothBundleForm.eval₂ (mextDerivₗ 𝓘(ℝ, V × V) 1 (stdPrimitive V)) w u v =
       -stdSymplecticForm u v := by
@@ -111,8 +121,8 @@ private theorem eval₂_mextDerivₗ_stdPrimitive (w : V × V) (u v : TangentSpa
     mextDeriv_innerProductContactForm_apply, ContinuousLinearMap.mfderiv_eq]
   exact congrArg Neg.neg key
 
-/-- The reassociation `(q, p, z) ↦ ((q, p), z)` pulls the contactization form of `⟪p, dq⟫` back to
-the standard contact form `dz - ⟪p, dq⟫`. -/
+/-- The reassociation $`(q, p, z) \mapsto ((q, p), z)` pulls the contactization form of
+$`\langle p, dq \rangle` back to the standard contact form $`dz - \langle p, dq \rangle`. -/
 private theorem mpullback_reassoc_contactization_stdPrimitive :
     mpullback 𝓘(ℝ, V × V × ℝ) (𝓘(ℝ, V × V).prod 𝓘(ℝ)) (prodAssocSymmSelf ℝ V V ℝ ∞)
       (stdPrimitive V).contactization.val = (innerProductContactForm V).val := by
@@ -146,10 +156,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] {α : SmoothForm I M ℝ 1}
 
-/-- Through every point `x₀`, a contact form has a smooth slice transverse to its Reeb field: a
-smooth map `ι` from the hyperplane `K = ker α_{x₀}` of the model space, with `ι 0 = x₀`, whose
-differential at `0` is injective and misses the Reeb vector. In the chart at `x₀` it is the
-translate of `K` to `x₀`, cut off away from `0` so that it stays in the chart. -/
+/-- Through every point {lean}`x₀`, a contact form has a smooth slice transverse to its Reeb field:
+a smooth map $`\iota` from the hyperplane $`K = \ker \alpha_{x_0}` of the model space, with
+$`\iota 0 = x_0`, whose differential at $`0` is injective and misses the Reeb vector. In the chart
+at {lean}`x₀` it is the translate of $`K` to {lean}`x₀`, cut off away from $`0` so that it stays in
+the chart. -/
 private theorem SmoothForm.IsContactForm.exists_reebSlice (hα : α.IsContactForm) (x₀ : M) :
     ∃ (K : Submodule ℝ E) (ι : K → M), ContMDiff 𝓘(ℝ, K) I ∞ ι ∧ ι 0 = x₀ ∧
       finrank ℝ K + 1 = finrank ℝ E ∧ Function.Injective (mfderiv 𝓘(ℝ, K) I ι 0) ∧
@@ -215,9 +226,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] {α : SmoothForm I M ℝ 1}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Changing the primitive.** If `dβ` is the standard symplectic form near `0`, then near `0` the
-one-form `-β` differs from `⟪p, dq⟫` by the differential of a smooth function `g` with
-`g 0 = 0`. -/
+/-- *Changing the primitive.* If $`d\beta` is the standard symplectic form near $`0`, then near $`0`
+the one-form $`-\beta` differs from $`\langle p, dq \rangle` by the differential of a smooth
+function $`g` with $`g(0) = 0`. -/
 private theorem exists_neg_add_mextDerivₗ_ofFunction_eq_stdPrimitive
     {β : SmoothForm 𝓘(ℝ, V × V) (V × V) ℝ 1}
     (hω : ∀ᶠ w in 𝓝 (0 : V × V), ∀ u v : TangentSpace 𝓘(ℝ, V × V) w,
@@ -252,11 +263,12 @@ private theorem exists_neg_add_mextDerivₗ_ofFunction_eq_stdPrimitive
   abel
 
 omit [FiniteDimensional ℝ V] in
-/-- **The Reeb flow after a change of primitive.** Let `ι : V × V → M` be smooth and `g` a smooth
-function. The map `Ξ (q, p, z) = φ_{z - g(q, p)}(ι(q, p))`, the local Reeb flow out of `ι` after
-the change of variables `t = z - g(q, p)`, pulls `α` back to the standard contact form
-`dz - ⟪p, dq⟫` at every point `(q, p, z)` where the flow is defined and `-ι^* α + dg` agrees with
-`⟪p, dq⟫` at `(q, p)`. -/
+/-- *The Reeb flow after a change of primitive.* Let $`\iota : V \times V \to M` be smooth and
+{lean}`g` a smooth function. The map $`\Xi (q, p, z) = \varphi_{z - g(q, p)}(\iota(q, p))`, the
+local Reeb flow out of {lean}`ι` after the change of variables $`t = z - g(q, p)`, pulls {lean}`α`
+back to the standard contact form $`dz - \langle p, dq \rangle` at every point $`(q, p, z)` where
+the flow is defined and $`-\iota^* \alpha + dg` agrees with $`\langle p, dq \rangle` at $`(q, p)`.
+-/
 private theorem mpullback_flowOf_comp_contactizationShift_comp_reassoc (hα : α.IsContactForm)
     {ι : V × V → M} (hι : ContMDiff 𝓘(ℝ, V × V) I ∞ ι) {g : V × V → ℝ}
     (hg : ContMDiff 𝓘(ℝ, V × V) 𝓘(ℝ) ∞ g) {y : V × V × ℝ}
@@ -307,10 +319,11 @@ private theorem mpullback_flowOf_comp_contactizationShift_comp_reassoc (hα : α
     rw [TauCeti.mpullback_apply (⇑(prodAssocSymmSelf ℝ V V ℝ ∞)),
       TauCeti.mpullback_apply (⇑(prodAssocSymmSelf ℝ V V ℝ ∞)), hpt]
 
-/-- **Straightening a slice in Darboux coordinates.** Let `ι : V × V → M` be a smooth map such
-that `d(ι^* α)` is the standard symplectic form near `0`. Then a smooth partial diffeomorphism from
-`M` to `V × V × ℝ`, defined near `ι 0` and sending it to `0`, pulls the standard contact form
-`dz - ⟪p, dq⟫` back to `α`. -/
+/-- *Straightening a slice in Darboux coordinates.* Let $`\iota : V \times V \to M` be a smooth map
+such that $`d(\iota^* \alpha)` is the standard symplectic form near $`0`. Then a smooth partial
+diffeomorphism from {lean}`M` to $`V \times V \times \mathbb{R}`, defined near {lean}`ι 0` and
+sending it to $`0`, pulls the standard contact form $`dz - \langle p, dq \rangle` back to {lean}`α`.
+-/
 private theorem SmoothForm.IsContactForm.exists_strictDarbouxChart_of_slice
     (hα : α.IsContactForm) (hn : finrank ℝ E = 2 * finrank ℝ V + 1) {ι : V × V → M}
     (hι : ContMDiff 𝓘(ℝ, V × V) I ∞ ι)
@@ -383,9 +396,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] {α : SmoothForm I M ℝ 1}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- **Reparametrizing a slice by Darboux coordinates.** Let `ψ` be a chart of `K` in which
-`d(ι^* α)` is the standard symplectic form of `V × V`, and let `ι'` agree with `ι ∘ ψ⁻¹` near a
-point `w` of the target of `ψ`. Then `d(ι'^* α)` is the standard symplectic form at `w`. -/
+/-- *Reparametrizing a slice by Darboux coordinates.* Let {lean}`ψ` be a chart of {lean}`K` in which
+$`d(\iota^* \alpha)` is the standard symplectic form of $`V \times V`, and let {lean}`ι'` agree with
+$`\iota \circ \psi^{-1}` near a point {lean}`w` of the target of {lean}`ψ`. Then
+$`d(\iota'^* \alpha)` is the standard symplectic form at {lean}`w`. -/
 private theorem eval₂_mextDerivₗ_mpullback_eq_stdSymplecticForm {K : Type*}
     [NormedAddCommGroup K] [NormedSpace ℝ K] {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {ι : K → M} (hι : ContMDiff 𝓘(ℝ, K) I ∞ ι)
@@ -418,11 +432,12 @@ private theorem eval₂_mextDerivₗ_mpullback_eq_stdSymplecticForm {K : Type*}
     _ = stdSymplecticForm u v := by
         rw [hψ _ hsrc, hinv, hinv]
 
-/-- **The Darboux theorem for contact forms, in dimension `2 n + 1`.** Let `α` be a contact form
-on a boundaryless manifold of dimension `2 n + 1`. Around every point `x₀` there is a smooth
-partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with `x₀ ∈ chart.source` and
-`chart x₀ = 0` which pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back to `α` itself on
-`chart.source`. -/
+/-- *The Darboux theorem for contact forms, in dimension $`2 n + 1`.* Let {lean}`α` be a contact
+form on a boundaryless manifold of dimension $`2 n + 1`. Around every point {lean}`x₀` there is a
+smooth partial diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0` which pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` back to {lean}`α` itself on the source of $`\operatorname{chart}`. -/
 theorem SmoothForm.IsContactForm.exists_strictDarbouxChart_of_finrank_eq
     (hα : α.IsContactForm) {n : ℕ} (hn : finrank ℝ E = 2 * n + 1) (x₀ : M) :
     ∃ chart : PartialDiffeomorph I
@@ -474,10 +489,12 @@ theorem SmoothForm.IsContactForm.exists_strictDarbouxChart_of_finrank_eq
   fin_cases i
   rfl
 
-/-- **The Darboux theorem for contact forms.** Let `α` be a contact form on a boundaryless
-manifold. Around every point `x₀` there are `n` with `dim M = 2 n + 1` and a smooth partial
-diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with `x₀ ∈ chart.source` and `chart x₀ = 0` which
-pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back to `α` itself on `chart.source`. -/
+/-- *The Darboux theorem for contact forms.* Let {lean}`α` be a contact form on a boundaryless
+manifold. Around every point {lean}`x₀` there are $`n` with $`\dim M = 2 n + 1` and a smooth partial
+diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0` which pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` back to {lean}`α` itself on the source of $`\operatorname{chart}`. -/
 theorem SmoothForm.IsContactForm.exists_strictDarbouxChart (hα : α.IsContactForm) (x₀ : M) :
     ∃ (n : ℕ) (chart : PartialDiffeomorph I
         𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) × ℝ) M

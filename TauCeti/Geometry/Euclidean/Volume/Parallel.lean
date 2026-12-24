@@ -12,52 +12,59 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outer parallel volume of sets in affine subspaces
 
-Let `A` be an affine subspace of dimension `k` in a finite-dimensional real inner product space
-`E` of dimension `n`, and let `K ⊆ A`. The outer parallel set `K + t • closedBall 0 1` is
-squeezed between two products in the orthogonal coordinates `A.direction × A.directionᗮ`
-based at a point of `A`: it contains `K` times the ball of radius `t` in `A.directionᗮ`, and it
-is contained in its own trace on `A` times that ball. Measuring the trace on `A` with the
-Euclidean Hausdorff measure `μHE[k]`, which is volume on `A`, and writing `P t` for the parallel
-set and `β t` for the volume of the ball of radius `t` in `A.directionᗮ`, this gives
+Let $`A` be an affine subspace of dimension $`k` in a finite-dimensional real inner product space
+$`E` of dimension $`n`, and let $`K \subseteq A`. The outer parallel set
+$`K + t \cdot \operatorname{closedBall}(0, 1)` is squeezed between two products in the orthogonal
+coordinates $`\operatorname{direction}(A) \times \operatorname{direction}(A)^\perp` based at a point
+of $`A`: it contains $`K` times the ball of radius $`t` in $`\operatorname{direction}(A)^\perp`, and
+it is contained in its own trace on $`A` times that ball. Measuring the trace on $`A` with the
+Euclidean Hausdorff measure $`\mu_{\mathrm{HE}}[k]`, which is volume on $`A`, and writing $`P(t)`
+for the parallel set and $`\beta t` for the volume of the ball of radius $`t` in
+$`\operatorname{direction}(A)^\perp`, this gives
 
-`μHE[k] K * β t ≤ volume (P t) ≤ μHE[k] (P t ∩ A) * β t`.
+$`\mu_{\mathrm{HE}}[k](K) \cdot \beta(t) \le \operatorname{volume}(P(t)) \le \mu_{\mathrm{HE}}[k](P(t) \cap A) \cdot \beta(t)`.
 
-For compact `K` the trace on `A` is the closed `t`-thickening of `K` inside `A`, whose measure
-tends to `μHE[k] K`. Hence the volume of the outer parallel set divided by the volume of the
-ball of radius `t` in `A.directionᗮ` tends to `μHE[k] K`: the `k`-dimensional Minkowski content
-of `K` is its `k`-dimensional Euclidean Hausdorff measure.
+For compact $`K` the trace on $`A` is the closed $`t`-thickening of $`K` inside $`A`, whose measure
+tends to $`\mu_{\mathrm{HE}}[k](K)`. Hence the volume of the outer parallel set divided by the
+volume of the ball of radius $`t` in $`\operatorname{direction}(A)^\perp` tends to
+$`\mu_{\mathrm{HE}}[k](K)`: the $`k`-dimensional Minkowski content of $`K` is its $`k`-dimensional
+Euclidean Hausdorff measure.
 
-Since `K` is null in `E` when `k < n`, the right derivative at `0` of the parallel volume
-`t ↦ volume (K + t • closedBall 0 1)` follows. When `k = n - 1` it is `2 * μHE[n - 1] K`, twice
-the area of `K`, because the ball of radius `t` in a line has length `2 t`; when `k ≤ n - 2` it
-is zero. Taking `A` to be the affine span, this applies to every lower-dimensional compact convex
-set.
+Since $`K` is null in $`E` when $`k < n`, the right derivative at $`0` of the parallel volume
+$`t \mapsto \operatorname{volume}(K + t \cdot \operatorname{closedBall}(0, 1))` follows. When
+$`k = n - 1` it is $`2 \cdot \mu_{\mathrm{HE}}[n - 1](K)`, twice the area of $`K`, because the ball
+of radius $`t` in a line has length $`2t`; when $`k \le n - 2` it is zero. Taking $`A` to be the
+affine span, this applies to every lower-dimensional compact convex set.
 
-The product coordinates are Mathlib's `Submodule.measurableEquivProd`, which preserves volume by
-`Submodule.measurePreserving_measurableEquivProd`. Coordinates on `A` itself are its directions
-added to a base point, as in Mathlib's `IsometryEquiv.vaddConst`.
+The product coordinates are Mathlib's {name}`Submodule.measurableEquivProd`, which preserves volume
+by {name}`Submodule.measurePreserving_measurableEquivProd`. Coordinates on $`A` itself are its
+directions added to a base point, as in Mathlib's {name}`IsometryEquiv.vaddConst`.
 
 ## Main results
 
-* `TauCeti.euclideanHausdorffMeasure_mul_volume_closedBall_le_volume_add_smul_closedBall` and
-  `TauCeti.volume_add_smul_closedBall_le_euclideanHausdorffMeasure_inter_mul_volume_closedBall`:
+* {forward}`TauCeti.euclideanHausdorffMeasure_mul_volume_closedBall_le_volume_add_smul_closedBall`
+  and
+  {forward}`TauCeti.volume_add_smul_closedBall_le_euclideanHausdorffMeasure_inter_mul_volume_closedBall`:
   the two product bounds.
-* `TauCeti.tendsto_volume_real_add_smul_closedBall_div`: the Minkowski content of a compact
+* {forward}`TauCeti.tendsto_volume_real_add_smul_closedBall_div`: the Minkowski content of a compact
   subset of an affine subspace is its Euclidean Hausdorff measure.
-* `TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`: in
+* {forward}`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq`: in
   codimension one the right derivative of parallel volume is twice the area.
-* `TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_two_le`: in
+* {forward}`TauCeti.hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_two_le`: in
   codimension at least two it vanishes.
 
 ## References
 
-* J. A. Tropp, *Lectures on Convex Geometry*, Lecture 8, for outer parallel volumes of convex
+* J. A. Tropp, _Lectures on Convex Geometry_, Lecture 8, for outer parallel volumes of convex
   bodies, including lower-dimensional ones.
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §3.2.37–3.2.39, for Minkowski content.
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §3.2.37–3.2.39, for Minkowski content.
 -/
 
 public section
@@ -70,10 +77,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Lower product bound for outer parallel volume.** If `K` lies in an affine subspace `A`,
-then the volume of `K + t • closedBall 0 1` is at least the Euclidean Hausdorff measure of `K` in
-the dimension of `A` times the volume of the ball of radius `t` in the orthogonal complement of
-the direction of `A`. -/
+/-- *Lower product bound for outer parallel volume.* If {lean}`K` lies in an affine subspace
+{lean}`A`, then the volume of {lean}`K + t • closedBall 0 1` is at least the Euclidean Hausdorff
+measure of {lean}`K` in the dimension of {lean}`A` times the volume of the ball of radius {lean}`t`
+in the orthogonal complement of the direction of {lean}`A`. -/
 theorem euclideanHausdorffMeasure_mul_volume_closedBall_le_volume_add_smul_closedBall
     {A : AffineSubspace ℝ E} {K : Set E} (hKA : K ⊆ A) (t : ℝ) :
     μHE[finrank ℝ A.direction] K * volume (closedBall (0 : A.directionᗮ) t) ≤
@@ -98,10 +105,10 @@ theorem euclideanHausdorffMeasure_mul_volume_closedBall_le_volume_add_smul_close
           inter_eq_left.2 hKA]
     _ ≤ volume (K + t • closedBall (0 : E) 1) := measure_mono hsub
 
-/-- **Upper product bound for outer parallel volume.** If `K` lies in an affine subspace `A`,
-then the volume of `K + t • closedBall 0 1` is at most the Euclidean Hausdorff measure of its
-trace on `A`, in the dimension of `A`, times the volume of the ball of radius `t` in the
-orthogonal complement of the direction of `A`. -/
+/-- *Upper product bound for outer parallel volume.* If {lean}`K` lies in an affine subspace
+{lean}`A`, then the volume of {lean}`K + t • closedBall 0 1` is at most the Euclidean Hausdorff
+measure of its trace on {lean}`A`, in the dimension of {lean}`A`, times the volume of the ball of
+radius {lean}`t` in the orthogonal complement of the direction of {lean}`A`. -/
 theorem volume_add_smul_closedBall_le_euclideanHausdorffMeasure_inter_mul_volume_closedBall
     {A : AffineSubspace ℝ E} {K : Set E} (hKA : K ⊆ A) {t : ℝ} (ht : 0 ≤ t) :
     volume (K + t • closedBall (0 : E) 1) ≤
@@ -131,9 +138,9 @@ theorem volume_add_smul_closedBall_le_euclideanHausdorffMeasure_inter_mul_volume
       rw [Submodule.volume_preimage_measurableEquivProd_prod, A.volume_preimage_coe_vadd q]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For compact `K` in an affine subspace `A` with base point `q`, the directions `v` of `A` with
-`v +ᵥ q` in the outer parallel set `K + t • closedBall 0 1` form the closed `t`-thickening of the
-directions `v` with `v +ᵥ q ∈ K`. -/
+/-- For compact {lean}`K` in an affine subspace {lean}`A` with base point {lean}`q`, the directions
+$`v` of {lean}`A` with $`v +_{v} q` in the outer parallel set {lean}`K + t • closedBall 0 1` form
+the closed {lean}`t`-thickening of the directions $`v` with $`v +_{v} q \in K`. -/
 theorem preimage_coe_vadd_add_smul_closedBall {A : AffineSubspace ℝ E} [Nonempty A] (q : A)
     {K : Set E} (hK : IsCompact K) (hKA : K ⊆ A) {t : ℝ} (ht : 0 ≤ t) :
     (fun v : A.direction ↦ ((v +ᵥ q : A) : E)) ⁻¹' (K + t • closedBall (0 : E) 1) =
@@ -147,10 +154,11 @@ theorem preimage_coe_vadd_add_smul_closedBall {A : AffineSubspace ℝ E} [Nonemp
   rw [image_preimage_eq_of_subset (hKA.trans hrange.symm.subset)] at h
   simp only [mem_preimage, mem_cthickening_iff, h]
 
-/-- **Minkowski content of a compact subset of an affine subspace.** If `K` is compact and lies
-in an affine subspace `A`, the volume of `K + t • closedBall 0 1` divided by the volume of the
-ball of radius `t` in the orthogonal complement of the direction of `A` tends to the Euclidean
-Hausdorff measure of `K` in the dimension of `A` as `t → 0⁺`. -/
+/-- *Minkowski content of a compact subset of an affine subspace.* If {lean}`K` is compact and lies
+in an affine subspace {lean}`A`, the volume of $`K + t \cdot \operatorname{closedBall}(0, 1)`
+divided by the volume of the ball of radius $`t` in the orthogonal complement of the direction of
+{lean}`A` tends to the Euclidean Hausdorff measure of {lean}`K` in the dimension of {lean}`A` as
+$`t \to 0^+`. -/
 theorem tendsto_volume_real_add_smul_closedBall_div {A : AffineSubspace ℝ E} {K : Set E}
     (hK : IsCompact K) (hKA : K ⊆ A) :
     Tendsto (fun t : ℝ ↦ volume.real (K + t • closedBall (0 : E) 1) /
@@ -187,8 +195,8 @@ theorem tendsto_volume_real_add_smul_closedBall_div {A : AffineSubspace ℝ E} {
       (ENNReal.mul_ne_top hKg.isBounded.cthickening.measure_lt_top.ne
         measure_closedBall_lt_top.ne) h
 
-/-- A subset of an affine subspace of positive codimension has parallel volume `0` at radius
-`0`. -/
+/-- A subset of an affine subspace of positive codimension has parallel volume $`0` at radius
+$`0`. -/
 private theorem volume_real_add_zero_smul_closedBall {A : AffineSubspace ℝ E} {K : Set E}
     (hKA : K ⊆ A) (hA : finrank ℝ A.direction < finrank ℝ E) :
     volume.real (K + (0 : ℝ) • closedBall (0 : E) 1) = 0 := by
@@ -199,10 +207,12 @@ private theorem volume_real_add_zero_smul_closedBall {A : AffineSubspace ℝ E} 
   rw [zero_smul_set (nonempty_closedBall.2 zero_le_one), add_zero, measureReal_def,
     measure_mono_null hKA (Measure.addHaar_affineSubspace volume A hA'), ENNReal.toReal_zero]
 
-/-- **Right derivative of parallel volume in codimension one.** If a compact set `K` lies in an
-affine hyperplane, the parallel volume `t ↦ volume (K + t • closedBall 0 1)` has right
-derivative `2 * μHE[n - 1] K` at `0`, where `n` is the dimension of the ambient space. This
-applies to every compact convex set of affine dimension `n - 1`, with `A` its affine span. -/
+/-- *Right derivative of parallel volume in codimension one.* If a compact set {lean}`K` lies in an
+affine hyperplane, the parallel volume
+$`t \mapsto \operatorname{volume}(K + t \cdot \operatorname{closedBall}(0, 1))` has right derivative
+$`2 \cdot \mu_{\mathrm{HE}}[n - 1](K)` at $`0`, where $`n` is the dimension of the ambient space.
+This applies to every compact convex set of affine dimension $`n - 1`, with {lean}`A` its affine
+span. -/
 theorem hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq
     {A : AffineSubspace ℝ E} {K : Set E} (hK : IsCompact K) (hKA : K ⊆ A)
     (hA : finrank ℝ A.direction + 1 = finrank ℝ E) :
@@ -219,10 +229,11 @@ theorem hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_one_eq
     volume_real_closedBall_of_finrank_eq_one hW 0 ht.le, sub_zero, sub_zero]
   field_simp
 
-/-- **Right derivative of parallel volume in codimension at least two.** If a compact set `K`
+/-- *Right derivative of parallel volume in codimension at least two.* If a compact set {lean}`K`
 lies in an affine subspace of codimension at least two, the parallel volume
-`t ↦ volume (K + t • closedBall 0 1)` has right derivative `0` at `0`. This applies to every
-compact convex set of affine dimension at most `n - 2`, with `A` its affine span. -/
+$`t \mapsto \operatorname{volume}(K + t \cdot \operatorname{closedBall}(0, 1))` has right derivative
+$`0` at $`0`. This applies to every compact convex set of affine dimension at most $`n - 2`, with
+{lean}`A` its affine span. -/
 theorem hasDerivWithinAt_volume_real_add_smul_closedBall_of_finrank_add_two_le
     {A : AffineSubspace ℝ E} {K : Set E} (hK : IsCompact K) (hKA : K ⊆ A)
     (hA : finrank ℝ A.direction + 2 ≤ finrank ℝ E) :

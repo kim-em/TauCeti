@@ -11,13 +11,16 @@ public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Order.Lattice
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
 public import TauCeti.Geometry.Convex.ConvexSpace.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming a simplex onto a horn
 
-The horn opposite a vertex `a` is the union of the boundary facets other than the facet
-opposite `a`. In barycentric coordinates, a point lies in this horn precisely when some
-coordinate other than `a` vanishes. This file constructs a strong deformation retraction of
+The horn opposite a vertex $`a` is the union of the boundary facets other than the facet
+opposite $`a`. In barycentric coordinates, a point lies in this horn precisely when some
+coordinate other than $`a` vanishes. This file constructs a strong deformation retraction of
 a finite simplex of positive dimension onto its horn.
 
 Subtract the smallest non-apex coordinate from every non-apex coordinate, and transfer the
@@ -27,19 +30,22 @@ geometric deformation used in an elementary simplicial collapse: the omitted fac
 free face, and the horn is the part retained in the complex.
 
 Horn retractions support the geometric construction of singular horn fillers. The endpoint
-`hornRetraction a` extends any continuous map `f` defined on the horn to a map defined on the
-simplex by composition; `hornRetraction_apply_coe` proves that this extension restricts to `f`.
-For the simplex on `Fin (n + 2)`, whose facets are the images of the face maps
-`StdSimplex.map j.succAbove`, continuous maps on the facets of a horn which agree wherever two
-facets meet glue to a continuous map on the horn, and hence extend to the whole simplex
-(`exists_continuousMap_comp_faceInclusion`).
+{forward}`Convexity.StdSimplex.hornRetraction` applied to $`a` extends any continuous map $`f`
+defined on the horn to a map defined on the simplex by composition;
+{forward (full := Convexity.StdSimplex.hornRetraction_apply_coe)}`hornRetraction_apply_coe` proves
+that this extension restricts to $`f`. For the simplex on {forward_lean}`Fin (n + 2)`, whose facets
+are the images of the face maps
+{forward_lean (ns := Convexity)}`fun j : Fin (n + 2) => StdSimplex.map (R := ℝ) j.succAbove`,
+continuous maps on the facets of a horn which agree wherever two facets meet glue to a continuous
+map on the horn, and hence extend to the whole simplex
+({forward (full := Convexity.StdSimplex.exists_continuousMap_comp_faceInclusion)}`exists_continuousMap_comp_faceInclusion`).
 
-The simplex and its topology are Mathlib's `Convexity.StdSimplex`; the deformation is bundled
-as a `ContinuousMap.HomotopyRel`. No finiteness assumption on an ambient complex is involved.
+The simplex and its topology are Mathlib's {name}`Convexity.StdSimplex`; the deformation is bundled
+as a {name}`ContinuousMap.HomotopyRel`. No finiteness assumption on an ambient complex is involved.
 
 ## References
 
-* C. Rourke and B. Sanderson, *Introduction to Piecewise-Linear Topology* (1972), Chapter 3,
+* C. Rourke and B. Sanderson, _Introduction to Piecewise-Linear Topology_ (1972), Chapter 3,
   for elementary collapse and its geometric deformation retraction.
 -/
 
@@ -53,7 +59,7 @@ variable {ι : Type*}
 
 attribute [local instance] Classical.decEq
 
-/-- The union of the facets of a simplex other than the facet opposite `a`. -/
+/-- The union of the facets of a simplex other than the facet opposite {lean}`a`. -/
 def horn (a : ι) : Set (StdSimplex ℝ ι) :=
   {x | ∃ i, i ≠ a ∧ x.weights i = 0}
 
@@ -125,7 +131,7 @@ lemma hornReturnTime_eq_zero_iff {a : ι} {x : StdSimplex ℝ ι} :
     hornReturnTime a x = 0 ↔ x ∈ horn a :=
   Subtype.ext_iff.trans hornDepth_eq_zero_iff
 
-/-- Move a fraction `t` of the least non-apex weight to the apex, equally from each of the
+/-- Move a fraction {lean}`t` of the least non-apex weight to the apex, equally from each of the
 other coordinates. At time one this lands in the horn; points of the horn are stationary. -/
 def hornDeformation (a : ι) (t : I) (x : StdSimplex ℝ ι) : StdSimplex ℝ ι := by
   classical
@@ -252,10 +258,10 @@ section Facets
 
 variable {X : Type*} [TopologicalSpace X] {n : ℕ}
 
-/-- Continuous maps on the facets of the horn opposite `a` which agree wherever two facets meet
-extend to a continuous map on the whole simplex: there is a continuous map on the simplex whose
-composite with each facet inclusion `StdSimplex.faceInclusion j`, `j ≠ a`, is the given map on
-that facet. -/
+/-- Continuous maps on the facets of the horn opposite {lean}`a` which agree wherever two facets
+meet extend to a continuous map on the whole simplex: there is a continuous map on the simplex whose
+composite with each facet inclusion {name}`StdSimplex.faceInclusion` at $`j`, $`j \ne a`, is the
+given map on that facet. -/
 theorem exists_continuousMap_comp_faceInclusion (a : Fin (n + 2))
     (g : ∀ j : Fin (n + 2), j ≠ a → C(StdSimplex ℝ (Fin (n + 1)), X))
     (hg : ∀ j hj k hk (y z : StdSimplex ℝ (Fin (n + 1))),

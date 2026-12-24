@@ -20,68 +20,82 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Instances.AddCircle.Lift
 import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolating circle diffeomorphisms to the identity
 
-An orientation-preserving diffeomorphism `φ` of the circle `AddCircle T` is presented by a lift
-`F : ℝ → ℝ` with `F (x + T) = F x + T` and `F' > 0`. For a weight `w ∈ [0, 1]` the map
-`x ↦ x + w (F x - x)` is again such a lift: its derivative `(1 - w) + w F'` is positive. So the
-lifts interpolate between the identity and `F` through circle diffeomorphisms. This file makes the
-interpolation smooth in all variables at once, including the inverses, and uses it to extend `φ`
-across a product collar `N × AddCircle T` with a smooth real depth function: equal to `φ` on one
-side of the collar and to the identity on the other. This extends a boundary-circle diffeomorphism
-of a surface into a collar of that boundary circle.
+An orientation-preserving diffeomorphism $`\varphi` of the circle $`\operatorname{AddCircle}(T)` is
+presented by a lift $`F : \mathbb{R} \to \mathbb{R}` with
+{forward_lean (ns := AddCircle)}`(F : ℝ → ℝ) (x + T) = F x + T` and $`F' > 0`. For a weight
+$`w \in [0, 1]` the map $`x \mapsto x + w\,(F(x) - x)` is again such a lift: its derivative
+$`(1 - w) + w F'` is positive. So the lifts interpolate between the identity and $`F` through circle
+diffeomorphisms. This file makes the interpolation smooth in all variables at once, including the
+inverses, and uses it to extend $`\varphi` across a product collar
+$`N \times \operatorname{AddCircle}(T)` with a smooth real depth function: equal to $`\varphi` on
+one side of the collar and to the identity on the other. This extends a boundary-circle
+diffeomorphism of a surface into a collar of that boundary circle.
 
-The general construction is `AddCircle.prodDiffeomorphOfLift`. Let `L : ℝ × ℝ → ℝ` be a `C^n`
-family of lifts, `L (s, x + T) = L (s, x) + T`, with positive derivative in `x`, and let
-`κ : N → ℝ` be a `C^n` function on a manifold `N`, possibly with boundary or corners. Then
-`(a, [x]) ↦ (a, [L (κ a, x)])` is a `C^n` diffeomorphism of `N × AddCircle T`. The forward map is
-smooth because the quotient map `ℝ → AddCircle T` is a local diffeomorphism. For the inverse, each
-slice `L (s, ·)` is a bijection of `ℝ` with positive derivative, so the inverses of the slices are
-jointly `C^n` for `n ≠ 0` by the parametric inverse function theorem
-(`ContDiffOn.parametric_invFun_of_injective_fderiv`). For `n = 0`, strict monotonicity gives
-joint continuity by `TauCeti.continuous_parametric_invFun_of_strictMono`.
-In either case the inverse family descends to the circle.
+The general construction is {forward}`AddCircle.prodDiffeomorphOfLift`. Let
+$`L : \mathbb{R} \times \mathbb{R} \to \mathbb{R}` be a $`C^n` family of lifts,
+$`L(s, x + T) = L(s, x) + T`, with positive derivative in $`x`, and let $`\kappa : N \to \mathbb{R}`
+be a $`C^n` function on a manifold $`N`, possibly with boundary or corners. Then
+$`(a, [x]) \mapsto (a, [L(\kappa(a), x)])` is a $`C^n` diffeomorphism of
+$`N \times \operatorname{AddCircle}(T)`. The forward map is smooth because the quotient map
+$`\mathbb{R} \to \operatorname{AddCircle}(T)` is a local diffeomorphism. For the inverse, each slice
+$`L (s, \cdot)` is a bijection of $`\mathbb{R}` with positive derivative, so the inverses of the
+slices are jointly $`C^n` for $`n \ne 0` by the parametric inverse function theorem
+({name}`ContDiffOn.parametric_invFun_of_injective_fderiv`). For $`n = 0`, strict monotonicity gives
+joint continuity by {name}`TauCeti.continuous_parametric_invFun_of_strictMono`. In either case the
+inverse family descends to the circle.
 
-Every `C^n` diffeomorphism `φ` of the circle, `n ≠ 0`, has such a presentation, or the mirror
-one: by `Diffeomorph.exists_addCircle_lift` it has a `C^n` lift with either
-`F (x + T) = F x + T` and `F' > 0` or `F (x + T) = F x - T` and `F' < 0`. Hence every
+Every $`C^n` diffeomorphism $`\varphi` of the circle, $`n \ne 0`, has such a presentation, or the
+mirror one: by {name}`Diffeomorph.exists_addCircle_lift` it has a $`C^n` lift with either
+{forward_lean (ns := AddCircle)}`(F : ℝ → ℝ) (x + T) = F x + T` and $`F' > 0` or
+{forward_lean (ns := AddCircle)}`(F : ℝ → ℝ) (x + T) = F x - T` and $`F' < 0`. Hence every
 diffeomorphism of the circle is the final map of a diffeotopy, or is so after composing with the
-reflection `θ ↦ -θ`.
+reflection $`\theta \mapsto -\theta`.
 
 ## Main definitions
 
-* `AddCircle.prodDiffeomorphOfLift`: the level-preserving diffeomorphism
-  `(a, [x]) ↦ (a, [L (κ a, x)])` of `N × AddCircle T`.
-* `AddCircle.prodRotation`: the rotation `(b, θ) ↦ (b, θ + ρ b)` of `B × AddCircle T`.
-* `AddCircle.diffeotopyOfLift`: the diffeotopy of `AddCircle T` which at time `t` is the circle
-  map with lift `x ↦ x + sin (π t / 2) ^ 2 (F x - x)`, from the identity to the map with lift `F`.
-* `AddCircle.collarDiffeomorphOfLift`: the level-preserving diffeomorphism of `N × AddCircle T`
-  with lift `x ↦ x + smoothTransition (1 - depth r) (F x - x)` at parameter `r`.
-* `AddCircle.halfCylinderDiffeotopyOfLift`: a motion on an inward half-cylinder, fixed beyond
-  depth two and agreeing with the prescribed circle map through depth one at the final time.
+* {forward}`AddCircle.prodDiffeomorphOfLift`: the level-preserving diffeomorphism
+  $`(a, [x]) \mapsto (a, [L(\kappa(a), x)])` of $`N \times \operatorname{AddCircle}(T)`.
+* {forward}`AddCircle.prodRotation`: the rotation $`(b, \theta) \mapsto (b, \theta + \rho b)` of
+  $`B \times \operatorname{AddCircle}(T)`.
+* {forward}`AddCircle.diffeotopyOfLift`: the diffeotopy of $`\operatorname{AddCircle}(T)` which at
+  time $`t` is the circle map with lift $`x \mapsto x + \sin(\pi t / 2)^2 \, (F(x) - x)`, from the
+  identity to the map with lift $`F`.
+* {forward}`AddCircle.collarDiffeomorphOfLift`: the level-preserving diffeomorphism of
+  $`N \times \operatorname{AddCircle}(T)` with lift
+  $`x \mapsto x + \operatorname{smoothTransition}(1 - \operatorname{depth}(r)) \, (F(x) - x)` at
+  parameter $`r`.
+* {forward}`AddCircle.halfCylinderDiffeotopyOfLift`: a motion on an inward half-cylinder, fixed
+  beyond depth two and agreeing with the prescribed circle map through depth one at the final time.
 
 ## Main results
 
-* `AddCircle.diffeotopyOfLift_final_apply_coe`: every orientation-preserving `C^n` diffeomorphism
-  of the circle presented by a lift with positive derivative is the final map of a diffeotopy.
-* `AddCircle.exists_diffeotopyOfLift_apply_coe_eq`: every interpolation `x ↦ x + s * (F x - x)`,
-  `s ∈ [0, 1]`, is a time slice of this diffeotopy.
-* `Diffeomorph.exists_diffeotopy_final_eq_or_final_eq_comp_neg`: every `C^n` diffeomorphism `φ` of
-  the circle, `n ≠ 0`, is the final map of a diffeotopy, or `φ ∘ (θ ↦ -θ)` is.
-* `AddCircle.collarDiffeomorphOfLift_apply_coe_of_nonpos` and
-  `AddCircle.collarDiffeomorphOfLift_apply_of_one_le`: the collar diffeomorphism is
-  `(r, θ) ↦ (r, φ θ)` at depths at most zero and the identity at depths at least one; likewise
-  for its inverse
-  (`AddCircle.collarDiffeomorphOfLift_symm_apply_coe_of_nonpos`,
-  `AddCircle.collarDiffeomorphOfLift_symm_apply_of_one_le`).
+* {forward}`AddCircle.diffeotopyOfLift_final_apply_coe`: every orientation-preserving $`C^n`
+  diffeomorphism of the circle presented by a lift with positive derivative is the final map of a
+  diffeotopy.
+* {forward}`AddCircle.exists_diffeotopyOfLift_apply_coe_eq`: every interpolation
+  $`x \mapsto x + s \cdot (F(x) - x)`, $`s \in [0, 1]`, is a time slice of this diffeotopy.
+* {forward}`Diffeomorph.exists_diffeotopy_final_eq_or_final_eq_comp_neg`: every $`C^n`
+  diffeomorphism $`\varphi` of the circle, $`n \ne 0`, is the final map of a diffeotopy, or
+  $`\varphi \circ (\theta \mapsto -\theta)` is.
+* {forward}`AddCircle.collarDiffeomorphOfLift_apply_coe_of_nonpos` and
+  {forward}`AddCircle.collarDiffeomorphOfLift_apply_of_one_le`: the collar diffeomorphism is
+  $`(r, \theta) \mapsto (r, \varphi \theta)` at depths at most zero and the identity at depths at
+  least one; likewise for its inverse
+  ({forward}`AddCircle.collarDiffeomorphOfLift_symm_apply_coe_of_nonpos`,
+  {forward}`AddCircle.collarDiffeomorphOfLift_symm_apply_of_one_le`).
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §§1–2, for
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §§1–2, for
   diffeotopies and their extension across collars.
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Section 2.1, for lifts of circle
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Section 2.1, for lifts of circle
   homeomorphisms and the two isotopy classes of homeomorphisms of the circle.
 -/
 
@@ -107,7 +121,8 @@ variable (hL : ContDiff ℝ n L) (hper : ∀ s x, L (s, x + T) = L (s, x) + T)
 omit [Fact (0 < T)]
 
 variable (L) in
-/-- The choice of inverse for each slice. For surjective slices, `L (s, invLift L (s, y)) = y`. -/
+/-- The choice of inverse for each slice. For surjective slices,
+$`L(s, \operatorname{invLift}(L, (s, y))) = y`. -/
 private def invLift (q : ℝ × ℝ) : ℝ := invFun (fun x ↦ L (q.1, x)) q.2
 
 include hper in
@@ -160,7 +175,8 @@ section Family
 
 variable {N : Type*}
 
-/-- Descend a family `M (a, ·)` of lifts to a level-preserving map of `N × AddCircle T`. -/
+/-- Descend a family $`M (a, \cdot)` of lifts to a level-preserving map of {lean}`N × AddCircle T`.
+-/
 private def descend (M : N × ℝ → ℝ) (hM : ∀ a x, M (a, x + T) = M (a, x) + T) :
     N × AddCircle T → N × AddCircle T :=
   fun p ↦ (p.1, Periodic.lift (f := fun x : ℝ ↦ (M (p.1, x) : AddCircle T))
@@ -183,11 +199,11 @@ private theorem contMDiff_descend {M : N × ℝ → ℝ} (hM : ∀ a x, M (a, x 
 variable (hL : ContDiff ℝ n L) (hper : ∀ s x, L (s, x + T) = L (s, x) + T)
   (hpos : ∀ s x, 0 < deriv (fun y ↦ L (s, y)) x) (κ : N → ℝ) (hκ : ContMDiff I' 𝓘(ℝ) n κ)
 
-/-- **A smooth family of circle diffeomorphisms.** For a `C^n` family `L` of lifts,
-`L (s, x + T) = L (s, x) + T`, with positive derivative in `x`, and a `C^n` function `κ` on a
-manifold `N`, the map `(a, [x]) ↦ (a, [L (κ a, x)])` is a level-preserving `C^n` diffeomorphism
-of `N × AddCircle T`. Its slice at `a` is the orientation-preserving circle diffeomorphism with
-lift `L (κ a, ·)`. -/
+/-- *A smooth family of circle diffeomorphisms.* For a $`C^n` family {lean}`L` of lifts,
+$`L(s, x + T) = L(s, x) + T`, with positive derivative in $`x`, and a $`C^n` function {lean}`κ` on a
+manifold {lean}`N`, the map $`(a, [x]) \mapsto (a, [L(\kappa(a), x)])` is a level-preserving $`C^n`
+diffeomorphism of {lean}`N × AddCircle T`. Its slice at $`a` is the orientation-preserving circle
+diffeomorphism with lift $`L(\kappa(a), \cdot)`. -/
 def prodDiffeomorphOfLift :
     (N × AddCircle T) ≃ₘ^n⟮I'.prod 𝓘(ℝ), I'.prod 𝓘(ℝ)⟯ N × AddCircle T where
   toFun := descend (fun p ↦ L (κ p.1, p.2)) fun _ _ ↦ hper _ _
@@ -221,7 +237,8 @@ theorem fst_prodDiffeomorphOfLift (p : N × AddCircle T) :
 theorem fst_prodDiffeomorphOfLift_symm (p : N × AddCircle T) :
     ((prodDiffeomorphOfLift hL hper hpos κ hκ).symm p).1 = p.1 := (rfl)
 
-/-- The inverse of `prodDiffeomorphOfLift` undoes the lift `L (κ a, ·)` on the slice at `a`. -/
+/-- The inverse of {name}`prodDiffeomorphOfLift` undoes the lift $`L(\kappa(a), \cdot)` on the slice
+at {lean}`a`. -/
 @[simp]
 theorem prodDiffeomorphOfLift_symm_apply_coe (a : N) (x : ℝ) :
     (prodDiffeomorphOfLift hL hper hpos κ hκ).symm (a, (L (κ a, x) : AddCircle T)) =
@@ -237,9 +254,9 @@ section Rotation
 variable {B E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {J : ModelWithCorners ℝ E H} [TopologicalSpace B] [ChartedSpace H B]
 
-/-- The **rotation** of `B × AddCircle T` by a `C^n` function `ρ : B → ℝ`: the level-preserving
-`C^n` diffeomorphism `(b, θ) ↦ (b, θ + ρ b)`, which rotates the circle over `b` by `ρ b`. Its
-inverse is the rotation by `-ρ`. -/
+/-- The *rotation* of {lean}`B × AddCircle T` by a $`C^n` function $`\rho : B \to \mathbb{R}`: the
+level-preserving $`C^n` diffeomorphism $`(b, \theta) \mapsto (b, \theta + \rho b)`, which rotates
+the circle over $`b` by $`\rho b`. Its inverse is the rotation by $`-\rho`. -/
 def prodRotation (ρ : B → ℝ) (hρ : ContMDiff J 𝓘(ℝ) n ρ) :
     (B × AddCircle T) ≃ₘ^n⟮J.prod 𝓘(ℝ), J.prod 𝓘(ℝ)⟯ B × AddCircle T where
   toFun p := (p.1, p.2 + (ρ p.1 : AddCircle T))
@@ -251,12 +268,12 @@ def prodRotation (ρ : B → ℝ) (hρ : ContMDiff J 𝓘(ℝ) n ρ) :
   contMDiff_invFun :=
     contMDiff_fst.prodMk (contMDiff_snd.sub ((contMDiff_coe T n).comp (hρ.comp contMDiff_fst)))
 
-/-- The rotation by `ρ` rotates the circle over `b` by `ρ b`. -/
+/-- The rotation by {lean}`ρ` rotates the circle over $`b` by $`\rho b`. -/
 @[simp]
 theorem prodRotation_apply {ρ : B → ℝ} (hρ : ContMDiff J 𝓘(ℝ) n ρ) (p : B × AddCircle T) :
     prodRotation ρ hρ p = (p.1, p.2 + (ρ p.1 : AddCircle T)) := (rfl)
 
-/-- The inverse of the rotation by `ρ` rotates the circle over `b` by `-ρ b`. -/
+/-- The inverse of the rotation by {lean}`ρ` rotates the circle over $`b` by $`-\rho b`. -/
 @[simp]
 theorem prodRotation_symm_apply {ρ : B → ℝ} (hρ : ContMDiff J 𝓘(ℝ) n ρ)
     (p : B × AddCircle T) :
@@ -270,7 +287,8 @@ section Interpolation
 
 variable {F : ℝ → ℝ} {w : ℝ → ℝ}
 
-/-- The lifts `x ↦ x + w s * (F x - x)` interpolating between the identity and `F`. -/
+/-- The lifts $`x \mapsto x + w(s) \cdot (F(x) - x)` interpolating between the identity and
+{lean}`F`. -/
 private def interpolate (w F : ℝ → ℝ) (p : ℝ × ℝ) : ℝ := p.2 + w p.1 * (F p.2 - p.2)
 
 private theorem contDiff_interpolate (hw : ContDiff ℝ n w) (hF : ContDiff ℝ n F) :
@@ -282,8 +300,8 @@ private theorem interpolate_add_period (hper : ∀ x, F (x + T) = F x + T) (s x 
     interpolate w F (s, x + T) = interpolate w F (s, x) + T :=
   add_mul_sub_add_period hper (w s) x
 
-/-- For a weight in `[0, 1]`, the interpolating lifts have positive derivative
-`1 - w s + w s * F'` (`AddCircle.one_sub_add_mul_pos`). -/
+/-- For a weight in $`[0, 1]`, the interpolating lifts have positive derivative
+$`1 - w(s) + w(s) \cdot F'` ({name}`AddCircle.one_sub_add_mul_pos`). -/
 private theorem deriv_interpolate_pos (hw : ∀ s, w s ∈ Icc 0 1)
     (hpos : ∀ x, 0 < deriv F x) (s x : ℝ) :
     0 < deriv (fun y ↦ interpolate w F (s, y)) x := by
@@ -295,10 +313,11 @@ private theorem deriv_interpolate_pos (hw : ∀ s, w s ∈ Icc 0 1)
 variable (hF : ContDiff ℝ n F) (hper : ∀ x, F (x + T) = F x + T)
   (hpos : ∀ x, 0 < deriv F x)
 
-/-- **Orientation-preserving circle diffeomorphisms are diffeotopic to the identity.** For a `C^n`
-lift `F` with `F (x + T) = F x + T` and `F' > 0`, the diffeotopy of `AddCircle T` which at
-time `t` is the circle diffeomorphism with lift `x ↦ x + sin (π t / 2) ^ 2 (F x - x)`. It starts at
-the identity and ends at the diffeomorphism with lift `F`. -/
+/-- *Orientation-preserving circle diffeomorphisms are diffeotopic to the identity.* For a $`C^n`
+lift {lean}`F` with {forward_lean (ns := AddCircle)}`(F : ℝ → ℝ) (x + T) = F x + T` and $`F' > 0`,
+the diffeotopy of {lean}`AddCircle T` which at time $`t` is the circle diffeomorphism with lift
+$`x \mapsto x + \sin(\pi t / 2)^2 \, (F(x) - x)`. It starts at the identity and ends at the
+diffeomorphism with lift {lean}`F`. -/
 def diffeotopyOfLift : TauCeti.Diffeotopy 𝓘(ℝ) n (AddCircle T) where
   toDiffeomorph := prodDiffeomorphOfLift (L := interpolate sinSqWeight F)
     (contDiff_interpolate contDiff_sinSqWeight hF) (fun _ ↦ interpolate_add_period hper _)
@@ -309,8 +328,8 @@ def diffeotopyOfLift : TauCeti.Diffeotopy 𝓘(ℝ) n (AddCircle T) where
     induction θ using QuotientAddGroup.induction_on with
     | H x => simp [interpolate]
 
-/-- At time `t` the diffeotopy `diffeotopyOfLift` is the circle map with lift
-`x ↦ x + sin (π t / 2) ^ 2 (F x - x)`. -/
+/-- At time {lean}`t` the diffeotopy {name}`diffeotopyOfLift` is the circle map with lift
+$`x \mapsto x + \sin(\pi t / 2)^2 \, (F(x) - x)`. -/
 @[simp]
 theorem diffeotopyOfLift_apply_coe (t : I) (x : ℝ) :
     diffeotopyOfLift hF hper hpos (t, (x : AddCircle T)) =
@@ -318,14 +337,15 @@ theorem diffeotopyOfLift_apply_coe (t : I) (x : ℝ) :
   rw [← sinSqWeight_def]
   rfl
 
-/-- The diffeotopy `diffeotopyOfLift` ends at the circle diffeomorphism with lift `F`. -/
+/-- The diffeotopy {name}`diffeotopyOfLift` ends at the circle diffeomorphism with lift {lean}`F`.
+-/
 theorem diffeotopyOfLift_final_apply_coe (x : ℝ) :
     (diffeotopyOfLift hF hper hpos).final x = (F x : AddCircle T) := by
   rw [TauCeti.Diffeotopy.final_apply, diffeotopyOfLift_apply_coe, Set.Icc.coe_one, mul_one,
     Real.sin_pi_div_two, one_pow, one_mul, add_sub_cancel]
 
-/-- Every interpolation weight `s ∈ [0, 1]` occurs along the diffeotopy `diffeotopyOfLift`: at some
-time `t` it is the circle map with lift `x ↦ x + s * (F x - x)`. -/
+/-- Every interpolation weight $`s \in [0, 1]` occurs along the diffeotopy {name}`diffeotopyOfLift`:
+at some time $`t` it is the circle map with lift $`x \mapsto x + s \cdot (F(x) - x)`. -/
 theorem exists_diffeotopyOfLift_apply_coe_eq {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     ∃ t : I, ∀ x : ℝ, diffeotopyOfLift hF hper hpos (t, (x : AddCircle T)) =
       ((x + s * (F x - x) : ℝ) : AddCircle T) := by
@@ -349,11 +369,12 @@ variable {N E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (hper : ∀ x, F (x + T) = F x + T) (hpos : ∀ x, 0 < deriv F x)
   (depth : N → ℝ) (hdepth : ContMDiff J 𝓘(ℝ) n depth)
 
-/-- **Extension of a circle diffeomorphism across a product collar.** For a `C^n` lift `F`
-with `F (x + T) = F x + T` and `F' > 0`, and a smooth depth function on `N`, this is
-`(r, [x]) ↦ (r, [x + smoothTransition (1 - depth r) (F x - x)])`.
-It is the circle diffeomorphism with lift `F` at depths at most zero and the identity at depths
-at least one. The parameter manifold may have boundary, allowing inward half-collars. -/
+/-- *Extension of a circle diffeomorphism across a product collar.* For a $`C^n` lift {lean}`F` with
+{forward_lean (ns := AddCircle)}`(F : ℝ → ℝ) (x + T) = F x + T` and $`F' > 0`, and a smooth depth
+function on {lean}`N`, this is
+$`(r, [x]) \mapsto (r, [x + \operatorname{smoothTransition}(1 - \operatorname{depth}(r)) \, (F(x) - x)])`.
+It is the circle diffeomorphism with lift {lean}`F` at depths at most zero and the identity at
+depths at least one. The parameter manifold may have boundary, allowing inward half-collars. -/
 def collarDiffeomorphOfLift :
     (N × AddCircle T) ≃ₘ^n⟮J.prod 𝓘(ℝ), J.prod 𝓘(ℝ)⟯ N × AddCircle T :=
   prodDiffeomorphOfLift (L := interpolate Real.smoothTransition F)
@@ -377,7 +398,7 @@ theorem fst_collarDiffeomorphOfLift (p : N × AddCircle T) :
 theorem fst_collarDiffeomorphOfLift_symm (p : N × AddCircle T) :
     ((collarDiffeomorphOfLift hF hper hpos depth hdepth).symm p).1 = p.1 := (rfl)
 
-/-- At nonpositive depth, the collar map is the circle diffeomorphism with lift `F`. -/
+/-- At nonpositive depth, the collar map is the circle diffeomorphism with lift {lean}`F`. -/
 theorem collarDiffeomorphOfLift_apply_coe_of_nonpos {r : N} (hr : depth r ≤ 0) (x : ℝ) :
     collarDiffeomorphOfLift hF hper hpos depth hdepth (r, (x : AddCircle T)) =
       (r, (F x : AddCircle T)) := by
@@ -391,7 +412,7 @@ theorem collarDiffeomorphOfLift_apply_of_one_le {r : N} (hr : 1 ≤ depth r) (θ
   | H x => rw [collarDiffeomorphOfLift_apply_coe,
       Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul, add_zero]
 
-/-- At nonpositive depth, the inverse collar map undoes the lift `F`. -/
+/-- At nonpositive depth, the inverse collar map undoes the lift {lean}`F`. -/
 theorem collarDiffeomorphOfLift_symm_apply_coe_of_nonpos {r : N} (hr : depth r ≤ 0) (x : ℝ) :
     (collarDiffeomorphOfLift hF hper hpos depth hdepth).symm (r, (F x : AddCircle T)) =
       (r, (x : AddCircle T)) := by
@@ -481,9 +502,9 @@ namespace Diffeomorph
 
 variable {T : ℝ} [Fact (0 < T)] {n : ℕ∞ω}
 
-/-- **Diffeotopy classes of circle diffeomorphisms.** A `C^n` diffeomorphism `φ` of `AddCircle T`,
-`n ≠ 0`, is the final map of a diffeotopy starting at the identity, or its composite
-`θ ↦ φ (-θ)` with the reflection is. -/
+/-- *Diffeotopy classes of circle diffeomorphisms.* A $`C^n` diffeomorphism {lean}`φ` of
+{lean}`AddCircle T`, $`n \ne 0`, is the final map of a diffeotopy starting at the identity, or its
+composite $`\theta \mapsto \varphi (-\theta)` with the reflection is. -/
 theorem exists_diffeotopy_final_eq_or_final_eq_comp_neg
     (φ : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) (hn : n ≠ 0) :
     ∃ Ψ : TauCeti.Diffeotopy 𝓘(ℝ) n (AddCircle T), ⇑Ψ.final = φ ∨ ⇑Ψ.final = φ ∘ Neg.neg := by

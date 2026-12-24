@@ -8,25 +8,28 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Extend
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending diffeotopies by the identity
 
-A diffeotopy of `N` which fixes every point outside a compact set at all times extends along a
-smooth open embedding `χ : N → M` into a Hausdorff manifold: the extension moves `χ z` as the
-original motion moves `z`, and fixes every point outside the image of the compact set
-(`TauCeti.Diffeotopy.exists_extend_of_isCompact`). For the inclusion of an open subset this
-transplants a motion built inside the open subset to the ambient manifold, keeping all of its
-moving points inside the subset.
+A diffeotopy of $`N` which fixes every point outside a compact set at all times extends along a
+smooth open embedding $`\chi : N \to M` into a Hausdorff manifold: the extension moves $`\chi z` as
+the original motion moves $`z`, and fixes every point outside the image of the compact set
+({forward}`TauCeti.Diffeotopy.exists_extend_of_isCompact`). For the inclusion of an open subset this
+transplants a motion built inside the open subset to the ambient manifold, keeping all of its moving
+points inside the subset.
 
-The total level-preserving diffeomorphism of `I × N` is extended along `Prod.map id χ` by
-`IsLocalDiffeomorph.exists_diffeomorph_extend_of_isCompact`; the extension preserves the time
-coordinate and starts at the identity because it either agrees with the original motion or is
-the identity.
+The total level-preserving diffeomorphism of $`I \times N` is extended along
+{forward_lean}`Prod.map id χ` by {name}`IsLocalDiffeomorph.exists_diffeomorph_extend_of_isCompact`;
+the extension preserves the time coordinate and starts at the identity because it either agrees with
+the original motion or is the identity.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for
   diffeotopies with compact support.
 -/
 
@@ -46,9 +49,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ∞ω}
 
-/-- A diffeotopy of `N` fixing every point outside a compact set `K` at all times extends along a
-smooth open embedding `χ : N → M` into a Hausdorff manifold. The extension moves `χ z` as the
-original motion moves `z`, and fixes every point outside `χ '' K` at all times. -/
+/-- A diffeotopy of {lean}`N` fixing every point outside a compact set {lean}`K` at all times
+extends along a smooth open embedding $`\chi : N \to M` into a Hausdorff manifold. The extension
+moves $`\chi z` as the original motion moves $`z`, and fixes every point outside $`\chi '' K` at all
+times. -/
 theorem exists_extend_of_isCompact [T2Space M] {χ : N → M} (hχ : IsLocalDiffeomorph J J' n χ)
     (hχo : IsOpenEmbedding χ) (Λ : Diffeotopy J n N) {K : Set N} (hK : IsCompact K)
     (hΛ : ∀ t, ∀ z ∉ K, Λ (t, z) = z) :

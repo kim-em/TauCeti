@@ -9,67 +9,81 @@ public import TauCeti.Geometry.Contact.ContactElements
 public import TauCeti.Geometry.Contact.Contactomorphism
 import TauCeti.Geometry.Contact.Pullback
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cooriented double cover of the space of contact elements
 
-The space of contact elements of the plane, `ℝ² × ℝP¹ = ℝ² × AddCircle π`, carries a contact
-structure `ξ` that is not coorientable
-(`TauCeti.not_exists_isCoorientation_contactElementDistribution`): the one-form
-`α = cos τ dx + sin τ dy` on `ℝ² × ℝ` (`TauCeti.contactElementForm`) defines `ξ` on the cover, but
-the deck transformation `τ ↦ τ + π` sends it to `-α`. This file shows that the obstruction
-disappears on the double cover `ℝ² × S¹ = ℝ² × AddCircle (2π)`, the space of *cooriented*
-contact elements, a line of the tangent plane together with a choice of unit normal
-`(cos τ, sin τ)`.
+The space of contact elements of the plane, $`\mathbb{R}^2 \times \mathbb{R}P^1` =
+{lean}`(ℝ × ℝ) × AddCircle Real.pi`, carries a contact structure $`\xi` that is not coorientable
+({name}`TauCeti.not_exists_isCoorientation_contactElementDistribution`): the one-form
+$`\alpha = \cos \tau dx + \sin \tau dy` on $`\mathbb{R}^2 \times \mathbb{R}`
+({name}`TauCeti.contactElementForm`) defines $`\xi` on the cover, but the deck transformation
+$`\tau \mapsto \tau + \pi` sends it to $`-\alpha`. This file shows that the obstruction disappears
+on the double cover $`\mathbb{R}^2 \times S^1` = {lean}`(ℝ × ℝ) × AddCircle (2 * Real.pi)`, the
+space of _cooriented_ contact elements, a line of the tangent plane together with a choice of unit
+normal $`(\cos \tau, \sin \tau)`.
 
-* The form `α` is `2π`-periodic in `τ`, so it descends to a one-form on `ℝ² × AddCircle (2π)`
-  (`TauCeti.contactElementCircleForm`): the unique smooth form whose pullback along the quotient
-  map `((x, y), τ) ↦ ((x, y), [τ])` is `α` (`TauCeti.mpullback_contactElementCircleForm`,
-  `TauCeti.eq_contactElementCircleForm_iff`), with value `cos τ a + sin τ b` on a tangent vector
-  `((a, b), c)` at `((x, y), [τ])` (`TauCeti.contactElementCircleForm_apply_coe`). It is a
-  contact form (`TauCeti.isContactForm_contactElementCircleForm`), because the quotient map is a
+* The form $`\alpha` is $`2\pi`-periodic in $`\tau`, so it descends to a one-form on
+  $`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`
+  ({forward}`TauCeti.contactElementCircleForm`): the unique smooth form whose pullback along the
+  quotient map $`((x, y), \tau) \mapsto ((x, y), [\tau])` is $`\alpha`
+  ({forward}`TauCeti.mpullback_contactElementCircleForm`,
+  {forward}`TauCeti.eq_contactElementCircleForm_iff`), with value $`\cos \tau a + \sin \tau b` on a
+  tangent vector $`((a, b), c)` at $`((x, y), [\tau])`
+  ({forward}`TauCeti.contactElementCircleForm_apply_coe`). It is a contact form
+  ({forward}`TauCeti.isContactForm_contactElementCircleForm`), because the quotient map is a
   surjective local diffeomorphism.
-* The double cover `(q, [τ]_{2π}) ↦ (q, [τ]_π)` (`TauCeti.contactElementDoubleCover`) is a
-  surjective local diffeomorphism with derivative the identity in the real tangent coordinates.
-  Its two-point fibres are exchanged by the deck involution `(q, θ) ↦ (q, θ + π)`
-  (`TauCeti.contactElementDeck`, `TauCeti.contactElementDoubleCover_eq_iff`).
-* The double cover pulls `ξ` back to the kernel of the global contact form
-  `contactElementCircleForm`
-  (`TauCeti.comap_mfderiv_contactElementDistribution_contactElementDoubleCover`). Hence the
+* The double cover $`(q, [\tau]_{2\pi}) \mapsto (q, [\tau]_{\pi})`
+  ({forward}`TauCeti.contactElementDoubleCover`) is a surjective local diffeomorphism with
+  derivative the identity in the real tangent coordinates. Its two-point fibres are exchanged by the
+  deck involution $`(q, \theta) \mapsto (q, \theta + \pi)` ({forward}`TauCeti.contactElementDeck`,
+  {forward}`TauCeti.contactElementDoubleCover_eq_iff`).
+* The double cover pulls $`\xi` back to the kernel of the global contact form
+  {forward (full := TauCeti.contactElementCircleForm)}`contactElementCircleForm`
+  ({forward}`TauCeti.comap_mfderiv_contactElementDistribution_contactElementDoubleCover`). Hence the
   pulled-back contact structure is coorientable
-  (`TauCeti.exists_isCoorientation_comap_contactElementDistribution`), while `ξ` itself is not.
-* The deck involution pulls `contactElementCircleForm` back to its negative
-  (`TauCeti.mpullback_contactElementDeck_contactElementCircleForm`). So it is a contactomorphism of
-  the pulled-back contact structure (`TauCeti.isContactomorphism_contactElementDeck`) that
-  reverses its coorientation (`TauCeti.not_preservesCoorientation_contactElementDeck`): the
-  coorientation of `contactElementCircleForm` is not invariant under the deck involution, matching
-  the absence of any coorientation on the space of contact elements.
+  ({forward}`TauCeti.exists_isCoorientation_comap_contactElementDistribution`), while $`\xi` itself
+  is not.
+* The deck involution pulls
+  {forward (full := TauCeti.contactElementCircleForm)}`contactElementCircleForm` back to its
+  negative ({forward}`TauCeti.mpullback_contactElementDeck_contactElementCircleForm`). So it is a
+  contactomorphism of the pulled-back contact structure
+  ({forward}`TauCeti.isContactomorphism_contactElementDeck`) that reverses its coorientation
+  ({forward}`TauCeti.not_preservesCoorientation_contactElementDeck`): the coorientation of
+  {forward (full := TauCeti.contactElementCircleForm)}`contactElementCircleForm` is not invariant
+  under the deck involution, matching the absence of any coorientation on the space of contact
+  elements.
 
 ## Main definitions
 
-* `TauCeti.contactElementCircleForm`: the contact form `cos τ dx + sin τ dy` on
-  `ℝ² × AddCircle (2π)`.
-* `TauCeti.contactElementDoubleCover`: the double cover `ℝ² × AddCircle (2π) → ℝ² × AddCircle π`.
-* `TauCeti.contactElementDeck`: its deck involution `(q, θ) ↦ (q, θ + π)`.
+* {forward}`TauCeti.contactElementCircleForm`: the contact form $`\cos \tau dx + \sin \tau dy` on
+  $`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`.
+* {forward}`TauCeti.contactElementDoubleCover`: the double cover
+  $`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi) \to \mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`.
+* {forward}`TauCeti.contactElementDeck`: its deck involution
+  $`(q, \theta) \mapsto (q, \theta + \pi)`.
 
 ## Main results
 
-* `TauCeti.isContactForm_contactElementCircleForm`: `cos τ dx + sin τ dy` is a contact form on
-  `ℝ² × AddCircle (2π)`.
-* `TauCeti.comap_mfderiv_contactElementDistribution_contactElementDoubleCover`: the double cover
-  pulls the contact structure of the space of contact elements back to its kernel.
-* `TauCeti.exists_isCoorientation_comap_contactElementDistribution`: the pulled-back contact
-  structure is coorientable.
-* `TauCeti.mpullback_contactElementDeck_contactElementCircleForm`,
-  `TauCeti.not_preservesCoorientation_contactElementDeck`: the deck involution sends the form to
-  its negative and reverses the coorientation.
+* {forward}`TauCeti.isContactForm_contactElementCircleForm`: $`\cos \tau dx + \sin \tau dy` is a
+  contact form on $`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`.
+* {forward}`TauCeti.comap_mfderiv_contactElementDistribution_contactElementDoubleCover`: the double
+  cover pulls the contact structure of the space of contact elements back to its kernel.
+* {forward}`TauCeti.exists_isCoorientation_comap_contactElementDistribution`: the pulled-back
+  contact structure is coorientable.
+* {forward}`TauCeti.mpullback_contactElementDeck_contactElementCircleForm`,
+  {forward}`TauCeti.not_preservesCoorientation_contactElementDeck`: the deck involution sends the
+  form to its negative and reverses the coorientation.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.2 (the spaces of contact elements and of cooriented contact elements) and
   Section 2.1 (coorientability).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Springer GTM 60 (1989),
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Springer GTM 60 (1989),
   Appendix 4 (contact elements and the contact structure of their space).
 -/
 
@@ -86,14 +100,15 @@ local instance contactElementDoubleCoverPiPos : Fact (0 < π) := ⟨pi_pos⟩
 
 local instance contactElementDoubleCoverTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-! ### The contact form on `ℝ² × AddCircle (2π)` -/
+/-! ### The contact form on $`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)` -/
 
-/-- The translation of `ℝ² × ℝ` by `2π k` in the angle `τ`. -/
+/-- The translation of $`\mathbb{R}^2 \times \mathbb{R}` by $`2\pi k` in the angle $`\tau`. -/
 private def periodVec (k : ℤ) : (ℝ × ℝ) × ℝ := (0, k * (2 * π))
 
-/-- The form `cos τ dx + sin τ dy` is the pullback of a smooth form on `ℝ² × AddCircle (2π)`,
-since it is invariant under the translations of `τ` by integer multiples of `2π`, which act
-transitively on the fibres of the quotient map. -/
+/-- The form $`\cos \tau dx + \sin \tau dy` is the pullback of a smooth form on
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`, since it is invariant under the translations
+of $`\tau` by integer multiples of $`2\pi`, which act transitively on the fibres of the quotient
+map. -/
 private theorem exists_mpullback_eq_contactElementForm :
     ∃ β : SmoothForm (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((ℝ × ℝ) × AddCircle (2 * π)) ℝ 1,
       SmoothForm.mpullback (Prod.map id ((↑) : ℝ → AddCircle (2 * π)))
@@ -119,25 +134,29 @@ private theorem exists_mpullback_eq_contactElementForm :
     refine (contactElementForm_apply (p + periodVec k) v).trans ?_
     simp [periodVec, cos_add_int_mul_two_pi, sin_add_int_mul_two_pi]
 
-/-- The contact form `cos τ dx + sin τ dy` on `ℝ² × AddCircle (2π)`, with coordinates
-`((x, y), [τ])`: the descent of `TauCeti.contactElementForm` along the quotient map
-`ℝ² × ℝ → ℝ² × AddCircle (2π)` (`TauCeti.mpullback_contactElementCircleForm`). Its kernel at
-`((x, y), [τ])` consists of the tangent vectors whose `ℝ²`-component is perpendicular to
-`(cos τ, sin τ)`. -/
+/-- The contact form $`\cos \tau dx + \sin \tau dy` on
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`, with coordinates $`((x, y), [\tau])`: the
+descent of {name}`TauCeti.contactElementForm` along the quotient map
+$`\mathbb{R}^2 \times \mathbb{R} \to \mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`
+({forward}`TauCeti.mpullback_contactElementCircleForm`). Its kernel at $`((x, y), [\tau])` consists
+of the tangent vectors whose $`\mathbb{R}^2`-component is perpendicular to
+$`(\cos \tau, \sin \tau)`. -/
 def contactElementCircleForm :
     SmoothForm (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((ℝ × ℝ) × AddCircle (2 * π)) ℝ 1 :=
   exists_mpullback_eq_contactElementForm.choose
 
-/-- The quotient map `ℝ² × ℝ → ℝ² × AddCircle (2π)` pulls `contactElementCircleForm` back to
-`cos τ dx + sin τ dy`. -/
+/-- The quotient map
+$`\mathbb{R}^2 \times \mathbb{R} \to \mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)` pulls
+{name}`contactElementCircleForm` back to $`\cos \tau dx + \sin \tau dy`. -/
 theorem mpullback_contactElementCircleForm :
     SmoothForm.mpullback (Prod.map id ((↑) : ℝ → AddCircle (2 * π)))
       (AddCircle.isLocalDiffeomorph_prodMap_id_coe (2 * π) ∞).contMDiff
       contactElementCircleForm = contactElementForm :=
   exists_mpullback_eq_contactElementForm.choose_spec
 
-/-- `contactElementCircleForm` is the unique smooth one-form on `ℝ² × AddCircle (2π)` whose
-pullback along the quotient map from `ℝ² × ℝ` is `cos τ dx + sin τ dy`. -/
+/-- {name}`contactElementCircleForm` is the unique smooth one-form on
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)` whose pullback along the quotient map from
+$`\mathbb{R}^2 \times \mathbb{R}` is $`\cos \tau dx + \sin \tau dy`. -/
 theorem eq_contactElementCircleForm_iff
     {β : SmoothForm (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((ℝ × ℝ) × AddCircle (2 * π)) ℝ 1} :
     β = contactElementCircleForm ↔
@@ -151,8 +170,8 @@ theorem eq_contactElementCircleForm_iff
     (fun p ↦ (hf.isInvertible_mfderiv (by simp) p).surjective) ?_
   rw [h, mpullback_contactElementCircleForm]
 
-/-- The form `contactElementCircleForm` evaluates a tangent vector `v = ((a, b), c)` at
-`((x, y), [τ])` as `cos τ a + sin τ b`. -/
+/-- The form {name}`contactElementCircleForm` evaluates a tangent vector $`v = ((a, b), c)` at
+$`((x, y), [\tau])` as $`\cos \tau a + \sin \tau b`. -/
 @[simp]
 theorem contactElementCircleForm_apply_coe (q : ℝ × ℝ) (τ : ℝ)
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ))
@@ -171,7 +190,7 @@ theorem contactElementCircleForm_apply_coe (q : ℝ × ℝ) (τ : ℝ)
   exact (congrArg (fun w ↦ contactElementCircleForm.val (q, τ) ![w])
     (AddCircle.mfderiv_prodMap_id_coe_apply (2 * π) (q, τ) v).symm).trans (key v)
 
-/-- The value of `contactElementCircleForm` at a point given as `(q, [τ])`. -/
+/-- The value of {name}`contactElementCircleForm` at a point given as $`(q, [\tau])`. -/
 private theorem contactElementCircleForm_apply_of_eq {z : (ℝ × ℝ) × AddCircle (2 * π)}
     {q : ℝ × ℝ} {τ : ℝ} (hz : z = (q, (τ : AddCircle (2 * π))))
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) z) :
@@ -179,7 +198,8 @@ private theorem contactElementCircleForm_apply_of_eq {z : (ℝ × ℝ) × AddCir
   subst hz
   exact contactElementCircleForm_apply_coe q τ v
 
-/-- **The form `cos τ dx + sin τ dy` is a contact form on `ℝ² × AddCircle (2π)`.** -/
+/-- *The form $`\cos \tau dx + \sin \tau dy` is a contact form on
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)`.* -/
 theorem isContactForm_contactElementCircleForm : contactElementCircleForm.IsContactForm := by
   have hf := AddCircle.isLocalDiffeomorph_prodMap_id_coe (E := ℝ × ℝ) (2 * π) ∞
   have h := isContactForm_contactElementForm
@@ -190,17 +210,20 @@ theorem isContactForm_contactElementCircleForm : contactElementCircleForm.IsCont
 
 /-! ### The double cover of the space of contact elements -/
 
-/-- `2π` is an integer multiple of `π`, so `AddCircle (2π)` covers `AddCircle π`. -/
+/-- $`2\pi` is an integer multiple of $`\pi`, so {lean}`AddCircle (2 * π)` covers
+{lean}`AddCircle π`. -/
 private theorem two_pi_mem_zmultiples_pi : 2 * π ∈ AddSubgroup.zmultiples π :=
   ⟨2, by simp [zsmul_eq_mul]⟩
 
-/-- The **double cover** `ℝ² × AddCircle (2π) → ℝ² × AddCircle π` of the space of contact
-elements of the plane, `(q, [τ]_{2π}) ↦ (q, [τ]_π)`. It sends a cooriented contact element, a
-line of `ℝ²` with the unit normal `(cos τ, sin τ)`, to the line it contains. -/
+/-- The *double cover*
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi) \to \mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`
+of the space of contact elements of the plane, $`(q, [\tau]_{2\pi}) \mapsto (q, [\tau]_{\pi})`. It
+sends a cooriented contact element, a line of $`\mathbb{R}^2` with the unit normal
+$`(\cos \tau, \sin \tau)`, to the line it contains. -/
 def contactElementDoubleCover : (ℝ × ℝ) × AddCircle (2 * π) → (ℝ × ℝ) × AddCircle π :=
   Prod.map id (AddCircle.coverMap two_pi_mem_zmultiples_pi)
 
-/-- The double cover reduces the angle modulo `π`. -/
+/-- The double cover reduces the angle modulo $`\pi`. -/
 @[simp]
 theorem contactElementDoubleCover_mk_coe (q : ℝ × ℝ) (τ : ℝ) :
     contactElementDoubleCover (q, (τ : AddCircle (2 * π))) = (q, (τ : AddCircle π)) :=
@@ -242,8 +265,8 @@ theorem mfderiv_contactElementDoubleCover_apply (z : (ℝ × ℝ) × AddCircle (
     mfderiv (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDoubleCover z v = v :=
   congr($(mfderiv_contactElementDoubleCover z) v)
 
-/-- **The double cover pulls the contact structure of the space of contact elements back to the
-kernel of `cos τ dx + sin τ dy`.** -/
+/-- *The double cover pulls the contact structure of the space of contact elements back to the
+kernel of $`\cos \tau dx + \sin \tau dy`.* -/
 theorem comap_mfderiv_contactElementDistribution_contactElementDoubleCover :
     (fun z ↦ (contactElementDistribution (contactElementDoubleCover z)).comap
       (mfderiv (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ))
@@ -256,11 +279,11 @@ theorem comap_mfderiv_contactElementDistribution_contactElementDoubleCover :
     contactElementCircleForm_apply_coe, contactElementDoubleCover_mk_coe,
     mem_contactElementLine_coe]
 
-/-- **The space of cooriented contact elements is cooriented.** The contact structure that the
+/-- *The space of cooriented contact elements is cooriented.* The contact structure that the
 double cover pulls back from the space of contact elements has a coorientation, that of the
-global contact form `contactElementCircleForm`, although the contact structure of the space of
+global contact form {name}`contactElementCircleForm`, although the contact structure of the space of
 contact elements itself has none
-(`TauCeti.not_exists_isCoorientation_contactElementDistribution`). -/
+({name}`TauCeti.not_exists_isCoorientation_contactElementDistribution`). -/
 theorem exists_isCoorientation_comap_contactElementDistribution :
     ∃ o, IsCoorientation (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ))
       (fun z ↦ (contactElementDistribution (contactElementDoubleCover z)).comap
@@ -273,8 +296,9 @@ theorem exists_isCoorientation_comap_contactElementDistribution :
 
 /-! ### The deck involution -/
 
-/-- The **deck involution** `(q, θ) ↦ (q, θ + π)` of the double cover of the space of contact
-elements: it reverses the unit normal of a cooriented contact element and keeps its line. -/
+/-- The *deck involution* $`(q, \theta) \mapsto (q, \theta + \pi)` of the double cover of the space
+of contact elements: it reverses the unit normal of a cooriented contact element and keeps its line.
+-/
 def contactElementDeck :
     ((ℝ × ℝ) × AddCircle (2 * π)) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ), 𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)⟯
       ((ℝ × ℝ) × AddCircle (2 * π)) where
@@ -282,7 +306,7 @@ def contactElementDeck :
   contMDiff_toFun := contMDiff_id.prodMap contMDiff_add_right
   contMDiff_invFun := contMDiff_id.prodMap contMDiff_add_right
 
-/-- The deck involution adds `π` to the angle. -/
+/-- The deck involution adds $`\pi` to the angle. -/
 theorem contactElementDeck_apply (z : (ℝ × ℝ) × AddCircle (2 * π)) :
     contactElementDeck z = (z.1, z.2 + (π : ℝ)) :=
   (rfl)
@@ -311,8 +335,9 @@ theorem contactElementDoubleCover_contactElementDeck (z : (ℝ × ℝ) × AddCir
   rw [contactElementDeck_apply, ← AddCircle.coe_add, contactElementDoubleCover_mk_coe,
     contactElementDoubleCover_mk_coe, AddCircle.coe_add_period]
 
-/-- **The fibres of the double cover.** Two points of `ℝ² × AddCircle (2π)` have the same image in
-the space of contact elements exactly when they are equal or exchanged by the deck involution. -/
+/-- *The fibres of the double cover.* Two points of
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(2\pi)` have the same image in the space of contact
+elements exactly when they are equal or exchanged by the deck involution. -/
 theorem contactElementDoubleCover_eq_iff {z z' : (ℝ × ℝ) × AddCircle (2 * π)} :
     contactElementDoubleCover z = contactElementDoubleCover z' ↔
       z' = z ∨ z' = contactElementDeck z := by
@@ -360,8 +385,9 @@ theorem mfderiv_contactElementDeck_apply (z : (ℝ × ℝ) × AddCircle (2 * π)
     mfderiv (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDeck z v = v :=
   congr($(mfderiv_contactElementDeck z) v)
 
-/-- **The deck involution reverses the contact form.** It pulls `cos τ dx + sin τ dy` back to
-`-(cos τ dx + sin τ dy)`, since `cos (τ + π) = -cos τ` and `sin (τ + π) = -sin τ`. -/
+/-- *The deck involution reverses the contact form.* It pulls $`\cos \tau dx + \sin \tau dy` back to
+$`-(\cos \tau dx + \sin \tau dy)`, since $`\cos (\tau + \pi) = -\cos \tau` and
+$`\sin (\tau + \pi) = -\sin \tau`. -/
 theorem mpullback_contactElementDeck_contactElementCircleForm :
     SmoothForm.mpullback contactElementDeck contactElementDeck.contMDiff contactElementCircleForm =
       -contactElementCircleForm := by
@@ -375,14 +401,14 @@ theorem mpullback_contactElementDeck_contactElementCircleForm :
     contactElementCircleForm_apply_coe, cos_add_pi, sin_add_pi]
   ring
 
-/-- The deck involution is a contactomorphism of the kernel of `contactElementCircleForm`. -/
+/-- The deck involution is a contactomorphism of the kernel of {name}`contactElementCircleForm`. -/
 theorem isContactomorphism_contactElementDeck :
     contactElementDeck.IsContactomorphism contactElementCircleForm contactElementCircleForm := by
   rw [Diffeomorph.isContactomorphism_def, mpullback_contactElementDeck_contactElementCircleForm,
     SmoothForm.kerDistribution_neg]
 
-/-- **The deck involution reverses the coorientation** of the kernel of
-`contactElementCircleForm`: it pulls the form back to a negative, not a positive, multiple of
+/-- *The deck involution reverses the coorientation* of the kernel of
+{name}`contactElementCircleForm`: it pulls the form back to a negative, not a positive, multiple of
 itself. -/
 theorem not_preservesCoorientation_contactElementDeck :
     ¬ contactElementDeck.PreservesCoorientation contactElementCircleForm

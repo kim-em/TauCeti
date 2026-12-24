@@ -16,53 +16,61 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
 import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing the horizontal field forward along diffeomorphisms of a rectangle
 
-Let `R = [a, b] × [c, d]`, `a < b`, `c < d`, be a closed rectangle, a manifold with corners, and
-let `∂ₓ` be its horizontal unit field, the tangent vector `(1, 0)` at every point. For a `C^n`
-diffeomorphism `f` of `R` and `m + 1 ≤ n`, this file constructs the pushforward `f_* ∂ₓ`, read in
-the plane through the inclusion `R ⊆ ℝ²`, as a `C^m` map `V_f : R → ℝ × ℝ`
-(`Diffeomorph.horizontalPushforward`). Writing `f = (f₁, f₂)` in coordinates,
+Let $`R = [a, b] \times [c, d]`, $`a < b`, $`c < d`, be a closed rectangle, a manifold with corners,
+and let $`\partial_x` be its horizontal unit field, the tangent vector $`(1, 0)` at every point. For
+a $`C^n` diffeomorphism $`f` of $`R` and $`m + 1 \le n`, this file constructs the pushforward
+$`f_* \partial_x`, read in the plane through the inclusion $`R \subseteq \mathbb{R}^2`, as a $`C^m`
+map $`V_f : R \to \mathbb{R} \times \mathbb{R}` ({forward}`Diffeomorph.horizontalPushforward`).
+Writing $`f = (f_1, f_2)` in coordinates,
 
-`V_f (y) = (∂ₓ f₁ (f⁻¹ y), ∂ₓ f₂ (f⁻¹ y))`
+$$`V_f(y) = (\partial_x f_1(f^{-1}(y)), \partial_x f_2(f^{-1}(y)))`
 
-(`Diffeomorph.horizontalPushforward_apply`), with one-sided derivatives on the boundary. That is,
-`V_f (f p)` is the image of the tangent vector `df_p (∂ₓ)` under the derivative of the inclusion
-`R ⊆ ℝ²` (`Diffeomorph.horizontalPushforward_apply_apply`).
+({forward}`Diffeomorph.horizontalPushforward_apply`), with one-sided derivatives on the boundary.
+That is, $`V_f(f(p))` is the image of the tangent vector $`df_p(\partial_x)` under the derivative of
+the inclusion $`R \subseteq \mathbb{R}^2`
+({forward}`Diffeomorph.horizontalPushforward_apply_apply`).
 
-* **`V_f` never vanishes** (`Diffeomorph.horizontalPushforward_ne_zero`), since the derivative of
-  `f` and that of the inclusion `R ⊆ ℝ²` are injective at every point, including the corners.
-* **`V_f` is `∂ₓ` where `f` is the identity**: if `f` is the identity near `y`, then
-  `V_f y = (1, 0)` (`Diffeomorph.horizontalPushforward_eq_of_eventuallyEq`). So if `f` is the
-  identity near a set `s`, for instance the boundary of `R`, then `V_f = (1, 0)` near `s`
-  (`Diffeomorph.eventually_horizontalPushforward_eq_of_mem_nhdsFixingSubgroup`), and
-  `V_1 = (1, 0)` (`Diffeomorph.horizontalPushforward_one`).
-* **Chain rule.** `V_(f ∘ k)` at `f (k p)` is the image in the plane of `df_{k p} (dk_p ∂ₓ)`
-  (`Diffeomorph.horizontalPushforward_mul_apply_apply`).
-* **Horizontal `V_f` preserves the horizontal segments**: if `f` is the identity near the boundary
-  of `R` and `V_f` has vanishing second coordinate everywhere, then `f` maps every horizontal
+* *$`V_f` never vanishes* ({forward}`Diffeomorph.horizontalPushforward_ne_zero`), since the
+  derivative of $`f` and that of the inclusion $`R \subseteq \mathbb{R}^2` are injective at every
+  point, including the corners.
+* *$`V_f` is $`\partial_x` where $`f` is the identity*: if $`f` is the identity near $`y`, then
+  $`V_f y = (1, 0)` ({forward}`Diffeomorph.horizontalPushforward_eq_of_eventuallyEq`). So if $`f` is
+  the identity near a set $`s`, for instance the boundary of $`R`, then $`V_f = (1, 0)` near $`s`
+  ({forward}`Diffeomorph.eventually_horizontalPushforward_eq_of_mem_nhdsFixingSubgroup`), and
+  $`V_1 = (1, 0)` ({forward}`Diffeomorph.horizontalPushforward_one`).
+* *Chain rule.* $`V_{f \circ k}` at $`f(k(p))` is the image in the plane of
+  $`df_{k(p)}(dk_p(\partial_x))` ({forward}`Diffeomorph.horizontalPushforward_mul_apply_apply`).
+* *Horizontal $`V_f` preserves the horizontal segments*: if $`f` is the identity near the boundary
+  of $`R` and $`V_f` has vanishing second coordinate everywhere, then $`f` maps every horizontal
   segment to itself
-  (`Diffeomorph.mem_horizontalRectangleDiff_of_horizontalPushforward_snd_eq_zero`).
-* **`V_f` depends continuously on `f`** for the weak Whitney topologies
-  (`Diffeomorph.continuous_horizontalPushforward`). It is assembled from continuous operations:
-  the derivative along the interval factor (`ContMDiffMap.derivIcc`), pairing, inversion of
-  diffeomorphisms, lowering the order of differentiability and composition.
+  ({forward}`Diffeomorph.mem_horizontalRectangleDiff_of_horizontalPushforward_snd_eq_zero`).
+* *$`V_f` depends continuously on $`f`* for the weak Whitney topologies
+  ({forward}`Diffeomorph.continuous_horizontalPushforward`). It is assembled from continuous
+  operations: the derivative along the interval factor ({name}`ContMDiffMap.derivIcc`), pairing,
+  inversion of diffeomorphisms, lowering the order of differentiability and composition.
 
-In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary
-form a contractible space, the map `f ↦ V_f / |V_f|` sends these diffeomorphisms to the unit
-vector fields on the square equal to `∂ₓ` near the boundary. Its fibre over `∂ₓ` consists of the
-diffeomorphisms preserving every horizontal segment (`TauCeti.horizontalRectangleDiff`), and the
-space of such unit vector fields, read through their angle functions, is contractible
-(`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_boundary_Icc_prod`). This file supplies the
-field `V_f` and its continuity. Its normalization to angle functions is
-`Diffeomorph.horizontalAngle`, in `TauCeti.Geometry.Diffeomorphism.Rectangle.Angle`; the homotopy
-lifting property of the map is not treated here.
+In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary form
+a contractible space, the map $`f \mapsto V_f / |V_f|` sends these diffeomorphisms to the unit
+vector fields on the square equal to $`\partial_x` near the boundary. Its fibre over $`\partial_x`
+consists of the diffeomorphisms preserving every horizontal segment
+({name}`TauCeti.horizontalRectangleDiff`), and the space of such unit vector fields, read through
+their angle functions, is contractible
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CircleValued")}`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_boundary_Icc_prod`).
+This file supplies the field $`V_f` and its continuity. Its normalization to angle functions is
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Rectangle.Angle")}`Diffeomorph.horizontalAngle`, in
+{module -checked}`TauCeti.Geometry.Diffeomorphism.Rectangle.Angle`; the homotopy lifting property of
+the map is not treated here.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626,
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626,
   Theorem B and its proof.
 -/
 
@@ -77,23 +85,24 @@ open TauCeti ContMDiffMap
 
 variable {a b c d : ℝ} [Fact (a < b)] [Fact (c < d)] {n m : WithTop ℕ∞}
 
-/-- The inverse of a `C^n` diffeomorphism of the rectangle, as a `C^m` map for `m + 1 ≤ n`. -/
+/-- The inverse of a $`C^n` diffeomorphism of the rectangle, as a $`C^m` map for $`m + 1 \le n`. -/
 private noncomputable def symmOfLE
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (hmn : m + 1 ≤ n) :
     C^m⟮(𝓡∂ 1).prod (𝓡∂ 1), Icc a b × Icc c d; (𝓡∂ 1).prod (𝓡∂ 1), Icc a b × Icc c d⟯ :=
   ⟨f.symm, f.symm.contMDiff.of_le (le_trans le_self_add hmn)⟩
 
-/-- The inverse of `f` as a `C^m` map evaluates to `f.symm`. -/
+/-- The inverse of {lean}`f` as a $`C^m` map evaluates to {lean}`f.symm`. -/
 private theorem symmOfLE_apply
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (hmn : m + 1 ≤ n) (y : Icc a b × Icc c d) : symmOfLE f hmn y = f.symm y :=
   rfl
 
-/-- **The pushforward `f_* ∂ₓ` of the horizontal unit field** along a `C^n` diffeomorphism `f` of
-the rectangle `[a, b] × [c, d]`, for `m + 1 ≤ n`, read in the plane through the inclusion of the
-rectangle: the `C^m` map `y ↦ (∂ₓ f₁ (f⁻¹ y), ∂ₓ f₂ (f⁻¹ y))`, where `f₁` and `f₂` are the
-coordinates of `f` (`Diffeomorph.horizontalPushforward_apply`). -/
+/-- *The pushforward $`f_* \partial_x` of the horizontal unit field* along a $`C^n` diffeomorphism
+{lean}`f` of the rectangle $`[a, b] \times [c, d]`, for $`m + 1 \le n`, read in the plane through
+the inclusion of the rectangle: the $`C^m` map
+$`y \mapsto (\partial_x f_1(f^{-1}(y)), \partial_x f_2(f^{-1}(y)))`, where $`f_1` and $`f_2` are the
+coordinates of {lean}`f` ({forward}`Diffeomorph.horizontalPushforward_apply`). -/
 noncomputable def horizontalPushforward
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (hmn : m + 1 ≤ n) :
@@ -102,8 +111,8 @@ noncomputable def horizontalPushforward
     (derivIcc hmn ((subtypeValIcc.comp ContMDiffMap.snd).comp f.toContMDiffMap))).comp
       (symmOfLE f hmn)
 
-/-- The pushforward of the horizontal field at `y` is the pair of horizontal derivatives of the
-coordinates of `f` at `f⁻¹ y`. -/
+/-- The pushforward of the horizontal field at {lean}`y` is the pair of horizontal derivatives of
+the coordinates of {lean}`f` at {lean}`f⁻¹ y`. -/
 theorem horizontalPushforward_apply
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (hmn : m + 1 ≤ n) (y : Icc a b × Icc c d) :
@@ -125,9 +134,9 @@ theorem horizontalPushforward_apply
   rw [horizontalPushforward, ContMDiffMap.comp_apply, prodMkSpace_apply, derivIcc_apply,
     derivIcc_apply, h1, h2, symmOfLE_apply]
 
-/-- **The pushforward of the horizontal field at `f p`** is the image in the plane of the tangent
-vector `df_p (∂ₓ)`, under the derivative of the inclusion of the rectangle
-(`TauCeti.subtypeValRectangleTangentEquiv`). -/
+/-- *The pushforward of the horizontal field at {lean}`f p`* is the image in the plane of the
+tangent vector $`df_p(\partial_x)`, under the derivative of the inclusion of the rectangle
+({name}`TauCeti.subtypeValRectangleTangentEquiv`). -/
 theorem horizontalPushforward_apply_apply
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (hmn : m + 1 ≤ n) (p : Icc a b × Icc c d) :
@@ -145,8 +154,9 @@ theorem horizontalPushforward_apply_apply
   · exact (mvfderiv_coe_fst_rectangle_apply hf _).trans (subtypeValIccTangentEquiv_apply _ _)
   · exact (mvfderiv_coe_snd_rectangle_apply hf _).trans (subtypeValIccTangentEquiv_apply _ _)
 
-/-- **The chain rule for the pushforward of the horizontal field**: the pushforward of `∂ₓ` along
-`f ∘ k` at `f (k p)` is the image in the plane of the tangent vector `df_{k p} (dk_p ∂ₓ)`. -/
+/-- *The chain rule for the pushforward of the horizontal field*: the pushforward of $`\partial_x`
+along $`f \circ k` at {lean}`f (k p)` is the image in the plane of the tangent vector
+$`df_{k(p)}(dk_p(\partial_x))`. -/
 theorem horizontalPushforward_mul_apply_apply (hmn : m + 1 ≤ n)
     (f k : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
     (p : Icc a b × Icc c d) :
@@ -165,7 +175,7 @@ theorem horizontalPushforward_mul_apply_apply (hmn : m + 1 ≤ n)
   -- space at `f (k p)`, not at `(f * k) p`; the two points agree by definition.
   rfl
 
-/-- **The pushforward of the horizontal field never vanishes**, including on the boundary and at
+/-- *The pushforward of the horizontal field never vanishes*, including on the boundary and at
 the corners of the rectangle. -/
 theorem horizontalPushforward_ne_zero
     (f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d))
@@ -188,8 +198,8 @@ theorem horizontalPushforward_ne_zero
   rw [h10, map_zero] at h11
   exact zero_ne_one (α := ℝ) h11
 
-/-- **The pushforward of the horizontal field is `∂ₓ` where `f` is the identity**: if `f` is the
-identity near `y`, then `f_* ∂ₓ` is `(1, 0)` at `y`. -/
+/-- *The pushforward of the horizontal field is $`\partial_x` where {lean}`f` is the identity*: if
+{lean}`f` is the identity near {lean}`y`, then $`f_* \partial_x` is $`(1, 0)` at {lean}`y`. -/
 theorem horizontalPushforward_eq_of_eventuallyEq
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
     (hmn : m + 1 ≤ n) {y : Icc a b × Icc c d} (hf : ⇑f =ᶠ[𝓝 y] id) :
@@ -212,15 +222,15 @@ theorem horizontalPushforward_eq_of_eventuallyEq
     change _ * WithLp.ofLp (0 : EuclideanSpace ℝ (Fin 1)) 0 = 0
     rw [WithLp.ofLp_zero, Pi.zero_apply, mul_zero]
 
-/-- The pushforward of the horizontal field along the identity is the constant field `(1, 0)`. -/
+/-- The pushforward of the horizontal field along the identity is the constant field $`(1, 0)`. -/
 @[simp]
 theorem horizontalPushforward_one (hmn : m + 1 ≤ n) :
     (1 : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯
       (Icc a b × Icc c d)).horizontalPushforward hmn = ContMDiffMap.const (1, 0) :=
   ContMDiffMap.ext fun _ ↦ horizontalPushforward_eq_of_eventuallyEq hmn (.of_forall fun _ ↦ rfl)
 
-/-- If `f` is the identity near a set `s`, such as the boundary of the rectangle, then the
-pushforward of the horizontal field is `(1, 0)` near `s`. -/
+/-- If {lean}`f` is the identity near a set {lean}`s`, such as the boundary of the rectangle, then
+the pushforward of the horizontal field is $`(1, 0)` near {lean}`s`. -/
 theorem eventually_horizontalPushforward_eq_of_mem_nhdsFixingSubgroup
     {s : Set (Icc a b × Icc c d)}
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
@@ -229,9 +239,9 @@ theorem eventually_horizontalPushforward_eq_of_mem_nhdsFixingSubgroup
   filter_upwards [(mem_nhdsFixingSubgroup_iff.mp hf).eventually_nhdsSet] with y hy
   exact horizontalPushforward_eq_of_eventuallyEq hmn hy
 
-/-- **The pushforward of the horizontal field depends continuously on the diffeomorphism**, for
-the weak Whitney topologies on the `C^n` diffeomorphisms and on the `C^m` maps of the rectangle,
-`m + 1 ≤ n`. -/
+/-- *The pushforward of the horizontal field depends continuously on the diffeomorphism*, for
+the weak Whitney topologies on the $`C^n` diffeomorphisms and on the $`C^m` maps of the rectangle,
+$`m + 1 \le n`. -/
 theorem continuous_horizontalPushforward (hmn : m + 1 ≤ n) :
     Continuous fun f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯
         (Icc a b × Icc c d) ↦ f.horizontalPushforward hmn := by
@@ -258,10 +268,10 @@ theorem continuous_horizontalPushforward (hmn : m + 1 ≤ n) :
     (h1.prodMk h2)
   exact Continuous.comp continuous_comp_manifoldWeakWhitney (hpair.prodMk hinv)
 
-/-- **A diffeomorphism whose pushforward of `∂ₓ` is horizontal preserves the horizontal
-segments**: a diffeomorphism of the rectangle equal to the identity near the boundary, such that
-`f_* ∂ₓ` has vanishing second coordinate everywhere, maps every horizontal segment `[a, b] × {y}`
-to itself. -/
+/-- *A diffeomorphism whose pushforward of $`\partial_x` is horizontal preserves the horizontal
+segments*: a diffeomorphism of the rectangle equal to the identity near the boundary, such that
+$`f_* \partial_x` has vanishing second coordinate everywhere, maps every horizontal segment
+$`[a, b] \times \{y\}` to itself. -/
 theorem mem_horizontalRectangleDiff_of_horizontalPushforward_snd_eq_zero (hmn : m + 1 ≤ n)
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
     (hf : f ∈ nhdsFixingSubgroup (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d)))

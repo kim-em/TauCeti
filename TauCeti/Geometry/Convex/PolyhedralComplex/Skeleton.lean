@@ -14,11 +14,14 @@ import TauCeti.Analysis.Normed.Affine.Triangle
 
 import TauCeti.Analysis.Convex.Polyhedron.Facet
 import TauCeti.LinearAlgebra.AffineSpace.Transverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension skeleta and local isolation
 
-Cells of ambient codimension at least `k` form a subcomplex. Near a relative interior point of
+Cells of ambient codimension at least $`k` form a subcomplex. Near a relative interior point of
 an exact-codimension cell, the support of this skeleton agrees with that cell. One ball avoids
 its relative boundary and every other cell in the skeleton, and meets only cells containing it.
 This isolates one wall or joint for studying local crossings or small loops around a joint.
@@ -26,17 +29,23 @@ The same ball isolates the center in every complementary affine slice, whose dim
 the cell codimension. For a joint, the slice contains a small centered triangle with vertices
 off the walls. No boundedness or salience is required.
 
-A point of the codimension-`k` skeleton off the codimension-`(k + 1)` skeleton lies in the
-relative interior of a cell of exact codimension `k`. The isolation data of a triangle transverse
-to a joint, meeting the codimension-two skeleton at one relative interior point of both and
-meeting only cells containing the joint, are packaged as `IsJointMeridian`.
+A point of the codimension-$`k` skeleton off the codimension-$`(k + 1)` skeleton lies in the
+relative interior of a cell of exact codimension $`k`. The isolation data of a triangle transverse
+to a joint, meeting the codimension-two skeleton at one relative interior point of both and meeting
+only cells containing the joint, are packaged as
+{forward (full := TauCeti.FinitePolyhedralComplex.IsJointMeridian)}`IsJointMeridian`.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Strata.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
-The joint triangle is adapted from `Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean` in the
-same repository, commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/Strata.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralComplex/Strata.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0). The joint triangle is adapted
+from
+[Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean)
+in the same repository, commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -46,8 +55,8 @@ namespace TauCeti.FinitePolyhedralComplex
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
 
-/-- The subcomplex consisting of all cells of ambient codimension at least `k`.
-The dimension inequality also gives the empty complex when `k` exceeds the ambient dimension. -/
+/-- The subcomplex consisting of all cells of ambient codimension at least {lean}`k`. The dimension
+inequality also gives the empty complex when {lean}`k` exceeds the ambient dimension. -/
 noncomputable def codimensionGE (C : FinitePolyhedralComplex h) (k : ℕ) :
     FinitePolyhedralComplex h := by
   classical
@@ -80,7 +89,8 @@ theorem mem_cells_codimensionGE {C : FinitePolyhedralComplex h} {k : ℕ} {P : S
   classical
   simp [codimensionGE]
 
-/-- The intrinsic frontier of a cell in the codimension-`k` skeleton is in the next skeleton. -/
+/-- The intrinsic frontier of a cell in the codimension-{lean}`k` skeleton is in the next skeleton.
+-/
 theorem intrinsicFrontier_subset_support_codimensionGE_succ (C : FinitePolyhedralComplex h)
     {k : ℕ} {P : Set V}
     (hP : P ∈ (C.codimensionGE k).cells) :
@@ -141,8 +151,8 @@ theorem cellsOfCodimension_subset_cells_codimensionGE
   obtain ⟨hPC, hdim⟩ := mem_cellsOfCodimension.mp hP
   exact mem_cells_codimensionGE.mpr ⟨hPC, hdim.le⟩
 
-/-- A point of the codimension-`k` skeleton outside the codimension-`(k + 1)` skeleton lies in
-the relative interior of a cell of codimension exactly `k`. -/
+/-- A point of the codimension-{lean}`k` skeleton outside the codimension-$`(k + 1)` skeleton lies
+in the relative interior of a cell of codimension exactly {lean}`k`. -/
 theorem exists_mem_cellsOfCodimension_mem_intrinsicInterior (C : FinitePolyhedralComplex h)
     {k : ℕ} {q : V} (hq : q ∈ (C.codimensionGE k).support)
     (hq' : q ∉ (C.codimensionGE (k + 1)).support) :
@@ -159,8 +169,9 @@ theorem exists_mem_cellsOfCodimension_mem_intrinsicInterior (C : FinitePolyhedra
 /-- If a set avoids the codimension-three skeleton and its direction is disjoint from a joint's
 direction, a nonempty intersection consists of a single point in the joint's relative interior.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean`, commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0; Mei contributors, author Codex). -/
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Basic.lean),
+commit b8e87a259d4a511370e5f8365cc9bc604614d979 (Apache 2.0; Mei contributors, author Codex). -/
 theorem exists_mem_intrinsicInterior_inter_eq_singleton_of_disjoint
     (C : FinitePolyhedralComplex h) {T J : Set V} (hJ : J ∈ C.joints)
     (havoid : Disjoint T (C.codimensionGE 3).support)
@@ -228,9 +239,9 @@ open Set
 
 variable {C : FinitePolyhedralComplex h}
 
-/-- The filled triangle on `a`, `b`, `c` meets the codimension-two skeleton at a point in the
-relative interiors of both the triangle and `J`, spans a transverse plane and meets only cells
-containing `J`. Either orientation of the triangle is allowed. -/
+/-- The filled triangle on {lean}`a`, {lean}`b`, {lean}`c` meets the codimension-two skeleton at a
+point in the relative interiors of both the triangle and {lean}`J`, spans a transverse plane and
+meets only cells containing {lean}`J`. Either orientation of the triangle is allowed. -/
 structure IsJointMeridian (C : FinitePolyhedralComplex h) (J : C.joints) (a b c : V) : Prop where
   /-- The plane of the triangle complements the direction of the joint. -/
   transverse : IsCompl (affineSpan ℝ (J : Set V)).direction (vectorSpan ℝ {a, b, c})
@@ -330,8 +341,8 @@ theorem eventually_eq_of_mem_cells_codimensionGE (C : FinitePolyhedralComplex h)
   exact (C.eq_of_subset_of_finrank_direction_le hPC hQC (hy Q hQC hyQ) (by omega)).symm
 
 open Filter Topology in
-/-- Near a relative interior point of a codimension-`k` cell, the support of the skeleton
-of codimension at least `k` agrees with that cell. -/
+/-- Near a relative interior point of a codimension-{lean}`k` cell, the support of the skeleton
+of codimension at least {lean}`k` agrees with that cell. -/
 theorem eventually_mem_support_codimensionGE_iff (C : FinitePolyhedralComplex h)
     {P : Set V} {k : ℕ} (hP : P ∈ C.cellsOfCodimension k) {x : V}
     (hx : x ∈ intrinsicInterior ℝ P) :
@@ -383,8 +394,9 @@ theorem exists_ball_inter_support_codimensionGE_eq (C : FinitePolyhedralComplex 
 a complementary affine slice meets the skeleton in the ball only at its center.
 The slice has dimension equal to the codimension of the cell.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Joint.lean`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0; Mei contributors, author Codex). -/
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/Joint.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/PolyhedralComplex/Joint.lean),
+commit bf3986029ff4d3eb4025d4067489511b0724374e (Apache 2.0; Mei contributors, author Codex). -/
 theorem finrank_eq_and_ball_inter_slice_inter_support_eq_singleton
     (C : FinitePolyhedralComplex h) {P : Set V} {k : ℕ}
     (hP : P ∈ C.cellsOfCodimension k) {x : V} (hx : x ∈ P) {r : ℝ} (hr : 0 < r)

@@ -13,83 +13,93 @@ import TauCeti.Geometry.Contact.Symplectization.Components
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting contactomorphisms to the symplectization
 
-Let `ξ` on `M` and `ξ'` on `N` be contact structures, with no defining one-forms or
-coorientations chosen, and let `h : M → N` be a **contactomorphism**: a smooth diffeomorphism whose
-differential carries `ξ` onto `ξ'`. The symplectization of `ξ` is the complement `ξ⁰ ∖ 0` of the
-zero section in the annihilator line `ξ⁰ ⊂ T*M`, with the tautological one-form
-`θ_z(v) = z(dπ v)` (`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`), whose exterior
-derivative is symplectic there.
+Let $`\xi` on $`M` and $`\xi'` on $`N` be contact structures, with no defining one-forms or
+coorientations chosen, and let $`h : M \to N` be a *contactomorphism*: a smooth diffeomorphism whose
+differential carries $`\xi` onto $`\xi'`. The symplectization of $`\xi` is the complement
+$`\xi^0 \setminus 0` of the zero section in the annihilator line $`\xi^0 \subset T\cdot M`, with the
+tautological one-form $`\theta_z(v) = z(d\pi\, v)`
+({name}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`), whose exterior derivative is
+symplectic there.
 
-The lift of `h` to the annihilator lines is the diffeomorphism
-`Diffeomorph.annihilatorLift`, `(x, p) ↦ (h x, p ∘ (dh_x)⁻¹)`, the restriction of the cotangent
-lift of `h`. This file proves that it is the lift of `h` to the symplectizations:
+The lift of $`h` to the annihilator lines is the diffeomorphism {name}`Diffeomorph.annihilatorLift`,
+$`(x, p) \mapsto (h x, p \circ (dh_x)^{-1})`, the restriction of the cotangent lift of $`h`. This
+file proves that it is the lift of $`h` to the symplectizations:
 
-* it preserves the tautological one-form, `Φ^* θ' = θ`
-  (`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm`), hence the symplectic form
-  `dθ` (`Diffeomorph.mpullback_annihilatorLift_mextDerivₗ_annihilatorLiouvilleForm`);
-* it maps the symplectization `ξ⁰ ∖ 0` onto `ξ'⁰ ∖ 0`
-  (`Diffeomorph.annihilatorLift_mem_annihilatorPunctured_iff`);
-* it is the only smooth map covering `h` that preserves the tautological one-form
-  (`Diffeomorph.eq_annihilatorLift_of_mpullback_annihilatorLiouvilleForm`); pointwise, a map
-  differentiable at `z`, covering `h` near `z` and preserving `θ` at `z` agrees with the lift at
-  `z` (`Diffeomorph.apply_eq_annihilatorLift_of_annihilatorLiouvilleForm`).
+* it preserves the tautological one-form, $`\Phi^* \theta' = \theta`
+  ({forward}`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm`), hence the symplectic
+  form $`d\theta`
+  ({forward}`Diffeomorph.mpullback_annihilatorLift_mextDerivₗ_annihilatorLiouvilleForm`);
+* it maps the symplectization $`\xi^0 \setminus 0` onto $`\xi'^0 \setminus 0`
+  ({forward}`Diffeomorph.annihilatorLift_mem_annihilatorPunctured_iff`);
+* it is the only smooth map covering $`h` that preserves the tautological one-form
+  ({forward}`Diffeomorph.eq_annihilatorLift_of_mpullback_annihilatorLiouvilleForm`); pointwise, a
+  map differentiable at $`z`, covering $`h` near $`z` and preserving $`\theta` at $`z` agrees with
+  the lift at $`z` ({forward}`Diffeomorph.apply_eq_annihilatorLift_of_annihilatorLiouvilleForm`).
 
 No coorientation enters: the statements hold equally for contactomorphisms reversing a chosen
 coorientation, which exchange the two halves of the punctured line over each point, and for
 contact structures that are not the kernel of any global one-form.
 
-In the trivializations `κ_α : (t, x) ↦ eᵗ α_x` of the annihilator lines by one-forms `α` and `α'`
-with kernels `ξ` and `ξ'` (`TauCeti.SmoothForm.symplectizationToAnnihilator`), the lift of a
-diffeomorphism `h` with `h^* α' = f α`, written `Φ`, is explicit. Where `f > 0` it is the lift
-`(t, x) ↦ (t - log f(x), h x)` of `TauCeti.symplectizationLift`:
+In the trivializations $`\kappa_{\alpha} : (t, x) \mapsto e^t \alpha_x` of the annihilator lines by
+one-forms $`\alpha` and $`\alpha'` with kernels $`\xi` and $`\xi'`
+({name}`TauCeti.SmoothForm.symplectizationToAnnihilator`), the lift of a diffeomorphism $`h` with
+$`h^* \alpha' = f \alpha`, written $`\Phi`, is explicit. Where $`f > 0` it is the lift
+$`(t, x) \mapsto (t - \log f(x), h x)` of {name}`TauCeti.symplectizationLift`:
 
-`Φ (κ_α (t, x)) = κ_α' (t - log f(x), h x)`
+$`\Phi (\kappa_{\alpha} (t, x)) = \kappa_{\alpha}' (t - \log f(x), h x)`
 
-(`Diffeomorph.annihilatorLift_symplectizationToAnnihilator`), so on the positive halves `Φ` is the
-lift of the cooriented symplectizations, which pulls `eᵗ α'` back to `eᵗ α`
-(`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`). Where `f < 0` the lift
-reverses the coorientation and lands in the other half,
+({forward}`Diffeomorph.annihilatorLift_symplectizationToAnnihilator`), so on the positive halves
+$`\Phi` is the lift of the cooriented symplectizations, which pulls $`e^t \alpha'` back to
+$`e^t \alpha` ({name}`TauCeti.SmoothForm.mpullback_symplectizationLift_symplectization`). Where
+$`f < 0` the lift reverses the coorientation and lands in the other half,
 
-`Φ (κ_α (t, x)) = κ_(-α') (t - log(-f(x)), h x)`
+$`\Phi (\kappa_{\alpha} (t, x)) = \kappa_{-\alpha'} (t - \log(-f(x)), h x)`
 
-(`Diffeomorph.annihilatorLift_symplectizationToAnnihilator_of_neg`). These identities only use
-that `ξ` and `ξ'` are smooth hyperplane fields. So for `f > 0` the lift maps the image of `κ_α`
-onto that of `κ_α'`, and for `f < 0` onto that of `κ_(-α')`
-(`Diffeomorph.image_annihilatorLift_range_symplectizationToAnnihilator`,
-`Diffeomorph.image_annihilatorLift_range_symplectizationToAnnihilator_of_neg`).
+({forward}`Diffeomorph.annihilatorLift_symplectizationToAnnihilator_of_neg`). These identities only
+use that $`\xi` and $`\xi'` are smooth hyperplane fields. So for $`f > 0` the lift maps the image of
+$`\kappa_{\alpha}` onto that of $`\kappa_{\alpha}'`, and for $`f < 0` onto that of
+$`\kappa_{-\alpha'}`
+({forward}`Diffeomorph.image_annihilatorLift_range_symplectizationToAnnihilator`,
+{forward}`Diffeomorph.image_annihilatorLift_range_symplectizationToAnnihilator_of_neg`).
 
-On a connected manifold these images are the two connected components of `ξ⁰ ∖ 0`
-(`TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_range`). Hence a
-contactomorphism `g` of `ξ = ker α` with `g^* α = f α`, `f < 0`, exchanges the two components: its
-lift sends every covector of `ξ⁰ ∖ 0` to the component not containing it
-(`Diffeomorph.disjoint_connectedComponentIn_annihilatorLift`), while it still preserves `θ`. In
-the trivialization by `α`, by contrast, no map `(t, x) ↦ (φ(t, x), g x)` covering `g` preserves
-`eᵗ α` (`TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`).
+On a connected manifold these images are the two connected components of $`\xi^0 \setminus 0`
+({name}`TauCeti.IsContactDistribution.connectedComponentIn_annihilatorPunctured_eq_range`). Hence a
+contactomorphism $`g` of $`\xi = \ker \alpha` with $`g^* \alpha = f \alpha`, $`f < 0`, exchanges the
+two components: its lift sends every covector of $`\xi^0 \setminus 0` to the component not
+containing it ({forward}`Diffeomorph.disjoint_connectedComponentIn_annihilatorLift`), while it still
+preserves $`\theta`. In the trivialization by $`\alpha`, by contrast, no map
+$`(t, x) \mapsto (\varphi(t, x), g x)` covering $`g` preserves $`e^t \alpha`
+({name}`TauCeti.SmoothForm.eq_symplectizationLift_of_mpullback_symplectization_eq`).
 
-On the standard contact space `V × V × ℝ` with `α = dz - ⟪p, dq⟫`, the diffeomorphism
-`e : (q, p, z) ↦ (q, c p, c z)` pulls `α` back to `c α`. A map `(t, x) ↦ (φ(t, x), e x)` preserves
-`eᵗ α` exactly when `c > 0` and `φ(t, x) = t - log c`
-(`TauCeti.mpullback_symplectization_innerProductContactForm_eq_iff_of_coe_eq`), and for `c < 0` the
-lift of `e` exchanges the components of `ξ⁰ ∖ 0`
-(`TauCeti.disjoint_connectedComponentIn_annihilatorLift_innerProductContactForm_of_coe_eq`). For
-`V = ℝ` and `c = -1` this is the map `(x, y, z) ↦ (-x, y, -z)` of `ℝ³` with the form `dz - x dy`,
-in the coordinates `(q, p, z) = (y, x, z)` of `TauCeti.mpullback_innerProductContactForm_real`.
+On the standard contact space $`V \times V \times \mathbb{R}` with
+$`\alpha = dz - \langle p, dq \rangle`, the diffeomorphism $`e : (q, p, z) \mapsto (q, c p, c z)`
+pulls $`\alpha` back to $`c \alpha`. A map $`(t, x) \mapsto (\varphi(t, x), e x)` preserves
+$`e^t \alpha` exactly when $`c > 0` and $`\varphi(t, x) = t - \log c`
+({forward}`TauCeti.mpullback_symplectization_innerProductContactForm_eq_iff_of_coe_eq`), and for
+$`c < 0` the lift of $`e` exchanges the components of $`\xi^0 \setminus 0`
+({forward}`TauCeti.disjoint_connectedComponentIn_annihilatorLift_innerProductContactForm_of_coe_eq`).
+For $`V = \mathbb{R}` and $`c = -1` this is the map $`(x, y, z) \mapsto (-x, y, -z)` of
+$`\mathbb{R}^3` with the form $`dz - x\, dy`, in the coordinates $`(q, p, z) = (y, x, z)` of
+{name}`TauCeti.mpullback_innerProductContactForm_real`.
 
-The preservation of `θ` is the naturality of the Liouville form under cotangent lifts
-(`Diffeomorph.mpullback_cotangent_liouvilleForm`), pulled back along the inclusions of the
-annihilator lines. Uniqueness holds because `θ` determines a covector `z` from its values
-`θ_z(v) = z(dπ v)`, the derivative of the projection being surjective.
+The preservation of $`\theta` is the naturality of the Liouville form under cotangent lifts
+({name}`Diffeomorph.mpullback_cotangent_liouvilleForm`), pulled back along the inclusions of the
+annihilator lines. Uniqueness holds because $`\theta` determines a covector $`z` from its values
+$`\theta_z(v) = z(d\pi\, v)`, the derivative of the projection being surjective.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   Appendix 4 (the symplectification of a contact manifold, and the lift of contact
   diffeomorphisms to it).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization of a contact structure).
 -/
 
@@ -113,17 +123,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (h : M ≃ₘ⟮I, J⟯ N) (hhξ : ∀ x v, v ∈ ξ x ↔ mfderiv I J h x v ∈ ξ' (h x))
   (hξ : IsContactDistribution I ∞ ξ) (hξ' : IsContactDistribution J ∞ ξ')
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldSymplectizationLiftSource : IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on the target, as for the source. -/
+/-- $`C^{\infty + 1}` charts on the target, as for the source. -/
 local instance instIsManifoldSymplectizationLiftTarget : IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- **The lift of a contactomorphism preserves the tautological one-form.** The lift of `h` to the
-annihilator lines pulls the tautological one-form `θ'` of `ξ'⁰` back to that of `ξ⁰`. -/
+/-- *The lift of a contactomorphism preserves the tautological one-form.* The lift of {lean}`h` to
+the annihilator lines pulls the tautological one-form $`\theta'` of $`\xi'^0` back to that of
+$`\xi^0`. -/
 theorem mpullback_annihilatorLift_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -156,9 +167,9 @@ theorem mpullback_annihilatorLift_annihilatorLiouvilleForm :
       (by rw [coe_annihilatorLift]; exact funext (h.annihilatorInclusion_annihilatorMap _ hhξ)),
     mpullback_cotangent_liouvilleForm]
 
-/-- **The lift of a contactomorphism is symplectic.** The lift of `h` to the annihilator lines
-pulls the exterior derivative `dθ'` of the tautological one-form of `ξ'⁰`, the symplectic form of
-the symplectization of `ξ'`, back to `dθ`. -/
+/-- *The lift of a contactomorphism is symplectic.* The lift of {lean}`h` to the annihilator lines
+pulls the exterior derivative $`d\theta'` of the tautological one-form of $`\xi'^0`, the symplectic
+form of the symplectization of {lean}`ξ'`, back to $`d\theta`. -/
 theorem mpullback_annihilatorLift_mextDerivₗ_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -186,8 +197,8 @@ theorem mpullback_annihilatorLift_mextDerivₗ_annihilatorLiouvilleForm :
   rw [← SmoothForm.mextDerivₗ_mpullback,
     h.mpullback_annihilatorLift_annihilatorLiouvilleForm hhξ hξ hξ']
 
-/-- **The lift of a contactomorphism maps the symplectization onto the symplectization.** A
-covector annihilating `ξ` is nonzero exactly when its lift is. -/
+/-- *The lift of a contactomorphism maps the symplectization onto the symplectization.* A
+covector annihilating {lean}`ξ` is nonzero exactly when its lift is. -/
 theorem annihilatorLift_mem_annihilatorPunctured_iff
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -197,11 +208,11 @@ theorem annihilatorLift_mem_annihilatorPunctured_iff
       z ∈ hξ.annihilatorPunctured := by
   simp
 
-/-- **The lift of a contactomorphism is determined pointwise by the tautological one-form.** Let
-`G : ξ⁰ → ξ'⁰` be differentiable at `z`, cover `h` near `z`, and pull the tautological one-form
-`θ'` of `ξ'⁰` back at `z` to that of `ξ⁰`. Then `G z` is the lift of `h` at `z`. Only the
-behaviour of `G` near `z` enters, so this also applies to lifts defined on the symplectization
-`ξ⁰ ∖ 0` alone. -/
+/-- *The lift of a contactomorphism is determined pointwise by the tautological one-form.* Let
+$`G : \xi^0 \to \xi'^0` be differentiable at {lean}`z`, cover {lean}`h` near {lean}`z`, and pull the
+tautological one-form $`\theta'` of $`\xi'^0` back at {lean}`z` to that of $`\xi^0`. Then
+{lean}`G z` is the lift of {lean}`h` at {lean}`z`. Only the behaviour of {lean}`G` near {lean}`z`
+enters, so this also applies to lifts defined on the symplectization $`\xi^0 \setminus 0` alone. -/
 theorem apply_eq_annihilatorLift_of_annihilatorLiouvilleForm
     {G : (TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x) →
       TotalSpace (Fin 1 → ℝ) fun y ↦ annihilatorSpace J ξ' y}
@@ -257,10 +268,10 @@ theorem apply_eq_annihilatorLift_of_annihilatorLiouvilleForm
     exact h.mfderiv_apply_mfderiv_symm_apply (by simp) z.proj w
   rw [← hw, key, annihilatorMap_snd_apply_mfderiv]
 
-/-- **The lift of a contactomorphism is the unique lift preserving the tautological one-form.** A
-smooth map `Ψ : ξ⁰ → ξ'⁰` covering `h` and pulling the tautological one-form `θ'` of `ξ'⁰` back to
-that of `ξ⁰` is the lift of `h` to the annihilator lines. In particular, there is no freedom to
-rescale the fibres. -/
+/-- *The lift of a contactomorphism is the unique lift preserving the tautological one-form.* A
+smooth map $`\Psi : \xi^0 \to \xi'^0` covering {lean}`h` and pulling the tautological one-form
+$`\theta'` of $`\xi'^0` back to that of $`\xi^0` is the lift of {lean}`h` to the annihilator lines.
+In particular, there is no freedom to rescale the fibres. -/
 theorem eq_annihilatorLift_of_mpullback_annihilatorLiouvilleForm
     {Ψ : (TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x) →
       TotalSpace (Fin 1 → ℝ) fun y ↦ annihilatorSpace J ξ' y}
@@ -303,10 +314,11 @@ variable {k k' : ℕ} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
 omit [Nonempty M] [Nonempty N] in
 include hf in
-/-- **The lift of a contactomorphism in contact-form trivializations.** If `h` pulls `α'` back to
-`f α`, then at a point where `f` is positive the lift of `h` to the annihilator lines sends the
-covector `κ_α (t, x) = eᵗ α_x` to `κ_α' (t - log f(x), h x)`: in the trivializations by `α` and
-`α'` it is the lift `TauCeti.symplectizationLift` of the cooriented symplectizations. -/
+/-- *The lift of a contactomorphism in contact-form trivializations.* If {lean}`h` pulls {lean}`α'`
+back to $`f \alpha`, then at a point where {lean}`f` is positive the lift of {lean}`h` to the
+annihilator lines sends the covector $`\kappa_{\alpha} (t, x) = e^t \alpha_x` to
+$`\kappa_{\alpha}' (t - \log f(x), h x)`: in the trivializations by {lean}`α` and {lean}`α'` it is
+the lift {name}`TauCeti.symplectizationLift` of the cooriented symplectizations. -/
 theorem annihilatorLift_symplectizationToAnnihilator {p : ℝ × M} (hp : 0 < f p.2) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -322,10 +334,11 @@ theorem annihilatorLift_symplectizationToAnnihilator {p : ℝ × M} (hp : 0 < f 
 
 omit [Nonempty M] [Nonempty N] in
 include hf in
-/-- **The lift of a coorientation-reversing contactomorphism in contact-form trivializations.** If
-`h` pulls `α'` back to `f α`, then at a point where `f` is negative the lift of `h` to the
-annihilator lines sends the covector `κ_α (t, x) = eᵗ α_x` to `κ_(-α') (t - log(-f(x)), h x)`,
-in the other half of the annihilator line of `ξ'`. -/
+/-- *The lift of a coorientation-reversing contactomorphism in contact-form trivializations.* If
+{lean}`h` pulls {lean}`α'` back to $`f \alpha`, then at a point where {lean}`f` is negative the lift
+of {lean}`h` to the annihilator lines sends the covector $`\kappa_{\alpha} (t, x) = e^t \alpha_x` to
+$`\kappa_{-\alpha'} (t - \log(-f(x)), h x)`, in the other half of the annihilator line of $`\xi'`.
+-/
 theorem annihilatorLift_symplectizationToAnnihilator_of_neg {p : ℝ × M} (hp : f p.2 < 0) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -338,10 +351,11 @@ theorem annihilatorLift_symplectizationToAnnihilator_of_neg {p : ℝ × M} (hp :
 
 omit [Nonempty M] [Nonempty N] in
 include hf in
-/-- **The lift of a coorientation-preserving contactomorphism is the lift of the cooriented
-symplectizations.** If `h` pulls `α'` back to `f α` for an everywhere positive `f`, then the lift
-of `h` to the annihilator lines restricts, through the trivializations `κ_α` and `κ_α'`, to the
-map `(t, x) ↦ (t - log f(x), h x)` of `TauCeti.symplectizationLift`. -/
+/-- *The lift of a coorientation-preserving contactomorphism is the lift of the cooriented
+symplectizations.* If {lean}`h` pulls {lean}`α'` back to $`f \alpha` for an everywhere positive
+{lean}`f`, then the lift of {lean}`h` to the annihilator lines restricts, through the
+trivializations $`\kappa_{\alpha}` and $`\kappa_{\alpha}'`, to the map
+$`(t, x) \mapsto (t - \log f(x), h x)` of {name}`TauCeti.symplectizationLift`. -/
 theorem annihilatorLift_comp_symplectizationToAnnihilator (hf₀ : ∀ x, 0 < f x) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -352,10 +366,10 @@ theorem annihilatorLift_comp_symplectizationToAnnihilator (hf₀ : ∀ x, 0 < f 
 
 omit [Nonempty M] [Nonempty N] in
 include hf in
-/-- **The lift of a coorientation-preserving contactomorphism maps half onto half.** If `h` pulls
-`α'` back to `f α` for an everywhere positive `f`, then the lift of `h` to the annihilator lines
-maps the image of `κ_α`, the covectors that are positive multiples of `α`, onto the image of
-`κ_α'`. -/
+/-- *The lift of a coorientation-preserving contactomorphism maps half onto half.* If {lean}`h`
+pulls {lean}`α'` back to $`f \alpha` for an everywhere positive {lean}`f`, then the lift of
+{lean}`h` to the annihilator lines maps the image of $`\kappa_{\alpha}`, the covectors that are
+positive multiples of {lean}`α`, onto the image of $`\kappa_{\alpha}'`. -/
 theorem image_annihilatorLift_range_symplectizationToAnnihilator (hf₀ : ∀ x, 0 < f x) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -369,10 +383,11 @@ theorem image_annihilatorLift_range_symplectizationToAnnihilator (hf₀ : ∀ x,
 
 omit [Nonempty M] [Nonempty N] in
 include hf in
-/-- **The lift of a coorientation-reversing contactomorphism maps half onto the opposite half.**
-If `h` pulls `α'` back to `f α` for an everywhere negative `f`, then the lift of `h` to the
-annihilator lines maps the image of `κ_α`, the covectors that are positive multiples of `α`, onto
-the image of `κ_(-α')`, the covectors that are negative multiples of `α'`. -/
+/-- *The lift of a coorientation-reversing contactomorphism maps half onto the opposite half.* If
+{lean}`h` pulls {lean}`α'` back to $`f \alpha` for an everywhere negative {lean}`f`, then the lift
+of {lean}`h` to the annihilator lines maps the image of $`\kappa_{\alpha}`, the covectors that are
+positive multiples of {lean}`α`, onto the image of $`\kappa_{-\alpha'}`, the covectors that are
+negative multiples of {lean}`α'`. -/
 theorem image_annihilatorLift_range_symplectizationToAnnihilator_of_neg (hf₀ : ∀ x, f x < 0) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD'.annihilatorFiberBundle hk'
@@ -394,11 +409,12 @@ variable [BoundarylessManifold I M] [PreconnectedSpace M] {g : M ≃ₘ⟮I, I�
   (hf : ∀ x, (SmoothForm.mpullback g g.contMDiff α).val x = f x • α.val x)
 
 include hα hf in
-/-- **A coorientation-reversing contactomorphism exchanges the two components of the
-symplectization.** Let `ξ = ker α` be a contact structure on a preconnected manifold and let `g`
-be a contactomorphism of `ξ` pulling `α` back to `f α` with `f` everywhere negative. Then the
-lift of `g` to the symplectization `ξ⁰ ∖ 0` sends every covector to the connected component not
-containing it: the component of `κ_α` to that of `κ_(-α)`, and conversely. -/
+/-- *A coorientation-reversing contactomorphism exchanges the two components of the
+symplectization.* Let $`\xi = \ker \alpha` be a contact structure on a preconnected manifold and let
+{lean}`g` be a contactomorphism of {lean}`ξ` pulling {lean}`α` back to $`f \alpha` with {lean}`f`
+everywhere negative. Then the lift of {lean}`g` to the symplectization $`\xi^0 \setminus 0` sends
+every covector to the connected component not containing it: the component of $`\kappa_{\alpha}` to
+that of $`\kappa_{-\alpha}`, and conversely. -/
 theorem disjoint_connectedComponentIn_annihilatorLift (hf₀ : ∀ x, f x < 0)
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x}
     (hz : z ∈ hξ.annihilatorPunctured) :
@@ -437,12 +453,13 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **The scalings of the standard contact space and the symplectization.** Let `e` be the
-diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of `V × V × ℝ`, which pulls the standard contact form
-`α = dz - ⟪p, dq⟫` back to `c α`. A map `(t, x) ↦ (φ(t, x), e x)` covering `e` pulls the
-symplectization form `eᵗ α` back to itself exactly when `c > 0` and `φ(t, x) = t - log c`. In
-particular, for `c < 0`, such as for `(q, p, z) ↦ (q, -p, -z)`, no map covering `e` preserves
-`eᵗ α`. -/
+/-- *The scalings of the standard contact space and the symplectization.* Let {lean}`e` be the
+diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of $`V \times V \times \mathbb{R}`, which pulls
+the standard contact form $`\alpha = dz - \langle p, dq \rangle` back to $`c \alpha`. A map
+$`(t, x) \mapsto (\varphi(t, x), e x)` covering {lean}`e` pulls the symplectization form
+$`e^t \alpha` back to itself exactly when $`c > 0` and $`\varphi(t, x) = t - \log c`. In particular,
+for $`c < 0`, such as for $`(q, p, z) \mapsto (q, -p, -z)`, no map covering {lean}`e` preserves
+$`e^t \alpha`. -/
 theorem mpullback_symplectization_innerProductContactForm_eq_iff_of_coe_eq {c : ℝ}
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2))
     {φ : ℝ × (V × V × ℝ) → ℝ} (hφ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, V × V × ℝ)) 𝓘(ℝ) ∞ φ) :
@@ -461,13 +478,13 @@ theorem mpullback_symplectization_innerProductContactForm_eq_iff_of_coe_eq {c : 
     convert SmoothForm.mpullback_symplectizationLift_symplectization e.contMDiff contMDiff_const
       (fun _ ↦ hc) hpull <;> simp
 
-/-- **The scalings with negative factor exchange the components of the symplectization.** For
-`c < 0`, the diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of `V × V × ℝ`, such as
-`(q, p, z) ↦ (q, -p, -z)`, is a contactomorphism of the standard contact structure `ker α`,
-`α = dz - ⟪p, dq⟫`, reversing its coorientation. Its lift to the symplectization `ξ⁰ ∖ 0` of
-`ξ = ker α` preserves the tautological one-form
-(`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm`) and sends every covector to the
-connected component not containing it. -/
+/-- *The scalings with negative factor exchange the components of the symplectization.* For
+$`c < 0`, the diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of $`V \times V \times \mathbb{R}`,
+such as $`(q, p, z) \mapsto (q, -p, -z)`, is a contactomorphism of the standard contact structure
+$`\ker \alpha`, $`\alpha = dz - \langle p, dq \rangle`, reversing its coorientation. Its lift to the
+symplectization $`\xi^0 \setminus 0` of $`\xi = \ker \alpha` preserves the tautological one-form
+({name}`Diffeomorph.mpullback_annihilatorLift_annihilatorLiouvilleForm`) and sends every covector to
+the connected component not containing it. -/
 theorem disjoint_connectedComponentIn_annihilatorLift_innerProductContactForm_of_coe_eq
     [FiniteDimensional ℝ V] {c : ℝ} (hc : c < 0) {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)}
     (he : ⇑e = fun x ↦ (x.1, c • x.2))

@@ -12,54 +12,73 @@ public import Mathlib.Geometry.Manifold.Category.MfldCat.OfModel
 public import TauCeti.Geometry.Diffeology.Functional
 public import TauCeti.Geometry.Diffeology.ContMDiffMap
 import Mathlib.CategoryTheory.Elementwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartesian closed category of diffeological spaces
 
-`TauCeti.DiffCat` bundles diffeological spaces, with bundled smooth maps
-`TauCeti.Diffeology.DSmoothMap` as morphisms. The product diffeology on `X × Y` and the one-point
-space are its chosen finite products, and the functional diffeology on `DSmoothMap X Y` is its
-internal hom, so `DiffCat` is Cartesian closed.
+{forward}`TauCeti.DiffCat` bundles diffeological spaces, with bundled smooth maps
+{name}`TauCeti.Diffeology.DSmoothMap` as morphisms. The product diffeology on $`X \times Y` and the
+one-point space are its chosen finite products, and the functional diffeology on
+{name}`TauCeti.Diffeology.DSmoothMap` from $`X` to $`Y` is its internal hom, so
+{forward (full := TauCeti.DiffCat)}`DiffCat` is Cartesian closed.
 
-The projections and pairing of products are `CartesianMonoidalCategory.fst`,
-`CartesianMonoidalCategory.snd` and `CartesianMonoidalCategory.lift`, evaluation is `ihom.ev`, and
-composition of mapping spaces is `MonoidalClosed.comp`. The closed structure is built on the
-universe-polymorphic operations of `TauCeti.Geometry.Diffeology.Functional`: currying
-(`MonoidalClosed.curry`) is `TauCeti.Diffeology.DSmoothMap.curry` after swapping the factors, the
-internal hom acts on morphisms by `TauCeti.Diffeology.DSmoothMap.postcomp`, and
-`MonoidalClosed.pre` is `TauCeti.Diffeology.DSmoothMap.precomp`.
+The projections and pairing of products are
+{name (full := CategoryTheory.CartesianMonoidalCategory.fst)}`CartesianMonoidalCategory.fst`,
+{name (full := CategoryTheory.CartesianMonoidalCategory.snd)}`CartesianMonoidalCategory.snd` and
+{name (full := CategoryTheory.CartesianMonoidalCategory.lift)}`CartesianMonoidalCategory.lift`,
+evaluation is {name (full := CategoryTheory.ihom.ev)}`ihom.ev`, and composition of mapping spaces is
+{name (full := CategoryTheory.MonoidalClosed.comp)}`MonoidalClosed.comp`. The closed structure is
+built on the universe-polymorphic operations of {module}`TauCeti.Geometry.Diffeology.Functional`:
+currying ({name (full := CategoryTheory.MonoidalClosed.curry)}`MonoidalClosed.curry`) is
+{name}`TauCeti.Diffeology.DSmoothMap.curry` after swapping the factors, the internal hom acts on
+morphisms by {name}`TauCeti.Diffeology.DSmoothMap.postcomp`, and
+{name (full := CategoryTheory.MonoidalClosed.pre)}`MonoidalClosed.pre` is
+{name}`TauCeti.Diffeology.DSmoothMap.precomp`.
 
-Finite-dimensional boundaryless smooth manifolds modelled on `E`, with their manifold
-diffeologies, form a full subcategory: the functor `TauCeti.DiffCat.ofMfld E` from Mathlib's
-`ModelWithCorners.MfldCat 𝓘(ℝ, E) ∞` is fully faithful, which is the categorical form of
-`TauCeti.dSmooth_iff_contMDiff`.
+Finite-dimensional boundaryless smooth manifolds modelled on $`E`, with their manifold diffeologies,
+form a full subcategory: the functor {forward}`TauCeti.DiffCat.ofMfld` applied to $`E` from
+Mathlib's $`\operatorname{MfldCat}(\mathcal{I}(\mathbb{R}, E), \infty)` is fully faithful, which is
+the categorical form of {name}`TauCeti.dSmooth_iff_contMDiff`.
 
 ## Main definitions and results
 
-* `TauCeti.DiffCat`: the bundled category, with object constructor `of`.
-* `TauCeti.DiffCat.Hom.hom` and `TauCeti.DiffCat.ofHom`: conversions between categorical
-  morphisms and bundled smooth maps, with `hom_id`, `hom_comp`, `hom_ofHom`, `ofHom_hom`,
-  `ofHom_id`, `ofHom_comp` and `hom_ext`.
-* `TauCeti.Diffeology.DSmoothEquiv.toDiffCatIso` and `CategoryTheory.Iso.toDSmoothEquiv`:
-  conversion between diffeomorphisms and categorical isomorphisms.
-* `TauCeti.DiffCat.isLimitProdFan`: the product diffeology is a categorical product.
-* `TauCeti.DiffCat.instCartesianMonoidalCategory`: the chosen finite products.
-* `TauCeti.DiffCat.instMonoidalClosed`: Cartesian closedness, with internal hom
-  `TauCeti.DiffCat.ihomFunctor` and adjunction given by `TauCeti.DiffCat.curryHomEquiv`.
-* `TauCeti.DiffCat.lift_hom_apply`, `TauCeti.DiffCat.tensorHom_hom_apply`,
-  `TauCeti.DiffCat.curry_hom_apply_apply`, `TauCeti.DiffCat.uncurry_hom_apply`,
-  `TauCeti.DiffCat.ihom_ev_app_hom_apply`, `TauCeti.DiffCat.ihom_coev_app_hom_apply_apply`,
-  `TauCeti.DiffCat.ihom_map_hom`, `TauCeti.DiffCat.pre_app_hom`: the categorical
-  operations evaluated on points.
-* `TauCeti.DiffCat.ofMfld` and `TauCeti.DiffCat.fullyFaithfulOfMfld`: the fully faithful
-  embedding of finite-dimensional boundaryless manifolds.
+* {forward}`TauCeti.DiffCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.DiffCat.of)}`of`.
+* {forward}`TauCeti.DiffCat.Hom.hom` and {forward}`TauCeti.DiffCat.ofHom`: conversions between
+  categorical morphisms and bundled smooth maps, with
+  {forward (full := TauCeti.DiffCat.hom_id)}`hom_id`,
+  {forward (full := TauCeti.DiffCat.hom_comp)}`hom_comp`,
+  {forward (full := TauCeti.DiffCat.hom_ofHom)}`hom_ofHom`,
+  {forward (full := TauCeti.DiffCat.ofHom_hom)}`ofHom_hom`,
+  {forward (full := TauCeti.DiffCat.ofHom_id)}`ofHom_id`,
+  {forward (full := TauCeti.DiffCat.ofHom_comp)}`ofHom_comp` and
+  {forward (full := TauCeti.DiffCat.hom_ext)}`hom_ext`.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv.toDiffCatIso` and
+  {forward}`CategoryTheory.Iso.toDSmoothEquiv`: conversion between diffeomorphisms and categorical
+  isomorphisms.
+* {forward}`TauCeti.DiffCat.isLimitProdFan`: the product diffeology is a categorical product.
+* {forward}`TauCeti.DiffCat.instCartesianMonoidalCategory`: the chosen finite products.
+* {forward}`TauCeti.DiffCat.instMonoidalClosed`: Cartesian closedness, with internal hom
+  {forward}`TauCeti.DiffCat.ihomFunctor` and adjunction given by
+  {forward}`TauCeti.DiffCat.curryHomEquiv`.
+* {forward}`TauCeti.DiffCat.lift_hom_apply`, {forward}`TauCeti.DiffCat.tensorHom_hom_apply`,
+  {forward}`TauCeti.DiffCat.curry_hom_apply_apply`, {forward}`TauCeti.DiffCat.uncurry_hom_apply`,
+  {forward}`TauCeti.DiffCat.ihom_ev_app_hom_apply`,
+  {forward}`TauCeti.DiffCat.ihom_coev_app_hom_apply_apply`, {forward}`TauCeti.DiffCat.ihom_map_hom`,
+  {forward}`TauCeti.DiffCat.pre_app_hom`: the categorical operations evaluated on points.
+* {forward}`TauCeti.DiffCat.ofMfld` and {forward}`TauCeti.DiffCat.fullyFaithfulOfMfld`: the fully
+  faithful embedding of finite-dimensional boundaryless manifolds.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), §1.55–1.60 for products, functional diffeologies and Cartesian
   closedness.
-* Mathlib's `Mathlib.Topology.Category.TopCat.Basic`, for the concrete-category construction.
+* Mathlib's {module}`Mathlib.Topology.Category.TopCat.Basic`, for the concrete-category
+  construction.
 -/
 
 public noncomputable section
@@ -73,7 +92,7 @@ namespace TauCeti
 
 /-- Diffeological spaces. -/
 structure DiffCat where
-  /-- Bundle a diffeological space. Use `DiffCat.of` instead. -/
+  /-- Bundle a diffeological space. Use {forward}`DiffCat.of` instead. -/
   mk ::
   /-- The underlying type. -/
   carrier : Type u
@@ -96,7 +115,7 @@ abbrev of (X : Type u) [DiffeologicalSpace X] : DiffCat.{u} :=
 /-- A bundled smooth map between diffeological spaces. -/
 @[ext]
 structure Hom (X Y : DiffCat.{u}) where
-  /-- The underlying bundled smooth map. Use `Hom.hom` to access it. -/
+  /-- The underlying bundled smooth map. Use {forward}`Hom.hom` to access it. -/
   hom' : DSmoothMap X Y
 
 instance : Category DiffCat.{u} where
@@ -167,7 +186,7 @@ namespace TauCeti.Diffeology.DSmoothEquiv
 
 variable {X Y : Type u} [DiffeologicalSpace X] [DiffeologicalSpace Y]
 
-/-- A diffeomorphism gives an isomorphism of the associated objects of `DiffCat`. -/
+/-- A diffeomorphism gives an isomorphism of the associated objects of {name}`DiffCat`. -/
 def toDiffCatIso (e : DSmoothEquiv X Y) : DiffCat.of X ≅ DiffCat.of Y where
   hom := DiffCat.ofHom e.toDSmoothMap
   inv := DiffCat.ofHom e.symm.toDSmoothMap
@@ -191,7 +210,8 @@ namespace CategoryTheory.Iso
 
 variable {X Y : TauCeti.DiffCat.{u}}
 
-/-- An isomorphism in `DiffCat` gives a diffeomorphism of the underlying spaces. -/
+/-- An isomorphism in {name (full := TauCeti.DiffCat)}`DiffCat` gives a diffeomorphism of the
+underlying spaces. -/
 def toDSmoothEquiv (e : X ≅ Y) : DSmoothEquiv X Y :=
   DSmoothEquiv.ofDSmoothMap e.hom.hom e.inv.hom
     (by rw [← TauCeti.DiffCat.hom_comp, e.hom_inv_id, TauCeti.DiffCat.hom_id])
@@ -226,13 +246,13 @@ namespace TauCeti.DiffCat
 
 /-! ### Finite products -/
 
-/-- The product diffeology on `X × Y`, as a binary fan. -/
+/-- The product diffeology on $`X \times Y`, as a binary fan. -/
 @[expose]
 def prodFan (X Y : DiffCat.{u}) : BinaryFan X Y :=
   BinaryFan.mk (P := of (X × Y)) (ofHom ⟨Prod.fst, dSmooth_fst⟩) (ofHom ⟨Prod.snd, dSmooth_snd⟩)
 
-/-- The product diffeology is a categorical product: a map into `X × Y` is smooth exactly when
-both components are (`TauCeti.Diffeology.dSmooth_prodMk_iff`). -/
+/-- The product diffeology is a categorical product: a map into $`X \times Y` is smooth exactly when
+both components are ({name}`TauCeti.Diffeology.dSmooth_prodMk_iff`). -/
 def isLimitProdFan (X Y : DiffCat.{u}) : IsLimit (prodFan X Y) :=
   BinaryFan.isLimitMk (fun s ↦ ofHom ⟨fun z ↦ (s.fst.hom z, s.snd.hom z),
       s.fst.hom.dSmooth.prodMk s.snd.hom.dSmooth⟩)
@@ -245,7 +265,8 @@ def isLimitProdFan (X Y : DiffCat.{u}) : IsLimit (prodFan X Y) :=
 def isTerminalPUnit : IsTerminal (of PUnit.{u + 1}) :=
   IsTerminal.ofUniqueHom (fun _ ↦ ofHom (DSmoothMap.const PUnit.unit)) fun _ _ ↦ by ext
 
-/-- The chosen finite products of `DiffCat`: the product diffeology and the one-point space. -/
+/-- The chosen finite products of {name}`DiffCat`: the product diffeology and the one-point space.
+-/
 instance instCartesianMonoidalCategory : CartesianMonoidalCategory DiffCat.{u} :=
   .ofChosenFiniteProducts ⟨_, isTerminalPUnit⟩ fun X Y ↦ ⟨_, isLimitProdFan X Y⟩
 
@@ -254,17 +275,17 @@ variable {W X Y Z : DiffCat.{u}}
 -- The chosen product cone of `CartesianMonoidalCategory.ofChosenFiniteProducts` is
 -- `prodFan X Y`, so the projections are definitionally `Prod.fst` and `Prod.snd`.
 
-/-- The first projection is `Prod.fst`. -/
+/-- The first projection is {name}`Prod.fst`. -/
 @[simp]
 theorem fst_hom_apply (p : X × Y) : (fst X Y).hom p = p.1 :=
   rfl
 
-/-- The second projection is `Prod.snd`. -/
+/-- The second projection is {name}`Prod.snd`. -/
 @[simp]
 theorem snd_hom_apply (p : X × Y) : (snd X Y).hom p = p.2 :=
   rfl
 
-/-- A morphism into `X ⊗ Y` is the pairing of its composites with the projections. -/
+/-- A morphism into $`X \otimes Y` is the pairing of its composites with the projections. -/
 theorem hom_apply_eq_of_fst_snd {g : W ⟶ X ⊗ Y} {a : W ⟶ X} {b : W ⟶ Y}
     (h₁ : g ≫ fst X Y = a) (h₂ : g ≫ snd X Y = b) (w : W) :
     g.hom w = (a.hom w, b.hom w) := by
@@ -289,13 +310,13 @@ theorem lift_hom_apply (f : W ⟶ X) (g : W ⟶ Y) (w : W) :
     (lift f g).hom w = (f.hom w, g.hom w) :=
   hom_apply_eq_of_fst_snd (lift_fst f g) (lift_snd f g) w
 
-/-- Whiskering on the left by `X` applies the morphism to the second component. -/
+/-- Whiskering on the left by {lean}`X` applies the morphism to the second component. -/
 @[simp]
 theorem whiskerLeft_hom_apply (f : Y ⟶ Z) (p : X × Y) : (X ◁ f).hom p = (p.1, f.hom p.2) :=
   (hom_apply_eq_of_fst_snd (whiskerLeft_fst X f) (whiskerLeft_snd X f) p).trans
     (congrArg₂ Prod.mk (fst_hom_apply p) (comp_snd_hom_apply f p))
 
-/-- Whiskering on the right by `Z` applies the morphism to the first component. -/
+/-- Whiskering on the right by {lean}`Z` applies the morphism to the first component. -/
 @[simp]
 theorem whiskerRight_hom_apply (f : X ⟶ Y) (p : X × Z) : (f ▷ Z).hom p = (f.hom p.1, p.2) :=
   (hom_apply_eq_of_fst_snd (whiskerRight_fst f Z) (whiskerRight_snd f Z) p).trans
@@ -310,8 +331,8 @@ theorem tensorHom_hom_apply (f : W ⟶ X) (g : Y ⟶ Z) (p : W × Y) :
 
 /-! ### Cartesian closedness -/
 
-/-- The internal hom `X ⟹ -`: the functional diffeology on `DSmoothMap X Y`, with
-postcomposition. -/
+/-- The internal hom $`X \Longrightarrow -`: the functional diffeology on
+{name}`TauCeti.Diffeology.DSmoothMap` from $`X` to $`Y`, with postcomposition. -/
 @[simps]
 abbrev ihomFunctor (X : DiffCat.{u}) : DiffCat.{u} ⥤ DiffCat.{u} where
   obj Y := of (DSmoothMap X Y)
@@ -319,9 +340,10 @@ abbrev ihomFunctor (X : DiffCat.{u}) : DiffCat.{u} ⥤ DiffCat.{u} where
   map_id _ := hom_ext DSmoothMap.postcomp_id
   map_comp _ _ := hom_ext (DSmoothMap.postcomp_comp _ _).symm
 
-/-- Currying `X ⊗ Y ⟶ Z` into `Y ⟶ X ⟹ Z`. `MonoidalClosed` curries out the left factor `X`,
-since `ihom X` is right adjoint to `X ⊗ -`, while `TauCeti.Diffeology.DSmoothMap.curry` curries
-out the right factor of a product; so this is `DSmoothMap.curry` after swapping the factors. -/
+/-- Currying $`X \otimes Y \longrightarrow Z` into $`Y \longrightarrow (X \Longrightarrow Z)`.
+{name}`MonoidalClosed` curries out the left factor {lean}`X`, since {lean}`ihom X` is right adjoint
+to $`X \otimes -`, while {name}`TauCeti.Diffeology.DSmoothMap.curry` curries out the right factor of
+a product; so this is {name}`DSmoothMap.curry` after swapping the factors. -/
 def curryHomEquiv (X Y Z : DiffCat.{u}) : (X ⊗ Y ⟶ Z) ≃ (Y ⟶ of (DSmoothMap X Z)) where
   toFun f := ofHom (DSmoothMap.curry ⟨fun p ↦ f.hom (p.2, p.1), f.hom.dSmooth.comp dSmooth_swap⟩)
   invFun g := ofHom ⟨fun p ↦ g.hom.uncurry (p.2, p.1), g.hom.uncurry.dSmooth.comp dSmooth_swap⟩
@@ -342,7 +364,8 @@ theorem curryHomEquiv_symm_apply_hom_apply (g : Y ⟶ of (DSmoothMap X Z)) (x : 
     ((curryHomEquiv X Y Z).symm g).hom (x, y) = g.hom y x := by
   simp [curryHomEquiv]
 
-/-- The currying bijection is natural, so it presents the adjunction `tensorLeft X ⊣ X ⟹ -`. -/
+/-- The currying bijection is natural, so it presents the adjunction
+$`\operatorname{tensorLeft}(X) \dashv (X \Longrightarrow -)`. -/
 def curryCoreHomEquiv (X : DiffCat.{u}) :
     Adjunction.CoreHomEquiv (tensorLeft X) (ihomFunctor X) where
       homEquiv := curryHomEquiv X
@@ -360,11 +383,11 @@ def curryCoreHomEquiv (X : DiffCat.{u}) :
         -- `X × X'`, the composite in the carrier of `X ⊗ X'`. Both sides agree by `Function.comp`.
         rfl
 
-/-- `DiffCat` is Cartesian closed, with internal hom the functional diffeology. -/
+/-- {name}`DiffCat` is Cartesian closed, with internal hom the functional diffeology. -/
 instance instMonoidalClosed : MonoidalClosed DiffCat.{u} where
   closed X := ⟨ihomFunctor X, Adjunction.mkOfHomEquiv (curryCoreHomEquiv X)⟩
 
-/-- Currying is `TauCeti.DiffCat.curryHomEquiv`. -/
+/-- Currying is {name}`TauCeti.DiffCat.curryHomEquiv`. -/
 theorem curry_eq_curryHomEquiv (f : X ⊗ Y ⟶ Z) : curry f = curryHomEquiv X Y Z f := by
   rw [← homEquiv_apply_eq]
   -- The adjunction of `instMonoidalClosed` is `Adjunction.mkOfHomEquiv (curryCoreHomEquiv X)`.
@@ -372,7 +395,7 @@ theorem curry_eq_curryHomEquiv (f : X ⊗ Y ⟶ Z) : curry f = curryHomEquiv X Y
   rw [Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
-/-- Uncurrying is the inverse of `TauCeti.DiffCat.curryHomEquiv`. -/
+/-- Uncurrying is the inverse of {name}`TauCeti.DiffCat.curryHomEquiv`. -/
 theorem uncurry_eq_curryHomEquiv_symm (g : Y ⟶ (ihom X).obj Z) :
     uncurry g = (curryHomEquiv X Y Z).symm g :=
   ((curry_eq_iff ((curryHomEquiv X Y Z).symm g) g).1
@@ -392,7 +415,7 @@ theorem uncurry_hom_apply (g : Y ⟶ (ihom X).obj Z) (x : X) (y : Y) :
   (congrArg (fun h ↦ h.hom (x, y)) (uncurry_eq_curryHomEquiv_symm g)).trans
     (curryHomEquiv_symm_apply_hom_apply g x y)
 
-/-- The internal hom acts on morphisms by `TauCeti.Diffeology.DSmoothMap.postcomp`. -/
+/-- The internal hom acts on morphisms by {name}`TauCeti.Diffeology.DSmoothMap.postcomp`. -/
 @[simp]
 theorem ihom_map_hom (g : Y ⟶ Z) :
     Hom.hom (X := of (DSmoothMap X Y)) (Y := of (DSmoothMap X Z)) ((ihom X).map g) =
@@ -400,7 +423,7 @@ theorem ihom_map_hom (g : Y ⟶ Z) :
   -- `ihom X` is `ihomFunctor X` by the definition of `instMonoidalClosed`.
   rfl
 
-/-- Evaluation `ihom.ev` evaluates. -/
+/-- Evaluation {name}`ihom.ev` evaluates. -/
 @[simp]
 theorem ihom_ev_app_hom_apply (x : X) (f : DSmoothMap X Y) :
     Hom.hom (X := X ⊗ (ihom X).obj Y) (Y := Y) ((ihom.ev X).app Y) (x, f) = f x := by
@@ -410,14 +433,14 @@ theorem ihom_ev_app_hom_apply (x : X) (f : DSmoothMap X Y) :
   refine (curryHomEquiv_symm_apply_hom_apply (𝟙 (of (DSmoothMap X Y))) x f).trans ?_
   rw [hom_id, DSmoothMap.id_apply]
 
-/-- The unit `ihom.coev` pairs with the argument. -/
+/-- The unit {name}`ihom.coev` pairs with the argument. -/
 @[simp]
 theorem ihom_coev_app_hom_apply_apply (y : Y) (x : X) :
     Hom.hom (X := Y) (Y := of (DSmoothMap X ↑(X ⊗ Y))) ((ihom.coev X).app Y) y x = (x, y) := by
   rw [← curry_id_eq_coev, curry_hom_apply_apply]
   exact ConcreteCategory.id_apply _
 
-/-- Uncurried precomposition evaluates `g` at `f w`. -/
+/-- Uncurried precomposition evaluates {lean}`g` at {lean}`f w`. -/
 theorem uncurry_pre_app_hom_apply (f : W ⟶ X) (w : W) (g : DSmoothMap X Y) :
     (uncurry ((pre f).app Y)).hom (w, g) = g (f.hom w) :=
   (ConcreteCategory.congr_hom (uncurry_pre f Y) (w, g)).trans <|
@@ -425,8 +448,8 @@ theorem uncurry_pre_app_hom_apply (f : W ⟶ X) (w : W) (g : DSmoothMap X Y) :
       (congrArg _ (whiskerRight_hom_apply (Z := (ihom X).obj Y) f (w, g))).trans
         (ihom_ev_app_hom_apply (f.hom w) g)
 
-/-- Mathlib's precomposition `MonoidalClosed.pre f` is
-`TauCeti.Diffeology.DSmoothMap.precomp`. -/
+/-- Mathlib's precomposition {lean}`MonoidalClosed.pre f` is
+{name}`TauCeti.Diffeology.DSmoothMap.precomp`. -/
 @[simp]
 theorem pre_app_hom (f : W ⟶ X) :
     Hom.hom (X := of (DSmoothMap X Y)) (Y := of (DSmoothMap W Y)) ((pre f).app Y) =
@@ -443,8 +466,8 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 -- The body is exposed so that `ofMfld_map_hom_apply` can state that a point of `M` is a point
 -- of `(ofMfld E).obj M`.
-/-- The embedding of finite-dimensional boundaryless smooth manifolds modelled on `E` into
-`DiffCat`, via their manifold diffeologies. -/
+/-- The embedding of finite-dimensional boundaryless smooth manifolds modelled on {lean}`E` into
+{name}`DiffCat`, via their manifold diffeologies. -/
 @[expose, simps obj]
 def ofMfld : ModelWithCorners.MfldCat.{u} 𝓘(ℝ, E) ∞ ⥤ DiffCat.{u} where
   obj M := @of M (manifoldDiffeology E M)
@@ -458,7 +481,7 @@ def ofMfld : ModelWithCorners.MfldCat.{u} 𝓘(ℝ, E) ∞ ⥤ DiffCat.{u} where
     let := manifoldDiffeology E M; let := manifoldDiffeology E N; let := manifoldDiffeology E P
     exact Hom.ext (ContMDiffMap.toDSmoothMap_comp g.hom f.hom)
 
-/-- The image of a smooth map under `ofMfld E` is the map itself. -/
+/-- The image of a smooth map under {lean}`ofMfld E` is the map itself. -/
 @[simp]
 theorem ofMfld_map_hom_apply {M N : ModelWithCorners.MfldCat.{u} 𝓘(ℝ, E) ∞} (f : M ⟶ N)
     (x : M) : ((ofMfld E).map f).hom x = f.hom x :=
@@ -466,7 +489,7 @@ theorem ofMfld_map_hom_apply {M N : ModelWithCorners.MfldCat.{u} 𝓘(ℝ, E) �
   ContMDiffMap.toDSmoothMap_apply f.hom x
 
 /-- Manifolds form a full subcategory of diffeological spaces: diffeological smoothness between
-manifold diffeologies is manifold smoothness (`TauCeti.dSmooth_iff_contMDiff`). -/
+manifold diffeologies is manifold smoothness ({name}`TauCeti.dSmooth_iff_contMDiff`). -/
 def fullyFaithfulOfMfld : (ofMfld.{u} E).FullyFaithful where
   preimage {M N} f :=
     letI := manifoldDiffeology E M; letI := manifoldDiffeology E N

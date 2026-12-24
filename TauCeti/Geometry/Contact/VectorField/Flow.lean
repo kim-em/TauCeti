@@ -9,38 +9,43 @@ public import TauCeti.Geometry.Contact.VectorField
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow
 public import TauCeti.Geometry.Manifold.Flow.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact vector fields are the fields whose local flows preserve the contact structure
 
-A vector field `X` preserves a hyperplane field `ξ` in the sense of
-`TauCeti.PreservesDistribution`, an infinitesimal condition on Lie brackets. This file compares it
-with invariance of `ξ = ker α` under the maximal local flow `φ` of `X` (`TauCeti.flowOf`, defined
-on the open domain `TauCeti.flowDomain`): the differential of every local time-`t` map sends the
-hyperplane at `x` into the hyperplane at `φₜ x`,
+A vector field $`X` preserves a hyperplane field $`\xi` in the sense of
+{name}`TauCeti.PreservesDistribution`, an infinitesimal condition on Lie brackets. This file
+compares it with invariance of $`\xi = \ker \alpha` under the maximal local flow $`\varphi` of $`X`
+({name}`TauCeti.flowOf`, defined on the open domain {name}`TauCeti.flowDomain`): the differential of
+every local time-$`t` map sends the hyperplane at $`x` into the hyperplane at $`\varphi_t x`,
 
-`dφₜ (ker αₓ) ⊆ ker α_(φₜ x)` whenever `φₜ x` is defined.
+$`d\varphi_t(\ker \alpha_x) \subseteq \ker \alpha_{\varphi_t x}` whenever $`\varphi_t x` is defined.
 
-No completeness of `X` is assumed: only the local flow on its maximal domain enters.
+No completeness of $`X` is assumed: only the local flow on its maximal domain enters.
 
-* For any one-form `α` vanishing nowhere and any `C¹` vector field `X`, flow invariance implies
-  that `X` preserves `ker α`
-  (`TauCeti.SmoothForm.preservesDistribution_kerDistribution_of_mfderiv_flowOf_mem`): the
-  pullbacks `(φₜ^* α)ₓ` vanish on `ker αₓ` for small `t`, and their velocity at `t = 0` is `L_X α`.
-* Conversely, if `L_X α = g α` for a continuous function `g`, then the local flow rescales `α`
-  pointwise and therefore preserves `ker α`
-  (`TauCeti.SmoothForm.mfderiv_flowOf_mem_kerDistribution_of_mlieDerivForm_eq_smul`).
-* For a contact form `α`, every `C¹` contact vector field is the contact Hamiltonian vector field
-  of `α(X)`, for which `L_X α = (R_α α(X)) α` with a continuous coefficient. Hence a `C¹` vector
-  field preserves the contact structure `ker α` exactly when its local flow does
-  (`TauCeti.SmoothForm.IsContactForm.preservesDistribution_kerDistribution_iff_mfderiv_flowOf`),
-  and a `C¹` vector field whose local flow preserves `ker α` is the contact Hamiltonian vector field
-  `X_(α(X))` of its Hamiltonian
-  (`TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_iff_mfderiv_flowOf`).
+* For any one-form $`\alpha` vanishing nowhere and any $`C^1` vector field $`X`, flow invariance
+  implies that $`X` preserves $`\ker \alpha`
+  ({forward}`TauCeti.SmoothForm.preservesDistribution_kerDistribution_of_mfderiv_flowOf_mem`): the
+  pullbacks $`(\varphi_t^* \alpha)_x` vanish on $`\ker \alpha_x` for small $`t`, and their velocity
+  at $`t = 0` is $`L_X \alpha`.
+* Conversely, if $`L_X \alpha = g \alpha` for a continuous function $`g`, then the local flow
+  rescales $`\alpha` pointwise and therefore preserves $`\ker \alpha`
+  ({forward}`TauCeti.SmoothForm.mfderiv_flowOf_mem_kerDistribution_of_mlieDerivForm_eq_smul`).
+* For a contact form $`\alpha`, every $`C^1` contact vector field is the contact Hamiltonian vector
+  field of $`\alpha(X)`, for which $`L_X \alpha = (R_{\alpha} \alpha(X)) \alpha` with a continuous
+  coefficient. Hence a $`C^1` vector field preserves the contact structure $`\ker \alpha` exactly
+  when its local flow does
+  ({forward}`TauCeti.SmoothForm.IsContactForm.preservesDistribution_kerDistribution_iff_mfderiv_flowOf`),
+  and a $`C^1` vector field whose local flow preserves $`\ker \alpha` is the contact Hamiltonian
+  vector field $`X_{\alpha(X)}` of its Hamiltonian
+  ({forward}`TauCeti.SmoothForm.IsContactForm.eq_contactHamiltonianVectorField_iff_mfderiv_flowOf`).
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.3 (contact vector fields and their flows).
 -/
 
@@ -56,10 +61,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   {α : SmoothForm I M ℝ 1} {X : (x : M) → TangentSpace I x}
 
-/-- **A vector field whose local flow preserves `ker α` preserves `ker α`.** Let `α` be a one-form
-vanishing nowhere and `X` a `C¹` vector field whose maximal flow `φ` satisfies
-`dφₜ (ker αₓ) ⊆ ker α_(φₜ x)` wherever `φₜ x` is defined. Then `X` preserves the hyperplane field
-`ker α`. The form `α` need not be a contact form, and `X` need not be complete. -/
+/-- *A vector field whose local flow preserves $`\ker \alpha` preserves $`\ker \alpha`.* Let
+{lean}`α` be a one-form vanishing nowhere and {lean}`X` a $`C^1` vector field whose maximal flow
+$`\varphi` satisfies $`d\varphi_t(\ker \alpha_x) \subseteq \ker \alpha_{\varphi_t x}` wherever
+$`\varphi_t x` is defined. Then {lean}`X` preserves the hyperplane field $`\ker \alpha`. The form
+{lean}`α` need not be a contact form, and {lean}`X` need not be complete. -/
 theorem preservesDistribution_kerDistribution_of_mfderiv_flowOf_mem (hα : ∀ x, α.val x ≠ 0)
     (hX : ContMDiff I I.tangent 1 (T% X))
     (h : ∀ t x, (t, x) ∈ flowDomain X → ∀ v ∈ α.kerDistribution x,
@@ -81,9 +87,11 @@ theorem preservesDistribution_kerDistribution_of_mfderiv_flowOf_mem (hα : ∀ x
     exact hs'.symm
   exact (hd.congr_of_eventuallyEq hev).unique (hasDerivAt_const (0 : ℝ) (0 : ℝ))
 
-/-- **A local flow rescaling `α` preserves `ker α`.** If the Lie derivative of `α` along a `C¹`
-vector field `X` is `g α` for a continuous function `g`, then the maximal flow `φ` of `X` satisfies
-`dφₜ (ker αₓ) ⊆ ker α_(φₜ x)` wherever `φₜ x` is defined. -/
+/-- *A local flow rescaling {lean}`α` preserves $`\ker \alpha`.* If the Lie derivative of {lean}`α`
+along a $`C^1` vector field {lean}`X` is $`g \alpha` for a continuous function {lean}`g`, then the
+maximal flow $`\varphi` of {lean}`X` satisfies
+$`d\varphi_t(\ker \alpha_x) \subseteq \ker \alpha_{\varphi_t x}` wherever $`\varphi_t x` is defined.
+-/
 theorem mfderiv_flowOf_mem_kerDistribution_of_mlieDerivForm_eq_smul
     (hX : ContMDiff I I.tangent 1 (T% X)) {g : M → ℝ} (hg : Continuous g)
     (hL : mlieDerivForm X α.val = fun y ↦ g y • α.val y) {t : ℝ} {x : M}
@@ -100,9 +108,10 @@ namespace IsContactForm
 variable (hα : α.IsContactForm)
 include hα
 
-/-- **Contact vector fields are the fields whose local flows preserve the contact structure.** For
-a contact form `α`, a `C¹` vector field `X` preserves `ξ = ker α` exactly when its maximal flow `φ`
-satisfies `dφₜ (ξₓ) ⊆ ξ_(φₜ x)` wherever `φₜ x` is defined. Completeness of `X` is not needed. -/
+/-- *Contact vector fields are the fields whose local flows preserve the contact structure.* For a
+contact form {lean}`α`, a $`C^1` vector field {lean}`X` preserves $`\xi = \ker \alpha` exactly when
+its maximal flow $`\varphi` satisfies $`d\varphi_t(\xi_x) \subseteq \xi_{\varphi_t x}` wherever
+$`\varphi_t x` is defined. Completeness of {lean}`X` is not needed. -/
 theorem preservesDistribution_kerDistribution_iff_mfderiv_flowOf
     (hX : ContMDiff I I.tangent 1 (T% X)) :
     PreservesDistribution I α.kerDistribution X ↔
@@ -120,10 +129,11 @@ theorem preservesDistribution_kerDistribution_iff_mfderiv_flowOf
   exact mfderiv_flowOf_mem_kerDistribution_of_mlieDerivForm_eq_smul hX hg
     (hH.mlieDerivForm_eq hXd) hx hv
 
-/-- **A vector field whose local flow preserves the contact structure is a contact Hamiltonian
-vector field.** For a contact form `α`, a `C¹` vector field `X` is the contact Hamiltonian vector
-field `X_(α(X))` of its Hamiltonian exactly when its maximal flow `φ` satisfies
-`dφₜ (ξₓ) ⊆ ξ_(φₜ x)` for `ξ = ker α`, wherever `φₜ x` is defined. -/
+/-- *A vector field whose local flow preserves the contact structure is a contact Hamiltonian vector
+field.* For a contact form {lean}`α`, a $`C^1` vector field {lean}`X` is the contact Hamiltonian
+vector field $`X_{\alpha(X)}` of its Hamiltonian exactly when its maximal flow $`\varphi` satisfies
+$`d\varphi_t(\xi_x) \subseteq \xi_{\varphi_t x}` for $`\xi = \ker \alpha`, wherever $`\varphi_t x`
+is defined. -/
 theorem eq_contactHamiltonianVectorField_iff_mfderiv_flowOf
     (hX : ContMDiff I I.tangent 1 (T% X)) :
     X = α.contactHamiltonianVectorField (fun y ↦ α.val y ![X y]) ↔

@@ -6,60 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Contact.Volume.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orientation of a contact structure in dimension `4 k + 3`
+# The orientation of a contact structure in dimension $`4k + 3`
 
-Let `ξ` be a contact structure (`TauCeti.IsContactDistribution`) on a manifold `M` of dimension
-`2 n + 1`. Near every point `ξ` is the kernel of a contact form `α`, and `α ∧ (dα)ⁿ` is a volume
-form there. A second local defining form `β` agrees with `α` up to a factor at each point, and the
-volume forms scale by its `(n + 1)`-st power:
+Let $`\xi` be a contact structure ({name}`TauCeti.IsContactDistribution`) on a manifold $`M` of
+dimension $`2n + 1`. Near every point $`\xi` is the kernel of a contact form $`\alpha`, and
+$`\alpha \wedge (d\alpha)^n` is a volume form there. A second local defining form $`\beta` agrees
+with $`\alpha` up to a factor at each point, and the volume forms scale by its $`(n + 1)`-st power:
 
-`(β ∧ (dβ)ⁿ)ₓ = cⁿ⁺¹ (α ∧ (dα)ⁿ)ₓ` where `βₓ = c αₓ`
+$`(\beta \wedge (d\beta)^n)_x = c^{n+1} (\alpha \wedge (d\alpha)^n)_x` where $`\beta_x = c \alpha_x`
 
-(`TauCeti.SmoothForm.exists_ne_zero_wedge_wedgePow_apply_eq_pow_smul`). No multiplier function
-on a neighbourhood is needed, only the kernels near `x`: on `ker αₓ` both exterior derivatives are
-computed from the Levi form of the common kernel, `dβₓ(u, v) = βₓ(L(u, v)) = c αₓ(L(u, v))
-= c dαₓ(u, v)` (`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`), and the
-linear scaling law `ContinuousAlternatingMap.pairedWedge_smul_wedgePow_of_eq_smul` applies.
+({forward}`TauCeti.SmoothForm.exists_ne_zero_wedge_wedgePow_apply_eq_pow_smul`). No multiplier
+function on a neighbourhood is needed, only the kernels near $`x`: on $`\ker \alpha_x` both exterior
+derivatives are computed from the Levi form of the common kernel,
+$`d\beta_x(u, v) = \beta_x(L(u, v)) = c \alpha_x(L(u, v)) = c \, d\alpha_x(u, v)`
+({name}`TauCeti.RoughForm.apply_eq_mextDeriv_of_mkQ_eq_distributionLeviForm`), and the linear
+scaling law {name}`ContinuousAlternatingMap.pairedWedge_smul_wedgePow_of_eq_smul` applies.
 
-For odd `n` the factor `cⁿ⁺¹` is positive, so all local contact forms select the same orientation
-of each tangent space. These orientations are locally constant
-(`TauCeti.eventually_mapOrientation_topFormOrientationAt_eq`), so they orient `M`:
-`TauCeti.IsContactDistribution.volumeOrientation` is the orientation of `M` on which `α ∧ (dα)ⁿ`
-is positive for every local contact form `α` of `ξ`
-(`TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`). A contact
-structure in dimension `4 k + 3` therefore orients its manifold by itself, even when it is the
-kernel of no global one-form, as for the space of contact elements of the plane
-(`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`); when it is the kernel of a
-contact form `α`, this is the orientation of `α`
-(`TauCeti.IsContactDistribution.volumeOrientation_eq_of_kerDistribution_eq`). For even `n` there is
-no such orientation in general: replacing `α` by `-α` reverses the orientation of `α ∧ (dα)ⁿ`
-(`TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_neg_of_even`).
+For odd $`n` the factor $`c^{n+1}` is positive, so all local contact forms select the same
+orientation of each tangent space. These orientations are locally constant
+({name}`TauCeti.eventually_mapOrientation_topFormOrientationAt_eq`), so they orient $`M`:
+{forward}`TauCeti.IsContactDistribution.volumeOrientation` is the orientation of $`M` on which
+$`\alpha \wedge (d\alpha)^n` is positive for every local contact form $`\alpha` of $`\xi`
+({forward}`TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`). A
+contact structure in dimension $`4k + 3` therefore orients its manifold by itself, even when it is
+the kernel of no global one-form, as for the space of contact elements of the plane
+({name (scope := "TauCeti.Geometry.Contact.ContactElements")}`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`);
+when it is the kernel of a contact form $`\alpha`, this is the orientation of $`\alpha`
+({forward}`TauCeti.IsContactDistribution.volumeOrientation_eq_of_kerDistribution_eq`). For even $`n`
+there is no such orientation in general: replacing $`\alpha` by $`-\alpha` reverses the orientation
+of $`\alpha \wedge (d\alpha)^n`
+({name}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_neg_of_even`).
 
 ## Main definitions
 
-* `TauCeti.IsContactDistribution.volumeOrientation`: for odd `n`, the orientation of a manifold of
-  dimension `2 n + 1` defined by a contact structure.
+* {forward}`TauCeti.IsContactDistribution.volumeOrientation`: for odd $`n`, the orientation of a
+  manifold of dimension $`2n + 1` defined by a contact structure.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_ne_zero_wedge_wedgePow_apply_eq_pow_smul`: two one-forms whose kernels
-  agree near `x` have proportional volume forms `α ∧ (dα)ⁿ` at `x`, with factor `cⁿ⁺¹` for
-  `βₓ = c αₓ`.
-* `TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`: a tangent
-  basis is positive for the orientation of a contact structure exactly when the volume form of a
-  local contact form is positive on it.
-* `TauCeti.IsContactDistribution.volumeOrientation_eq_of_kerDistribution_eq`: for the kernel of a
-  contact form, it is the orientation of that form.
-* `TauCeti.IsContactDistribution.orientable`: in dimension `4 k + 3`, a manifold carrying a contact
-  structure is orientable.
+* {forward}`TauCeti.SmoothForm.exists_ne_zero_wedge_wedgePow_apply_eq_pow_smul`: two one-forms whose
+  kernels agree near $`x` have proportional volume forms $`\alpha \wedge (d\alpha)^n` at $`x`, with
+  factor $`c^{n+1}` for $`\beta_x = c \alpha_x`.
+* {forward}`TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`: a
+  tangent basis is positive for the orientation of a contact structure exactly when the volume form
+  of a local contact form is positive on it.
+* {forward}`TauCeti.IsContactDistribution.volumeOrientation_eq_of_kerDistribution_eq`: for the
+  kernel of a contact form, it is the orientation of that form.
+* {forward}`TauCeti.IsContactDistribution.orientable`: in dimension $`4k + 3`, a manifold carrying a
+  contact structure is orientable.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (Lemma 1.1.3 and the remark following it).
-* H. Geiges, *Contact geometry*, in Handbook of Differential Geometry, vol. 2, North-Holland,
+* H. Geiges, _Contact geometry_, in Handbook of Differential Geometry, vol. 2, North-Holland,
   2006, 315–382, arXiv:math/0307242, Remark 2.2.
 -/
 
@@ -80,9 +85,10 @@ namespace SmoothForm
 
 variable [IsManifold I 2 M]
 
-/-- **The contact volume scaling law for forms with the same local kernels.** Let `α` and `β` be
-smooth one-forms whose kernels agree near `x`, with `αₓ ≠ 0`. Then `βₓ = c αₓ` for a number
-`c ≠ 0`, and `(β ∧ (dβ)ⁿ)ₓ = cⁿ⁺¹ (α ∧ (dα)ⁿ)ₓ`, in every dimension. -/
+/-- *The contact volume scaling law for forms with the same local kernels.* Let {lean}`α` and
+{lean}`β` be smooth one-forms whose kernels agree near {lean}`x`, with $`\alpha_x \ne 0`. Then
+$`\beta_x = c \alpha_x` for a number $`c \ne 0`, and
+$`(\beta \wedge (d\beta)^n)_x = c^{n+1} (\alpha \wedge (d\alpha)^n)_x`, in every dimension. -/
 theorem exists_ne_zero_wedge_wedgePow_apply_eq_pow_smul {α β : SmoothForm I M ℝ 1} {x : M}
     (hα : α.val x ≠ 0) (hβα : ∀ᶠ y in 𝓝 x, β.kerDistribution y = α.kerDistribution y) :
     ∃ c : ℝ, c ≠ 0 ∧ β.val x = c • α.val x ∧
@@ -130,8 +136,8 @@ namespace IsContactDistribution
 
 variable [IsManifold I ∞ M] {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- For odd `n`, two local defining forms of a contact structure near `x` select the same
-orientation of `T_x M` through their volume forms. -/
+/-- For odd {lean}`n`, two local defining forms of a contact structure near {lean}`x` select the
+same orientation of $`T_x M` through their volume forms. -/
 private theorem topFormOrientationAt_eq (hD : IsContactDistribution I ∞ D)
     (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) {α β : SmoothForm I M ℝ 1} {x : M}
     (hα : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y)
@@ -149,7 +155,7 @@ private theorem topFormOrientationAt_eq (hD : IsContactDistribution I ∞ D)
 
 variable [T2Space M]
 
-/-- A chosen smooth one-form whose kernel is the contact structure near `x`. -/
+/-- A chosen smooth one-form whose kernel is the contact structure near {lean}`x`. -/
 private def localForm (hD : IsContactDistribution I ∞ D) (x : M) : SmoothForm I M ℝ 1 :=
   (hD.exists_smoothForm_eventually_kerDistribution_eq x).choose
 
@@ -157,13 +163,13 @@ private theorem eventually_kerDistribution_localForm (hD : IsContactDistribution
     ∀ᶠ y in 𝓝 x, (hD.localForm x).kerDistribution y = D y :=
   (hD.exists_smoothForm_eventually_kerDistribution_eq x).choose_spec
 
-/-- The orientation of `T_x M` selected by the volume form of the chosen local defining form. -/
+/-- The orientation of $`T_x M` selected by the volume form of the chosen local defining form. -/
 private def volumeOrientationAt (hD : IsContactDistribution I ∞ D) (hn : finrank ℝ E = 2 * n + 1)
     (x : M) : _root_.Orientation ℝ (TangentSpace I x) (Fin (1 + 2 * n)) :=
   topFormOrientationAt (I := I) (hn.trans (Nat.add_comm _ _))
     (SmoothForm.wedge (hD.localForm x) ((mextDerivₗ I 1 (hD.localForm x)).wedgePow n)).val x
 
-/-- For odd `n`, the orientations selected by local defining forms are locally constant. -/
+/-- For odd {lean}`n`, the orientations selected by local defining forms are locally constant. -/
 private theorem eventually_mapOrientation_volumeOrientationAt_eq
     (hD : IsContactDistribution I ∞ D) (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) (b : M) :
     ∀ᶠ x in 𝓝 b, ∀ hx : x ∈ (trivializationAt E (TangentSpace I) b).baseSet,
@@ -182,11 +188,12 @@ private theorem eventually_mapOrientation_volumeOrientationAt_eq
     (hD.eventually_kerDistribution_localForm y)]
   exact hy hyy
 
-/-- **The orientation of a contact structure in dimension `4 k + 3`.** For odd `n`, a contact
-structure `D` on a Hausdorff manifold of dimension `2 n + 1` orients it: the tangent space at `x`
-is oriented by the volume form `α ∧ (dα)ⁿ` of any one-form `α` with kernel `D` near `x`
-(`TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`). No global
-contact form or coorientation of `D` is needed. -/
+/-- *The orientation of a contact structure in dimension $`4k + 3`.* For odd {lean}`n`, a contact
+structure {lean}`D` on a Hausdorff manifold of dimension $`2n + 1` orients it: the tangent space at
+$`x` is oriented by the volume form $`\alpha \wedge (d\alpha)^n` of any one-form $`\alpha` with
+kernel {lean}`D` near $`x`
+({forward}`TauCeti.IsContactDistribution.orientation_eq_orientationAt_volumeOrientation_iff`). No
+global contact form or coorientation of {lean}`D` is needed. -/
 def volumeOrientation (hD : IsContactDistribution I ∞ D) (hn : finrank ℝ E = 2 * n + 1)
     (hodd : Odd n) : Manifold.Orientation I M (Fin (1 + 2 * n)) :=
   Manifold.Orientation.ofVectorBundleOrientation
@@ -194,8 +201,9 @@ def volumeOrientation (hD : IsContactDistribution I ∞ D) (hn : finrank ℝ E =
     ((Fintype.card_fin _).trans (hn.trans (Nat.add_comm _ _)).symm)
     ⟨hD.volumeOrientationAt hn, hD.eventually_mapOrientation_volumeOrientationAt_eq hn hodd⟩
 
-/-- The orientation of a contact structure at `x` is the one selected by the volume form
-`α ∧ (dα)ⁿ` of any one-form `α` with kernel the contact structure near `x`. -/
+/-- The orientation of a contact structure at {lean}`x` is the one selected by the volume form
+$`\alpha \wedge (d\alpha)^n` of any one-form {lean}`α` with kernel the contact structure near
+{lean}`x`. -/
 theorem orientationAt_volumeOrientation (hD : IsContactDistribution I ∞ D)
     (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) {α : SmoothForm I M ℝ 1} {x : M}
     (hα : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y) :
@@ -207,7 +215,8 @@ theorem orientationAt_volumeOrientation (hD : IsContactDistribution I ∞ D)
   exact hD.topFormOrientationAt_eq hn hodd hα (hD.eventually_kerDistribution_localForm x)
 
 /-- A tangent basis is positive for the orientation of a contact structure exactly when the volume
-form `α ∧ (dα)ⁿ` of a one-form `α` with kernel the contact structure near `x` is positive on it. -/
+form $`\alpha \wedge (d\alpha)^n` of a one-form {lean}`α` with kernel the contact structure near
+{lean}`x` is positive on it. -/
 theorem orientation_eq_orientationAt_volumeOrientation_iff (hD : IsContactDistribution I ∞ D)
     (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) {α : SmoothForm I M ℝ 1} {x : M}
     (hα : ∀ᶠ y in 𝓝 x, α.kerDistribution y = D y)
@@ -217,9 +226,9 @@ theorem orientation_eq_orientationAt_volumeOrientation_iff (hD : IsContactDistri
   rw [hD.orientationAt_volumeOrientation hn hodd hα]
   exact topFormOrientationAt_spec _ x (hD.wedge_wedgePow_apply_ne_zero (by simp) hn hα) b
 
-/-- **The orientation of a contact structure is that of any global contact form defining it.**
-For odd `n`, if `D` is the kernel of a contact form `α` on a manifold of dimension `2 n + 1`, then
-the orientation of `D` is the orientation of `α ∧ (dα)ⁿ`. -/
+/-- *The orientation of a contact structure is that of any global contact form defining it.* For odd
+{lean}`n`, if {lean}`D` is the kernel of a contact form {lean}`α` on a manifold of dimension
+$`2n + 1`, then the orientation of {lean}`D` is the orientation of $`\alpha \wedge (d\alpha)^n`. -/
 theorem volumeOrientation_eq_of_kerDistribution_eq (hD : IsContactDistribution I ∞ D)
     (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (h : α.kerDistribution = D) :
@@ -228,7 +237,7 @@ theorem volumeOrientation_eq_of_kerDistribution_eq (hD : IsContactDistribution I
   rw [hD.orientationAt_volumeOrientation hn hodd (.of_forall fun y ↦ congrFun h y),
     hα.orientationAt_volumeOrientation hn]
 
-/-- **A contact manifold of dimension `4 k + 3` is orientable**, whether or not its contact
+/-- *A contact manifold of dimension $`4k + 3` is orientable*, whether or not its contact
 structure is the kernel of a global one-form. -/
 theorem orientable (hD : IsContactDistribution I ∞ D) (hn : finrank ℝ E = 2 * n + 1)
     (hodd : Odd n) : Orientable I M :=

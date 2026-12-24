@@ -8,34 +8,45 @@ module
 public import TauCeti.Geometry.Hyperbolic.Hyperboloid.Coordinates
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The boosts of `SO₀(n, 1)`
+# The boosts of $`\operatorname{SO}_0(n, 1)`
 
-The boost `a_t ∈ SO₀(n + 1, 1)` acts on `ℝ^{n+2}` by the hyperbolic rotation
-`(x₀, x₁) ↦ (cosh t · x₀ + sinh t · x₁, sinh t · x₀ + cosh t · x₁)` of the `(x₀, x₁)`-plane and
-fixes the coordinates `x₂, …, x_{n+1}` (Wawrzyńczyk, *Group Representations and Special
-Functions*, §11.2, pp. 394–395; Vilenkin–Klimyk, *Representation of Lie Groups and Special
-Functions*, Vol. 2, §9.1.5, pp. 12–13). The boosts form a one-parameter subgroup,
-`a_{s + t} = a_s a_t`, and move the base point `o = e₀` along the geodesic
-`a_t o = (cosh t, sinh t, 0, …, 0)`, at hyperbolic distance `|t|` from `o`. They are the factor
-`A` of the Cartan decomposition `K A K` of `SO₀(n + 1, 1)`, which is not proved in this file.
+The boost $`a_t \in \operatorname{SO}_0(n + 1, 1)` acts on $`\mathbb{R}^{n+2}` by the hyperbolic
+rotation
+$`(x_0, x_1) \mapsto (\operatorname{cosh}(t) x_0 + \operatorname{sinh}(t) x_1, \operatorname{sinh}(t) x_0 + \operatorname{cosh}(t) x_1)`
+of the $`(x_0, x_1)`-plane and fixes the coordinates $`x_2, \ldots, x_{n+1}` (Wawrzyńczyk, *Group
+Representations and Special Functions*, §11.2, pp. 394–395; Vilenkin–Klimyk, *Representation of Lie
+Groups and Special Functions*, Vol. 2, §9.1.5, pp. 12–13). The boosts form a one-parameter subgroup,
+$`a_{s + t} = a_s a_t`, and move the base point $`o = e_0` along the geodesic
+$`a_t(o) = (\operatorname{cosh}(t), \operatorname{sinh}(t), 0, \ldots, 0)`, at hyperbolic distance
+$`|t|` from $`o`. They are the factor $`A` of the Cartan decomposition $`K A K` of
+$`\operatorname{SO}_0(n + 1, 1)`, which is not proved in this file.
 
 ## Main definitions and results
 
-* `TauCeti.RealHyperbolic.boostMatrix n t`: the matrix of `a_t`, with its action
-  `boostMatrix_mulVec` and `det_boostMatrix : det a_t = 1`.
-* `TauCeti.RealHyperbolic.boost n t`: the boost as an element of `lorentzGroup (n + 1)`.
-* `TauCeti.RealHyperbolic.boostMatrix_add`, `boost_add`, `boost_zero`, `boost_neg`: the
-  one-parameter subgroup.
-* `TauCeti.RealHyperbolic.orbitMap_boost`: `a_t o = (cosh t, sinh t, 0, …, 0)`.
-* `TauCeti.RealHyperbolic.hyperbolicDist_basePoint_orbitMap_boost`: `d(o, a_t o) = |t|`.
+* {forward_lean}`TauCeti.RealHyperbolic.boostMatrix n t`: the matrix of $`a_t`, with its action
+  {forward (full := TauCeti.RealHyperbolic.boostMatrix_mulVec)}`boostMatrix_mulVec` and
+  {forward (full := TauCeti.RealHyperbolic.det_boostMatrix)}`det_boostMatrix`, stating
+  $`\det(a_t) = 1`.
+* {forward_lean}`TauCeti.RealHyperbolic.boost n t`: the boost as an element of
+  {forward_lean (ns := TauCeti.RealHyperbolic)}`lorentzGroup (n + 1)`.
+* {forward}`TauCeti.RealHyperbolic.boostMatrix_add`,
+  {forward (full := TauCeti.RealHyperbolic.boost_add)}`boost_add`,
+  {forward (full := TauCeti.RealHyperbolic.boost_zero)}`boost_zero`,
+  {forward (full := TauCeti.RealHyperbolic.boost_neg)}`boost_neg`: the one-parameter subgroup.
+* {forward}`TauCeti.RealHyperbolic.orbitMap_boost`:
+  $`a_t(o) = (\operatorname{cosh}(t), \operatorname{sinh}(t), 0, \ldots, 0)`.
+* {forward}`TauCeti.RealHyperbolic.hyperbolicDist_basePoint_orbitMap_boost`: $`d(o, a_t o) = |t|`.
 
 ## Implementation notes
 
 The determinant is computed by clearing the entry below the diagonal in the first column with a
 transvection, which leaves an upper triangular matrix with diagonal
-`(cosh t, (cosh t)⁻¹, 1, …, 1)`.
+$`(\operatorname{cosh}(t), \operatorname{cosh}(t)^{-1}, 1, \ldots, 1)`.
 -/
 
 public section
@@ -44,19 +55,19 @@ open Matrix
 
 namespace TauCeti.RealHyperbolic
 
-/-- The matrix of the boost `a_t`: the hyperbolic rotation by `t` of the `(x₀, x₁)`-plane,
-extended by the identity on the coordinates `x₂, …, x_{n+1}`. -/
+/-- The matrix of the boost $`a_t`: the hyperbolic rotation by {lean}`t` of the $`(x_0, x_1)`-plane,
+extended by the identity on the coordinates $`x_2, \ldots, x_{n+1}`. -/
 noncomputable def boostMatrix (n : ℕ) (t : ℝ) : Matrix (Fin (n + 1 + 1)) (Fin (n + 1 + 1)) ℝ :=
   1 + (Real.cosh t - 1) • (single 0 0 1 + single 1 1 1) +
     Real.sinh t • (single 0 1 1 + single 1 0 1)
 
-/-- The defining formula of `boostMatrix`. -/
+/-- The defining formula of {name}`boostMatrix`. -/
 theorem boostMatrix_def (n : ℕ) (t : ℝ) :
     boostMatrix n t = 1 + (Real.cosh t - 1) • (single 0 0 1 + single 1 1 1) +
       Real.sinh t • (single 0 1 1 + single 1 0 1) := by
   rw [boostMatrix]
 
-/-- The action of the boost `a_t` on a vector: a hyperbolic rotation of the first two
+/-- The action of the boost $`a_t` on a vector: a hyperbolic rotation of the first two
 coordinates, the identity on the others. -/
 theorem boostMatrix_mulVec (n : ℕ) (t : ℝ) (x : Fin (n + 1 + 1) → ℝ) :
     boostMatrix n t *ᵥ x = Fin.cons (Real.cosh t * x 0 + Real.sinh t * x 1)
@@ -75,31 +86,31 @@ theorem boostMatrix_mulVec (n : ℕ) (t : ℝ) (x : Fin (n + 1 + 1) → ℝ) :
       simp [boostMatrix_def, add_mulVec, single_mulVec_eq,
         Fin.succ_succ_ne_one]
 
-/-- The `(0, 0)` entry of `boostMatrix n t` is `cosh t`. -/
+/-- The $`(0, 0)` entry of {lean}`boostMatrix n t` is $`\operatorname{cosh}(t)`. -/
 @[simp]
 theorem boostMatrix_apply_zero_zero (n : ℕ) (t : ℝ) :
     boostMatrix n t 0 0 = Real.cosh t := by
   simp [boostMatrix_def]
 
-/-- The `(1, 1)` entry of `boostMatrix n t` is `cosh t`. -/
+/-- The $`(1, 1)` entry of {lean}`boostMatrix n t` is $`\operatorname{cosh}(t)`. -/
 @[simp]
 theorem boostMatrix_apply_one_one (n : ℕ) (t : ℝ) :
     boostMatrix n t 1 1 = Real.cosh t := by
   simp [boostMatrix_def]
 
-/-- The `(0, 1)` entry of `boostMatrix n t` is `sinh t`. -/
+/-- The $`(0, 1)` entry of {lean}`boostMatrix n t` is $`\operatorname{sinh}(t)`. -/
 @[simp]
 theorem boostMatrix_apply_zero_one (n : ℕ) (t : ℝ) :
     boostMatrix n t 0 1 = Real.sinh t := by
   simp [boostMatrix_def]
 
-/-- The `(1, 0)` entry of `boostMatrix n t` is `sinh t`. -/
+/-- The $`(1, 0)` entry of {lean}`boostMatrix n t` is $`\operatorname{sinh}(t)`. -/
 @[simp]
 theorem boostMatrix_apply_one_zero (n : ℕ) (t : ℝ) :
     boostMatrix n t 1 0 = Real.sinh t := by
   simp [boostMatrix_def]
 
-/-- The rows of `boostMatrix` past the first two are those of the identity matrix. -/
+/-- The rows of {name}`boostMatrix` past the first two are those of the identity matrix. -/
 @[simp]
 theorem boostMatrix_apply_succ_succ (n : ℕ) (t : ℝ) (i : Fin n) (j : Fin (n + 1 + 1)) :
     boostMatrix n t i.succ.succ j = (1 : Matrix (Fin (n + 1 + 1)) (Fin (n + 1 + 1)) ℝ)
@@ -155,36 +166,36 @@ theorem lorentz_boostMatrix_mulVec (n : ℕ) (t : ℝ) (x y : Fin (n + 1 + 1) �
     Fin.cons_succ, Fin.succ_zero_eq_one]
   linear_combination (x 0 * y 0 - x 1 * y 1) * Real.cosh_sq_sub_sinh_sq t
 
-/-- The boost `a_t`, as an element of `SO₀(n + 1, 1)`. -/
+/-- The boost $`a_t`, as an element of $`\operatorname{SO}_0(n + 1, 1)`. -/
 noncomputable def boost (n : ℕ) (t : ℝ) : lorentzGroup (n + 1) :=
   ⟨⟨boostMatrix n t, det_boostMatrix n t⟩,
     mem_lorentzGroup_of_lorentz_mulVec (lorentz_boostMatrix_mulVec n t) (by
       simpa [boostMatrix_mulVec] using Real.cosh_pos t)⟩
 
-/-- The matrix of `boost n t` is `boostMatrix n t`. -/
+/-- The matrix of {lean}`boost n t` is {lean}`boostMatrix n t`. -/
 @[simp]
 theorem coe_boost (n : ℕ) (t : ℝ) :
     ((boost n t : Matrix.SpecialLinearGroup (Fin (n + 1 + 1)) ℝ) :
       Matrix (Fin (n + 1 + 1)) (Fin (n + 1 + 1)) ℝ) = boostMatrix n t :=
   (rfl)
 
-/-- The action of the boost `a_t` on a vector. -/
+/-- The action of the boost $`a_t` on a vector. -/
 theorem boost_smul (n : ℕ) (t : ℝ) (x : Fin (n + 1 + 1) → ℝ) :
     boost n t • x = Fin.cons (Real.cosh t * x 0 + Real.sinh t * x 1)
       (Fin.cons (Real.sinh t * x 0 + Real.cosh t * x 1) fun i ↦ x i.succ.succ) := by
   rw [lorentzGroup_smul_eq_mulVec, coe_boost, boostMatrix_mulVec]
 
-/-- The boost matrix by `0` is the identity matrix. -/
+/-- The boost matrix by $`0` is the identity matrix. -/
 @[simp]
 theorem boostMatrix_zero (n : ℕ) : boostMatrix n 0 = 1 := by
   simp [boostMatrix_def]
 
-/-- The boost by `0` is the identity. -/
+/-- The boost by $`0` is the identity. -/
 @[simp]
 theorem boost_zero (n : ℕ) : boost n 0 = 1 :=
   Subtype.ext (Subtype.ext (by simp))
 
-/-- The boost matrices form a one-parameter group: `a_{s + t} = a_s a_t`. -/
+/-- The boost matrices form a one-parameter group: $`a_{s + t} = a_s a_t`. -/
 theorem boostMatrix_add (n : ℕ) (s t : ℝ) :
     boostMatrix n (s + t) = boostMatrix n s * boostMatrix n t := by
   refine ext_iff_mulVec.mpr fun x ↦ ?_
@@ -201,15 +212,16 @@ theorem boostMatrix_add (n : ℕ) (s t : ℝ) :
       ring
     | succ i => simp
 
-/-- The boosts form a one-parameter subgroup: `a_{s + t} = a_s a_t`. -/
+/-- The boosts form a one-parameter subgroup: $`a_{s + t} = a_s a_t`. -/
 theorem boost_add (n : ℕ) (s t : ℝ) : boost n (s + t) = boost n s * boost n t :=
   Subtype.ext (Subtype.ext (by simp [boostMatrix_add]))
 
-/-- The boost by `-t` is the inverse of the boost by `t`. -/
+/-- The boost by $`-t` is the inverse of the boost by {lean}`t`. -/
 theorem boost_neg (n : ℕ) (t : ℝ) : boost n (-t) = (boost n t)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← boost_add, neg_add_cancel, boost_zero])
 
-/-- The boost moves the base point along a geodesic: `a_t o = (cosh t, sinh t, 0, …, 0)`. -/
+/-- The boost moves the base point along a geodesic:
+$`a_t(o) = (\operatorname{cosh}(t), \operatorname{sinh}(t), 0, \ldots, 0)`. -/
 theorem orbitMap_boost (n : ℕ) (t : ℝ) :
     orbitMap (n + 1) (boost n t) = Fin.cons (Real.cosh t) (Fin.cons (Real.sinh t) 0) := by
   rw [orbitMap_eq_smul, boost_smul]
@@ -218,7 +230,7 @@ theorem orbitMap_boost (n : ℕ) (t : ℝ) :
   | zero => simp
   | succ i => induction i using Fin.cases <;> simp
 
-/-- The boost `a_t` moves the base point by the hyperbolic distance `|t|`. -/
+/-- The boost $`a_t` moves the base point by the hyperbolic distance $`|t|`. -/
 theorem hyperbolicDist_basePoint_orbitMap_boost (n : ℕ) (t : ℝ) :
     hyperbolicDist (basePoint (n + 1)) (orbitMap (n + 1) (boost n t)) = |t| := by
   rw [hyperbolicDist_basePoint_left, orbitMap_boost, Fin.cons_zero, ← Real.cosh_abs,

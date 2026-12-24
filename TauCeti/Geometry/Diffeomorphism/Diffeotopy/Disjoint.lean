@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Combining diffeotopies with disjoint supports
 
-Finitely many diffeotopies of `M`, each fixing every point outside a compact subset of its own
-set `W i`, with the sets `W i` pairwise disjoint, combine into one diffeotopy which acts as each
-of them on its own set. If the `i`-th motion carries `a i` to `b i` on `A`, and `a i` maps `A` into
-`W i`, then the combined motion carries every `a i` to `b i` on `A`, and fixes
-every point outside a compact subset of the union of the `W i`
-(`TauCeti.exists_diffeotopy_final_comp_eqOn_of_pairwise_disjoint`). The combined motion is the
-composite of the given ones.
+Finitely many diffeotopies of $`M`, each fixing every point outside a compact subset of its own set
+$`W(i)`, with the sets $`W(i)` pairwise disjoint, combine into one diffeotopy which acts as each of
+them on its own set. If the $`i`-th motion carries $`a(i)` to $`b(i)` on $`A`, and $`a(i)` maps $`A`
+into $`W(i)`, then the combined motion carries every $`a(i)` to $`b(i)` on $`A`, and fixes every
+point outside a compact subset of the union of the $`W(i)`
+({forward}`TauCeti.exists_diffeotopy_final_comp_eqOn_of_pairwise_disjoint`). The combined motion is
+the composite of the given ones.
 
 This lets independent local motions, for instance of the labels of a configuration, be performed
 simultaneously.
@@ -36,11 +39,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
   {ι X : Type*}
 
-/-- Motions of the labels in a finite set `s`, with supports in pairwise disjoint sets `W i`, each
-matching `a i` with `b i` on `A`, combine into one motion matching every label in `s`, provided
-`a i` maps `A` into `W i` (then so does `b i`, which a motion supported in `W i` cannot move out of
-`W i`). The combined motion fixes every point outside a compact subset
-of the union of the `W i` over `s`. -/
+/-- Motions of the labels in a finite set {lean}`s`, with supports in pairwise disjoint sets
+$`W(i)`, each matching $`a(i)` with $`b(i)` on {lean}`A`, combine into one motion matching every
+label in {lean}`s`, provided $`a(i)` maps {lean}`A` into $`W(i)` (then so does $`b(i)`, which a
+motion supported in $`W(i)` cannot move out of $`W(i)`). The combined motion fixes every point
+outside a compact subset of the union of the $`W(i)` over {lean}`s`. -/
 theorem exists_diffeotopy_final_comp_eqOn_of_pairwise_disjoint (s : Finset ι) {W : ι → Set M}
     (hW : (s : Set ι).PairwiseDisjoint W) {a b : ι → X → M} {A : Set X}
     (ha : ∀ i ∈ s, MapsTo (a i) A (W i))

@@ -10,72 +10,79 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact structures: neighbourhood germs with prescribed first-order data
 
-Let `ξ` and `ξ'` be smooth hyperplane fields on manifolds `M` and `N`, given by their hyperplanes
-alone. This file shows that a partial diffeomorphism between neighbourhoods of two submanifolds
-whose differential carries `ξ` onto `ξ'` can be built from its first-order data along them. No
-contact form, coorientation, isotropy or compactness is assumed: the contact lines `TM ⧸ ξ` and
-`TN ⧸ ξ'` may be nontrivial line bundles. This is the version for contact structures of the
-construction for contact forms in `TauCeti.Geometry.Contact.PrescribedDerivative`, which needs
-global defining forms and yields a positive conformal factor.
+Let $`\xi` and $`\xi'` be smooth hyperplane fields on manifolds $`M` and $`N`, given by their
+hyperplanes alone. This file shows that a partial diffeomorphism between neighbourhoods of two
+submanifolds whose differential carries $`\xi` onto $`\xi'` can be built from its first-order data
+along them. No contact form, coorientation, isotropy or compactness is assumed: the contact lines
+$`TM / \xi` and $`TN / \xi'` may be nontrivial line bundles. This is the version for contact
+structures of the construction for contact forms in
+{module -checked}`TauCeti.Geometry.Contact.PrescribedDerivative`, which needs global defining forms
+and yields a positive conformal factor.
 
-**Correcting a partial diffeomorphism.** Let `Ψ` be a partial diffeomorphism from `M` to `N`, and
-let `S` be a set of points of its source at which the Levi form of `ξ` is nondegenerate. Suppose
-that at every `x ∈ S` the differential of `Ψ` carries the first-order data of `ξ` to those of
-`ξ'`: `ξ x = (dΨ_x)⁻¹ (ξ' (Ψ x))`, and
+*Correcting a partial diffeomorphism.* Let $`\Psi` be a partial diffeomorphism from $`M` to $`N`,
+and let $`S` be a set of points of its source at which the Levi form of $`\xi` is nondegenerate.
+Suppose that at every $`x \in S` the differential of $`\Psi` carries the first-order data of $`\xi`
+to those of $`\xi'`: $`\xi(x) = (d\Psi_x)^{-1}(\xi'(\Psi(x)))`, and
 
-`L_ξ' (dΨ u, dΨ v) = dΨ (L_ξ (u, v)) mod ξ' (Ψ x)` for `u, v ∈ ξ x`,
+$`L_{\xi'}(d\Psi(u), d\Psi(v)) = d\Psi(L_{\xi}(u, v)) \bmod \xi'(\Psi(x))` for $`u, v \in \xi x`,
 
-where `L` is the Levi form (`TauCeti.distributionLeviForm`), with values in the contact line. Then
-`Ψ` can be corrected to a partial diffeomorphism `φ` which agrees with `Ψ` on `S` and whose
-differential carries `ξ` onto `ξ'` at every point of its source
-(`PartialDiffeomorph.exists_eqOn_map_mfderiv_eq`). On the source of `Ψ`, the restriction of `ξ`
-and the pullback of `ξ'` along `Ψ` agree to first order along `S`, so relative Gray stability for
-hyperplane fields agreeing to first order
-(`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`, in
-the namespace `TauCeti`) gives a partial diffeomorphism `Θ` of that source fixing `S` and carrying
-the first onto the second, and `φ = Ψ ∘ Θ`. The Levi forms are compared through their naturality
-under local diffeomorphisms (`TauCeti.distributionLeviForm_mfderivRestrictEquiv`). Along `S` the
-differential of `Θ` induces the identity on the contact lines, so `φ` induces the same map of
-contact lines as `Ψ` there.
+where $`L` is the Levi form ({name}`TauCeti.distributionLeviForm`), with values in the contact line.
+Then $`\Psi` can be corrected to a partial diffeomorphism $`\varphi` which agrees with $`\Psi` on
+$`S` and whose differential carries $`\xi` onto $`\xi'` at every point of its source
+({forward}`PartialDiffeomorph.exists_eqOn_map_mfderiv_eq`). On the source of $`\Psi`, the
+restriction of $`\xi` and the pullback of $`\xi'` along $`\Psi` agree to first order along $`S`, so
+relative Gray stability for hyperplane fields agreeing to first order
+({name (full := TauCeti.IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq)}`IsContMDiffDistribution.exists_partialDiffeomorph_map_mfderiv_eq_of_distributionLeviForm_eq`,
+in the namespace TauCeti) gives a partial diffeomorphism $`\Theta` of that source fixing $`S` and
+carrying the first onto the second, and $`\varphi = \Psi \circ \Theta`. The Levi forms are compared
+through their naturality under local diffeomorphisms
+({name}`TauCeti.distributionLeviForm_mfderivRestrictEquiv`). Along $`S` the differential of
+$`\Theta` induces the identity on the contact lines, so $`\varphi` induces the same map of contact
+lines as $`\Psi` there.
 
-**Prescribed first-order data along an embedding.** Let `i : Q → M` be a smooth embedding and
-`g : Q → N` a smooth map inducing the topology of `Q`, and let `A q : T_{i q} M → T_{g q} N` be
-linear isomorphisms, smooth in tangent coordinates, extending the differential of `g` along `i`,
-`A q ∘ d i_q = d g_q`. If the Levi form of `ξ` is nondegenerate along `i(Q)`,
-`ξ (i q) = (A q)⁻¹ (ξ' (g q))` and `A q` carries the Levi form of `ξ` to that of `ξ'` through the
-map of contact lines it induces, then there is a partial diffeomorphism `φ` from a neighbourhood of
-`i(Q)` with `φ ∘ i = g` whose differential carries `ξ` onto `ξ'` at every point of its source
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`). The data `A` are
-first realized as the differential of a partial diffeomorphism `Ψ` with `Ψ ∘ i = g`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), which is then corrected as above.
-These conditions are also necessary, with `A q = dφ_{i q}`, since the differential of a
-contactomorphism preserves Levi forms (`PartialDiffeomorph.distributionLeviForm_restrict_mfderiv`,
-from the naturality `TauCeti.distributionLeviForm_restrict_mfderiv`); so they
-characterize the maps `g` that extend to such a `φ`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_iff`). The map `φ` is
-not claimed to have differential `A` along `i(Q)`, but it induces the same map of contact lines
-`T_{i q} M ⧸ ξ (i q) → T_{g q} N ⧸ ξ' (g q)` as `A q`.
+*Prescribed first-order data along an embedding.* Let $`i : Q \to M` be a smooth embedding and
+$`g : Q \to N` a smooth map inducing the topology of $`Q`, and let $`A q : T_{i q} M \to T_{g q} N`
+be linear isomorphisms, smooth in tangent coordinates, extending the differential of $`g` along
+$`i`, $`A q \circ d i_q = d g_q`. If the Levi form of $`\xi` is nondegenerate along $`i(Q)`,
+$`\xi (i q) = (A q)^{-1} (\xi' (g q))` and $`A q` carries the Levi form of $`\xi` to that of $`\xi'`
+through the map of contact lines it induces, then there is a partial diffeomorphism $`\varphi` from
+a neighbourhood of $`i(Q)` with $`\varphi \circ i = g` whose differential carries $`\xi` onto
+$`\xi'` at every point of its source
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`). The data $`A`
+are first realized as the differential of a partial diffeomorphism $`\Psi` with $`\Psi \circ i = g`
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), which is then corrected as
+above. These conditions are also necessary, with $`A q = d\varphi_{i q}`, since the differential of
+a contactomorphism preserves Levi forms
+({name}`PartialDiffeomorph.distributionLeviForm_restrict_mfderiv`, from the naturality
+{name}`TauCeti.distributionLeviForm_restrict_mfderiv`); so they characterize the maps $`g` that
+extend to such a $`\varphi`
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_iff`). The map
+$`\varphi` is not claimed to have differential $`A` along $`i(Q)`, but it induces the same map of
+contact lines $`T_{i q} M / \xi(i q) \to T_{g q} N / \xi'(g q)` as $`A q`.
 
 ## Main results
 
-* `PartialDiffeomorph.exists_eqOn_map_mfderiv_eq`: a partial diffeomorphism whose differential
-  carries the first-order data of `ξ` to those of `ξ'` along `S` agrees on `S` with a partial
-  diffeomorphism from a neighbourhood of `S` carrying `ξ` onto `ξ'` and inducing the same map of
-  contact lines along `S`.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`: an identification of
-  the first-order data of two hyperplane fields along an embedded submanifold, over a map `g`,
-  extends `g` to a partial diffeomorphism from a neighbourhood of the submanifold carrying one onto
-  the other and inducing the prescribed map of contact lines.
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_iff`: the maps `g`
-  admitting such an extension are characterized by these first-order data.
+* {forward}`PartialDiffeomorph.exists_eqOn_map_mfderiv_eq`: a partial diffeomorphism whose
+  differential carries the first-order data of $`\xi` to those of $`\xi'` along $`S` agrees on $`S`
+  with a partial diffeomorphism from a neighbourhood of $`S` carrying $`\xi` onto $`\xi'` and
+  inducing the same map of contact lines along $`S`.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq`: an
+  identification of the first-order data of two hyperplane fields along an embedded submanifold,
+  over a map $`g`, extends $`g` to a partial diffeomorphism from a neighbourhood of the submanifold
+  carrying one onto the other and inducing the prescribed map of contact lines.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_iff`: the maps
+  $`g` admitting such an extension are characterized by these first-order data.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Theorem 2.2.2 (Gray stability) and Section 2.5 (neighbourhood theorems, which compare two
   contact structures after identifying their first-order data along the submanifold).
 -/
@@ -103,10 +110,11 @@ open TauCeti
 variable [CompleteSpace F]
 
 omit [I.Boundaryless] [T2Space M] [SecondCountableTopology M] in
-/-- **First-order agreement on the source of `Ψ`.** Let `U` be the source of `Ψ`, with inclusion
-`ι`, and let `z ∈ U` be a point at which `dΨ` carries the first-order data of `ξ` to those of `ξ'`.
-Then the Levi forms of the restriction `ξ|_U` and of the pullback of `ξ'` along `Ψ ∘ ι`, which agree
-at `z`, agree there too, read in the common contact line. -/
+/-- *First-order agreement on the source of {lean}`Ψ`.* Let $`U` be the source of {lean}`Ψ`, with
+inclusion $`\iota`, and let $`z \in U` be a point at which $`d\Psi` carries the first-order data of
+{lean}`ξ` to those of {lean}`ξ'`. Then the Levi forms of the restriction $`\xi|_U` and of the
+pullback of {lean}`ξ'` along $`\Psi \circ \iota`, which agree at {lean}`z`, agree there too, read in
+the common contact line. -/
 private theorem distributionLeviForm_comap_mfderiv_comp_subtypeVal
     (Ψ : PartialDiffeomorph I K M N ∞) (hξ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ)
     (hξ' : IsContMDiffDistribution K ∞ (finrank ℝ F - 1) ξ')
@@ -169,13 +177,14 @@ private theorem distributionLeviForm_comap_mfderiv_comp_subtypeVal
 
 omit [FiniteDimensional ℝ E] [CompleteSpace F] [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space M] [SecondCountableTopology M] [IsManifold K ∞ N] in
-/-- **Correcting `Ψ` by a partial diffeomorphism of its source.** Let `Θ` be a partial
-diffeomorphism of the source `U` of `Ψ`, whose source contains the points of `S` and which fixes
-them, and whose differential carries `ξ` onto the pullback of `ξ'` along `Ψ`. Then `Θ`, read in
-`M` and followed by `Ψ`, agrees with `Ψ` on `S` and its differential carries `ξ` onto `ξ'`. If
-moreover the differential of `Θ` induces the identity on the contact lines along `S`, and that of
-`Ψ` carries `ξ` into `ξ'` there, then the corrected map induces the same map of contact lines as
-`Ψ` along `S`. -/
+/-- *Correcting {lean}`Ψ` by a partial diffeomorphism of its source.* Let {lean}`Θ` be a partial
+diffeomorphism of the source $`U` of {lean}`Ψ`, whose source contains the points of {lean}`S` and
+which fixes them, and whose differential carries {lean}`ξ` onto the pullback of {lean}`ξ'` along
+{lean}`Ψ`. Then {lean}`Θ`, read in {lean}`M` and followed by {lean}`Ψ`, agrees with {lean}`Ψ` on
+{lean}`S` and its differential carries {lean}`ξ` onto {lean}`ξ'`. If moreover the differential of
+{lean}`Θ` induces the identity on the contact lines along {lean}`S`, and that of {lean}`Ψ` carries
+{lean}`ξ` into {lean}`ξ'` there, then the corrected map induces the same map of contact lines as
+{lean}`Ψ` along {lean}`S`. -/
 private theorem exists_eqOn_map_mfderiv_eq_of_opens (Ψ : PartialDiffeomorph I K M N ∞) {S : Set M}
     (hS : S ⊆ Ψ.source) (hΨξ : ∀ x ∈ S, ξ x ≤ (ξ' (Ψ x)).comap (mfderiv I K Ψ x).toLinearMap)
     (Θ : PartialDiffeomorph I I (⟨Ψ.source, Ψ.open_source⟩ : Opens M)
@@ -233,18 +242,20 @@ private theorem exists_eqOn_map_mfderiv_eq_of_opens (Ψ : PartialDiffeomorph I K
   exact Submodule.map_comap_eq_of_surjective
     (Ψ.isInvertible_mfderiv hn (Θ y).property).surjective _
 
-/-- **Correcting a partial diffeomorphism to a contactomorphism of hyperplane fields.** Let `Ψ` be
-a partial diffeomorphism from `M` to `N`, with `M` finite-dimensional, boundaryless, Hausdorff and
-second countable, let `ξ` and `ξ'` be smooth hyperplane fields on `M` and `N`, and let `S` be a set
-of points of the source of `Ψ` at which the Levi form of `ξ` is nondegenerate. Suppose that at
-every `x ∈ S` the differential of `Ψ` carries the first-order data of `ξ` to those of `ξ'`:
-`ξ x` is the preimage of `ξ' (Ψ x)` under `dΨ_x`, and `L_ξ' (dΨ u, dΨ v)` is the image of
-`L_ξ (u, v)` under the map of contact lines `T_x M ⧸ ξ x → T_(Ψ x) N ⧸ ξ' (Ψ x)` induced by
-`dΨ_x`, for `u` and `v` in `ξ x`. Then there is a partial diffeomorphism `φ` from `M` to `N` whose
-source contains `S`, which agrees with `Ψ` on `S` and whose differential carries `ξ` onto `ξ'` at
-every point of its source. Along `S` it induces the same map of contact lines as `Ψ`:
-`dφ_x v = dΨ_x v` modulo `ξ' (Ψ x)` for every `x ∈ S`. No contact form, coorientation or
-compactness is assumed. -/
+/-- *Correcting a partial diffeomorphism to a contactomorphism of hyperplane fields.* Let {lean}`Ψ`
+be a partial diffeomorphism from {lean}`M` to {lean}`N`, with {lean}`M` finite-dimensional,
+boundaryless, Hausdorff and second countable, let {lean}`ξ` and {lean}`ξ'` be smooth hyperplane
+fields on {lean}`M` and {lean}`N`, and let {lean}`S` be a set of points of the source of {lean}`Ψ`
+at which the Levi form of {lean}`ξ` is nondegenerate. Suppose that at every $`x \in S` the
+differential of {lean}`Ψ` carries the first-order data of {lean}`ξ` to those of {lean}`ξ'`: $`\xi x`
+is the preimage of $`\xi'(\Psi(x))` under $`d\Psi_x`, and $`L_{\xi'}(d\Psi(u), d\Psi(v))` is the
+image of $`L_{\xi} (u, v)` under the map of contact lines
+$`T_x M / \xi(x) \to T_{\Psi(x)} N / \xi'(\Psi(x))` induced by $`d\Psi_x`, for $`u` and $`v` in
+$`\xi x`. Then there is a partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source
+contains {lean}`S`, which agrees with {lean}`Ψ` on {lean}`S` and whose differential carries
+{lean}`ξ` onto {lean}`ξ'` at every point of its source. Along {lean}`S` it induces the same map of
+contact lines as {lean}`Ψ`: $`d\varphi_x(v) = d\Psi_x(v)` modulo $`\xi'(\Psi(x))` for every
+$`x \in S`. No contact form, coorientation or compactness is assumed. -/
 theorem exists_eqOn_map_mfderiv_eq (Ψ : PartialDiffeomorph I K M N ∞)
     (hξ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ)
     (hξ' : IsContMDiffDistribution K ∞ (finrank ℝ F - 1) ξ') {S : Set M} (hS : S ⊆ Ψ.source)
@@ -315,18 +326,20 @@ variable {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold J ∞ Q] [Nonempty Q]
   [FiniteDimensional ℝ F] [K.Boundaryless] [T2Space N] [SecondCountableTopology N]
 
-/-- **Contact neighbourhood germs of hyperplane fields with prescribed first-order data.** Let
-`i : Q → M` be a smooth embedding of a nonempty manifold and `g : Q → N` a smooth map inducing the
-topology of `Q`, where `Q`, `M` and `N` are finite-dimensional and boundaryless, and `M` and `N`
-are Hausdorff and second countable. Let `ξ` and `ξ'` be smooth hyperplane fields on `M` and `N`,
-with the Levi form of `ξ` nondegenerate along `i(Q)`. Let `A q : T_{i q} M → T_{g q} N` be linear
-isomorphisms, smooth in tangent coordinates, with `A q ∘ d i_q = d g_q`, such that `ξ (i q)` is the
-preimage of `ξ' (g q)` under `A q` and `L_ξ' (A q u, A q v)` is the image of `L_ξ (u, v)` under
-the map of contact lines induced by `A q`, for `u` and `v` in `ξ (i q)`. Then there is a partial
-diffeomorphism `φ` from `M` to `N` whose source contains `i(Q)`, with `φ ∘ i = g`, whose
-differential carries `ξ` onto `ξ'` at every point of its source, and which induces the map of
-contact lines given by `A` along `i(Q)`: `dφ_(i q) v = A q v` modulo `ξ' (g q)`. No contact form,
-coorientation or compactness is needed. -/
+/-- *Contact neighbourhood germs of hyperplane fields with prescribed first-order data.* Let
+$`i : Q \to M` be a smooth embedding of a nonempty manifold and $`g : Q \to N` a smooth map inducing
+the topology of {lean}`Q`, where {lean}`Q`, {lean}`M` and {lean}`N` are finite-dimensional and
+boundaryless, and {lean}`M` and {lean}`N` are Hausdorff and second countable. Let {lean}`ξ` and
+{lean}`ξ'` be smooth hyperplane fields on {lean}`M` and {lean}`N`, with the Levi form of {lean}`ξ`
+nondegenerate along $`i(Q)`. Let $`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms, smooth in
+tangent coordinates, with $`A q \circ d i_q = d g_q`, such that $`\xi(i(q))` is the preimage of
+$`\xi'(g(q))` under $`A q` and $`L_{\xi'}(A q (u), A q (v))` is the image of $`L_{\xi} (u, v)` under
+the map of contact lines induced by $`A q`, for $`u` and $`v` in $`\xi(i(q))`. Then there is a
+partial diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains $`i(Q)`, with
+$`\varphi \circ i = g`, whose differential carries {lean}`ξ` onto {lean}`ξ'` at every point of its
+source, and which induces the map of contact lines given by {lean}`A` along $`i(Q)`:
+$`d\varphi_{i q}(v) = A q (v)` modulo $`\xi'(g(q))`. No contact form, coorientation or compactness
+is needed. -/
 theorem exists_partialDiffeomorph_comp_eq_map_mfderiv_eq (i : SmoothEmbedding J I ∞ Q M)
     (hξ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ)
     (hξ' : IsContMDiffDistribution K ∞ (finrank ℝ F - 1) ξ')
@@ -356,15 +369,16 @@ theorem exists_partialDiffeomorph_comp_eq_map_mfderiv_eq (i : SmoothEmbedding J 
   exact ⟨φ, hφS, funext fun q ↦ hφΨ (mem_range_self q), hφ,
     fun q v ↦ hφL (i q) (mem_range_self q) v⟩
 
-/-- **Contact neighbourhood germs of hyperplane fields extending a map, characterized.** Along a
-smooth embedding `i : Q → M` of a nonempty manifold, where the Levi form of the smooth hyperplane
-field `ξ` is nondegenerate along `i(Q)`, a map `g : Q → N` extends to a partial diffeomorphism `φ`
-from a neighbourhood of `i(Q)`, `φ ∘ i = g`, whose differential carries `ξ` onto the smooth
-hyperplane field `ξ'` at every point of its source, exactly when `g` is smooth and induces the
-topology of `Q`, and the differential of `g` extends along `i` to linear isomorphisms
-`A q : T_{i q} M → T_{g q} N`, smooth in tangent coordinates, such that `ξ (i q)` is the preimage
-of `ξ' (g q)` under `A q` and `A q` carries the Levi form of `ξ` to that of `ξ'` through the map of
-contact lines it induces. For such a `φ`, one may take `A q = d φ_{i q}`. -/
+/-- *Contact neighbourhood germs of hyperplane fields extending a map, characterized.* Along a
+smooth embedding $`i : Q \to M` of a nonempty manifold, where the Levi form of the smooth hyperplane
+field {lean}`ξ` is nondegenerate along $`i(Q)`, a map $`g : Q \to N` extends to a partial
+diffeomorphism $`\varphi` from a neighbourhood of $`i(Q)`, $`\varphi \circ i = g`, whose
+differential carries {lean}`ξ` onto the smooth hyperplane field {lean}`ξ'` at every point of its
+source, exactly when {lean}`g` is smooth and induces the topology of {lean}`Q`, and the differential
+of {lean}`g` extends along {lean}`i` to linear isomorphisms $`A q : T_{i q} M \to T_{g q} N`, smooth
+in tangent coordinates, such that $`\xi(i(q))` is the preimage of $`\xi'(g(q))` under $`A q` and
+$`A q` carries the Levi form of {lean}`ξ` to that of {lean}`ξ'` through the map of contact lines it
+induces. For such a $`\varphi`, one may take $`A q = d \varphi_{i q}`. -/
 theorem exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_iff (i : SmoothEmbedding J I ∞ Q M)
     (hξ : IsContMDiffDistribution I ∞ (finrank ℝ E - 1) ξ)
     (hξ' : IsContMDiffDistribution K ∞ (finrank ℝ F - 1) ξ')

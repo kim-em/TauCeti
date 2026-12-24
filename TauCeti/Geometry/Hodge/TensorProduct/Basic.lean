@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.Geometry.Hodge.WeilOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of pure Hodge structures
@@ -18,23 +21,23 @@ Hodge decompositions to package the total grading as a pure Hodge structure.
 For integral pure Hodge structures, the tensor product is carried by the tensor product of the two
 lattices: the tensor product of the two complexifications is a complexification of it, whose
 lattice conjugation is the tensor product of the two lattice conjugations
-(`TauCeti.Hodge.latticeConjugation_tensorProduct`).
+({name}`TauCeti.Hodge.latticeConjugation_tensorProduct`).
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.tensorProduct`: the tensor product pure Hodge structure.
-* `TauCeti.Hodge.HodgeStructureOn.tensorProduct_piece_eq_iSup`: the tensor-product Hodge piece as
-  the supremum of products of Hodge pieces of complementary total degree.
-* `TauCeti.Hodge.HodgeStructureOn.tensorProduct_F_eq_iSup_piece`: the tensor-product filtration
-  as the supremum of products of Hodge pieces.
-* `TauCeti.Hodge.HodgeStructureOn.tmul_mem_tensorProduct`: pure tensors have the expected total
-  Hodge degree.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_tensorProduct`: the Weil operator of the tensor
-  product is the tensor product of the Weil operators.
-* `TauCeti.Hodge.HodgeStructure.tensorProduct`: the tensor product of two integral pure Hodge
-  structures, on the tensor product of their lattices.
-* `TauCeti.Hodge.HodgeStructure.tensorProduct_weilOperator`: the Weil operator of the integral
-  tensor product is the tensor product of the two Weil operators.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tensorProduct`: the tensor product pure Hodge structure.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tensorProduct_piece_eq_iSup`: the tensor-product Hodge
+  piece as the supremum of products of Hodge pieces of complementary total degree.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tensorProduct_F_eq_iSup_piece`: the tensor-product
+  filtration as the supremum of products of Hodge pieces.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.tmul_mem_tensorProduct`: pure tensors have the expected
+  total Hodge degree.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_tensorProduct`: the Weil operator of the
+  tensor product is the tensor product of the Weil operators.
+* {forward}`TauCeti.Hodge.HodgeStructure.tensorProduct`: the tensor product of two integral pure
+  Hodge structures, on the tensor product of their lattices.
+* {forward}`TauCeti.Hodge.HodgeStructure.tensorProduct_weilOperator`: the Weil operator of the
+  integral tensor product is the tensor product of the two Weil operators.
 -/
 
 public section
@@ -140,7 +143,7 @@ noncomputable def tensorProduct (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
         simp }
 
 /-- The tensor-product filtration is the supremum of products of Hodge pieces of total degree at
-least `p`. -/
+least {lean}`p`. -/
 theorem tensorProduct_F_eq_iSup_piece (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) (p : ℤ) :
     (hs₁.tensorProduct hs₂).F p =
@@ -161,7 +164,7 @@ theorem tensorProduct_piece_eq_iSup (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
   rw [tensorProduct, ofDecomposition_piece]
   exact InternalGrading.tensorProduct_piece_eq_iSup (pieceGrading hs₁) (pieceGrading hs₂) p
 
-/-- A pure tensor of vectors in Hodge degrees `p` and `q` has degree `p + q`. -/
+/-- A pure tensor of vectors in Hodge degrees {lean}`p` and {lean}`q` has degree $`p + q`. -/
 theorem tmul_mem_tensorProduct (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) {p q : ℤ} {x : W₁} {y : W₂}
     (hx : x ∈ hs₁.piece p) (hy : y ∈ hs₂.piece q) :
@@ -170,8 +173,8 @@ theorem tmul_mem_tensorProduct (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
   exact InternalGrading.tmul_mem_tensorProduct (pieceGrading hs₁) (pieceGrading hs₂) hx hy
 
 /-- The Weil operator of a tensor product of pure Hodge structures is the tensor product of the
-two Weil operators: on a product of components of degrees `r` and `p - r` both act by
-`i^(2r-n₁) i^(2(p-r)-n₂) = i^(2p-(n₁+n₂))`. -/
+two Weil operators: on a product of components of degrees $`r` and $`p - r` both act by
+$`i^{2r-n_1} i^{2(p-r)-n_2} = i^{2p-(n_1+n_2)}`. -/
 @[simp]
 theorem weilOperator_tensorProduct (hs₁ : HodgeStructureOn W₁ ω₁ n₁)
     (hs₂ : HodgeStructureOn W₂ ω₂ n₂) :
@@ -206,7 +209,7 @@ variable {hℂ : IsBaseChange ℂ ιℂ} {h'ℂ : IsBaseChange ℂ ι'ℂ} {n n'
 
 /-- The tensor product of two integral pure Hodge structures, of weight the sum of the weights. It
 is carried by the tensor product of the lattices, and its Hodge filtration is that of the tensor
-product of the complex Hodge structures (`HodgeStructure.tensorProduct_F`). -/
+product of the complex Hodge structures ({forward}`HodgeStructure.tensorProduct_F`). -/
 noncomputable def tensorProduct (hs : HodgeStructure hℂ n) (hs' : HodgeStructure h'ℂ n') :
     HodgeStructure (isBaseChange_tensorLatticeMap hℂ h'ℂ) (n + n') :=
   (HodgeStructureOn.tensorProduct hs hs').comap (LinearEquiv.refl ℂ _) fun x ↦ by

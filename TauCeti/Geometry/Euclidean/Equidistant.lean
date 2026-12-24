@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Euclidean.Circumcenter
 
+set_option doc.verso true
+
 /-!
 # Equidistant point families
 
@@ -17,7 +19,7 @@ Milman and Neeman.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*,
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_,
   Ann. of Math. (2022), definition of simplicial clusters in §1.
 -/
 

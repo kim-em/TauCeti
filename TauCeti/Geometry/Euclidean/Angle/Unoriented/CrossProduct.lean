@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completing an orthonormal pair by the cross product
 
-The cross product of two orthogonal unit vectors in `ℝ³` completes them to an orthonormal
-basis. The vectors orthogonal to the first vector are therefore exactly the linear
-combinations of the second vector and their cross product. This supplies the normal-plane
-frame used by `TauCeti.exists_isSolidTorusNeighborhood`.
+The cross product of two orthogonal unit vectors in $`\mathbb{R}^3` completes them to an orthonormal
+basis. The vectors orthogonal to the first vector are therefore exactly the linear combinations of
+the second vector and their cross product. This supplies the normal-plane frame used by
+{name (scope := "TauCeti.LowDimTopology.SolidTorusNeighborhood.Basic")}`TauCeti.exists_isSolidTorusNeighborhood`.
 
 ## Main results
 
-* `TauCeti.cross_orthonormal`: the cross product completes an orthonormal pair and gives
+* {forward}`TauCeti.cross_orthonormal`: the cross product completes an orthonormal pair and gives
   coordinates for the plane orthogonal to its first vector.
 -/
 
@@ -30,9 +33,9 @@ namespace TauCeti
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
-/-- Completing an orthonormal pair `u, n` of `ℝ³` by the cross product `u × n` gives an
-orthonormal basis; in particular a vector is orthogonal to `u` exactly when it is a combination
-of `n` and `u × n`, with coefficients its inner products with them. -/
+/-- Completing an orthonormal pair $`u, n` of $`\mathbb{R}^3` by the cross product $`u \times n`
+gives an orthonormal basis; in particular a vector is orthogonal to {lean}`u` exactly when it is a
+combination of {lean}`n` and $`u \times n`, with coefficients its inner products with them. -/
 theorem cross_orthonormal {u n : ℝ³} (hu : ‖u‖ = 1) (hn : ‖n‖ = 1) (hun : ⟪u, n⟫ = 0) :
     ‖toLp 2 (ofLp u ⨯₃ ofLp n)‖ = 1 ∧ ⟪u, toLp 2 (ofLp u ⨯₃ ofLp n)⟫ = 0 ∧
       ⟪n, toLp 2 (ofLp u ⨯₃ ofLp n)⟫ = 0 ∧

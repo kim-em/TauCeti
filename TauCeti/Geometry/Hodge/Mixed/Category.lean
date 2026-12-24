@@ -8,28 +8,32 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Algebra
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import TauCeti.Geometry.Hodge.Mixed.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of mixed Hodge structures
 
 This file bundles mixed Hodge structures whose integral, rational, and complex carriers lie in a
 fixed universe. Morphisms are the rational maps from
-`TauCeti.Hodge.MixedHodgeStructure.Hom`; their complex actions remain derived by base change.
+{name}`TauCeti.Hodge.MixedHodgeStructure.Hom`; their complex actions remain derived by base change.
 
-The resulting category is preadditive and `ℚ`-linear. The rational realization is a faithful
-`ℚ`-linear functor to `ModuleCat ℚ`, while the complex realization is a `ℚ`-linear functor to
-`ModuleCat ℂ`. These structures are the categorical input for packaging strictness as kernels and
-cokernels in the category of mixed Hodge structures.
+The resulting category is preadditive and $`\mathbb{Q}`-linear. The rational realization is a
+faithful $`\mathbb{Q}`-linear functor to {lean}`ModuleCat ℚ`, while the complex realization is a
+$`\mathbb{Q}`-linear functor to {lean}`ModuleCat ℂ`. These structures are the categorical input for
+packaging strictness as kernels and cokernels in the category of mixed Hodge structures.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructureCat`: a bundled mixed Hodge structure.
-* `TauCeti.Hodge.MixedHodgeStructureCat.rational`: the faithful rational realization functor.
-* `TauCeti.Hodge.MixedHodgeStructureCat.complex`: the complex realization functor.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat`: a bundled mixed Hodge structure.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.rational`: the faithful rational realization
+  functor.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.complex`: the complex realization functor.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters--Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters--Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 
 public section
@@ -42,17 +46,19 @@ open scoped ModuleCat.Algebra
 universe u
 
 /-- The category of mixed Hodge structures with integral, rational, and complex carriers in
-`Type u`.
+{lean}`Type u`.
 
 The three carrier types and the two base-change witnesses are bundled so that objects may have
 different underlying integral carriers. A morphism is still a single rational map: the integral
 carrier is the arithmetic source of the base-change models, not an extra component of a morphism.
 
 No finiteness is imposed on the carriers. Deligne's mixed Hodge structures (Théorie de Hodge II,
-2.3.1) have a finitely generated integral carrier, with morphisms defined over `ℤ`, and his rational
-ones (2.3.8) a finite-dimensional rational carrier. This category has objects his have not, and,
-its morphisms being rational maps, more morphisms between integral structures; the abelian
-structure (`TauCeti.Hodge.MixedHodgeStructureCat.abelian`) is that of this larger category. -/
+2.3.1) have a finitely generated integral carrier, with morphisms defined over $`\mathbb{Z}`, and
+his rational ones (2.3.8) a finite-dimensional rational carrier. This category has objects his have
+not, and, its morphisms being rational maps, more morphisms between integral structures; the abelian
+structure
+({name (scope := "TauCeti.Geometry.Hodge.Mixed.Abelian")}`TauCeti.Hodge.MixedHodgeStructureCat.abelian`)
+is that of this larger category. -/
 structure MixedHodgeStructureCat where
   /-- The integral carrier underlying a mixed Hodge structure. -/
   intCarrier : Type u
@@ -87,7 +93,7 @@ attribute [instance] MixedHodgeStructureCat.intAddCommGroup
   MixedHodgeStructureCat.ratAddCommGroup MixedHodgeStructureCat.ratModule
   MixedHodgeStructureCat.complexAddCommGroup MixedHodgeStructureCat.complexModule
 
-/-- Bundle an existing mixed Hodge structure as an object of `MixedHodgeStructureCat`. -/
+/-- Bundle an existing mixed Hodge structure as an object of {name}`MixedHodgeStructureCat`. -/
 abbrev of {Vℤ Vℚ Vℂ : Type u} [AddCommGroup Vℤ] [AddCommGroup Vℚ] [Module ℚ Vℚ]
     [AddCommGroup Vℂ] [Module ℂ Vℂ] {ιℚ : Vℤ →ₗ[ℤ] Vℚ} {ιℂ : Vℤ →ₗ[ℤ] Vℂ}
     (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ)
@@ -225,7 +231,8 @@ noncomputable instance : complex.Additive where
     intro x
     exact MixedHodgeStructure.Hom.add_apply f g x
 
-/-- The complex realization is `ℚ`-linear through the standard inclusion `ℚ → ℂ`. -/
+/-- The complex realization is $`\mathbb{Q}`-linear through the standard inclusion
+$`\mathbb{Q} \to \mathbb{C}`. -/
 noncomputable instance : complex.Linear ℚ where
   map_smul := by
     intro X Y f q

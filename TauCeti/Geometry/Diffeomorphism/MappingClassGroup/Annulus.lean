@@ -10,82 +10,97 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.AddCircle
 public import Mathlib.Topology.Covering.FundamentalGroupCircle
 import TauCeti.Geometry.Diffeomorphism.Evaluation
 import TauCeti.Geometry.Manifold.Diffeomorph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehn twists of the annulus
 
-The closed annulus `A = [0, 1] × ℝ/ℤ` (`TauCeti.Annulus`) is a compact smooth surface whose
-boundary consists of the two circles `{0} × ℝ/ℤ` and `{1} × ℝ/ℤ`. For a smooth function
-`κ : [0, 1] → ℝ` the **twist** `TauCeti.annulusTwist κ` is the diffeomorphism
-`(t, θ) ↦ (t, θ + κ t)`, which rotates the circle at radius `t` by `κ t`. It fixes `∂A` pointwise
-exactly when `κ 0` and `κ 1` are integers. The twist by `t ↦ t` represents the **Dehn twist**
-`TauCeti.annulusDehnTwist` in the mapping class group `Mod(A)` of diffeomorphisms fixing `∂A`,
-up to isotopy relative to `∂A`.
+The closed annulus $`A = [0, 1] \times \mathbb{R}/\mathbb{Z}` ({forward}`TauCeti.Annulus`) is a
+compact smooth surface whose boundary consists of the two circles
+$`\{0\} \times \mathbb{R}/\mathbb{Z}` and $`\{1\} \times \mathbb{R}/\mathbb{Z}`. For a smooth
+function $`\kappa : [0, 1] \to \mathbb{R}` the *twist* {forward_lean}`TauCeti.annulusTwist κ` is the
+diffeomorphism $`(t, \theta) \mapsto (t, \theta + \kappa t)`, which rotates the circle at radius
+$`t` by $`\kappa t`. It fixes $`\partial A` pointwise exactly when $`\kappa 0` and $`\kappa 1` are
+integers. The twist by $`t \mapsto t` represents the *Dehn twist*
+{forward}`TauCeti.annulusDehnTwist` in the mapping class group $`\operatorname{Mod}(A)` of
+diffeomorphisms fixing $`\partial A`, up to isotopy relative to $`\partial A`.
 
-The twist by `κ` is the final map of the diffeotopy `s ↦ (t, θ) ↦ (t, θ + s κ t)`
-(`TauCeti.annulusTwistDiffeotopy`). When `κ` vanishes at both ends, every stage fixes `∂A`, so
-the twist is trivial in `Mod(A)`. Hence the class of a twist with `κ 0 = m` and `κ 1 = n`, for
-integers `m` and `n`, is `T ^ (n - m)` for the Dehn twist `T` (`TauCeti.mk_annulusTwist`): it
-depends only on the number of turns `n - m`, not on the profile `κ`. In particular the twist
-`(t, θ) ↦ (t, θ + φ t)` for any smooth `φ` that is `0` near `0` and `1` near `1`, the profile used
-to transplant the twist into a tube about a circle in a surface, represents `T`.
+The twist by $`\kappa` is the final map of the diffeotopy
+$`s \mapsto (t, \theta) \mapsto (t, \theta + s \kappa t)`
+({forward}`TauCeti.annulusTwistDiffeotopy`). When $`\kappa` vanishes at both ends, every stage fixes
+$`\partial A`, so the twist is trivial in $`\operatorname{Mod}(A)`. Hence the class of a twist with
+$`\kappa 0 = m` and $`\kappa 1 = n`, for integers $`m` and $`n`, is $`T^{n - m}` for the Dehn twist
+$`T` ({forward}`TauCeti.mk_annulusTwist`): it depends only on the number of turns $`n - m`, not on
+the profile $`\kappa`. In particular the twist $`(t, \theta) \mapsto (t, \theta + \varphi t)` for
+any smooth $`\varphi` that is $`0` near $`0` and $`1` near $`1`, the profile used to transplant the
+twist into a tube about a circle in a surface, represents $`T`.
 
-The Dehn twist has infinite order (`TauCeti.zpow_annulusDehnTwist_injective`). The invariant
-detecting this is the **twist number** of a diffeomorphism `f` fixing `∂A`
-(`TauCeti.annulusTwistNumber`). The angular displacement `(t, x) ↦ θ (f (t, [x])) - [x]` is a
-map `[0, 1] × ℝ → ℝ/ℤ` vanishing at `t = 0`, so by the homotopy lifting property of the covering
-`ℝ → ℝ/ℤ` it has a unique continuous lift `ℓ_f : [0, 1] × ℝ → ℝ` vanishing at `t = 0`. At `t = 1`
-the displacement vanishes again, so `ℓ_f (1, ·)` is a constant integer: the number of times the
-image of a radial arc winds around the annulus. Lifts compose,
-`ℓ_{f ∘ g} (t, x) = ℓ_f ((g (t, [x])).1, x + ℓ_g (t, x)) + ℓ_g (t, x)`, so the twist number is a
-homomorphism `Diff(A, ∂A) → ℤ`. It is the winding number of the image of a radial arc, so it is
-invariant under homotopy relative to `∂A`. In particular it is constant along paths in
-`Diff(A, ∂A)`, so it descends to `Mod(A)` (`TauCeti.MappingClassGroup.annulusTwistNumber`), where
-it sends `T` to `1`.
+The Dehn twist has infinite order ({forward}`TauCeti.zpow_annulusDehnTwist_injective`). The
+invariant detecting this is the *twist number* of a diffeomorphism $`f` fixing $`\partial A`
+({forward}`TauCeti.annulusTwistNumber`). The angular displacement
+$`(t, x) \mapsto \theta (f (t, [x])) - [x]` is a map
+$`[0, 1] \times \mathbb{R} \to \mathbb{R}/\mathbb{Z}` vanishing at $`t = 0`, so by the homotopy
+lifting property of the covering $`\mathbb{R} \to \mathbb{R}/\mathbb{Z}` it has a unique continuous
+lift $`\mathcal{l}_f : [0, 1] \times \mathbb{R} \to \mathbb{R}` vanishing at $`t = 0`. At $`t = 1`
+the displacement vanishes again, so $`\mathcal{l}_f (1, \cdot)` is a constant integer: the number of
+times the image of a radial arc winds around the annulus. Lifts compose,
+$`\ell_{f \circ g}(t, x) = \ell_f((g(t, [x]))_1, x + \ell_g(t, x)) + \ell_g(t, x)`, so the twist
+number is a homomorphism $`\operatorname{Diff}(A, \partial A) \to \mathbb{Z}`. It is the winding
+number of the image of a radial arc, so it is invariant under homotopy relative to $`\partial A`. In
+particular it is constant along paths in $`\operatorname{Diff}(A, \partial A)`, so it descends to
+$`\operatorname{Mod}(A)` ({forward}`TauCeti.MappingClassGroup.annulusTwistNumber`), where it sends
+$`T` to $`1`.
 
-No orientation of the annulus is fixed here, and `Mod(A)` does not depend on one. For the
-orientation `dθ ∧ dt` the twist `(t, θ) ↦ (t, θ + t)` is the Dehn twist about the core circle in the
-convention where the twist on a tube oriented by `dθ ∧ dt` is `(θ, t) ↦ (θ + φ t, t)`; for the
-opposite orientation it is the inverse twist. It is the twist map `T (θ, t) = (θ + 2π t, t)` of
-Farb and Margalit, Section 3.1.1, read in the coordinates `(t, θ)`.
+No orientation of the annulus is fixed here, and $`\operatorname{Mod}(A)` does not depend on one.
+For the orientation $`d\theta \wedge dt` the twist $`(t, \theta) \mapsto (t, \theta + t)` is the
+Dehn twist about the core circle in the convention where the twist on a tube oriented by
+$`d\theta \wedge dt` is $`(\theta, t) \mapsto (\theta + \varphi t, t)`; for the opposite orientation
+it is the inverse twist. It is the twist map $`T (\theta, t) = (\theta + 2\pi t, t)` of Farb and
+Margalit, Section 3.1.1, read in the coordinates $`(t, \theta)`.
 
-So the twist is diffeotopic to the identity through diffeomorphisms rotating the boundary
-circles, but it is not isotopic to the identity relative to `∂A`. That `Mod(A)` is infinite cyclic,
-generated by `T`, also needs the converse: a diffeomorphism of twist number zero is isotopic to the
-identity relative to `∂A`. That is not proved here.
+So the twist is diffeotopic to the identity through diffeomorphisms rotating the boundary circles,
+but it is not isotopic to the identity relative to $`\partial A`. That $`\operatorname{Mod}(A)` is
+infinite cyclic, generated by $`T`, also needs the converse: a diffeomorphism of twist number zero
+is isotopic to the identity relative to $`\partial A`. That is not proved here.
 
 ## Main definitions
 
-* `TauCeti.Annulus`: the annulus `[0, 1] × ℝ/ℤ`.
-* `TauCeti.annulusTwist κ`: the twist `(t, θ) ↦ (t, θ + κ t)`.
-* `TauCeti.annulusTwistDiffeotopy κ`: the diffeotopy `s ↦ annulusTwist (s • κ)`.
-* `TauCeti.annulusDehnTwist`: the mapping class of the twist by `t ↦ t`.
-* `TauCeti.annulusTwistNumber`: the twist number `Diff(A, ∂A) →* Multiplicative ℤ`.
-* `TauCeti.MappingClassGroup.annulusTwistNumber`: the twist number on `Mod(A)`.
+* {forward}`TauCeti.Annulus`: the annulus $`[0, 1] \times \mathbb{R}/\mathbb{Z}`.
+* {forward_lean}`TauCeti.annulusTwist κ`: the twist $`(t, \theta) \mapsto (t, \theta + \kappa t)`.
+* {forward_lean}`TauCeti.annulusTwistDiffeotopy κ`: the diffeotopy $`s \mapsto`
+  {forward}`TauCeti.annulusTwist` $`(s \cdot \kappa)`.
+* {forward}`TauCeti.annulusDehnTwist`: the mapping class of the twist by $`t \mapsto t`.
+* {forward}`TauCeti.annulusTwistNumber`: the twist number a monoid homomorphism from
+  $`\operatorname{Diff}(A, \partial A)` to {lean}`Multiplicative ℤ`.
+* {forward}`TauCeti.MappingClassGroup.annulusTwistNumber`: the twist number on
+  $`\operatorname{Mod}(A)`.
 
 ## Main results
 
-* `TauCeti.annulusTwist_mem_fixingSubgroup_iff`: a twist fixes `∂A` exactly when its profile takes
-  integer values at both ends.
-* `TauCeti.mk_annulusTwist`: the class of a twist making `n - m` turns is `T ^ (n - m)`.
-* `TauCeti.toAdd_annulusTwistNumber_eq`: the twist number is `ℓ 1 - ℓ 0` for any continuous lift
-  `ℓ` of the angular coordinate of `f` along a radial arc.
-* `TauCeti.toAdd_annulusTwistNumber_eq_windingNumber`: it is the winding number
-  (`AddCircle.windingNumber`) of the angular coordinate of `f` along a radial arc.
-* `TauCeti.annulusTwistNumber_eq_of_homotopicRel`, `TauCeti.annulusTwistNumber_eq_of_joined`:
-  diffeomorphisms homotopic relative to `∂A`, in particular isotopic relative to `∂A`, have the
-  same twist number.
-* `TauCeti.MappingClassGroup.annulusTwistNumber_annulusDehnTwist`: the Dehn twist has twist
-  number `1`.
-* `TauCeti.zpow_annulusDehnTwist_injective`, `TauCeti.orderOf_annulusDehnTwist`: the Dehn twist
-  has infinite order in `Mod(A)`.
+* {forward}`TauCeti.annulusTwist_mem_fixingSubgroup_iff`: a twist fixes $`\partial A` exactly when
+  its profile takes integer values at both ends.
+* {forward}`TauCeti.mk_annulusTwist`: the class of a twist making $`n - m` turns is $`T^{n - m}`.
+* {forward}`TauCeti.toAdd_annulusTwistNumber_eq`: the twist number is
+  $`\mathcal{l} 1 - \mathcal{l} 0` for any continuous lift $`\mathcal{l}` of the angular coordinate
+  of $`f` along a radial arc.
+* {forward}`TauCeti.toAdd_annulusTwistNumber_eq_windingNumber`: it is the winding number
+  ({name}`AddCircle.windingNumber`) of the angular coordinate of $`f` along a radial arc.
+* {forward}`TauCeti.annulusTwistNumber_eq_of_homotopicRel`,
+  {forward}`TauCeti.annulusTwistNumber_eq_of_joined`: diffeomorphisms homotopic relative to
+  $`\partial A`, in particular isotopic relative to $`\partial A`, have the same twist number.
+* {forward}`TauCeti.MappingClassGroup.annulusTwistNumber_annulusDehnTwist`: the Dehn twist has twist
+  number $`1`.
+* {forward}`TauCeti.zpow_annulusDehnTwist_injective`, {forward}`TauCeti.orderOf_annulusDehnTwist`:
+  the Dehn twist has infinite order in $`\operatorname{Mod}(A)`.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Section 2.2 (Proposition 2.4, the mapping class group of the annulus) and Section 3.1 (Dehn
   twists).
-* A. Hatcher, *Algebraic Topology*, Proposition 1.30 (homotopy lifting) and Proposition 1.34
+* A. Hatcher, _Algebraic Topology_, Proposition 1.30 (homotopy lifting) and Proposition 1.34
   (uniqueness of lifts).
 -/
 
@@ -98,13 +113,14 @@ open scoped Manifold ContDiff TauCeti.DiffeomorphWeakWhitney
 
 namespace TauCeti
 
-/-- The closed **annulus** `[0, 1] × ℝ/ℤ`, a compact smooth surface with boundary modelled on
-`(𝓡∂ 1).prod 𝓘(ℝ)`. Its boundary is the pair of circles `{0} × ℝ/ℤ` and `{1} × ℝ/ℤ`
-(`TauCeti.mem_boundary_annulus_iff`). -/
+/-- The closed *annulus* $`[0, 1] \times \mathbb{R}/\mathbb{Z}`, a compact smooth surface with
+boundary modelled on {lean}`(𝓡∂ 1).prod 𝓘(ℝ)`. Its boundary is the pair of circles
+$`\{0\} \times \mathbb{R}/\mathbb{Z}` and $`\{1\} \times \mathbb{R}/\mathbb{Z}`
+({forward}`TauCeti.mem_boundary_annulus_iff`). -/
 abbrev Annulus : Type := I × AddCircle (1 : ℝ)
 
-/-- A point of the annulus lies on its boundary exactly when its radial coordinate is `0` or
-`1`. -/
+/-- A point of the annulus lies on its boundary exactly when its radial coordinate is $`0` or
+$`1`. -/
 @[simp]
 theorem mem_boundary_annulus_iff {p : Annulus} :
     p ∈ ((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus ↔ p.1 = 0 ∨ p.1 = 1 := by
@@ -116,13 +132,14 @@ theorem mem_boundary_annulus_iff {p : Annulus} :
 
 variable {κ κ' : I → ℝ}
 
-/-- The **twist** of the annulus by a smooth function `κ` on `[0, 1]`: the diffeomorphism
-`(t, θ) ↦ (t, θ + κ t)`, which rotates the circle at radius `t` by `κ t`. -/
+/-- The *twist* of the annulus by a smooth function {lean}`κ` on $`[0, 1]`: the diffeomorphism
+$`(t, \theta) \mapsto (t, \theta + \kappa t)`, which rotates the circle at radius $`t` by
+$`\kappa t`. -/
 def annulusTwist (κ : I → ℝ) (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ) :
     Diff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞ :=
   AddCircle.prodRotation κ hκ
 
-/-- The twist by `κ` rotates the circle at radius `t` by `κ t`. -/
+/-- The twist by {lean}`κ` rotates the circle at radius $`t` by $`\kappa t`. -/
 @[simp]
 theorem annulusTwist_apply (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ) (p : Annulus) :
     annulusTwist κ hκ p = (p.1, p.2 + (κ p.1 : AddCircle (1 : ℝ))) :=
@@ -203,8 +220,9 @@ theorem annulusTwist_mem_fixingSubgroup_iff (hκ : ContMDiff (𝓡∂ 1) 𝓘(�
   rintro ⟨h0, h1⟩ ⟨t, θ⟩ (rfl | rfl)
   exacts [h0, h1]
 
-/-- The **twist diffeotopy** of the annulus: at time `s` the twist by `s • κ`, from the identity to
-the twist by `κ`. Unless `κ` vanishes at both ends it rotates the boundary circles. -/
+/-- The *twist diffeotopy* of the annulus: at time $`s` the twist by $`s \cdot \kappa`, from the
+identity to the twist by {lean}`κ`. Unless {lean}`κ` vanishes at both ends it rotates the boundary
+circles. -/
 def annulusTwistDiffeotopy (κ : I → ℝ) (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ) :
     Diffeotopy ((𝓡∂ 1).prod 𝓘(ℝ)) ∞ Annulus where
   toDiffeomorph :=
@@ -215,7 +233,7 @@ def annulusTwistDiffeotopy (κ : I → ℝ) (hκ : ContMDiff (𝓡∂ 1) 𝓘(�
   fst_apply p := by simp
   snd_apply_zero' p := by simp
 
-/-- At time `s` the twist diffeotopy rotates the circle at radius `t` by `s κ t`. -/
+/-- At time {lean}`s` the twist diffeotopy rotates the circle at radius $`t` by $`s \kappa t`. -/
 @[simp]
 theorem annulusTwistDiffeotopy_apply (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ) (s : I) (p : Annulus) :
     annulusTwistDiffeotopy κ hκ (s, p) =
@@ -230,8 +248,8 @@ theorem final_annulusTwistDiffeotopy (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ 
 
 /-! ### The Dehn twist in the mapping class group -/
 
-/-- The twist by `t ↦ t`, one full turn from the inner to the outer boundary circle, fixes the
-boundary of the annulus. -/
+/-- The twist by $`t \mapsto t`, one full turn from the inner to the outer boundary circle, fixes
+the boundary of the annulus. -/
 theorem annulusTwist_subtypeVal_mem_fixingSubgroup :
     annulusTwist (fun t : I ↦ (t : ℝ)) contMDiff_subtypeVal_Icc ∈
       fixingSubgroup (Diff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞)
@@ -239,13 +257,13 @@ theorem annulusTwist_subtypeVal_mem_fixingSubgroup :
   (annulusTwist_mem_fixingSubgroup_iff _).mpr
     ⟨by simp, (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨1, by simp⟩⟩
 
-/-- The **Dehn twist** of the annulus: the mapping class of the twist `(t, θ) ↦ (t, θ + t)`
-relative to the boundary. It is the class of every twist making one full turn
-(`TauCeti.mk_annulusTwist`). -/
+/-- The *Dehn twist* of the annulus: the mapping class of the twist
+$`(t, \theta) \mapsto (t, \theta + t)` relative to the boundary. It is the class of every twist
+making one full turn ({forward}`TauCeti.mk_annulusTwist`). -/
 def annulusDehnTwist : MappingClassGroup ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus :=
   MappingClassGroup.mk _ _ ⟨_, annulusTwist_subtypeVal_mem_fixingSubgroup⟩
 
-/-- The Dehn twist of the annulus is the class of the twist by `t ↦ t`. -/
+/-- The Dehn twist of the annulus is the class of the twist by $`t \mapsto t`. -/
 theorem annulusDehnTwist_def :
     annulusDehnTwist = MappingClassGroup.mk _ _
       ⟨annulusTwist (fun t : I ↦ (t : ℝ)) contMDiff_subtypeVal_Icc,
@@ -264,9 +282,10 @@ private theorem mk_annulusTwist_eq_one (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) �
   exact (congrArg (MappingClassGroup.mk _ _)
     (Subtype.ext (final_annulusTwistDiffeotopy hκ).symm)).trans h
 
-/-- **Twists represent powers of the Dehn twist.** A twist whose profile `κ` has integer end
-values `κ 0 = m` and `κ 1 = n` represents `T ^ (n - m)` in `Mod(A)`, for the Dehn twist `T`. In
-particular its class depends only on the number of turns `n - m`, not on the profile. -/
+/-- *Twists represent powers of the Dehn twist.* A twist whose profile {lean}`κ` has integer end
+values {lean}`κ 0 = m` and {lean}`κ 1 = n` represents $`T^{n - m}` in $`\operatorname{Mod}(A)`, for
+the Dehn twist $`T`. In particular its class depends only on the number of turns $`n - m`, not on
+the profile. -/
 theorem mk_annulusTwist (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ)
     (hmem : annulusTwist κ hκ ∈ fixingSubgroup (Diff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞)
       (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus)) {m n : ℤ} (h0 : κ 0 = m) (h1 : κ 1 = n) :
@@ -303,8 +322,8 @@ theorem mk_annulusTwist (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ)
 variable (f g : RelativeDiff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞
   (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus))
 
-/-- The angular displacement `(t, x) ↦ θ (f (t, [x])) - [x]` of a diffeomorphism of the annulus,
-read on the universal cover `[0, 1] × ℝ`. -/
+/-- The angular displacement $`(t, x) \mapsto \theta (f (t, [x])) - [x]` of a diffeomorphism of the
+annulus, read on the universal cover $`[0, 1] \times \mathbb{R}`. -/
 private def displacement : C(I × ℝ, AddCircle (1 : ℝ)) :=
   ⟨fun p ↦ (f.val (p.1, p.2)).2 - p.2, by fun_prop⟩
 
@@ -321,7 +340,7 @@ private theorem displacementLift_zero (x : ℝ) : displacementLift f (0, x) = 0 
   (AddCircle.isCoveringMap_coe (1 : ℝ)).liftHomotopy_zero _ _ _ x
 
 /-- Uniqueness of the lift: every continuous lift of the angular displacement vanishing at the
-origin is `displacementLift f`. -/
+origin is {lean}`displacementLift f`. -/
 private theorem eq_displacementLift {ℓ : I × ℝ → ℝ} (hℓ : Continuous ℓ)
     (hcoe : ∀ p : I × ℝ, (ℓ p : AddCircle (1 : ℝ)) = (f.val (p.1, p.2)).2 - p.2)
     (hℓ0 : ℓ (0, 0) = 0) : ℓ = displacementLift f :=
@@ -349,8 +368,8 @@ private theorem displacementLift_one_eq_round :
   obtain ⟨k, hk⟩ := exists_displacementLift_one_eq_intCast f
   rw [hk, round_intCast]
 
-/-- Lifts of displacements compose: the displacement of `f ∘ g` is that of `g` followed by that
-of `f` at the image point. -/
+/-- Lifts of displacements compose: the displacement of $`f \circ g` is that of {lean}`g` followed
+by that of {lean}`f` at the image point. -/
 private theorem displacementLift_mul (p : I × ℝ) :
     displacementLift (f * g) p = displacementLift f
       ((g.val (p.1, p.2)).1, p.2 + displacementLift g p) + displacementLift g p := by
@@ -369,11 +388,11 @@ private theorem displacementLift_mul (p : I × ℝ) :
     abel
   · simp [displacementLift_zero]
 
-/-- The **twist number** of a diffeomorphism `f` of the annulus fixing its boundary: the number of
-times the image under `f` of a radial arc `[0, 1] × {θ}` winds around the annulus. It is the value
-at the outer boundary circle of the lift `[0, 1] × ℝ → ℝ` of the angular displacement
-`(t, x) ↦ θ (f (t, [x])) - [x]` vanishing on the inner boundary circle. Lifts compose, so this is a
-homomorphism to `Multiplicative ℤ`. -/
+/-- The *twist number* of a diffeomorphism $`f` of the annulus fixing its boundary: the number of
+times the image under $`f` of a radial arc $`[0, 1] \times \{\theta\}` winds around the annulus. It
+is the value at the outer boundary circle of the lift $`[0, 1] \times \mathbb{R} \to \mathbb{R}` of
+the angular displacement $`(t, x) \mapsto \theta (f (t, [x])) - [x]` vanishing on the inner boundary
+circle. Lifts compose, so this is a homomorphism to {lean}`Multiplicative ℤ`. -/
 def annulusTwistNumber :
     RelativeDiff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞ (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus) →*
       Multiplicative ℤ where
@@ -394,9 +413,10 @@ private theorem annulusTwistNumber_apply :
     annulusTwistNumber f = .ofAdd (round (displacementLift f (1, 0))) :=
   rfl
 
-/-- **Characterization of the twist number.** For every continuous lift `ℓ : [0, 1] → ℝ` of the
-angular coordinate `t ↦ θ (f (t, θ))` along a radial arc `[0, 1] × {θ}`, the twist number of `f`
-is `ℓ 1 - ℓ 0`. -/
+/-- *Characterization of the twist number.* For every continuous lift
+$`\mathcal{l} : [0, 1] \to \mathbb{R}` of the angular coordinate $`t \mapsto \theta (f (t, \theta))`
+along a radial arc $`[0, 1] \times \{\theta\}`, the twist number of {lean}`f` is {lean}`ℓ 1 - ℓ 0`.
+-/
 theorem toAdd_annulusTwistNumber_eq {θ : AddCircle (1 : ℝ)} {ℓ : I → ℝ} (hℓ : Continuous ℓ)
     (hcoe : ∀ t : I, (ℓ t : AddCircle (1 : ℝ)) = (f.val (t, θ)).2) :
     ((annulusTwistNumber f).toAdd : ℝ) = ℓ 1 - ℓ 0 := by
@@ -411,9 +431,9 @@ theorem toAdd_annulusTwistNumber_eq {θ : AddCircle (1 : ℝ)} {ℓ : I → ℝ}
   rw [annulusTwistNumber_apply, toAdd_ofAdd, ← displacementLift_one_eq_round, h1,
     add_sub_cancel_left, displacementLift_one f x]
 
-/-- **The twist number is a winding number.** The angular coordinate `t ↦ θ (f (t, θ))` along a
-radial arc `[0, 1] × {θ}` is a loop at `θ` in the circle, and the twist number of `f` is its
-winding number. -/
+/-- *The twist number is a winding number.* The angular coordinate
+$`t \mapsto \theta (f (t, \theta))` along a radial arc $`[0, 1] \times \{\theta\}` is a loop at
+{lean}`θ` in the circle, and the twist number of {lean}`f` is its winding number. -/
 theorem toAdd_annulusTwistNumber_eq_windingNumber {θ : AddCircle (1 : ℝ)} (γ : Path θ θ)
     (hγ : ∀ t, γ t = (f.val (t, θ)).2) :
     (annulusTwistNumber f).toAdd = AddCircle.windingNumber (.of (.mk γ)) := by
@@ -427,7 +447,7 @@ theorem toAdd_annulusTwistNumber_eq_windingNumber {θ : AddCircle (1 : ℝ)} (γ
     fun t ↦ (congr_fun hℓ t).trans (hγ t)] at h
   exact_mod_cast h.symm
 
-/-- **The twist number is a homotopy invariant.** Diffeomorphisms fixing the boundary of the
+/-- *The twist number is a homotopy invariant.* Diffeomorphisms fixing the boundary of the
 annulus that are homotopic relative to the boundary have the same twist number. -/
 theorem annulusTwistNumber_eq_of_homotopicRel
     {f g : RelativeDiff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞ (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus)}
@@ -454,9 +474,9 @@ theorem annulusTwistNumber_eq_of_homotopicRel
     toAdd_annulusTwistNumber_eq_windingNumber g (α g) fun _ ↦ rfl,
     Path.Homotopic.Quotient.eq.mpr hα]
 
-/-- **The twist number is an isotopy invariant.** Diffeomorphisms fixing the boundary of the
-annulus that are joined by a path in `Diff(A, ∂A)`, that is isotopic relative to the boundary,
-have the same twist number. -/
+/-- *The twist number is an isotopy invariant.* Diffeomorphisms fixing the boundary of the annulus
+that are joined by a path in $`\operatorname{Diff}(A, \partial A)`, that is isotopic relative to the
+boundary, have the same twist number. -/
 theorem annulusTwistNumber_eq_of_joined
     {f g : RelativeDiff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞ (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus)}
     (h : Joined f g) :
@@ -470,7 +490,7 @@ theorem annulusTwistNumber_eq_of_joined
     prop' s p hp := by simp [RelativeDiff.apply_eq _ hp] }⟩
 
 /-- The twist number of a twist is its number of turns: for a profile with integer end values
-`κ 0 = m` and `κ 1 = n` it is `n - m`. -/
+{lean}`κ 0 = m` and {lean}`κ 1 = n` it is $`n - m`. -/
 theorem annulusTwistNumber_annulusTwist (hκ : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞ κ)
     (hmem : annulusTwist κ hκ ∈ fixingSubgroup (Diff ((𝓡∂ 1).prod 𝓘(ℝ)) Annulus ∞)
       (((𝓡∂ 1).prod 𝓘(ℝ)).boundary Annulus)) {m n : ℤ} (h0 : κ 0 = m) (h1 : κ 1 = n) :
@@ -508,7 +528,7 @@ theorem MappingClassGroup.annulusTwistNumber_surjective :
     Function.Surjective annulusTwistNumber :=
   fun k ↦ ⟨annulusDehnTwist ^ k.toAdd, by simp [← ofAdd_zsmul]⟩
 
-/-- **The Dehn twist of the annulus has infinite order:** distinct powers of it are distinct
+/-- *The Dehn twist of the annulus has infinite order:* distinct powers of it are distinct
 mapping classes, as their twist numbers differ. -/
 theorem zpow_annulusDehnTwist_injective :
     Function.Injective fun k : ℤ ↦ annulusDehnTwist ^ k := by

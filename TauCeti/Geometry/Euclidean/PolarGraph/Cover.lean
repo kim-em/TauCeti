@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.Convex.Contractible
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # The polar cover of the punctured plane
 
@@ -21,7 +23,8 @@ public noncomputable section
 
 namespace TauCeti.PolarGraph
 
-/-- Logarithmic radius and angle identify the total space with `ℂ` via `log r + iθ`. -/
+/-- Logarithmic radius and angle identify the total space with $`\mathbb{C}` via
+$`\log r + i\theta`. -/
 def polarPointHomeomorphComplex : PolarPoint ≃ₜ ℂ where
   toFun p := ⟨Real.log (radius p), angle p⟩
   invFun z := ⟨(Real.exp z.re, z.im), Real.exp_pos _⟩

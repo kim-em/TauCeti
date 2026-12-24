@@ -12,85 +12,92 @@ import TauCeti.Geometry.Contact.Transition
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Symplectic.Volume
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Covector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contact volume criterion
 
-On a manifold of dimension `2 n + 1`, a one-form `α` is a contact form exactly when the
-top-degree form `α ∧ (dα)ⁿ` vanishes nowhere
-(`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`). This is the classical
-definition of a contact form; in Tau Ceti the contact condition `TauCeti.SmoothForm.IsContactForm`
-is the intrinsic one, that `α_x ≠ 0` and `dα_x` is nondegenerate on the hyperplane `ker α_x`, and
-this file proves that the two agree. The criterion holds point by point
-(`TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`), so it also identifies the
-open set where a one-form is contact.
+On a manifold of dimension $`2 n + 1`, a one-form $`\alpha` is a contact form exactly when the
+top-degree form $`\alpha \land (d\alpha)^n` vanishes nowhere
+({forward}`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`). This is the
+classical definition of a contact form; in Tau Ceti the contact condition
+{name}`TauCeti.SmoothForm.IsContactForm` is the intrinsic one, that $`\alpha_x \ne 0` and
+$`d\alpha_x` is nondegenerate on the hyperplane $`\ker \alpha_x`, and this file proves that the two
+agree. The criterion holds point by point
+({forward}`TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`), so it also
+identifies the open set where a one-form is contact.
 
 The pointwise statement is linear algebra
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_ne_zero_iff`). Let `a` be a covector and `B` a
-two-form on a space `E` of dimension `2 n + 1`. If `a = 0` then `a ∧ Bⁿ = 0`. Otherwise choose `r`
-with `a(r) = 1`. A top-degree form on `E` is determined by its interior product with `r` on the
-hyperplane `ker a`, and since `a` vanishes on `ker a`,
+({forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_ne_zero_iff`). Let $`a` be a covector and
+$`B` a two-form on a space $`E` of dimension $`2 n + 1`. If $`a = 0` then $`a \land B^n = 0`.
+Otherwise choose $`r` with $`a(r) = 1`. A top-degree form on $`E` is determined by its interior
+product with $`r` on the hyperplane $`\ker a`, and since $`a` vanishes on $`\ker a`,
 
-`ι_r (a ∧ Bⁿ) = a(r) Bⁿ = (B|_(ker a))ⁿ` on `ker a`.
+$`\iota_r (a \land B^n) = a(r) B^n = (B|_{\ker a})^n` on $`\ker a`.
 
-So `a ∧ Bⁿ ≠ 0` exactly when the top power of the restriction of `B` to the `2 n`-dimensional
-hyperplane `ker a` is nonzero
-(`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`),
-that is, when this restriction is nondegenerate (`ContinuousAlternatingMap.wedgePow_ne_zero_iff`).
+So $`a \land B^n \ne 0` exactly when the top power of the restriction of $`B` to the
+$`2 n`-dimensional hyperplane $`\ker a` is nonzero
+({name}`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`),
+that is, when this restriction is nondegenerate
+({name}`ContinuousAlternatingMap.wedgePow_ne_zero_iff`).
 
-Consequently a contact form `α` makes `M` orientable: `α ∧ (dα)ⁿ` is a volume form, and
-`TauCeti.SmoothForm.IsContactForm.volumeOrientation` is the orientation on which it is positive.
+Consequently a contact form $`\alpha` makes $`M` orientable: $`\alpha \land (d\alpha)^n` is a volume
+form, and {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation` is the orientation on which
+it is positive.
 
 The volume form changes by a power of the multiplier when the contact form is rescaled. For a
-function `f` differentiable at `x`,
+function $`f` differentiable at $`x`,
 
-`((f α) ∧ (d(f α))ⁿ)ₓ = f(x)ⁿ⁺¹ (α ∧ (dα)ⁿ)ₓ`
+$`((f \alpha) \land (d(f \alpha))^n)_x = f(x)^{n+1} (\alpha \land (d\alpha)^n)_x`
 
-(`TauCeti.SmoothForm.wedge_wedgePow_apply_of_eq_smul`), in every dimension. Indeed
-`d(f α) = df ∧ α + f dα`, whose first term vanishes on `ker αₓ`, and a covector `a` wedged with a
-form only sees the restriction of that form to `ker a`
-(`ContinuousAlternatingMap.pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq`). In
-particular `(c α) ∧ (d(c α))ⁿ = cⁿ⁺¹ α ∧ (dα)ⁿ` for a constant `c`
-(`TauCeti.SmoothForm.wedge_smul_wedgePow_mextDerivₗ_smul`), and
-`(-α) ∧ (d(-α))ⁿ = (-1)ⁿ⁺¹ α ∧ (dα)ⁿ`. So a contact form `β = f α` defines the orientation of `α`
-where `fⁿ⁺¹ > 0` and the opposite one where `fⁿ⁺¹ < 0`. For odd `n` all contact forms with the same
-kernel define the same orientation, so the contact structure orients `M` by itself
-(`TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_kerDistribution_eq`); for even `n` the
-orientation changes with the coorientation, `α ↦ -α`.
+({forward}`TauCeti.SmoothForm.wedge_wedgePow_apply_of_eq_smul`), in every dimension. Indeed
+$`d(f \alpha) = df \land \alpha + f \, d\alpha`, whose first term vanishes on $`\ker \alpha_x`, and
+a covector $`a` wedged with a form only sees the restriction of that form to $`\ker a`
+({name}`ContinuousAlternatingMap.pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq`).
+In particular $`(c \alpha) \land (d(c \alpha))^n = c^{n+1} \alpha \land (d\alpha)^n` for a constant
+$`c` ({forward}`TauCeti.SmoothForm.wedge_smul_wedgePow_mextDerivₗ_smul`), and
+$`(-\alpha) \land (d(-\alpha))^n = (-1)^{n+1} \alpha \land (d\alpha)^n`. So a contact form
+$`\beta = f \alpha` defines the orientation of $`\alpha` where $`f^{n+1} > 0` and the opposite one
+where $`f^{n+1} < 0`. For odd $`n` all contact forms with the same kernel define the same
+orientation, so the contact structure orients $`M` by itself
+({forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_kerDistribution_eq`); for even
+$`n` the orientation changes with the coorientation, $`\alpha \mapsto -\alpha`.
 
 ## Main results
 
-* `ContinuousAlternatingMap.pairedWedge_wedgePow_ne_zero_iff`: a covector `a` and a two-form `B` on
-  a space of dimension `2 n + 1` satisfy `a ∧ Bⁿ ≠ 0` exactly when `a ≠ 0` and `B` is
-  nondegenerate on `ker a`.
-* `TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`: a smooth one-form is a
-  contact form at `x` exactly when `α ∧ (dα)ⁿ` does not vanish at `x`.
-* `TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`: a smooth one-form is a
-  contact form exactly when `α ∧ (dα)ⁿ` vanishes nowhere.
-* `TauCeti.SmoothForm.IsContactForm.volumeOrientation`: the orientation of a manifold defined by a
-  contact form.
-* `TauCeti.SmoothForm.IsContactForm.orientationAt_volumeOrientation`: its tangent orientations are
-  those selected by `α ∧ (dα)ⁿ`.
-* `TauCeti.SmoothForm.wedge_wedgePow_apply_of_eq_smul`: the scaling law
-  `(f α) ∧ (d(f α))ⁿ = fⁿ⁺¹ α ∧ (dα)ⁿ`.
-* `TauCeti.SmoothForm.wedge_smul_wedgePow_mextDerivₗ_smul`,
-  `TauCeti.SmoothForm.wedge_neg_wedgePow_mextDerivₗ_neg`: the scaling law for constants.
-* `TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_eq_smul`,
-  `TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_neg_of_eq_smul`: rescaling a contact form
-  keeps or reverses its orientation according to the sign of `fⁿ⁺¹`.
-* `TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_of_odd`,
-  `TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_neg_of_even`: reversing the
-  coorientation keeps the orientation for odd `n` and reverses it for even `n`.
-* `TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_kerDistribution_eq`: for odd `n` the
-  orientation depends only on the contact distribution.
+* {forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_ne_zero_iff`: a covector $`a` and a
+  two-form $`B` on a space of dimension $`2 n + 1` satisfy $`a \land B^n \ne 0` exactly when
+  $`a \ne 0` and $`B` is nondegenerate on $`\ker a`.
+* {forward}`TauCeti.SmoothForm.isContactFormAt_iff_wedge_wedgePow_apply_ne_zero`: a smooth one-form
+  is a contact form at $`x` exactly when $`\alpha \land (d\alpha)^n` does not vanish at $`x`.
+* {forward}`TauCeti.SmoothForm.isContactForm_iff_wedge_wedgePow_apply_ne_zero`: a smooth one-form is
+  a contact form exactly when $`\alpha \land (d\alpha)^n` vanishes nowhere.
+* {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation`: the orientation of a manifold
+  defined by a contact form.
+* {forward}`TauCeti.SmoothForm.IsContactForm.orientationAt_volumeOrientation`: its tangent
+  orientations are those selected by $`\alpha \land (d\alpha)^n`.
+* {forward}`TauCeti.SmoothForm.wedge_wedgePow_apply_of_eq_smul`: the scaling law
+  $`(f \alpha) \land (d(f \alpha))^n = f^{n+1} \alpha \land (d\alpha)^n`.
+* {forward}`TauCeti.SmoothForm.wedge_smul_wedgePow_mextDerivₗ_smul`,
+  {forward}`TauCeti.SmoothForm.wedge_neg_wedgePow_mextDerivₗ_neg`: the scaling law for constants.
+* {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_eq_smul`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_neg_of_eq_smul`: rescaling a
+  contact form keeps or reverses its orientation according to the sign of $`f^{n+1}`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_of_odd`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_neg_eq_neg_of_even`: reversing the
+  coorientation keeps the orientation for odd $`n` and reverses it for even $`n`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.volumeOrientation_eq_of_kerDistribution_eq`: for odd
+  $`n` the orientation depends only on the contact distribution.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
-  Section 1.1 (the condition `α ∧ (dα)ⁿ ≠ 0` and Lemma 1.1.3) and Section 2.1.
-* H. Geiges, *Contact geometry*, in Handbook of Differential Geometry, vol. 2, North-Holland,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
+  Section 1.1 (the condition $`\alpha \land (d\alpha)^n \ne 0` and Lemma 1.1.3) and Section 2.1.
+* H. Geiges, _Contact geometry_, in Handbook of Differential Geometry, vol. 2, North-Holland,
   2006, 315–382, arXiv:math/0307242, Remark 2.2 (the scaling law).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017, Section 3.5.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017, Section 3.5.
 -/
 
 public section
@@ -106,8 +113,8 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Finit
   {n : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-/-- A two-form restricted to a subspace `N` takes the value of the form on the pair of underlying
-vectors. -/
+/-- A two-form restricted to a subspace {lean}`N` takes the value of the form on the pair of
+underlying vectors. -/
 private theorem compContinuousLinearMap_subtypeL_apply_fin_two (B : E [⋀^Fin 2]→L[ℝ] ℝ)
     (N : Submodule ℝ E) (w : Fin 2 → N) :
     B.compContinuousLinearMap N.subtypeL w = B ![(w 0 : E), w 1] := by
@@ -116,10 +123,10 @@ private theorem compContinuousLinearMap_subtypeL_apply_fin_two (B : E [⋀^Fin 2
   ext i
   fin_cases i <;> rfl
 
-/-- **The linear contact volume criterion.** On a real vector space of dimension `2 n + 1`, a
-covector `a` and a two-form `B` satisfy `a ∧ Bⁿ ≠ 0` exactly when `a ≠ 0` and `B` is nondegenerate
-on the hyperplane `ker a`: the only vector of `ker a` which is `B`-orthogonal to all of `ker a` is
-zero. -/
+/-- *The linear contact volume criterion.* On a real vector space of dimension $`2 n + 1`, a
+covector {lean}`a` and a two-form {lean}`B` satisfy $`a \land B^n \ne 0` exactly when $`a \ne 0` and
+{lean}`B` is nondegenerate on the hyperplane $`\ker a`: the only vector of $`\ker a` which is
+{lean}`B`-orthogonal to all of $`\ker a` is zero. -/
 theorem pairedWedge_wedgePow_ne_zero_iff (hn : finrank ℝ E = 2 * n + 1)
     (a : E [⋀^Fin 1]→L[ℝ] ℝ) (B : E [⋀^Fin 2]→L[ℝ] ℝ) :
     pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂ a
@@ -157,8 +164,9 @@ theorem pairedWedge_wedgePow_ne_zero_iff (hn : finrank ℝ E = 2 * n + 1)
     exact Subtype.ext (h v ((hN v).1 v.property) fun w hw ↦ hv ⟨w, (hN w).2 hw⟩)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The linear scaling law for `a ∧ Bⁿ`.** On a real vector space, let `a` be a covector and `B`,
-`B'` two-forms with `B' = c B` on the hyperplane `ker a`. Then `(c a) ∧ B'ⁿ = cⁿ⁺¹ (a ∧ Bⁿ)`. -/
+/-- *The linear scaling law for $`a \land B^n`.* On a real vector space, let {lean}`a` be a covector
+and {lean}`B`, {lean}`B'` two-forms with $`B' = c B` on the hyperplane $`\ker a`. Then
+$`(c a) \land B'^n = c^{n+1} (a \land B^n)`. -/
 theorem pairedWedge_smul_wedgePow_of_eq_smul
     (a : E [⋀^Fin 1]→L[ℝ] ℝ) {B B' : E [⋀^Fin 2]→L[ℝ] ℝ} {c : ℝ}
     (hB : ∀ v w, a ![v] = 0 → a ![w] = 0 → B' ![v, w] = c * B ![v, w]) :
@@ -190,8 +198,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 2 M] {n : ℕ}
 
-/-- **The contact volume criterion at a point.** On a manifold of dimension `2 n + 1`, a smooth
-one-form `α` is a contact form at `x` exactly when `α ∧ (dα)ⁿ` does not vanish at `x`. -/
+/-- *The contact volume criterion at a point.* On a manifold of dimension $`2 n + 1`, a smooth
+one-form {lean}`α` is a contact form at {lean}`x` exactly when $`\alpha \land (d\alpha)^n` does not
+vanish at {lean}`x`. -/
 theorem isContactFormAt_iff_wedge_wedgePow_apply_ne_zero (hn : finrank ℝ E = 2 * n + 1)
     (α : SmoothForm I M ℝ 1) (x : M) :
     IsContactFormAt α.val x ↔ (wedge α ((mextDerivₗ I 1 α).wedgePow n)).val x ≠ 0 := by
@@ -209,16 +218,16 @@ theorem isContactFormAt_iff_wedge_wedgePow_apply_ne_zero (hn : finrank ℝ E = 2
     exact ⟨h.1, fun v hv hvw ↦ h.2 v (RoughForm.mem_ker.1 hv)
       fun w hw ↦ hvw w (RoughForm.mem_ker.2 hw)⟩
 
-/-- **The contact volume criterion.** On a manifold of dimension `2 n + 1`, a smooth one-form `α`
-is a contact form exactly when `α ∧ (dα)ⁿ` vanishes nowhere. -/
+/-- *The contact volume criterion.* On a manifold of dimension $`2 n + 1`, a smooth one-form
+{lean}`α` is a contact form exactly when $`\alpha \land (d\alpha)^n` vanishes nowhere. -/
 theorem isContactForm_iff_wedge_wedgePow_apply_ne_zero (hn : finrank ℝ E = 2 * n + 1)
     (α : SmoothForm I M ℝ 1) :
     α.IsContactForm ↔ ∀ x, (wedge α ((mextDerivₗ I 1 α).wedgePow n)).val x ≠ 0 := by
   rw [isContactForm_iff_forall_isContactFormAt]
   exact forall_congr' (isContactFormAt_iff_wedge_wedgePow_apply_ne_zero hn α)
 
-/-- The **orientation of a contact form**: on a manifold of dimension `2 n + 1`, the orientation
-on which the volume form `α ∧ (dα)ⁿ` of a contact form `α` is positive. -/
+/-- The *orientation of a contact form*: on a manifold of dimension $`2 n + 1`, the orientation
+on which the volume form $`\alpha \land (d\alpha)^n` of a contact form {lean}`α` is positive. -/
 def IsContactForm.volumeOrientation {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm)
     (hn : finrank ℝ E = 2 * n + 1) : Manifold.Orientation I M (Fin (1 + 2 * n)) :=
   Manifold.Orientation.ofTopForm (hn.trans (Nat.add_comm _ _))
@@ -227,7 +236,7 @@ def IsContactForm.volumeOrientation {α : SmoothForm I M ℝ 1} (hα : α.IsCont
     ((isContactForm_iff_wedge_wedgePow_apply_ne_zero hn α).1 hα)
 
 /-- The orientation of a contact form is the orientation defined by its volume form
-`α ∧ (dα)ⁿ`. -/
+$`\alpha \land (d\alpha)^n`. -/
 theorem IsContactForm.volumeOrientation_def {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm)
     (hn : finrank ℝ E = 2 * n + 1) :
     hα.volumeOrientation hn = Manifold.Orientation.ofTopForm (hn.trans (Nat.add_comm _ _))
@@ -236,8 +245,8 @@ theorem IsContactForm.volumeOrientation_def {α : SmoothForm I M ℝ 1} (hα : �
       ((isContactForm_iff_wedge_wedgePow_apply_ne_zero hn α).1 hα) :=
   (rfl)
 
-/-- The tangent orientations of a contact form `α` are those selected by its volume form
-`α ∧ (dα)ⁿ`. -/
+/-- The tangent orientations of a contact form {lean}`α` are those selected by its volume form
+$`\alpha \land (d\alpha)^n`. -/
 @[simp]
 theorem IsContactForm.orientationAt_volumeOrientation {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) (x : M) :
@@ -246,8 +255,8 @@ theorem IsContactForm.orientationAt_volumeOrientation {α : SmoothForm I M ℝ 1
         (wedge α ((mextDerivₗ I 1 α).wedgePow n)).val x :=
   Manifold.Orientation.orientationAt_ofTopForm _ _ _ _ x
 
-/-- A tangent basis is positive for the orientation of a contact form `α` exactly when the volume
-form `α ∧ (dα)ⁿ` is positive on it. -/
+/-- A tangent basis is positive for the orientation of a contact form {lean}`α` exactly when the
+volume form $`\alpha \land (d\alpha)^n` is positive on it. -/
 theorem IsContactForm.orientation_eq_orientationAt_volumeOrientation_iff
     {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) {x : M}
     (b : Basis (Fin (1 + 2 * n)) ℝ (TangentSpace I x)) :
@@ -258,8 +267,9 @@ theorem IsContactForm.orientation_eq_orientationAt_volumeOrientation_iff
 /-! ### The scaling law -/
 
 omit [FiniteDimensional ℝ E] in
-/-- **The contact volume scaling law at a point.** Let `β = f α` for a one-form `α` and a function
-`f` differentiable at `x`. Then `(β ∧ (dβ)ⁿ)ₓ = f(x)ⁿ⁺¹ (α ∧ (dα)ⁿ)ₓ`. -/
+/-- *The contact volume scaling law at a point.* Let $`\beta = f \alpha` for a one-form {lean}`α`
+and a function {lean}`f` differentiable at {lean}`x`. Then
+$`(\beta \land (d\beta)^n)_x = f(x)^{n+1} (\alpha \land (d\alpha)^n)_x`. -/
 theorem wedge_wedgePow_apply_of_eq_smul
     {α β : SmoothForm I M ℝ 1} {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hβ : ∀ y, β.val y = f y • α.val y) :
@@ -278,8 +288,8 @@ theorem wedge_wedgePow_apply_of_eq_smul
   exact h
 
 omit [FiniteDimensional ℝ E] in
-/-- **The scaling law for constant multiples.** Multiplying a one-form `α` by a constant `c`
-multiplies `α ∧ (dα)ⁿ` by `cⁿ⁺¹`. -/
+/-- *The scaling law for constant multiples.* Multiplying a one-form {lean}`α` by a constant
+{lean}`c` multiplies $`\alpha \land (d\alpha)^n` by $`c^{n+1}`. -/
 theorem wedge_smul_wedgePow_mextDerivₗ_smul (c : ℝ) (α : SmoothForm I M ℝ 1) :
     wedge (c • α) ((mextDerivₗ I 1 (c • α)).wedgePow n) =
       c ^ (n + 1) • wedge α ((mextDerivₗ I 1 α).wedgePow n) := by
@@ -288,15 +298,18 @@ theorem wedge_smul_wedgePow_mextDerivₗ_smul (c : ℝ) (α : SmoothForm I M ℝ
   exact wedge_wedgePow_apply_of_eq_smul mdifferentiableAt_const fun _ ↦ rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- Reversing the coorientation, `α ↦ -α`, multiplies `α ∧ (dα)ⁿ` by `(-1)ⁿ⁺¹`. -/
+/-- Reversing the coorientation, $`\alpha \mapsto -\alpha`, multiplies $`\alpha \land (d\alpha)^n`
+by $`(-1)^{n+1}`.
+-/
 theorem wedge_neg_wedgePow_mextDerivₗ_neg (α : SmoothForm I M ℝ 1) :
     wedge (-α) ((mextDerivₗ I 1 (-α)).wedgePow n) =
       (-1 : ℝ) ^ (n + 1) • wedge α ((mextDerivₗ I 1 α).wedgePow n) := by
   simpa only [neg_one_smul ℝ α] using wedge_smul_wedgePow_mextDerivₗ_smul (n := n) (-1) α
 
-/-- Rescaling a contact form by a function `f` with `fⁿ⁺¹ > 0` keeps its orientation: if `α` and
-`β = f α` are contact forms on a manifold of dimension `2 n + 1`, they define the same
-orientation. This applies when `f > 0`, and for odd `n` whenever `f` vanishes nowhere. -/
+/-- Rescaling a contact form by a function {lean}`f` with $`f^{n+1} > 0` keeps its orientation: if
+{lean}`α` and $`\beta = f \alpha` are contact forms on a manifold of dimension $`2 n + 1`, they
+define the same orientation. This applies when $`f > 0`, and for odd {lean}`n` whenever {lean}`f`
+vanishes nowhere. -/
 theorem IsContactForm.volumeOrientation_eq_of_eq_smul {α β : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hβ : β.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) {f : M → ℝ}
     (hf : ∀ x, MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hβα : ∀ x, β.val x = f x • α.val x)
@@ -305,9 +318,9 @@ theorem IsContactForm.volumeOrientation_eq_of_eq_smul {α β : SmoothForm I M �
   Manifold.Orientation.ofTopForm_eq_of_eq_smul _ _ _ _ _ hpos fun x ↦
     wedge_wedgePow_apply_of_eq_smul (hf x) hβα
 
-/-- Rescaling a contact form by a function `f` with `fⁿ⁺¹ < 0` reverses its orientation: if `α`
-and `β = f α` are contact forms on a manifold of dimension `2 n + 1`, they define opposite
-orientations. This applies for even `n` when `f < 0`. -/
+/-- Rescaling a contact form by a function {lean}`f` with $`f^{n+1} < 0` reverses its orientation:
+if {lean}`α` and $`\beta = f \alpha` are contact forms on a manifold of dimension $`2 n + 1`, they
+define opposite orientations. This applies for even {lean}`n` when $`f < 0`. -/
 theorem IsContactForm.volumeOrientation_eq_neg_of_eq_smul {α β : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hβ : β.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) {f : M → ℝ}
     (hf : ∀ x, MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hβα : ∀ x, β.val x = f x • α.val x)
@@ -316,8 +329,8 @@ theorem IsContactForm.volumeOrientation_eq_neg_of_eq_smul {α β : SmoothForm I 
   Manifold.Orientation.ofTopForm_eq_neg_of_eq_smul _ _ _ _ _ hneg fun x ↦
     wedge_wedgePow_apply_of_eq_smul (hf x) hβα
 
-/-- For odd `n`, reversing the coorientation, `α ↦ -α`, keeps the orientation of a contact form
-on a manifold of dimension `2 n + 1`. -/
+/-- For odd {lean}`n`, reversing the coorientation, $`\alpha \mapsto -\alpha`, keeps the orientation
+of a contact form on a manifold of dimension $`2 n + 1`. -/
 theorem IsContactForm.volumeOrientation_neg_eq_of_odd {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n) :
     (isContactForm_neg_iff.2 hα).volumeOrientation hn = hα.volumeOrientation hn :=
@@ -325,8 +338,8 @@ theorem IsContactForm.volumeOrientation_neg_eq_of_odd {α : SmoothForm I M ℝ 1
     (fun x ↦ by rw [Submodule.coe_neg, Pi.neg_apply, neg_one_smul])
     fun _ ↦ by rw [(hodd.add_one).neg_one_pow]; exact one_pos
 
-/-- For even `n`, reversing the coorientation, `α ↦ -α`, reverses the orientation of a contact
-form on a manifold of dimension `2 n + 1`. -/
+/-- For even {lean}`n`, reversing the coorientation, $`\alpha \mapsto -\alpha`, reverses the
+orientation of a contact form on a manifold of dimension $`2 n + 1`. -/
 theorem IsContactForm.volumeOrientation_neg_eq_neg_of_even {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) (heven : Even n) :
     (isContactForm_neg_iff.2 hα).volumeOrientation hn = -hα.volumeOrientation hn :=
@@ -342,8 +355,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] {n : ℕ}
 
-/-- **For odd `n`, a contact structure orients the manifold.** On a manifold of dimension `2 n + 1`
-with `n` odd, two contact forms with the same kernel define the same orientation. -/
+/-- *For odd {lean}`n`, a contact structure orients the manifold.* On a manifold of dimension
+$`2 n + 1` with {lean}`n` odd, two contact forms with the same kernel define the same orientation.
+-/
 theorem IsContactForm.volumeOrientation_eq_of_kerDistribution_eq {α β : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (hβ : β.IsContactForm) (hn : finrank ℝ E = 2 * n + 1) (hodd : Odd n)
     (h : β.kerDistribution = α.kerDistribution) :

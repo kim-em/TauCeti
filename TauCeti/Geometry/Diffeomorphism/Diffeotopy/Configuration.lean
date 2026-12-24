@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homogeneity
 import TauCeti.Geometry.Manifold.Connected
 import Mathlib.Data.Fintype.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving finite ordered point configurations
@@ -28,15 +31,16 @@ configurations overlap or differ by a permutation.
 
 ## Main results
 
-* `TauCeti.exists_diffeotopy_final_eqOn_of_isPreconnected`: match labels in a finite index set.
-* `TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`: match a finite ordered
+* {forward}`TauCeti.exists_diffeotopy_final_eqOn_of_isPreconnected`: match labels in a finite index
+  set.
+* {forward}`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`: match a finite ordered
   configuration, with no choice of enumeration of its labels.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint* (1965), §4, Homogeneity Lemma.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_ (1965), §4, Homogeneity Lemma.
   The single-point motion used here is
-  `TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`.
+  {name}`TauCeti.exists_diffeotopy_final_apply_eq_of_isPreconnected`.
 -/
 
 public noncomputable section
@@ -53,7 +57,7 @@ variable {E M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Two configurations indexed by a finite set, each injective on that set and contained in a
 preconnected open subset of a manifold of real dimension greater than one, are matched by a
 diffeotopy supported in a compact subset of that open set. Source and target configurations
-may overlap. The regularity is `C^m` provided `1 ≤ m` and `m + 1 ≤ n`. -/
+may overlap. The regularity is $`C^m` provided $`1 \le m` and $`m + 1 \le n`. -/
 theorem exists_diffeotopy_final_eqOn_of_isPreconnected
     (hdim : 1 < Module.rank ℝ E) (hm : 1 ≤ m) (hmn : (m : ℕ∞ω) + 1 ≤ n)
     {U : Set M} (hU : IsOpen U) (hUc : IsPreconnected U) (s : Finset ι)

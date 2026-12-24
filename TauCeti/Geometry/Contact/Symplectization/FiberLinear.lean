@@ -11,66 +11,75 @@ public import TauCeti.Geometry.Contact.VectorField.ContactLine
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre-linear functions on the symplectization
 
-Let `ξ` be a contact structure on a finite-dimensional manifold `M`, with contact line
-`L = TM ⧸ ξ`, and let `ξ⁰ ⊂ T*M` be its annihilator line, the dual `L*` of the contact line. A
-vector field `V` on `M` represents the section `[V]` of `L`, and determines the function
+Let $`\xi` be a contact structure on a finite-dimensional manifold $`M`, with contact line
+$`L = TM / \xi`, and let $`\xi^0 \subset T\cdot M` be its annihilator line, the dual $`L^*` of the
+contact line. A vector field $`V` on $`M` represents the section $`[V]` of $`L`, and determines the
+function
 
-`F_V(z) = z(V x)` for a covector `z ∈ ξ⁰` over `x`
+$`F_V(z) = z(V x)` for a covector $`z \in \xi^0` over $`x`
 
-(`TauCeti.CotangentBundle.annihilatorPairing`). It is linear on each fibre of `ξ⁰`
-(`TauCeti.CotangentBundle.annihilatorPairing_mk_smul`), smooth for smooth `V`
-(`TauCeti.CotangentBundle.contMDiff_annihilatorPairing`), and depends exactly on the section
-`[V]` of `L`: `F_V = F_W` if and only if `V - W` is tangent to `ξ`
-(`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`). These are the functions
-`ℓ ↦ ℓ(s)` on `L* ∖ 0` attached to the sections `s` of `L`, and on a σ-compact manifold they are
-all the smooth functions on `ξ⁰ ∖ 0` that are linear on the fibres, `F(c ℓ) = c F(ℓ)` for real
-`c ≠ 0` (`TauCeti.IsContactDistribution.exists_contMDiff_annihilatorPairing_eq_iff`): near each
-point, with a local contact form `α`, the vector field `F(α) R_α` has function `F`, and a partition
-of unity glues these local solutions.
+({name}`TauCeti.CotangentBundle.annihilatorPairing`). It is linear on each fibre of $`\xi^0`
+({name}`TauCeti.CotangentBundle.annihilatorPairing_mk_smul`), smooth for smooth $`V`
+({name}`TauCeti.CotangentBundle.contMDiff_annihilatorPairing`), and depends exactly on the section
+$`[V]` of $`L`: $`F_V = F_W` if and only if $`V - W` is tangent to $`\xi`
+({name}`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`). These are the
+functions $`\mathcal{l} \mapsto \mathcal{l}(s)` on $`L^* \setminus 0` attached to the sections $`s`
+of $`L`, and on a σ-compact manifold they are all the smooth functions on $`\xi^0 \setminus 0` that
+are linear on the fibres, $`F(c \mathcal{l}) = c F(\mathcal{l})` for real $`c \ne 0`
+({forward}`TauCeti.IsContactDistribution.exists_contMDiff_annihilatorPairing_eq_iff`): near each
+point, with a local contact form $`\alpha`, the vector field $`F(\alpha) R_{\alpha}` has function
+$`F`, and a partition of unity glues these local solutions.
 
-The symplectization `ξ⁰ ∖ 0` carries the symplectic form `dθ` of the tautological one-form `θ`
-(`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`). With the conventions `ι_(X_F) dθ = dF`
-and `{F, G} = dθ(X_F, X_G)`, the Poisson bracket of two fibre-linear functions is again
-fibre-linear, and is the function of the bracket of sections of the contact line:
+The symplectization $`\xi^0 \setminus 0` carries the symplectic form $`d\theta` of the tautological
+one-form $`\theta` ({name}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`). With the
+conventions $`\iota_{X_F} d\theta = dF` and $`\{F, G\} = d\theta(X_F, X_G)`, the Poisson bracket of
+two fibre-linear functions is again fibre-linear, and is the function of the bracket of sections of
+the contact line:
 
-`{F_V, F_W} = F_([X_V, X_W])`
+$`\{F_V, F_W\} = F_{[X_V, X_W]}`
 
-(`TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing`), where `X_V` is the contact
-vector field in the class of `V` (`TauCeti.contactVectorField`). The left side is defined by the
-symplectic form of `ξ⁰ ∖ 0` alone, so this identifies the bracket of sections of `L` of
-`TauCeti.Geometry.Contact.VectorField.ContactLine` with the Poisson bracket of the symplectization,
-without choosing a contact form or a coorientation.
+({forward}`TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing`), where $`X_V` is the
+contact vector field in the class of $`V` ({name}`TauCeti.contactVectorField`). The left side is
+defined by the symplectic form of $`\xi^0 \setminus 0` alone, so this identifies the bracket of
+sections of $`L` of {module}`TauCeti.Geometry.Contact.VectorField.ContactLine` with the Poisson
+bracket of the symplectization, without choosing a contact form or a coorientation.
 
-The bracket identity is local. At a nonzero covector `z` over `x`, choose a local contact form
-`β` of `ξ` near `x`, with sign such that `z = eᵗ β_x`, and a local lift `κ` of `(s, y) ↦ eˢ β_y`
-into `ξ⁰` (`TauCeti.IsContactDistribution.exists_lift_symplectizationToCotangent`). The
-differential of `κ` at `(t, x)` carries `d(eˢ β)` to `dθ` and is bijective, and `F_V ∘ κ` is
-`(s, y) ↦ eˢ β_y(V y)` near `(t, x)`. So `κ` identifies the Hamiltonian vectors and the Poisson
-bracket at `z` with those of `eˢ β(V)` and `eˢ β(W)` at `(t, x)`, which is `eᵗ {β(V), β(W)}_β(x)`
-(`TauCeti.SmoothForm.poissonBracket_symplectization_exp_mul_of_isContactFormAt`). In the local
-contact form `β` the bracket of sections of `L` is the Jacobi bracket,
-`β([X_V, X_W]) = {β(V), β(W)}_β` at `x`
-(`TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`), and `eᵗ β_x = z`.
+The bracket identity is local. At a nonzero covector $`z` over $`x`, choose a local contact form
+$`\beta` of $`\xi` near $`x`, with sign such that $`z = e^t \beta_x`, and a local lift $`\kappa` of
+$`(s, y) \mapsto e^s \beta_y` into $`\xi^0`
+({name}`TauCeti.IsContactDistribution.exists_lift_symplectizationToCotangent`). The differential of
+$`\kappa` at $`(t, x)` carries $`d(e^s \beta)` to $`d\theta` and is bijective, and
+$`F_V \circ \kappa` is $`(s, y) \mapsto e^s \beta_y(V y)` near $`(t, x)`. So $`\kappa` identifies
+the Hamiltonian vectors and the Poisson bracket at $`z` with those of $`e^s \beta(V)` and
+$`e^s \beta(W)` at $`(t, x)`, which is $`e^t \{\beta(V), \beta(W)\}_\beta(x)`
+({name}`TauCeti.SmoothForm.poissonBracket_symplectization_exp_mul_of_isContactFormAt`). In the local
+contact form $`\beta` the bracket of sections of $`L` is the Jacobi bracket,
+$`\beta([X_V, X_W]) = \{\beta(V), \beta(W)\}_\beta` at $`x`
+({name}`TauCeti.IsContactDistribution.apply_mlieBracket_contactVectorField`), and
+$`e^t \beta_x = z`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.exists_contMDiff_annihilatorPairing_eq_iff`: on a σ-compact
-  contact manifold, the smooth fibre-linear functions on `ξ⁰ ∖ 0` are exactly the functions `F_V`
-  of smooth vector fields.
-* `TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing`: `{F_V, F_W} = F_([X_V, X_W])`
-  at every nonzero covector of `ξ⁰`.
-* `TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing_comp_subtypeVal`: the same
-  identity for the symplectic form of `ξ⁰ ∖ 0`.
+* {forward}`TauCeti.IsContactDistribution.exists_contMDiff_annihilatorPairing_eq_iff`: on a
+  σ-compact contact manifold, the smooth fibre-linear functions on $`\xi^0 \setminus 0` are exactly
+  the functions $`F_V` of smooth vector fields.
+* {forward}`TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing`:
+  $`\{F_V, F_W\} = F_{[X_V, X_W]}` at every nonzero covector of $`\xi^0`.
+* {forward}`TauCeti.IsContactDistribution.poissonBracket_annihilatorPairing_comp_subtypeVal`: the
+  same identity for the symplectic form of $`\xi^0 \setminus 0`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   Appendix 4 (contact Hamiltonians as homogeneous functions on the symplectization).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3 (contact Hamiltonians).
 -/
 
@@ -92,10 +101,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {P : Type*}
 
-/-- **Fibre-linear functions in a trivialization of the symplectization.** If a map
-`κ : ℝ × M → D⁰`, composed with the inclusion `D⁰ → T*M`, agrees near `p` with
-`(s, y) ↦ eˢ β_y` for a one-form `β`, then near `p` the function of `V` reads
-`F_V ∘ κ = (s, y) ↦ eˢ β_y(V y)`. -/
+/-- *Fibre-linear functions in a trivialization of the symplectization.* If a map
+$`\kappa : \mathbb{R} \times M \to D^0`, composed with the inclusion $`D^0 \to T\cdot M`, agrees
+near {lean}`p` with $`(s, y) \mapsto e^s \beta_y` for a one-form {lean}`β`, then near {lean}`p` the
+function of {lean}`V` reads $`F_V \circ \kappa = (s, y) \mapsto e^s \beta_y(V y)`. -/
 theorem annihilatorPairing_comp_eventuallyEq {V : Π x : M, TangentSpace I x}
     {κ : ℝ × M → TotalSpace P fun x ↦ annihilatorSpace I D x} {β : SmoothForm I M ℝ 1}
     {p : ℝ × M} (hev : annihilatorInclusion I D P ∘ κ =ᶠ[𝓝 p] β.symplectizationToCotangent) :
@@ -122,8 +131,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {ξ : Π x : M, Submodule ℝ (TangentSpace I x)}
   {V W : Π x : M, TangentSpace I x}
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance instIsManifoldSymplectizationFiberLinearSource :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
@@ -132,10 +141,10 @@ variable [Nonempty M] [T2Space M] (hξ : IsContactDistribution I ∞ ξ)
 
 /-! ### Fibre-linear functions are the sections of the contact line -/
 
-/-- Near every point of a contact manifold, a function `F` on `ξ⁰` that is smooth at the nonzero
-covectors and linear on the fibres is, at the nonzero covectors, the fibre-linear function of a
-vector field defined and smooth near that point: with a local contact form `α`, the field
-`F(α) R_α`. -/
+/-- Near every point of a contact manifold, a function {lean}`F` on $`\xi^0` that is smooth at the
+nonzero covectors and linear on the fibres is, at the nonzero covectors, the fibre-linear function
+of a vector field defined and smooth near that point: with a local contact form $`\alpha`, the field
+$`F(\alpha) R_{\alpha}`. -/
 private theorem exists_local_annihilatorPairing_eq
     {F : TotalSpace (Fin 1 → ℝ) (fun x ↦ annihilatorSpace I ξ x) → ℝ} :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -192,14 +201,14 @@ private theorem exists_local_annihilatorPairing_eq
   simp [SmoothForm.degreeOneEquiv_apply_apply_vec,
     SmoothForm.apply_reebVectorField_of_isContactFormAt (hα y hy).2, mul_comm]
 
-/-- **The smooth fibre-linear functions on the symplectization.** On a σ-compact contact manifold
-`(M, ξ)`, a function `F` on `ξ⁰` agrees at every nonzero covector with the fibre-linear function
-`F_V(z) = z(V)` of a smooth vector field `V` if and only if it is smooth at the nonzero covectors
-and linear on the fibres, `F(c q) = c F(q)` for every real `c ≠ 0` and nonzero `q ∈ ξ⁰_x`. So the
-smooth functions on `ξ⁰ ∖ 0` that are linear on the fibres are exactly the functions `ℓ ↦ ℓ(s)` of
-the smooth sections `s = [V]` of the contact line, and by
-`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff` the section is unique. No
-contact form or coorientation of `ξ` is used. -/
+/-- *The smooth fibre-linear functions on the symplectization.* On a σ-compact contact manifold
+$`(M, \xi)`, a function {lean}`F` on $`\xi^0` agrees at every nonzero covector with the fibre-linear
+function $`F_V(z) = z(V)` of a smooth vector field $`V` if and only if it is smooth at the nonzero
+covectors and linear on the fibres, $`F(c q) = c F(q)` for every real $`c \ne 0` and nonzero
+$`q \in \xi^0_x`. So the smooth functions on $`\xi^0 \setminus 0` that are linear on the fibres are
+exactly the functions $`\mathcal{l} \mapsto \mathcal{l}(s)` of the smooth sections $`s = [V]` of the
+contact line, and by {name}`TauCeti.CotangentBundle.annihilatorPairing_eq_annihilatorPairing_iff`
+the section is unique. No contact form or coorientation of {lean}`ξ` is used. -/
 theorem exists_contMDiff_annihilatorPairing_eq_iff [SigmaCompactSpace M]
     {F : TotalSpace (Fin 1 → ℝ) (fun x ↦ annihilatorSpace I ξ x) → ℝ} :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -236,10 +245,11 @@ theorem exists_contMDiff_annihilatorPairing_eq_iff [SigmaCompactSpace M]
 
 /-! ### The Poisson bracket of fibre-linear functions -/
 
-/-- In a local trivialization `κ` of the symplectization through a nonzero covector `z = κ(t, x)`,
-built from a one-form `β` that is a contact form at `x`, the differential of `κ` carries the
-Hamiltonian vector of `(s, y) ↦ eˢ β_y(U y)` for `d(eˢ β)` at `(t, x)` to the Hamiltonian vector of
-the fibre-linear function `F_U` for `dθ` at `z`. -/
+/-- In a local trivialization {lean}`κ` of the symplectization through a nonzero covector
+$`z = \kappa(t, x)`, built from a one-form {lean}`β` that is a contact form at $`x`, the
+differential of {lean}`κ` carries the Hamiltonian vector of $`(s, y) \mapsto e^s \beta_y(U y)` for
+$`d(e^s \beta)` at $`(t, x)` to the Hamiltonian vector of the fibre-linear function $`F_U` for
+$`d\theta` at {lean}`z`. -/
 private theorem hamiltonianVectorField_annihilatorPairing_of_lift
     {U : Π x : M, TangentSpace I x} (hU : CMDiff ∞ (T% U))
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hz : z.snd ≠ 0)
@@ -282,11 +292,12 @@ private theorem hamiltonianVectorField_annihilatorPairing_of_lift
       rw [← (annihilatorPairing_comp_eventuallyEq hev).mvfderiv_eq,
         mvfderiv_comp_apply _ hF hκd]).symm
 
-/-- **The Poisson bracket of fibre-linear functions on the symplectization.** For smooth vector
-fields `V` and `W` on a contact manifold `(M, ξ)`, the Poisson bracket for `dθ` of the
-fibre-linear functions `F_V(z) = z(V)` and `F_W(z) = z(W)` at a nonzero covector `z` of `ξ⁰` is
-`F_([X_V, X_W])(z)`, where `X_V` and `X_W` are the contact vector fields in the classes of `V` and
-`W` modulo `ξ`: `{F_V, F_W} = F_([X_V, X_W])`. No contact form or coorientation of `ξ` is used. -/
+/-- *The Poisson bracket of fibre-linear functions on the symplectization.* For smooth vector fields
+{lean}`V` and {lean}`W` on a contact manifold $`(M, \xi)`, the Poisson bracket for $`d\theta` of the
+fibre-linear functions $`F_V(z) = z(V)` and $`F_W(z) = z(W)` at a nonzero covector {lean}`z` of
+$`\xi^0` is $`F_{[X_V, X_W]}(z)`, where $`X_V` and $`X_W` are the contact vector fields in the
+classes of {lean}`V` and {lean}`W` modulo {lean}`ξ`: $`\{F_V, F_W\} = F_{[X_V, X_W]}`. No contact
+form or coorientation of {lean}`ξ` is used. -/
 theorem poissonBracket_annihilatorPairing (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W))
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hz : z.snd ≠ 0) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -321,9 +332,9 @@ theorem poissonBracket_annihilatorPairing (hV : CMDiff ∞ (T% V)) (hW : CMDiff 
   dsimp only
   rw [hξ.apply_mlieBracket_contactVectorField hV hW hβξ, SmoothForm.jacobiBracket_def]
 
-/-- **The Poisson bracket of fibre-linear functions on `ξ⁰ ∖ 0`.** For the symplectic form `dθ` of
-the symplectization `ξ⁰ ∖ 0`, the Poisson bracket of the restrictions of the fibre-linear
-functions `F_V` and `F_W` is the restriction of `F_([X_V, X_W])`. -/
+/-- *The Poisson bracket of fibre-linear functions on $`\xi^0 \setminus 0`.* For the symplectic form
+$`d\theta` of the symplectization $`\xi^0 \setminus 0`, the Poisson bracket of the restrictions of
+the fibre-linear functions $`F_V` and $`F_W` is the restriction of $`F_{[X_V, X_W]}`. -/
 theorem poissonBracket_annihilatorPairing_comp_subtypeVal (hV : CMDiff ∞ (T% V))
     (hW : CMDiff ∞ (T% W)) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one

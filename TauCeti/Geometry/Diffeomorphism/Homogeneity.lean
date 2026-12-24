@@ -11,46 +11,51 @@ public import TauCeti.Topology.ConnectedComponents
 import TauCeti.Geometry.Manifold.Diffeomorph.ClopenSwap
 import TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Diffeomorph.PointMotion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of the diffeomorphism group
 
-The orbits of the group of `C^m` self-diffeomorphisms of a finite-dimensional boundaryless `C^m`
-manifold `M` are open and closed for any `1 ≤ m`. Near each point, cut-off translations in a chart
-move it to every nearby point (`TauCeti.exists_contMDiff_family_apply_eq`), and unlike flows of
-vector fields they lose no derivative, so no further smoothness of `M` is needed. In particular the
-diffeomorphism group of a connected manifold acts transitively.
+The orbits of the group of $`C^m` self-diffeomorphisms of a finite-dimensional boundaryless $`C^m`
+manifold $`M` are open and closed for any $`1 \le m`. Near each point, cut-off translations in a
+chart move it to every nearby point ({name}`TauCeti.exists_contMDiff_family_apply_eq`), and unlike
+flows of vector fields they lose no derivative, so no further smoothness of $`M` is needed. In
+particular the diffeomorphism group of a connected manifold acts transitively.
 
-On a disconnected manifold the orbit of a point `x₀` is the union of the connected components
-diffeomorphic to the component of `x₀`. A diffeomorphism of `M` restricts to a diffeomorphism
-between the components of a point and of its image (`Diffeomorph.subtype`). Conversely, a
-diffeomorphism between two distinct components extends to `M` by acting as its inverse on the
-target component and as the identity elsewhere (`Diffeomorph.clopenSwap`), and within one component
-the orbit is everything because orbits are open and closed. Components are open because manifolds
-are locally connected (`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`).
+On a disconnected manifold the orbit of a point $`x_0` is the union of the connected components
+diffeomorphic to the component of $`x_0`. A diffeomorphism of $`M` restricts to a diffeomorphism
+between the components of a point and of its image ({name}`Diffeomorph.subtype`). Conversely, a
+diffeomorphism between two distinct components extends to $`M` by acting as its inverse on the
+target component and as the identity elsewhere ({name}`Diffeomorph.clopenSwap`), and within one
+component the orbit is everything because orbits are open and closed. Components are open because
+manifolds are locally connected
+({name (scope := "TauCeti.Geometry.Manifold.Topology")}`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`).
 
-So on a disjoint union `M₁ ⊕ M₂` of two connected manifolds that are not homeomorphic, the orbit
-of a point of `M₁` is exactly `M₁` (`TauCeti.orbit_diffeomorph_inl_eq_range_inl`): a
-diffeomorphism carrying a point of `M₁` into `M₂` would carry the connected set `M₁` into `M₂`
-and `M₂` back into `M₁`, hence restrict to a homeomorphism `M₁ ≃ₜ M₂`.
+So on a disjoint union $`M_1 \oplus M_2` of two connected manifolds that are not homeomorphic, the
+orbit of a point of $`M_1` is exactly $`M_1`
+({forward}`TauCeti.orbit_diffeomorph_inl_eq_range_inl`): a diffeomorphism carrying a point of $`M_1`
+into $`M_2` would carry the connected set $`M_1` into $`M_2` and $`M_2` back into $`M_1`, hence
+restrict to a homeomorphism from $`M_1` to $`M_2`.
 
 ## Main results
 
-* `TauCeti.isOpen_orbit_diffeomorph`: the orbits of the diffeomorphism group are open.
-* `TauCeti.isClopen_orbit_diffeomorph`: the orbits of the diffeomorphism group are open and
+* {forward}`TauCeti.isOpen_orbit_diffeomorph`: the orbits of the diffeomorphism group are open.
+* {forward}`TauCeti.isClopen_orbit_diffeomorph`: the orbits of the diffeomorphism group are open and
   closed.
-* `TauCeti.orbit_diffeomorph_eq_univ`: on a connected manifold, the diffeomorphism group acts
-  transitively.
-* `TauCeti.mem_orbit_diffeomorph_iff`: a point `y` lies in the orbit of `x₀` exactly when the
-  connected component of `y` is diffeomorphic to the connected component of `x₀`.
-* `TauCeti.orbit_diffeomorph_eq_iUnion`: the orbit of `x₀` is the union of the connected
-  components diffeomorphic to the component of `x₀`.
-* `TauCeti.orbit_diffeomorph_inl_eq_range_inl`: on a disjoint union of two connected manifolds
-  that are not homeomorphic, the orbit of a point of the first summand is that summand.
+* {forward}`TauCeti.orbit_diffeomorph_eq_univ`: on a connected manifold, the diffeomorphism group
+  acts transitively.
+* {forward}`TauCeti.mem_orbit_diffeomorph_iff`: a point $`y` lies in the orbit of $`x_0` exactly
+  when the connected component of $`y` is diffeomorphic to the connected component of $`x_0`.
+* {forward}`TauCeti.orbit_diffeomorph_eq_iUnion`: the orbit of $`x_0` is the union of the connected
+  components diffeomorphic to the component of $`x_0`.
+* {forward}`TauCeti.orbit_diffeomorph_inl_eq_range_inl`: on a disjoint union of two connected
+  manifolds that are not homeomorphic, the orbit of a point of the first summand is that summand.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia
   (1965), §4, Homogeneity Lemma.
 -/
 
@@ -85,7 +90,7 @@ theorem isClopen_orbit_diffeomorph (hm : 1 ≤ m) (x₀ : M) :
   ⟨isClosed_orbit_of_forall_isOpen_orbit (isOpen_orbit_diffeomorph hm) x₀,
     isOpen_orbit_diffeomorph hm x₀⟩
 
-/-- **Transitivity.** The diffeomorphism group of a connected finite-dimensional boundaryless
+/-- *Transitivity.* The diffeomorphism group of a connected finite-dimensional boundaryless
 manifold acts transitively. -/
 theorem orbit_diffeomorph_eq_univ [PreconnectedSpace M] (hm : 1 ≤ m) (x₀ : M) :
     orbit (M ≃ₘ^m⟮I, I⟯ M) x₀ = univ :=
@@ -95,11 +100,13 @@ section Components
 
 variable [LocallyConnectedSpace M]
 
-/-- **Orbits on a disconnected manifold.** A point `y` lies in the orbit of `x₀` under the group of
-`C^m` self-diffeomorphisms exactly when the connected component of `y` is `C^m` diffeomorphic to the
-connected component of `x₀`, both carrying the charts restricted from `M`. The local connectedness
-of `M`, needed for its components to be open submanifolds, holds for every manifold
-(`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`). -/
+/-- *Orbits on a disconnected manifold.* A point {lean}`y` lies in the orbit of {lean}`x₀` under the
+group of $`C^m` self-diffeomorphisms exactly when the connected component of {lean}`y` is $`C^m`
+diffeomorphic to the connected component of {lean}`x₀`, both carrying the charts restricted from
+{lean}`M`. The local connectedness of {lean}`M`, needed for its components to be open submanifolds,
+holds for every manifold
+({name (scope := "TauCeti.Geometry.Manifold.Topology")}`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`).
+-/
 theorem mem_orbit_diffeomorph_iff (hm : 1 ≤ m) {x₀ y : M} :
     y ∈ orbit (M ≃ₘ^m⟮I, I⟯ M) x₀ ↔
       Nonempty ((ConnectedComponents.mk y).opens ≃ₘ^m⟮I, I⟯ (ConnectedComponents.mk x₀).opens) := by
@@ -132,8 +139,8 @@ theorem mem_orbit_diffeomorph_iff (hm : 1 ≤ m) {x₀ y : M} :
     rw [mul_smul, hh, ← hgy]
     exact inv_smul_smul g y
 
-/-- **The orbit of a point of a disconnected manifold** is the union of the connected components
-`C^m` diffeomorphic to the component of the point. -/
+/-- *The orbit of a point of a disconnected manifold* is the union of the connected components
+$`C^m` diffeomorphic to the component of the point. -/
 theorem orbit_diffeomorph_eq_iUnion (hm : 1 ≤ m) (x₀ : M) :
     orbit (M ≃ₘ^m⟮I, I⟯ M) x₀ = ⋃ (C : ConnectedComponents M)
       (_ : Nonempty (C.opens ≃ₘ^m⟮I, I⟯ (ConnectedComponents.mk x₀).opens)), (C.opens : Set M) := by
@@ -149,9 +156,9 @@ variable {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁] [Topo
   [ChartedSpace H M₂] [T2Space M₁] [T2Space M₂] [IsManifold I m M₁] [IsManifold I m M₂]
   [BoundarylessManifold I (M₁ ⊕ M₂)]
 
-/-- **Orbits on a disjoint union of non-homeomorphic connected manifolds.** If `M₁` and `M₂` are
-connected and not homeomorphic, the orbit of a point `x` of `M₁` under the group of `C^m`
-self-diffeomorphisms of `M₁ ⊕ M₂` is the summand `M₁`. -/
+/-- *Orbits on a disjoint union of non-homeomorphic connected manifolds.* If {lean}`M₁` and
+{lean}`M₂` are connected and not homeomorphic, the orbit of a point {lean}`x` of {lean}`M₁` under
+the group of $`C^m` self-diffeomorphisms of $`M_1 \oplus M_2` is the summand {lean}`M₁`. -/
 theorem orbit_diffeomorph_inl_eq_range_inl [PreconnectedSpace M₁] [PreconnectedSpace M₂]
     (hm : 1 ≤ m) (h : IsEmpty (M₁ ≃ₜ M₂)) (x : M₁) :
     orbit ((M₁ ⊕ M₂) ≃ₘ^m⟮I, I⟯ (M₁ ⊕ M₂)) (Sum.inl x : M₁ ⊕ M₂) = range Sum.inl := by

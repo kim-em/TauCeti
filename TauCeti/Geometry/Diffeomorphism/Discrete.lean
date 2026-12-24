@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeomorphism.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of a discrete manifold
 
-Every map out of a discrete space is locally constant, hence `C^n` for every `n`
-(`contMDiff_of_discreteTopology`). So on a discrete manifold `M`, for instance a manifold modelled
-on a zero-dimensional space, every bijection is a diffeomorphism
-(`Diffeomorph.ofDiscreteTopology`), and the group `Diff(M)` of self-diffeomorphisms is the full
-permutation group of `M` (`Diffeomorph.mulEquivPermOfDiscreteTopology`).
+Every map out of a discrete space is locally constant, hence $`C^n` for every $`n`
+({name}`contMDiff_of_discreteTopology`). So on a discrete manifold $`M`, for instance a manifold
+modelled on a zero-dimensional space, every bijection is a diffeomorphism
+({forward}`Diffeomorph.ofDiscreteTopology`), and the group $`\operatorname{Diff}(M)` of
+self-diffeomorphisms is the full permutation group of $`M`
+({forward}`Diffeomorph.mulEquivPermOfDiscreteTopology`).
 
-This describes evaluation `Diff(M) → M`, `g ↦ g x₀`, at a point `x₀` of a discrete manifold. The
-transpositions of `M` are diffeomorphisms, so the orbit of `x₀` is all of `M`
-(`Diffeomorph.orbit_eq_univ_of_discreteTopology`), however many points `M` has. The stabilizer
-`Diff(M, x₀)` of `x₀` permutes the other points freely, so it is trivial exactly when `x₀` has at
-most one other point (`Diffeomorph.stabilizer_eq_bot_iff_of_discreteTopology`). For `M` consisting
-of two points, evaluation is therefore a bijection `Diff(M) → M` with trivial fibre: the swap of
-the two points carries `x₀` to the other point, and only the identity fixes `x₀`
-(`Diffeomorph.stabilizer_eq_bot_of_natCard_eq_two`).
+This describes evaluation $`\operatorname{Diff}(M) \to M`, $`g \mapsto g x_0`, at a point $`x_0` of
+a discrete manifold. The transpositions of $`M` are diffeomorphisms, so the orbit of $`x_0` is all
+of $`M` ({forward}`Diffeomorph.orbit_eq_univ_of_discreteTopology`), however many points $`M` has.
+The stabilizer $`\operatorname{Diff}(M, x_0)` of $`x_0` permutes the other points freely, so it is
+trivial exactly when $`x_0` has at most one other point
+({forward}`Diffeomorph.stabilizer_eq_bot_iff_of_discreteTopology`). For $`M` consisting of two
+points, evaluation is therefore a bijection $`\operatorname{Diff}(M) \to M` with trivial fibre: the
+swap of the two points carries $`x_0` to the other point, and only the identity fixes $`x_0`
+({forward}`Diffeomorph.stabilizer_eq_bot_of_natCard_eq_two`).
 -/
 
 public section
@@ -42,8 +47,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [DiscreteTopology N]
 
 variable (I I' n) in
-/-- **Every bijection of discrete manifolds is a diffeomorphism**: both it and its inverse are
-locally constant, hence `C^n`. -/
+/-- *Every bijection of discrete manifolds is a diffeomorphism*: both it and its inverse are
+locally constant, hence $`C^n`. -/
 def ofDiscreteTopology (e : M ≃ N) : M ≃ₘ^n⟮I, I'⟯ N where
   toEquiv := e
   contMDiff_toFun := contMDiff_of_discreteTopology
@@ -58,8 +63,8 @@ theorem toEquiv_ofDiscreteTopology (e : M ≃ N) : (ofDiscreteTopology I I' n e)
   (rfl)
 
 variable (I n M) in
-/-- **The diffeomorphism group of a discrete manifold is its permutation group**, through the
-underlying permutation of a diffeomorphism (`Diffeomorph.toPerm`). -/
+/-- *The diffeomorphism group of a discrete manifold is its permutation group*, through the
+underlying permutation of a diffeomorphism ({name}`Diffeomorph.toPerm`). -/
 noncomputable def mulEquivPermOfDiscreteTopology : (M ≃ₘ^n⟮I, I⟯ M) ≃* Equiv.Perm M :=
   .ofBijective toPerm ⟨toPerm_injective, fun e ↦ ⟨ofDiscreteTopology I I n e, by
     rw [toPerm_apply, toEquiv_ofDiscreteTopology]⟩⟩
@@ -76,17 +81,18 @@ theorem mulEquivPermOfDiscreteTopology_symm_apply (e : Equiv.Perm M) :
     rw [mulEquivPermOfDiscreteTopology_apply, toEquiv_ofDiscreteTopology])
 
 variable (I n) in
-/-- **Diffeomorphisms of a discrete manifold act transitively**: the transposition of `x` and `y`
-is a diffeomorphism carrying `x` to `y`, so the orbit of every point is the whole manifold. -/
+/-- *Diffeomorphisms of a discrete manifold act transitively*: the transposition of {lean}`x` and
+$`y` is a diffeomorphism carrying {lean}`x` to $`y`, so the orbit of every point is the whole
+manifold. -/
 theorem orbit_eq_univ_of_discreteTopology (x : M) : orbit (M ≃ₘ^n⟮I, I⟯ M) x = univ := by
   classical
   exact eq_univ_of_forall fun y ↦ mem_orbit_iff.2 ⟨ofDiscreteTopology I I n (Equiv.swap x y), by
     rw [smul_def, coe_ofDiscreteTopology, Equiv.swap_apply_left]⟩
 
 variable (I n) in
-/-- **The stabilizer of a point of a discrete manifold is trivial exactly when there is at most one
-other point.** A diffeomorphism fixing `x₀` permutes the other points; when there are two of them,
-their transposition is a nontrivial diffeomorphism fixing `x₀`. -/
+/-- *The stabilizer of a point of a discrete manifold is trivial exactly when there is at most one
+other point.* A diffeomorphism fixing {lean}`x₀` permutes the other points; when there are two of
+them, their transposition is a nontrivial diffeomorphism fixing {lean}`x₀`. -/
 theorem stabilizer_eq_bot_iff_of_discreteTopology (x₀ : M) :
     stabilizer (M ≃ₘ^n⟮I, I⟯ M) x₀ = ⊥ ↔ Subsingleton {x // x ≠ x₀} := by
   classical
@@ -109,9 +115,9 @@ theorem stabilizer_eq_bot_iff_of_discreteTopology (x₀ : M) :
       exact congrArg Subtype.val (Subsingleton.elim (⟨g y, hgy⟩ : {x // x ≠ x₀}) ⟨y, hy⟩)
 
 variable (I n) in
-/-- **A discrete manifold with two points has trivial point stabilizers**: the only diffeomorphism
+/-- *A discrete manifold with two points has trivial point stabilizers*: the only diffeomorphism
 fixing one point is the identity, while the swap of the two points carries it to the other one
-(`Diffeomorph.orbit_eq_univ_of_discreteTopology`). -/
+({name}`Diffeomorph.orbit_eq_univ_of_discreteTopology`). -/
 theorem stabilizer_eq_bot_of_natCard_eq_two (hM : Nat.card M = 2) (x₀ : M) :
     stabilizer (M ≃ₘ^n⟮I, I⟯ M) x₀ = ⊥ := by
   obtain ⟨a, b, -, hab⟩ := Nat.card_eq_two_iff.1 hM

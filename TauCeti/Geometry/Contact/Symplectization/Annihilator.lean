@@ -12,77 +12,88 @@ public import TauCeti.Geometry.Symplectic.Manifold.Opens
 public import TauCeti.Topology.VectorBundle.EulerClass
 import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectization of a contact structure
 
-Let `ξ` be a contact structure on a finite-dimensional manifold `M`: a smooth hyperplane field with
-nondegenerate Levi form (`TauCeti.IsContactDistribution`), with no defining one-form or
-coorientation chosen. Its *annihilator line* `ξ⁰ ⊂ T*M` consists of the covectors vanishing on the
-contact hyperplanes. It is canonically the dual `L*` of the contact line `L = TM ⧸ ξ`, and it is a
-smooth line subbundle of `T*M`
-(`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`). Its manifold
+Let $`\xi` be a contact structure on a finite-dimensional manifold $`M`: a smooth hyperplane field
+with nondegenerate Levi form ({name}`TauCeti.IsContactDistribution`), with no defining one-form or
+coorientation chosen. Its _annihilator line_ $`\xi^0 \subset T\cdot M` consists of the covectors
+vanishing on the contact hyperplanes. It is canonically the dual $`L^*` of the contact line
+$`L = TM / \xi`, and it is a smooth line subbundle of $`T\cdot M`
+({name}`TauCeti.IsContMDiffDistribution.isSmoothEmbedding_annihilatorInclusion`). Its manifold
 structure is that of the rank-one annihilator bundle
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`, which the statements below install as a
-local instance.
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`, which the statements below install
+as a local instance.
 
-The *symplectization* of `ξ` is the complement `ξ⁰ ∖ 0` of the zero section. It carries the
-tautological one-form
+The _symplectization_ of $`\xi` is the complement $`\xi^0 \setminus 0` of the zero section. It
+carries the tautological one-form
 
-`θ_z(v) = z(dπ v)`,
+$`\theta_z(v) = z(d\pi\, v)`,
 
-the pullback of the Liouville form `λ` of `T*M` along the inclusion `j : ξ⁰ → T*M`
-(`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`, with
-`TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`). This file proves that `dθ` is a
-symplectic form on `ξ⁰ ∖ 0`
-(`IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`).
-With the conventions `ω = -dλ` of the cotangent bundle, `dθ = j^* dλ = -j^* ω`
-(`TauCeti.IsContactDistribution.mextDerivₗ_annihilatorLiouvilleForm`), so `j` restricted to
-`ξ⁰ ∖ 0` is a symplectic embedding into `(T*M, -ω)`, and `λ_ξ = -θ` is a primitive of `dθ` in the
-convention `ω = -dλ` for exact symplectic manifolds.
+the pullback of the Liouville form $`\lambda` of $`T\cdot M` along the inclusion
+$`j : \xi^0 \to T\cdot M` ({forward}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`, with
+{forward}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`). This file proves that
+$`d\theta` is a symplectic form on $`\xi^0 \setminus 0`
+({forward (full := TauCeti.IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm)}`IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`).
+With the conventions $`\omega = -d\lambda` of the cotangent bundle,
+$`d\theta = j^* d\lambda = -j^* \omega`
+({forward}`TauCeti.IsContactDistribution.mextDerivₗ_annihilatorLiouvilleForm`), so $`j` restricted
+to $`\xi^0 \setminus 0` is a symplectic embedding into $`(T\cdot M, -\omega)`, and
+$`\lambda_\xi = -\theta` is a primitive of $`d\theta` in the convention $`\omega = -d\lambda` for
+exact symplectic manifolds.
 
 No coorientation is needed, so this also covers contact structures that are not the kernel of any
-global one-form. When `ξ = ker α` for a contact form `α`, the covectors `eᵗ α_x` form one of the two
-halves of `ξ⁰ ∖ 0` (`TauCeti.SmoothForm.mem_range_symplectizationToCotangent_or_neg_iff`), and the
-map `(t, x) ↦ eᵗ α_x` pulls `λ` back to the symplectization form `eᵗ α`
-(`TauCeti.SmoothForm.mpullback_symplectizationToCotangent_liouvilleForm`).
+global one-form. When $`\xi = \ker \alpha` for a contact form $`\alpha`, the covectors
+$`e^t \alpha_x` form one of the two halves of $`\xi^0 \setminus 0`
+({name}`TauCeti.SmoothForm.mem_range_symplectizationToCotangent_or_neg_iff`), and the map
+$`(t, x) \mapsto e^t \alpha_x` pulls $`\lambda` back to the symplectization form $`e^t \alpha`
+({name}`TauCeti.SmoothForm.mpullback_symplectizationToCotangent_liouvilleForm`).
 
-Nondegeneracy is a local statement. Near a point `x` the structure `ξ` is the kernel of a smooth
-one-form `α` that is a contact form there
-(`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`). A nonzero covector of
-`ξ⁰` over `x` is `± eᵗ α_x`; replacing `α` by `-α` if necessary, it is `eᵗ α_x`. Near `(t, x)` the
-map `(s, y) ↦ eˢ α_y` factors through `ξ⁰` as `j ∘ κ`, with `κ` smooth because `j` is a smooth
-embedding. It pulls `θ` back to `eᵗ α`, whose exterior derivative is nondegenerate at `(t, x)`
-(`TauCeti.SmoothForm.nondegenerate_bilinFormAt_mextDerivₗ_symplectization_iff`). So the
-differential of `κ` at `(t, x)` is injective, hence bijective between these spaces of dimension
-`dim M + 1`, and `dθ` is nondegenerate at `eᵗ α_x`.
+Nondegeneracy is a local statement. Near a point $`x` the structure $`\xi` is the kernel of a smooth
+one-form $`\alpha` that is a contact form there
+({name}`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`). A nonzero covector
+of $`\xi^0` over $`x` is $`\pm e^t \alpha_x`; replacing $`\alpha` by $`-\alpha` if necessary, it is
+$`e^t \alpha_x`. Near $`(t, x)` the map $`(s, y) \mapsto e^s \alpha_y` factors through $`\xi^0` as
+$`j \circ \kappa`, with $`\kappa` smooth because $`j` is a smooth embedding. It pulls $`\theta` back
+to $`e^t \alpha`, whose exterior derivative is nondegenerate at $`(t, x)`
+({name}`TauCeti.SmoothForm.nondegenerate_bilinFormAt_mextDerivₗ_symplectization_iff`). So the
+differential of $`\kappa` at $`(t, x)` is injective, hence bijective between these spaces of
+dimension $`\dim M + 1`, and $`d\theta` is nondegenerate at $`e^t \alpha_x`.
 
 ## Main definitions
 
-* `TauCeti.IsContactDistribution.annihilatorLiouvilleForm`: the tautological one-form `θ` on `ξ⁰`.
-* `TauCeti.IsContactDistribution.annihilatorPunctured`: the open set `ξ⁰ ∖ 0`.
+* {forward}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm`: the tautological one-form
+  $`\theta` on $`\xi^0`.
+* {forward}`TauCeti.IsContactDistribution.annihilatorPunctured`: the open set $`\xi^0 \setminus 0`.
 
 ## Main results
 
-* `TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`: `θ_z(v) = z(dπ v)`.
-* `TauCeti.IsContactDistribution.mextDerivₗ_annihilatorLiouvilleForm`: `dθ = j^* dλ = -j^* ω`.
-* `TauCeti.IsContactDistribution.nondegenerate_bilinFormAt_mextDerivₗ_annihilatorLiouvilleForm`:
-  `dθ` is nondegenerate at every nonzero covector of `ξ⁰`.
-* `IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`:
-  `dθ` is a symplectic form on `ξ⁰ ∖ 0`.
-* `TauCeti.IsContactDistribution.exists_lift_symplectizationToCotangent`: every nonzero covector
-  `z ∈ ξ⁰` is `eᵗ β_x` for a local contact form `β` (up to sign), and `(s, y) ↦ eˢ β_y` lifts to
-  `ξ⁰` near `(t, x)`; such lifts pull `dθ` back to `d(eˢ β)`
-  (`TauCeti.IsContactDistribution.eval₂_mextDerivₗ_annihilatorLiouvilleForm_mfderiv`) and have
-  bijective differential at `(t, x)`
-  (`TauCeti.IsContactDistribution.bijective_mfderiv_of_eventuallyEq`).
+* {forward}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`:
+  $`\theta_z(v) = z(d\pi\, v)`.
+* {forward}`TauCeti.IsContactDistribution.mextDerivₗ_annihilatorLiouvilleForm`:
+  $`d\theta = j^* d\lambda = -j^* \omega`.
+* {forward}`TauCeti.IsContactDistribution.nondegenerate_bilinFormAt_mextDerivₗ_annihilatorLiouvilleForm`:
+  $`d\theta` is nondegenerate at every nonzero covector of $`\xi^0`.
+* {forward (full := TauCeti.IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm)}`IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`:
+  $`d\theta` is a symplectic form on $`\xi^0 \setminus 0`.
+* {forward}`TauCeti.IsContactDistribution.exists_lift_symplectizationToCotangent`: every nonzero
+  covector $`z \in \xi^0` is $`e^t \beta_x` for a local contact form $`\beta` (up to sign), and
+  $`(s, y) \mapsto e^s \beta_y` lifts to $`\xi^0` near $`(t, x)`; such lifts pull $`d\theta` back to
+  $`d(e^s \beta)`
+  ({forward}`TauCeti.IsContactDistribution.eval₂_mextDerivₗ_annihilatorLiouvilleForm_mfderiv`) and
+  have bijective differential at $`(t, x)`
+  ({forward}`TauCeti.IsContactDistribution.bijective_mfderiv_of_eventuallyEq`).
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Springer, 1989,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Springer, 1989,
   Appendix 4 (the symplectification of a contact manifold as the nonzero covectors annihilating
   the contact hyperplanes).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 and Appendix B (symplectization of a contact structure).
 -/
 
@@ -103,14 +114,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] {ξ : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := IsManifold.of_le (n := ∞) (by simp)
 
 omit [FiniteDimensional ℝ E] in
-/-- A nonzero covector `z` annihilating `ξ` over a point `x` of an open set `W` on which a one-form
-`α` defines `ξ` and is a contact form is `eᵗ β_x` for `β = α` or `β = -α`, and `β` has the same
-properties on `W`. -/
+/-- A nonzero covector {lean}`z` annihilating {lean}`ξ` over a point $`x` of an open set {lean}`W`
+on which a one-form {lean}`α` defines {lean}`ξ` and is a contact form is $`e^t \beta_x` for
+$`\beta = \alpha` or $`\beta = -\alpha`, and $`\beta` has the same properties on {lean}`W`. -/
 private theorem exists_symplectizationToCotangent_eq {α : SmoothForm I M ℝ 1} {W : Set M}
     (hα : ∀ y ∈ W, RoughForm.ker α.val y = ξ y ∧ IsContactFormAt α.val y)
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hzW : z.proj ∈ W)
@@ -137,13 +148,15 @@ private theorem exists_symplectizationToCotangent_eq {α : SmoothForm I M ℝ 1}
 
 variable [Nonempty M] (hξ : IsContactDistribution I ∞ ξ)
 
-/-- The **tautological one-form** `θ` on the annihilator line `ξ⁰ ⊂ T*M` of a contact structure:
-the pullback of the Liouville form of `T*M` along the inclusion `ξ⁰ → T*M`, so that
-`θ_z(v) = z(dπ v)` (`TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`). Here `ξ⁰`
-carries the manifold structure of the rank-one annihilator bundle
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`. The exterior derivative of `θ` is a
-symplectic form on the complement of the zero section
-(`IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`). -/
+/-- The *tautological one-form* $`\theta` on the annihilator line $`\xi^0 \subset T\cdot M` of a
+contact structure: the pullback of the Liouville form of $`T\cdot M` along the inclusion
+$`\xi^0 \to T\cdot M`, so that $`\theta_z(v) = z(d\pi\, v)`
+({forward}`TauCeti.IsContactDistribution.annihilatorLiouvilleForm_apply`). Here $`\xi^0` carries the
+manifold structure of the rank-one annihilator bundle
+{name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`. The exterior derivative of $`\theta`
+is a symplectic form on the complement of the zero section
+({forward}`IsContactDistribution.isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm`).
+-/
 def annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -158,8 +171,8 @@ def annihilatorLiouvilleForm :
     (hξ.isContMDiffDistribution.contMDiff_annihilatorInclusion hξ.finrank_sub_one_add_one)
     (liouvilleForm I M)
 
-/-- The tautological one-form of `ξ⁰` is the pullback of the Liouville form of `T*M` along the
-inclusion `ξ⁰ → T*M`. -/
+/-- The tautological one-form of $`\xi^0` is the pullback of the Liouville form of $`T\cdot M` along
+the inclusion $`\xi^0 \to T\cdot M`. -/
 theorem annihilatorLiouvilleForm_def :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -171,9 +184,9 @@ theorem annihilatorLiouvilleForm_def :
         (liouvilleForm I M) :=
   (rfl)
 
-/-- **The tautological one-form is tautological.** At a covector `z ∈ ξ⁰` the form `θ` applies `z`
-to the image of a tangent vector under the derivative of the bundle projection:
-`θ_z(v) = z(dπ v)`. -/
+/-- *The tautological one-form is tautological.* At a covector $`z \in \xi^0` the form $`\theta`
+applies {lean}`z` to the image of a tangent vector under the derivative of the bundle projection:
+$`\theta_z(v) = z(d\pi\, v)`. -/
 theorem annihilatorLiouvilleForm_apply
     (z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -196,9 +209,10 @@ theorem annihilatorLiouvilleForm_apply
         z).mdifferentiableAt (by simp)),
     Matrix.cons_val_zero, annihilatorInclusion_apply]
 
-/-- **The symplectic form of the symplectization.** The exterior derivative of the tautological
-one-form of `ξ⁰` is the pullback of `dλ` along the inclusion `ξ⁰ → T*M`. With the canonical
-symplectic form `ω = -dλ` of `T*M`, this says that `dθ = -j^* ω`. -/
+/-- *The symplectic form of the symplectization.* The exterior derivative of the tautological
+one-form of $`\xi^0` is the pullback of $`d\lambda` along the inclusion $`\xi^0 \to T\cdot M`. With
+the canonical symplectic form $`\omega = -d\lambda` of $`T\cdot M`, this says that
+$`d\theta = -j^* \omega`. -/
 theorem mextDerivₗ_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one
@@ -222,8 +236,9 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteD
   [IsManifold J ∞ X]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ EX] [Nonempty M] in
-/-- If `j ∘ κ` agrees near `p` with the map `(s, y) ↦ eˢ α_y` into `T*M`, then `κ` pulls
-`j^* dλ` back at `p` to the exterior derivative of the symplectization form `eˢ α`. -/
+/-- If $`j \circ \kappa` agrees near {lean}`p` with the map $`(s, y) \mapsto e^s \alpha_y` into
+$`T\cdot M`, then {lean}`κ` pulls $`j^* d\lambda` back at {lean}`p` to the exterior derivative of
+the symplectization form $`e^s \alpha`. -/
 private theorem eval₂_mpullback_mfderiv_of_eventuallyEq {j : X → CotangentBundle I M}
     (hj : ContMDiff J (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ j) {κ : ℝ × M → X} {α : SmoothForm I M ℝ 1}
     {p : ℝ × M} (hev : j ∘ κ =ᶠ[𝓝 p] α.symplectizationToCotangent)
@@ -248,9 +263,9 @@ private theorem eval₂_mpullback_mfderiv_of_eventuallyEq {j : X → CotangentBu
   rw [h₁, h₂, hev.mpullback_eq]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ EX] [Nonempty M] in
-/-- If `j ∘ κ` agrees near `p = (t, x)` with the map `(s, y) ↦ eˢ α_y`, where `α` is a contact form
-at `x`, and the differential of `κ` at `p` is surjective, then `j^* dλ` is nondegenerate at
-`κ p`. -/
+/-- If $`j \circ \kappa` agrees near $`p = (t, x)` with the map $`(s, y) \mapsto e^s \alpha_y`,
+where {lean}`α` is a contact form at $`x`, and the differential of {lean}`κ` at {lean}`p` is
+surjective, then $`j^* d\lambda` is nondegenerate at {lean}`κ p`. -/
 private theorem nondegenerate_bilinFormAt_mpullback_of_eventuallyEq {j : X → CotangentBundle I M}
     (hj : ContMDiff J (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ j) {κ : ℝ × M → X} {α : SmoothForm I M ℝ 1}
     {p : ℝ × M} (hev : j ∘ κ =ᶠ[𝓝 p] α.symplectizationToCotangent)
@@ -275,9 +290,9 @@ private theorem nondegenerate_bilinFormAt_mpullback_of_eventuallyEq {j : X → C
 end Lift
 
 omit [FiniteDimensional ℝ E] [Nonempty M] in
-/-- Over an open set `W` on which a one-form `α` defines `ξ`, the map `(s, y) ↦ eˢ α_y` lifts
-near `(t, x)`, with `x ∈ W`, to a map `κ` into `ξ⁰` which is smooth at `(t, x)` and sends it to
-the covector `eᵗ α_x`. -/
+/-- Over an open set {lean}`W` on which a one-form {lean}`α` defines {lean}`ξ`, the map
+$`(s, y) \mapsto e^s \alpha_y` lifts near $`(t, x)`, with $`x \in W`, to a map $`\kappa` into
+$`\xi^0` which is smooth at $`(t, x)` and sends it to the covector $`e^t \alpha_x`. -/
 private theorem exists_lift_annihilatorInclusion
     [FiberBundle (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x]
     (hj : IsSmoothEmbedding (I.prod 𝓘(ℝ, Fin 1 → ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
@@ -317,8 +332,8 @@ private theorem exists_lift_annihilatorInclusion
 
 /-! ### The symplectization -/
 
-/-- The **symplectization** `ξ⁰ ∖ 0` of a contact structure `ξ`: the open set of nonzero covectors
-annihilating `ξ`. -/
+/-- The *symplectization* $`\xi^0 \setminus 0` of a contact structure {lean}`ξ`: the open set of
+nonzero covectors annihilating {lean}`ξ`. -/
 def annihilatorPunctured :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     TopologicalSpace.Opens (TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x) :=
@@ -331,17 +346,19 @@ theorem mem_annihilatorPunctured {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annih
     z ∈ hξ.annihilatorPunctured ↔ z.snd ≠ 0 :=
   mem_zeroSectionCompl
 
-/-- The symplectization `ξ⁰ ∖ 0` is the complement of the zero section of the annihilator line. -/
+/-- The symplectization $`\xi^0 \setminus 0` is the complement of the zero section of the
+annihilator line. -/
 theorem coe_annihilatorPunctured :
     (hξ.annihilatorPunctured : Set (TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x)) =
       zeroSectionCompl (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x := by
   ext z
   rw [SetLike.mem_coe, mem_annihilatorPunctured, mem_zeroSectionCompl]
 
-/-- **Local charts of the symplectization pull back `dθ` to `d(eˢ β)`.** If `κ : ℝ × M → ξ⁰` is
-differentiable at `p` and, composed with the inclusion `ξ⁰ → T*M`, agrees near `p` with the map
-`(s, y) ↦ eˢ β_y`, then `κ` pulls `dθ` back at `p` to the exterior derivative of the
-symplectization form `eˢ β`: `dθ_(κ p)(dκ u, dκ u') = d(eˢ β)_p(u, u')`. -/
+/-- *Local charts of the symplectization pull back $`d\theta` to $`d(e^s \beta)`.* If
+$`\kappa : \mathbb{R} \times M \to \xi^0` is differentiable at {lean}`p` and, composed with the
+inclusion $`\xi^0 \to T\cdot M`, agrees near {lean}`p` with the map $`(s, y) \mapsto e^s \beta_y`,
+then {lean}`κ` pulls $`d\theta` back at {lean}`p` to the exterior derivative of the symplectization
+form $`e^s \beta`: $`d\theta_{\kappa(p)}(d\kappa\, u, d\kappa\, u') = d(e^s \beta)_p(u, u')`. -/
 theorem eval₂_mextDerivₗ_annihilatorLiouvilleForm_mfderiv
     {κ : ℝ × M → TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} {β : SmoothForm I M ℝ 1}
     {p : ℝ × M}
@@ -363,11 +380,12 @@ theorem eval₂_mextDerivₗ_annihilatorLiouvilleForm_mfderiv
   rw [mextDerivₗ_annihilatorLiouvilleForm]
   exact eval₂_mpullback_mfderiv_of_eventuallyEq _ hev hκ u u'
 
-/-- **Local charts of the symplectization have bijective differential.** If
-`κ : ℝ × M → ξ⁰` is differentiable at `p = (t, x)` and, composed with the inclusion `ξ⁰ → T*M`,
-agrees near `p` with the map `(s, y) ↦ eˢ β_y`, where `β` is a contact form at `x`, then the
-differential of `κ` at `p` is bijective: it carries the nondegenerate form `d(eˢ β)` to `dθ`, so
-it is injective, and its source and target both have dimension `dim M + 1`. -/
+/-- *Local charts of the symplectization have bijective differential.* If
+$`\kappa : \mathbb{R} \times M \to \xi^0` is differentiable at $`p = (t, x)` and, composed with the
+inclusion $`\xi^0 \to T\cdot M`, agrees near {lean}`p` with the map $`(s, y) \mapsto e^s \beta_y`,
+where {lean}`β` is a contact form at $`x`, then the differential of {lean}`κ` at {lean}`p` is
+bijective: it carries the nondegenerate form $`d(e^s \beta)` to $`d\theta`, so it is injective, and
+its source and target both have dimension $`\dim M + 1`. -/
 theorem bijective_mfderiv_of_eventuallyEq
     {κ : ℝ × M → TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} {β : SmoothForm I M ℝ 1}
     {p : ℝ × M}
@@ -398,11 +416,12 @@ theorem bijective_mfderiv_of_eventuallyEq
 
 variable [T2Space M]
 
-/-- **Local trivializations of the symplectization through a nonzero covector.** A nonzero
-covector `z` of `ξ⁰` over `x` is `eᵗ β_x` for a one-form `β` which defines `ξ` near `x` and is a
-contact form at `x`, and near `(t, x)` the map `(s, y) ↦ eˢ β_y` lifts to a map `κ : ℝ × M → ξ⁰`
-smooth at `(t, x)` with `κ (t, x) = z`. Such a `β` exists whether or not `ξ` is coorientable; it
-is a local contact form of `ξ` or its negative. -/
+/-- *Local trivializations of the symplectization through a nonzero covector.* A nonzero covector
+{lean}`z` of $`\xi^0` over $`x` is $`e^t \beta_x` for a one-form $`\beta` which defines {lean}`ξ`
+near $`x` and is a contact form at $`x`, and near $`(t, x)` the map $`(s, y) \mapsto e^s \beta_y`
+lifts to a map $`\kappa : \mathbb{R} \times M \to \xi^0` smooth at $`(t, x)` with
+$`\kappa (t, x) = z`. Such a $`\beta` exists whether or not {lean}`ξ` is coorientable; it is a local
+contact form of {lean}`ξ` or its negative. -/
 theorem exists_lift_symplectizationToCotangent
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hz : z.snd ≠ 0) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -426,8 +445,9 @@ theorem exists_lift_symplectizationToCotangent
   exact ⟨β, t, κ, Filter.eventually_of_mem (hW.mem_nhds hxW) fun y hy ↦
     (SmoothForm.kerDistribution_eq_ker β y).trans (hβ y hy).1, (hβ _ hxW).2, hκp, hev, hκ⟩
 
-/-- **The symplectization of a contact structure is nondegenerate.** The exterior derivative of
-the tautological one-form of `ξ⁰` is nondegenerate at every nonzero covector annihilating `ξ`. -/
+/-- *The symplectization of a contact structure is nondegenerate.* The exterior derivative of the
+tautological one-form of $`\xi^0` is nondegenerate at every nonzero covector annihilating {lean}`ξ`.
+-/
 theorem nondegenerate_bilinFormAt_mextDerivₗ_annihilatorLiouvilleForm
     {z : TotalSpace (Fin 1 → ℝ) fun x ↦ annihilatorSpace I ξ x} (hz : z.snd ≠ 0) :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
@@ -448,9 +468,10 @@ theorem nondegenerate_bilinFormAt_mextDerivₗ_annihilatorLiouvilleForm
   exact nondegenerate_bilinFormAt_mpullback_of_eventuallyEq hj.contMDiff hev hκd hβ
     (hξ.bijective_mfderiv_of_eventuallyEq hev hβ hκd).2
 
-/-- **The symplectization of a contact structure is a symplectic manifold.** The exterior
-derivative `dθ` of the tautological one-form restricts to a symplectic form on the open set
-`ξ⁰ ∖ 0` of nonzero covectors annihilating `ξ`. No coorientation of `ξ` is needed. -/
+/-- *The symplectization of a contact structure is a symplectic manifold.* The exterior derivative
+$`d\theta` of the tautological one-form restricts to a symplectic form on the open set
+$`\xi^0 \setminus 0` of nonzero covectors annihilating {lean}`ξ`. No coorientation of {lean}`ξ` is
+needed. -/
 theorem isSymplectic_mpullback_subtype_val_mextDerivₗ_annihilatorLiouvilleForm :
     letI := hξ.isContMDiffDistribution.annihilatorFiberBundle hξ.finrank_sub_one_add_one
     haveI := hξ.isContMDiffDistribution.annihilatorVectorBundle hξ.finrank_sub_one_add_one

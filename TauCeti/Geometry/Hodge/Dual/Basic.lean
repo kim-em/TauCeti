@@ -7,54 +7,62 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.Geometry.Hodge.WeilOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a pure Hodge structure
 
-The dual `V^*` of a pure Hodge structure of weight `n` is a pure Hodge structure of weight `-n`
-on the complex dual space: its filtration step at index `p` is the annihilator of the filtration
-step of index `1 - p` of the original structure, and its conjugation is the twisted transpose of
-the original conjugation, sending a functional `φ` to `v ↦ conj (φ (ω v))`.
-The dual pairing then respects Hodge components of complementary indices: the `p`-th component
-of the dual pairs nontrivially only against the component of index `-p`, and, when `W` is
-finite-dimensional, has the same dimension as the `(-p)`-th component, so dualizing reflects
-the table of Hodge numbers. The pairing is invariant under the Weil operators, so the Weil
-operator of the dual is the transpose of the inverse Weil operator.
+The dual $`V^*` of a pure Hodge structure of weight $`n` is a pure Hodge structure of weight $`-n`
+on the complex dual space: its filtration step at index $`p` is the annihilator of the filtration
+step of index $`1 - p` of the original structure, and its conjugation is the twisted transpose of
+the original conjugation, sending a functional $`\varphi` to
+$`v \mapsto \operatorname{conj}(\varphi(\omega(v)))`. The dual pairing then respects Hodge
+components of complementary indices: the $`p`-th component of the dual pairs nontrivially only
+against the component of index $`-p`, and, when $`W` is finite-dimensional, has the same dimension
+as the $`(-p)`-th component, so dualizing reflects the table of Hodge numbers. The pairing is
+invariant under the Weil operators, so the Weil operator of the dual is the transpose of the inverse
+Weil operator.
 
-For an integral pure Hodge structure the dual is carried by the dual lattice `Hom_ℤ(V, ℤ)`: the
-complex dual of the complexification is a complexification of the dual lattice, whose lattice
-conjugation is the twisted transpose (`TauCeti.Hodge.latticeConjugation_dual`). Dualizing is
-contravariantly functorial in morphisms, at both the complex and the integral level.
+For an integral pure Hodge structure the dual is carried by the dual lattice
+$`\operatorname{Hom}_{\mathbb{Z}}(V, \mathbb{Z})`: the complex dual of the complexification is a
+complexification of the dual lattice, whose lattice conjugation is the twisted transpose
+({name}`TauCeti.Hodge.latticeConjugation_dual`). Dualizing is contravariantly functorial in
+morphisms, at both the complex and the integral level.
 
 This is the dual companion to tensor products of pure Hodge structures, following Deligne,
-*Théorie de Hodge II*, §2.1, and Peters–Steenbrink, *Mixed Hodge Structures*, §2.1; the internal
+_Théorie de Hodge II_, §2.1, and Peters–Steenbrink, _Mixed Hodge Structures_, §2.1; the internal
 Hom of two pure Hodge structures is the tensor product of the dual of the source with the target.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.dual`: the dual pure Hodge structure, of weight `-n`; its
-  conjugation is the twisted transpose `TauCeti.Hodge.Conjugation.dual`, and the opposedness of
-  its filtration holds since dual annihilators carry complements to complements.
-* `TauCeti.Hodge.HodgeStructureOn.dual_F`, `…dual_conjF`: the step of the dual filtration at
-  index `p` is the annihilator of the original step `1 - p`, and the conjugate step is the
-  annihilator of the original conjugate step `1 - p`.
-* `TauCeti.Hodge.HodgeStructureOn.dual_piece`: the components of the dual structure are
+* {forward}`TauCeti.Hodge.HodgeStructureOn.dual`: the dual pure Hodge structure, of weight $`-n`;
+  its conjugation is the twisted transpose {name}`TauCeti.Hodge.Conjugation.dual`, and the
+  opposedness of its filtration holds since dual annihilators carry complements to complements.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.dual_F`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.dual_conjF`: the step of the dual filtration at index
+  $`p` is the annihilator of the original step $`1 - p`, and the conjugate step is the annihilator
+  of the original conjugate step $`1 - p`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.dual_piece`: the components of the dual structure are
   annihilators of sums of complementary filtration steps.
-* `TauCeti.Hodge.HodgeStructureOn.finrank_dual_piece`: when `W` is finite-dimensional, the
-  dimension of the `p`-th component of the dual equals that of the `(-p)`-th component.
-* `TauCeti.Hodge.HodgeStructureOn.apply_eq_zero_of_mem_piece_of_ne`: the dual pairing vanishes
-  between components unless their indices are complementary.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_dual`: the Weil operator of the dual is the
+* {forward}`TauCeti.Hodge.HodgeStructureOn.finrank_dual_piece`: when $`W` is finite-dimensional, the
+  dimension of the $`p`-th component of the dual equals that of the $`(-p)`-th component.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.apply_eq_zero_of_mem_piece_of_ne`: the dual pairing
+  vanishes between components unless their indices are complementary.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_dual`: the Weil operator of the dual is the
   transpose of the inverse Weil operator, so that the dual pairing is Weil-invariant
-  (`TauCeti.Hodge.HodgeStructureOn.weilOperator_dual_apply_weilOperator`).
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism.dualMap`: the transpose of a morphism of pure Hodge
-  structures is a morphism between the duals.
-* `TauCeti.Hodge.HodgeStructure.dual`: the dual of an integral pure Hodge structure, on the dual
-  lattice, with `TauCeti.Hodge.HodgeStructure.dual_F`, `…dual_piece` and `…dual_weilOperator`
-  identifying its filtration, components and Weil operator with those of the complex dual.
-* `TauCeti.Hodge.HodgeStructure.Hom.dualMap`: the transpose of a morphism of integral pure Hodge
-  structures, with `TauCeti.Hodge.HodgeStructure.Hom.dualMap_id` and `…dualMap_comp` its
-  contravariant functoriality.
+  ({forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_dual_apply_weilOperator`).
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.dualMap`: the transpose of a morphism of pure
+  Hodge structures is a morphism between the duals.
+* {forward}`TauCeti.Hodge.HodgeStructure.dual`: the dual of an integral pure Hodge structure, on the
+  dual lattice, with {forward}`TauCeti.Hodge.HodgeStructure.dual_F`,
+  {forward}`TauCeti.Hodge.HodgeStructure.dual_piece` and
+  {forward}`TauCeti.Hodge.HodgeStructure.dual_weilOperator` identifying its filtration, components
+  and Weil operator with those of the complex dual.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.dualMap`: the transpose of a morphism of integral pure
+  Hodge structures, with {forward}`TauCeti.Hodge.HodgeStructure.Hom.dualMap_id` and
+  {forward}`TauCeti.Hodge.HodgeStructure.Hom.dualMap_comp` its contravariant functoriality.
 -/
 
 public section
@@ -84,12 +92,12 @@ private theorem isCompl_dual_annihilator (hs : HodgeStructureOn W ω n) (p : ℤ
 
 variable (hs : HodgeStructureOn W ω n)
 
-/-- **The dual pure Hodge structure**, of weight `-n`.
+/-- *The dual pure Hodge structure*, of weight $`-n`.
 
-Its filtration step at index `p` is the annihilator of the original filtration step of index
-`1 - p`; its conjugation is the twisted transpose `TauCeti.Hodge.Conjugation.dual`. Opposedness
-of the dual filtration rests on the fact that dual annihilators carry complements to
-complements (`Subspace.isCompl_dualAnnihilator`). -/
+Its filtration step at index $`p` is the annihilator of the original filtration step of index
+$`1 - p`; its conjugation is the twisted transpose {name}`TauCeti.Hodge.Conjugation.dual`.
+Opposedness of the dual filtration rests on the fact that dual annihilators carry complements to
+complements ({name}`Subspace.isCompl_dualAnnihilator`). -/
 noncomputable def dual :
     HodgeStructureOn (Module.Dual ℂ W) ω.dual (-n) where
   F p := (hs.F (1 - p)).dualAnnihilator
@@ -126,8 +134,8 @@ theorem dual_piece (p : ℤ) :
 
 section Dimension
 
-/-- If `B` complements a submodule `C ≤ A`, the part of `A` complementary to `B` together with
-`C` fills `A`. -/
+/-- If {lean}`B` complements a submodule $`C \le A`, the part of {lean}`A` complementary to
+{lean}`B` together with {lean}`C` fills {lean}`A`. -/
 private theorem finrank_inf_add_finrank_eq_finrank {A B C : Submodule ℂ W}
     (hcompl : IsCompl C B) (hCA : C ≤ A) [Module.Finite ℂ W] :
     Module.finrank ℂ ↥(A ⊓ B) + Module.finrank ℂ ↥C = Module.finrank ℂ ↥A := by
@@ -148,8 +156,8 @@ private theorem finrank_inf_add_finrank_eq_finrank {A B C : Submodule ℂ W}
   rw [disjoint_iff.mp hdisj, finrank_bot, add_zero, hsup] at key
   omega
 
-/-- The dimension of the `p`-th component of the dual Hodge structure equals the dimension of
-the `(-p)`-th component: dualizing reflects the table of Hodge numbers. -/
+/-- The dimension of the {lean}`p`-th component of the dual Hodge structure equals the dimension of
+the $`(-p)`-th component: dualizing reflects the table of Hodge numbers. -/
 theorem finrank_dual_piece [Module.Finite ℂ W] (p : ℤ) :
     Module.finrank ℂ ((hs.dual).piece p) = Module.finrank ℂ (hs.piece (-p)) := by
   have hnpp : n - -p = n + p := by ring
@@ -173,9 +181,9 @@ theorem finrank_dual_piece [Module.Finite ℂ W] (p : ℤ) :
 
 end Dimension
 
-/-- A functional in the `p`-th component of the dual vanishes on every component whose index is
-not `-p`: the dual pairing pairs the `p`-th component of the dual only against the component of
-complementary index. -/
+/-- A functional in the {lean}`p`-th component of the dual vanishes on every component whose index
+is not $`-p`: the dual pairing pairs the {lean}`p`-th component of the dual only against the
+component of complementary index. -/
 theorem apply_eq_zero_of_mem_piece_of_ne {a p : ℤ}
     {u : W} {φ : Module.Dual ℂ W} (hu : u ∈ hs.piece a) (hφ : φ ∈ (hs.dual).piece p)
     (hne : a ≠ -p) :
@@ -191,9 +199,9 @@ theorem apply_eq_zero_of_mem_piece_of_ne {a p : ℤ}
 
 section WeilOperator
 
-/-- The scalar by which the inverse Weil operator acts on the component of index `-p` and weight
-`n` is the scalar by which the Weil operator of the dual acts on the component of index `p` and
-weight `-n`: `(-1)^n i^{-2p-n} = i^{2p+n}` since `i^4 = 1`. -/
+/-- The scalar by which the inverse Weil operator acts on the component of index $`-p` and weight
+{lean}`n` is the scalar by which the Weil operator of the dual acts on the component of index
+{lean}`p` and weight $`-n`: $`(-1)^n i^{-2p-n} = i^{2p+n}` since $`i^4 = 1`. -/
 private theorem neg_one_zpow_mul_I_zpow (n p : ℤ) :
     (-1 : ℂ) ^ n * Complex.I ^ (2 * -p - n) = Complex.I ^ (2 * p + n) := by
   -- Split the exponent on the right as `2p + n = 2n + (2(-p) - n) + 4p`: the summand `2(-p) - n`
@@ -203,10 +211,10 @@ private theorem neg_one_zpow_mul_I_zpow (n p : ℤ) :
     zpow_add₀ Complex.I_ne_zero, zpow_mul, zpow_mul]
   simp
 
-/-- **The Weil operator of the dual is the transpose of the inverse Weil operator.** On the
-`p`-th component of the dual, of weight `-n`, it acts by `i^{2p+n}`, and that is the inverse of
-the scalar `i^{-2p-n}` by which the Weil operator acts on the complementary component of index
-`-p`. -/
+/-- *The Weil operator of the dual is the transpose of the inverse Weil operator.* On the
+$`p`-th component of the dual, of weight $`-n`, it acts by $`i^{2p+n}`, and that is the inverse of
+the scalar $`i^{-2p-n}` by which the Weil operator acts on the complementary component of index
+$`-p`. -/
 @[simp]
 theorem weilOperator_dual :
     hs.dual.weilOperator = hs.weilOperatorEquiv.symm.toLinearMap.dualMap := by
@@ -219,7 +227,8 @@ theorem weilOperator_dual :
     rw [← mul_assoc, neg_one_zpow_mul_I_zpow]
   · simp [hs.apply_eq_zero_of_mem_piece_of_ne hx hφ ha]
 
-/-- **The dual pairing is Weil-invariant:** `⟨C φ, C x⟩ = ⟨φ, x⟩`. -/
+/-- *The dual pairing is Weil-invariant:*
+$`\langle C \varphi, C x\rangle = \langle\varphi, x\rangle`. -/
 theorem weilOperator_dual_apply_weilOperator (φ : Module.Dual ℂ W) (x : W) :
     hs.dual.weilOperator φ (hs.weilOperator x) = φ x := by
   rw [weilOperator_dual, LinearMap.dualMap_apply, LinearEquiv.coe_toLinearMap,
@@ -258,9 +267,9 @@ variable {V : Type*} {Vℂ : Type*} [AddCommGroup V] [AddCommGroup Vℂ] [Module
 variable {ιℂ : V →ₗ[ℤ] Vℂ} [Module.Free ℤ V] [Module.Finite ℤ V] {hℂ : IsBaseChange ℂ ιℂ}
 variable {n : ℤ}
 
-/-- The dual of an integral pure Hodge structure of weight `n`, of weight `-n`. It is carried by
-the dual lattice `Hom_ℤ(V, ℤ)`, and its Hodge filtration is that of the dual of the complex Hodge
-structure (`HodgeStructure.dual_F`). -/
+/-- The dual of an integral pure Hodge structure of weight {lean}`n`, of weight $`-n`. It is carried
+by the dual lattice $`\operatorname{Hom}_{\mathbb{Z}}(V, \mathbb{Z})`, and its Hodge filtration is
+that of the dual of the complex Hodge structure ({forward}`HodgeStructure.dual_F`). -/
 noncomputable def dual (hs : HodgeStructure hℂ n) :
     HodgeStructure (isBaseChange_dualLatticeMap hℂ) (-n) :=
   (HodgeStructureOn.dual hs).comap (LinearEquiv.refl ℂ _) fun x ↦ by

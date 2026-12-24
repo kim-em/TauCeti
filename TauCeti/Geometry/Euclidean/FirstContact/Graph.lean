@@ -8,17 +8,21 @@ module
 public import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 
+set_option doc.verso true
+
 /-!
 # Translated graphs and tangency at one-sided contact
 
 This module describes translated graphs by orthogonal projection and height, and proves
 tangency at a local extremum of the height. The first-contact existence results are in
-`FirstContact.Translate` and `FirstContact.Basic`.
+{module -checked}`TauCeti.Geometry.Euclidean.FirstContact.Translate` and
+{module -checked}`TauCeti.Geometry.Euclidean.FirstContact.Basic`.
 
 ## References
 
-* Adapted from Giada Franz’s [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9).
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 20.1.
+* Adapted from Giada Franz’s
+  [formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/fde0487c6fe0a19b628b05a2708d65e20ef239c9).
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 20.1.
 -/
 
 public noncomputable section
@@ -30,8 +34,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {e : F}
 
-/-- The graph `{k + (g(k) + t) e : k ∈ Ω}` of `g` over a set `Ω` of `e^⊥`, translated by
-`t e`. -/
+/-- The graph $`\{k + (g(k) + t) e : k \in \Omega\}` of {lean}`g` over a set {lean}`Ω` of
+$`e^\perp`, translated by {lean}`t • e`. -/
 def translatedGraph (e : F) (Ω : Set (ℝ ∙ e)ᗮ) (g : (ℝ ∙ e)ᗮ → ℝ) (t : ℝ) : Set F :=
   (fun k : (ℝ ∙ e)ᗮ ↦ (k : F) + (g k + t) • e) '' Ω
 
@@ -40,8 +44,8 @@ theorem translatedGraph_def (Ω : Set (ℝ ∙ e)ᗮ) (g : (ℝ ∙ e)ᗮ → �
     translatedGraph e Ω g t = (fun k : (ℝ ∙ e)ᗮ ↦ (k : F) + (g k + t) • e) '' Ω := by
   rfl
 
-/-- The height `⟪e, y⟫ - g(P y)` of a point `y` above the graph of `g`, where `P` is the
-orthogonal projection onto `e^⊥`. -/
+/-- The height $`\langle e, y\rangle - g(P(y))` of a point {lean}`y` above the graph of {lean}`g`,
+where $`P` is the orthogonal projection onto $`e^\perp`. -/
 def heightAboveGraph (e : F) (g : (ℝ ∙ e)ᗮ → ℝ) (y : F) : ℝ :=
   ⟪e, y⟫_ℝ - g ((ℝ ∙ e)ᗮ.orthogonalProjectionOnto y)
 
@@ -49,14 +53,14 @@ theorem heightAboveGraph_def (g : (ℝ ∙ e)ᗮ → ℝ) (y : F) :
     heightAboveGraph e g y = ⟪e, y⟫_ℝ - g ((ℝ ∙ e)ᗮ.orthogonalProjectionOnto y) := by
   rfl
 
-/-- The height of `k + c e` above the graph of `g` is `c - g(k)`. -/
+/-- The height of {lean}`(k : F) + c • e` above the graph of {lean}`g` is $`c - g(k)`. -/
 @[simp]
 theorem heightAboveGraph_add_smul (he : ‖e‖ = 1) (g : (ℝ ∙ e)ᗮ → ℝ) (k : (ℝ ∙ e)ᗮ) (c : ℝ) :
     heightAboveGraph e g ((k : F) + c • e) = c - g k := by
   rw [heightAboveGraph_def, orthogonalProjectionOnto_add_smul, inner_add_smul e he]
 
-/-- **Points of the translated graph.** `y ∈ S_t` exactly when `P y ∈ Ω` and the height of `y`
-above the graph of `g` is `t`. -/
+/-- *Points of the translated graph.* $`y \in S_t` exactly when $`P y \in \Omega` and the height of
+{lean}`y` above the graph of {lean}`g` is {lean}`t`. -/
 @[simp]
 theorem mem_translatedGraph_iff (he : ‖e‖ = 1) {Ω : Set (ℝ ∙ e)ᗮ} {g : (ℝ ∙ e)ᗮ → ℝ} {t : ℝ}
     {y : F} :
@@ -78,7 +82,7 @@ theorem heightAboveGraph_zero (y : F) :
     heightAboveGraph e (fun _ ↦ 0) y = ⟪e, y⟫_ℝ := by
   rw [heightAboveGraph_def, sub_zero]
 
-/-- A point lies on the hyperplane `S_t` exactly when `⟪e, y⟫ = t`. -/
+/-- A point lies on the hyperplane $`S_t` exactly when {lean}`⟪e, y⟫_ℝ = t`. -/
 theorem mem_translatedGraph_univ_zero_iff (he : ‖e‖ = 1) {t : ℝ} {y : F} :
     y ∈ translatedGraph e univ (fun _ ↦ 0) t ↔ ⟪e, y⟫_ℝ = t := by
   rw [mem_translatedGraph_iff he, heightAboveGraph_zero]
@@ -96,7 +100,7 @@ theorem add_smul_mem_translatedGraph {Ω : Set (ℝ ∙ e)ᗮ} {g : (ℝ ∙ e)�
     (k : F) + (g k + t) • e ∈ translatedGraph e Ω g t :=
   mem_image_of_mem _ hk
 
-/-- The height above the graph of `g` is continuous where `g` is. -/
+/-- The height above the graph of {lean}`g` is continuous where {lean}`g` is. -/
 theorem continuousOn_heightAboveGraph {Ω : Set (ℝ ∙ e)ᗮ} {g : (ℝ ∙ e)ᗮ → ℝ}
     (hg : ContinuousOn g Ω) :
     ContinuousOn (heightAboveGraph e g) ((ℝ ∙ e)ᗮ.orthogonalProjectionOnto ⁻¹' Ω) :=
@@ -109,7 +113,7 @@ open TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {e : F}
 
-/-- Translating the zero-time graph by `t • e` gives the graph at time `t`. -/
+/-- Translating the zero-time graph by $`t \cdot e` gives the graph at time {lean}`t`. -/
 @[simp]
 theorem Set.vadd_translatedGraph_zero (Ω : Set (ℝ ∙ e)ᗮ) (g : (ℝ ∙ e)ᗮ → ℝ) (t : ℝ) :
     (t • e) +ᵥ translatedGraph e Ω g 0 = translatedGraph e Ω g t := by
@@ -135,10 +139,10 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {e : F}
   {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M]
 
-/-- **Tangency at a one-sided contact.** If the height of `f` above the graph of `g` has a local
-extremum at an interior point `x` of the source manifold, `f` is differentiable at `x` and `g`
-is differentiable at `P(f(x))`, then `df_x`
-takes values in the tangent space `{k + dg(k) e}` of the graph: `⟪e, df_x v⟫ = dg(P(df_x v))`. -/
+/-- *Tangency at a one-sided contact.* If the height of {lean}`f` above the graph of {lean}`g` has a
+local extremum at an interior point {lean}`x` of the source manifold, {lean}`f` is differentiable at
+{lean}`x` and {lean}`g` is differentiable at $`P(f(x))`, then $`df_x` takes values in the tangent
+space $`\{k + dg(k) e\}` of the graph: $`\langle e, df_x(v)\rangle = dg(P(df_x(v)))`. -/
 theorem inner_mvfderiv_eq_fderiv_of_isLocalExtr {x : M} (hx : I.IsInteriorPoint x)
     (hextr : IsLocalExtr (fun y ↦ heightAboveGraph e g (f y)) x)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)

@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import TauCeti.Geometry.Hodge.HodgeForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge metric of a polarized Hodge structure
 
 The positive-definite Hermitian Hodge form associated to a polarization defines a complex inner
-product. This file packages that form as `InnerProductSpace.Core` data. It does not install a global
-instance, since different choices of polarization on the same Hodge structure can give different
-inner products.
+product. This file packages that form as {name}`InnerProductSpace.Core` data. It does not install a
+global instance, since different choices of polarization on the same Hodge structure can give
+different inner products.
 
-The construction and sign convention follow Voisin, *Hodge Theory and Complex Algebraic Geometry I*,
-§7.1.2, and Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+The construction and sign convention follow Voisin, _Hodge Theory and Complex Algebraic Geometry I_,
+§7.1.2, and Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.Polarization.hodgeInnerProductCore`: the Hodge form packaged as an
-  `InnerProductSpace.Core`.
+* {forward}`TauCeti.Hodge.Polarization.hodgeInnerProductCore`: the Hodge form packaged as an
+  {name}`InnerProductSpace.Core`.
 -/
 
 public section
@@ -48,7 +51,7 @@ noncomputable def hodgeInnerProductCore (P : Polarization hℂ hs) :
   smul_left x y r := by simp
   definite x hx := P.hodgeForm_self_eq_zero_iff.mp hx
 
-/-- The inner product in `hodgeInnerProductCore` is the Hodge form. -/
+/-- The inner product in {name}`hodgeInnerProductCore` is the Hodge form. -/
 @[simp]
 theorem hodgeInnerProductCore_inner (P : Polarization hℂ hs) (x y : Vℂ) :
     @inner ℂ Vℂ P.hodgeInnerProductCore.toInner x y = P.hodgeForm x y :=

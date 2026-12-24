@@ -10,51 +10,57 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Prod
 import Mathlib.Geometry.Convex.Cone.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Salience and functional-sign bounds for cones, and the line spanned by a ray
 
-Mathlib's `ConvexCone.Salient` records that a convex cone contains no line. This file proves the
-two closure properties of salience that concern standard cone constructions, the image under an
+Mathlib's {name}`ConvexCone.Salient` records that a convex cone contains no line. This file proves
+the two closure properties of salience that concern standard cone constructions, the image under an
 injective linear map and the product of two pointed cones, together with the salience of the cone
 hull of a single vector and of the cone hull of a set on which some linear functional is positive.
 It records the sign bounds behind that salience: a linear functional nonnegative (respectively
-positive) on a set is nonnegative on its cone hull (respectively positive on the nonzero vectors
-of it), and it gives a cone-hull inclusion for the image of a set under an indexing map, splitting
-off one index, and describes the convex cone hull of such an image by positive combinations. It
-also computes the dimension of the linear span of the cone hull of a single nonzero vector, which
-is the one-dimensionality making such a cone a ray, and the invariance of that dimension under
-multiplying a cone by the zero cone. None of these statements involves a
-lattice, so they belong to the generic convex-cone API rather than to any consumer of it.
+positive) on a set is nonnegative on its cone hull (respectively positive on the nonzero vectors of
+it), and it gives a cone-hull inclusion for the image of a set under an indexing map, splitting off
+one index, and describes the convex cone hull of such an image by positive combinations. It also
+computes the dimension of the linear span of the cone hull of a single nonzero vector, which is the
+one-dimensionality making such a cone a ray, and the invariance of that dimension under multiplying
+a cone by the zero cone. None of these statements involves a lattice, so they belong to the generic
+convex-cone API rather than to any consumer of it.
 
 ## Main declarations
 
-* `ConvexCone.Salient.map`: the image of a salient convex cone under an injective linear map is
-  salient.
-* `ConvexCone.Salient.prod`: a product of salient pointed cones is salient.
-* `PointedCone.salient_hull_singleton`: the cone hull of a single vector is salient.
-* `PointedCone.apply_nonneg_of_mem_hull`: a linear functional nonnegative on a set is nonnegative
-  on its cone hull.
-* `PointedCone.apply_pos_of_mem_hull` and `PointedCone.salient_hull_of_forall_pos`: a linear
-  functional positive on a set is positive on the nonzero vectors of its cone hull, which is
-  therefore salient; `PointedCone.eq_zero_of_add_eq_zero_of_mem_hull` is the additive form.
-* `PointedCone.hull_image_le_hull_insert`: the cone hull of the image of a set lies in the cone hull
-  of the image of one index together with the image of the other members of the set.
-* `PointedCone.finrank_span_coe_eq_zero_iff`: in a finite-dimensional space, a pointed cone
+* {forward}`ConvexCone.Salient.map`: the image of a salient convex cone under an injective linear
+  map is salient.
+* {forward}`ConvexCone.Salient.prod`: a product of salient pointed cones is salient.
+* {forward}`PointedCone.salient_hull_singleton`: the cone hull of a single vector is salient.
+* {forward}`PointedCone.apply_nonneg_of_mem_hull`: a linear functional nonnegative on a set is
+  nonnegative on its cone hull.
+* {forward}`PointedCone.apply_pos_of_mem_hull` and
+  {forward}`PointedCone.salient_hull_of_forall_pos`: a linear functional positive on a set is
+  positive on the nonzero vectors of its cone hull, which is therefore salient;
+  {forward}`PointedCone.eq_zero_of_add_eq_zero_of_mem_hull` is the additive form.
+* {forward}`PointedCone.hull_image_le_hull_insert`: the cone hull of the image of a set lies in the
+  cone hull of the image of one index together with the image of the other members of the set.
+* {forward}`PointedCone.finrank_span_coe_eq_zero_iff`: in a finite-dimensional space, a pointed cone
   spans a zero-dimensional subspace exactly when it is the zero cone.
-* `PointedCone.finrank_span_coe_hull_singleton`: the cone hull of a nonzero vector spans a line.
-* `PointedCone.finrank_span_coe_prod_bot` and `PointedCone.finrank_span_coe_bot_prod`:
-  multiplying a pointed cone by the zero cone leaves the dimension of the span of the cone
-  unchanged.
-* `PointedCone.mapsTo_nsmul_linearMap_id`: multiplication by a natural number carries a pointed
-  cone into itself.
-* `ConvexCone.mem_hull_image_iff`: the convex cone hull of a subfamily `v '' s` consists of the
-  positive combinations of `v` with a nonzero nonnegative weight supported on `s`.
-* `PointedCone.map_linearEquiv_mul`: mapping a pointed cone by a product of linear automorphisms
-  maps it by each factor in turn; `PointedCone.map_map_linearEquiv_inv` and
-  `PointedCone.map_inv_map_linearEquiv` cancel a linear automorphism against its inverse.
-* `PointedCone.map_inf_comap_of_comm`: transporting `σ ⊓ g⁻¹(τ)` by `γ` gives
-  `γ(σ) ⊓ g⁻¹(γ'(τ))` when `g ∘ γ = γ' ∘ g`.
+* {forward}`PointedCone.finrank_span_coe_hull_singleton`: the cone hull of a nonzero vector spans a
+  line.
+* {forward}`PointedCone.finrank_span_coe_prod_bot` and
+  {forward}`PointedCone.finrank_span_coe_bot_prod`: multiplying a pointed cone by the zero cone
+  leaves the dimension of the span of the cone unchanged.
+* {forward}`PointedCone.mapsTo_nsmul_linearMap_id`: multiplication by a natural number carries a
+  pointed cone into itself.
+* {forward}`ConvexCone.mem_hull_image_iff`: the convex cone hull of a subfamily $`v '' s` consists
+  of the positive combinations of $`v` with a nonzero nonnegative weight supported on $`s`.
+* {forward}`PointedCone.map_linearEquiv_mul`: mapping a pointed cone by a product of linear
+  automorphisms maps it by each factor in turn; {forward}`PointedCone.map_map_linearEquiv_inv` and
+  {forward}`PointedCone.map_inv_map_linearEquiv` cancel a linear automorphism against its inverse.
+* {forward}`PointedCone.map_inf_comap_of_comm`: transporting $`\sigma \sqcap g^{-1}(\tau)` by
+  $`\gamma` gives $`\gamma(\sigma) \sqcap g^{-1}(\gamma'(\tau))` when
+  $`g \circ \gamma = \gamma' \circ g`.
 -/
 
 public section
@@ -246,20 +252,20 @@ theorem map_linearEquiv_mul (σ : PointedCone R V) (g h : V ≃ₗ[R] V) :
     σ.map ((g * h : V ≃ₗ[R] V) : V →ₗ[R] V) = (σ.map (h : V →ₗ[R] V)).map (g : V →ₗ[R] V) := by
   rw [LinearEquiv.coe_toLinearMap_mul, Module.End.mul_eq_comp, map_map]
 
-/-- Mapping a pointed cone by `g⁻¹` and then by `g` gives back the cone. -/
+/-- Mapping a pointed cone by $`g^{-1}` and then by {lean}`g` gives back the cone. -/
 @[simp]
 theorem map_map_linearEquiv_inv (σ : PointedCone R V) (g : V ≃ₗ[R] V) :
     (σ.map ((g⁻¹ : V ≃ₗ[R] V) : V →ₗ[R] V)).map (g : V →ₗ[R] V) = σ := by
   rw [← map_linearEquiv_mul, mul_inv_cancel, LinearEquiv.coe_toLinearMap_one, map_id]
 
-/-- Mapping a pointed cone by `g` and then by `g⁻¹` gives back the cone. -/
+/-- Mapping a pointed cone by {lean}`g` and then by $`g^{-1}` gives back the cone. -/
 @[simp]
 theorem map_inv_map_linearEquiv (σ : PointedCone R V) (g : V ≃ₗ[R] V) :
     (σ.map (g : V →ₗ[R] V)).map ((g⁻¹ : V ≃ₗ[R] V) : V →ₗ[R] V) = σ := by
   rw [← map_linearEquiv_mul, inv_mul_cancel, LinearEquiv.coe_toLinearMap_one, map_id]
 
-/-- Transporting `σ ⊓ g⁻¹(τ)` by a linear automorphism `γ` gives `γ(σ) ⊓ g⁻¹(γ'(τ))` when
-`g ∘ γ = γ' ∘ g`. -/
+/-- Transporting $`\sigma \sqcap g^{-1}(\tau)` by a linear automorphism {lean}`γ` gives
+$`\gamma(\sigma) \sqcap g^{-1}(\gamma'(\tau))` when $`g \circ \gamma = \gamma' \circ g`. -/
 theorem map_inf_comap_of_comm {g : V →ₗ[R] V'} {γ : V ≃ₗ[R] V} {γ' : V' ≃ₗ[R] V'}
     (h : ∀ x, g (γ x) = γ' (g x)) (σ : PointedCone R V) (τ : PointedCone R V') :
     (σ ⊓ τ.comap g).map (γ : V →ₗ[R] V) =
@@ -306,9 +312,9 @@ namespace ConvexCone
 variable {ι R V : Type*} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommMonoid V]
   [Module R V]
 
-/-- An element of the convex cone hull of a subfamily `v '' s` is exactly a positive combination
-`∑ w(i) • v i` of the family `v`, for a nonzero nonnegative finitely supported weight `w`
-supported on `s`. -/
+/-- An element of the convex cone hull of a subfamily $`v '' s` is exactly a positive combination
+$`\sum_i w(i) \cdot v(i)` of the family {lean}`v`, for a nonzero nonnegative finitely supported
+weight $`w` supported on {lean}`s`. -/
 theorem mem_hull_image_iff {v : ι → V} {s : Set ι} {x : V} :
     x ∈ hull R (v '' s) ↔ ∃ w : ι →₀ R, w ≠ 0 ∧ 0 ≤ w ∧ ↑w.support ⊆ s ∧
       x = w.sum fun i r ↦ r • v i := by

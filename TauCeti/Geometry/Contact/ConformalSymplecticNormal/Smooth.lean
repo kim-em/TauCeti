@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Geometry.Contact.ConformalSymplecticNormal.Bundle
 public import TauCeti.Geometry.Manifold.Distribution.Levi.Bundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothness of the form on the conformal symplectic normal bundle
 
-Let `f : N → M` be a smooth isotropic immersion of a nonempty manifold into a smooth contact
-manifold `(M, D)`, with conformal symplectic normal bundle `CSN(f)`, the smooth vector bundle of
-the spaces `(T_y N)^⊥ ⧸ T_y N` (`TauCeti.conformalSymplecticNormalPrebundle`). Its fibres carry
-the nondegenerate form induced by the Levi form, with values in the contact line `L = TM ⧸ D`
-(`TauCeti.conformalSymplecticNormalForm`). This file shows that this form is a smooth bundle map,
-so that `CSN(f)` is a smooth conformal symplectic vector bundle with values in the pullback of `L`.
-The smoothness of the isomorphisms `CSN(f) → CSN(F ∘ f)` induced by a contactomorphism `F` is
-`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`. These are the normal data of the
-isotropic neighbourhood theorem.
+Let $`f : N \to M` be a smooth isotropic immersion of a nonempty manifold into a smooth contact
+manifold $`(M, D)`, with conformal symplectic normal bundle $`\operatorname{CSN}(f)`, the smooth
+vector bundle of the spaces $`(T_y N)^\perp / T_y N`
+({name}`TauCeti.conformalSymplecticNormalPrebundle`). Its fibres carry the nondegenerate form
+induced by the Levi form, with values in the contact line $`L = TM / D`
+({name}`TauCeti.conformalSymplecticNormalForm`). This file shows that this form is a smooth bundle
+map, so that $`\operatorname{CSN}(f)` is a smooth conformal symplectic vector bundle with values in
+the pullback of $`L`. The smoothness of the isomorphisms
+$`\operatorname{CSN}(f) \to \operatorname{CSN}(F \circ f)` induced by a contactomorphism $`F` is
+{name (scope := "TauCeti.Geometry.Contact.ConformalSymplecticNormal.Naturality")}`TauCeti.contMDiff_totalSpace_conformalSymplecticNormalEquiv`.
+These are the normal data of the isotropic neighbourhood theorem.
 
-The form of two smooth local sections of `CSN(f)` is a smooth section of the contact line along
-`f`. Near each point the sections are classes of smooth sections of the bundle of Levi
-orthogonals (`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`), which are
-sections of `D` along `f`, and the Levi form of `D` is a smooth section of `Hom(D, Hom(D, L))`
-(`TauCeti.contMDiff_distributionLeviFormL`).
+The form of two smooth local sections of $`\operatorname{CSN}(f)` is a smooth section of the contact
+line along $`f`. Near each point the sections are classes of smooth sections of the bundle of Levi
+orthogonals ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`), which are
+sections of $`D` along $`f`, and the Levi form of $`D` is a smooth section of
+$`\operatorname{Hom}(D, \operatorname{Hom}(D, L))`
+({name}`TauCeti.contMDiff_distributionLeviFormL`).
 
 ## Main results
 
-* `TauCeti.contMDiffOn_conformalSymplecticNormalForm`: the line-valued form of two smooth sections
-  of the conformal symplectic normal bundle is a smooth section of the contact line along `f`.
+* {forward}`TauCeti.contMDiffOn_conformalSymplecticNormalForm`: the line-valued form of two smooth
+  sections of the conformal symplectic normal bundle is a smooth section of the contact line along
+  $`f`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the conformal symplectic normal bundle and the isotropic neighbourhood
   theorem).
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Proposition 3.5, p. 35 (the conformal symplectic normal bundle
   with values in the contact line).
 -/
@@ -61,27 +68,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [ContinuousMapClass K N M]
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [T2Space M] in
-/-- `C^(∞ + 1)` charts on the target manifold, needed by the smooth vector bundle structure of a
-smooth distribution (`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts on the target manifold, needed by the smooth vector bundle structure of
+a smooth distribution ({name}`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness
+$`\infty`. -/
 local instance instIsManifoldConformalSymplecticNormalSmoothTarget :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [T2Space M] in
-/-- `C^(∞ + 1 + 1)` charts on the target manifold, the smoothness at which the Levi form of a smooth
-distribution is a smooth section (`TauCeti.contMDiff_distributionLeviFormL`) at smoothness `∞`. -/
+/-- $`C^{\infty + 1 + 1}` charts on the target manifold, the smoothness at which the Levi form of a
+smooth distribution is a smooth section ({name}`TauCeti.contMDiff_distributionLeviFormL`) at
+smoothness $`\infty`. -/
 local instance instIsManifoldConformalSymplecticNormalSmoothTarget' :
     IsManifold I ((∞ : WithTop ℕ∞) + 1 + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
 omit [FiniteDimensional ℝ E'] in
-/-- `C^(∞ + 1)` charts on the source manifold, as for the target. -/
+/-- $`C^{\infty + 1}` charts on the source manifold, as for the target. -/
 local instance instIsManifoldConformalSymplecticNormalSmoothSource :
     IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- A point of the bundle of Levi orthogonals of `f` is a vector of `D` over its image under `f`:
-the map of total spaces `(y, u) ↦ (f y, u)` into `D` is smooth. -/
+/-- A point of the bundle of Levi orthogonals of {lean}`f` is a vector of {lean}`D` over its image
+under {lean}`f`: the map of total spaces $`(y, u) \mapsto (f y, u)` into {lean}`D` is smooth. -/
 private theorem contMDiff_totalSpace_leviOrthogonalPullback (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -107,12 +116,13 @@ private theorem contMDiff_totalSpace_leviOrthogonalPullback (hD : IsContactDistr
     (E := fun x ↦ D x) (IB := I) (IB' := J) hf
   exact (Bundle.Pullback.contMDiff_lift f hf).comp hW.contMDiff_totalSpace_inclusion
 
-/-- **The form on the conformal symplectic normal bundle is smooth.** Let `f : N → M` be a smooth
-isotropic immersion of a nonempty manifold into a smooth contact manifold `(M, D)`, and let `s`,
-`t` be smooth sections of its conformal symplectic normal bundle on an open set `U`. Then their
-line-valued form `y ↦ ω_y (s y, t y)` (`TauCeti.conformalSymplecticNormalForm`) is a smooth
-section of the contact line `TM ⧸ D` along `f` on `U`, the contact line carrying its bundle
-structure as a quotient of `TM` (of rank `r = 1`). -/
+/-- *The form on the conformal symplectic normal bundle is smooth.* Let $`f : N \to M` be a smooth
+isotropic immersion of a nonempty manifold into a smooth contact manifold $`(M, D)`, and let
+{lean}`s`, {lean}`t` be smooth sections of its conformal symplectic normal bundle on an open set
+{lean}`U`. Then their line-valued form $`y \mapsto \omega_y(s(y), t(y))`
+({name}`TauCeti.conformalSymplecticNormalForm`) is a smooth section of the contact line $`TM / D`
+along {lean}`f` on {lean}`U`, the contact line carrying its bundle structure as a quotient of $`TM`
+(of rank $`r = 1`). -/
 theorem contMDiffOn_conformalSymplecticNormalForm [Nonempty N]
     (hD : IsContactDistribution I ∞ D) {r : ℕ} (hr : finrank ℝ E - 1 + r = finrank ℝ E)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)

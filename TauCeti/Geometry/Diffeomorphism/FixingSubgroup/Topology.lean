@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Basic
 public import TauCeti.Geometry.Diffeomorphism.Inversion
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
+set_option doc.verso true
+
 /-!
 # Closed pointwise fixing subgroups of diffeomorphisms
 
 For a compact source manifold, the weak Whitney topology makes evaluation at each point
 continuous. Consequently, the diffeomorphisms fixing any subset pointwise form a closed
-subgroup: its carrier is the intersection of the equalizer sets `f x = x`. Taking the subset
+subgroup: its carrier is the intersection of the equalizer sets $`f(x) = x`. Taking the subset
 to be the boundary gives the relative diffeomorphism group used in homotopy questions about
 manifolds with boundary. When the model space is locally compact, these subgroups inherit the
 topological group structure of the ambient diffeomorphism group.
 
-The topology here is the weak Whitney topology on `C^n` diffeomorphisms. It is available for
-any smoothness exponent `n`, including `∞`, and for manifolds with boundary. Only Hausdorffness
+The topology here is the weak Whitney topology on $`C^n` diffeomorphisms. It is available for any
+smoothness exponent $`n`, including $`\infty`, and for manifolds with boundary. Only Hausdorffness
 of the target is needed for each equalizer to be closed.
 -/
 
@@ -48,8 +50,8 @@ theorem isClosed_fixingSubgroup (s : Set M) :
   rw [hset]
   exact isClosed_biInter fun x _ => isClosed_eq (continuous_eval_const x) continuous_const
 
-/-- The diffeomorphisms fixing `s` pointwise, as a closed subgroup of the weak Whitney
-space of diffeomorphisms. For `s = I.boundary M` this is `Diff(M, ∂M)`. -/
+/-- The diffeomorphisms fixing {lean}`s` pointwise, as a closed subgroup of the weak Whitney space
+of diffeomorphisms. For {lean}`s = I.boundary M` this is $`\operatorname{Diff}(M, \partial M)`. -/
 def closedFixingSubgroup (s : Set M) : ClosedSubgroup (M ≃ₘ^n⟮I, I⟯ M) :=
   ⟨fixingSubgroup (I := I) (n := n) s, isClosed_fixingSubgroup (I := I) (n := n) s⟩
 
@@ -59,7 +61,7 @@ theorem coe_closedFixingSubgroup (s : Set M) :
     (closedFixingSubgroup (I := I) (n := n) s : Subgroup (M ≃ₘ^n⟮I, I⟯ M)) =
       fixingSubgroup (I := I) (n := n) s := (rfl)
 
-/-- Membership in the closed fixing subgroup is pointwise fixedness on `s`. -/
+/-- Membership in the closed fixing subgroup is pointwise fixedness on {lean}`s`. -/
 @[simp]
 theorem mem_closedFixingSubgroup_iff {s : Set M} {f : M ≃ₘ^n⟮I, I⟯ M} :
     f ∈ closedFixingSubgroup (I := I) (n := n) s ↔ ∀ x ∈ s, f x = x := by

@@ -16,27 +16,32 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth convergence of scaled upper catenoid heights
 
-The scaled upper catenoid height is `scaledUpperCatenoidHeight a x = a arcosh (‖x‖ / a)`.
-As `a` tends to `0` from above, the scaled height and all its iterated spatial derivatives
-converge uniformly to zero on compact sets avoiding the origin, and on bounded annuli
-separated from the origin, in any real inner product space. In dimension two, this describes
-smooth convergence of the upper half `a arcosh (‖x‖ / a)` of the shrinking catenoid to the
-punctured plane of height zero.
+The scaled upper catenoid height is
+$`\operatorname{scaledUpperCatenoidHeight}(a, x) = a \operatorname{arcosh}(\|x\| / a)`. As $`a`
+tends to $`0` from above, the scaled height and all its iterated spatial derivatives converge
+uniformly to zero on compact sets avoiding the origin, and on bounded annuli separated from the
+origin, in any real inner product space. In dimension two, this describes smooth convergence of the
+upper half $`a \operatorname{arcosh}(\|x\| / a)` of the shrinking catenoid to the punctured plane of
+height zero.
 
-The proof writes `a arcosh (‖x‖ / a) = a log (‖x‖ + √(‖x‖² - a²)) - a log a`. The function
-`(x, a) ↦ log (‖x‖ + √(‖x‖² - a²))` is smooth on the open set `{a² < ‖x‖²}`, so its iterated
-derivatives in `x` are bounded on `K × [0, a₀]` for a compact `K ∌ 0` and small `a₀ > 0`. The
-factor `a` and the term `a log a` then tend to `0`. Linear isometries transfer the compact
-estimate on one radial segment to an annulus in any real inner product space.
+The proof writes
+$`a \operatorname{arcosh}(\|x\| / a) = a \log(\|x\| + \sqrt{\|x\|^2 - a^2}) - a \log a`. The
+function $`(x, a) \mapsto \log(\|x\| + \sqrt{\|x\|^2 - a^2})` is smooth on the open set
+$`\{a^2 < \|x\|^2\}`, so its iterated derivatives in $`x` are bounded on $`K \times [0, a_0]` for a
+compact $`K \not\ni 0` and small $`a_0 > 0`. The factor $`a` and the term $`a \log a` then tend to
+$`0`. Linear isometries transfer the compact estimate on one radial segment to an annulus in any
+real inner product space.
 
 ## References
 
-Adapted from Giada Franz's ColdingMinicozziTheory formalization at revision `1df23886`.
+Adapted from Giada Franz's ColdingMinicozziTheory formalization at revision 1df23886.
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Theorem 20.1.
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Theorem 20.1.
 -/
 
 public noncomputable section
@@ -48,7 +53,8 @@ namespace TauCeti.MinimalGraph
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The logarithmic form `a arcosh (‖x‖ / a) = a log (‖x‖ + √(‖x‖² - a²)) - a log a`. -/
+/-- The logarithmic form
+$`a \operatorname{arcosh}(\|x\| / a) = a \log(\|x\| + \sqrt{\|x\|^2 - a^2}) - a \log a`. -/
 theorem scaledUpperCatenoidHeight_eq_log {a : ℝ} (ha : 0 ≤ a) {x : E} (hx : x ≠ 0) :
     scaledUpperCatenoidHeight a x =
       a * Real.log (‖x‖ + √(‖x‖ ^ 2 - a ^ 2)) - a * Real.log a := by
@@ -64,7 +70,8 @@ theorem scaledUpperCatenoidHeight_eq_log {a : ℝ} (ha : 0 ≤ a) {x : E} (hx : 
     add_pos_of_pos_of_nonneg (norm_pos_iff.2 hx) (Real.sqrt_nonneg _)
   rw [scaledUpperCatenoidHeight_apply, Real.arcosh, hsum, Real.log_div hpos.ne' ha.ne', mul_sub]
 
-/-- The smooth function `(x, a) ↦ log (‖x‖ + √(‖x‖² - a²))` of the logarithmic form. -/
+/-- The smooth function $`(x, a) \mapsto \log(\|x\| + \sqrt{\|x\|^2 - a^2})` of the logarithmic
+form. -/
 private def catenoidLogProfile (p : E × ℝ) : ℝ := Real.log (‖p.1‖ + √(‖p.1‖ ^ 2 - p.2 ^ 2))
 
 private theorem isOpen_setOf_sq_lt_norm_sq :
@@ -93,8 +100,8 @@ private theorem contDiffOn_catenoidLogProfile :
   exact ((hnorm.add hsqrt).log hpos.ne').contDiffWithinAt
 
 omit [InnerProductSpace ℝ E] in
-/-- Near a point outside the waist circle, the height is `a` times a slice of the smooth
-profile, minus the constant `a log a`. -/
+/-- Near a point outside the waist circle, the height is {lean}`a` times a slice of the smooth
+profile, minus the constant $`a \log a`. -/
 private theorem scaledUpperCatenoidHeight_eventuallyEq {a : ℝ} (ha : 0 < a) {x : E}
     (hx : a < ‖x‖) :
     scaledUpperCatenoidHeight a =ᶠ[𝓝 x]
@@ -103,8 +110,8 @@ private theorem scaledUpperCatenoidHeight_eventuallyEq {a : ℝ} (ha : 0 < a) {x
   rw [scaledUpperCatenoidHeight_eq_log ha.le (norm_pos_iff.mp (ha.trans hy)),
     catenoidLogProfile]
 
-/-- Outside the waist circle, the iterated derivatives of the height are bounded by `a` times
-those of the profile slice, plus `|a log a|` for the zeroth derivative. -/
+/-- Outside the waist circle, the iterated derivatives of the height are bounded by {lean}`a` times
+those of the profile slice, plus $`|a \log a|` for the zeroth derivative. -/
 private theorem norm_iteratedFDeriv_scaledUpperCatenoidHeight_le (k : ℕ) {a : ℝ} (ha : 0 < a)
     {x : E} (hx : a < ‖x‖) :
     ‖iteratedFDeriv ℝ k (scaledUpperCatenoidHeight a) x‖ ≤
@@ -129,10 +136,10 @@ private theorem norm_iteratedFDeriv_scaledUpperCatenoidHeight_le (k : ℕ) {a : 
     · rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k), Pi.zero_apply, norm_zero]
       exact abs_nonneg _
 
-/-- As `a` tends to `0` from above, every iterated spatial derivative of the scaled height
-`a arcosh (‖x‖ / a)` converges uniformly to `0` on every compact set avoiding the origin in
-any real inner product space. When `Module.finrank ℝ E = 2`, this describes smooth convergence
-of the upper half of the shrinking catenoid to the punctured plane of height zero. -/
+/-- As $`a` tends to $`0` from above, every iterated spatial derivative of the scaled height
+$`a \operatorname{arcosh}(\|x\| / a)` converges uniformly to $`0` on every compact set avoiding the
+origin in any real inner product space. When {lean}`Module.finrank ℝ E = 2`, this describes smooth
+convergence of the upper half of the shrinking catenoid to the punctured plane of height zero. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_scaledUpperCatenoidHeight_of_isCompact
     (k : ℕ) {K : Set E}
     (hK : IsCompact K) (hK0 : (0 : E) ∉ K) :

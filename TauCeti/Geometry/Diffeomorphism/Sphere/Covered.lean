@@ -12,50 +12,59 @@ public import TauCeti.Geometry.Sphere.Connected
 public import TauCeti.Topology.Grassmannian.SphereBundle.Exact
 public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spheres covered by rotations
 
-A compact oriented `d`-manifold `M` is `ℓ`-covered by diffeomorphisms when some class of
-`H_d(Diff(M); ℤ)` evaluates to `ℓ • [M]`
-(`TauCeti.HomologicalOrientation.IsCoveredByDiffeomorphisms`).
-For the sphere `Sⁿ⁺¹ ⊆ ℝⁿ⁺²` such classes come from the rotation group `SO(n + 2)`, which acts on
-the sphere by diffeomorphisms (`TauCeti.continuousOrthogonalToDiffSphere`) with orbit map the
-fibration `SO(n + 1) → SO(n + 2) → Sⁿ⁺¹`. This file proves that if `πₙ(SO(n + 1))` is a torsion
-group, then `Sⁿ⁺¹` is `ℓ`-covered by diffeomorphisms for some `ℓ > 0`.
+A compact oriented $`d`-manifold $`M` is $`\mathcal{l}`-covered by diffeomorphisms when some class
+of $`H_d(\operatorname{Diff}(M); \mathbb{Z})` evaluates to $`\mathcal{l} \cdot [M]`
+({name}`TauCeti.HomologicalOrientation.IsCoveredByDiffeomorphisms`). For the sphere
+$`S^{n+1} \subseteq \mathbb{R}^{n+2}` such classes come from the rotation group
+$`\operatorname{SO}(n + 2)`, which acts on the sphere by diffeomorphisms
+({name}`TauCeti.continuousOrthogonalToDiffSphere`) with orbit map the fibration
+$`\operatorname{SO}(n + 1) \to \operatorname{SO}(n + 2) \to S^{n+1}`. This file proves that if
+$`\pi_n(\operatorname{SO}(n + 1))` is a torsion group, then $`S^{n+1}` is $`\mathcal{l}`-covered by
+diffeomorphisms for some $`\mathcal{l} > 0`.
 
 The argument is the first proof of Proposition 6.34 of Barraud–Damian–Humilière–Oancea.
 
-* In the exact sequence `πₙ₊₁(SO(n + 2)) → πₙ₊₁(Sⁿ⁺¹) → πₙ(SO(n + 1))` of the fibration, the
-  boundary of the generator `ι` of `πₙ₊₁(Sⁿ⁺¹)` has finite order, so some positive power `ι ^ k`
-  comes from a class `b` of `SO(n + 2)`
-  (`TauCeti.exists_pow_mem_range_homotopyGroupMap_specialOrthogonalSphereMap_of_isOfFinOrder`).
-* The Hurewicz class of `b`, pushed into `Diff(Sⁿ⁺¹)` by the action, evaluates to the Hurewicz
-  class of `ι ^ k`, which is `k` times that of `ι`, by naturality of the Hurewicz map.
-* The Hurewicz class of `ι` generates `Hₙ₊₁(Sⁿ⁺¹; ℤ)` (`TauCeti.isIso_hurewicz_sphereGenLoop`), so
-  it is a nonzero multiple `c • [Sⁿ⁺¹]` of the fundamental class, and `ℓ = |k c|`.
+* In the exact sequence
+  $`\pi_{n+1}(\operatorname{SO}(n + 2)) \to \pi_{n+1}(S^{n+1}) \to \pi_n(\operatorname{SO}(n + 1))`
+  of the fibration, the boundary of the generator $`\iota` of $`\pi_{n+1}(S^{n+1})` has finite
+  order, so some positive power $`\iota^k` comes from a class $`b` of $`\operatorname{SO}(n + 2)`
+  ({name}`TauCeti.exists_pow_mem_range_homotopyGroupMap_specialOrthogonalSphereMap_of_isOfFinOrder`).
+* The Hurewicz class of $`b`, pushed into $`\operatorname{Diff}(S^{n+1})` by the action, evaluates
+  to the Hurewicz class of $`\iota^k`, which is $`k` times that of $`\iota`, by naturality of the
+  Hurewicz map.
+* The Hurewicz class of $`\iota` generates $`H_{n+1}(S^{n+1}; \mathbb{Z})`
+  ({name}`TauCeti.isIso_hurewicz_sphereGenLoop`), so it is a nonzero multiple $`c \cdot [S^{n+1}]`
+  of the fundamental class, and $`\mathcal{l} = |k c|`.
 
 The torsion hypothesis is the input that the paper's Lemma 6.35 supplies for odd spheres. It holds
-for `S³`, where `π₂(SO(3)) = 0`.
+for $`S^3`, where $`\pi_2(\operatorname{SO}(3)) = 0`.
 
-The exact sequence of the fibration is stated for `SO(1 + (n + 1))` acting on the sphere of
-`ℝ^(1 + (n + 1))`, based at the first coordinate vector `e₀`, while the generator `ι` lives on the
-sphere of `ℝ^(n + 2)`, based at the north pole, the last coordinate vector. The two spheres are
-identified by a permutation of the coordinates, and the action of `SO(1 + (n + 1))` is transported
-along it.
+The exact sequence of the fibration is stated for $`\operatorname{SO}(1 + (n + 1))` acting on the
+sphere of $`\mathbb{R}^{1 + (n + 1)}`, based at the first coordinate vector $`e_0`, while the
+generator $`\iota` lives on the sphere of $`\mathbb{R}^{n + 2}`, based at the north pole, the last
+coordinate vector. The two spheres are identified by a permutation of the coordinates, and the
+action of $`\operatorname{SO}(1 + (n + 1))` is transported along it.
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion`: if
-  `πₙ(SO(n + 1))` is a torsion group, `Sⁿ⁺¹` is `ℓ`-covered by diffeomorphisms for some `ℓ > 0`.
-* `TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_three`: the case of
-  `S³`.
+* {forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion`:
+  if $`\pi_n(\operatorname{SO}(n + 1))` is a torsion group, $`S^{n+1}` is $`\mathcal{l}`-covered by
+  diffeomorphisms for some $`\mathcal{l} > 0`.
+* {forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_three`: the case
+  of $`S^3`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.3, Proposition 6.34 and Lemma 6.35.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2.
 -/
 
 public section
@@ -69,8 +78,8 @@ namespace TauCeti
 
 variable (n : ℕ)
 
-/-- The reindexing of coordinates `Fin (1 + (n + 1)) ≃ Fin (n + 2)` sending the first coordinate to
-the last one. -/
+/-- The reindexing of coordinates {lean}`Fin (1 + (n + 1)) ≃ Fin (n + 2)` sending the first
+coordinate to the last one. -/
 private def firstToLast : Fin (1 + (n + 1)) ≃ Fin (n + 2) :=
   (finCongr (by omega)).trans (finRotate (n + 2)).symm
 
@@ -78,8 +87,8 @@ private theorem firstToLast_zero : firstToLast n 0 = Fin.last (n + 1) := by
   rw [firstToLast, Equiv.trans_apply, Equiv.symm_apply_eq, finRotate_last]
   simp
 
-/-- The linear isometry `ℝ^(1 + (n + 1)) ≃ ℝ^(n + 2)` permuting the coordinates by
-`firstToLast`, which sends the first coordinate vector to the last. -/
+/-- The linear isometry $`\mathbb{R}^{1 + (n + 1)} \simeq \mathbb{R}^{n + 2}` permuting the
+coordinates by {name}`firstToLast`, which sends the first coordinate vector to the last. -/
 private def firstToLastIsometry :
     EuclideanSpace ℝ (Fin (1 + (n + 1))) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 2)) :=
   LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (firstToLast n)
@@ -94,14 +103,14 @@ private theorem firstToLastIsometry_symm_single_last :
       EuclideanSpace.single 0 1 := by
   rw [LinearIsometryEquiv.symm_apply_eq, firstToLastIsometry_single_zero]
 
-/-- The restriction of `firstToLastIsometry` to the unit spheres. -/
+/-- The restriction of {name}`firstToLastIsometry` to the unit spheres. -/
 private def firstToLastSphere :
     C(sphere (0 : EuclideanSpace ℝ (Fin (1 + (n + 1)))) 1,
       sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :=
   ⟨(firstToLastIsometry n).toLinearIsometry.unitSphereMap,
     LinearIsometry.continuous_unitSphereMap _⟩
 
-/-- The restriction of the inverse of `firstToLastIsometry` to the unit spheres. -/
+/-- The restriction of the inverse of {name}`firstToLastIsometry` to the unit spheres. -/
 private def lastToFirstSphere :
     C(sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1,
       sphere (0 : EuclideanSpace ℝ (Fin (1 + (n + 1)))) 1) :=
@@ -128,8 +137,9 @@ private theorem lastToFirstSphere_sphereNorthPole :
   ext : 1
   simp [firstToLastSphere, lastToFirstSphere]
 
-/-- The linear isometry of a rotation of `ℝ^(1 + (n + 1))`, conjugated by `firstToLastIsometry`
-to a linear isometry of `ℝ^(n + 2)`, depends continuously on the rotation. -/
+/-- The linear isometry of a rotation of $`\mathbb{R}^{1 + (n + 1)}`, conjugated by
+{name}`firstToLastIsometry` to a linear isometry of $`\mathbb{R}^{n + 2}`, depends continuously on
+the rotation. -/
 private theorem continuous_firstToLastIsometry_conj :
     Continuous fun A : specialOrthogonalGroup (Fin (1 + (n + 1))) ℝ ↦
       (((firstToLastIsometry n).symm.trans ((UnitaryGroup.toLinearIsometryEquiv
@@ -147,8 +157,9 @@ private theorem continuous_firstToLastIsometry_conj :
   ext x : 1
   simp [f, g]
 
-/-- The rotations `SO(n + 2)` act on the sphere `Sⁿ⁺¹ ⊆ ℝⁿ⁺²` by diffeomorphisms, after conjugating
-by `firstToLastIsometry`; this is a continuous map into `Diff(Sⁿ⁺¹)`. -/
+/-- The rotations $`\operatorname{SO}(n + 2)` act on the sphere
+$`S^{n+1} \subseteq \mathbb{R}^{n+2}` by diffeomorphisms, after conjugating by
+{name}`firstToLastIsometry`; this is a continuous map into $`\operatorname{Diff}(S^{n+1})`. -/
 private def rotationToDiffSphere (m : ℕ∞ω) :
     C(specialOrthogonalGroup (Fin (1 + (n + 1))) ℝ,
       Diff (𝓡 (n + 1)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) m) where
@@ -159,8 +170,8 @@ private def rotationToDiffSphere (m : ℕ∞ω) :
     simpa only [LinearIsometryEquiv.unitSphereDiffHom_apply] using
       (continuous_firstToLastIsometry_conj n).toContMDiffMap_unitSphereDiffeomorph
 
-/-- The orbit map of the north pole under the rotation action: `A ↦ A e₀`, followed by the
-reindexing of the sphere that sends `e₀` to the north pole. -/
+/-- The orbit map of the north pole under the rotation action: $`A \mapsto A e_0`, followed by the
+reindexing of the sphere that sends $`e_0` to the north pole. -/
 private abbrev rotationOrbitMap :
     C(specialOrthogonalGroup (Fin (1 + (n + 1))) ℝ,
       sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) :=
@@ -180,10 +191,11 @@ private theorem evalAt_comp_rotationToDiffSphere (m : ℕ∞ω) :
 
 variable {n}
 
-/-- If `πₙ(SO(n + 1))` is a torsion group, then a positive power of the generator of
-`πₙ₊₁(Sⁿ⁺¹)` is the image of a class of `πₙ₊₁(SO(n + 2))` under the orbit map of the north pole.
-This is the exact sequence of `SO(n + 1) → SO(n + 2) → Sⁿ⁺¹` at `πₙ₊₁(Sⁿ⁺¹)`, read through the
-reindexings of the cube directions and of the coordinates. -/
+/-- If $`\pi_n(\operatorname{SO}(n + 1))` is a torsion group, then a positive power of the generator
+of $`\pi_{n+1}(S^{n+1})` is the image of a class of $`\pi_{n+1}(\operatorname{SO}(n + 2))` under the
+orbit map of the north pole. This is the exact sequence of
+$`\operatorname{SO}(n + 1) \to \operatorname{SO}(n + 2) \to S^{n+1}` at $`\pi_{n+1}(S^{n+1})`, read
+through the reindexings of the cube directions and of the coordinates. -/
 private theorem exists_map_rotationOrbitMap_eq_pow [NeZero n]
     (h : IsMulTorsion (HomotopyGroup (Fin n) (specialOrthogonalGroup (Fin (n + 1)) ℝ) 1)) :
     ∃ k, 0 < k ∧ ∃ b : HomotopyGroup (Fin (n + 1)) (specialOrthogonalGroup (Fin (1 + (n + 1))) ℝ) 1,
@@ -210,9 +222,10 @@ private theorem exists_map_rotationOrbitMap_eq_pow [NeZero n]
           HomotopyGroup.map_map_of_comp_eq_id _ _ _ _
             (firstToLastSphere_comp_lastToFirstSphere n)]
 
-/-- By naturality of the Hurewicz map, if the orbit map sends a class `b` of `πₙ₊₁(SO(n + 2))` to
-the `k`-th power of the generator of `πₙ₊₁(Sⁿ⁺¹)`, then the Hurewicz class of the image of `b` is
-`k` times that of the generator. -/
+/-- By naturality of the Hurewicz map, if the orbit map sends a class {lean}`b` of
+$`\pi_{n+1}(\operatorname{SO}(n + 2))` to the {lean}`k`-th power of the generator of
+$`\pi_{n+1}(S^{n+1})`, then the Hurewicz class of the image of {lean}`b` is {lean}`k` times that of
+the generator. -/
 private theorem hurewicz_map_rotationOrbitMap_eq_nsmul {k : ℕ}
     {b : HomotopyGroup (Fin (n + 1)) (specialOrthogonalGroup (Fin (1 + (n + 1))) ℝ) 1}
     (hb : HomotopyGroup.map (rotationOrbitMap n) (rotationOrbitMap_one n) b =
@@ -224,7 +237,7 @@ private theorem hurewicz_map_rotationOrbitMap_eq_nsmul {k : ℕ}
   rw [hb, HomotopyGroup.hurewicz_pow, sphereGenLoopClass_def, HomotopyGroup.hurewicz_mk,
     ModuleCat.hom_nsmul, LinearMap.smul_apply]
 
-/-- The Hurewicz class of the generator of `πₙ₊₁(Sⁿ⁺¹)` is nonzero. -/
+/-- The Hurewicz class of the generator of $`\pi_{n+1}(S^{n+1})` is nonzero. -/
 private theorem hurewicz_sphereGenLoop_ne_zero :
     (GenLoop.hurewicz (ModuleCat.of ℤ (ULift.{0} ℤ)) (sphereGenLoop (n + 1))).hom (ULift.up 1) ≠
       0 := by
@@ -236,8 +249,8 @@ private theorem hurewicz_sphereGenLoop_ne_zero :
   exact one_ne_zero (congrArg ULift.down (hinj h))
 
 /-- The statement of
-`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion` at the
-north pole, with a nonzero multiple of the fundamental class. -/
+{forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion`
+at the north pole, with a nonzero multiple of the fundamental class. -/
 private theorem exists_ne_zero_isCoveredByDiffeomorphisms_sphereNorthPole [NeZero n]
     (h : IsMulTorsion (HomotopyGroup (Fin n) (specialOrthogonalGroup (Fin (n + 1)) ℝ) 1))
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1)
@@ -266,14 +279,14 @@ private theorem exists_ne_zero_isCoveredByDiffeomorphisms_sphereNorthPole [NeZer
 
 namespace HomologicalOrientation
 
-/-- **Spheres covered by rotations** (the first proof of Proposition 6.34 of
-Barraud–Damian–Humilière–Oancea). If `πₙ(SO(n + 1))` is a torsion group, then the sphere `Sⁿ⁺¹` is
-`ℓ`-covered by diffeomorphisms for some `ℓ > 0`, at every base point, for every orientation and
-every smoothness exponent.
+/-- *Spheres covered by rotations* (the first proof of Proposition 6.34 of
+Barraud–Damian–Humilière–Oancea). If $`\pi_n(\operatorname{SO}(n + 1))` is a torsion group, then the
+sphere $`S^{n+1}` is $`\mathcal{l}`-covered by diffeomorphisms for some $`\mathcal{l} > 0`, at every
+base point, for every orientation and every smoothness exponent.
 
-By Lemma 6.35 of the same paper the torsion hypothesis holds whenever `n + 1` is odd. For
-`n + 1 = 3` it is `π₂(SO(3)) = 0`, giving
-`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_three`. -/
+By Lemma 6.35 of the same paper the torsion hypothesis holds whenever $`n + 1` is odd. For
+$`n + 1 = 3` it is $`\pi_2(\operatorname{SO}(3)) = 0`, giving
+{forward}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_three`. -/
 theorem exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion [NeZero n]
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1)
       (EuclideanSpace ℝ (Fin (n + 1))) (n + 1))
@@ -289,8 +302,8 @@ theorem exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion [NeZero n]
   rw [← Int.sign_mul_self_eq_abs]
   exact ((isCoveredByDiffeomorphisms_iff_of_pathConnectedSpace _ x₀).1 hc).mul_left _
 
-/-- **The `3`-sphere is covered by rotations**: since `π₂(SO(3)) = 0`, the sphere `S³` is
-`ℓ`-covered by diffeomorphisms for some `ℓ > 0`. -/
+/-- *The $`3`-sphere is covered by rotations*: since $`\pi_2(\operatorname{SO}(3)) = 0`, the sphere
+$`S^3` is $`\mathcal{l}`-covered by diffeomorphisms for some $`\mathcal{l} > 0`. -/
 theorem exists_isCoveredByDiffeomorphisms_sphere_three
     (o : HomologicalOrientation (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
       (EuclideanSpace ℝ (Fin 3)) 3)

@@ -8,40 +8,44 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 public import TauCeti.Geometry.Hodge.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian category of polarizable rational Hodge structures
 
 Polarizable rational Hodge structures of a fixed weight form an abelian category. Together with
 the splitting of every monomorphism and the decomposition of every object into a finite biproduct
-of simple objects (`TauCeti.Geometry.Hodge.Semisimple`), this is the semisimplicity of the
+of simple objects ({module}`TauCeti.Geometry.Hodge.Semisimple`), this is the semisimplicity of the
 category of polarizable rational Hodge structures in its categorical form.
 
-The kernel of a morphism `f : X ⟶ Y` is the rational Hodge substructure of `X` carried by the
-kernel of the rational map of `f`. Its cokernel is a rational Hodge substructure of `Y`
-complementary to the rational image of `f`, with the projection along the image as cokernel map.
-Such a complement exists because `Y` is polarizable, and it is again polarizable, being a
-substructure of `Y`. The rational realization carries these kernels and cokernels to the kernels
-and cokernels of rational vector spaces, so it identifies the coimage–image comparison of `f`
-with that of its rational map, which is invertible. The abelian structure then comes from
-`CategoryTheory.Abelian.ofCoimageImageComparisonIsIso`.
+The kernel of a morphism $`f : X \longrightarrow Y` is the rational Hodge substructure of $`X`
+carried by the kernel of the rational map of $`f`. Its cokernel is a rational Hodge substructure of
+$`Y` complementary to the rational image of $`f`, with the projection along the image as cokernel
+map. Such a complement exists because $`Y` is polarizable, and it is again polarizable, being a
+substructure of $`Y`. The rational realization carries these kernels and cokernels to the kernels
+and cokernels of rational vector spaces, so it identifies the coimage–image comparison of $`f` with
+that of its rational map, which is invertible. The abelian structure then comes from
+{name}`CategoryTheory.Abelian.ofCoimageImageComparisonIsIso`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.kernelFork` and
-  `TauCeti.Hodge.PolarizableHodgeStructureCat.kernelIsLimit`: the kernel of a morphism.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.rangeComplement`: a chosen rational Hodge
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.kernelFork` and
+  {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.kernelIsLimit`: the kernel of a morphism.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.rangeComplement`: a chosen rational Hodge
   substructure complementary to the rational image of a morphism.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.cokernelCofork` and
-  `TauCeti.Hodge.PolarizableHodgeStructureCat.cokernelIsColimit`: the cokernel of a morphism.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.abelian`: polarizable rational Hodge structures of
-  weight `n` form an abelian category.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.cokernelCofork` and
+  {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.cokernelIsColimit`: the cokernel of a
+  morphism.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.abelian`: polarizable rational Hodge
+  structures of weight $`n` form an abelian category.
 
 ## References
 
-Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2; Peters--Steenbrink, *Mixed Hodge
+Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2; Peters--Steenbrink, *Mixed Hodge
 Structures*, §2.1. The construction of the abelian structure follows
-`TauCeti.Geometry.Hodge.Mixed.Abelian`.
+{module -checked}`TauCeti.Geometry.Hodge.Mixed.Abelian`.
 -/
 
 public section
@@ -62,7 +66,8 @@ noncomputable def kerSubstructure : RationalHodgeSubstructure X.isBaseChangeRat 
   RationalHodgeSubstructure.ofRationalMorphismKer
     (MixedHodgeStructure.Hom.toLinearMap_def f.hom ▸ Hom.isMorphism f)
 
-/-- The rational subspace of `kerSubstructure f` is the kernel of the rational map of `f`. -/
+/-- The rational subspace of {lean}`kerSubstructure f` is the kernel of the rational map of
+{lean}`f`. -/
 @[simp]
 theorem kerSubstructure_WQ : (kerSubstructure f).WQ = LinearMap.ker f.hom.toRatLinearMap :=
   RationalHodgeSubstructure.ofRationalMorphismKer_WQ _
@@ -104,7 +109,8 @@ noncomputable def rangeSubstructure : RationalHodgeSubstructure Y.isBaseChangeRa
   RationalHodgeSubstructure.ofRationalMorphismRange
     (MixedHodgeStructure.Hom.toLinearMap_def f.hom ▸ Hom.isMorphism f)
 
-/-- The rational subspace of `rangeSubstructure f` is the image of the rational map of `f`. -/
+/-- The rational subspace of {lean}`rangeSubstructure f` is the image of the rational map of
+{lean}`f`. -/
 @[simp]
 theorem rangeSubstructure_WQ :
     (rangeSubstructure f).WQ = LinearMap.range f.hom.toRatLinearMap :=
@@ -242,7 +248,7 @@ noncomputable instance isIso_coimageImageComparison :
       (Abelian.PreservesCoimageImageComparison.iso rational f).hom).mpr inferInstance
   exact isIso_of_reflects_iso _ rational
 
-/-- **Polarizable rational Hodge structures of weight `n` form an abelian category.** -/
+/-- *Polarizable rational Hodge structures of weight {lean}`n` form an abelian category.* -/
 noncomputable instance abelian : Abelian (PolarizableHodgeStructureCat.{u} n) :=
   Abelian.ofCoimageImageComparisonIsIso
 

@@ -7,12 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import TauCeti.Geometry.Hodge.Mixed.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero mixed Hodge structure
 
 This file constructs a zero object in the category of mixed Hodge structures. Its integral,
-rational, and complex carriers are the zero modules, presented as functions from `Fin 0`; its
+rational, and complex carriers are the zero modules, presented as functions from {lean}`Fin 0`; its
 filtrations are those of the pure zero Hodge structure, viewed as mixed in weight zero.
 
 The zero object is the nullary product and the nullary coproduct of the category, and it is the
@@ -22,17 +25,19 @@ needs.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructureCat.zero`: the zero mixed Hodge structure.
-* `TauCeti.Hodge.MixedHodgeStructureCat.isZero_of_subsingleton_ratCarrier`: a mixed Hodge
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.zero`: the zero mixed Hodge structure.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.isZero_of_subsingleton_ratCarrier`: a mixed Hodge
   structure with zero rational carrier is a zero object.
-* `TauCeti.Hodge.MixedHodgeStructureCat.isZero_zero`: the named object is both initial and terminal.
-* `HasZeroObject TauCeti.Hodge.MixedHodgeStructureCat`: the resulting categorical instance.
+* {forward}`TauCeti.Hodge.MixedHodgeStructureCat.isZero_zero`: the named object is both initial and
+  terminal.
+* {lean}`CategoryTheory.Limits.HasZeroObject TauCeti.Hodge.MixedHodgeStructureCat`: the resulting
+  categorical instance.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters--Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters--Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 The categorical API follows the zero-object pattern in
-`TauCeti.Algebra.Coalgebra.Comodule.Zero`.
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.Zero`.
 -/
 
 public section

@@ -8,55 +8,59 @@ module
 public import TauCeti.Geometry.Contact.Contactomorphism
 public import TauCeti.Geometry.Contact.Rescale
 public import TauCeti.Geometry.Manifold.IntegralCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of contact Hamiltonian vector fields and Jacobi brackets
 
-Let `f : M → N` be a smooth map whose differentials are all bijective, for instance a
-diffeomorphism, and let `α` be a contact form on `N`. Contact Hamiltonian vector fields
-and Jacobi brackets are transported along `f` as follows.
+Let $`f : M \to N` be a smooth map whose differentials are all bijective, for instance a
+diffeomorphism, and let $`\alpha` be a contact form on $`N`. Contact Hamiltonian vector fields
+and Jacobi brackets are transported along $`f` as follows.
 
-* **Strict case.** For the pulled-back contact form `f^* α`, the differential of `f` carries the
-  contact Hamiltonian vector field of `H ∘ f` to that of `H`,
-  `df_x (X^(f^* α)_(H ∘ f)(x)) = X^α_H(f x)`
-  (`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_mpullback`), and
-  Jacobi brackets are natural, `{g ∘ f, h ∘ f}_(f^* α) = {g, h}_α ∘ f`
-  (`TauCeti.SmoothForm.IsContactForm.jacobiBracket_mpullback`).
-* **Conformal case.** If `f^* α = u β` for a contact form `β` on `M` and a nowhere-zero `C¹`
-  function `u`, as for a contactomorphism with multiplier `u`, the Hamiltonian is divided by the
-  multiplier: `df_x (X^β_((H ∘ f) / u)(x)) = X^α_H(f x)`
-  (`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_comp_div`), that is
-  `f^* X_H = X_((H ∘ f) / u)`. In particular `df(X^β_(1 / u)) = R_α`
-  (`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_inv`), so for a
-  constant multiplier `c` the differential carries `R_β` to `c R_α`
-  (`TauCeti.SmoothForm.IsContactForm.mfderiv_reebVectorField_of_mpullback_eq_const_smul`):
-  for `c ≠ 0`, the scaling `(q, p, z) ↦ (q, c p, c z)` of the standard contact space
-  `V × V × ℝ`, which pulls the standard contact form back to `c` times itself, carries its Reeb
-  field to `c` times itself
-  (`TauCeti.mfderiv_reebVectorField_innerProductContactForm_of_coe_eq`). Jacobi brackets
-  transform by `{(g ∘ f) / u, (h ∘ f) / u}_β = ({g, h}_α ∘ f) / u`
-  (`TauCeti.SmoothForm.IsContactForm.jacobiBracket_comp_div`), and `f` carries integral curves of
-  `X^β_((H ∘ f) / u)` to integral curves of `X^α_H`
-  (`TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_contactHamiltonianVectorField`).
+* *Strict case.* For the pulled-back contact form $`f^* \alpha`, the differential of $`f` carries
+  the contact Hamiltonian vector field of $`H \circ f` to that of $`H`,
+  $`df_x(X^{f^* \alpha}_{H \circ f}(x)) = X^{\alpha}_H(f(x))`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_mpullback`), and
+  Jacobi brackets are natural, $`\{g \circ f, h \circ f\}_{f^* \alpha} = \{g, h\}_{\alpha} \circ f`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_mpullback`).
+* *Conformal case.* If $`f^* \alpha = u \beta` for a contact form $`\beta` on $`M` and a
+  nowhere-zero $`C^1` function $`u`, as for a contactomorphism with multiplier $`u`, the Hamiltonian
+  is divided by the multiplier: $`df_x (X^{\beta}_{(H \circ f) / u}(x)) = X^{\alpha}_H(f x)`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_comp_div`), that
+  is $`f^* X_H = X_{(H \circ f) / u}`. In particular $`df(X^{\beta}_{1 / u}) = R_{\alpha}`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_inv`), so for a
+  constant multiplier $`c` the differential carries $`R_{\beta}` to $`c R_{\alpha}`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_reebVectorField_of_mpullback_eq_const_smul`):
+  for $`c \ne 0`, the scaling $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact space
+  $`V \times V \times \mathbb{R}`, which pulls the standard contact form back to $`c` times itself,
+  carries its Reeb field to $`c` times itself
+  ({forward}`TauCeti.mfderiv_reebVectorField_innerProductContactForm_of_coe_eq`). Jacobi brackets
+  transform by $`\{(g \circ f) / u, (h \circ f) / u\}_{\beta} = (\{g, h\}_{\alpha} \circ f) / u`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_comp_div`), and $`f` carries integral
+  curves of $`X^{\beta}_{(H \circ f) / u}` to integral curves of $`X^{\alpha}_H`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_contactHamiltonianVectorField`).
 
-The strict case is the case `u = 1` of the conformal one; the conformal statements reduce to it
-through the change-of-form laws of `TauCeti.Geometry.Contact.Rescale`, applied to `f^* α = u β`.
-For diffeomorphisms, `Diffeomorph.IsStrictContactomorphism.mfderiv_contactHamiltonianVectorField`
-and `Diffeomorph.IsStrictContactomorphism.jacobiBracket_comp` restate the strict case.
+The strict case is the case $`u = 1` of the conformal one; the conformal statements reduce to it
+through the change-of-form laws of {module}`TauCeti.Geometry.Contact.Rescale`, applied to
+$`f^* \alpha = u \beta`. For diffeomorphisms,
+{forward}`Diffeomorph.IsStrictContactomorphism.mfderiv_contactHamiltonianVectorField` and
+{forward}`Diffeomorph.IsStrictContactomorphism.jacobiBracket_comp` restate the strict case.
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_mpullback`,
-  `TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_comp_div`: transport of
-  contact Hamiltonian vector fields.
-* `TauCeti.SmoothForm.IsContactForm.jacobiBracket_mpullback`,
-  `TauCeti.SmoothForm.IsContactForm.jacobiBracket_comp_div`: naturality of Jacobi brackets.
-* `TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_contactHamiltonianVectorField`:
+* {forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_mpullback`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.mfderiv_contactHamiltonianVectorField_comp_div`:
+  transport of contact Hamiltonian vector fields.
+* {forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_mpullback`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_comp_div`: naturality of Jacobi brackets.
+* {forward}`TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_contactHamiltonianVectorField`:
   transport of contact Hamiltonian integral curves.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3 (contact Hamiltonians).
 -/
 
@@ -86,10 +90,10 @@ variable (hα : α.IsContactForm) (hf : ContMDiff I J ∞ f)
   (hdf : ∀ x, Function.Bijective (mfderiv I J f x))
 include hα hdf
 
-/-- **Contact Hamiltonian vector fields are natural.** Let `f` be a smooth map with bijective
-differentials and `α` a contact form on its target. The differential of `f` carries the contact
-Hamiltonian vector field of `H ∘ f` for the pulled-back form `f^* α` to the contact Hamiltonian
-vector field of `H` for `α`. -/
+/-- *Contact Hamiltonian vector fields are natural.* Let {lean}`f` be a smooth map with bijective
+differentials and {lean}`α` a contact form on its target. The differential of {lean}`f` carries the
+contact Hamiltonian vector field of $`H \circ f` for the pulled-back form $`f^* \alpha` to the
+contact Hamiltonian vector field of {lean}`H` for {lean}`α`. -/
 theorem mfderiv_contactHamiltonianVectorField_mpullback {H : N → ℝ} {x : M}
     (hH : MDifferentiableAt J 𝓘(ℝ) H (f x)) :
     mfderiv I J f x ((SmoothForm.mpullback f hf α).contactHamiltonianVectorField (H ∘ f) x) =
@@ -111,9 +115,10 @@ theorem mfderiv_contactHamiltonianVectorField_mpullback {H : N → ℝ} {x : M}
       mvfderiv_comp_apply x hH hfx, mvfderiv_comp_apply x hH hfx,
       hα.mfderiv_reebVectorField_mpullback f hf hdf x, mpullback_apply_one]
 
-/-- **Jacobi brackets are natural.** Let `f` be a smooth map with bijective differentials and `α`
-a contact form on its target. The Jacobi bracket of `g ∘ f` and `h ∘ f` for the pulled-back form
-`f^* α` is the Jacobi bracket of `g` and `h` for `α` at the image point. -/
+/-- *Jacobi brackets are natural.* Let {lean}`f` be a smooth map with bijective differentials and
+{lean}`α` a contact form on its target. The Jacobi bracket of $`g \circ f` and $`h \circ f` for the
+pulled-back form $`f^* \alpha` is the Jacobi bracket of {lean}`g` and {lean}`h` for {lean}`α` at the
+image point. -/
 theorem jacobiBracket_mpullback {g h : N → ℝ} {x : M} (hg : MDifferentiableAt J 𝓘(ℝ) g (f x))
     (hh : MDifferentiableAt J 𝓘(ℝ) h (f x)) :
     (SmoothForm.mpullback f hf α).jacobiBracket (g ∘ f) (h ∘ f) x = α.jacobiBracket g h (f x) := by
@@ -128,11 +133,11 @@ variable (hu : ContMDiff I 𝓘(ℝ) 1 u) (hu₀ : ∀ x, u x ≠ 0)
   (hfα : ∀ x, (SmoothForm.mpullback f hf α).val x = u x • β.val x)
 include hu hu₀ hfα
 
-/-- **Contactomorphisms transport contact Hamiltonian vector fields.** Let `f` be a smooth map
-with bijective differentials pulling a contact form `α` back to `u β`, for a nowhere-zero `C¹`
-function `u`. Then the differential of `f` carries the contact Hamiltonian vector field of
-`(H ∘ f) / u` for `β` to the contact Hamiltonian vector field of `H` for `α`: in short,
-`f^* X^α_H = X^β_((H ∘ f) / u)`. -/
+/-- *Contactomorphisms transport contact Hamiltonian vector fields.* Let {lean}`f` be a smooth map
+with bijective differentials pulling a contact form {lean}`α` back to $`u \beta`, for a nowhere-zero
+$`C^1` function {lean}`u`. Then the differential of {lean}`f` carries the contact Hamiltonian vector
+field of $`(H \circ f) / u` for {lean}`β` to the contact Hamiltonian vector field of {lean}`H` for
+{lean}`α`: in short, $`f^* X^{\alpha}_H = X^{\beta}_{(H \circ f) / u}`. -/
 theorem mfderiv_contactHamiltonianVectorField_comp_div {H : N → ℝ}
     (hH : MDifferentiable J 𝓘(ℝ) H) (x : M) :
     mfderiv I J f x (β.contactHamiltonianVectorField ((H ∘ f) / u) x) =
@@ -143,9 +148,10 @@ theorem mfderiv_contactHamiltonianVectorField_comp_div {H : N → ℝ}
     mul_comp_div hu₀]
   exact hα.mfderiv_contactHamiltonianVectorField_mpullback hf hdf (hH (f x))
 
-/-- Let `f` be a smooth map with bijective differentials pulling a contact form `α` back to
-`u β`, for a nowhere-zero `C¹` function `u`. Then the differential of `f` carries the contact
-Hamiltonian vector field of `1 / u` for `β` to the Reeb vector field of `α`. -/
+/-- Let {lean}`f` be a smooth map with bijective differentials pulling a contact form {lean}`α` back
+to $`u \beta`, for a nowhere-zero $`C^1` function {lean}`u`. Then the differential of {lean}`f`
+carries the contact Hamiltonian vector field of $`1 / u` for {lean}`β` to the Reeb vector field of
+{lean}`α`. -/
 theorem mfderiv_contactHamiltonianVectorField_inv (x : M) :
     mfderiv I J f x (β.contactHamiltonianVectorField u⁻¹ x) = α.reebVectorField (f x) := by
   have : FiniteDimensional ℝ F := .of_surjective (mfderiv I J f x).toLinearMap (hdf x).2
@@ -153,9 +159,10 @@ theorem mfderiv_contactHamiltonianVectorField_inv (x : M) :
     (H := 1) mdifferentiable_const x
   rwa [Pi.one_comp, one_div, hα.contactHamiltonianVectorField_one] at h
 
-/-- **Contactomorphisms transport Jacobi brackets.** Let `f` be a smooth map with bijective
-differentials pulling a contact form `α` back to `u β`, for a nowhere-zero `C¹` function `u`.
-Then `{(g ∘ f) / u, (h ∘ f) / u}_β = ({g, h}_α ∘ f) / u`. -/
+/-- *Contactomorphisms transport Jacobi brackets.* Let {lean}`f` be a smooth map with bijective
+differentials pulling a contact form {lean}`α` back to $`u \beta`, for a nowhere-zero $`C^1`
+function {lean}`u`. Then
+$`\{(g \circ f) / u, (h \circ f) / u\}_{\beta} = (\{g, h\}_{\alpha} \circ f) / u`. -/
 theorem jacobiBracket_comp_div {g h : N → ℝ} (hg : MDifferentiable J 𝓘(ℝ) g)
     (hh : MDifferentiable J 𝓘(ℝ) h) (x : M) :
     β.jacobiBracket ((g ∘ f) / u) ((h ∘ f) / u) x = α.jacobiBracket g h (f x) / u x := by
@@ -168,11 +175,11 @@ theorem jacobiBracket_comp_div {g h : N → ℝ} (hg : MDifferentiable J 𝓘(�
     hα.jacobiBracket_mpullback hf hdf (hg (f x)) (hh (f x))] at h
   rw [h, mul_div_cancel_left₀ _ (hu₀ x)]
 
-/-- **Contactomorphisms conjugate contact Hamiltonian flows.** Let `f` be a smooth map with
-bijective differentials pulling a contact form `α` back to `u β`, for a nowhere-zero `C¹`
-function `u`. Then `f` carries integral curves of the contact Hamiltonian vector field of
-`(H ∘ f) / u` for `β` to integral curves of the contact Hamiltonian vector field of `H` for
-`α`. -/
+/-- *Contactomorphisms conjugate contact Hamiltonian flows.* Let {lean}`f` be a smooth map with
+bijective differentials pulling a contact form {lean}`α` back to $`u \beta`, for a nowhere-zero
+$`C^1` function {lean}`u`. Then {lean}`f` carries integral curves of the contact Hamiltonian vector
+field of $`(H \circ f) / u` for {lean}`β` to integral curves of the contact Hamiltonian vector field
+of {lean}`H` for {lean}`α`. -/
 theorem isMIntegralCurve_comp_contactHamiltonianVectorField {H : N → ℝ}
     (hH : MDifferentiable J 𝓘(ℝ) H) {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ (β.contactHamiltonianVectorField ((H ∘ f) / u))) :
@@ -183,9 +190,9 @@ theorem isMIntegralCurve_comp_contactHamiltonianVectorField {H : N → ℝ}
 
 end IsContactForm
 
-/-- Let `f` be a smooth map with bijective differentials pulling a contact form `α` back to
-`c β` for a nonzero constant `c`. Then the differential of `f` carries the Reeb vector field of
-`β` to `c` times the Reeb vector field of `α`. -/
+/-- Let {lean}`f` be a smooth map with bijective differentials pulling a contact form {lean}`α` back
+to $`c \beta` for a nonzero constant {lean}`c`. Then the differential of {lean}`f` carries the Reeb
+vector field of {lean}`β` to {lean}`c` times the Reeb vector field of {lean}`α`. -/
 theorem IsContactForm.mfderiv_reebVectorField_of_mpullback_eq_const_smul
     (hα : α.IsContactForm) (hf : ContMDiff I J ∞ f)
     (hdf : ∀ x, Function.Bijective (mfderiv I J f x)) {c : ℝ} (hc : c ≠ 0)
@@ -212,9 +219,9 @@ variable {E HM M F H' N : Type*}
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {e : M ≃ₘ⟮I, J⟯ N} {α : SmoothForm I M ℝ 1} {β : SmoothForm J N ℝ 1} {x : M}
 
-/-- The differential of a strict contactomorphism `e` from `α` to `β` carries the contact
-Hamiltonian vector field of `H ∘ e` for `α` to the contact Hamiltonian vector field of `H` for
-`β`. -/
+/-- The differential of a strict contactomorphism {lean}`e` from {lean}`α` to {lean}`β` carries the
+contact Hamiltonian vector field of $`H \circ e` for {lean}`α` to the contact Hamiltonian vector
+field of {lean}`H` for {lean}`β`. -/
 theorem IsStrictContactomorphism.mfderiv_contactHamiltonianVectorField
     (h : e.IsStrictContactomorphism α β) (hβ : β.IsContactForm) {H : N → ℝ}
     (hH : MDifferentiableAt J 𝓘(ℝ) H (e x)) :
@@ -225,8 +232,8 @@ theorem IsStrictContactomorphism.mfderiv_contactHamiltonianVectorField
   exact hβ.mfderiv_contactHamiltonianVectorField_mpullback e.contMDiff
     (fun _ ↦ (e.isInvertible_mfderiv (by simp)).bijective) hH
 
-/-- **Strict contactomorphisms preserve Jacobi brackets.** For a strict contactomorphism `e` from
-`α` to `β`, `{g ∘ e, k ∘ e}_α = {g, k}_β ∘ e`. -/
+/-- *Strict contactomorphisms preserve Jacobi brackets.* For a strict contactomorphism {lean}`e`
+from {lean}`α` to {lean}`β`, $`\{g \circ e, k \circ e\}_{\alpha} = \{g, k\}_{\beta} \circ e`. -/
 theorem IsStrictContactomorphism.jacobiBracket_comp (h : e.IsStrictContactomorphism α β)
     (hβ : β.IsContactForm) {g k : N → ℝ} (hg : MDifferentiableAt J 𝓘(ℝ) g (e x))
     (hk : MDifferentiableAt J 𝓘(ℝ) k (e x)) :
@@ -242,10 +249,11 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- For `c ≠ 0`, the diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space,
-which pulls the standard contact form `α` back to `c α`, carries the Reeb vector field `R_α` to
-`c R_α`. Equivalently, it carries the contact Hamiltonian vector field `X_(1 / c) = R_α / c` to
-`X_1 = R_α`, as the transport law with multiplier `c` predicts. -/
+/-- For $`c \ne 0`, the diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact
+space, which pulls the standard contact form $`\alpha` back to $`c \alpha`, carries the Reeb vector
+field $`R_{\alpha}` to $`c R_{\alpha}`. Equivalently, it carries the contact Hamiltonian vector
+field $`X_{1 / c} = R_{\alpha} / c` to $`X_1 = R_{\alpha}`, as the transport law with multiplier
+{lean}`c` predicts. -/
 theorem mfderiv_reebVectorField_innerProductContactForm_of_coe_eq {c : ℝ} (hc : c ≠ 0)
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) (x : V × V × ℝ) :
     mfderiv 𝓘(ℝ, V × V × ℝ) 𝓘(ℝ, V × V × ℝ) e x

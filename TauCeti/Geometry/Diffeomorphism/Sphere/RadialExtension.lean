@@ -15,62 +15,71 @@ public import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a diffeotopy of the unit sphere radially over the ball
 
-Let `Φ` be a `C^k` diffeotopy of the unit sphere `Sⁿ` of a real inner product space `E` of
-dimension `n + 1`, with `k ≤ ∞`. Running `Φ` along the radius gives a diffeomorphism of `E`: the
-sphere of radius `r` is moved by the time slice of `Φ` at time `τ r`, where `τ` is the collared
-smooth transition `TauCeti.collaredSmoothTransitionUnit`, equal to `0` for `r ≤ 1 / 4` and to `1`
-for `r ≥ 3 / 4`. In formulas, `TauCeti.Diffeotopy.radialExtension Φ` is
+Let $`\Phi` be a $`C^k` diffeotopy of the unit sphere $`S^n` of a real inner product space $`E` of
+dimension $`n + 1`, with $`k \le \infty`. Running $`\Phi` along the radius gives a diffeomorphism of
+$`E`: the sphere of radius $`r` is moved by the time slice of $`\Phi` at time $`\tau r`, where
+$`\tau` is the collared smooth transition {name}`TauCeti.collaredSmoothTransitionUnit`, equal to
+$`0` for $`r \le 1 / 4` and to $`1` for $`r \ge 3 / 4`. In formulas,
+{forward_lean (ns := TauCeti.Diffeotopy)}`radialExtension Φ` is
 
-`r • u ↦ r • Φ (τ r, u)` for `r ≥ 0` and `u` on the unit sphere,
+$`r \cdot u \mapsto r \cdot \Phi(\tau(r), u)` for $`r \ge 0` and $`u` on the unit sphere,
 
-the cone over the time slice at time `τ ‖x‖` evaluated at `x` (`TauCeti.sphereCone`). Since `Φ`
-starts at the identity, the extension is the identity on the closed ball of radius `1 / 4`, which
-is what makes it smooth at the origin; away from the origin it is smooth as a composite of the
-polar coordinates with the motion of `Φ`. Its inverse is the radial extension of the inverse
-diffeotopy `Φ.symm`. It preserves norms, so it maps every closed ball about the origin onto
-itself, and on the unit sphere it is the final diffeomorphism `Φ.final`.
+the cone over the time slice at time $`\tau \|x\|` evaluated at $`x` ({name}`TauCeti.sphereCone`).
+Since $`\Phi` starts at the identity, the extension is the identity on the closed ball of radius
+$`1 / 4`, which is what makes it smooth at the origin; away from the origin it is smooth as a
+composite of the polar coordinates with the motion of $`\Phi`. Its inverse is the radial extension
+of the inverse diffeotopy $`\Phi^{-1}`. It preserves norms, so it maps every closed ball about the
+origin onto itself, and on the unit sphere it is the final diffeomorphism $`\Phi_1`.
 
-So a diffeomorphism of `Sⁿ` which is diffeotopic to the restriction of a linear isometry extends
-to a norm-preserving diffeomorphism of `E`
-(`TauCeti.Diffeotopy.exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph`), and hence to a
-diffeomorphism of the closed unit ball `Dⁿ⁺¹` as a manifold with boundary
-(`TauCeti.Diffeotopy.exists_diffeomorph_closedBall_final_mul_unitSphereDiffeomorph`). This is
-Cerf's derivation of `Γ₄ = 0` from his theorem `π₀ Diff⁺(S³) = 0` (`TauCeti.CerfTheorem`): every
-diffeomorphism of `S³` is isotopic to an orthogonal one, and the isotopy, run along the radius,
+So a diffeomorphism of $`S^n` which is diffeotopic to the restriction of a linear isometry extends
+to a norm-preserving diffeomorphism of $`E`
+({forward}`TauCeti.Diffeotopy.exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph`), and
+hence to a diffeomorphism of the closed unit ball $`D^{n+1}` as a manifold with boundary
+({forward}`TauCeti.Diffeotopy.exists_diffeomorph_closedBall_final_mul_unitSphereDiffeomorph`). This
+is Cerf's derivation of $`\Gamma_4 = 0` from his theorem $`\pi_0 \operatorname{Diff}^+(S^3) = 0`
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Cerf")}`TauCeti.CerfTheorem`): every
+diffeomorphism of $`S^3` is isotopic to an orthogonal one, and the isotopy, run along the radius,
 extends it over the four-ball. A path in the weak Whitney topology is replaced by a diffeotopy
-through `TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`, so for `1 ≤ k ≤ ∞` every `C^k`
-diffeomorphism of `Sⁿ` joined to a linear isometry extends to a `C^k` diffeomorphism of the ball
-(`TauCeti.exists_diffeomorph_closedBall_of_joined_unitSphereDiffeomorph`).
+through {name}`TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`, so for $`1 \le k \le \infty`
+every $`C^k` diffeomorphism of $`S^n` joined to a linear isometry extends to a $`C^k` diffeomorphism
+of the ball ({forward}`TauCeti.exists_diffeomorph_closedBall_of_joined_unitSphereDiffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.radialExtension`: the diffeomorphism `r • u ↦ r • Φ (τ r, u)` of `E`.
+* {forward}`TauCeti.Diffeotopy.radialExtension`: the diffeomorphism
+  $`r \cdot u \mapsto r \cdot \Phi(\tau(r), u)` of $`E`.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.radialExtension_smul_coe`: the defining formula on rays.
-* `TauCeti.Diffeotopy.norm_radialExtension`: the radial extension preserves norms.
-* `TauCeti.Diffeotopy.radialExtension_coe_sphere`: on the unit sphere it is the final
-  diffeomorphism of `Φ`.
-* `TauCeti.Diffeotopy.radialExtension_of_norm_le`: it is the identity near the origin.
-* `TauCeti.Diffeotopy.radialExtension_symm`: its inverse is the radial extension of `Φ.symm`.
-* `TauCeti.Diffeotopy.image_radialExtension_closedBall`: it maps each closed ball about the origin
-  onto itself.
-* `TauCeti.Diffeotopy.exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph`: a diffeomorphism
-  of the sphere diffeotopic to a linear isometry extends to a norm-preserving diffeomorphism of `E`.
-* `TauCeti.Diffeotopy.exists_diffeomorph_closedBall_final_mul_unitSphereDiffeomorph`: such a
-  diffeomorphism is the boundary restriction of a diffeomorphism of the closed unit ball.
-* `TauCeti.exists_diffeomorph_closedBall_of_joined_unitSphereDiffeomorph`: for `1 ≤ k ≤ ∞`, a
-  `C^k` diffeomorphism of the sphere joined to a linear isometry in the weak Whitney topology is the
-  boundary restriction of a `C^k` diffeomorphism of the closed unit ball.
+* {forward}`TauCeti.Diffeotopy.radialExtension_smul_coe`: the defining formula on rays.
+* {forward}`TauCeti.Diffeotopy.norm_radialExtension`: the radial extension preserves norms.
+* {forward}`TauCeti.Diffeotopy.radialExtension_coe_sphere`: on the unit sphere it is the final
+  diffeomorphism of $`\Phi`.
+* {forward}`TauCeti.Diffeotopy.radialExtension_of_norm_le`: it is the identity near the origin.
+* {forward}`TauCeti.Diffeotopy.radialExtension_symm`: its inverse is the radial extension of
+  $`\Phi^{-1}`.
+* {forward}`TauCeti.Diffeotopy.image_radialExtension_closedBall`: it maps each closed ball about the
+  origin onto itself.
+* {forward}`TauCeti.Diffeotopy.exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph`: a
+  diffeomorphism of the sphere diffeotopic to a linear isometry extends to a norm-preserving
+  diffeomorphism of $`E`.
+* {forward}`TauCeti.Diffeotopy.exists_diffeomorph_closedBall_final_mul_unitSphereDiffeomorph`: such
+  a diffeomorphism is the boundary restriction of a diffeomorphism of the closed unit ball.
+* {forward}`TauCeti.exists_diffeomorph_closedBall_of_joined_unitSphereDiffeomorph`: for
+  $`1 \le k \le \infty`, a $`C^k` diffeomorphism of the sphere joined to a linear isometry in the
+  weak Whitney topology is the boundary restriction of a $`C^k` diffeomorphism of the closed unit
+  ball.
 
 ## References
 
-* J. Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*, Lecture Notes in
+* J. Cerf, _Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)_, Lecture Notes in
   Mathematics 53, Springer (1968), Corollaire 1.
 -/
 
@@ -90,8 +99,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-! ### The radial extension of a family of maps of the sphere -/
 
-/-- The radial extension of a time-dependent family `g` of maps of the unit sphere: the cone over
-the slice of `g` at time `τ ‖x‖`, evaluated at `x`. -/
+/-- The radial extension of a time-dependent family {lean}`g` of maps of the unit sphere: the cone
+over the slice of {lean}`g` at time $`\tau \|x\|`, evaluated at {lean}`x`. -/
 private def radialFun (g : I × sphere (0 : E) 1 → sphere (0 : E) 1) (x : E) : E :=
   sphereCone (fun u ↦ (g (collaredSmoothTransitionUnit ‖x‖, u) : E)) x
 
@@ -108,23 +117,24 @@ private theorem radialFun_radialFun (g h : I × sphere (0 : E) 1 → sphere (0 :
   rw [norm_sphereCone fun _ ↦ norm_eq_of_mem_sphere _]
   exact sphereCone_sphereCone _ _ x
 
-/-- If `h` undoes `g` at every time, the radial extension of `h` undoes that of `g`. -/
+/-- If {lean}`h` undoes {lean}`g` at every time, the radial extension of {lean}`h` undoes that of
+{lean}`g`. -/
 private theorem radialFun_radialFun_of_leftInverse {g h : I × sphere (0 : E) 1 → sphere (0 : E) 1}
     (hgh : ∀ t u, h (t, g (t, u)) = u) (x : E) : radialFun h (radialFun g x) = x := by
   rw [radialFun_radialFun, radialFun]
   simp only [hgh]
   rw [sphereCone_subtypeVal, id_eq]
 
-/-- If `g` starts at the identity, its radial extension is the identity on the closed ball of
-radius `1 / 4`. -/
+/-- If {lean}`g` starts at the identity, its radial extension is the identity on the closed ball of
+radius $`1 / 4`. -/
 private theorem radialFun_of_norm_le {g : I × sphere (0 : E) 1 → sphere (0 : E) 1}
     (hg : ∀ u, g (0, u) = u) {x : E} (hx : ‖x‖ ≤ 1 / 4) : radialFun g x = x := by
   rw [radialFun, collaredSmoothTransitionUnit_eq_zero_of_le hx]
   simp only [hg]
   rw [sphereCone_subtypeVal, id_eq]
 
-/-- Away from the origin, the radial extension of a `C^k` family is `C^k`: on the punctured space
-it is `x ↦ ‖x‖ • g (τ ‖x‖, x / ‖x‖)`, a composite of `C^k` maps. -/
+/-- Away from the origin, the radial extension of a $`C^k` family is $`C^k`: on the punctured space
+it is $`x \mapsto \|x\| \cdot g (\tau \|x\|, x / \|x\|)`, a composite of $`C^k` maps. -/
 private theorem contDiffAt_radialFun_of_ne_zero {g : I × sphere (0 : E) 1 → sphere (0 : E) 1}
     (hg : ContMDiff ((𝓡∂ 1).prod (𝓡 n)) (𝓡 n) k g) (hk : k ≤ ∞) {x : E} (hx : x ≠ 0) :
     ContDiffAt ℝ k (radialFun g) x := by
@@ -149,8 +159,8 @@ private theorem contDiffAt_radialFun_of_ne_zero {g : I × sphere (0 : E) 1 → s
       sphereExtend_of_ne_zero _ (mem_puncturedSpace.mp y.property)]
   exact contMDiffAt_iff_contDiffAt.1 (contMDiffAt_subtype_iff.1 hcomp)
 
-/-- The radial extension of a `C^k` family starting at the identity is `C^k`, for `k ≤ ∞`. Near
-the origin it is the identity. -/
+/-- The radial extension of a $`C^k` family starting at the identity is $`C^k`, for $`k \le \infty`.
+Near the origin it is the identity. -/
 private theorem contDiff_radialFun {g : I × sphere (0 : E) 1 → sphere (0 : E) 1}
     (hg : ContMDiff ((𝓡∂ 1).prod (𝓡 n)) (𝓡 n) k g) (hg₀ : ∀ u, g (0, u) = u) (hk : k ≤ ∞) :
     ContDiff ℝ k (radialFun g) := by
@@ -163,14 +173,15 @@ private theorem contDiff_radialFun {g : I × sphere (0 : E) 1 → sphere (0 : E)
 
 /-! ### The radial extension of a diffeotopy -/
 
-/-- The **radial extension** of a `C^k` diffeotopy `Φ` of the unit sphere, `k ≤ ∞`: the `C^k`
-diffeomorphism of `E` which moves the sphere of radius `r` by the time slice of `Φ` at time `τ r`,
+/-- The *radial extension* of a $`C^k` diffeotopy {lean}`Φ` of the unit sphere, $`k \le \infty`: the
+$`C^k` diffeomorphism of {lean}`E` which moves the sphere of radius $`r` by the time slice of
+{lean}`Φ` at time $`\tau r`,
 
-`r • u ↦ r • Φ (τ r, u)`,
+$`r \cdot u \mapsto r \cdot \Phi(\tau(r), u)`,
 
-where `τ = TauCeti.collaredSmoothTransitionUnit` is `0` up to radius `1 / 4` and `1` from radius
-`3 / 4` on. It preserves norms, is the identity near the origin, and is `Φ.final` on the unit
-sphere. Its inverse is the radial extension of `Φ.symm`. -/
+where {forward_lean}`τ = TauCeti.collaredSmoothTransitionUnit` is $`0` up to radius $`1 / 4` and
+$`1` from radius $`3 / 4` on. It preserves norms, is the identity near the origin, and is
+{lean}`Φ.final` on the unit sphere. Its inverse is the radial extension of {lean}`Φ.symm`. -/
 def radialExtension (Φ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1)) (hk : k ≤ ∞) :
     E ≃ₘ^k⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E where
   toFun := radialFun Φ
@@ -182,18 +193,20 @@ def radialExtension (Φ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1)) (hk : k ≤ 
 
 variable (Φ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1)) (hk : k ≤ ∞)
 
-/-- The radial extension at `x` is the cone over the time slice of `Φ` at time `τ ‖x‖`. -/
+/-- The radial extension at {lean}`x` is the cone over the time slice of {lean}`Φ` at time
+$`\tau \|x\|`. -/
 theorem radialExtension_apply (x : E) :
     Φ.radialExtension hk x =
       sphereCone (fun u ↦ (Φ (collaredSmoothTransitionUnit ‖x‖, u) : E)) x :=
   (rfl)
 
-/-- On the ray through a unit vector `u`, the radial extension is `r • u ↦ r • Φ (τ r, u)`. -/
+/-- On the ray through a unit vector {lean}`u`, the radial extension is
+$`r \cdot u \mapsto r \cdot \Phi(\tau(r), u)`. -/
 theorem radialExtension_smul_coe {r : ℝ} (hr : 0 ≤ r) (u : sphere (0 : E) 1) :
     Φ.radialExtension hk (r • (u : E)) = r • (Φ (collaredSmoothTransitionUnit r, u) : E) := by
   rw [radialExtension_apply, sphereCone_smul_coe hr, norm_smul_of_mem_sphere hr u]
 
-/-- The inverse of the radial extension of `Φ` is the radial extension of the inverse
+/-- The inverse of the radial extension of {lean}`Φ` is the radial extension of the inverse
 diffeotopy. -/
 @[simp]
 theorem radialExtension_symm : (Φ.radialExtension hk).symm = Φ.symm.radialExtension hk :=
@@ -224,7 +237,7 @@ theorem radialExtension_trans (Ψ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1)) :
 theorem norm_radialExtension (x : E) : ‖Φ.radialExtension hk x‖ = ‖x‖ :=
   norm_radialFun Φ x
 
-/-- The radial extension is the identity on the closed ball of radius `1 / 4`. -/
+/-- The radial extension is the identity on the closed ball of radius $`1 / 4`. -/
 theorem radialExtension_of_norm_le {x : E} (hx : ‖x‖ ≤ 1 / 4) : Φ.radialExtension hk x = x :=
   radialFun_of_norm_le (g := ⇑Φ) Φ.apply_zero hx
 
@@ -233,13 +246,14 @@ theorem radialExtension_of_norm_le {x : E} (hx : ‖x‖ ≤ 1 / 4) : Φ.radialE
 theorem radialExtension_zero : Φ.radialExtension hk 0 = 0 :=
   sphereCone_zero _
 
-/-- From radius `3 / 4` on, the radial extension is the cone over the final diffeomorphism. -/
+/-- From radius $`3 / 4` on, the radial extension is the cone over the final diffeomorphism. -/
 theorem radialExtension_smul_coe_of_ge {r : ℝ} (hr : 3 / 4 ≤ r) (u : sphere (0 : E) 1) :
     Φ.radialExtension hk (r • (u : E)) = r • (Φ.final u : E) := by
   rw [radialExtension_smul_coe Φ hk (by linarith), collaredSmoothTransitionUnit_eq_one_of_ge hr,
     final_apply]
 
-/-- On the unit sphere, the radial extension of `Φ` is the final diffeomorphism of `Φ`. -/
+/-- On the unit sphere, the radial extension of {lean}`Φ` is the final diffeomorphism of {lean}`Φ`.
+-/
 @[simp]
 theorem radialExtension_coe_sphere (u : sphere (0 : E) 1) :
     Φ.radialExtension hk u = Φ.final u := by
@@ -253,11 +267,10 @@ theorem image_radialExtension_closedBall (r : ℝ) :
   ext y
   simp only [mem_preimage, mem_closedBall_zero_iff, radialExtension_symm, norm_radialExtension]
 
-/-- **Extension over the ball.** If a diffeomorphism of the unit sphere is a linear isometry
-followed by the final diffeomorphism of a `C^k` diffeotopy, `k ≤ ∞`, it extends to a
-norm-preserving `C^k` diffeomorphism of `E`; in particular it extends to a diffeomorphism of the
-closed unit ball. The extension is the linear isometry followed by the radial extension of the
-diffeotopy. -/
+/-- *Extension over the ball.* If a diffeomorphism of the unit sphere is a linear isometry followed
+by the final diffeomorphism of a $`C^k` diffeotopy, $`k \le \infty`, it extends to a norm-preserving
+$`C^k` diffeomorphism of {lean}`E`; in particular it extends to a diffeomorphism of the closed unit
+ball. The extension is the linear isometry followed by the radial extension of the diffeotopy. -/
 theorem exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph (hk : k ≤ ∞)
     (e : E ≃ₗᵢ[ℝ] E) :
     ∃ F : E ≃ₘ^k⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E, (∀ x, ‖F x‖ = ‖x‖) ∧
@@ -274,10 +287,10 @@ theorem exists_diffeomorph_norm_eq_final_mul_unitSphereDiffeomorph (hk : k ≤ �
       ← e.coe_unitSphereDiffeomorph_apply (n := n) (k := n) (m := k) u,
       radialExtension_coe_sphere]
 
-/-- **Extension over the disc.** If a diffeomorphism of the unit sphere `Sⁿ` is a linear isometry
-followed by the final diffeomorphism of a `C^k` diffeotopy, `k ≤ ∞`, it is the restriction to the
-boundary sphere of a `C^k` diffeomorphism of the closed unit ball `Dⁿ⁺¹`, as a manifold with
-boundary. -/
+/-- *Extension over the disc.* If a diffeomorphism of the unit sphere $`S^n` is a linear isometry
+followed by the final diffeomorphism of a $`C^k` diffeotopy, $`k \le \infty`, it is the restriction
+to the boundary sphere of a $`C^k` diffeomorphism of the closed unit ball $`D^{n+1}`, as a manifold
+with boundary. -/
 theorem exists_diffeomorph_closedBall_final_mul_unitSphereDiffeomorph (hk : k ≤ ∞)
     (e : E ≃ₗᵢ[ℝ] E) :
     ∃ G : closedBall (0 : E) 1 ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ closedBall (0 : E) 1,
@@ -293,10 +306,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {k : ℕ∞ω}
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- **Extension over the disc of a diffeomorphism isotopic to an isometry.** If a `C^k`
-diffeomorphism `f` of the unit sphere `Sⁿ`, `1 ≤ k ≤ ∞`, is joined in the weak Whitney topology to
-the restriction of a linear isometry `e`, then `f` is the restriction to the boundary sphere of a
-`C^k` diffeomorphism of the closed unit ball `Dⁿ⁺¹`. -/
+/-- *Extension over the disc of a diffeomorphism isotopic to an isometry.* If a $`C^k`
+diffeomorphism {lean}`f` of the unit sphere $`S^n`, $`1 \le k \le \infty`, is joined in the weak
+Whitney topology to the restriction of a linear isometry {lean}`e`, then {lean}`f` is the
+restriction to the boundary sphere of a $`C^k` diffeomorphism of the closed unit ball $`D^{n+1}`. -/
 theorem exists_diffeomorph_closedBall_of_joined_unitSphereDiffeomorph [FiniteDimensional ℝ E]
     (hk₁ : 1 ≤ k) (hk : k ≤ ∞) (e : E ≃ₗᵢ[ℝ] E) {f : Diff (𝓡 n) (sphere (0 : E) 1) k}
     (h : Joined (e.unitSphereDiffeomorph k : Diff (𝓡 n) (sphere (0 : E) 1) k) f) :

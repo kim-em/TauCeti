@@ -8,36 +8,42 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Representation.Comodule.Coordinate
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.BaseChange
 public import TauCeti.Geometry.Hodge.MumfordTate.HodgeComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# From a representation of `S` to a Hodge structure and back
+# From a representation of $`S` to a Hodge structure and back
 
-Let `V` be a finite-dimensional real representation of the Deligne torus `S`, pure of weight `n`:
-its Hodge components `V^{p,q}` (`TauCeti.DeligneTorus.hodgeComponent`) vanish unless
-`p + q = n`. They form a Hodge decomposition of `ℂ ⊗[ℝ] V`
-(`TauCeti.DeligneTorus.isHodgeDecomposition_hodgeComponent`), hence a Hodge structure `hs`. In a
-real basis `e` of `V`, whose complexification is fixed by the conjugation, `hs` has a coordinate
-morphism `h : S → GL_{d,ℝ}` (`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom`). This file
-proves that `h` is the coordinate morphism of `V` itself in the basis `e`
-(`TauCeti.DeligneTorus.realCoordinateBialgHom_ofDecomposition`), so that the representation of
-`S` defined by `hs` is `V` (`TauCeti.DeligneTorus.comoduleOfCoordinateBialgHom_ofDecomposition`).
+Let $`V` be a finite-dimensional real representation of the Deligne torus $`S`, pure of weight $`n`:
+its Hodge components $`V^{p,q}` ({name}`TauCeti.DeligneTorus.hodgeComponent`) vanish unless
+$`p + q = n`. They form a Hodge decomposition of $`\mathbb{C} \otimes_{\mathbb{R}} V`
+({name}`TauCeti.DeligneTorus.isHodgeDecomposition_hodgeComponent`), hence a Hodge structure $`hs`.
+In a real basis $`e` of $`V`, whose complexification is fixed by the conjugation, $`hs` has a
+coordinate morphism $`h : S \to \operatorname{GL}_{d,\mathbb{R}}`
+({name}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom`). This file proves that $`h` is the
+coordinate morphism of $`V` itself in the basis $`e`
+({forward}`TauCeti.DeligneTorus.realCoordinateBialgHom_ofDecomposition`), so that the representation
+of $`S` defined by $`hs` is $`V`
+({forward}`TauCeti.DeligneTorus.comoduleOfCoordinateBialgHom_ofDecomposition`).
 
 Together with the round trip starting from a Hodge structure,
-`TauCeti.Hodge.HodgeStructureOn.ofDecomposition_isHodgeDecomposition_corestrictStandardComodule`,
-this gives both round trips of the dictionary between real
-Hodge structures of weight `n` and real representations of `S` pure of weight `n`.
+{name}`TauCeti.Hodge.HodgeStructureOn.ofDecomposition_isHodgeDecomposition_corestrictStandardComodule`,
+this gives both round trips of the dictionary between real Hodge structures of weight $`n` and real
+representations of $`S` pure of weight $`n`.
 
 The proof compares the two morphisms on the generic matrix after the injective map
-`S → ℂ ⊗[ℝ] S ≅ ℂ[ℤ²]`. On the side of `V`, a vector of `V^{p,n-p}` has coaction
-`v ⊗ X^{(-p,p-n)}` over `ℂ[ℤ²]`, so the coefficient matrix of `ℂ ⊗[ℝ] V` in `e` is the sum over
-`p` of the matrices of the Hodge projections times `X^{(-p,p-n)}`, which is the matrix
-`TauCeti.Hodge.HodgeStructureOn.splitCoordinateMatrix` defining `h`
-(`TauCeti.DeligneTorus.coefficientMatrix_baseChange_map_splittingBialgEquiv`).
+$`S \to \mathbb{C} \otimes_{\mathbb{R}} S \cong \mathbb{C}[\mathbb{Z}^2]`. On the side of $`V`, a
+vector of $`V^{p,n-p}` has coaction $`v \otimes X^{(-p,p-n)}` over $`\mathbb{C}[\mathbb{Z}^2]`, so
+the coefficient matrix of $`\mathbb{C} \otimes_{\mathbb{R}} V` in $`e` is the sum over $`p` of the
+matrices of the Hodge projections times $`X^{(-p,p-n)}`, which is the matrix
+{name}`TauCeti.Hodge.HodgeStructureOn.splitCoordinateMatrix` defining $`h`
+({forward}`TauCeti.DeligneTorus.coefficientMatrix_baseChange_map_splittingBialgEquiv`).
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Hodge structures as representations of
-  `S`*, pp. 26–27.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, *Hodge structures as representations of
+  $`S`*, pp. 26–27.
 -/
 
 public section
@@ -50,11 +56,13 @@ namespace TauCeti.DeligneTorus
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [Comodule ℝ S V] [Module.Finite ℝ V] {n : ℤ}
   (hV : ∀ p q, p + q ≠ n → hodgeComponent V p q = ⊥) {d : ℕ} (e : Module.Basis (Fin d) ℝ V)
 
-/-- **The matrix coefficients of a pure representation of `S`, read in `ℂ[ℤ²]`.** For a real
-representation `V` of `S` pure of weight `n` with a basis `e`, the coefficient matrix of
-`ℂ ⊗[ℝ] V` in the complexification of `e`, mapped along the splitting `ℂ ⊗[ℝ] S ≅ ℂ[ℤ²]`, is the
-matrix `∑ p, P p * X^{(-p, p - n)}` of the Hodge projections `P p` of the Hodge structure formed
-by the Hodge components of `V`. -/
+/-- *The matrix coefficients of a pure representation of {name}`S`, read in
+$`\mathbb{C}[\mathbb{Z}^2]`.* For a real representation {lean}`V` of {name}`S` pure of weight
+{lean}`n` with a basis {lean}`e`, the coefficient matrix of $`\mathbb{C} \otimes_{\mathbb{R}} V` in
+the complexification of {lean}`e`, mapped along the splitting
+$`\mathbb{C} \otimes_{\mathbb{R}} S \cong \mathbb{C}[\mathbb{Z}^2]`, is the matrix
+$`\sum_p P_p \cdot X^{(-p,\, p - n)}` of the Hodge projections $`P_p` of the Hodge structure formed
+by the Hodge components of {lean}`V`. -/
 theorem coefficientMatrix_baseChange_map_splittingBialgEquiv :
     letI := Comodule.baseChange (R := ℝ) (H := S) (M := V) ℂ
     (Comodule.coefficientMatrix (C := ℂ ⊗[ℝ] S) (e.baseChange ℂ)).map splittingBialgEquiv =
@@ -82,10 +90,11 @@ theorem coefficientMatrix_baseChange_map_splittingBialgEquiv :
   rw [Comodule.corestrict_coact_apply, hp]
   simp
 
-/-- **From a representation of `S` to a Hodge structure and back, on coordinate rings.** For a
-real representation `V` of `S` pure of weight `n` with a basis `e`, the coordinate morphism
-`S → GL_{d,ℝ}` of the Hodge structure formed by the Hodge components of `V`, in the
-complexification of `e`, is the coordinate morphism of `V` in `e`. -/
+/-- *From a representation of {name}`S` to a Hodge structure and back, on coordinate rings.* For a
+real representation {lean}`V` of {name}`S` pure of weight {lean}`n` with a basis {lean}`e`, the
+coordinate morphism $`S \to \operatorname{GL}_{d,\mathbb{R}}` of the Hodge structure formed by the
+Hodge components of {lean}`V`, in the complexification of {lean}`e`, is the coordinate morphism of
+{lean}`V` in {lean}`e`. -/
 theorem realCoordinateBialgHom_ofDecomposition :
     (Hodge.HodgeStructureOn.ofDecomposition
         (isHodgeDecomposition_hodgeComponent hV)).realCoordinateBialgHom
@@ -104,9 +113,9 @@ theorem realCoordinateBialgHom_ofDecomposition :
     Comodule.coefficientMatrix_baseChange]
   simp only [Matrix.map_apply, TensorProduct.mk_apply]
 
-/-- **From a representation of `S` to a Hodge structure and back.** The representation of `S`
-on `V` read off, through the basis `e`, from the Hodge structure formed by the Hodge components
-of `V` is the original representation. -/
+/-- *From a representation of {name}`S` to a Hodge structure and back.* The representation of
+{name}`S` on {lean}`V` read off, through the basis {lean}`e`, from the Hodge structure formed by the
+Hodge components of {lean}`V` is the original representation. -/
 theorem comoduleOfCoordinateBialgHom_ofDecomposition :
     e.comoduleOfCoordinateBialgHom
         ((Hodge.HodgeStructureOn.ofDecomposition

@@ -8,28 +8,33 @@ module
 public import TauCeti.Geometry.Hyperbolic.Hyperboloid.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lorentz form on hyperboloid tangent hyperplanes
 
-On `ℝ × E` the Lorentz form `TauCeti.lorentzForm` is `L((t,x),(s,y)) = ⟪x,y⟫ - ts`, the negative
-of `minkowskiNormSq` on the diagonal. At a point `p` of the upper unit hyperboloid,
-the tangent hyperplane is `ker (L p)`. Spatial projection identifies this hyperplane
-with `E`, with inverse `v ↦ (⟪p.2,v⟫ / p.1, v)`.
+On $`\mathbb{R} \times E` the Lorentz form {name}`TauCeti.lorentzForm` is
+$`L((t,x),(s,y)) = \langle x,y\rangle - ts`, the negative of {name}`TauCeti.minkowskiNormSq` on the
+diagonal. At a point $`p` of the upper unit hyperboloid, the tangent hyperplane is $`\ker(L(p))`.
+Spatial projection identifies this hyperplane with $`E`, with inverse
+$`v \mapsto (\langle p_2,v\rangle / p_1, v)` (writing $`p = (p_1, p_2)`).
 
-The restriction of `L` is positive definite. More precisely, its value on a tangent
-vector `v` lies between `‖v.2‖² / p.1²` and `‖v.2‖²`. These estimates supply positivity
+The restriction of $`L` is positive definite. More precisely, its value on a tangent
+vector $`v` lies between $`\|v_2\|^2 / p_1^2` and $`\|v_2\|^2`. These estimates supply positivity
 and compatibility with the subspace topology for the hyperboloid Riemannian metric.
 The differential of the ambient level function and the differential of the global
 graph parametrization both identify this same tangent hyperplane.
 
-The Lorentz-normal projection `Hyperboloid.tangentProjection`, given by
-`v ↦ v + L(p,v)p`, fixes tangent vectors, kills the position vector, and preserves
-the Lorentz pairing with tangent vectors. It is used to differentiate tangent fields.
+The Lorentz-normal projection
+{forward (full := TauCeti.Hyperboloid.tangentProjection)}`Hyperboloid.tangentProjection`, given by
+$`v \mapsto v + L(p,v)p`, fixes tangent vectors, kills the position vector, and preserves the
+Lorentz pairing with tangent vectors. It is used to differentiate tangent fields.
 
 ## References
 
-* J. Ratcliffe, *Foundations of Hyperbolic Manifolds*, third edition, Sections 3.1–3.2
+* J. Ratcliffe, _Foundations of Hyperbolic Manifolds_, third edition, Sections 3.1–3.2
   (the Lorentz form and the hyperboloid model).
 -/
 
@@ -72,7 +77,7 @@ namespace Hyperboloid
 
 variable (p : hyperboloid E)
 
-/-- The position vector on the unit hyperboloid has Lorentz square `-1`. -/
+/-- The position vector on the unit hyperboloid has Lorentz square $`-1`. -/
 theorem lorentzForm_self_eq_neg_one : lorentzForm (p : ℝ × E) p = -1 := by
   rw [lorentzForm_self, (mem_hyperboloid.mp p.property).2]
 
@@ -109,7 +114,8 @@ theorem tangentLift_mem (v : E) : tangentLift p v ∈ tangent p := by
   simp only [mem_tangent, tangentLift_apply]
   field_simp [(time_pos p).ne']
 
-/-- Spatial projection identifies the tangent hyperplane continuously and linearly with `E`. -/
+/-- Spatial projection identifies the tangent hyperplane continuously and linearly with {lean}`E`.
+-/
 def tangentEquiv : tangent p ≃L[ℝ] E where
   toFun v := (v : ℝ × E).2
   invFun v := ⟨tangentLift p v, tangentLift_mem p v⟩

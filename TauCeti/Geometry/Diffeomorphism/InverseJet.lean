@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Evaluation
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 public import TauCeti.Topology.Homeomorph.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of inverse evaluation and first coordinate derivatives
@@ -15,11 +18,11 @@ public import TauCeti.Topology.Homeomorph.Family
 For diffeomorphisms with compact source, inverse evaluation is jointly continuous for the weak
 Whitney topology. In fixed source and target charts, the differential of the inverse is the
 inverse of the forward differential at the inverse image point. This formula and Mathlib's
-`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse` give joint continuity of the inverse
+{name}`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse` give joint continuity of the inverse
 differential and openness of compact coordinate-differential tests on inverse maps.
 
-The continuity statements are made for a family of diffeomorphisms `e p` over an arbitrary
-parameter space, depending continuously on `p` in the weak Whitney topology and with jointly
+The continuity statements are made for a family of diffeomorphisms $`e(p)` over an arbitrary
+parameter space, depending continuously on $`p` in the weak Whitney topology and with jointly
 continuous inverse evaluation, without compactness of the source. The weak Whitney space of
 diffeomorphisms of a compact manifold is one such family; the diffeomorphisms of a noncompact
 manifold equal to the identity outside a fixed compact set are another.
@@ -27,7 +30,7 @@ manifold equal to the identity outside a fixed compact set are another.
 The chart differentials are taken within extended chart targets, so the statements also apply
 to manifolds with boundary and corners.
 
-The topology convention follows M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+The topology convention follows M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -146,14 +149,16 @@ end Differential
 
 section Continuity
 
-/-! ### Continuity along families
+/-! ## Continuity along families
 
-The statements below concern a family `e : P → (M ≃ₘ^n⟮I, J⟯ N)` over an arbitrary topological
-space `P` whose inverse evaluation `(p, y) ↦ (e p)⁻¹ y` is jointly continuous, and, for the
-differentials, whose forward maps depend continuously on `p` in the weak Whitney topology. No
-compactness of `M` is assumed. For compact `M`, the identity family of the weak Whitney space of
-diffeomorphisms is such a family (`TauCeti.continuous_diffeomorph_symm_eval`), and so is the
-family of diffeomorphisms equal to the identity outside a fixed compact set of a noncompact `M`.
+The statements below concern a family $`e`, assigning to each point of $`P` a $`C^n` diffeomorphism
+from $`M` to $`N` (with respect to the models $`I` and $`J`), over an arbitrary topological space
+$`P` whose inverse evaluation $`(p, y) \mapsto (e p)^{-1} y` is jointly continuous, and, for the
+differentials, whose forward maps depend continuously on $`p` in the weak Whitney topology. No
+compactness of $`M` is assumed. For compact $`M`, the identity family of the weak Whitney space of
+diffeomorphisms is such a family ({forward}`TauCeti.continuous_diffeomorph_symm_eval`), and so is
+the family of diffeomorphisms equal to the identity outside a fixed compact set of a noncompact
+$`M`.
 -/
 
 variable {P : Type*} [TopologicalSpace P] {e : P → M ≃ₘ^n⟮I, J⟯ N}
@@ -184,7 +189,7 @@ theorem tendsto_extChartAt_diffeomorph_symm_eval
     (tendsto_nhdsWithin_iff.mpr ⟨hv, hsrc⟩), hsrc.mono fun _ hp ↦ (extChartAt I x).map_source hp⟩⟩
 
 /-- A condition on the parameter and the point of the target chart that holds eventually within
-the target chart near `(p₀, w)` holds eventually near `(p₀, w)` on the target chart, together
+the target chart near $`(p_0, w)` holds eventually near $`(p_0, w)` on the target chart, together
 with the condition that the inverse image lies in the source chart. This is the pointwise step
 in proving that compact chart tests on inverse maps define open sets of parameters. -/
 theorem eventually_diffeomorph_symm_extChartAt_source_and

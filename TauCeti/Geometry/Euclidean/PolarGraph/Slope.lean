@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import TauCeti.Analysis.Complex.Inner
 public import TauCeti.MeasureTheory.Integral.PolarCoord
 
+set_option doc.verso true
+
 /-!
 # Cartesian slope from radial and angular derivatives
 

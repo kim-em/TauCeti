@@ -12,61 +12,67 @@ import TauCeti.Geometry.Contact.Reeb
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic neighbourhoods of contact structures
 
-Let `D` and `D'` be contact structures on manifolds `M` and `N` of the same dimension, given by
-their hyperplanes alone, and let `i : Q → M` and `j : Q → N` be embeddings which are isotropic for
-`D` and `D'`. The contact lines `TM ⧸ D` and `TN ⧸ D'` may be nontrivial, even along `Q`, so there
-need not be any contact form defining `D` near all of `i(Q)`.
+Let $`D` and $`D'` be contact structures on manifolds $`M` and $`N` of the same dimension, given by
+their hyperplanes alone, and let $`i : Q \to M` and $`j : Q \to N` be embeddings which are isotropic
+for $`D` and $`D'`. The contact lines $`TM / D` and $`TN / D'` may be nontrivial, even along $`Q`,
+so there need not be any contact form defining $`D` near all of $`i(Q)`.
 
-The first-order data are a smooth field of linear maps `C q : T_(i q) M → T_(j q) N` which induces
-injective maps `c q : T_(i q) M ⧸ D (i q) → T_(j q) N ⧸ D' (j q)` of contact lines, and which maps
-the Levi orthogonal `(T_q Q)^⊥ ⊆ D (i q)` of the tangent image of `i` (`TauCeti.leviOrthogonal`)
-into that of `j`, conformally for the line-valued Levi forms
-(`TauCeti.distributionLeviForm`) and `c q`:
+The first-order data are a smooth field of linear maps $`C q : T_{i q} M \to T_{j q} N` which
+induces injective maps $`c q : T_{i q} M / D(i q) \to T_{j q} N / D'(j q)` of contact lines, and
+which maps the Levi orthogonal $`(T_q Q)^{\perp} \subseteq D(i q)` of the tangent image of $`i`
+({name}`TauCeti.leviOrthogonal`) into that of $`j`, conformally for the line-valued Levi forms
+({name}`TauCeti.distributionLeviForm`) and $`c q`:
 
-`L_D'(C v, C w) = c q (L_D(v, w))`  for `v, w ∈ (T_q Q)^⊥`.
+$`L_D'(C v, C w) = c q (L_D(v, w))`  for $`v, w \in (T_q Q)^{\perp}`.
 
-This file proves the **isotropic neighbourhood theorem** in this setting
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`):
-there is a partial diffeomorphism `φ` from a neighbourhood of `i(Q)` in `M` to `N` with
-`φ ∘ i = j` whose differential carries `D` onto `D'` at every point of its source and which
-induces `c q` on contact lines at each point `i q`. Neither compactness of `Q` nor closedness of its
-images is assumed, and neither contact structure need be coorientable, even along `Q`.
+This file proves the *isotropic neighbourhood theorem* in this setting
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`):
+there is a partial diffeomorphism $`\varphi` from a neighbourhood of $`i(Q)` in $`M` to $`N` with
+$`\varphi \circ i = j` whose differential carries $`D` onto $`D'` at every point of its source and
+which induces $`c q` on contact lines at each point $`i q`. Neither compactness of $`Q` nor
+closedness of its images is assumed, and neither contact structure need be coorientable, even along
+$`Q`.
 
-**Local data from local contact forms.** By the gluing principle for isotropic germs
-(`exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`, in the namespace
-`TauCeti.SmoothEmbedding`), it suffices to give, near every point of `Q`, admissible first-order
-data `A q` which agree on the Levi orthogonal with one global field `B q`. Fix Riemannian metrics
-`g_M` and `g_N`, and let `B q l = C s + dj_q (P l - P' (C s))`, where `s` is the `g_M`-normal part
-of `l` along `i` and `P` and `P'` are the tangential parts along `i` and `j`. Near `q₀ ∈ Q` choose
-one-forms `α` and `β` on `M` and `N` which are contact forms with kernels `D` and `D'` near `i q₀`
-and `j q₀` (`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), and
-restrict `i` and `j` to the open set `U` of points of `Q` where they apply. Since `C` maps `D` into
-`D'`, `β ∘ C = k α` along `U` for the smooth function `k = β(C R_α)`, where `R_α` is the Reeb
-vector field of `α`, and `C` is conformal for `dα` and `dβ` on the Levi orthogonals, with factor
-`k`. The ambient extension of the contact-form theorem
-(`TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`) then gives data `A q` over
-`U` with `A q ∘ di_q = dj_q`, `β ∘ A q = k α` and `dβ(A q ·, A q ·) = k dα` on `ker α`; read
-through `α` and `β`, these say that `A q` induces `c q` on contact lines and carries the Levi form
-of `D` to that of `D'` through `c q`. On the Levi orthogonal `A q` is `B q`, which involves neither
-`α` nor `β`, so the local data agree there.
+*Local data from local contact forms.* By the gluing principle for isotropic germs
+({name (full := TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal)}`exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_local_leviOrthogonal`,
+in the namespace {name}`TauCeti.SmoothEmbedding`), it suffices to give, near every point of $`Q`,
+admissible first-order data $`A q` which agree on the Levi orthogonal with one global field $`B q`.
+Fix Riemannian metrics $`g_M` and $`g_N`, and let $`B q l = C s + dj_q(P l - P'(C s))`, where $`s`
+is the $`g_M`-normal part of $`l` along $`i` and $`P` and $`P'` are the tangential parts along $`i`
+and $`j`. Near $`q_0 \in Q` choose one-forms $`\alpha` and $`\beta` on $`M` and $`N` which are
+contact forms with kernels $`D` and $`D'` near $`i q_0` and $`j q_0`
+({name}`TauCeti.IsContactDistribution.exists_smoothForm_ker_eq_isContactFormAt`), and restrict $`i`
+and $`j` to the open set $`U` of points of $`Q` where they apply. Since $`C` maps $`D` into $`D'`,
+$`\beta \circ C = k \alpha` along $`U` for the smooth function $`k = \beta(C R_{\alpha})`, where
+$`R_{\alpha}` is the Reeb vector field of $`\alpha`, and $`C` is conformal for $`d\alpha` and
+$`d\beta` on the Levi orthogonals, with factor $`k`. The ambient extension of the contact-form
+theorem ({name}`TauCeti.SmoothEmbedding.exists_ambientExtension_of_isHorizontalMap`) then gives data
+$`A q` over $`U` with $`A q \circ di_q = dj_q`, $`\beta \circ A q = k \alpha` and
+$`d\beta(A q \cdot, A q \cdot) = k \, d\alpha` on $`\ker \alpha`; read through $`\alpha` and
+$`\beta`, these say that $`A q` induces $`c q` on contact lines and carries the Levi form of $`D` to
+that of $`D'` through $`c q`. On the Levi orthogonal $`A q` is $`B q`, which involves neither
+$`\alpha` nor $`\beta`, so the local data agree there.
 
-As the local data induce `c` on contact lines, so does `φ`, by the gluing principle. The map
-induced by `φ` on conformal symplectic normal spaces along `i(Q)` is not claimed to be the one given
-by `C`.
+As the local data induce $`c` on contact lines, so does $`\varphi`, by the gluing principle. The map
+induced by $`\varphi` on conformal symplectic normal spaces along $`i(Q)` is not claimed to be the
+one given by $`C`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`:
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap`:
   the isotropic neighbourhood theorem for contact structures, with possibly nontrivial contact
   lines, inducing the prescribed map of contact lines.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, which compares two contact structures
   after identifying their first-order data along the submanifold).
 -/
@@ -100,8 +106,8 @@ section RestrictOpens
 variable {α : SmoothForm I M ℝ 1} (i : SmoothEmbedding J I ∞ Q M) (U : Opens Q) (q : U)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- The conditions describing the Levi orthogonal through a one-form `α` are the same for `i` and
-for its restriction to an open subset of `Q`. -/
+/-- The conditions describing the Levi orthogonal through a one-form {lean}`α` are the same for
+{lean}`i` and for its restriction to an open subset of {lean}`Q`. -/
 private theorem restrictOpens_leviOrthogonal_iff (v : TangentSpace I (i q)) :
     (α.val (i.restrictOpens U q) ![v] = 0 ∧
         ∀ t, mextDeriv α.val (i.restrictOpens U q) ![mfderiv J I (i.restrictOpens U) q t, v] = 0) ↔
@@ -111,16 +117,16 @@ private theorem restrictOpens_leviOrthogonal_iff (v : TangentSpace I (i q)) :
     α.val x ![v] = 0 ∧ ∀ t, mextDeriv α.val x ![L t, v] = 0
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- The values of a one-form on the tangent image are the same for `i` and for its restriction to
-an open subset of `Q`. -/
+/-- The values of a one-form on the tangent image are the same for {lean}`i` and for its restriction
+to an open subset of {lean}`Q`. -/
 private theorem apply_mfderiv_restrictOpens (t : TangentSpace J q) :
     α.val (i.restrictOpens U q) ![mfderiv J I (i.restrictOpens U) q t] =
       α.val (i q) ![mfderiv J I i q t] :=
   i.apply_restrictOpens_mfderiv U q fun x L ↦ α.val x ![L t]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- If `i` is horizontal for `D` and `α` has kernel `D` along `i(U)`, the restriction of `i` to `U`
-is horizontal for the kernel of `α`. -/
+/-- If {lean}`i` is horizontal for {lean}`D` and {lean}`α` has kernel {lean}`D` along $`i(U)`, the
+restriction of {lean}`i` to {lean}`U` is horizontal for the kernel of {lean}`α`. -/
 private theorem isHorizontalMap_kerDistribution_restrictOpens (hi : IsHorizontalMap J D i)
     (hα : ∀ q : U, RoughForm.ker α.val (i q) = D (i q)) :
     IsHorizontalMap J α.kerDistribution (i.restrictOpens U) :=
@@ -130,8 +136,8 @@ private theorem isHorizontalMap_kerDistribution_restrictOpens (hi : IsHorizontal
       exact hi.mfderiv_mem q t
 
 omit [FiniteDimensional ℝ E'] in
-/-- The Levi orthogonal of the tangent image of `i`, described through a one-form `α` defining `D`
-near `i q` and the restriction of `i` to `U`. -/
+/-- The Levi orthogonal of the tangent image of {lean}`i`, described through a one-form {lean}`α`
+defining {lean}`D` near {lean}`i q` and the restriction of {lean}`i` to {lean}`U`. -/
 private theorem mem_leviOrthogonal_iff_restrictOpens {k : ℕ} (hD : IsContMDiffDistribution I 1 k D)
     (hi : IsHorizontalMap J D i) (hα : ∀ᶠ z in 𝓝 (i q), RoughForm.ker α.val z = D z)
     (v : TangentSpace I (i q)) :
@@ -157,9 +163,10 @@ variable [T2Space M] [T2Space N] (hD : IsContactDistribution I ∞ D)
 
 omit [FiniteDimensional ℝ E'] in
 include hD hD' hC hCc in
-/-- **Local contact forms along `Q`.** Every point `q₀` of `Q` lies in an open set `U` over which
-`D` and `D'` are defined near `i(U)` and `j(U)` by one-forms `α` and `β` that are contact forms
-there, and `β ∘ C = k α` along `U` for a smooth function `k`. -/
+/-- *Local contact forms along {lean}`Q`.* Every point {lean}`q₀` of {lean}`Q` lies in an open set
+$`U` over which {lean}`D` and {lean}`D'` are defined near $`i(U)` and $`j(U)` by one-forms $`\alpha`
+and $`\beta` that are contact forms there, and $`\beta \circ C = k \alpha` along $`U` for a smooth
+function $`k`. -/
 private theorem exists_opens_contactForms (q₀ : Q) :
     ∃ (U : Opens Q) (α : SmoothForm I M ℝ 1) (β : SmoothForm K N ℝ 1) (k : U → ℝ), q₀ ∈ U ∧
       (∀ q : U, IsContactFormAt α.val (i q) ∧ ∀ᶠ z in 𝓝 (i q), RoughForm.ker α.val z = D z) ∧
@@ -208,12 +215,14 @@ private theorem exists_opens_contactForms (q₀ : Q) :
 
 omit [T2Space M] [T2Space N] in
 include hCc in
-/-- **Admissible data from the ambient extension.** Let `q ∈ U`, let `α` and `β` define `D` and
-`D'` near `i q` and `j q`, with `β ∘ C q = k α`. A linear map `A`, between the tangent spaces at
-the points `i q` and `j q` read through the restrictions of `i` and `j` to `U`, which extends
-`dj_q ∘ di_q⁻¹`, carries `β` to `k α` and `dβ` to `k dα` on `ker α`, and has the value
-`C s + dj_q (P l - P' (C s))` on the Levi orthogonal, is admissible: it induces `c q` on contact
-lines and carries the Levi form of `D` to that of `D'` through `c q`. -/
+/-- *Admissible data from the ambient extension.* Let $`q \in U`, let {lean}`α` and {lean}`β` define
+{lean}`D` and {lean}`D'` near {lean}`i q` and {lean}`j q`, with $`\beta \circ C q = k \alpha`. A
+linear map {lean}`A`, between the tangent spaces at the points {lean}`i q` and {lean}`j q` read
+through the restrictions of {lean}`i` and {lean}`j` to {lean}`U`, which extends
+$`dj_q \circ di_q^{-1}`, carries {lean}`β` to $`k \alpha` and $`d\beta` to $`k \, d\alpha` on
+$`\ker \alpha`, and has the value $`C s + dj_q(P l - P'(C s))` on the Levi orthogonal, is
+admissible: it induces {lean}`c q` on contact lines and carries the Levi form of {lean}`D` to that
+of {lean}`D'` through {lean}`c q`. -/
 private theorem admissible_of_restrictOpens {k₁ k₂ : ℕ} (hD : IsContMDiffDistribution I 1 k₁ D)
     (hD' : IsContMDiffDistribution K 1 k₂ D')
     (gM : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -277,9 +286,10 @@ private theorem admissible_of_restrictOpens {k₁ k₂ : ℕ} (hD : IsContMDiffD
         ((congrArg ((j.restrictOpens U).tangentialPart gN q) h₆).trans h₃)).trans h₅)
 
 include hD hD' hC hCc in
-/-- **Local first-order data.** Near every point of `Q` there are admissible first-order data,
-smooth in tangent coordinates, which agree on the Levi orthogonal of the tangent image of `i` with
-the field `C s + dj (P l - P' (C s))` built from `C` and the metrics `gM` and `gN`. -/
+/-- *Local first-order data.* Near every point of {lean}`Q` there are admissible first-order data,
+smooth in tangent coordinates, which agree on the Levi orthogonal of the tangent image of {lean}`i`
+with the field $`C(s) + \operatorname{dj}(P(l) - P'(C(s)))` built from {lean}`C` and the metrics
+{lean}`gM` and {lean}`gN`. -/
 private theorem exists_local_data (hi : IsHorizontalMap J D i) (hj : IsHorizontalMap J D' j)
     (gM : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (gN : ContMDiffRiemannianMetric K ∞ F (fun y : N ↦ TangentSpace K y))
@@ -347,18 +357,19 @@ end Local
 
 /-! ### The isotropic neighbourhood theorem -/
 
-/-- **The isotropic neighbourhood theorem for contact structures.** Let `D` and `D'` be contact
-structures on Hausdorff second-countable boundaryless manifolds `M` and `N` of the same finite
-dimension, given by their hyperplanes alone, and let `i : Q → M` and `j : Q → N` be smooth
-embeddings of a nonempty boundaryless manifold, isotropic for `D` and `D'`. Let
-`C q : T_(i q) M → T_(j q) N` be linear maps, smooth on the pulled-back tangent bundle, which
-induce injective maps `c q` of contact lines, `[C q v] = c q [v]`, map the Levi orthogonal of the
-tangent image of `i` into that of `j`, and are conformal there for the Levi forms and `c q`:
-`L_D'(C q v, C q w) = c q (L_D(v, w))`. Then there is a partial diffeomorphism `φ` from `M` to `N`
-whose source contains `i(Q)`, with `φ ∘ i = j`, whose differential carries `D` onto `D'` at every
-point of its source, and which induces `c` on contact lines along `i(Q)`:
-`dφ_(i q) v = c q [v]` modulo `D' (j q)`. Neither `Q` nor `M` need be compact, and the contact
-lines may be nontrivial along `Q`. -/
+/-- *The isotropic neighbourhood theorem for contact structures.* Let {lean}`D` and {lean}`D'` be
+contact structures on Hausdorff second-countable boundaryless manifolds {lean}`M` and {lean}`N` of
+the same finite dimension, given by their hyperplanes alone, and let $`i : Q \to M` and
+$`j : Q \to N` be smooth embeddings of a nonempty boundaryless manifold, isotropic for {lean}`D` and
+{lean}`D'`. Let $`C q : T_{i q} M \to T_{j q} N` be linear maps, smooth on the pulled-back tangent
+bundle, which induce injective maps $`c q` of contact lines, $`[C q v] = c q [v]`, map the Levi
+orthogonal of the tangent image of {lean}`i` into that of {lean}`j`, and are conformal there for the
+Levi forms and $`c q`: $`L_D'(C q v, C q w) = c q (L_D(v, w))`. Then there is a partial
+diffeomorphism $`\varphi` from {lean}`M` to {lean}`N` whose source contains $`i(Q)`, with
+$`\varphi \circ i = j`, whose differential carries {lean}`D` onto {lean}`D'` at every point of its
+source, and which induces {lean}`c` on contact lines along $`i(Q)`: $`d\varphi_{i q} v = c q [v]`
+modulo $`D'(j q)`. Neither {lean}`Q` nor {lean}`M` need be compact, and the contact lines may be
+nontrivial along {lean}`Q`. -/
 theorem exists_partialDiffeomorph_comp_eq_map_mfderiv_eq_of_isHorizontalMap [I.Boundaryless]
     [J.Boundaryless] [K.Boundaryless] [T2Space M] [SecondCountableTopology M] [T2Space N]
     [SecondCountableTopology N] [Nonempty Q] (hD : IsContactDistribution I ∞ D)

@@ -6,68 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative prefix-sum coordinates on standard simplices
 
-A point `w` of the finite standard simplex `Convexity.StdSimplex R (Fin n)` has `n` nonnegative
-weights summing to `1`. Its cumulative prefix sums `w.prefixSum : Fin (n + 1) → R` form a monotone
-sequence from `0` to `1` whose successive differences recover the weights. Conversely, every
-monotone sequence `0 = t₀ ≤ t₁ ≤ ⋯ ≤ t_n = 1` arises in this way
-(`Convexity.StdSimplex.equivPrefixSum`), with strictly increasing sequences corresponding to the
-open interior where every weight is positive.
+A point $`w` of the finite standard simplex {name}`Convexity.StdSimplex` over $`R` indexed by
+$`\operatorname{Fin}(n)` has $`n` nonnegative weights summing to $`1`. Its cumulative prefix sums
+{forward}`Convexity.StdSimplex.prefixSum` of $`w`, a function $`\operatorname{Fin}(n + 1) \to R`
+form a monotone sequence from $`0` to $`1` whose successive differences recover the weights.
+Conversely, every monotone sequence $`0 = t_0 \le t_1 \le \cdots \le t_n = 1` arises in this way
+({forward}`Convexity.StdSimplex.equivPrefixSum`), with strictly increasing sequences corresponding
+to the open interior where every weight is positive.
 
-Embedding a facet along `p.succAbove` repeats the `p`-th cumulative sum via `p.predAbove`, while
-merging two adjacent vertices `p.castSucc` and `p.succ` along `p.predAbove` deletes the internal
-sum `t_{p+1}`.
+Embedding a facet along {name}`Fin.succAbove` of $`p` repeats the $`p`-th cumulative sum via
+{name}`Fin.predAbove` of $`p`, while merging two adjacent vertices {name}`Fin.castSucc` of $`p` and
+{name}`Fin.succ` of $`p` along {name}`Fin.predAbove` of $`p` deletes the internal sum $`t_{p+1}`.
 
 ## Main definitions
 
-* `Convexity.StdSimplex.prefixSum`: cumulative prefix sums `0 = t₀ ≤ ⋯ ≤ t_n = 1` of a point of
-  `StdSimplex R (Fin n)`.
-* `Convexity.StdSimplex.equivPrefixSum`: the equivalence between `StdSimplex R (Fin n)` and
-  monotone sequences in `[0, 1]` from `0` to `1`.
+* {forward}`Convexity.StdSimplex.prefixSum`: cumulative prefix sums
+  $`0 = t_0 \le \cdots \le t_n = 1` of a point of {name}`Convexity.StdSimplex` over $`R` indexed by
+  $`\operatorname{Fin}(n)`.
+* {forward}`Convexity.StdSimplex.equivPrefixSum`: the equivalence between
+  {name}`Convexity.StdSimplex` over $`R` indexed by $`\operatorname{Fin}(n)` and monotone sequences
+  in $`[0, 1]` from $`0` to $`1`.
 
 ## Main results
 
-* `Convexity.StdSimplex.strictMono_prefixSum_iff`: the prefix sums strictly increase exactly when
-  every barycentric weight is strictly positive.
-* `Convexity.StdSimplex.prefixSum_map_of_lt_iff`, `Convexity.StdSimplex.prefixSum_map_finCongr`,
-  `Convexity.StdSimplex.prefixSum_map_succAbove`, `Convexity.StdSimplex.prefixSum_map_predAbove`:
-  how general maps, reindexing, facet inclusions, and adjacent-vertex merges act on cumulative
-  prefix sums.
+* {forward}`Convexity.StdSimplex.strictMono_prefixSum_iff`: the prefix sums strictly increase
+  exactly when every barycentric weight is strictly positive.
+* {forward}`Convexity.StdSimplex.prefixSum_map_of_lt_iff`,
+  {forward}`Convexity.StdSimplex.prefixSum_map_finCongr`,
+  {forward}`Convexity.StdSimplex.prefixSum_map_succAbove`,
+  {forward}`Convexity.StdSimplex.prefixSum_map_predAbove`: how general maps, reindexing, facet
+  inclusions, and adjacent-vertex merges act on cumulative prefix sums.
 -/
 
 public section
 
 namespace Convexity.StdSimplex
 
-/-- The `k`-th cumulative prefix sum `∑_{j < k} w_j` of a point `w` of `StdSimplex R (Fin n)`,
-for `k : Fin (n + 1)`. It runs from `0` at `k = 0` to `1` at `k = n` (when `R` is nontrivial or
-`n` is nonzero). -/
+/-- The {lean}`k`-th cumulative prefix sum $`\sum_{j < k} w_j` of a point {lean}`w` of
+{lean}`StdSimplex R (Fin n)`, for {lean}`k : Fin (n + 1)`. It runs from $`0` at $`k = 0` to $`1` at
+$`k = n` (when {lean}`R` is nontrivial or {lean}`n` is nonzero). -/
 def prefixSum {R : Type*} [LE R] [AddCommMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) (k : Fin (n + 1)) : R :=
   TauCeti.prefixSum k.val w.weights
 
-/-- The defining formula of `prefixSum` in terms of `TauCeti.prefixSum` on weights. -/
+/-- The defining formula of {name}`prefixSum` in terms of {name}`TauCeti.prefixSum` on weights. -/
 theorem prefixSum_def {R : Type*} [LE R] [AddCommMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) (k : Fin (n + 1)) :
     w.prefixSum k = TauCeti.prefixSum k.val w.weights :=
   (rfl)
 
-/-- The initial prefix sum at `0` is `0`. -/
+/-- The initial prefix sum at $`0` is $`0`. -/
 @[simp]
 theorem prefixSum_zero {R : Type*} [LE R] [AddCommMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) : w.prefixSum 0 = 0 := by
   simp [prefixSum_def]
 
-/-- Advancing past the `j`-th vertex adds its weight to the cumulative prefix sum. -/
+/-- Advancing past the {lean}`j`-th vertex adds its weight to the cumulative prefix sum. -/
 theorem prefixSum_castSucc_add_weights {R : Type*} [LE R] [AddCommMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) (j : Fin n) :
     w.prefixSum j.castSucc + w.weights j = w.prefixSum j.succ :=
   (TauCeti.prefixSum_succ j.isLt w.weights).symm
 
-/-- The final prefix sum at `Fin.last n` is `1`, the total weight of the simplex point. -/
+/-- The final prefix sum at {lean}`Fin.last n` is $`1`, the total weight of the simplex point. -/
 @[simp]
 theorem prefixSum_last {R : Type*} [LE R] [AddCommMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) : w.prefixSum (Fin.last n) = 1 := by
@@ -81,7 +88,7 @@ theorem prefixSum_succ_sub_castSucc {R : Type*} [LE R] [AddCommGroup R] [One R] 
     w.prefixSum j.succ - w.prefixSum j.castSucc = w.weights j := by
   rw [← w.prefixSum_castSucc_add_weights j, add_sub_cancel_left]
 
-/-- A point of `StdSimplex R (Fin n)` is determined by its cumulative prefix sums. -/
+/-- A point of {lean}`StdSimplex R (Fin n)` is determined by its cumulative prefix sums. -/
 theorem prefixSum_injective {R : Type*} [LE R] [AddCommGroup R] [One R] {n : ℕ} :
     Function.Injective (prefixSum (R := R) (n := n)) := by
   intro w₁ w₂ h
@@ -93,8 +100,8 @@ theorem prefixSum_injective {R : Type*} [LE R] [AddCommGroup R] [One R] {n : ℕ
   cases w₂
   congr 1
 
-/-- Two points of `StdSimplex R (Fin n)` have the same cumulative prefix sums if and only if they
-are equal. -/
+/-- Two points of {lean}`StdSimplex R (Fin n)` have the same cumulative prefix sums if and only if
+they are equal. -/
 @[simp]
 theorem prefixSum_inj {R : Type*} [LE R] [AddCommGroup R] [One R] {n : ℕ}
     {w₁ w₂ : StdSimplex R (Fin n)} :
@@ -115,7 +122,8 @@ theorem strictMono_prefixSum_iff {R : Type*} [PartialOrder R] [AddCommMonoid R]
   refine forall_congr' fun j ↦ ?_
   rw [← w.prefixSum_castSucc_add_weights j, lt_add_iff_pos_right]
 
-/-- The cumulative prefix sums of the `j`-th vertex `single j` jump from `0` to `1` after `j`. -/
+/-- The cumulative prefix sums of the {lean}`j`-th vertex {lean}`(single j : StdSimplex R (Fin n))`
+jump from $`0` to $`1` after {lean}`j`. -/
 @[simp]
 theorem prefixSum_single {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R] {n : ℕ}
     (j : Fin n) (k : Fin (n + 1)) :
@@ -143,8 +151,8 @@ theorem prefixSum_mapRange {R S : Type*} [LE R] [AddCommMonoid R] [One R] [LE S]
   funext i
   simp
 
-/-- The cumulative prefix sum of `w.map g` at `k` equals that of `w` at `k'` whenever `g` maps
-precisely the indices below `k'` to indices below `k`. -/
+/-- The cumulative prefix sum of {lean}`w.map g` at {lean}`k` equals that of {lean}`w` at {lean}`k'`
+whenever {lean}`g` maps precisely the indices below {lean}`k'` to indices below {lean}`k`. -/
 theorem prefixSum_map_of_lt_iff {R : Type*} [PartialOrder R] [Semiring R]
     [IsStrictOrderedRing R] {m n : ℕ} {g : Fin m → Fin n} (w : StdSimplex R (Fin m))
     (k : Fin (n + 1)) (k' : Fin (m + 1))
@@ -156,8 +164,8 @@ theorem prefixSum_map_of_lt_iff {R : Type*} [PartialOrder R] [Semiring R]
   ext j
   simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using h j
 
-/-- Reindexing a standard simplex along `finCongr h` shifts cumulative prefix sums by
-`Fin.cast`. -/
+/-- Reindexing a standard simplex along {lean}`finCongr h` shifts cumulative prefix sums by
+{name}`Fin.cast`. -/
 @[simp]
 theorem prefixSum_map_finCongr {R : Type*} [PartialOrder R] [Semiring R]
     [IsStrictOrderedRing R] {m n : ℕ} (h : m = n) (w : StdSimplex R (Fin m))
@@ -166,8 +174,8 @@ theorem prefixSum_map_finCongr {R : Type*} [PartialOrder R] [Semiring R]
   subst h
   simp
 
-/-- Including the facet opposite `p` along `p.succAbove` repeats the `p`-th cumulative prefix sum
-via `p.predAbove`. -/
+/-- Including the facet opposite {lean}`p` along {lean}`p.succAbove` repeats the {lean}`p`-th
+cumulative prefix sum via {lean}`p.predAbove`. -/
 @[simp]
 theorem prefixSum_map_succAbove {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
     {n : ℕ} (p : Fin (n + 1)) (w : StdSimplex R (Fin n)) (k : Fin (n + 2)) :
@@ -186,8 +194,8 @@ theorem prefixSum_map_succAbove {R : Type*} [PartialOrder R] [Semiring R] [IsStr
       simp only [Fin.le_def, Fin.lt_def, Fin.val_castSucc, Fin.val_succ, Fin.val_pred] at hj hk ⊢
       omega
 
-/-- Merging two adjacent vertices `p.castSucc` and `p.succ` along `p.predAbove` deletes the
-internal prefix sum `p.castSucc.succ`. -/
+/-- Merging two adjacent vertices {lean}`p.castSucc` and {lean}`p.succ` along {lean}`p.predAbove`
+deletes the internal prefix sum {lean}`p.castSucc.succ`. -/
 @[simp]
 theorem prefixSum_map_predAbove {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
     {n : ℕ} (p : Fin n) (w : StdSimplex R (Fin (n + 1))) (k : Fin (n + 1)) :
@@ -217,8 +225,8 @@ private theorem prefixSum_sub_eq {R : Type*} [AddCommGroup R] {n : ℕ} (t : Fin
     rw [TauCeti.prefixSum_succ (by omega), ih (by omega)]
     exact add_sub_cancel _ _
 
-/-- The equivalence between `StdSimplex R (Fin n)` and monotone prefix-sum sequences
-`0 = t₀ ≤ t₁ ≤ ⋯ ≤ t_n = 1`. -/
+/-- The equivalence between {lean}`StdSimplex R (Fin n)` and monotone prefix-sum sequences
+$`0 = t_0 \le t_1 \le \cdots \le t_n = 1`. -/
 noncomputable def equivPrefixSum (R : Type*) [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] [One R] (n : ℕ) :
     StdSimplex R (Fin n) ≃
@@ -253,14 +261,14 @@ noncomputable def equivPrefixSum (R : Type*) [AddCommGroup R] [PartialOrder R]
     simpa only [prefixSum_def, hcoe] using
       prefixSum_sub_eq t.val t.property.1 k.val (Nat.le_of_lt_succ k.isLt)
 
-/-- Applying `equivPrefixSum` recovers `prefixSum`. -/
+/-- Applying {name}`equivPrefixSum` recovers {name}`prefixSum`. -/
 @[simp]
 theorem equivPrefixSum_apply_coe {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] [One R] {n : ℕ}
     (w : StdSimplex R (Fin n)) : (equivPrefixSum R n w).val = w.prefixSum :=
   (rfl)
 
-/-- The cumulative prefix sums of `(equivPrefixSum R n).symm t` recover `t`. -/
+/-- The cumulative prefix sums of {lean}`(equivPrefixSum R n).symm t` recover {lean}`t`. -/
 @[simp]
 theorem prefixSum_equivPrefixSum_symm {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] [One R] {n : ℕ}
@@ -268,7 +276,8 @@ theorem prefixSum_equivPrefixSum_symm {R : Type*} [AddCommGroup R] [PartialOrder
     ((equivPrefixSum R n).symm t).prefixSum = t.val :=
   congrArg Subtype.val ((equivPrefixSum R n).apply_symm_apply t)
 
-/-- The inverse of `equivPrefixSum` assigns successive differences of prefix sums as weights. -/
+/-- The inverse of {name}`equivPrefixSum` assigns successive differences of prefix sums as weights.
+-/
 @[simp]
 theorem weights_equivPrefixSum_symm_apply {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] [One R] {n : ℕ}

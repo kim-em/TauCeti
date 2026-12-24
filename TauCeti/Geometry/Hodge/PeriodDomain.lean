@@ -6,43 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.Tate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a period domain
 
-Fix a lattice `V` — a finitely generated free `ℤ`-module — an integral bilinear form `Qint` on it,
-and a prescribed family of Hodge numbers. A **point of the period domain** is a Hodge filtration
-on the complexification of `V` that has those Hodge numbers and is polarized by that *same* form:
-only the filtration varies from point to point, which is what makes the collection a classifying
-space for polarized Hodge structures of a fixed numerical type.
+Fix a lattice $`V` — a finitely generated free $`\mathbb{Z}`-module — an integral bilinear form
+$`\mathrm{Qint}` on it, and a prescribed family of Hodge numbers. A *point of the period domain* is
+a Hodge filtration on the complexification of $`V` that has those Hodge numbers and is polarized by
+that _same_ form: only the filtration varies from point to point, which is what makes the collection
+a classifying space for polarized Hodge structures of a fixed numerical type.
 
-The prescribed numerical data is packaged as `TauCeti.Hodge.HodgeType`: a weight, Hodge numbers of
-finite support, and Hodge symmetry `h p = h (weight - p)`. Every Hodge structure has one
-(`TauCeti.Hodge.HodgeStructureOn.hodgeType`), so the symmetry axiom excludes no type that a Hodge
-structure realizes, and the Hodge structure underlying a point of the period domain has the
-prescribed Hodge type (`TauCeti.Hodge.PeriodDomain.Point.hodgeType_eq`).
+The prescribed numerical data is packaged as {name}`TauCeti.Hodge.HodgeType`: a weight, Hodge
+numbers of finite support, and Hodge symmetry $`h(p) = h(\mathrm{weight} - p)`. Every Hodge
+structure has one ({name}`TauCeti.Hodge.HodgeStructureOn.hodgeType`), so the symmetry axiom excludes
+no type that a Hodge structure realizes, and the Hodge structure underlying a point of the period
+domain has the prescribed Hodge type ({forward}`TauCeti.Hodge.PeriodDomain.Point.hodgeType_eq`).
 
 The main theorem is the numerical shadow of the Hodge decomposition: the prescribed Hodge numbers
 sum to the dimension of the complexification, equivalently to the rank of the lattice. It is a
-genuine constraint on a `HodgeType`, since it rules out every type whose Hodge numbers do not add
-up to the rank of the lattice one wants to carry it.
+genuine constraint on a {forward_lean (ns := TauCeti.Hodge.PeriodDomain.Point)}`HodgeType`, since it
+rules out every type whose Hodge numbers do not add up to the rank of the lattice one wants to carry
+it.
 
-The symmetry group `Aut(V, Qint)` of the pair — where the monodromy of a variation of Hodge
-structure lands — is not redefined here: it is `LinearMap.isometryGroup Qint`, the
-subgroup of `V ≃ₗ[ℤ] V` cut out by `TauCeti.BilinForm.IsIsometry`. The complex-manifold structure
-on the set of period-domain points is out of scope; it needs flag-variety topology.
+The symmetry group $`\operatorname{Aut}(V, \mathrm{Qint})` of the pair — where the monodromy of a
+variation of Hodge structure lands — is not redefined here: it is
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup")}`LinearMap.isometryGroup`
+applied to $`\mathrm{Qint}`, the subgroup of the group of $`\mathbb{Z}`-linear automorphisms
+$`V \simeq_{\mathbb{Z}} V` ({name}`LinearEquiv`) cut out by
+{name (scope := "TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic")}`TauCeti.BilinForm.IsIsometry`.
+The complex-manifold structure on the set of period-domain points is out of scope; it needs
+flag-variety topology.
 
 ## Main declarations
 
-* `TauCeti.Hodge.PeriodDomain.Point`: a point of the period domain of `(V, Qint)` at a fixed type.
-* `TauCeti.Hodge.PeriodDomain.Point.finsum_h_eq_finrank`: **the Hodge numbers partition the
-  dimension.**
-* `TauCeti.Hodge.PeriodDomain.Point.hs_isEffective_iff`: a point of the period domain is an
+* {forward}`TauCeti.Hodge.PeriodDomain.Point`: a point of the period domain of $`(V, \mathrm{Qint})`
+  at a fixed type.
+* {forward}`TauCeti.Hodge.PeriodDomain.Point.finsum_h_eq_finrank`: *the Hodge numbers partition the
+  dimension.*
+* {forward}`TauCeti.Hodge.PeriodDomain.Point.hs_isEffective_iff`: a point of the period domain is an
   effective Hodge structure exactly when its prescribed Hodge type is effective.
-* `TauCeti.Hodge.tatePoint`: the Tate structure `ℤ(m)` as a point of its period domain.
+* {forward}`TauCeti.Hodge.tatePoint`: the Tate structure $`\mathbb{Z}(m)` as a point of its period
+  domain.
 
-The mathematics follows Griffiths, *Periods of integrals on algebraic manifolds II*, §1, and
-Carlson–Müller-Stach–Peters, *Period Mappings and Period Domains*, §4.
+The mathematics follows Griffiths, _Periods of integrals on algebraic manifolds II_, §1, and
+Carlson–Müller-Stach–Peters, _Period Mappings and Period Domains_, §4.
 -/
 
 public section
@@ -56,18 +66,22 @@ variable [AddCommGroup V] [Module.Free ℤ V] [Module.Finite ℤ V]
 variable [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℂ : V →ₗ[ℤ] Vℂ}
 
-/-- A **point of the period domain** of the lattice `V` with the integral form `Qint`, at the Hodge
-type `htype`: a weight-`n` Hodge structure of that type which the *fixed* form `Qint` polarizes.
+/-- A *point of the period domain* of the lattice {lean}`V` with the integral form {lean}`Qint`, at
+the Hodge type {lean}`htype`: a weight-{lean}`n` Hodge structure of that type which the _fixed_ form
+{lean}`Qint` polarizes.
 
-The lattice is a finitely generated free `ℤ`-module, so the complexification is finite-dimensional
-and the prescribed Hodge numbers really are the dimensions of the Hodge components.
+The lattice is a finitely generated free $`\mathbb{Z}`-module, so the complexification is
+finite-dimensional and the prescribed Hodge numbers really are the dimensions of the Hodge
+components.
 
-The form does not vary with the point; it enters through the `Prop`-valued `IsPolarization` and so
-is not carried twice.
+The form does not vary with the point; it enters through the {lean}`Prop`-valued
+{name}`IsPolarization` and so is not carried twice.
 
-The `Module.Free` and `Module.Finite` binders are spelled out on the header rather than left to the
-surrounding `variable` block: automatic instance inclusion applies to theorems, not to a
-`structure`, so omitting them would drop them from the signature entirely. -/
+The {name}`Module.Free` and {name}`Module.Finite` binders are spelled out on the header rather than
+left to the surrounding {name (full := Lean.Parser.Command.variable)}`variable` block: automatic
+instance inclusion applies to theorems, not to a
+{name (full := Lean.Parser.Command.structure)}`structure`, so omitting them would drop them from the
+signature entirely. -/
 structure PeriodDomain.Point [Module.Free ℤ V] [Module.Finite ℤ V] (hℂ : IsBaseChange ℂ ιℂ)
     (n : ℤ) (Qint : LinearMap.BilinForm ℤ V) (htype : HodgeType) where
   /-- The varying datum: a Hodge filtration on the complexification. -/
@@ -114,10 +128,11 @@ theorem hs_isEffective_iff (D : PeriodDomain.Point hℂ n Qint htype) :
   have := hℂ.finite
   rw [← HodgeStructureOn.hodgeType_isEffective_iff, D.hodgeType_eq]
 
-/-- **The Hodge numbers partition the dimension.** For any point of the period domain, the
+/-- *The Hodge numbers partition the dimension.* For any point of the period domain, the
 prescribed Hodge numbers sum to the dimension of the complexification.
 
-This is the numerical shadow of the Hodge decomposition `V_ℂ = ⨁_p H^{p,n-p}`. -/
+This is the numerical shadow of the Hodge decomposition $`V_{\mathbb{C}} = \bigoplus_p H^{p,n-p}`.
+-/
 theorem finsum_h_eq_finrank (D : PeriodDomain.Point hℂ n Qint htype) :
     ∑ᶠ p, htype.h p = Module.finrank ℂ Vℂ := by
   have := hℂ.finite
@@ -133,8 +148,8 @@ end PeriodDomain.Point
 
 /-! ### The Tate structure as a period-domain point -/
 
-/-- The Tate structure `ℤ(m)`, polarized by multiplication of integers, as a point of the period
-domain of the rank-one lattice at its own Hodge type. -/
+/-- The Tate structure $`\mathbb{Z}(m)`, polarized by multiplication of integers, as a point of the
+period domain of the rank-one lattice at its own Hodge type. -/
 noncomputable def tatePoint (m : ℤ) :
     PeriodDomain.Point isBaseChange_tateLatticeMap (-2 * m) (LinearMap.mul ℤ ℤ)
       (tateHodgeType m) where

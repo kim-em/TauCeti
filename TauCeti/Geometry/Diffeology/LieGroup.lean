@@ -7,27 +7,35 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Diffeology.ContMDiffMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth multiplication, Lie groups, and diffeological translation families
 
-This file bridges Mathlib's smooth monoids (`ContMDiffMul`) and Lie groups (`LieGroup`) with
-diffeological spaces and functional diffeologies:
+This file bridges Mathlib's smooth monoids ({name}`ContMDiffMul`) and Lie groups ({name}`LieGroup`)
+with diffeological spaces and functional diffeologies:
 
-* On a diffeological space `G` compatible with a manifold structure modelled on `𝓘(ℝ, E)` with
-  `ContMDiffMul 𝓘(ℝ, E) ∞ G`, multiplication is diffeologically smooth (`TauCeti.dSmooth_mul`),
-  and on a `LieGroup 𝓘(ℝ, E) ∞ G`, inversion is diffeologically smooth (`TauCeti.dSmooth_inv`),
-  together with their additive counterparts `TauCeti.dSmooth_add` and `TauCeti.dSmooth_neg`.
-* Converting Mathlib's bundled left and right translations `smoothLeftMul 𝓘(ℝ, E) g` and
-  `smoothRightMul 𝓘(ℝ, E) g` to `TauCeti.Diffeology.DSmoothMap G G` agrees with
-  `TauCeti.Diffeology.DSmoothMap.mulLeft` and `TauCeti.Diffeology.DSmoothMap.mulRight`
-  (`TauCeti.toDSmoothMap_smoothLeftMul`, `TauCeti.toDSmoothMap_smoothRightMul`), so the left- and
-  right-translation families `G → DSmoothMap G G` are smooth for the functional diffeology
-  (`TauCeti.dSmooth_toDSmoothMap_smoothLeftMul`, `TauCeti.dSmooth_toDSmoothMap_smoothRightMul`).
+* On a diffeological space $`G` compatible with a manifold structure modelled on
+  $`\mathcal{I}(\mathbb{R}, E)` with a {name}`ContMDiffMul` instance for this model and
+  smoothness $`\infty`, multiplication is diffeologically smooth ({forward}`TauCeti.dSmooth_mul`),
+  and on a {name}`LieGroup` for this model and smoothness $`\infty`, inversion is
+  diffeologically smooth ({forward}`TauCeti.dSmooth_inv`), together with their additive counterparts
+  {forward}`TauCeti.dSmooth_add` and {forward}`TauCeti.dSmooth_neg`.
+* Converting Mathlib's bundled left and right translations {name}`smoothLeftMul` and
+  {name}`smoothRightMul` by $`g` (for the model $`\mathcal{I}(\mathbb{R}, E)`) to
+  {name}`TauCeti.Diffeology.DSmoothMap` from $`G` to $`G` agrees with
+  {name}`TauCeti.Diffeology.DSmoothMap.mulLeft` and {name}`TauCeti.Diffeology.DSmoothMap.mulRight`
+  ({forward}`TauCeti.toDSmoothMap_smoothLeftMul`, {forward}`TauCeti.toDSmoothMap_smoothRightMul`),
+  so the left- and right-translation families maps from $`G` to
+  {name (full := TauCeti.Diffeology.DSmoothMap)}`DSmoothMap` from $`G` to $`G` are smooth for the
+  functional diffeology ({forward}`TauCeti.dSmooth_toDSmoothMap_smoothLeftMul`,
+  {forward}`TauCeti.dSmooth_toDSmoothMap_smoothRightMul`).
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapters 1 and 7, for diffeological groups and functional
   diffeologies of translation maps.
 -/
@@ -58,28 +66,34 @@ theorem dSmooth_inv [Group G] [LieGroup 𝓘(ℝ, E) ∞ G] :
     DSmooth (Inv.inv : G → G) :=
   (contMDiff_inv 𝓘(ℝ, E) ∞).dSmooth
 
-/-- Converting `smoothLeftMul 𝓘(ℝ, E) g` to `DSmoothMap` gives `DSmoothMap.mulLeft`. -/
+/-- Converting {lean}`smoothLeftMul 𝓘(ℝ, E) g` to
+{name (full := TauCeti.Diffeology.DSmoothMap)}`DSmoothMap` gives
+{name (full := TauCeti.Diffeology.DSmoothMap.mulLeft)}`DSmoothMap.mulLeft`. -/
 @[simp]
 theorem toDSmoothMap_smoothLeftMul [Mul G] [ContMDiffMul 𝓘(ℝ, E) ∞ G] (g : G) :
     (smoothLeftMul 𝓘(ℝ, E) g).toDSmoothMap = Diffeology.DSmoothMap.mulLeft dSmooth_mul g :=
   Diffeology.DSmoothMap.ext fun _ ↦ by simp
 
-/-- Converting `smoothRightMul 𝓘(ℝ, E) g` to `DSmoothMap` gives `DSmoothMap.mulRight`. -/
+/-- Converting {lean}`smoothRightMul 𝓘(ℝ, E) g` to
+{name (full := TauCeti.Diffeology.DSmoothMap)}`DSmoothMap` gives
+{name (full := TauCeti.Diffeology.DSmoothMap.mulRight)}`DSmoothMap.mulRight`. -/
 @[simp]
 theorem toDSmoothMap_smoothRightMul [Mul G] [ContMDiffMul 𝓘(ℝ, E) ∞ G] (g : G) :
     (smoothRightMul 𝓘(ℝ, E) g).toDSmoothMap = Diffeology.DSmoothMap.mulRight dSmooth_mul g :=
   Diffeology.DSmoothMap.ext fun _ ↦ by simp
 
-/-- Left translation `g ↦ (smoothLeftMul 𝓘(ℝ, E) g).toDSmoothMap` on a manifold-compatible space
-with smooth multiplication is smooth into the functional diffeology `DSmoothMap G G`. -/
+/-- Left translation {lean}`fun g : G ↦ (smoothLeftMul 𝓘(ℝ, E) g).toDSmoothMap` on a
+manifold-compatible space with smooth multiplication is smooth into the functional diffeology
+{name (full := TauCeti.Diffeology.DSmoothMap)}`DSmoothMap` from $`G` to $`G`. -/
 @[fun_prop]
 theorem dSmooth_toDSmoothMap_smoothLeftMul [Mul G] [ContMDiffMul 𝓘(ℝ, E) ∞ G] :
     DSmooth (fun g : G ↦ (smoothLeftMul 𝓘(ℝ, E) g).toDSmoothMap) := by
   simp_rw [toDSmoothMap_smoothLeftMul]
   exact Diffeology.DSmoothMap.dSmooth_mulLeft dSmooth_mul
 
-/-- Right translation `g ↦ (smoothRightMul 𝓘(ℝ, E) g).toDSmoothMap` on a manifold-compatible space
-with smooth multiplication is smooth into the functional diffeology `DSmoothMap G G`. -/
+/-- Right translation {lean}`fun g : G ↦ (smoothRightMul 𝓘(ℝ, E) g).toDSmoothMap` on a
+manifold-compatible space with smooth multiplication is smooth into the functional diffeology
+{name (full := TauCeti.Diffeology.DSmoothMap)}`DSmoothMap` from $`G` to $`G`. -/
 @[fun_prop]
 theorem dSmooth_toDSmoothMap_smoothRightMul [Mul G] [ContMDiffMul 𝓘(ℝ, E) ∞ G] :
     DSmooth (fun g : G ↦ (smoothRightMul 𝓘(ℝ, E) g).toDSmoothMap) := by

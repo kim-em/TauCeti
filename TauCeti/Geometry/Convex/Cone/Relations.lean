@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Data.Set.Finite.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative vectors and linear relations
@@ -28,21 +31,22 @@ ambient geometry.
 
 ## Main declarations
 
-* `TauCeti.exists_pos_sub_smul_nonneg_support_ssubset`: move a nonnegative vector to strictly
-  smaller support along a direction with finitely many positive coordinates.
-* `AddMonoidHom.nonneg_relation_of_mem_hull_natCast_relations`: the cone hull of natural-number
-  relations consists of nonnegative relations over an ordered semiring.
-* `PointedCone.exists_nonneg_relation_of_mem_inf_hull_range`: a point of the intersection of
-  two cone hulls determines a nonnegative relation between their generating families.
+* {forward}`TauCeti.exists_pos_sub_smul_nonneg_support_ssubset`: move a nonnegative vector to
+  strictly smaller support along a direction with finitely many positive coordinates.
+* {forward}`AddMonoidHom.nonneg_relation_of_mem_hull_natCast_relations`: the cone hull of
+  natural-number relations consists of nonnegative relations over an ordered semiring.
+* {forward}`PointedCone.exists_nonneg_relation_of_mem_inf_hull_range`: a point of the intersection
+  of two cone hulls determines a nonnegative relation between their generating families.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Moving a nonnegative vector `c` along a direction `-k`, where `k` vanishes off the support of
-`c` and has finitely many, but at least one, positive coordinates, reaches a nonnegative vector
-with strictly smaller support at a positive time. The supports of `c` and `k` may be infinite. -/
+/-- Moving a nonnegative vector {lean}`c` along a direction $`-k`, where {lean}`k` vanishes off the
+support of {lean}`c` and has finitely many, but at least one, positive coordinates, reaches a
+nonnegative vector with strictly smaller support at a positive time. The supports of {lean}`c` and
+{lean}`k` may be infinite. -/
 theorem exists_pos_sub_smul_nonneg_support_ssubset {ι K : Type*}
     [DivisionRing K] [LinearOrder K] [IsStrictOrderedRing K] {c k : ι → K}
     (hc : 0 ≤ c) (hfin : {j | 0 < k j}.Finite)
@@ -69,8 +73,8 @@ end TauCeti
 namespace AddMonoidHom
 
 /-- Over an ordered semiring, a nonnegative combination of natural-number relations among the
-`v j` is a nonnegative relation among the `i (v j)`. The vectors `v j` may belong to any additive
-commutative monoid. -/
+$`v(j)` is a nonnegative relation among the $`i(v(j))`. The vectors $`v(j)` may belong to any
+additive commutative monoid. -/
 theorem nonneg_relation_of_mem_hull_natCast_relations
     {R N V : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
     [AddCommMonoid N] [AddCommMonoid V] [Module R V]

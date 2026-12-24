@@ -11,79 +11,93 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Leibniz
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-jet contact form of a connection on the trivial line bundle
 
-Let `M` be a manifold and give the trivial real line bundle `M × ℝ → M` the connection
-`∇ = d + a` of a smooth one-form `a`, so that `∇ s = ds + s a` for a function `s`. Its space of
-first jets is `J¹ = T*M × ℝ`, with coordinates `(q, p, z)`: a point records a value `z` and a
-covariant derivative `p ∈ T*_q M`. On it the tautological fibre coordinates give the one-form
+Let $`M` be a manifold and give the trivial real line bundle $`M \times \mathbb{R} \to M` the
+connection $`\nabla = d + a` of a smooth one-form $`a`, so that $`\nabla s = ds + s a` for a
+function $`s`. Its space of first jets is $`J^1 = T\cdot M \times \mathbb{R}`, with coordinates
+$`(q, p, z)`: a point records a value $`z` and a covariant derivative $`p \in T^*_q M`. On it the
+tautological fibre coordinates give the one-form
 
-`θ_a = ∇z - p = dz + z a - λ`
+$`\theta_a = \nabla z - p = dz + z a - \lambda`
 
-(`TauCeti.CotangentBundle.connectionOneJetForm a`), where `λ` is the Liouville form of `T*M`
-and `a` is pulled back along the projection `(q, p, z) ↦ q`. For the flat connection `a = 0` it
-is the standard contact form `dz - λ` of the one-jet space
-(`TauCeti.CotangentBundle.connectionOneJetForm_zero`), in coordinates `dz - Σ pᵢ dqᵢ`.
+({forward}`TauCeti.CotangentBundle.connectionOneJetForm` of $`a`), where $`\lambda` is the Liouville
+form of $`T\cdot M` and $`a` is pulled back along the projection $`(q, p, z) \mapsto q`. For the
+flat connection $`a = 0` it is the standard contact form $`dz - \lambda` of the one-jet space
+({forward}`TauCeti.CotangentBundle.connectionOneJetForm_zero`), in coordinates
+$`dz - \Sigma p_i dq_i`.
 
-This file proves that the form depends on the connection only up to a strict contactomorphism.
-The **connection shift** `(q, p, z) ↦ (q, p - z a_q, z)`
-(`TauCeti.CotangentBundle.connectionShift a`) is a diffeomorphism of `T*M × ℝ`, and the shifts
-compose by adding the one-forms (`TauCeti.CotangentBundle.connectionShift_trans`). It pulls
-`dz - λ` back to `θ_a`, and more generally `θ_a` back to `θ_(a + b)` for the shift by `b`
-(`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`): changing the connection
-by the one-form `b` shifts the covariant derivative coordinate by `-z b`. In particular every
-`θ_a` is a contact form (`TauCeti.CotangentBundle.isContactForm_connectionOneJetForm`). The
-direction of the shift matters: the opposite shift `(q, p, z) ↦ (q, p + z a_q, z)` pulls `dz - λ`
-back to `θ_(-a)`, the form of the connection `d - a`.
+This file proves that the form depends on the connection only up to a strict contactomorphism. The
+*connection shift* $`(q, p, z) \mapsto (q, p - z a_q, z)`
+({forward}`TauCeti.CotangentBundle.connectionShift` by $`a`) is a diffeomorphism of
+$`T\cdot M \times \mathbb{R}`, and the shifts compose by adding the one-forms
+({forward}`TauCeti.CotangentBundle.connectionShift_trans`). It pulls $`dz - \lambda` back to
+$`\theta_a`, and more generally $`\theta_a` back to $`\theta_{a + b}` for the shift by $`b`
+({forward}`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`): changing the
+connection by the one-form $`b` shifts the covariant derivative coordinate by $`-z b`. In particular
+every $`\theta_a` is a contact form
+({forward}`TauCeti.CotangentBundle.isContactForm_connectionOneJetForm`). The direction of the shift
+matters: the opposite shift $`(q, p, z) \mapsto (q, p + z a_q, z)` pulls $`dz - \lambda` back to
+$`\theta_{-a}`, the form of the connection $`d - a`.
 
 Changing the trivialization changes the form by a conformal factor. For a smooth nowhere vanishing
-function `g` on `M`, the connection `d + a` reads `d + a'` with `a' = a - g⁻¹ dg` in the frame
-`e / g`, and a section `z e` with covariant derivative `p e` reads `(g z) (e / g)` with covariant
-derivative `(g p) (e / g)`. Accordingly the **frame change** `(q, p, z) ↦ (q, g q p, g q z)`
-(`TauCeti.CotangentBundle.connectionFrameChange`), whose composites are the frame changes by the
-products (`TauCeti.CotangentBundle.connectionFrameChange_trans`), pulls `θ_(a')` back to `g θ_a`
-(`TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`), so it is a
-contactomorphism from `ker θ_a` to `ker θ_(a')`
-(`TauCeti.CotangentBundle.kerDistribution_mpullback_connectionFrameChange_connectionOneJetForm`).
+function $`g` on $`M`, the connection $`d + a` reads $`d + a'` with $`a' = a - g^{-1} dg` in the
+frame $`e / g`, and a section $`z e` with covariant derivative $`p e` reads $`(g z)(e / g)` with
+covariant derivative $`(g p)(e / g)`. Accordingly the *frame change*
+$`(q, p, z) \mapsto (q, g q p, g q z)` ({forward}`TauCeti.CotangentBundle.connectionFrameChange`),
+whose composites are the frame changes by the products
+({forward}`TauCeti.CotangentBundle.connectionFrameChange_trans`), pulls $`\theta_{a'}` back to
+$`g \theta_a`
+({forward}`TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`), so it is
+a contactomorphism from $`\ker \theta_a` to $`\ker \theta_{a'}`
+({forward}`TauCeti.CotangentBundle.kerDistribution_mpullback_connectionFrameChange_connectionOneJetForm`).
 
-The **covariant one-jet** of a function `g` is the section `q ↦ (dg_q + g q a_q, g q)`: its
-covariant derivative coordinate is `∇g`. A section `q ↦ (α_q, g q)` pulls `θ_a` back to
-`dg + g a - α` (`TauCeti.CotangentBundle.mpullback_prodMk_connectionOneJetForm`), so it is
-horizontal for the contact structure `ker θ_a` exactly when `α = dg + g a`
-(`TauCeti.CotangentBundle.isHorizontalMap_connectionOneJetForm_iff`), and covariant one-jets are
-Legendrian embeddings (`TauCeti.CotangentBundle.isLegendrianEmbedding_connectionOneJetForm`). For
-`g = 0` this is the zero section, which is Legendrian for every connection.
+The *covariant one-jet* of a function $`g` is the section $`q \mapsto (dg_q + g q a_q, g q)`: its
+covariant derivative coordinate is $`\nabla g`. A section $`q \mapsto (\alpha_q, g q)` pulls
+$`\theta_a` back to $`dg + g a - \alpha`
+({forward}`TauCeti.CotangentBundle.mpullback_prodMk_connectionOneJetForm`), so it is horizontal for
+the contact structure $`\ker \theta_a` exactly when $`\alpha = dg + g a`
+({forward}`TauCeti.CotangentBundle.isHorizontalMap_connectionOneJetForm_iff`), and covariant
+one-jets are Legendrian embeddings
+({forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_connectionOneJetForm`). For $`g = 0` this
+is the zero section, which is Legendrian for every connection.
 
-These forms are the local model of the contact form `∇z - p` on the first jets of a real line
+These forms are the local model of the contact form $`\nabla z - p` on the first jets of a real line
 bundle with a connection, read in a trivialization of the line bundle; the frame change is the
 transition law between two trivializations.
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.connectionOneJetForm a`: the one-form `dz + z a - λ` on `T*M × ℝ`.
-* `TauCeti.CotangentBundle.connectionShift a`: the diffeomorphism `(q, p, z) ↦ (q, p - z a_q, z)`.
-* `TauCeti.CotangentBundle.connectionFrameChange`: the diffeomorphism
-  `(q, p, z) ↦ (q, g q p, g q z)`.
+* {forward}`TauCeti.CotangentBundle.connectionOneJetForm` of $`a`: the one-form
+  $`dz + z a - \lambda` on $`T\cdot M \times \mathbb{R}`.
+* {forward}`TauCeti.CotangentBundle.connectionShift` by $`a`: the diffeomorphism
+  $`(q, p, z) \mapsto (q, p - z a_q, z)`.
+* {forward}`TauCeti.CotangentBundle.connectionFrameChange`: the diffeomorphism
+  $`(q, p, z) \mapsto (q, g q p, g q z)`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`: the shift by `b` pulls
-  `θ_a` back to `θ_(a + b)`.
-* `TauCeti.CotangentBundle.isContactForm_connectionOneJetForm`: `θ_a` is a contact form.
-* `TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`: the frame change
-  by `g` pulls `θ_(a - g⁻¹ dg)` back to `g θ_a`.
-* `TauCeti.CotangentBundle.isHorizontalMap_connectionOneJetForm_iff`: the graph criterion for
-  `θ_a`.
-* `TauCeti.CotangentBundle.isLegendrianEmbedding_connectionOneJetForm`: covariant one-jets are
-  Legendrian embeddings.
+* {forward}`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`: the shift by
+  $`b` pulls $`\theta_a` back to $`\theta_{a + b}`.
+* {forward}`TauCeti.CotangentBundle.isContactForm_connectionOneJetForm`: $`\theta_a` is a contact
+  form.
+* {forward}`TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`: the frame
+  change by $`g` pulls $`\theta_{a - g^{-1} dg}` back to $`g \theta_a`.
+* {forward}`TauCeti.CotangentBundle.isHorizontalMap_connectionOneJetForm_iff`: the graph criterion
+  for $`\theta_a`.
+* {forward}`TauCeti.CotangentBundle.isLegendrianEmbedding_connectionOneJetForm`: covariant one-jets
+  are Legendrian embeddings.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   Springer (1993), §17 (connections and first jets).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Chapter 2 (the space of one-jets and Legendrian submanifolds).
 -/
 
@@ -102,7 +116,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- The projection `(q, p, z) ↦ q` of the one-jet space `T*M × ℝ` is smooth. -/
+/-- The projection $`(q, p, z) \mapsto q` of the one-jet space $`T\cdot M \times \mathbb{R}` is
+smooth. -/
 private theorem contMDiff_proj_fst :
     ContMDiff ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) I ∞
       fun w : CotangentBundle I M × ℝ ↦ w.1.proj :=
@@ -110,18 +125,19 @@ private theorem contMDiff_proj_fst :
 
 /-! ### The one-jet form of a connection -/
 
-/-- The **one-jet contact form of the connection `d + a`** on the trivial line bundle over `M`:
-the one-form `θ_a = dz + z a - λ` on the one-jet space `T*M × ℝ`, where `z` is the real
-coordinate, `λ` the Liouville form of `T*M`, and `a` is pulled back along the projection
-`(q, p, z) ↦ q`. It is `∇z - p` for the tautological value `z` and covariant derivative `p`. -/
+/-- The *one-jet contact form of the connection $`d + a`* on the trivial line bundle over {lean}`M`:
+the one-form $`\theta_a = dz + z a - \lambda` on the one-jet space $`T\cdot M \times \mathbb{R}`,
+where $`z` is the real coordinate, $`\lambda` the Liouville form of $`T\cdot M`, and {lean}`a` is
+pulled back along the projection $`(q, p, z) \mapsto q`. It is $`\nabla z - p` for the tautological
+value $`z` and covariant derivative $`p`. -/
 def connectionOneJetForm (a : SmoothForm I M ℝ 1) :
     SmoothForm ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) (CotangentBundle I M × ℝ) ℝ 1 :=
   (liouvilleForm I M).contactization +
     SmoothForm.funSMulₗ ContMDiffMap.snd
       (SmoothForm.mpullback (fun w : CotangentBundle I M × ℝ ↦ w.1.proj) contMDiff_proj_fst a)
 
-/-- The one-jet form of `d + a` is the sum of `dz - λ` and the pullback of `a` to `T*M × ℝ`
-multiplied by the coordinate `z`. -/
+/-- The one-jet form of $`d + a` is the sum of $`dz - \lambda` and the pullback of {lean}`a` to
+$`T\cdot M \times \mathbb{R}` multiplied by the coordinate $`z`. -/
 theorem connectionOneJetForm_def (a : SmoothForm I M ℝ 1) :
     connectionOneJetForm a = (liouvilleForm I M).contactization +
       SmoothForm.funSMulₗ ContMDiffMap.snd
@@ -129,8 +145,8 @@ theorem connectionOneJetForm_def (a : SmoothForm I M ℝ 1) :
           ((contMDiff_proj (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ)).comp contMDiff_fst) a) :=
   (rfl)
 
-/-- The one-jet form of `d + a` evaluates a tangent vector `v` at `w = (q, p, z)` as `dz - λ`
-does, plus `z` times `a` on the image of `v` in `T_q M`. -/
+/-- The one-jet form of $`d + a` evaluates a tangent vector {lean}`v` at $`w = (q, p, z)` as
+$`dz - \lambda` does, plus $`z` times {lean}`a` on the image of {lean}`v` in $`T_q M`. -/
 @[simp]
 theorem connectionOneJetForm_apply (a : SmoothForm I M ℝ 1) (w : CotangentBundle I M × ℝ)
     (v : TangentSpace ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) w) :
@@ -143,8 +159,8 @@ theorem connectionOneJetForm_apply (a : SmoothForm I M ℝ 1) (w : CotangentBund
     _root_.smul_apply, SmoothForm.mpullback_apply_one, smul_eq_mul,
     ContMDiffMap.snd_apply]
 
-/-- For the flat connection `d`, the one-jet form is the standard contact form `dz - λ` of the
-one-jet space. -/
+/-- For the flat connection $`d`, the one-jet form is the standard contact form $`dz - \lambda` of
+the one-jet space. -/
 @[simp]
 theorem connectionOneJetForm_zero :
     connectionOneJetForm (0 : SmoothForm I M ℝ 1) = (liouvilleForm I M).contactization := by
@@ -172,11 +188,11 @@ private theorem contMDiff_connectionShift (a : SmoothForm I M ℝ 1) :
   exact (hp.sub_sectionAlong ha).prodMk contMDiff_snd
 
 variable (I) in
-/-- The **connection shift** `(q, p, z) ↦ (q, p - z a_q, z)` of the one-jet space `T*M × ℝ`, for a
-smooth one-form `a` on `M`. It is a diffeomorphism, with inverse the shift by `-a`
-(`TauCeti.CotangentBundle.connectionShift_symm`), and it pulls the one-jet form of a connection
-`d + b` back to that of `d + b + a`
-(`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`). -/
+/-- The *connection shift* $`(q, p, z) \mapsto (q, p - z a_q, z)` of the one-jet space
+$`T\cdot M \times \mathbb{R}`, for a smooth one-form {lean}`a` on {lean}`M`. It is a diffeomorphism,
+with inverse the shift by $`-a` ({forward}`TauCeti.CotangentBundle.connectionShift_symm`), and it
+pulls the one-jet form of a connection $`d + b` back to that of $`d + b + a`
+({forward}`TauCeti.CotangentBundle.mpullback_connectionShift_connectionOneJetForm`). -/
 def connectionShift (a : SmoothForm I M ℝ 1) :
     (CotangentBundle I M × ℝ) ≃ₘ⟮(I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ),
       (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)⟯ (CotangentBundle I M × ℝ) where
@@ -189,7 +205,7 @@ def connectionShift (a : SmoothForm I M ℝ 1) :
   contMDiff_toFun := contMDiff_connectionShift a
   contMDiff_invFun := contMDiff_connectionShift (-a)
 
-/-- The connection shift by `a` subtracts `z a_q` from the covector of `(q, p, z)`. -/
+/-- The connection shift by {lean}`a` subtracts $`z a_q` from the covector of $`(q, p, z)`. -/
 @[simp]
 theorem connectionShift_apply (a : SmoothForm I M ℝ 1) (w : CotangentBundle I M × ℝ) :
     connectionShift I a w =
@@ -197,21 +213,21 @@ theorem connectionShift_apply (a : SmoothForm I M ℝ 1) (w : CotangentBundle I 
         (w.1.snd - w.2 • SmoothForm.degreeOneEquiv a w.1.proj), w.2) :=
   (rfl)
 
-/-- The connection shift by `a` changes the covector `p` of `(q, p, z)` to `p - z a_q`. -/
+/-- The connection shift by {lean}`a` changes the covector $`p` of $`(q, p, z)` to $`p - z a_q`. -/
 theorem connectionShift_fst_snd_apply (a : SmoothForm I M ℝ 1) (w : CotangentBundle I M × ℝ)
     (x : TangentSpace I w.1.proj) :
     (connectionShift I a w).1.snd x = w.1.snd x - w.2 * a.val w.1.proj ![x] := by
   rw [connectionShift_apply]
   simp
 
-/-- The connection shift fixes the zero section `(0_q, 0)` of the one-jet space. -/
+/-- The connection shift fixes the zero section $`(0_q, 0)` of the one-jet space. -/
 theorem connectionShift_zeroSection (a : SmoothForm I M ℝ 1) (q : M) :
     connectionShift I a (zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) q, 0) =
       (zeroSection (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) q, 0) := by
   rw [connectionShift_apply]
   exact Prod.ext (ext rfl fun v ↦ by rw [zeroSection_snd, zero_smul, sub_zero]) rfl
 
-/-- The inverse of the connection shift by `a` is the shift by `-a`. -/
+/-- The inverse of the connection shift by {lean}`a` is the shift by $`-a`. -/
 @[simp]
 theorem connectionShift_symm (a : SmoothForm I M ℝ 1) :
     (connectionShift I a).symm = connectionShift I (-a) :=
@@ -230,8 +246,9 @@ theorem connectionShift_trans (a b : SmoothForm I M ℝ 1) :
     (connectionShift I a).trans (connectionShift I b) = connectionShift I (a + b) :=
   Diffeomorph.ext fun w ↦ by simp [sub_sub, smul_add]
 
-/-- A smooth map `ψ : T*M × ℝ → T*M` over the projection `(q, p, z) ↦ q` pulls the Liouville
-form back to the form evaluating a tangent vector through `ψ` on its image in `T_q M`. -/
+/-- A smooth map $`\psi : T\cdot M \times \mathbb{R} \to T\cdot M` over the projection
+$`(q, p, z) \mapsto q` pulls the Liouville form back to the form evaluating a tangent vector through
+{lean}`ψ` on its image in $`T_q M`. -/
 private theorem mpullback_liouvilleForm_apply_of_proj_fst
     (ψ : CotangentBundle I M × ℝ → CotangentBundle I M)
     (hψ : ContMDiff ((I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)) (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞ ψ)
@@ -243,9 +260,9 @@ private theorem mpullback_liouvilleForm_apply_of_proj_fst
   rw [SmoothForm.coe_mpullback]
   exact mpullback_liouvilleForm_apply_of_proj_comp_eq hψπ ((hψ w).mdifferentiableAt (by simp)) v
 
-/-- The connection shift by `a` pulls the Liouville form, read on the first factor of
-`T*M × ℝ`, back to `λ - z a`: it changes the covector `p` of `(q, p, z)` by `-z a_q` and fixes
-`q`. -/
+/-- The connection shift by {lean}`a` pulls the Liouville form, read on the first factor of
+$`T\cdot M \times \mathbb{R}`, back to $`\lambda - z a`: it changes the covector $`p` of
+$`(q, p, z)` by $`-z a_q` and fixes $`q`. -/
 private theorem mpullback_connectionShift_mpullback_fst_liouvilleForm (a : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback (connectionShift I a) (connectionShift I a).contMDiff
         (SmoothForm.mpullback Prod.fst contMDiff_fst (liouvilleForm I M)) =
@@ -271,9 +288,9 @@ private theorem mpullback_connectionShift_mpullback_fst_liouvilleForm (a : Smoot
   rw [Function.comp_apply, connectionShift_fst_snd_apply, Matrix.vec_single_eq_const,
     ContMDiffMap.snd_apply, smul_eq_mul]
 
-/-- **The connection shift turns the flat one-jet form into the one-jet form of a connection.**
-The shift `(q, p, z) ↦ (q, p - z a_q, z)` pulls the contact form `dz - λ` back to
-`θ_a = dz + z a - λ`. -/
+/-- *The connection shift turns the flat one-jet form into the one-jet form of a connection.*
+The shift $`(q, p, z) \mapsto (q, p - z a_q, z)` pulls the contact form $`dz - \lambda` back to
+$`\theta_a = dz + z a - \lambda`. -/
 theorem mpullback_connectionShift_contactization_liouvilleForm (a : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback (connectionShift I a) (connectionShift I a).contMDiff
         (liouvilleForm I M).contactization = connectionOneJetForm a := by
@@ -288,19 +305,21 @@ theorem mpullback_connectionShift_contactization_liouvilleForm (a : SmoothForm I
     SmoothForm.contactization_def]
   abel
 
-/-- **Change of connection.** The connection shift by `b`, `(q, p, z) ↦ (q, p - z b_q, z)`, pulls
-the one-jet form `θ_a` of the connection `d + a` back to the one-jet form `θ_(a + b)` of
-`d + a + b`. So the one-jet forms of two connections on the trivial line bundle are identified by
-a strict contactomorphism, the shift by their difference. -/
+/-- *Change of connection.* The connection shift by {lean}`b`,
+$`(q, p, z) \mapsto (q, p - z b_q, z)`, pulls the one-jet form $`\theta_a` of the connection
+$`d + a` back to the one-jet form $`\theta_{a + b}` of $`d + a + b`. So the one-jet forms of two
+connections on the trivial line bundle are identified by a strict contactomorphism, the shift by
+their difference. -/
 theorem mpullback_connectionShift_connectionOneJetForm (a b : SmoothForm I M ℝ 1) :
     SmoothForm.mpullback (connectionShift I b) (connectionShift I b).contMDiff
         (connectionOneJetForm a) = connectionOneJetForm (a + b) := by
   rw [← mpullback_connectionShift_contactization_liouvilleForm a, ← SmoothForm.mpullback_trans,
     connectionShift_trans, add_comm, mpullback_connectionShift_contactization_liouvilleForm]
 
-/-- **The one-jet form of a connection is a contact form.** For every smooth one-form `a`, the
-form `θ_a = dz + z a - λ` on `T*M × ℝ` is a contact form: it is the pullback of the contact form
-`dz - λ` by the connection shift by `a`, a diffeomorphism. -/
+/-- *The one-jet form of a connection is a contact form.* For every smooth one-form {lean}`a`, the
+form $`\theta_a = dz + z a - \lambda` on $`T\cdot M \times \mathbb{R}` is a contact form: it is the
+pullback of the contact form $`dz - \lambda` by the connection shift by {lean}`a`, a diffeomorphism.
+-/
 theorem isContactForm_connectionOneJetForm (a : SmoothForm I M ℝ 1) :
     (connectionOneJetForm a).IsContactForm := by
   rw [← mpullback_connectionShift_contactization_liouvilleForm,
@@ -319,12 +338,13 @@ private theorem contMDiff_connectionFrameChange {g : M → ℝ} (hg : ContMDiff 
     ((hg.comp contMDiff_proj_fst).mul contMDiff_snd)
 
 variable (I) in
-/-- The **frame change** `(q, p, z) ↦ (q, g q p, g q z)` of the one-jet space `T*M × ℝ`, for a
-smooth nowhere vanishing function `g` on `M`. It is the change of coordinates of the first jets
-of the trivial line bundle under the change of frame `e ↦ e / g`: a section `z e` is `(g z) (e / g)`
-and its covariant derivative `p e` is `(g p) (e / g)`. It pulls the one-jet form of the connection
-`d + a - g⁻¹ dg`, the connection `d + a` read in the new frame, back to `g` times the one-jet form
-of `d + a` (`TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`). -/
+/-- The *frame change* $`(q, p, z) \mapsto (q, g q p, g q z)` of the one-jet space
+$`T\cdot M \times \mathbb{R}`, for a smooth nowhere vanishing function {lean}`g` on {lean}`M`. It is
+the change of coordinates of the first jets of the trivial line bundle under the change of frame
+$`e \mapsto e / g`: a section $`z e` is $`(g z)(e / g)` and its covariant derivative $`p e` is
+$`(g p)(e / g)`. It pulls the one-jet form of the connection $`d + a - g^{-1} dg`, the connection
+$`d + a` read in the new frame, back to {lean}`g` times the one-jet form of $`d + a`
+({forward}`TauCeti.CotangentBundle.mpullback_connectionFrameChange_connectionOneJetForm`). -/
 def connectionFrameChange {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) :
     (CotangentBundle I M × ℝ) ≃ₘ⟮(I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ),
       (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)).prod 𝓘(ℝ)⟯ (CotangentBundle I M × ℝ) where
@@ -337,7 +357,8 @@ def connectionFrameChange {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg
   contMDiff_toFun := contMDiff_connectionFrameChange hg
   contMDiff_invFun := contMDiff_connectionFrameChange (hg.inv₀ hg₀)
 
-/-- The frame change by `g` multiplies the covector and the value of `(q, p, z)` by `g q`. -/
+/-- The frame change by {lean}`g` multiplies the covector and the value of $`(q, p, z)` by $`g(q)`.
+-/
 @[simp]
 theorem connectionFrameChange_apply {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0)
     (w : CotangentBundle I M × ℝ) :
@@ -346,7 +367,7 @@ theorem connectionFrameChange_apply {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) 
         g w.1.proj * w.2) :=
   (rfl)
 
-/-- The frame change fixes the zero section `(0_q, 0)` of the one-jet space. -/
+/-- The frame change fixes the zero section $`(0_q, 0)` of the one-jet space. -/
 theorem connectionFrameChange_zeroSection {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hg₀ : ∀ x, g x ≠ 0) (q : M) :
     connectionFrameChange I hg hg₀
@@ -355,7 +376,7 @@ theorem connectionFrameChange_zeroSection {g : M → ℝ} (hg : ContMDiff I 𝓘
   rw [connectionFrameChange_apply]
   exact Prod.ext (ext rfl fun v ↦ by rw [zeroSection_snd, smul_zero]) (mul_zero _)
 
-/-- The inverse of the frame change by `g` is the frame change by `g⁻¹`. -/
+/-- The inverse of the frame change by {lean}`g` is the frame change by $`g^{-1}`. -/
 @[simp]
 theorem connectionFrameChange_symm {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hg₀ : ∀ x, g x ≠ 0) :
@@ -363,7 +384,7 @@ theorem connectionFrameChange_symm {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) �
       connectionFrameChange I (hg.inv₀ hg₀) fun x ↦ inv_ne_zero (hg₀ x) :=
   Diffeomorph.ext fun _ ↦ rfl
 
-/-- The frame change by the constant function `1` is the identity. -/
+/-- The frame change by the constant function $`1` is the identity. -/
 @[simp]
 theorem connectionFrameChange_one :
     connectionFrameChange I (contMDiff_const (c := (1 : ℝ))) (fun _ ↦ one_ne_zero) =
@@ -378,8 +399,8 @@ theorem connectionFrameChange_trans {g h : M → ℝ} (hg : ContMDiff I 𝓘(ℝ
       connectionFrameChange I (hh.mul hg) fun x ↦ mul_ne_zero (hh₀ x) (hg₀ x) :=
   Diffeomorph.ext fun w ↦ by simp [smul_smul, mul_assoc]
 
-/-- The frame change by `g` multiplies `z` by `g q`, so by the Leibniz rule it pulls `dz` back to
-`g dz + z dg`, where `g` and `dg` are read at the base point. -/
+/-- The frame change by {lean}`g` multiplies $`z` by $`g(q)`, so by the Leibniz rule it pulls $`dz`
+back to $`g\,dz + z\,dg`, where {lean}`g` and $`dg` are read at the base point. -/
 private theorem mpullback_connectionFrameChange_mpullback_snd_realLineCoordForm {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) (w : CotangentBundle I M × ℝ) :
     (SmoothForm.mpullback (connectionFrameChange I hg hg₀)
@@ -402,8 +423,8 @@ private theorem mpullback_connectionFrameChange_mpullback_snd_realLineCoordForm 
     mpullback_mextDeriv_ofFunction (hP.mdifferentiable (by simp)) (hg.mdifferentiable (by simp)),
     Function.comp_apply]
 
-/-- The frame change by `g` multiplies the covector by `g q` and fixes `q`, so it pulls the
-Liouville form, read on the first factor of `T*M × ℝ`, back to `g λ`. -/
+/-- The frame change by {lean}`g` multiplies the covector by $`g(q)` and fixes $`q`, so it pulls the
+Liouville form, read on the first factor of $`T\cdot M \times \mathbb{R}`, back to $`g \lambda`. -/
 private theorem mpullback_connectionFrameChange_mpullback_fst_liouvilleForm {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) (w : CotangentBundle I M × ℝ) :
     (SmoothForm.mpullback (connectionFrameChange I hg hg₀)
@@ -418,10 +439,11 @@ private theorem mpullback_connectionFrameChange_mpullback_fst_liouvilleForm {g :
     mpullback_liouvilleForm_apply_of_proj_fst Prod.fst contMDiff_fst (fun _ ↦ rfl),
     Function.comp_apply, connectionFrameChange_apply, smul_apply]
 
-/-- **Change of trivialization.** Let `g` be a smooth nowhere vanishing function on `M`, and let
-`a' = a - g⁻¹ dg` be the connection form of `d + a` in the frame `e / g`. Then the frame change
-`(q, p, z) ↦ (q, g q p, g q z)` pulls the one-jet form `θ_(a')` back to `g θ_a`, where `g` is read
-at the base point. So it is a contactomorphism from `ker θ_a` to `ker θ_(a')`, not a strict one. -/
+/-- *Change of trivialization.* Let {lean}`g` be a smooth nowhere vanishing function on {lean}`M`,
+and let $`a' = a - g^{-1} dg` be the connection form of $`d + a` in the frame $`e / g`. Then the
+frame change $`(q, p, z) \mapsto (q, g q p, g q z)` pulls the one-jet form $`\theta_{a'}` back to
+$`g \theta_a`, where {lean}`g` is read at the base point. So it is a contactomorphism from
+$`\ker \theta_a` to $`\ker \theta_{a'}`, not a strict one. -/
 theorem mpullback_connectionFrameChange_connectionOneJetForm {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) {a a' : SmoothForm I M ℝ 1}
     (ha' : a'.val = a.val - fun x ↦ (g x)⁻¹ • mextDeriv (RoughForm.ofFunction I g) x)
@@ -456,8 +478,9 @@ theorem mpullback_connectionFrameChange_connectionOneJetForm {g : M → ℝ}
   simp only [ContMDiffMap.snd_apply, smul_add, smul_sub, smul_smul, hc]
   abel
 
-/-- The frame change by `g` carries the contact structure `ker θ_a` onto `ker θ_(a')`, for the
-connection form `a' = a - g⁻¹ dg` of `d + a` in the frame `e / g`. -/
+/-- The frame change by {lean}`g` carries the contact structure $`\ker \theta_a` onto
+$`\ker \theta_{a'}`, for the connection form $`a' = a - g^{-1} dg` of $`d + a` in the frame
+$`e / g`. -/
 theorem kerDistribution_mpullback_connectionFrameChange_connectionOneJetForm {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) {a a' : SmoothForm I M ℝ 1}
     (ha' : a'.val = a.val - fun x ↦ (g x)⁻¹ • mextDeriv (RoughForm.ofFunction I g) x) :
@@ -467,11 +490,12 @@ theorem kerDistribution_mpullback_connectionFrameChange_connectionOneJetForm {g 
   SmoothForm.kerDistribution_of_eq_smul (f := fun w ↦ g w.1.proj) (fun w ↦ hg₀ w.1.proj)
     (mpullback_connectionFrameChange_connectionOneJetForm hg hg₀ ha')
 
-/-- **Rescaling the one-jet form.** Let `g` be a smooth nowhere vanishing function on `M` and let
-`a = -g⁻¹ dg`. The frame change `(q, p, z) ↦ (q, g q p, g q z)` followed by the connection shift by
-`a` pulls the contact form `dz - λ` back to `g (dz - λ)`, where `g` is read at the base point. Both
-maps fix the zero section `(0_q, 0)`, so this is a contactomorphism of `J¹M` fixing the zero
-section which induces multiplication by `g` on the contact line along it. -/
+/-- *Rescaling the one-jet form.* Let {lean}`g` be a smooth nowhere vanishing function on {lean}`M`
+and let $`a = -g^{-1} dg`. The frame change $`(q, p, z) \mapsto (q, g q p, g q z)` followed by the
+connection shift by {lean}`a` pulls the contact form $`dz - \lambda` back to $`g (dz - \lambda)`,
+where {lean}`g` is read at the base point. Both maps fix the zero section $`(0_q, 0)`, so this is a
+contactomorphism of $`J^1M` fixing the zero section which induces multiplication by {lean}`g` on the
+contact line along it. -/
 theorem mpullback_connectionFrameChange_trans_connectionShift_contactization_liouvilleForm
     {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hg₀ : ∀ x, g x ≠ 0) {a : SmoothForm I M ℝ 1}
     (ha : a.val = -fun x ↦ (g x)⁻¹ • mextDeriv (RoughForm.ofFunction I g) x)
@@ -486,9 +510,9 @@ theorem mpullback_connectionFrameChange_trans_connectionShift_contactization_lio
 
 /-! ### Covariant one-jets -/
 
-/-- For smooth one-forms `a` and `α` and a smooth function `g` on `M`, the section
-`q ↦ (α_q, g q)` of the one-jet space pulls the one-jet form `θ_a` of `d + a` back to
-`dg + g a - α`. -/
+/-- For smooth one-forms {lean}`a` and {lean}`α` and a smooth function {lean}`g` on {lean}`M`, the
+section $`q \mapsto (\alpha_q, g q)` of the one-jet space pulls the one-jet form $`\theta_a` of
+$`d + a` back to $`dg + g a - \alpha`. -/
 theorem mpullback_prodMk_connectionOneJetForm (a α : SmoothForm I M ℝ 1) {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) :
     (SmoothForm.mpullback
@@ -519,10 +543,11 @@ theorem mpullback_prodMk_connectionOneJetForm (a α : SmoothForm I M ℝ 1) {g :
     mpullback_liouvilleForm]
   abel
 
-/-- **The graph criterion for the one-jet form of a connection.** For smooth one-forms `a` and
-`α` and a smooth function `g` on `M`, the section `q ↦ (α_q, g q)` of the one-jet space is
-horizontal for the kernel of `θ_a = dz + z a - λ` exactly when `α = dg + g a`, that is when its
-covector coordinate is the covariant derivative of `g` for the connection `d + a`. -/
+/-- *The graph criterion for the one-jet form of a connection.* For smooth one-forms {lean}`a` and
+{lean}`α` and a smooth function {lean}`g` on {lean}`M`, the section $`q \mapsto (\alpha_q, g q)` of
+the one-jet space is horizontal for the kernel of $`\theta_a = dz + z a - \lambda` exactly when
+$`\alpha = dg + g a`, that is when its covector coordinate is the covariant derivative of {lean}`g`
+for the connection $`d + a`. -/
 theorem isHorizontalMap_connectionOneJetForm_iff (a α : SmoothForm I M ℝ 1) {g : M → ℝ}
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) :
     IsHorizontalMap I (connectionOneJetForm a).kerDistribution
@@ -532,9 +557,9 @@ theorem isHorizontalMap_connectionOneJetForm_iff (a α : SmoothForm I M ℝ 1) {
       ((SmoothForm.degreeOneEquiv α).contMDiff.prodMk hg), Subtype.ext_iff,
     mpullback_prodMk_connectionOneJetForm a α hg, ZeroMemClass.coe_zero, sub_eq_zero, eq_comm]
 
-/-- For a smooth function `g`, the section `q ↦ (α_q, g q)` of the one-jet space defined by a
-smooth one-form `α` is a Legendrian embedding for the one-jet form of the connection `d + a`
-exactly when `α = dg + g a`. -/
+/-- For a smooth function {lean}`g`, the section $`q \mapsto (\alpha_q, g q)` of the one-jet space
+defined by a smooth one-form {lean}`α` is a Legendrian embedding for the one-jet form of the
+connection $`d + a` exactly when $`\alpha = dg + g a`. -/
 theorem isLegendrianEmbedding_connectionOneJetForm_iff [FiniteDimensional ℝ E] [I.Boundaryless]
     (a α : SmoothForm I M ℝ 1) {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g) :
     IsLegendrianEmbedding I (connectionOneJetForm a).kerDistribution
@@ -543,11 +568,12 @@ theorem isLegendrianEmbedding_connectionOneJetForm_iff [FiniteDimensional ℝ E]
   (isLegendrianEmbedding_iff_isHorizontalMap (isContactForm_connectionOneJetForm a) α hg).trans
     (isHorizontalMap_connectionOneJetForm_iff a α hg)
 
-/-- **Covariant one-jets are Legendrian.** For a smooth one-form `a` and a smooth function `g` on
-`M`, let `α = dg + g a` be the covariant derivative of `g` for the connection `d + a`. Then the
-covariant one-jet `q ↦ (α_q, g q)` is a Legendrian embedding of `M` into the one-jet space
-`T*M × ℝ` with the contact form `θ_a = dz + z a - λ`. For `g = 0` and `α = 0` this is the zero
-section, which is Legendrian for every connection. -/
+/-- *Covariant one-jets are Legendrian.* For a smooth one-form {lean}`a` and a smooth function
+{lean}`g` on {lean}`M`, let $`\alpha = dg + g a` be the covariant derivative of {lean}`g` for the
+connection $`d + a`. Then the covariant one-jet $`q \mapsto (\alpha_q, g q)` is a Legendrian
+embedding of {lean}`M` into the one-jet space $`T\cdot M \times \mathbb{R}` with the contact form
+$`\theta_a = dz + z a - \lambda`. For $`g = 0` and $`\alpha = 0` this is the zero section, which is
+Legendrian for every connection. -/
 theorem isLegendrianEmbedding_connectionOneJetForm [FiniteDimensional ℝ E] [I.Boundaryless]
     (a α : SmoothForm I M ℝ 1) {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hα : α.val = mextDeriv (RoughForm.ofFunction I g) + fun x ↦ g x • a.val x) :

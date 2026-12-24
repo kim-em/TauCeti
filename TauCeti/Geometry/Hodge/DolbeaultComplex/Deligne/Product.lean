@@ -7,84 +7,91 @@ module
 
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Algebra
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product on the Deligne complexes of a real Dolbeault algebra
 
-For a real Dolbeault algebra `A`, Burgos constructed a product
-`D^n(A, p) × D^m(A, q) → D^{n+m}(A, p + q)` on its Deligne complexes, which satisfies the graded
-Leibniz rule for the Deligne differentials and is graded commutative on the nose. For the
+For a real Dolbeault algebra $`A`, Burgos constructed a product
+$`D^n(A, p) \times D^m(A, q) \to D^{n+m}(A, p + q)` on its Deligne complexes, which satisfies the
+graded Leibniz rule for the Deligne differentials and is graded commutative on the nose. For the
 logarithmic Dolbeault algebra of a smooth complex variety it induces the cup product on real
 Deligne–Beilinson cohomology.
 
-We obtain it from a product on the Deligne cones `K(p) = fib(A_ℝ(p) ⊕ FᵖA → A)`: for
-`x = (r, f, ω)` of degree `n` and `y = (r', f', ω')`,
+We obtain it from a product on the Deligne cones
+$`K(p) = \operatorname{fib}(A_{\mathbb{R}}(p) \oplus F^pA \to A)`: for $`x = (r, f, \omega)` of
+degree $`n` and $`y = (r', f', \omega')`,
 
-`x ∪ y = (r r', f f', (ω (r' + f') + (-1) ^ n (r + f) ω') / 2)`
+$`x \cup y = (r r', f f', (\omega (r' + f') + (-1)^n (r + f) \omega') / 2)`
 
-(`TauCeti.Hodge.deligneConeMul`). Its third coordinate is the average of those of Beilinson's two
-products `∪₀` and `∪₁`, which in these coordinates are `ω f' + (-1) ^ n r ω'` and
-`ω r' + (-1) ^ n f ω'`. Each of them satisfies the graded Leibniz rule for the cone differential,
-and graded commutativity exchanges them, so their average satisfies the Leibniz rule and is graded
-commutative. The product of `x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` is the projection to
-`D^{n+m}(A, p + q)` of the cone product of their images in the cones
-(`TauCeti.Hodge.DolbeaultAlgebra.deligneMul`); since the inclusion and the projection are maps of
-complexes, the Leibniz rule and graded commutativity pass to it. Write
-`ρ(x) = π_Qbar d x - π_Q d x` for `x ∈ Dⁿ(A, p)` with `n < 2p`, where `π_Q` and `π_Qbar` project
-onto the types `(r, s)` with `r < p ≤ s` and with `s < p ≤ r`; this is the first coordinate of
-the image of `x` in the cone, and equals `2 π_p F^p d x` in Burgos's notation. Then the product is
-given by Burgos's formulas: with `l = n + m` and `t = p + q`,
+({forward}`TauCeti.Hodge.deligneConeMul`). Its third coordinate is the average of those of
+Beilinson's two products $`\cup_0` and $`\cup_1`, which in these coordinates are
+$`\omega f' + (-1)^n r \omega'` and $`\omega r' + (-1)^n f \omega'`. Each of them satisfies the
+graded Leibniz rule for the cone differential, and graded commutativity exchanges them, so their
+average satisfies the Leibniz rule and is graded commutative. The product of $`x \in D^n(A, p)` and
+$`y \in D^m(A, q)` is the projection to $`D^{n+m}(A, p + q)` of the cone product of their images in
+the cones ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul`); since the inclusion and the
+projection are maps of complexes, the Leibniz rule and graded commutativity pass to it. Write
+$`\rho(x) = \pi_{\bar{Q}} d x - \pi_Q d x` for $`x \in D^n(A, p)` with $`n < 2p`, where $`\pi_Q` and
+$`\pi_{\bar{Q}}` project onto the types $`(r, s)` with $`r < p \le s` and with $`s < p \le r`; this
+is the first coordinate of the image of $`x` in the cone, and equals $`2 \pi_p F^p d x` in Burgos's
+notation. Then the product is given by Burgos's formulas: with $`l = n + m` and $`t = p + q`,
 
-* `x • y = (-1) ^ n ρ(x) y + x ρ(y)` if `n < 2p` and `m < 2q`
-  (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`);
-* `x • y = π_L (x y)` if `n < 2p`, `2q ≤ m` and `l < 2t`, where `π_L` projects onto the types
-  `(r, s)` with `r, s < t` (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_lt`);
-* `x • y = π_PP (ρ(x) y) + 2 π_t π_PP d π_Q (x y)` if `n < 2p`, `2q ≤ m` and `2t ≤ l`, where
-  `π_PP` and `π_Q` project onto the types with `t ≤ r, s` and with `r < t ≤ s`
-  (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_le`);
-* `x • y = (-1) ^ n π_L (x y)` if `2p ≤ n`, `m < 2q` and `l < 2t`
-  (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_lt_of_lt`);
-* `x • y = π_PP (x ρ(y)) + (-1) ^ n 2 π_t π_PP d π_Q (x y)` if `2p ≤ n`, `m < 2q` and `2t ≤ l`
-  (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_lt_of_le`);
-* `x • y = x y` if `2p ≤ n` and `2q ≤ m` (`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_le`).
+* $`x \cdot y = (-1)^n \rho(x) y + x \rho(y)` if $`n < 2p` and $`m < 2q`
+  ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`);
+* $`x \cdot y = \pi_L (x y)` if $`n < 2p`, $`2q \le m` and $`l < 2t`, where $`\pi_L` projects onto
+  the types $`(r, s)` with $`r, s < t`
+  ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_lt`);
+* $`x \cdot y = \pi_{PP} (\rho(x) y) + 2 \pi_t \pi_{PP} d \pi_Q (x y)` if $`n < 2p`, $`2q \le m` and
+  $`2t \le l`, where $`\pi_{PP}` and $`\pi_Q` project onto the types with $`t \le r, s` and with
+  $`r < t \le s` ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_le`);
+* $`x \cdot y = (-1)^n \pi_L (x y)` if $`2p \le n`, $`m < 2q` and $`l < 2t`
+  ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_lt_of_lt`);
+* $`x \cdot y = \pi_{PP} (x \rho(y)) + (-1)^n 2 \pi_t \pi_{PP} d \pi_Q (x y)` if $`2p \le n`,
+  $`m < 2q` and $`2t \le l`
+  ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_lt_of_le`);
+* $`x \cdot y = x y` if $`2p \le n` and $`2q \le m`
+  ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_le_of_le`).
 
-The two formulas with `2p ≤ n` and `m < 2q` follow from the two before them by graded
-commutativity. In the critical degrees `n = 2p - 1` and
-`m = 2q - 1` the first formula reads `x • y = -∂x y + ∂bar x y + x ∂y - x ∂bar y`.
+The two formulas with $`2p \le n` and $`m < 2q` follow from the two before them by graded
+commutativity. In the critical degrees $`n = 2p - 1` and $`m = 2q - 1` the first formula reads
+$`x \cdot y = -\partial x(y) + \partial\operatorname{bar}(x, y) + x \partial y - x \partial\operatorname{bar}(y)`.
 
 As for the Deligne complex and cone, the product is the restriction of a real-bilinear map on the
-ambient space `A`.
+ambient space $`A`.
 
 ## Main definitions
 
-* `TauCeti.Hodge.deligneConeMul`: the product of the Deligne cones, on the ambient spaces.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMul`: Burgos's product of the Deligne complexes, on the
-  ambient space.
+* {forward}`TauCeti.Hodge.deligneConeMul`: the product of the Deligne cones, on the ambient spaces.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul`: Burgos's product of the Deligne complexes,
+  on the ambient space.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_mem`: the product carries
-  `Dⁿ(A, p) × Dᵐ(A, q)` into `D^{n+m}(A, p + q)`.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMul`: the graded Leibniz rule
-  `d_D (x • y) = d_D x • y + (-1) ^ n x • d_D y`.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_comm`: graded commutativity
-  `y • x = (-1) ^ (n m) x • y`.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_two_mul_sub_one`: the formula in the critical
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_mem`: the product carries
+  $`D^n(A, p) \times D^m(A, q)` into $`D^{n+m}(A, p + q)`.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMul`: the graded Leibniz rule
+  $`d_D (x \cdot y) = d_D x \cdot y + (-1)^n x \cdot d_D y`.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_comm`: graded commutativity
+  $`y \cdot x = (-1)^{n m} x \cdot y`.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_two_mul_sub_one`: the formula in the critical
   degrees.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneMul`: the product is natural for multiplicative
-  morphisms.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_eq_zero_of_mul_eq`,
-  `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_eq_left_of_mul_eq` and
-  `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_eq_right_of_mul_eq`: a left multiplicative identity
-  of type `(0, 0)` is a cocycle of `D(A, 0)` and a two-sided unit for the product.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneMul`: the product is natural for
+  multiplicative morphisms.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_eq_zero_of_mul_eq`,
+  {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_eq_left_of_mul_eq` and
+  {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_eq_right_of_mul_eq`: a left multiplicative
+  identity of type $`(0, 0)` is a cocycle of $`D(A, 0)` and a two-sided unit for the product.
 
 ## References
 
-* A. A. Beilinson, *Higher regulators and values of L-functions*, J. Soviet Math. 30 (1985),
-  for the products `∪₀` and `∪₁` on the cones.
-* J. I. Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, J. Algebraic Geom.
+* A. A. Beilinson, _Higher regulators and values of L-functions_, J. Soviet Math. 30 (1985),
+  for the products $`\cup_0` and $`\cup_1` on the cones.
+* J. I. Burgos Gil, _Arithmetic Chow rings and Deligne–Beilinson cohomology_, J. Algebraic Geom.
   6 (1997), 335–377.
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Definitions 5.13–5.14 and the formulas following them.
 -/
 
@@ -98,11 +105,12 @@ universe u
 
 variable {A : Type u} [NonUnitalRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
 
-/-- The product of the Deligne cones, on the ambient spaces: for `x = (r, f, ω)` of degree `n` and
-`y = (r', f', ω')`, `x ∪ y = (r r', f f', (ω (r' + f') + (-1) ^ n (r + f) ω') / 2)`, the average
-of Beilinson's two products `∪₀` and `∪₁`. It is real-bilinear; its Leibniz rule and graded
-commutativity are `TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMul` and
-`TauCeti.Hodge.DolbeaultAlgebra.deligneConeMul_comm`. -/
+/-- The product of the Deligne cones, on the ambient spaces: for $`x = (r, f, \omega)` of degree
+{lean}`n` and $`y = (r', f', \omega')`,
+$`x \cup y = (r r', f f', (\omega (r' + f') + (-1)^n (r + f) \omega') / 2)`, the average of
+Beilinson's two products $`\cup_0` and $`\cup_1`. It is real-bilinear; its Leibniz rule and graded
+commutativity are {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMul` and
+{forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneConeMul_comm`. -/
 noncomputable def deligneConeMul (n : ℤ) : A × A × A →ₗ[ℝ] A × A × A →ₗ[ℝ] A × A × A :=
   LinearMap.mk₂ ℝ (fun x y ↦ (x.1 * y.1, x.2.1 * y.2.1,
       (2⁻¹ : ℝ) • (x.2.2 * (y.1 + y.2.1) + n.negOnePow • ((x.1 + x.2.1) * y.2.2))))
@@ -120,7 +128,8 @@ noncomputable def deligneConeMul (n : ℤ) : A × A × A →ₗ[ℝ] A × A × A
       rw [smul_comm n.negOnePow c, ← smul_add, smul_comm])
 
 /-- The product of the Deligne cones is
-`(r, f, ω) ∪ (r', f', ω') = (r r', f f', (ω (r' + f') + (-1) ^ n (r + f) ω') / 2)`. -/
+$`(r, f, \omega) \cup (r', f', \omega') = (r r', f f', (\omega (r' + f') + (-1)^n (r + f) \omega') / 2)`.
+-/
 @[simp]
 theorem deligneConeMul_apply (n : ℤ) (x y : A × A × A) :
     deligneConeMul n x y = (x.1 * y.1, x.2.1 * y.2.1,
@@ -144,7 +153,7 @@ section Cone
 
 variable {X}
 
-/-- The product of the Deligne cones carries `Kⁿ(p) × Kᵐ(q)` into `K^{n+m}(p + q)`. -/
+/-- The product of the Deligne cones carries $`K^n(p) \times K^m(q)` into $`K^{n+m}(p + q)`. -/
 theorem deligneConeMul_mem [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) (hy : y ∈ X.deligneConePiece q m) :
     deligneConeMul n x y ∈ X.deligneConePiece (p + q) (n + m) := by
@@ -164,7 +173,7 @@ theorem deligneConeMul_mem [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A × 
   exact Submodule.smul_mem _ _ (add_mem h₁ (Submodule.smul_of_tower_mem _ _ h₂))
 
 /-- The graded Leibniz rule for the product of the Deligne cones:
-`D (x ∪ y) = D x ∪ y + (-1) ^ n x ∪ D y` for `x` of degree `n`. -/
+$`D (x \cup y) = D x \cup y + (-1)^n x \cup D y` for {lean}`x` of degree {lean}`n`. -/
 theorem deligneConeDiff_deligneConeMul {p n : ℤ} {x : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) (y : A × A × A) :
     X.deligneConeDiff (deligneConeMul n x y) =
@@ -185,8 +194,8 @@ theorem deligneConeDiff_deligneConeMul {p n : ℤ} {x : A × A × A}
     simp only [h, one_smul, mul_one, mul_neg, Units.neg_smul, neg_neg, mul_add,
       add_mul, mul_sub, sub_mul, smul_add, smul_sub, smul_neg] <;> module
 
-/-- Graded commutativity of the product of the Deligne cones:
-`y ∪ x = (-1) ^ (n m) x ∪ y` for `x` of degree `n` and `y` of degree `m`. -/
+/-- Graded commutativity of the product of the Deligne cones: $`y \cup x = (-1)^{n m} x \cup y` for
+{lean}`x` of degree {lean}`n` and {lean}`y` of degree {lean}`m`. -/
 theorem deligneConeMul_comm {p q n m : ℤ} {x y : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) (hy : y ∈ X.deligneConePiece q m) :
     deligneConeMul m y x = (n * m).negOnePow • deligneConeMul n x y := by
@@ -216,9 +225,9 @@ section Deligne
 
 variable [DirectSum.Decomposition 𝒜]
 
-/-- Burgos's product of the Deligne complexes `Dⁿ(A, p) × Dᵐ(A, q) → D^{n+m}(A, p + q)` of a real
-Dolbeault algebra, on the ambient space: the projection to the Deligne complex of the product of
-the images in the Deligne cones. -/
+/-- Burgos's product of the Deligne complexes $`D^n(A, p) \times D^m(A, q) \to D^{n+m}(A, p + q)` of
+a real Dolbeault algebra, on the ambient space: the projection to the Deligne complex of the product
+of the images in the Deligne cones. -/
 noncomputable def deligneMul (p q n m : ℤ) : A →ₗ[ℝ] A →ₗ[ℝ] A :=
   ((deligneConeMul n).compl₁₂ ((X.deligneToConeMap p n).restrictScalars ℝ)
     ((X.deligneToConeMap q m).restrictScalars ℝ)).compr₂ (X.coneToDeligneMap (p + q) (n + m))
@@ -231,7 +240,7 @@ theorem deligneMul_apply (p q n m : ℤ) (x y : A) :
 
 variable {X}
 
-/-- The product carries `Dⁿ(A, p) × Dᵐ(A, q)` into `D^{n+m}(A, p + q)`. -/
+/-- The product carries $`D^n(A, p) \times D^m(A, q)` into $`D^{n+m}(A, p + q)`. -/
 theorem deligneMul_mem [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A}
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y ∈ X.delignePiece (p + q) (n + m) :=
@@ -240,7 +249,8 @@ theorem deligneMul_mem [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A}
       (DolbeaultComplex.deligneToConeMap_mem hy))
 
 /-- The graded Leibniz rule for the product of the Deligne complexes:
-`d_D (x • y) = d_D x • y + (-1) ^ n x • d_D y` for `x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)`. -/
+$`d_D (x \cdot y) = d_D x \cdot y + (-1)^n x \cdot d_D y` for $`x \in D^n(A, p)` and
+$`y \in D^m(A, q)`. -/
 theorem deligneDiff_deligneMul [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A}
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneDiff (p + q) (n + m) (X.deligneMul p q n m x y) =
@@ -256,7 +266,7 @@ theorem deligneDiff_deligneMul [SetLike.GradedMul 𝒜] {p q n m : ℤ} {x y : A
     show n + (m + 1) = n + m + 1 by ring]
 
 /-- Graded commutativity of the product of the Deligne complexes:
-`y • x = (-1) ^ (n m) x • y` for `x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)`. -/
+$`y \cdot x = (-1)^{n m} x \cdot y` for $`x \in D^n(A, p)` and $`y \in D^m(A, q)`. -/
 theorem deligneMul_comm {p q n m : ℤ} {x y : A} (hx : x ∈ X.delignePiece p n)
     (hy : y ∈ X.delignePiece q m) :
     X.deligneMul q p m n y x = (n * m).negOnePow • X.deligneMul p q n m x y := by
@@ -271,8 +281,9 @@ section Formulas
 variable [SetLike.GradedMul 𝒜]
 
 omit [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [SetLike.GradedMul 𝒜] in
-/-- The projection to `A_ℝ(p)` of `ρ(x) + 2 π_Qbar d x` is `2 ρ(x)`, for `x` in the real twist
-`A_ℝ(p - 1)`, where `ρ(x) = π_Qbar d x - π_Q d x`. -/
+/-- The projection to $`A_{\mathbb{R}}(p)` of $`\rho(x) + 2 \pi_{\bar{Q}} d x` is $`2 \rho(x)`, for
+{lean}`x` in the real twist $`A_{\mathbb{R}}(p - 1)`, where
+$`\rho(x) = \pi_{\bar{Q}} d x - \pi_Q d x`. -/
 private theorem twistProj_mixedDiff_add {p : ℤ} {x : A} (hx : x ∈ X.conj.twist (p - 1)) :
     X.conj.twistProj p ((supportedProj 𝒜 {i | p ≤ i.1 ∧ i.2 < p} (X.d x) -
         supportedProj 𝒜 {i | i.1 < p ∧ p ≤ i.2} (X.d x)) +
@@ -295,9 +306,10 @@ private theorem twistProj_mixedDiff_add {p : ℤ} {x : A} (hx : x ∈ X.conj.twi
       smul_neg] <;> module
 
 omit [SetLike.GradedMul 𝒜] in
-/-- The computation behind `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`: the projection
-of the third coordinate of the cone product, for the images `(a, 2 b, x)` and `(a', 2 b', y)` of
-`x ∈ A_ℝ(p - 1)` and `y ∈ A_ℝ(q - 1)` in the cones. -/
+/-- The computation behind {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`: the
+projection of the third coordinate of the cone product, for the images $`(a, 2 b, x)` and
+$`(a', 2 b', y)` of $`x \in A_{\mathbb{R}}(p - 1)` and $`y \in A_{\mathbb{R}}(q - 1)` in the cones.
+-/
 private theorem twistProj_supportedProj_deligneConeMul {p q : ℤ} {x y a b a' b' : A} (n : ℤ)
     (hx : x ∈ X.conj.twist (p - 1)) (hy : y ∈ X.conj.twist (q - 1))
     (ha : X.conj.twistProj p (a + 2 • b) = 2 • a) (ha' : X.conj.twistProj q (a' + 2 • b') = 2 • a')
@@ -315,10 +327,10 @@ private theorem twistProj_supportedProj_deligneConeMul {p q : ℤ} {x y a b a' b
   rcases Int.units_eq_one_or n.negOnePow with h | h <;>
     simp only [h, one_smul, Units.neg_smul, mul_smul_comm, smul_mul_assoc] <;> module
 
-/-- Burgos's formula below both critical degrees: for `x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` with
-`n < 2p` and `m < 2q`, `x • y = (-1) ^ n ρ(x) y + x ρ(y)`, where `ρ(x) = π_Qbar d x - π_Q d x`
-with `π_Q` and `π_Qbar` the projections onto the types `(r, s)` with `r < p ≤ s` and with
-`s < p ≤ r`. -/
+/-- Burgos's formula below both critical degrees: for $`x \in D^n(A, p)` and $`y \in D^m(A, q)` with
+$`n < 2p` and $`m < 2q`, $`x \cdot y = (-1)^n \rho(x) y + x \rho(y)`, where
+$`\rho(x) = \pi_{\bar{Q}} d x - \pi_Q d x` with $`\pi_Q` and $`\pi_{\bar{Q}}` the projections onto
+the types $`(r, s)` with $`r < p \le s` and with $`s < p \le r`. -/
 theorem deligneMul_of_lt_of_lt {p q n m : ℤ} {x y : A} (hn : n < 2 * p) (hm : m < 2 * q)
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y =
@@ -353,8 +365,10 @@ theorem deligneMul_of_lt_of_lt {p q n m : ℤ} {x y : A} (hn : n < 2 * p) (hm : 
   · exact mul_mem_iSup (by region_omega) hxL ha'
   · exact mul_mem_iSup (by region_omega) ha hyL
 
-/-- Burgos's formula in the critical degrees: for `x ∈ D^{2p-1}(A, p)` and
-`y ∈ D^{2q-1}(A, q)`, `x • y = -∂x y + ∂bar x y + x ∂y - x ∂bar y`. -/
+/-- Burgos's formula in the critical degrees: for $`x \in D^{2p-1}(A, p)` and
+$`y \in D^{2q-1}(A, q)`,
+$`x \cdot y = -\partial x(y) + \partial\operatorname{bar}(x, y) + x \partial y - x \partial\operatorname{bar}(y)`.
+-/
 theorem deligneMul_two_mul_sub_one {p q : ℤ} {x y : A} (hx : x ∈ X.delignePiece p (2 * p - 1))
     (hy : y ∈ X.delignePiece q (2 * q - 1)) :
     X.deligneMul p q (2 * p - 1) (2 * q - 1) x y =
@@ -378,8 +392,8 @@ theorem deligneMul_two_mul_sub_one {p q : ℤ} {x y : A} (hx : x ∈ X.delignePi
   simp [Int.negOnePow_sub, Int.negOnePow_two_mul, sub_mul, mul_sub]
   abel
 
-/-- Burgos's formula from both critical degrees on: for `x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` with
-`2p ≤ n` and `2q ≤ m`, `x • y = x y`. -/
+/-- Burgos's formula from both critical degrees on: for $`x \in D^n(A, p)` and $`y \in D^m(A, q)`
+with $`2p \le n` and $`2q \le m`, $`x \cdot y = x y`. -/
 theorem deligneMul_of_le_of_le {p q n m : ℤ} {x y : A} (hn : 2 * p ≤ n) (hm : 2 * q ≤ m)
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y = x * y := by
@@ -393,14 +407,15 @@ theorem deligneMul_of_le_of_le {p q n m : ℤ} {x y : A} (hn : 2 * p ≤ n) (hm 
     subset_rfl (mul_mem_iSup (by region_omega) hx.1 hy.1)
 
 omit [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [SetLike.GradedMul 𝒜] in
-/-- The product `x * (y + y) / 2` occurring in the mixed cases is `x * y`. -/
+/-- The product $`x \cdot (y + y) / 2` occurring in the mixed cases is $`x \cdot y`. -/
 private theorem inv_two_smul_mul_add_self (x y : A) : (2⁻¹ : ℝ) • (x * (y + y)) = x * y := by
   rw [mul_add, ← two_smul ℝ, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
 
 omit [SetLike.GradedMul 𝒜] in
 /-- Burgos's formula in the mixed case below the critical degree of the product: for
-`x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` with `n < 2p`, `2q ≤ m` and `n + m < 2(p + q)`,
-`x • y = π_L (x y)`, where `π_L` projects onto the types `(r, s)` with `r, s < p + q`. -/
+$`x \in D^n(A, p)` and $`y \in D^m(A, q)` with $`n < 2p`, $`2q \le m` and $`n + m < 2(p + q)`,
+$`x \cdot y = \pi_L (x y)`, where $`\pi_L` projects onto the types $`(r, s)` with $`r, s < p + q`.
+-/
 theorem deligneMul_of_lt_of_le_of_lt {p q n m : ℤ} {x y : A} (hn : n < 2 * p) (hm : 2 * q ≤ m)
     (hnm : n + m < 2 * (p + q)) (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y = supportedProj 𝒜 {i | i.1 < p + q ∧ i.2 < p + q} (x * y) := by
@@ -416,11 +431,12 @@ theorem deligneMul_of_lt_of_le_of_lt {p q n m : ℤ} {x y : A} (hn : n < 2 * p) 
     (fun z ↦ DolbeaultComplex.conj_supportedProj_low (p + q) z) hxy)
 
 omit [SetLike.GradedMul 𝒜] in
-/-- Burgos's formula in the mixed case from the critical degree of the product on: for
-`n < 2p`, `2q ≤ m` and `2(p + q) ≤ n + m`,
-`x • y = π_PP (ρ(x) y) + 2 π_t π_PP d π_Q (x y)`, where `t = p + q`, `ρ(x) = π_Qbar d x - π_Q d x`
-is as in `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`, and `π_PP` and `π_Q` project
-onto the types `(r, s)` with `t ≤ r, s` and with `r < t ≤ s`. -/
+/-- Burgos's formula in the mixed case from the critical degree of the product on: for $`n < 2p`,
+$`2q \le m` and $`2(p + q) \le n + m`,
+$`x \cdot y = \pi_{PP} (\rho(x) y) + 2 \pi_t \pi_{PP} d \pi_Q (x y)`, where $`t = p + q`,
+$`\rho(x) = \pi_{\bar{Q}} d x - \pi_Q d x` is as in
+{name}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`, and $`\pi_{PP}` and $`\pi_Q` project
+onto the types $`(r, s)` with $`t \le r, s` and with $`r < t \le s`. -/
 theorem deligneMul_of_lt_of_le_of_le {p q n m : ℤ} (x y : A) (hn : n < 2 * p) (hm : 2 * q ≤ m)
     (hnm : 2 * (p + q) ≤ n + m) :
     X.deligneMul p q n m x y =
@@ -434,7 +450,7 @@ theorem deligneMul_of_lt_of_le_of_le {p q n m : ℤ} (x y : A) (hn : n < 2 * p) 
     DolbeaultComplex.coneToDeligneMap_of_le hnm]
   simp only [mul_zero, smul_zero, add_zero, inv_two_smul_mul_add_self]
 
-/-- The sign `(-1) ^ (m n) (-1) ^ (n (m - 1)) = (-1) ^ n` produced by swapping the factors in the
+/-- The sign $`(-1)^{m n} (-1)^{n (m - 1)} = (-1)^n` produced by swapping the factors in the
 swapped mixed case. -/
 private theorem negOnePow_mul_mul_negOnePow_mul_sub_one (n m : ℤ) :
     (m * n).negOnePow * (n * (m - 1)).negOnePow = n.negOnePow := by
@@ -443,10 +459,10 @@ private theorem negOnePow_mul_mul_negOnePow_mul_sub_one (n m : ℤ) :
 
 omit [SetLike.GradedMul 𝒜] in
 /-- Burgos's formula in the swapped mixed case below the critical degree of the product: for
-`x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` with `2p ≤ n`, `m < 2q` and `n + m < 2(p + q)`,
-`x • y = (-1) ^ n π_L (x y)`, where `π_L` projects onto the types `(r, s)` with `r, s < p + q`.
-It follows from `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_lt` by graded
-commutativity. -/
+$`x \in D^n(A, p)` and $`y \in D^m(A, q)` with $`2p \le n`, $`m < 2q` and $`n + m < 2(p + q)`,
+$`x \cdot y = (-1)^n \pi_L (x y)`, where $`\pi_L` projects onto the types $`(r, s)` with
+$`r, s < p + q`. It follows from {name}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_lt`
+by graded commutativity. -/
 theorem deligneMul_of_le_of_lt_of_lt {p q n m : ℤ} {x y : A} (hn : 2 * p ≤ n) (hm : m < 2 * q)
     (hnm : n + m < 2 * (p + q)) (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y =
@@ -459,12 +475,12 @@ theorem deligneMul_of_le_of_lt_of_lt {p q n m : ℤ} {x y : A} (hn : 2 * p ≤ n
 
 omit [SetLike.GradedMul 𝒜] in
 /-- Burgos's formula in the swapped mixed case from the critical degree of the product on: for
-`x ∈ Dⁿ(A, p)` and `y ∈ Dᵐ(A, q)` with `2p ≤ n`, `m < 2q` and `2(p + q) ≤ n + m`,
-`x • y = π_PP (x ρ(y)) + (-1) ^ n 2 π_t π_PP d π_Q (x y)`, where `t = p + q`,
-`ρ(y) = π_Qbar d y - π_Q d y` is as in `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`,
-and `π_PP` and `π_Q` project onto the types `(r, s)` with `t ≤ r, s` and with `r < t ≤ s`. It
-follows from `TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_le` by graded
-commutativity. -/
+$`x \in D^n(A, p)` and $`y \in D^m(A, q)` with $`2p \le n`, $`m < 2q` and $`2(p + q) \le n + m`,
+$`x \cdot y = \pi_{PP} (x \rho(y)) + (-1)^n 2 \pi_t \pi_{PP} d \pi_Q (x y)`, where $`t = p + q`,
+$`\rho(y) = \pi_{\bar{Q}} d y - \pi_Q d y` is as in
+{name}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_lt`, and $`\pi_{PP}` and $`\pi_Q` project
+onto the types $`(r, s)` with $`t \le r, s` and with $`r < t \le s`. It follows from
+{name}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul_of_lt_of_le_of_le` by graded commutativity. -/
 theorem deligneMul_of_le_of_lt_of_le {p q n m : ℤ} {x y : A} (hn : 2 * p ≤ n) (hm : m < 2 * q)
     (hnm : 2 * (p + q) ≤ n + m) (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul p q n m x y =
@@ -498,7 +514,7 @@ section Unit
 variable {e : A}
 
 omit [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [DirectSum.Decomposition 𝒜] in
-/-- A vector `e` of type `(0, 0)` fixed by the conjugation lies in `D⁰(A, 0)`. -/
+/-- A vector {lean}`e` of type $`(0, 0)` fixed by the conjugation lies in $`D^0(A, 0)`. -/
 theorem mem_delignePiece_zero_zero (he : e ∈ 𝒜 (0, 0)) (he' : X.conj.toEquiv e = e) :
     e ∈ X.delignePiece 0 0 := by
   rw [DolbeaultComplex.mem_delignePiece_of_le (by norm_num)]
@@ -506,8 +522,8 @@ theorem mem_delignePiece_zero_zero (he : e ∈ 𝒜 (0, 0)) (he' : X.conj.toEqui
   rw [Conjugation.mem_twist, Int.negOnePow_zero, one_smul, he']
 
 omit [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] in
-/-- The Deligne differential of `D(A, 0)` in degree `0` vanishes on a left multiplicative
-identity `e` of type `(0, 0)`. -/
+/-- The Deligne differential of $`D(A, 0)` in degree $`0` vanishes on a left multiplicative
+identity {lean}`e` of type $`(0, 0)`. -/
 theorem deligneDiff_eq_zero_of_mul_eq (he : e ∈ 𝒜 (0, 0)) (hl : ∀ a, e * a = a) :
     X.deligneDiff 0 0 e = 0 := by
   have hd := X.mul_eq_left_of_mul_eq he hl (DolbeaultComplex.d_mem_totalPiece
@@ -518,8 +534,8 @@ theorem deligneDiff_eq_zero_of_mul_eq (he : e ∈ 𝒜 (0, 0)) (hl : ∀ a, e * 
 
 variable [SetLike.GradedMul 𝒜]
 
-/-- A left multiplicative identity `e` of type `(0, 0)` is a right unit for the product of the
-Deligne complexes. -/
+/-- A left multiplicative identity {lean}`e` of type $`(0, 0)` is a right unit for the product of
+the Deligne complexes. -/
 theorem deligneMul_eq_left_of_mul_eq {q m : ℤ} {y : A} (he : e ∈ 𝒜 (0, 0))
     (hl : ∀ a, e * a = a) (hy : y ∈ X.delignePiece q m) :
     X.deligneMul q 0 m 0 y e = y := by
@@ -536,7 +552,7 @@ theorem deligneMul_eq_left_of_mul_eq {q m : ℤ} {y : A} (he : e ∈ 𝒜 (0, 0)
     exact X.mul_eq_left_of_mul_eq he hl
       (DolbeaultComplex.mem_totalPiece_of_mem_delignePiece_of_le hm hy)
 
-/-- A left multiplicative identity `e` of type `(0, 0)` is a left unit for the product of the
+/-- A left multiplicative identity {lean}`e` of type $`(0, 0)` is a left unit for the product of the
 Deligne complexes. -/
 theorem deligneMul_eq_right_of_mul_eq {q m : ℤ} {y : A} (he : e ∈ 𝒜 (0, 0))
     (hl : ∀ a, e * a = a) (hy : y ∈ X.delignePiece q m) :

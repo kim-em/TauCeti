@@ -8,43 +8,49 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.Geometry.Euclidean.Volume.Polar
 import TauCeti.MeasureTheory.Integral.DivergenceTheorem.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on spherical shells
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, and let `V : E → E` be
-a vector field of class `C¹` near the closed shell `r₁ ≤ ‖x - c‖ ≤ r₂`, `0 ≤ r₁ ≤ r₂`. This file
-proves the **divergence theorem** on the open shell `ball c r₂ \ closedBall c r₁`:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, and let $`V : E \to E`
+be a vector field of class $`C^1` near the closed shell $`r_1 \le \|x - c\| \le r_2`,
+$`0 \le r_1 \le r_2`. This file proves the *divergence theorem* on the open shell
+$`B(c, r_2) \setminus \overline{B}(c, r_1)`:
 
-`∫_{r₁ < ‖x - c‖ < r₂} div V = ∫_{‖x - c‖ = r₂} ⟪V, ν⟫ dS - ∫_{‖x - c‖ = r₁} ⟪V, ν⟫ dS`,
+$`\int_{r_1 < \|x - c\| < r_2} \operatorname{div}(V) = \int_{\|x - c\| = r_2} \langle V, \nu \rangle \, dS - \int_{\|x - c\| = r_1} \langle V, \nu \rangle \, dS`,
 
-where `div V x = tr (DV x)`, `ν x = (x - c) / ‖x - c‖` is the outward radial unit normal of the
-spheres, and `dS` is the `(n - 1)`-dimensional Hausdorff measure `μHE[n - 1]`. Both boundary
-spheres are oriented by the radial normal, so the inner sphere enters with a minus sign. The
-spheres are boundaries of the shells exhausting an exterior region, which is how flux
-integrals at infinity are compared: the difference of the fluxes of `V` through two large spheres
-is the integral of `div V` over the shell between them. For `r₁ = 0` the shell is the ball minus
-its centre, and the inner flux vanishes.
+where $`\operatorname{div}(V)(x) = \operatorname{tr}(DV(x))`, $`\nu x = (x - c) / \|x - c\|` is the
+outward radial unit normal of the spheres, and $`dS` is the $`(n - 1)`-dimensional Hausdorff measure
+$`\mu_H[n - 1]`. Both boundary spheres are oriented by the radial normal, so the inner sphere enters
+with a minus sign. The spheres are boundaries of the shells exhausting an exterior region, which is
+how flux integrals at infinity are compared: the difference of the fluxes of $`V` through two large
+spheres is the integral of $`\operatorname{div}(V)` over the shell between them. For $`r_1 = 0` the
+shell is the ball minus its centre, and the inner flux vanishes.
 
 ## The argument
 
 This is the divergence theorem on a shell with Mathlib's polar-coordinate surface measure
-(`TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`), whose flux through the sphere of
-radius `s` is `s ^ (n - 1) ∫_{θ ∈ S} ⟪V (c + s θ), θ⟫ dvolume.toSphere`. On a sphere of positive
+({name}`TauCeti.setIntegral_ball_sdiff_closedBall_trace_fderiv`), whose flux through the sphere of
+radius $`s` is $`s^{n - 1} \int_{\theta \in S} \langle V(c + s \theta), \theta \rangle` with respect
+to {name}`MeasureTheory.Measure.toSphere` of {name}`MeasureTheory.volume`. On a sphere of positive
 radius, Hausdorff measure is the transported surface measure
-(`TauCeti.setIntegral_sphere_eq_smul_integral_toSphere`), and `⟪V x, ν x⟫` at `x = c + s θ` is
-`⟪V (c + s θ), θ⟫`, so the two fluxes agree. On the sphere of radius zero both fluxes vanish: the
-integrand `⟪V x, x - c⟫ / ‖x - c‖` is zero at `c`, and the surface measure has barycentre zero
-(`MeasureTheory.Measure.integral_inner_coe_toSphere`).
+({name}`TauCeti.setIntegral_sphere_eq_smul_integral_toSphere`), and $`\langle V(x), \nu(x) \rangle`
+at $`x = c + s \theta` is $`\langle V(c + s \theta), \theta \rangle`, so the two fluxes agree. On
+the sphere of radius zero both fluxes vanish: the integrand
+$`\langle V(x), x - c \rangle / \|x - c\|` is zero at $`c`, and the surface measure has barycentre
+zero ({name}`MeasureTheory.Measure.integral_inner_coe_toSphere`).
 
 ## Main results
 
-* `TauCeti.integral_divergence_ball_sdiff_closedBall`: **the divergence theorem on a spherical
-  shell**.
+* {forward}`TauCeti.integral_divergence_ball_sdiff_closedBall`: *the divergence theorem on a
+  spherical shell*.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix C.2 (the Gauss–Green theorem)
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix C.2 (the Gauss–Green theorem)
   and Appendix C.3 (polar coordinates).
 -/
 
@@ -58,8 +64,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {c : E} {r₁ r₂ : ℝ}
 
-/-- The flux of `V` through `sphere c s`, `s ≥ 0`, against Hausdorff measure is its flux in
-Mathlib's polar-coordinate surface measure on the unit sphere. -/
+/-- The flux of {lean}`V` through {lean}`sphere c s`, $`s \ge 0`, against Hausdorff measure is its
+flux in Mathlib's polar-coordinate surface measure on the unit sphere. -/
 private lemma setIntegral_sphere_inner_div_norm {V : E → E} {s : ℝ} (hs : 0 ≤ s) :
     ∫ x in sphere c s, ⟪V x, x - c⟫_ℝ / ‖x - c‖ ∂μHE[finrank ℝ E - 1] =
       s ^ (finrank ℝ E - 1) * ∫ θ : sphere (0 : E) 1, ⟪V (c + s • (θ : E)), θ⟫_ℝ
@@ -75,12 +81,12 @@ private lemma setIntegral_sphere_inner_div_norm {V : E → E} {s : ℝ} (hs : 0 
     Real.norm_of_nonneg hs.le]
   field_simp
 
-/-- **The divergence theorem on a spherical shell.** Let `V : E → E` be a vector field of class
-`C¹` near the closed shell `r₁ ≤ ‖x - c‖ ≤ r₂`, where `0 ≤ r₁ ≤ r₂`. Then the integral of its
-divergence `tr (DV)` over the open shell `ball c r₂ \ closedBall c r₁` is the flux of `V` through
-the outer sphere minus its flux through the inner sphere, both for the radial unit normal
-`(x - c) / ‖x - c‖` and `(n - 1)`-dimensional Hausdorff measure. For `r₁ = 0` the inner flux is
-zero. -/
+/-- *The divergence theorem on a spherical shell.* Let $`V : E \to E` be a vector field of class
+$`C^1` near the closed shell $`r_1 \le \|x - c\| \le r_2`, where $`0 \le r_1 \le r_2`. Then the
+integral of its divergence $`\operatorname{tr}(DV)` over the open shell
+{lean}`ball c r₂ \ closedBall c r₁` is the flux of {lean}`V` through the outer sphere minus its flux
+through the inner sphere, both for the radial unit normal $`(x - c) / \|x - c\|` and
+$`(n - 1)`-dimensional Hausdorff measure. For $`r_1 = 0` the inner flux is zero. -/
 theorem integral_divergence_ball_sdiff_closedBall {V : E → E} (hr₁ : 0 ≤ r₁) (hr : r₁ ≤ r₂)
     (hV : ∀ x ∈ closedBall c r₂ \ ball c r₁, ContDiffAt ℝ 1 V x) :
     ∫ x in ball c r₂ \ closedBall c r₁, LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E) =

@@ -7,19 +7,25 @@ module
 
 public import TauCeti.Geometry.Contact.StableHamiltonian
 public import TauCeti.Geometry.Symplectic.Manifold.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic hyperplane field of a stable Hamiltonian structure
 
-At a point `x` of a manifold `M` where a one-form `α` is contact for a two-form `ω`, that is,
-`α_x ≠ 0` and `ω_x` is nondegenerate on the hyperplane `ξ_x = ker α_x`, the two-form `ω_x` is a
-linear symplectic form on `ξ_x` (`TauCeti.SmoothForm.kerSymplecticForm`). This holds at every point
-for a stable Hamiltonian structure `(α, ω)` (`TauCeti.SmoothForm.IsStableHamiltonian`), and for a
-contact form `α` and `ω = dα` it is the symplectic form `dα` on the contact hyperplanes.
+At a point $`x` of a manifold $`M` where a one-form $`\alpha` is contact for a two-form $`\omega`,
+that is, $`\alpha_x \ne 0` and $`\omega_x` is nondegenerate on the hyperplane
+$`\xi_x = \ker \alpha_x`, the two-form $`\omega_x` is a linear symplectic form on $`\xi_x`
+({forward}`TauCeti.SmoothForm.kerSymplecticForm`). This holds at every point for a stable
+Hamiltonian structure $`(\alpha, \omega)` ({name}`TauCeti.SmoothForm.IsStableHamiltonian`), and for
+a contact form $`\alpha` and $`\omega = d\alpha` it is the symplectic form $`d\alpha` on the contact
+hyperplanes.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.kerSymplecticForm`: the linear symplectic form `ω_x` on `ξ_x`.
+* {forward}`TauCeti.SmoothForm.kerSymplecticForm`: the linear symplectic form $`\omega_x` on
+  $`\xi_x`.
 
 ## References
 
@@ -37,10 +43,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {α : SmoothForm I M ℝ 1} {ω : SmoothForm I M ℝ 2}
 
-/-- The linear symplectic form on the hyperplane `ξ_x = ker α_x` induced by `ω_x`, at a point `x`
-where `α_x` is contact for `ω_x`: `(v, w) ↦ ω_x(v, w)`. For a stable Hamiltonian structure `(α, ω)`
-this holds at every point (`TauCeti.SmoothForm.IsStableHamiltonian.isContact`). It is the
-restriction `TauCeti.SmoothTwoForm.restrictSymplecticForm` of `ω_x` to `ξ_x`. -/
+/-- The linear symplectic form on the hyperplane $`\xi_x = \ker \alpha_x` induced by $`\omega_x`, at
+a point {lean}`x` where $`\alpha_x` is contact for $`\omega_x`: $`(v, w) \mapsto \omega_x(v, w)`.
+For a stable Hamiltonian structure $`(\alpha, \omega)` this holds at every point
+({name}`TauCeti.SmoothForm.IsStableHamiltonian.isContact`). It is the restriction
+{name}`TauCeti.SmoothTwoForm.restrictSymplecticForm` of $`\omega_x` to $`\xi_x`. -/
 def kerSymplecticForm {x : M}
     (hc : Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
       (ω.bilinFormAt x)) :
@@ -48,7 +55,8 @@ def kerSymplecticForm {x : M}
   SmoothTwoForm.restrictSymplecticForm ω x (α.kerDistribution x)
     (kerDistribution_def α x ▸ hc.nondegenerate_restrict)
 
-/-- Evaluating `kerSymplecticForm` on two vectors of `ker α_x` evaluates `ω_x` on them. -/
+/-- Evaluating {name}`kerSymplecticForm` on two vectors of $`\ker \alpha_x` evaluates $`\omega_x` on
+them. -/
 @[simp]
 theorem kerSymplecticForm_apply {x : M}
     (hc : Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)

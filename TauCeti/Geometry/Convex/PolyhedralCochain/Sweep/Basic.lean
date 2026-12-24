@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Convex.Sweep.Basic
 public import TauCeti.Analysis.Convex.Recession.Basic
 public import TauCeti.LinearAlgebra.Alternating.Contraction
 
+set_option doc.verso true
+
 /-!
 # Transverse sweeps of oriented cells
 
@@ -21,18 +23,21 @@ is strictly outgoing, and reversal of the original orientation reverses the
 swept orientation. These are the generator operations for sweeping polyhedral
 cochains.
 
-The support and dimension calculations use `Set.sweep ℝ` and
-`Set.finrank_vectorSpan_sweep`. Rationality uses
-`IsRationalNormalPolyhedron.sweep`; the orientation uses
-`Module.Ray.contract`. This file concerns generators; descent through
+The support and dimension calculations use {name}`Set.sweep` over $`\mathbb{R}` and
+{name}`Set.finrank_vectorSpan_sweep`. Rationality uses
+{name (full := TauCeti.IsRationalNormalPolyhedron.sweep)}`IsRationalNormalPolyhedron.sweep`; the
+orientation uses {name}`Module.Ray.contract`. This file concerns generators; descent through
 subdivision relations is a further step.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Sweep/Basic.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Sweep/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author: Codex; original copyright: Mei contributors.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Basic.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section

@@ -8,45 +8,51 @@ module
 public import Mathlib.Analysis.Complex.Order
 public import TauCeti.Geometry.Hodge.BilinearForm
 public import TauCeti.Geometry.Hodge.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarizations of pure Hodge structures
 
-A polarization of a weight-`n` Hodge structure on a lattice `V` is an integral bilinear form on
-`V` satisfying the Hodge–Riemann bilinear relations. This file states those relations as a
-predicate on a *fixed* form, `TauCeti.Hodge.IsPolarization`, so that a form can be required to
-polarize a structure without being carried twice; bundling the form with a proof gives
-`TauCeti.Hodge.Polarization`, and forgetting the form gives the property
-`TauCeti.Hodge.IsPolarizable`.
+A polarization of a weight-$`n` Hodge structure on a lattice $`V` is an integral bilinear form on
+$`V` satisfying the Hodge–Riemann bilinear relations. This file states those relations as a
+predicate on a _fixed_ form, {forward}`TauCeti.Hodge.IsPolarization`, so that a form can be required
+to polarize a structure without being carried twice; bundling the form with a proof gives
+{forward}`TauCeti.Hodge.Polarization`, and forgetting the form gives the property
+{forward}`TauCeti.Hodge.IsPolarizable`.
 
 The complex form is derived rather than postulated: it is the complexification
-`IsBaseChange.bilinForm` of the integral form, so the integral-to-complex link is a
+{name}`IsBaseChange.bilinForm` of the integral form, so the integral-to-complex link is a
 computation rather than an axiom.
 
 ## Conventions
 
-The weight sign is `Q y x = (-1)^n Q x y`, written with `Int.negOnePow`, and the positivity
-relation is `0 < i^(p-q) * Q x (conj x)` for `0 ≠ x` in the Hodge component `H^{p,q}`, in the
-partial order on `ℂ` available as `open scoped ComplexOrder`. Requiring positivity in that order
-also requires the value to be real, which is part of the classical statement. A geometric
-polarization built from a cup product carries an extra sign `(-1)^(n(n-1)/2)`, which an instance
-realized that way must insert to match this convention.
+The weight sign is $`Q y x = (-1)^n Q x y`, written with {name}`Int.negOnePow`, and the positivity
+relation is $`0 < i^{p-q} \cdot Q(x, \operatorname{conj}(x))` for $`0 \ne x` in the Hodge component
+$`H^{p,q}`, in the partial order on $`\mathbb{C}` available as
+{lit}`open scoped ComplexOrder`. Requiring positivity in that order also requires the
+value to be real, which is part of the classical statement. A geometric polarization built from a
+cup product carries an extra sign $`(-1)^{n(n-1)/2}`, which an instance realized that way
+must insert to match this convention.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsPolarization`: the Hodge–Riemann relations for a fixed integral form.
-* `TauCeti.Hodge.IsPolarization.orthogonal_piece`: distinct Hodge components pair to zero unless
-  their degrees add up to the weight.
-* `TauCeti.Hodge.IsPolarization.complex_nondegenerate`: the complexified form of a polarization is
-  nondegenerate.
-* `TauCeti.Hodge.IsPolarization.exists_pairing_ne_zero`: conjugate Hodge components pair
+* {forward}`TauCeti.Hodge.IsPolarization`: the Hodge–Riemann relations for a fixed integral form.
+* {forward}`TauCeti.Hodge.IsPolarization.orthogonal_piece`: distinct Hodge components pair to zero
+  unless their degrees add up to the weight.
+* {forward}`TauCeti.Hodge.IsPolarization.complex_nondegenerate`: the complexified form of a
+  polarization is nondegenerate.
+* {forward}`TauCeti.Hodge.IsPolarization.exists_pairing_ne_zero`: conjugate Hodge components pair
   nondegenerately.
-* `TauCeti.Hodge.IsPolarization.of_smul`: a form polarizes if a positive multiple of it does.
-* `TauCeti.Hodge.Polarization`: a polarized Hodge structure's form, bundled with its relations.
-* `TauCeti.Hodge.IsPolarizable`: existence of some polarizing form.
+* {forward}`TauCeti.Hodge.IsPolarization.of_smul`: a form polarizes if a positive multiple of it
+  does.
+* {forward}`TauCeti.Hodge.Polarization`: a polarized Hodge structure's form, bundled with its
+  relations.
+* {forward}`TauCeti.Hodge.IsPolarizable`: existence of some polarizing form.
 
-The Hodge–Riemann relations follow Voisin, *Hodge Theory and Complex Algebraic Geometry I*,
-§7.1.2, and Peters–Steenbrink, *Mixed Hodge Structures*, §2.
+The Hodge–Riemann relations follow Voisin, _Hodge Theory and Complex Algebraic Geometry I_,
+§7.1.2, and Peters–Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -63,22 +69,23 @@ variable {V : Type u} {Vℂ : Type v}
 variable [AddCommGroup V] [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℂ : V →ₗ[ℤ] Vℂ}
 
-/-- The **Hodge–Riemann bilinear relations** for a fixed integral bilinear form `Q` on the lattice
-of a weight-`n` Hodge structure.
+/-- The *Hodge–Riemann bilinear relations* for a fixed integral bilinear form {lean}`Q` on the
+lattice of a weight-{lean}`n` Hodge structure.
 
-The form is `(-1)^n`-symmetric and nondegenerate; its complexification annihilates
-`F p × F (n + 1 - p)`; and `i^(p-q) Q x (conj x)` is a positive real number for every nonzero `x`
-in the Hodge component `H^{p,q}`, where `q = n - p`. -/
+The form is $`(-1)^n`-symmetric and nondegenerate; its complexification annihilates
+$`F p \times F (n + 1 - p)`; and $`i^{p-q} Q(x, \operatorname{conj}(x))` is a positive real number
+for every nonzero $`x` in the Hodge component $`H^{p,q}`, where $`q = n - p`. -/
 structure IsPolarization (hℂ : IsBaseChange ℂ ιℂ) {n : ℤ} (hs : HodgeStructure hℂ n)
     (Q : LinearMap.BilinForm ℤ V) : Prop where
   /-- The form is symmetric in even weight and antisymmetric in odd weight. -/
   symm_weight : ∀ x y, Q y x = (n.negOnePow : ℤ) * Q x y
   /-- The form has no radical. -/
   nondegenerate : Q.Nondegenerate
-  /-- The first Hodge–Riemann relation: `F p` and `F (n + 1 - p)` are orthogonal. -/
+  /-- The first Hodge–Riemann relation: $`F(p)` and $`F(n + 1 - p)` are orthogonal. -/
   orthogonal : ∀ p, ∀ x ∈ hs.F p, ∀ y ∈ hs.F (n + 1 - p),
     bilinForm hℂ Q x y = 0
-  /-- The second Hodge–Riemann relation: `i^(p-q) Q x (conj x)` is positive on `H^{p,q}`. -/
+  /-- The second Hodge–Riemann relation: $`i^{p-q} Q(x, \operatorname{conj}(x))` is positive on
+  $`H^{p,q}`. -/
   positive : ∀ p, ∀ x ∈ hs.piece p, x ≠ 0 →
     0 < Complex.I ^ (2 * p - n) * bilinForm hℂ Q x (latticeConj hℂ x)
 
@@ -95,7 +102,7 @@ theorem symm_of_even (h : IsPolarization hℂ hs Q) (hn : Even n) (x y : V) : Q 
 theorem eq_neg_of_odd (h : IsPolarization hℂ hs Q) (hn : Odd n) (x y : V) : Q y x = -Q x y := by
   simpa [Int.negOnePow_odd n hn] using h.symm_weight x y
 
-/-- The flip of a polarizing form is its `(-1)^n`-multiple. -/
+/-- The flip of a polarizing form is its $`(-1)^n`-multiple. -/
 theorem flip_eq (h : IsPolarization hℂ hs Q) : Q.flip = (n.negOnePow : ℤ) • Q := by
   ext x y
   simpa using h.symm_weight x y
@@ -110,7 +117,8 @@ theorem complex_nondegenerate (h : IsPolarization hℂ hs Q) :
     LinearMap.BilinForm.Nondegenerate (bilinForm hℂ Q) :=
   nondegenerate_bilinForm_complex hℂ h.nondegenerate
 
-/-- The map `Q♭ : V → Hom(V, ℤ)`, `x ↦ Q(x, ·)`, of a polarizing form is injective. -/
+/-- The map $`Q^\flat : V \to \operatorname{Hom}(V, \mathbb{Z})`, $`x \mapsto Q(x, \cdot)`, of a
+polarizing form is injective. -/
 theorem injective (h : IsPolarization hℂ hs Q) : Function.Injective Q :=
   LinearMap.ker_eq_bot.mp h.nondegenerate.ker_eq_bot
 
@@ -126,7 +134,7 @@ theorem orthogonal_conjF (h : IsPolarization hℂ hs Q) (p : ℤ) {x y : Vℂ}
   rw [bilinForm_latticeConj] at hzero
   simpa using congrArg (starRingEnd ℂ) hzero
 
-/-- **Orthogonality of the Hodge components.** Two Hodge components pair to zero under a
+/-- *Orthogonality of the Hodge components.* Two Hodge components pair to zero under a
 polarization unless their degrees add up to the weight. -/
 theorem orthogonal_piece (h : IsPolarization hℂ hs Q) {p p' : ℤ} (hpp : p + p' ≠ n)
     {x y : Vℂ} (hx : x ∈ hs.piece p) (hy : y ∈ hs.piece p') :
@@ -149,14 +157,14 @@ theorem pairing_conj_ne_zero (h : IsPolarization hℂ hs Q) {p : ℤ} {x : Vℂ}
   rw [hzero, mul_zero] at hpos
   exact lt_irrefl 0 hpos
 
-/-- **Nondegeneracy of the Hodge–Riemann pairing between conjugate components.** Every nonzero
-vector of `H^{p,q}` pairs nontrivially with a vector of `H^{q,p}`, namely with its conjugate. -/
+/-- *Nondegeneracy of the Hodge–Riemann pairing between conjugate components.* Every nonzero
+vector of $`H^{p,q}` pairs nontrivially with a vector of $`H^{q,p}`, namely with its conjugate. -/
 theorem exists_pairing_ne_zero (h : IsPolarization hℂ hs Q) {p : ℤ} {x : Vℂ}
     (hx : x ∈ hs.piece p) (hx0 : x ≠ 0) :
     ∃ y ∈ hs.piece (n - p), bilinForm hℂ Q x y ≠ 0 :=
   ⟨latticeConj hℂ x, by simpa using hs.conj_mem_piece hx, h.pairing_conj_ne_zero hx hx0⟩
 
-/-- **A form whose positive multiple polarizes is a polarization.** -/
+/-- *A form whose positive multiple polarizes is a polarization.* -/
 theorem of_smul {a : ℤ} (ha : 0 < a) (h : IsPolarization hℂ hs (a • Q)) :
     IsPolarization hℂ hs Q := by
   have ha' : (a : ℂ) ≠ 0 := Int.cast_ne_zero.mpr ha.ne'
@@ -185,7 +193,7 @@ theorem of_smul {a : ℤ} (ha : 0 < a) (h : IsPolarization hℂ hs (a • Q)) :
 
 end IsPolarization
 
-/-- A **polarization** of a pure Hodge structure: an integral bilinear form on its lattice
+/-- A *polarization* of a pure Hodge structure: an integral bilinear form on its lattice
 together with the Hodge–Riemann relations. -/
 structure Polarization (hℂ : IsBaseChange ℂ ιℂ) {n : ℤ} (hs : HodgeStructure hℂ n) where
   /-- The underlying integral bilinear form. -/
@@ -246,7 +254,7 @@ theorem ext {P P' : Polarization hℂ hs} (h : P.Qint = P'.Qint) : P = P' := by
 
 end Polarization
 
-/-- A pure Hodge structure is **polarizable** when some integral form polarizes it. This, rather
+/-- A pure Hodge structure is *polarizable* when some integral form polarizes it. This, rather
 than a chosen polarization, is the property under which the category of rational Hodge structures
 is semisimple. -/
 def IsPolarizable (hℂ : IsBaseChange ℂ ιℂ) {n : ℤ} (hs : HodgeStructure hℂ n) : Prop :=

@@ -7,29 +7,34 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Torus.Complex
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity-isotopy kernel on a complex torus
 
 A biholomorphic automorphism of a full-lattice complex torus is smoothly isotopic to the identity
 exactly when it is a translation. The forward direction uses homotopy rigidity from
-`TauCeti.AlgebraicTopology.Singular.Torus.Complex`; the converse uses the translation diffeotopy
-for discrete-submodule quotients of real normed spaces.
+{module}`TauCeti.AlgebraicTopology.Singular.Torus.Complex`; the converse uses the translation
+diffeotopy for discrete-submodule quotients of real normed spaces.
 
 ## Main declarations
 
-* `Diffeomorph.exists_diffeotopy_final_apply_eq_iff_exists_eq_add`: the identity-isotopy kernel
-  consists of translations.
+* {forward}`Diffeomorph.exists_diffeotopy_final_apply_eq_iff_exists_eq_add`: the identity-isotopy
+  kernel consists of translations.
 
 ## References
 
-* Imayoshi and Taniguchi, *An Introduction to Teichmüller Spaces*, §1.2.
+* Imayoshi and Taniguchi, _An Introduction to Teichmüller Spaces_, §1.2.
 * shuxuezhuyi's Lean Low-Dimensional Topology development:
   [TorusAffineLift](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Euclidean/TorusAffineLift.lean)
-  and [TorusMarkedHomotopy](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Euclidean/TorusMarkedHomotopy.lean),
-  released under the [Apache License 2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
-  These formal sources motivate affine lifts and homotopy invariance of period displacements;
-  the proofs here use Tau Ceti's affine classification and singular homology equivalence.
+  and
+  [TorusMarkedHomotopy](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Euclidean/TorusMarkedHomotopy.lean),
+  released under the [Apache License
+  2.0](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
+  These formal sources motivate affine lifts and homotopy invariance of period displacements; the
+  proofs here use Tau Ceti's affine classification and singular homology equivalence.
 -/
 
 public section

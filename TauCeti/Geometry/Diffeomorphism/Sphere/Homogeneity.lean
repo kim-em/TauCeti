@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homogeneity
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Stereographic
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # Two-point homogeneity of unit spheres
 

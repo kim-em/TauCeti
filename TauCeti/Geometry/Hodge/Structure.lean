@@ -8,43 +8,48 @@ module
 public import Mathlib.Data.Int.Interval
 public import Mathlib.LinearAlgebra.Complex.Module
 public import TauCeti.Geometry.Hodge.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure Hodge structures
 
-This file defines a pure Hodge structure of arbitrary integral weight on a complex vector space
-with a specified conjugation. The primary datum is a bounded decreasing filtration `F`; purity is
-the condition that `F p` and the conjugate of `F (n + 1 - p)` are complementary for every `p`.
+This file defines a pure Hodge structure of arbitrary integral weight on a complex vector space with
+a specified conjugation. The primary datum is a bounded decreasing filtration
+{forward (full := TauCeti.Hodge.HodgeStructureOn.F)}`F`; purity is the condition that $`F(p)` and
+the conjugate of $`F(n + 1 - p)` are complementary for every $`p`.
 
 Keeping the ambient conjugation as a parameter gives one definition for both integral and rational
-Hodge structures. `TauCeti.Hodge.HodgeStructure` specializes it to an abstract complexification of
-an integral module using the canonical lattice-induced conjugation. Finiteness and freeness of a
-lattice are imposed by the arithmetic results that use them, rather than being redundant parameters
-of this abbreviation.
+Hodge structures. {forward}`TauCeti.Hodge.HodgeStructure` specializes it to an abstract
+complexification of an integral module using the canonical lattice-induced conjugation. Finiteness
+and freeness of a lattice are imposed by the arithmetic results that use them, rather than being
+redundant parameters of this abbreviation.
 
-The opposed-filtration convention follows Deligne, *Théorie de Hodge II*, §1.2.1. It is the
-convention fixed by the `#mathlib4` discussion *Complexifications with a view towards Hodge theory*
+The opposed-filtration convention follows Deligne, _Théorie de Hodge II_, §1.2.1. It is the
+convention fixed by the #mathlib4 discussion _Complexifications with a view towards Hodge theory_
 involving Johan Commelin, Andrew Yang, Kevin Buzzard, and Joël Riou.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn`: a bounded `n`-opposed decreasing filtration on a complex
-  vector space with conjugation.
-* `TauCeti.Hodge.HodgeStructure`: the specialization to the canonical conjugation of an integral
-  complexification.
-* `TauCeti.Hodge.HodgeStructureOn.piece`: the Hodge component `H^{p,n-p}`.
-* `TauCeti.Hodge.HodgeStructureOn.conj_piece`: conjugation exchanges `H^{p,n-p}` and
-  `H^{n-p,p}`, with `TauCeti.Hodge.HodgeStructureOn.conj_mem_piece` its elementwise form and
-  `TauCeti.Hodge.HodgeStructureOn.pieceConjEquiv` its packaging as a real-linear isomorphism.
-* `TauCeti.Hodge.HodgeStructureOn.finite_setOf_piece_ne_bot`: only finitely many Hodge components
-  are nonzero, because the filtration is bounded.
-* `TauCeti.Hodge.HodgeStructureOn.comap`: transport of a Hodge structure along a linear
+* {forward}`TauCeti.Hodge.HodgeStructureOn`: a bounded $`n`-opposed decreasing filtration on a
+  complex vector space with conjugation.
+* {forward}`TauCeti.Hodge.HodgeStructure`: the specialization to the canonical conjugation of an
+  integral complexification.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.piece`: the Hodge component $`H^{p,n-p}`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.conj_piece`: conjugation exchanges $`H^{p,n-p}` and
+  $`H^{n-p,p}`, with {forward}`TauCeti.Hodge.HodgeStructureOn.conj_mem_piece` its elementwise form
+  and {forward}`TauCeti.Hodge.HodgeStructureOn.pieceConjEquiv` its packaging as a real-linear
+  isomorphism.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.finite_setOf_piece_ne_bot`: only finitely many Hodge
+  components are nonzero, because the filtration is bounded.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.comap`: transport of a Hodge structure along a linear
   equivalence intertwining the conjugations, with the transport of its Hodge components
-  `TauCeti.Hodge.HodgeStructureOn.comap_piece`.
-* `TauCeti.Hodge.HodgeStructureOn.IsEffective`: the filtration is supported in bidegrees with
-  both indices nonnegative, with
-  `TauCeti.Hodge.HodgeStructureOn.IsEffective.piece_weight_eq_F` identifying the Hodge component
-  in the degree of the weight with the filtration step there.
+  {forward}`TauCeti.Hodge.HodgeStructureOn.comap_piece`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsEffective`: the filtration is supported in bidegrees
+  with both indices nonnegative, with
+  {forward}`TauCeti.Hodge.HodgeStructureOn.IsEffective.piece_weight_eq_F` identifying the Hodge
+  component in the degree of the weight with the filtration step there.
 -/
 
 public section
@@ -53,10 +58,11 @@ namespace TauCeti.Hodge
 
 universe u v
 
-/-- A pure Hodge structure of weight `n` on a complex vector space with conjugation `ω`.
+/-- A pure Hodge structure of weight {lean}`n` on a complex vector space with conjugation {lean}`ω`.
 
-The decreasing filtration `F` is bounded and `n`-opposed to its conjugate: for every `p`,
-`F p` is complementary to the conjugate of `F (n + 1 - p)`. -/
+The decreasing filtration {forward (full := TauCeti.Hodge.HodgeStructureOn.F)}`F` is bounded and
+{lean}`n`-opposed to its conjugate: for every $`p`, $`F(p)` is complementary to the conjugate of
+$`F(n + 1 - p)`. -/
 @[ext]
 structure HodgeStructureOn (W : Type u) [AddCommGroup W] [Module ℂ W]
     (ω : Conjugation W) (n : ℤ) where
@@ -66,7 +72,7 @@ structure HodgeStructureOn (W : Type u) [AddCommGroup W] [Module ℂ W]
   F_antitone : Antitone F
   /-- The filtration is exhaustive: some step is the whole space. -/
   F_top : ∃ p, F p = ⊤
-  /-- The filtration is opposed to its conjugate in weight `n`. -/
+  /-- The filtration is opposed to its conjugate in weight {lean}`n`. -/
   opposed : ∀ p, IsCompl (F p) ((F (n + 1 - p)).map ω.toEquiv.toLinearMap)
 
 /-- The specialization of a pure Hodge structure to an abelian group with an arbitrary abstract
@@ -81,7 +87,7 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ}
 
-/-- The conjugate of the `p`-th step of the Hodge filtration. -/
+/-- The conjugate of the {lean}`p`-th step of the Hodge filtration. -/
 noncomputable def conjF (hs : HodgeStructureOn W ω n) (p : ℤ) : Submodule ℂ W :=
   ω.conjFiltration hs.F p
 
@@ -106,7 +112,7 @@ theorem map_conjF (hs : HodgeStructureOn W ω n) (p : ℤ) :
     (hs.conjF p).map ω.toEquiv.toLinearMap = hs.F p :=
   ω.map_conjFiltration hs.F p
 
-/-- Opposedness expressed using `conjF`. -/
+/-- Opposedness expressed using {name}`conjF`. -/
 theorem isCompl_F_conjF (hs : HodgeStructureOn W ω n) (p : ℤ) :
     IsCompl (hs.F p) (hs.conjF (n + 1 - p)) := by
   rw [hs.conjF_def]
@@ -151,12 +157,12 @@ theorem exists_forall_F_eq_bot_of_le (hs : HodgeStructureOn W ω n) :
   obtain ⟨p, hp⟩ := hs.F_bot
   exact ⟨p, fun _ hpq ↦ hs.F_eq_bot_of_le hp hpq⟩
 
-/-- The Hodge component `H^{p,n-p} = F^p ∩ overline{F^{n-p}}`. -/
+/-- The Hodge component $`H^{p,n-p} = F^p \cap \overline{F^{n-p}}`. -/
 noncomputable def piece (hs : HodgeStructureOn W ω n) (p : ℤ) : Submodule ℂ W :=
   hs.F p ⊓ hs.conjF (n - p)
 
-/-- The `p`-th Hodge component is the intersection of `F p` with the conjugate of
-`F (n - p)`. -/
+/-- The {lean}`p`-th Hodge component is the intersection of $`F(p)` with the conjugate of
+$`F(n - p)`. -/
 theorem piece_def (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.piece p = hs.F p ⊓ hs.conjF (n - p) :=
   (rfl)
@@ -167,8 +173,8 @@ theorem mem_piece_iff (hs : HodgeStructureOn W ω n) (p : ℤ) (x : W) :
     x ∈ hs.piece p ↔ x ∈ hs.F p ∧ x ∈ hs.conjF (n - p) := by
   simp only [piece_def, Submodule.mem_inf]
 
-/-- A vector fixed by the conjugation lies in the Hodge component `H^{p,n-p}` exactly when it lies
-in the two filtration steps `F^p` and `F^{n-p}`. -/
+/-- A vector fixed by the conjugation lies in the Hodge component $`H^{p,n-p}` exactly when it lies
+in the two filtration steps $`F^p` and $`F^{n-p}`. -/
 theorem mem_piece_iff_of_conj_eq (hs : HodgeStructureOn W ω n) (p : ℤ) {x : W}
     (hx : ω.toEquiv x = x) : x ∈ hs.piece p ↔ x ∈ hs.F p ∧ x ∈ hs.F (n - p) := by
   rw [mem_piece_iff, mem_conjF_iff, hx]
@@ -182,7 +188,7 @@ theorem piece_le_conjF (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.piece p ≤ hs.conjF (n - p) :=
   inf_le_right
 
-/-- Conjugation exchanges the Hodge components `H^{p,n-p}` and `H^{n-p,p}`. -/
+/-- Conjugation exchanges the Hodge components $`H^{p,n-p}` and $`H^{n-p,p}`. -/
 @[simp]
 theorem conj_piece (hs : HodgeStructureOn W ω n) (p : ℤ) :
     (hs.piece p).map ω.toEquiv.toLinearMap = hs.piece (n - p) := by
@@ -222,9 +228,9 @@ theorem finite_setOf_piece_ne_bot (hs : HodgeStructureOn W ω n) :
   · by_contra hpb
     exact hp (hs.piece_eq_bot_of_F_eq_bot hb (by omega))
 
-/-- Conjugation restricts to a **real**-linear isomorphism from the Hodge component `H^{p,n-p}`
-onto its conjugate `H^{n-p,p}`. It is not complex-linear: it is conjugate-linear, so it is only an
-isomorphism after restricting scalars to `ℝ`. -/
+/-- Conjugation restricts to a *real*-linear isomorphism from the Hodge component $`H^{p,n-p}`
+onto its conjugate $`H^{n-p,p}`. It is not complex-linear: it is conjugate-linear, so it is only an
+isomorphism after restricting scalars to $`\mathbb{R}`. -/
 def pieceConjEquiv (hs : HodgeStructureOn W ω n) (p : ℤ) :
     hs.piece p ≃ₗ[ℝ] hs.piece (n - p) where
   toFun x := ⟨ω.toEquiv x, hs.conj_mem_piece x.property⟩
@@ -296,9 +302,9 @@ theorem comap_piece (e : W ≃ₗ[ℂ] W') (he : ∀ x, e (ω.toEquiv x) = ω'.t
 
 end Comap
 
-/-- A weight-`n` Hodge structure is effective when its Hodge filtration begins at `F 0 = ⊤`.
-Equivalently, it ends at `F (n + 1) = ⊥`, and its Hodge components can occur only when both
-bidegrees are nonnegative. -/
+/-- A weight-{lean}`n` Hodge structure is effective when its Hodge filtration begins at
+$`F 0 = \top`. Equivalently, it ends at $`F (n + 1) = \bot`, and its Hodge components can occur only
+when both bidegrees are nonnegative. -/
 def IsEffective (hs : HodgeStructureOn W ω n) : Prop :=
   hs.F 0 = ⊤
 
@@ -344,7 +350,7 @@ theorem IsEffective.F_eq_bot_of_weight_lt {hs : HodgeStructureOn W ω n}
 -- No `simp` attribute: `isEffective_iff` simplifies the `IsEffective` hypothesis, so `simpNF`
 -- rejects the attribute.
 /-- In an effective Hodge structure the Hodge component in the degree of the weight is the
-filtration step of that degree: the conjugate step cutting it out is the conjugate of `F 0 = ⊤`,
+filtration step of that degree: the conjugate step cutting it out is the conjugate of $`F 0 = \top`,
 which is everything. Use it as an explicit rewrite rule. -/
 theorem IsEffective.piece_weight_eq_F {hs : HodgeStructureOn W ω n} (h : hs.IsEffective) :
     hs.piece n = hs.F n := by

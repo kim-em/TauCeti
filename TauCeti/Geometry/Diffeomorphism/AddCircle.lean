@@ -16,66 +16,79 @@ import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.AddCircle
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.Instances.AddCircle.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening circle diffeomorphisms
 
-A `C^n` map `f` of the circle `AddCircle T` has a continuous lift `F : ℝ → ℝ`, `f x = F x`, of
-some degree `d`: `F (x + T) = F x + d * T`. Interpolating the lifts
-`x ↦ (1 - t) * F x + t * (F 0 + d * x)` gives the straightening `AddCircle.straighten t f`, a
-homotopy of `C^n` circle maps from `f` (at `t = 0`) to the affine map `θ ↦ f 0 + d • θ` (at
-`t = 1`), which fixes the affine maps throughout. It does not depend on the choice of lift.
+A $`C^n` map $`f` of the circle $`\operatorname{AddCircle}(T)` has a continuous lift
+$`F : \mathbb{R} \to \mathbb{R}`, $`f(x) = F(x)`, of some degree $`d`:
+$`F(x + T) = F(x) + d \cdot T`. Interpolating the lifts
+$`x \mapsto (1 - t) \cdot F(x) + t \cdot (F(0) + d \cdot x)` gives the straightening
+{forward}`AddCircle.straighten` applied to $`t` and $`f`, a homotopy of $`C^n` circle maps from $`f`
+(at $`t = 0`) to the affine map $`\theta \mapsto f 0 + d \cdot \theta` (at $`t = 1`), which fixes
+the affine maps throughout. It does not depend on the choice of lift.
 
-The point of this file is that straightening is **continuous** jointly in `t` and `f` for the weak
-Whitney topology (`AddCircle.continuous_straighten`), although a lift is a global object which is
-not determined by `f` near any single point. Near a fixed map `f₀`, every nearby `f` is uniformly
-close to `f₀`, so a lift of `f` is a lift of `f₀` corrected by the small real lift of the pointwise
-difference `θ ↦ f θ - f₀ θ`. This small lift is obtained by composing with a fixed smooth local
-section of `ℝ → AddCircle T` near `0` (`AddCircle.exists_contMDiff_coe_eq_of_norm_lt`), so near
-`f₀` the straightening is built from pointwise operations and composition with fixed smooth maps,
-which are continuous
-(`ContMDiffMap.continuous_sub_manifoldWeakWhitney_of_lieAddGroup`,
-`ContMDiffMap.continuous_comp_manifoldWeakWhitney`). The section is only `C^∞`, so the regularity
-is `n ≤ ∞`.
+The point of this file is that straightening is *continuous* jointly in $`t` and $`f` for the weak
+Whitney topology ({forward}`AddCircle.continuous_straighten`), although a lift is a global object
+which is not determined by $`f` near any single point. Near a fixed map $`f_0`, every nearby $`f` is
+uniformly close to $`f_0`, so a lift of $`f` is a lift of $`f_0` corrected by the small real lift of
+the pointwise difference $`\theta \mapsto f \theta - f_0 \theta`. This small lift is obtained by
+composing with a fixed smooth local section of $`\mathbb{R} \to \operatorname{AddCircle}(T)` near
+$`0` ({name}`AddCircle.exists_contMDiff_coe_eq_of_norm_lt`), so near $`f_0` the straightening is
+built from pointwise operations and composition with fixed smooth maps, which are continuous
+({name}`ContMDiffMap.continuous_sub_manifoldWeakWhitney_of_lieAddGroup`,
+{name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`). The section is only $`C^{\infty}`, so the
+regularity is $`n \le \infty`.
 
-For a diffeomorphism `f`, `n ≠ 0`, the degree is `d = ±1` and the derivative of `F` has the sign of
-`d`, so each interpolating lift has nonvanishing derivative of the same sign and the straightened
-maps for `t ∈ [0, 1]` are diffeomorphisms (`AddCircle.straightenDiffeomorph`): an isometry
-`θ ↦ f 0 + d • θ` (`TauCeti.Lie.addZSMulDiffeomorph`) composed with a time slice of
-`AddCircle.diffeotopyOfLift`. This gives a homotopy in `Diff(AddCircle T)` relative to the
-isometries `θ ↦ a ± θ`, from the identity to a retraction onto them
-(`AddCircle.straighteningRetraction`, `AddCircle.straighteningHomotopy`): the diffeomorphism group
-of the circle deformation retracts onto its isometry group, a copy of `O(2)`.
+For a diffeomorphism $`f`, $`n \ne 0`, the degree is $`d = \pm1` and the derivative of $`F` has the
+sign of $`d`, so each interpolating lift has nonvanishing derivative of the same sign and the
+straightened maps for $`t \in [0, 1]` are diffeomorphisms
+({forward}`AddCircle.straightenDiffeomorph`): an isometry $`\theta \mapsto f 0 + d \cdot \theta`
+({name}`TauCeti.Lie.addZSMulDiffeomorph`) composed with a time slice of
+{name}`AddCircle.diffeotopyOfLift`. This gives a homotopy in
+$`\operatorname{Diff}(\operatorname{AddCircle}(T))` relative to the isometries
+$`\theta \mapsto a \pm \theta`, from the identity to a retraction onto them
+({forward}`AddCircle.straighteningRetraction`, {forward}`AddCircle.straighteningHomotopy`): the
+diffeomorphism group of the circle deformation retracts onto its isometry group, a copy of $`O(2)`.
 
 ## Main definitions
 
-* `AddCircle.straighten t f`: the circle map with lift `x ↦ (1 - t) * F x + t * (F 0 + d * x)`.
-* `AddCircle.straightenDiffeomorph hn t f`: for `t ∈ [0, 1]`, the same map for a diffeomorphism
-  `f`, as a diffeomorphism.
-* `AddCircle.isometryDiffeomorphs T m`: the isometries `θ ↦ a ± θ` among the diffeomorphisms.
-* `AddCircle.straighteningRetraction hn`: the continuous retraction
-  `f ↦ straightenDiffeomorph hn 1 f` of `Diff(AddCircle T)` onto the isometries.
-* `AddCircle.straighteningHomotopy hn`: the homotopy in `Diff(AddCircle T)` relative to the
-  isometries, from the identity to the straightening retraction.
+* {forward}`AddCircle.straighten` applied to $`t` and $`f`: the circle map with lift
+  $`x \mapsto (1 - t) \cdot F(x) + t \cdot (F(0) + d \cdot x)`.
+* {forward}`AddCircle.straightenDiffeomorph` applied to hn, $`t` and $`f`: for $`t \in [0, 1]`, the
+  same map for a diffeomorphism $`f`, as a diffeomorphism.
+* {forward}`AddCircle.isometryDiffeomorphs` applied to $`T` and $`m`: the isometries
+  $`\theta \mapsto a \pm \theta` among the diffeomorphisms.
+* {forward}`AddCircle.straighteningRetraction` applied to hn: the continuous retraction $`f \mapsto`
+  {forward}`AddCircle.straightenDiffeomorph` applied to hn, $`1` and $`f` of
+  $`\operatorname{Diff}(\operatorname{AddCircle}(T))` onto the isometries.
+* {forward}`AddCircle.straighteningHomotopy` applied to hn: the homotopy in
+  $`\operatorname{Diff}(\operatorname{AddCircle}(T))` relative to the isometries, from the identity
+  to the straightening retraction.
 
 ## Main results
 
-* `AddCircle.straighten_apply_coe`: the straightened map, computed from any continuous lift.
-* `AddCircle.straighten_zero`, `AddCircle.straighten_one_apply`,
-  `AddCircle.straighten_of_forall_eq_add_zsmul`: straightening starts at `f`, ends at the affine
-  map `θ ↦ f 0 + d • θ`, and fixes affine maps.
-* `AddCircle.continuous_straighten`, `AddCircle.continuous_straightenDiffeomorph`: straightening
-  is continuous for the weak Whitney topology.
-* `AddCircle.straightenDiffeomorph_one_apply`,
-  `AddCircle.exists_straightenDiffeomorph_one_eq_add_zsmul`,
-  `AddCircle.straightenDiffeomorph_of_forall_eq_add_zsmul`: the homotopy ends at the isometries
-  and fixes them; `AddCircle.straighteningRetraction_coe`: the retraction fixes the isometries.
+* {forward}`AddCircle.straighten_apply_coe`: the straightened map, computed from any continuous
+  lift.
+* {forward}`AddCircle.straighten_zero`, {forward}`AddCircle.straighten_one_apply`,
+  {forward}`AddCircle.straighten_of_forall_eq_add_zsmul`: straightening starts at $`f`, ends at the
+  affine map $`\theta \mapsto f 0 + d \cdot \theta`, and fixes affine maps.
+* {forward}`AddCircle.continuous_straighten`, {forward}`AddCircle.continuous_straightenDiffeomorph`:
+  straightening is continuous for the weak Whitney topology.
+* {forward}`AddCircle.straightenDiffeomorph_one_apply`,
+  {forward}`AddCircle.exists_straightenDiffeomorph_one_eq_add_zsmul`,
+  {forward}`AddCircle.straightenDiffeomorph_of_forall_eq_add_zsmul`: the homotopy ends at the
+  isometries and fixes them; {forward}`AddCircle.straighteningRetraction_coe`: the retraction fixes
+  the isometries.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Section 2.1, for lifts of circle
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Section 2.1, for lifts of circle
   maps and the straightening of circle diffeomorphisms.
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the weak Whitney topology.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the weak Whitney topology.
 -/
 
 public section
@@ -93,9 +106,9 @@ variable {T : ℝ} [Fact (0 < T)]
 
 variable {n : ℕ∞}
 
-/-- The deviation of a `C^n` circle map `f` from its affine part: for a continuous lift `F` of `f`
-of degree `d`, the periodic function `x ↦ F x - d * x - F 0`, which does not depend on the lift
-(`deviation_apply_coe`). -/
+/-- The deviation of a $`C^n` circle map {lean}`f` from its affine part: for a continuous lift $`F`
+of {lean}`f` of degree $`d`, the periodic function $`x \mapsto F(x) - d \cdot x - F(0)`, which does
+not depend on the lift ({forward}`AddCircle.deviation_apply_coe`). -/
 private def deviation (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯) :
     C^n⟮𝓘(ℝ), AddCircle T; ℝ⟯ :=
   have hlift := exists_continuous_lift_add_period_eq (map_continuous f)
@@ -105,7 +118,8 @@ private def deviation (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T�
     (((contDiff_of_comp_coe_eq (funext h.2.1) h.1 f.contMDiff).sub
       (contDiff_const.mul contDiff_id)).sub contDiff_const)⟩
 
-/-- The deviation of a circle map, computed from any continuous lift `F` of degree `d`. -/
+/-- The deviation of a circle map, computed from any continuous lift {lean}`F` of degree {lean}`d`.
+-/
 private theorem deviation_apply_coe (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯)
     {F : ℝ → ℝ} (hF : Continuous F) (hf : ∀ x : ℝ, f x = F x) {d : ℤ}
     (hd : ∀ x, F (x + T) = F x + d * T) (x : ℝ) :
@@ -122,10 +136,11 @@ private theorem deviation_apply_coe (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ)
 
 /-! ### The straightening homotopy of circle maps -/
 
-/-- **Straightening a circle map.** For a `C^n` map `f` of the circle with a continuous lift `F` of
-degree `d`, the circle map with lift `x ↦ (1 - t) * F x + t * (F 0 + d * x)`
-(`AddCircle.straighten_apply_coe`). At `t = 0` it is `f`, and at `t = 1` it is the affine map
-`θ ↦ f 0 + d • θ`, read through lifts. -/
+/-- *Straightening a circle map.* For a $`C^n` map {lean}`f` of the circle with a continuous lift
+$`F` of degree $`d`, the circle map with lift
+$`x \mapsto (1 - t) \cdot F(x) + t \cdot (F(0) + d \cdot x)`
+({forward}`AddCircle.straighten_apply_coe`). At $`t = 0` it is {lean}`f`, and at $`t = 1` it is the
+affine map $`\theta \mapsto f 0 + d \cdot \theta`, read through lifts. -/
 def straighten (t : ℝ) (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯) :
     C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯ :=
   ⟨fun θ ↦ f θ - ((t * deviation f θ : ℝ) : AddCircle T),
@@ -136,7 +151,7 @@ private theorem straighten_apply (t : ℝ) (f : C^n⟮𝓘(ℝ), AddCircle T; �
     (θ : AddCircle T) : straighten t f θ = f θ - ((t * deviation f θ : ℝ) : AddCircle T) :=
   (rfl)
 
-/-- The straightened circle map, computed from any continuous lift `F` of degree `d`. -/
+/-- The straightened circle map, computed from any continuous lift {lean}`F` of degree {lean}`d`. -/
 theorem straighten_apply_coe (t : ℝ) (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯)
     {F : ℝ → ℝ} (hF : Continuous F) (hf : ∀ x : ℝ, f x = F x) {d : ℤ}
     (hd : ∀ x, F (x + T) = F x + d * T) (x : ℝ) :
@@ -150,8 +165,9 @@ theorem straighten_apply_coe (t : ℝ) (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(�
 theorem straighten_zero (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯) : straighten 0 f = f :=
   ContMDiffMap.ext fun θ ↦ by simp [straighten_apply]
 
-/-- At time one, straightening a circle map `f` gives the affine map `θ ↦ f 0 + d • θ`, where `d`
-is the degree of a continuous lift of `f`. -/
+/-- At time one, straightening a circle map {lean}`f` gives the affine map
+$`\theta \mapsto f 0 + d \cdot \theta`, where {lean}`d` is the degree of a continuous lift of
+{lean}`f`. -/
 theorem straighten_one_apply (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯) {F : ℝ → ℝ}
     (hF : Continuous F) (hf : ∀ x : ℝ, f x = F x) {d : ℤ} (hd : ∀ x, F (x + T) = F x + d * T)
     (θ : AddCircle T) : straighten 1 f θ = f 0 + d • θ := by
@@ -162,7 +178,7 @@ theorem straighten_one_apply (f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCi
     congr 1
     ring
 
-/-- Straightening fixes the affine circle maps `θ ↦ a + d • θ` at all times. -/
+/-- Straightening fixes the affine circle maps $`\theta \mapsto a + d \cdot \theta` at all times. -/
 theorem straighten_of_forall_eq_add_zsmul (t : ℝ)
     {f : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯} {a : AddCircle T} {d : ℤ}
     (hf : ∀ θ, f θ = a + d • θ) : straighten t f = f := by
@@ -177,8 +193,8 @@ theorem straighten_of_forall_eq_add_zsmul (t : ℝ)
     congr 1
     ring
 
-/-- Near `f₀`, the deviation of `f` is that of `f₀` corrected by the local lift `σ` of the
-pointwise difference `f - f₀`, normalized at `0`. -/
+/-- Near {lean}`f₀`, the deviation of {lean}`f` is that of {lean}`f₀` corrected by the local lift
+{lean}`σ` of the pointwise difference $`f - f_0`, normalized at $`0`. -/
 private theorem deviation_apply_eq_of_norm_sub_lt {σ : AddCircle T → ℝ} (hσ : Continuous σ)
     {δ : ℝ} (hδ : ∀ θ : AddCircle T, ‖θ‖ < δ → ((σ θ : ℝ) : AddCircle T) = θ)
     {f f₀ : C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯} (h : ∀ θ, ‖f θ - f₀ θ‖ < δ)
@@ -226,7 +242,7 @@ private theorem continuous_deviation :
     (fun θ ↦ by rw [← dist_eq_norm]; exact hf θ trivial)]
   simp [hσ]
 
-/-- **Straightening is continuous** jointly in the time and the circle map, for the weak Whitney
+/-- *Straightening is continuous* jointly in the time and the circle map, for the weak Whitney
 topology. -/
 theorem continuous_straighten :
     Continuous fun p : ℝ × C^n⟮𝓘(ℝ), AddCircle T; 𝓘(ℝ), AddCircle T⟯ ↦ straighten p.1 p.2 := by
@@ -242,9 +258,9 @@ theorem continuous_straighten :
 
 /-! ### Straightening circle diffeomorphisms -/
 
-/-- For `0 ≤ t ≤ 1`, the straightening of a circle diffeomorphism is again a diffeomorphism: it is
-the affine map `θ ↦ f 0 + d • θ` composed with a time slice of the interpolating diffeotopy
-`AddCircle.diffeotopyOfLift`. -/
+/-- For $`0 \le t \le 1`, the straightening of a circle diffeomorphism is again a diffeomorphism: it
+is the affine map $`\theta \mapsto f 0 + d \cdot \theta` composed with a time slice of the
+interpolating diffeotopy {name}`AddCircle.diffeotopyOfLift`. -/
 private theorem exists_diffeomorph_coe_eq_straighten (hn : n ≠ 0)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ g : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T, ⇑g = straighten t f.toContMDiffMap := by
@@ -274,10 +290,11 @@ private theorem exists_diffeomorph_coe_eq_straighten (hn : n ≠ 0)
     congr 1
     linear_combination (1 - t) * (F x - F 0) * (by exact_mod_cast hd2 : (d : ℝ) * d = 1)
 
-/-- **Straightening a circle diffeomorphism.** For a `C^n` diffeomorphism `f` of the circle,
-`n ≠ 0`, and `t ∈ [0, 1]`, the diffeomorphism whose underlying map is `AddCircle.straighten t f`:
-for a continuous lift `F` of `f` of degree `d = ±1`, it has the lift
-`x ↦ (1 - t) * F x + t * (F 0 + d * x)` (`AddCircle.straightenDiffeomorph_apply_coe`). -/
+/-- *Straightening a circle diffeomorphism.* For a $`C^n` diffeomorphism {lean}`f` of the circle,
+$`n \ne 0`, and $`t \in [0, 1]`, the diffeomorphism whose underlying map is
+{forward}`AddCircle.straighten` applied to $`t` and $`f`: for a continuous lift $`F` of {lean}`f` of
+degree $`d = \pm1`, it has the lift $`x \mapsto (1 - t) \cdot F(x) + t \cdot (F(0) + d \cdot x)`
+({forward}`AddCircle.straightenDiffeomorph_apply_coe`). -/
 def straightenDiffeomorph (hn : n ≠ 0) (t : unitInterval)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T :=
   (exists_diffeomorph_coe_eq_straighten hn f t.property).choose
@@ -289,7 +306,7 @@ theorem coe_straightenDiffeomorph (hn : n ≠ 0) (t : unitInterval)
     ⇑(straightenDiffeomorph hn t f) = straighten t f.toContMDiffMap :=
   (exists_diffeomorph_coe_eq_straighten hn f t.property).choose_spec
 
-/-- The underlying `C^n` map of the straightened diffeomorphism is the straightened circle map. -/
+/-- The underlying $`C^n` map of the straightened diffeomorphism is the straightened circle map. -/
 @[simp]
 theorem toContMDiffMap_straightenDiffeomorph (hn : n ≠ 0) (t : unitInterval)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) :
@@ -297,7 +314,8 @@ theorem toContMDiffMap_straightenDiffeomorph (hn : n ≠ 0) (t : unitInterval)
   ContMDiffMap.ext fun θ ↦ by
     rw [Diffeomorph.coe_toContMDiffMap, coe_straightenDiffeomorph]
 
-/-- The straightened diffeomorphism, computed from any continuous lift `F` of degree `d`. -/
+/-- The straightened diffeomorphism, computed from any continuous lift {lean}`F` of degree
+{lean}`d`. -/
 theorem straightenDiffeomorph_apply_coe (hn : n ≠ 0) (t : unitInterval)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) {F : ℝ → ℝ} (hF : Continuous F)
     (hf : ∀ x : ℝ, f x = F x) {d : ℤ} (hd : ∀ x, F (x + T) = F x + d * T) (x : ℝ) :
@@ -314,8 +332,9 @@ theorem straightenDiffeomorph_zero (hn : n ≠ 0) (f : AddCircle T ≃ₘ^n⟮�
     rw [coe_straightenDiffeomorph, Set.Icc.coe_zero, straighten_zero,
       Diffeomorph.coe_toContMDiffMap]
 
-/-- At time one the straightening of a circle diffeomorphism `f` is the isometry
-`θ ↦ f 0 + d • θ`, where `d = ±1` is the degree of a continuous lift of `f`. -/
+/-- At time one the straightening of a circle diffeomorphism {lean}`f` is the isometry
+$`\theta \mapsto f 0 + d \cdot \theta`, where $`d = \pm1` is the degree of a continuous lift of
+{lean}`f`. -/
 theorem straightenDiffeomorph_one_apply (hn : n ≠ 0)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) {F : ℝ → ℝ} (hF : Continuous F)
     (hf : ∀ x : ℝ, f x = F x) {d : ℤ} (hd : ∀ x, F (x + T) = F x + d * T) (θ : AddCircle T) :
@@ -323,15 +342,15 @@ theorem straightenDiffeomorph_one_apply (hn : n ≠ 0)
   rw [coe_straightenDiffeomorph, Set.Icc.coe_one]
   exact straighten_one_apply f.toContMDiffMap hF hf hd θ
 
-/-- At time one the straightening of a circle diffeomorphism is an isometry `θ ↦ a + e • θ`,
-`e = ±1`. -/
+/-- At time one the straightening of a circle diffeomorphism is an isometry
+$`\theta \mapsto a + e \cdot \theta`, $`e = \pm1`. -/
 theorem exists_straightenDiffeomorph_one_eq_add_zsmul (hn : n ≠ 0)
     (f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) :
     ∃ (a : AddCircle T) (e : ℤ), e * e = 1 ∧ ∀ θ, straightenDiffeomorph hn 1 f θ = a + e • θ := by
   obtain ⟨F, hF, hf, d, hd2, hper, -⟩ := f.exists_addCircle_lift_degree (by exact_mod_cast hn)
   exact ⟨f 0, d, hd2, straightenDiffeomorph_one_apply hn f hF.continuous hf hper⟩
 
-/-- Straightening fixes the isometries `θ ↦ a + d • θ` of the circle. -/
+/-- Straightening fixes the isometries $`\theta \mapsto a + d \cdot \theta` of the circle. -/
 theorem straightenDiffeomorph_of_forall_eq_add_zsmul (hn : n ≠ 0) (t : unitInterval)
     {f : AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T} {a : AddCircle T} {d : ℤ}
     (hf : ∀ θ, f θ = a + d • θ) : straightenDiffeomorph hn t f = f :=
@@ -340,8 +359,8 @@ theorem straightenDiffeomorph_of_forall_eq_add_zsmul (hn : n ≠ 0) (t : unitInt
       straighten_of_forall_eq_add_zsmul (f := f.toContMDiffMap) t hf,
       Diffeomorph.coe_toContMDiffMap]
 
-/-- **Straightening is continuous** on `[0, 1] × Diff(AddCircle T)`, for the weak Whitney
-topology. -/
+/-- *Straightening is continuous* on
+$`[0, 1] \times \operatorname{Diff}(\operatorname{AddCircle}(T))`, for the weak Whitney topology. -/
 theorem continuous_straightenDiffeomorph (hn : n ≠ 0) :
     Continuous fun p : unitInterval × (AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) ↦
       straightenDiffeomorph hn p.1 p.2 := by
@@ -351,21 +370,23 @@ theorem continuous_straightenDiffeomorph (hn : n ≠ 0) :
     (continuous_subtypeVal.prodMap Diffeomorph.continuous_toContMDiffMap)
 
 variable (T) in
-/-- The isometries `θ ↦ a + e • θ`, `e = ±1`, of the circle, as a set of `C^m` diffeomorphisms. -/
+/-- The isometries $`\theta \mapsto a + e \cdot \theta`, $`e = \pm1`, of the circle, as a set of
+$`C^m` diffeomorphisms. -/
 def isometryDiffeomorphs (m : ℕ∞ω) : Set (AddCircle T ≃ₘ^m⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T) :=
   {f | ∃ (a : AddCircle T) (e : ℤ), e * e = 1 ∧ ∀ θ, f θ = a + e • θ}
 
-/-- A circle diffeomorphism is one of the isometries exactly when it is `θ ↦ a + e • θ` for some
-`a` and some `e = ±1`. -/
+/-- A circle diffeomorphism is one of the isometries exactly when it is
+$`\theta \mapsto a + e \cdot \theta` for some $`a` and some $`e = \pm1`. -/
 @[simp]
 theorem mem_isometryDiffeomorphs {m : ℕ∞ω} {f : AddCircle T ≃ₘ^m⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T} :
     f ∈ isometryDiffeomorphs T m ↔
       ∃ (a : AddCircle T) (e : ℤ), e * e = 1 ∧ ∀ θ, f θ = a + e • θ :=
   Iff.rfl
 
-/-- **The straightening retraction** of `Diff(AddCircle T)` onto its isometries: a circle
-diffeomorphism `f` goes to the isometry `θ ↦ f 0 + d • θ`, where `d = ±1` is the degree of a
-continuous lift of `f` (`AddCircle.straightenDiffeomorph_one_apply`). -/
+/-- *The straightening retraction* of $`\operatorname{Diff}(\operatorname{AddCircle}(T))` onto its
+isometries: a circle diffeomorphism $`f` goes to the isometry
+$`\theta \mapsto f 0 + d \cdot \theta`, where $`d = \pm1` is the degree of a continuous lift of $`f`
+({name}`AddCircle.straightenDiffeomorph_one_apply`). -/
 def straighteningRetraction (hn : n ≠ 0) :
     C(AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T, isometryDiffeomorphs T n) where
   toFun f := ⟨straightenDiffeomorph hn 1 f,
@@ -388,10 +409,10 @@ theorem straighteningRetraction_coe (hn : n ≠ 0) (f : isometryDiffeomorphs T n
   obtain ⟨_, _, _, hf⟩ := mem_isometryDiffeomorphs.1 f.property
   exact Subtype.ext (straightenDiffeomorph_of_forall_eq_add_zsmul hn 1 hf)
 
-/-- **The diffeomorphism group of the circle deformation retracts onto its isometries.** The
-straightening homotopy relative to the isometries `AddCircle.isometryDiffeomorphs`, from the
-identity of `Diff(AddCircle T)` to the inclusion of the isometries composed with the
-straightening retraction `AddCircle.straighteningRetraction`. -/
+/-- *The diffeomorphism group of the circle deformation retracts onto its isometries.* The
+straightening homotopy relative to the isometries {name}`AddCircle.isometryDiffeomorphs`, from the
+identity of $`\operatorname{Diff}(\operatorname{AddCircle}(T))` to the inclusion of the isometries
+composed with the straightening retraction {name}`AddCircle.straighteningRetraction`. -/
 def straighteningHomotopy (hn : n ≠ 0) :
     ContinuousMap.HomotopyRel (ContinuousMap.id (AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T))
       ((ContinuousMap.subtypeVal _).comp (straighteningRetraction hn))
@@ -404,7 +425,7 @@ def straighteningHomotopy (hn : n ≠ 0) :
     obtain ⟨_, _, _, hf⟩ := mem_isometryDiffeomorphs.1 hf
     exact straightenDiffeomorph_of_forall_eq_add_zsmul hn t hf
 
-/-- The straightening homotopy at time `t` is the straightened diffeomorphism. -/
+/-- The straightening homotopy at time $`t` is the straightened diffeomorphism. -/
 @[simp]
 theorem straighteningHomotopy_apply (hn : n ≠ 0)
     (p : unitInterval × (AddCircle T ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle T)) :

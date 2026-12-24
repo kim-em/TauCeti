@@ -9,59 +9,66 @@ public import TauCeti.Geometry.Euclidean.IntegralGeometry.Rotation
 import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Analysis.InnerProductSpace.Projection.Trace
 import TauCeti.Topology.Grassmannian.StarProjection.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant probability on the Grassmannian
 
-The linear subspaces of `ℝ^d = EuclideanSpace ℝ (Fin d)` form the type `TauCeti.Subspaces d`, a
-copy of `Submodule ℝ (EuclideanSpace ℝ (Fin d))` with the measurable structure of the orthogonal
-projections: a set of subspaces is measurable when it is the preimage of a Borel set of operators
-under `L ↦ P_L`. The orthogonal group `O(d)` acts on subspaces by `ϑ L = {ϑ x | x ∈ L}`
-(`TauCeti.rotateSubspace`), and `P_{ϑ L} = ϑ P_L ϑ⁻¹`. So the action is jointly measurable, and
-so are `L ↦ Lᗮ` (`P_{Lᗮ} = 1 - P_L`) and `L ↦ dim L` (`dim L = tr P_L`).
+The linear subspaces of $`\mathbb{R}^d` = {forward_lean}`EuclideanSpace ℝ (Fin d)` form the type
+{forward_lean}`TauCeti.Subspaces d`, a copy of
+{forward_lean}`Submodule ℝ (EuclideanSpace ℝ (Fin d))` with the measurable structure of the
+orthogonal projections: a set of subspaces is measurable when it is the preimage of a Borel set of
+operators under $`L \mapsto P_L`. The orthogonal group $`O(d)` acts on subspaces by
+$`\vartheta L = \{\vartheta x \mid x \in L\}` ({forward}`TauCeti.rotateSubspace`), and
+$`P_{\vartheta L} = \vartheta P_L \vartheta^{-1}`. So the action is jointly measurable, and so are
+$`L \mapsto L^\perp` ($`P_{L^\perp} = 1 - P_L`) and $`L \mapsto \dim L` ($`\dim L = tr P_L`).
 
-The **Grassmannian measure** `ν_k = TauCeti.grassmannianMeasure d k` is the image of the rotation
-probability `TauCeti.rotationMeasure d` under `ϑ ↦ ϑ L_k`, where `L_k`
-(`TauCeti.coordSubspace d k`) is the span of the first `k` coordinate vectors. For `k ≤ d` it is
-a rotation-invariant probability carried by the `k`-dimensional subspaces. Since `O(d)` acts
-transitively on the subspaces of each dimension, right invariance of the rotation probability
-shows that `ν_k` is the image of the rotation probability under `ϑ ↦ ϑ L` for every
-`k`-dimensional `L`, and so orthogonal complementation carries `ν_k` to `ν_{d - k}`. Averaging
-the invariance of a measure over the rotations then shows that `ν_k` is the only
-rotation-invariant probability carried by the `k`-dimensional subspaces.
+The *Grassmannian measure* $`\nu_k` = {forward_lean}`TauCeti.grassmannianMeasure d k` is the image
+of the rotation probability {forward_lean}`TauCeti.rotationMeasure d` under
+$`\vartheta \mapsto \vartheta L_k`, where $`L_k` ({forward_lean}`TauCeti.coordSubspace d k`) is the
+span of the first $`k` coordinate vectors. For $`k \le d` it is a rotation-invariant probability
+carried by the $`k`-dimensional subspaces. Since $`O(d)` acts transitively on the subspaces of each
+dimension, right invariance of the rotation probability shows that $`\nu_k` is the image of the
+rotation probability under $`\vartheta \mapsto \vartheta L` for every $`k`-dimensional $`L`, and so
+orthogonal complementation carries $`\nu_k` to $`\nu_{d - k}`. Averaging the invariance of a measure
+over the rotations then shows that $`\nu_k` is the only rotation-invariant probability carried by
+the $`k`-dimensional subspaces.
 
 ## Main definitions
 
-* `TauCeti.Subspaces d`: the linear subspaces of `ℝ^d`, with the measurable structure of their
-  orthogonal projections.
-* `TauCeti.rotateSubspace ϑ L`: the image of `L` under the rotation `ϑ`.
-* `TauCeti.coordSubspace d k`: the span `L_k` of the first `k` coordinate vectors, the vectors whose
-  coordinates of index at least `k` vanish (`TauCeti.mem_coordSubspace_iff`).
-* `TauCeti.grassmannianMeasure d k`: the probability `ν_k`, for `k ≤ d` the invariant probability on
-  the Grassmannian `G(d, k)`.
+* {forward_lean}`TauCeti.Subspaces d`: the linear subspaces of $`\mathbb{R}^d`, with the measurable
+  structure of their orthogonal projections.
+* {forward_lean}`TauCeti.rotateSubspace ϑ L`: the image of $`L` under the rotation $`\vartheta`.
+* {forward_lean}`TauCeti.coordSubspace d k`: the span $`L_k` of the first $`k` coordinate vectors,
+  the vectors whose coordinates of index at least $`k` vanish
+  ({forward}`TauCeti.mem_coordSubspace_iff`).
+* {forward_lean}`TauCeti.grassmannianMeasure d k`: the probability $`\nu_k`, for $`k \le d` the
+  invariant probability on the Grassmannian $`G(d, k)`.
 
 ## Main results
 
-* `TauCeti.exists_rotateSubspace_eq`: two subspaces of the same dimension are rotations of each
-  other.
-* `TauCeti.measurable_rotateSubspace_orthogonal_finrank`: the rotation action (jointly),
+* {forward}`TauCeti.exists_rotateSubspace_eq`: two subspaces of the same dimension are rotations of
+  each other.
+* {forward}`TauCeti.measurable_rotateSubspace_orthogonal_finrank`: the rotation action (jointly),
   orthogonal complementation and the dimension are measurable.
-* `TauCeti.Subspaces.instMeasurableEq`: the diagonal of pairs of subspaces is measurable.
-* `TauCeti.map_rotationMeasure_rotateSubspace`: `ν_k` is the image of the rotation probability
-  under `ϑ ↦ ϑ L` for every `k`-dimensional `L`.
-* `TauCeti.grassmannianMeasure_spec`: for `k ≤ d`, `ν_k` is a rotation-invariant probability
-  carried by the `k`-dimensional subspaces, it is the image of the rotation probability under
-  `ϑ ↦ ϑ L` for every `k`-dimensional `L`, and orthogonal complementation carries it to
-  `ν_{d - k}`.
-* `TauCeti.grassmannianMeasure_unique`: `ν_k` is the only rotation-invariant probability carried
-  by the `k`-dimensional subspaces.
+* {forward}`TauCeti.Subspaces.instMeasurableEq`: the diagonal of pairs of subspaces is measurable.
+* {forward}`TauCeti.map_rotationMeasure_rotateSubspace`: $`\nu_k` is the image of the rotation
+  probability under $`\vartheta \mapsto \vartheta L` for every $`k`-dimensional $`L`.
+* {forward}`TauCeti.grassmannianMeasure_spec`: for $`k \le d`, $`\nu_k` is a rotation-invariant
+  probability carried by the $`k`-dimensional subspaces, it is the image of the rotation probability
+  under $`\vartheta \mapsto \vartheta L` for every $`k`-dimensional $`L`, and orthogonal
+  complementation carries it to $`\nu_{d - k}`.
+* {forward}`TauCeti.grassmannianMeasure_unique`: $`\nu_k` is the only rotation-invariant probability
+  carried by the $`k`-dimensional subspaces.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 13.2.11,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 13.2.11,
   p. 588.
-* M. Kiderlen, *Introduction to integral geometry and stereology*, in E. Spodarev (ed.),
-  *Stochastic Geometry, Spatial Statistics and Random Fields*, Lecture Notes in Mathematics 2068,
+* M. Kiderlen, _Introduction to integral geometry and stereology_, in E. Spodarev (ed.),
+  _Stochastic Geometry, Spatial Statistics and Random Fields_, Lecture Notes in Mathematics 2068,
   Springer, 2013, p. 26.
 -/
 
@@ -79,16 +86,16 @@ variable {d : ℕ}
 
 /-! ### Subspaces and their measurable structure -/
 
-/-- The linear subspaces of `ℝ^d`, with the measurable structure of their orthogonal projections.
-The Grassmannian `G(d, k)` is the part of dimension `k`. -/
+/-- The linear subspaces of $`\mathbb{R}^d`, with the measurable structure of their orthogonal
+projections. The Grassmannian $`G(d, k)` is the part of dimension $`k`. -/
 def Subspaces (d : ℕ) : Type :=
   Submodule ℝ (EuclideanSpace ℝ (Fin d))
 
-/-- A point of `Subspaces d` as a submodule. -/
+/-- A point of {lean}`Subspaces d` as a submodule. -/
 def Subspaces.toSubmodule (L : Subspaces d) : Submodule ℝ (EuclideanSpace ℝ (Fin d)) :=
   L
 
-/-- A submodule as a point of `Subspaces d`. -/
+/-- A submodule as a point of {lean}`Subspaces d`. -/
 def Subspaces.ofSubmodule (L : Submodule ℝ (EuclideanSpace ℝ (Fin d))) : Subspaces d :=
   L
 
@@ -103,7 +110,7 @@ theorem toSubmodule_ofSubmodule (L : Submodule ℝ (EuclideanSpace ℝ (Fin d)))
 theorem ofSubmodule_toSubmodule (L : Subspaces d) : ofSubmodule L.toSubmodule = L :=
   (rfl)
 
-/-- Two points of `Subspaces d` are equal when their submodules are. -/
+/-- Two points of {lean}`Subspaces d` are equal when their submodules are. -/
 @[ext]
 theorem ext {L L' : Subspaces d} (h : L.toSubmodule = L'.toSubmodule) : L = L' :=
   h
@@ -116,15 +123,15 @@ theorem proj_def (L : Subspaces d) : L.proj = L.toSubmodule.starProjection :=
   (rfl)
 
 /-- The measurable structure on subspaces: the preimages of Borel sets of operators under the
-orthogonal projection `L ↦ P_L`. -/
+orthogonal projection $`L \mapsto P_L`. -/
 instance instMeasurableSpace : MeasurableSpace (Subspaces d) :=
   MeasurableSpace.comap proj inferInstance
 
 theorem measurable_proj : Measurable (proj : Subspaces d → _) :=
   comap_measurable _
 
-/-- A map into `Subspaces d` is measurable exactly when the orthogonal projection onto its value
-is a measurable function. -/
+/-- A map into {lean}`Subspaces d` is measurable exactly when the orthogonal projection onto its
+value is a measurable function. -/
 theorem measurable_iff {α : Type*} [MeasurableSpace α] {f : α → Subspaces d} :
     Measurable f ↔ Measurable fun a ↦ (f a).proj := by
   refine ⟨measurable_proj.comp, fun h ↦ ?_⟩
@@ -132,8 +139,8 @@ theorem measurable_iff {α : Type*} [MeasurableSpace α] {f : α → Subspaces d
   rintro s ⟨t, ht, rfl⟩
   exact h ht
 
-/-- The diagonal of `Subspaces d × Subspaces d` is measurable: two subspaces are equal exactly when
-their orthogonal projections are. In particular singletons of subspaces are measurable. -/
+/-- The diagonal of {lean}`Subspaces d × Subspaces d` is measurable: two subspaces are equal exactly
+when their orthogonal projections are. In particular singletons of subspaces are measurable. -/
 instance instMeasurableEq : MeasurableEq (Subspaces d) := by
   refine ⟨?_⟩
   have h : Set.diagonal (Subspaces d) = {p | p.1.proj = p.2.proj} := by
@@ -148,7 +155,7 @@ end Subspaces
 
 /-! ### Rotations of subspaces -/
 
-/-- The image `ϑ L` of a subspace `L` under the rotation `ϑ`. -/
+/-- The image $`\vartheta L` of a subspace {lean}`L` under the rotation $`\vartheta`. -/
 def rotateSubspace (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspaces d) : Subspaces d :=
   .ofSubmodule (L.toSubmodule.map
     ((toLinearIsometryEquiv g).toLinearEquiv : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] _))
@@ -158,15 +165,17 @@ theorem rotateSubspace_def (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspac
       ((toLinearIsometryEquiv g).toLinearEquiv : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] _)) :=
   (rfl)
 
-/-- The submodule of `ϑ L` is the image of that of `L` under the linear isometry of `ϑ`. -/
+/-- The submodule of $`\vartheta L` is the image of that of {lean}`L` under the linear isometry of
+$`\vartheta`. -/
 @[simp]
 theorem toSubmodule_rotateSubspace (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspaces d) :
     (rotateSubspace g L).toSubmodule = L.toSubmodule.map
       ((toLinearIsometryEquiv g).toLinearEquiv : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] _) := by
   rw [rotateSubspace_def, Subspaces.toSubmodule_ofSubmodule]
 
-/-- A vector lies in `ϑ L` exactly when `ϑ⁻¹ x` lies in `L`. It is a `simp↓` lemma so that it fires
-before `toSubmodule_rotateSubspace` expands `ϑ L` into an image. -/
+/-- A vector lies in $`\vartheta L` exactly when $`\vartheta^{-1} x` lies in {lean}`L`. It is a
+{attr}`simp↓` lemma so that it fires before {name}`toSubmodule_rotateSubspace` expands
+$`\vartheta L` into an image. -/
 @[simp↓]
 theorem mem_rotateSubspace_iff {g : Matrix.orthogonalGroup (Fin d) ℝ} {L : Subspaces d}
     {x : EuclideanSpace ℝ (Fin d)} :
@@ -181,7 +190,8 @@ theorem rotateSubspace_one (L : Subspaces d) : rotateSubspace 1 L = L := by
   rw [mem_rotateSubspace_iff, ← Matrix.UnitaryGroup.toLinearIsometryEquiv_inv_apply, inv_one,
     map_one, LinearIsometryEquiv.coe_one, id_eq]
 
-/-- Rotating by a product is rotating by the factors in turn: `(ϑ η) L = ϑ (η L)`. -/
+/-- Rotating by a product is rotating by the factors in turn:
+$`(\vartheta \eta) L = \vartheta (\eta L)`. -/
 theorem rotateSubspace_mul (g h : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspaces d) :
     rotateSubspace (g * h) L = rotateSubspace g (rotateSubspace h L) := by
   ext x
@@ -194,7 +204,7 @@ theorem finrank_rotateSubspace (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Sub
     finrank ℝ (rotateSubspace g L).toSubmodule = finrank ℝ L.toSubmodule := by
   rw [toSubmodule_rotateSubspace, LinearEquiv.finrank_map_eq]
 
-/-- The orthogonal projection onto `ϑ L` is `ϑ P_L ϑ⁻¹`. -/
+/-- The orthogonal projection onto $`\vartheta L` is $`\vartheta P_L \vartheta^{-1}`. -/
 theorem proj_rotateSubspace (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspaces d) :
     (rotateSubspace g L).proj =
       ((toLinearIsometryEquiv g).toContinuousLinearEquiv : _ →L[ℝ] _) ∘L L.proj ∘L
@@ -202,7 +212,7 @@ theorem proj_rotateSubspace (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspa
   ext1 x
   simp [Subspaces.proj_def, Submodule.starProjection_map_apply]
 
-/-- The orthogonal complement of `ϑ L` is `ϑ Lᗮ`. -/
+/-- The orthogonal complement of $`\vartheta L` is $`\vartheta L^\perp`. -/
 theorem rotateSubspace_orthogonal (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : Subspaces d) :
     rotateSubspace g (.ofSubmodule L.toSubmoduleᗮ) =
       .ofSubmodule (rotateSubspace g L).toSubmoduleᗮ := by
@@ -210,7 +220,7 @@ theorem rotateSubspace_orthogonal (g : Matrix.orthogonalGroup (Fin d) ℝ) (L : 
   simp only [toSubmodule_rotateSubspace, Subspaces.toSubmodule_ofSubmodule,
     Submodule.map_orthogonal_equiv]
 
-/-- **Transitivity**: two subspaces of the same dimension are rotations of each other. -/
+/-- *Transitivity*: two subspaces of the same dimension are rotations of each other. -/
 theorem exists_rotateSubspace_eq {L L' : Subspaces d}
     (h : finrank ℝ L.toSubmodule = finrank ℝ L'.toSubmodule) :
     ∃ g, rotateSubspace g L = L' := by
@@ -230,8 +240,8 @@ theorem exists_rotateSubspace_eq {L L' : Subspaces d}
 
 /-! ### Coordinate subspaces -/
 
-/-- The span `L_k` of the first `k` coordinate vectors: the vectors whose coordinates of index
-at least `k` vanish. For `k ≥ d` it is the whole space. -/
+/-- The span $`L_k` of the first {lean}`k` coordinate vectors: the vectors whose coordinates of
+index at least {lean}`k` vanish. For $`k \ge d` it is the whole space. -/
 def coordSubspace (d k : ℕ) : Subspaces d :=
   .ofSubmodule (⨅ i : {i : Fin d // k ≤ i.val},
     LinearMap.ker (EuclideanSpace.projₗ (𝕜 := ℝ) (i : Fin d)))
@@ -240,15 +250,15 @@ theorem coordSubspace_def (d k : ℕ) : coordSubspace d k = .ofSubmodule
     (⨅ i : {i : Fin d // k ≤ i.val}, LinearMap.ker (EuclideanSpace.projₗ (𝕜 := ℝ) (i : Fin d))) :=
   (rfl)
 
-/-- A vector lies in `L_k` exactly when its coordinates of index at least `k` vanish. -/
+/-- A vector lies in $`L_k` exactly when its coordinates of index at least {lean}`k` vanish. -/
 @[simp]
 theorem mem_coordSubspace_iff {k : ℕ} {x : EuclideanSpace ℝ (Fin d)} :
     x ∈ (coordSubspace d k).toSubmodule ↔ ∀ i : Fin d, k ≤ i.val → x i = 0 := by
   simp only [coordSubspace_def, Subspaces.toSubmodule_ofSubmodule, Submodule.mem_iInf,
     LinearMap.mem_ker, PiLp.projₗ_apply, Subtype.forall]
 
-/-- The coordinate subspace `L_k` has dimension `min k d`: it is `k`-dimensional for `k ≤ d` and
-the whole space for `k ≥ d`. -/
+/-- The coordinate subspace $`L_k` has dimension {lean}`min k d`: it is {lean}`k`-dimensional for
+$`k \le d` and the whole space for $`k \ge d`. -/
 theorem finrank_coordSubspace (d k : ℕ) :
     finrank ℝ (coordSubspace d k).toSubmodule = min k d := by
   -- `L_k` is the kernel of the surjection onto the coordinates of index at least `k`.
@@ -299,7 +309,7 @@ theorem measurable_rotateSubspace_const (L : Subspaces d) :
     Measurable fun g : Matrix.orthogonalGroup (Fin d) ℝ ↦ rotateSubspace g L :=
   measurable_uncurry_rotateSubspace.comp (measurable_id.prodMk measurable_const)
 
-/-- Orthogonal complementation of subspaces is measurable: `P_{Lᗮ} = 1 - P_L`. -/
+/-- Orthogonal complementation of subspaces is measurable: $`P_{L^\perp} = 1 - P_L`. -/
 theorem Subspaces.measurable_orthogonal :
     Measurable fun L : Subspaces d ↦ ofSubmodule L.toSubmoduleᗮ := by
   rw [measurable_iff]
@@ -316,7 +326,7 @@ theorem Subspaces.measurable_finrank :
     using 2 with L
   simp [T, proj_def]
 
-/-- **Measurability**: the rotation action on subspaces (jointly), orthogonal complementation
+/-- *Measurability*: the rotation action on subspaces (jointly), orthogonal complementation
 and the dimension are measurable. -/
 theorem measurable_rotateSubspace_orthogonal_finrank :
     Measurable (fun p : Matrix.orthogonalGroup (Fin d) ℝ × Subspaces d ↦
@@ -328,9 +338,10 @@ theorem measurable_rotateSubspace_orthogonal_finrank :
 
 /-! ### The Grassmannian measure -/
 
-/-- The **Grassmannian measure** `ν_k`: the image of the rotation probability under `ϑ ↦ ϑ L_k`.
-For `k ≤ d` it is the rotation-invariant probability on the Grassmannian `G(d, k)`
-(`TauCeti.grassmannianMeasure_spec`); for `k ≥ d` it is the Dirac mass at `ℝ^d`. -/
+/-- The *Grassmannian measure* $`\nu_k`: the image of the rotation probability under
+$`\vartheta \mapsto \vartheta L_k`. For $`k \le d` it is the rotation-invariant probability on the
+Grassmannian $`G(d, k)` ({forward}`TauCeti.grassmannianMeasure_spec`); for $`k \ge d` it is the
+Dirac mass at $`\mathbb{R}^d`. -/
 def grassmannianMeasure (d k : ℕ) : Measure (Subspaces d) :=
   (rotationMeasure d).map fun g ↦ rotateSubspace g (coordSubspace d k)
 
@@ -343,7 +354,8 @@ instance instIsProbabilityMeasureGrassmannianMeasure (d k : ℕ) :
   rw [grassmannianMeasure_def]
   infer_instance
 
-/-- For `k ≤ d`, the Grassmannian measure `ν_k` is carried by the `k`-dimensional subspaces. -/
+/-- For $`k \le d`, the Grassmannian measure $`\nu_k` is carried by the {lean}`k`-dimensional
+subspaces. -/
 theorem ae_finrank_grassmannianMeasure {k : ℕ} (hk : k ≤ d) :
     ∀ᵐ L ∂grassmannianMeasure d k, finrank ℝ L.toSubmodule = k := by
   have hs : MeasurableSet {L : Subspaces d | finrank ℝ L.toSubmodule = k} :=
@@ -361,8 +373,9 @@ theorem map_rotateSubspace_grassmannianMeasure (d k : ℕ) (g : Matrix.orthogona
   rw [Measure.map_map (measurable_rotateSubspace_const _) (measurable_const_mul g),
     Function.comp_def]
 
-/-- **The Grassmannian measure from any subspace**: for every `k`-dimensional subspace `L`, the
-image of the rotation probability under `ϑ ↦ ϑ L` is `ν_k`. -/
+/-- *The Grassmannian measure from any subspace*: for every {lean}`k`-dimensional subspace
+{lean}`L`, the image of the rotation probability under $`\vartheta \mapsto \vartheta L` is $`\nu_k`.
+-/
 theorem map_rotationMeasure_rotateSubspace {k : ℕ} {L : Subspaces d}
     (hL : finrank ℝ L.toSubmodule = k) :
     (rotationMeasure d).map (fun g ↦ rotateSubspace g L) = grassmannianMeasure d k := by
@@ -376,8 +389,9 @@ theorem map_rotationMeasure_rotateSubspace {k : ℕ} {L : Subspaces d}
   rw [Measure.map_map (measurable_rotateSubspace_const _) (measurable_mul_const h),
     Function.comp_def]
 
-/-- Orthogonal complementation carries the Grassmannian measure `ν_k` to `ν_{d - k}`. For `k ≥ d`,
-`ν_k` is the Dirac mass at `ℝ^d` and `ν_{d - k} = ν_0` is the Dirac mass at the zero subspace. -/
+/-- Orthogonal complementation carries the Grassmannian measure $`\nu_k` to $`\nu_{d - k}`. For
+$`k \ge d`, $`\nu_k` is the Dirac mass at $`\mathbb{R}^d` and $`\nu_{d - k} = \nu_0` is the Dirac
+mass at the zero subspace. -/
 theorem map_orthogonal_grassmannianMeasure (d k : ℕ) :
     (grassmannianMeasure d k).map (fun L : Subspaces d ↦ Subspaces.ofSubmodule L.toSubmoduleᗮ) =
       grassmannianMeasure d (d - k) := by
@@ -390,9 +404,10 @@ theorem map_orthogonal_grassmannianMeasure (d k : ℕ) :
   rw [Subspaces.toSubmodule_ofSubmodule]
   omega
 
-/-- **The Grassmannian measure**: for `k ≤ d`, `ν_k` is a rotation-invariant probability carried
-by the `k`-dimensional subspaces, it is the image of the rotation probability under `ϑ ↦ ϑ L`
-for every `k`-dimensional `L`, and orthogonal complementation carries it to `ν_{d - k}`. -/
+/-- *The Grassmannian measure*: for $`k \le d`, $`\nu_k` is a rotation-invariant probability carried
+by the {lean}`k`-dimensional subspaces, it is the image of the rotation probability under
+$`\vartheta \mapsto \vartheta L` for every {lean}`k`-dimensional $`L`, and orthogonal
+complementation carries it to $`\nu_{d - k}`. -/
 theorem grassmannianMeasure_spec {k : ℕ} (hk : k ≤ d) :
     IsProbabilityMeasure (grassmannianMeasure d k) ∧
       (∀ᵐ L ∂grassmannianMeasure d k, finrank ℝ L.toSubmodule = k) ∧
@@ -405,8 +420,8 @@ theorem grassmannianMeasure_spec {k : ℕ} (hk : k ≤ d) :
   ⟨inferInstance, ae_finrank_grassmannianMeasure hk, map_rotateSubspace_grassmannianMeasure d k,
     fun _ ↦ map_rotationMeasure_rotateSubspace, map_orthogonal_grassmannianMeasure d k⟩
 
-/-- **Uniqueness of the Grassmannian measure**: `ν_k` is the only rotation-invariant probability
-carried by the `k`-dimensional subspaces. -/
+/-- *Uniqueness of the Grassmannian measure*: $`\nu_k` is the only rotation-invariant probability
+carried by the {lean}`k`-dimensional subspaces. -/
 theorem grassmannianMeasure_unique {k : ℕ} (μ : Measure (Subspaces d)) [IsProbabilityMeasure μ]
     (hμk : ∀ᵐ L ∂μ, finrank ℝ L.toSubmodule = k)
     (hμ : ∀ g, μ.map (rotateSubspace g) = μ) : μ = grassmannianMeasure d k := by

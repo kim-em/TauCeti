@@ -15,6 +15,9 @@ public import Mathlib.LinearAlgebra.Trace
 import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean minimal graph operator
@@ -23,13 +26,13 @@ For a twice differentiable function on a finite-dimensional Euclidean space, the
 its normalized gradient is a positive multiple of the nondivergence minimal graph operator.
 This file establishes the equivalence pointwise. Equal gradients and proportional second
 derivatives give proportional nondivergence operator values
-(`TauCeti.MinimalGraph.nondivergenceOperator_eq_mul_of_gradient_of_iteratedFDeriv_two`).
+({forward}`TauCeti.MinimalGraph.nondivergenceOperator_eq_mul_of_gradient_of_iteratedFDeriv_two`).
 No minimality assertion is used here.
 
 ## References
 
-* T. H. Colding and W. Minicozzi II, *A course in minimal surfaces*, Section 1.1.
-* O. Chodosh, *Introduction to minimal surfaces*, Section 18.
+* T. H. Colding and W. Minicozzi II, _A course in minimal surfaces_, Section 1.1.
+* O. Chodosh, _Introduction to minimal surfaces_, Section 18.
 -/
 
 public noncomputable section
@@ -228,7 +231,7 @@ theorem fluxDivergence_eq_zero_iff {u : E → ℝ} {x : E}
   rw [fluxDivergence_eq_rpow_mul_nondivergenceOperator hgrad]
   simp only [mul_eq_zero, hfactor, false_or]
 
-/-- The nondivergence equation is `(1+|Du|²) Δu - D²u(Du,Du)`. -/
+/-- The nondivergence equation is $`(1+|Du|^2) \Delta u - D^2u(Du,Du)`. -/
 theorem nondivergenceOperator_eq (u : E → ℝ) (x : E) :
     nondivergenceOperator u x = (1 + ‖∇ u x‖ ^ 2) * Δ u x -
       fderiv ℝ (fderiv ℝ u) x (∇ u x) (∇ u x) := by

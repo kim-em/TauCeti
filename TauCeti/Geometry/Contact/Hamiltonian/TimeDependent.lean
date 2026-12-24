@@ -10,68 +10,77 @@ public import TauCeti.Geometry.Contact.Hamiltonian.Linearization
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.TimeDependent
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.RestPoint
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent contact Hamiltonian flows
 
-Let `α` be a contact form on a finite-dimensional boundaryless manifold `M`, with Reeb vector field
-`R_α` and contact distribution `ξ = ker α`, and let `G : ℝ → M → ℝ` be a time-dependent
-Hamiltonian, jointly smooth in time and point. At each time `u` the contact Hamiltonian vector
-field `X_{G_u}` (`TauCeti.SmoothForm.contactHamiltonianVectorField`) is defined by
-`α(X_{G_u}) = G_u` and `ι_{X_{G_u}} dα = (R_α G_u) α - dG_u`. This file studies the
-time-dependent flow `φ_{s,t}` of `u ↦ X_{G_u}` (`TauCeti.timeDependentFlowOf`), wherever it is
-defined; no completeness is assumed.
+Let $`\alpha` be a contact form on a finite-dimensional boundaryless manifold $`M`, with Reeb vector
+field $`R_{\alpha}` and contact distribution $`\xi = \ker \alpha`, and let
+$`G : \mathbb{R} \to M \to \mathbb{R}` be a time-dependent Hamiltonian, jointly smooth in time and
+point. At each time $`u` the contact Hamiltonian vector field $`X_{G_u}`
+({name}`TauCeti.SmoothForm.contactHamiltonianVectorField`) is defined by $`\alpha(X_{G_u}) = G_u`
+and $`\iota_{X_{G_u}} d\alpha = (R_{\alpha} G_u) \alpha - dG_u`. This file studies the
+time-dependent flow $`\varphi_{s,t}` of $`u \mapsto X_{G_u}` ({name}`TauCeti.timeDependentFlowOf`),
+wherever it is defined; no completeness is assumed.
 
-* **Regularity.** The field `(u, x) ↦ X_{G_u}(x)` is jointly `C^n` when `G` is jointly `C^(n+1)`
-  (`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`, in
-  `TauCeti.Geometry.Contact.Hamiltonian`).
-* **Rescaling.** Since `L_{X_{G_u}} α = (R_α G_u) α`, the flow rescales the contact form along each
-  trajectory: `(φ_{s,t}^* α)ₓ = exp (∫ₛᵗ (R_α G_u)(φ_{s,u} x) du) αₓ`. So each time map pulls `α`
-  back to a positive multiple of itself wherever it is defined.
-* **Second-order zeros.** At a point `p` where every `G_u` vanishes together with its
-  differential, every `X_{G_u}` vanishes, so the flow fixes `p` for all times. The rescaling
-  factor at `p` is `1`, since `R_α G_u` vanishes there, so the differential of `φ_{s,t}` at `p`
-  preserves `α_p`, hence the contact hyperplane `ξ_p`, and it preserves `dα_p` on `ξ_p`. Near a
-  set `K` of such points, the time map from `s` to `t` is a partial diffeomorphism whose source
-  and target are open neighbourhoods of `K`, fixing `K` pointwise and pulling `α` back to positive
-  multiples of itself. Neither `K` nor `M` need be compact: the trajectories through `K` are
-  stationary and the domain of the flow is open.
-* **The linearized flow.** At such a point `p`, the differentials `A(u) = dφ_{s,u}(p)`, operators
-  on `T_p M`, solve the variational equation `A'(t) = L_t A(t)` for the linearization `L_t` of
-  `X_{G_t}` at `p` (`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_of_forall_eq_zero`), and `L_t`
-  is determined by the Hessian of `G_t` at `p` (`TauCeti.criticalHessian`): it takes values in
-  `ξ_p`, and `dα_p(L_t w, v) = -Hess G_t (p) (w, v)` for every `v ∈ ξ_p`
-  (`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`, in the namespace
-  `TauCeti.SmoothForm.IsContactForm`).
+* *Regularity.* The field $`(u, x) \mapsto X_{G_u}(x)` is jointly $`C^n` when $`G` is jointly
+  $`C^{n+1}`
+  ({name}`TauCeti.SmoothForm.IsContactForm.contMDiff_contactHamiltonianVectorField_uncurry`, in
+  {module}`TauCeti.Geometry.Contact.Hamiltonian`).
+* *Rescaling.* Since $`L_{X_{G_u}} \alpha = (R_{\alpha} G_u) \alpha`, the flow rescales the contact
+  form along each trajectory:
+  $`(\varphi_{s,t}^* \alpha)_x = \exp\left(\int_s^t (R_{\alpha} G_u)(\varphi_{s,u}(x)) \, du\right) \alpha_x`.
+  So each time map pulls $`\alpha` back to a positive multiple of itself wherever it is defined.
+* *Second-order zeros.* At a point $`p` where every $`G_u` vanishes together with its differential,
+  every $`X_{G_u}` vanishes, so the flow fixes $`p` for all times. The rescaling factor at $`p` is
+  $`1`, since $`R_{\alpha} G_u` vanishes there, so the differential of $`\varphi_{s,t}` at $`p`
+  preserves $`\alpha_p`, hence the contact hyperplane $`\xi_p`, and it preserves $`d\alpha_p` on
+  $`\xi_p`. Near a set $`K` of such points, the time map from $`s` to $`t` is a partial
+  diffeomorphism whose source and target are open neighbourhoods of $`K`, fixing $`K` pointwise and
+  pulling $`\alpha` back to positive multiples of itself. Neither $`K` nor $`M` need be compact: the
+  trajectories through $`K` are stationary and the domain of the flow is open.
+* *The linearized flow.* At such a point $`p`, the differentials $`A(u) = d\varphi_{s,u}(p)`,
+  operators on $`T_p M`, solve the variational equation $`A'(t) = L_t A(t)` for the linearization
+  $`L_t` of $`X_{G_t}` at $`p`
+  ({name}`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_of_forall_eq_zero`), and $`L_t` is
+  determined by the Hessian of $`G_t` at $`p` ({name}`TauCeti.criticalHessian`): it takes values in
+  $`\xi_p`, and $`d\alpha_p(L_t w, v) = -\operatorname{Hess} G_t(p)(w, v)` for every $`v \in \xi_p`
+  ({name (full := TauCeti.SmoothForm.IsContactForm.fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff)}`fderiv_mpullbackWithin_contactHamiltonianVectorField_apply_eq_iff`,
+  in the namespace {name}`TauCeti.SmoothForm.IsContactForm`).
 
 These are the properties of the correcting flow in the isotropic neighbourhood theorem of contact
 geometry. There a time-dependent Hamiltonian, quadratic in the normal directions of an isotropic
-submanifold `N` and vanishing to second order along `N`, is used to realize a prescribed path of
-conformally symplectic normal maps: its flow is defined on a neighbourhood of `N` up to time `1`,
-fixes `N` and its contact line, and its linearization along `N` is computed from the Hessian of the
-Hamiltonian.
+submanifold $`N` and vanishing to second order along $`N`, is used to realize a prescribed path of
+conformally symplectic normal maps: its flow is defined on a neighbourhood of $`N` up to time $`1`,
+fixes $`N` and its contact line, and its linearization along $`N` is computed from the Hessian of
+the Hamiltonian.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothForm.IsContactForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothForm.IsContactForm`.
 
-* `mpullback_timeDependentFlowOf_contactHamiltonianVectorField`: the flow rescales `α`.
-* `mpullback_timeDependentFlowOf_contactHamiltonianVectorField_of_jet_eq_zero`,
-  `apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`: at a second-order zero of the
-  Hamiltonian, the flow preserves `α`.
-* `mextDeriv_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`: there its differential
-  preserves `dα` on `ξ`.
-* `exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero`: the time maps near a set of
-  second-order zeros.
-* `hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff`: the variational
-  equation at a second-order zero, with its velocity characterized through the Hessian.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.mpullback_timeDependentFlowOf_contactHamiltonianVectorField)}`mpullback_timeDependentFlowOf_contactHamiltonianVectorField`:
+  the flow rescales $`\alpha`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.mpullback_timeDependentFlowOf_contactHamiltonianVectorField_of_jet_eq_zero)}`mpullback_timeDependentFlowOf_contactHamiltonianVectorField_of_jet_eq_zero`,
+  {forward (full := TauCeti.SmoothForm.IsContactForm.apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField)}`apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`:
+  at a second-order zero of the Hamiltonian, the flow preserves $`\alpha`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.mextDeriv_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField)}`mextDeriv_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`:
+  there its differential preserves $`d\alpha` on $`\xi`.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero)}`exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero`:
+  the time maps near a set of second-order zeros.
+* {forward (full := TauCeti.SmoothForm.IsContactForm.hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff)}`hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff`:
+  the variational equation at a second-order zero, with its velocity characterized through the
+  Hessian.
 
 ## References
 
-* Hansjörg Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced
+* Hansjörg Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced
   Mathematics 109 (2008), Sections 2.3 (contact Hamiltonians and their flows) and 2.5 (the
   isotropic neighbourhood theorem).
-* Andreas Kriegl and Peter W. Michor, *The Convenient Setting of Global Analysis*, Mathematical
+* Andreas Kriegl and Peter W. Michor, _The Convenient Setting of Global Analysis_, Mathematical
   Surveys and Monographs 53, American Mathematical Society (1997), Section 43.
 -/
 
@@ -93,8 +102,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable [I.Boundaryless] [T2Space M] {G : ℝ → M → ℝ}
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The contact Hamiltonian vector fields of a jointly `C^n` time-dependent Hamiltonian are jointly
-`C^m` in time and point, for `m + 1 ≤ n` and `m ≤ ∞`. -/
+/-- The contact Hamiltonian vector fields of a jointly $`C^n` time-dependent Hamiltonian are jointly
+$`C^m` in time and point, for $`m + 1 \le n` and $`m \le \infty`. -/
 private theorem contMDiff_timeDependent_contactHamiltonianVectorField (hα : α.IsContactForm)
     {m n : WithTop ℕ∞} (hm : m ≤ ∞) (hmn : m + 1 ≤ n)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) n (uncurry G)) :
@@ -102,10 +111,11 @@ private theorem contMDiff_timeDependent_contactHamiltonianVectorField (hα : α.
       (⟨q.2, α.contactHamiltonianVectorField (G q.1) q.2⟩ : TangentBundle I M) :=
   hα.contMDiff_contactHamiltonianVectorField_uncurry hm (hG.of_le hmn)
 
-/-- **A time-dependent contact Hamiltonian flow rescales the contact form.** For a contact form
-`α` and a jointly `C²` time-dependent Hamiltonian `G`, wherever the time-dependent flow `φ` of the
-contact Hamiltonian vector fields `X_{G_u}` is defined from `(s, x)` up to time `t`, it pulls `α`
-back at `x` to `exp (∫ₛᵗ (R_α G_u)(φ_{s,u} x) du) • αₓ`. -/
+/-- *A time-dependent contact Hamiltonian flow rescales the contact form.* For a contact form
+{lean}`α` and a jointly $`C^2` time-dependent Hamiltonian {lean}`G`, wherever the time-dependent
+flow $`\varphi` of the contact Hamiltonian vector fields $`X_{G_u}` is defined from $`(s, x)` up to
+time {lean}`t`, it pulls {lean}`α` back at {lean}`x` to
+$`\exp\left(\int_s^t (R_{\alpha} G_u)(\varphi_{s,u}(x)) \, du\right) \cdot \alpha_x`. -/
 theorem mpullback_timeDependentFlowOf_contactHamiltonianVectorField (hα : α.IsContactForm)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 (uncurry G)) {s t : ℝ} {x : M}
     (h : ((s, t), x) ∈
@@ -128,13 +138,13 @@ theorem mpullback_timeDependentFlowOf_contactHamiltonianVectorField (hα : α.Is
   exact (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField (G u)).mlieDerivForm_eq
     ((hX.comp ((contMDiff_const (c := u)).prodMk contMDiff_id)).mdifferentiable one_ne_zero)
 
-/-- **A time-dependent contact Hamiltonian flow preserves the contact form at second-order zeros
-of the Hamiltonian.** For a contact form `α` and a jointly `C²` time-dependent Hamiltonian `G`,
-let `p` be a point where every `G_u` vanishes together with its differential. Since the flow `φ` of
-the contact Hamiltonian vector fields is defined at `p` for all times and fixes it
-(`TauCeti.mem_timeDependentFlowDomain_of_forall_eq_zero`,
-`TauCeti.timeDependentFlowOf_eq_self_of_forall_eq_zero`), `(φ_{s,t}^* α)_p = α_p`: the rescaling
-factor is `1` at `p`. -/
+/-- *A time-dependent contact Hamiltonian flow preserves the contact form at second-order zeros of
+the Hamiltonian.* For a contact form {lean}`α` and a jointly $`C^2` time-dependent Hamiltonian
+{lean}`G`, let {lean}`p` be a point where every $`G_u` vanishes together with its differential.
+Since the flow $`\varphi` of the contact Hamiltonian vector fields is defined at {lean}`p` for all
+times and fixes it ({name}`TauCeti.mem_timeDependentFlowDomain_of_forall_eq_zero`,
+{name}`TauCeti.timeDependentFlowOf_eq_self_of_forall_eq_zero`),
+$`(\varphi_{s,t}^* \alpha)_p = \alpha_p`: the rescaling factor is $`1` at {lean}`p`. -/
 theorem mpullback_timeDependentFlowOf_contactHamiltonianVectorField_of_jet_eq_zero
     (hα : α.IsContactForm) (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 (uncurry G)) {p : M}
     (hp : ∀ u, G u p = 0 ∧ mvfderiv I (G u) p = 0) (s t : ℝ) :
@@ -154,12 +164,13 @@ theorem mpullback_timeDependentFlowOf_contactHamiltonianVectorField_of_jet_eq_ze
     rw [timeDependentFlowOf_eq_self_of_forall_eq_zero hX h0 s u, (hp u).2, zero_apply]
   simp only [hrate, intervalIntegral.integral_zero, Real.exp_zero, one_smul]
 
-/-- **The differential of a time-dependent contact Hamiltonian flow preserves the contact form at
-second-order zeros of the Hamiltonian.** For a contact form `α` and a jointly `C²` time-dependent
-Hamiltonian `G`, let `p` be a point where every `G_u` vanishes together with its differential.
-Then the differential at `p` of the flow `φ_{s,t}` of the contact Hamiltonian vector fields
-preserves `α_p`: `α_p(dφ_{s,t}(p) v) = α_p(v)`. In particular it preserves the contact hyperplane
-`ξ_p`, and it induces the identity on the contact line `T_p M ⧸ ξ_p`. -/
+/-- *The differential of a time-dependent contact Hamiltonian flow preserves the contact form at
+second-order zeros of the Hamiltonian.* For a contact form {lean}`α` and a jointly $`C^2`
+time-dependent Hamiltonian {lean}`G`, let {lean}`p` be a point where every $`G_u` vanishes together
+with its differential. Then the differential at {lean}`p` of the flow $`\varphi_{s,t}` of the
+contact Hamiltonian vector fields preserves $`\alpha_p`:
+$`\alpha_p(d\varphi_{s,t}(p) v) = \alpha_p(v)`. In particular it preserves the contact hyperplane
+$`\xi_p`, and it induces the identity on the contact line $`T_p M / \xi_p`. -/
 theorem apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField (hα : α.IsContactForm)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 (uncurry G)) {p : M}
     (hp : ∀ u, G u p = 0 ∧ mvfderiv I (G u) p = 0) (s t : ℝ) (v : TangentSpace I p) :
@@ -175,14 +186,14 @@ theorem apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField (hα : �
     (fun u ↦ α.contactHamiltonianVectorField_eq_zero_of_jet_eq_zero (hp u).1 (hp u).2) s t] at h
   exact h
 
-/-- **The time map of a time-dependent contact Hamiltonian flow near a set of second-order
-zeros.** Let `α` be a contact form on a boundaryless finite-dimensional manifold, `G` a jointly
-smooth time-dependent Hamiltonian, and `K` a set of points at each of which every `G_u` vanishes
-together with its differential. Then for all times `s` and `t` the time map `φ_{s,t}` of the flow
-of the contact Hamiltonian vector fields is a smooth partial diffeomorphism of `M` whose source and
-target are open neighbourhoods of `K`, which fixes every point of `K` and pulls `α` back to a
-positive multiple of `α` on its source. Neither `K` nor `M` need be compact, and `K` need not be
-closed. -/
+/-- *The time map of a time-dependent contact Hamiltonian flow near a set of second-order zeros.*
+Let {lean}`α` be a contact form on a boundaryless finite-dimensional manifold, {lean}`G` a jointly
+smooth time-dependent Hamiltonian, and {lean}`K` a set of points at each of which every $`G_u`
+vanishes together with its differential. Then for all times {lean}`s` and {lean}`t` the time map
+$`\varphi_{s,t}` of the flow of the contact Hamiltonian vector fields is a smooth partial
+diffeomorphism of {lean}`M` whose source and target are open neighbourhoods of {lean}`K`, which
+fixes every point of {lean}`K` and pulls {lean}`α` back to a positive multiple of {lean}`α` on its
+source. Neither {lean}`K` nor {lean}`M` need be compact, and {lean}`K` need not be closed. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero (hα : α.IsContactForm)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ (uncurry G)) {K : Set M}
     (hK : ∀ p ∈ K, ∀ u, G u p = 0 ∧ mvfderiv I (G u) p = 0) (s t : ℝ) :
@@ -207,14 +218,15 @@ theorem exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero (hα : α.IsC
       hα.mpullback_timeDependentFlowOf_contactHamiltonianVectorField (hG.of_le (by simp))
         ((mem_timeDependentFlowPartialDiffeomorph_source_iff le_top hX).1 hx)⟩⟩
 
-/-- **The differential of a time-dependent contact Hamiltonian flow preserves `dα` on the contact
-hyperplane at second-order zeros of the Hamiltonian.** For a contact form `α` and a jointly smooth
-time-dependent Hamiltonian `G`, let `p` be a point where every `G_u` vanishes together with its
-differential. Then the differential at `p` of the flow `φ_{s,t}` of the contact Hamiltonian vector
-fields preserves `dα_p` on the contact hyperplane `ξ_p`:
-`dα_p(dφ_{s,t}(p) v, dφ_{s,t}(p) w) = dα_p(v, w)` for `v, w ∈ ξ_p`. With
-`TauCeti.SmoothForm.IsContactForm.apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`,
-it restricts to a linear symplectomorphism of `(ξ_p, dα_p)`. -/
+/-- *The differential of a time-dependent contact Hamiltonian flow preserves $`d\alpha` on the
+contact hyperplane at second-order zeros of the Hamiltonian.* For a contact form {lean}`α` and a
+jointly smooth time-dependent Hamiltonian {lean}`G`, let {lean}`p` be a point where every $`G_u`
+vanishes together with its differential. Then the differential at {lean}`p` of the flow
+$`\varphi_{s,t}` of the contact Hamiltonian vector fields preserves $`d\alpha_p` on the contact
+hyperplane $`\xi_p`: $`d\alpha_p(d\varphi_{s,t}(p) v, d\varphi_{s,t}(p) w) = d\alpha_p(v, w)` for
+$`v, w \in \xi_p`. With
+{name}`TauCeti.SmoothForm.IsContactForm.apply_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField`,
+it restricts to a linear symplectomorphism of $`(\xi_p, d\alpha_p)`. -/
 theorem mextDeriv_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField
     (hα : α.IsContactForm) (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ (uncurry G)) {p : M}
     (hp : ∀ u, G u p = 0 ∧ mvfderiv I (G u) p = 0) (s t : ℝ) {v w : TangentSpace I p}
@@ -239,17 +251,17 @@ theorem mextDeriv_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField
     (RoughForm.mem_ker.2 (mem_kerDistribution.1 hw))
   rwa [hfix p rfl, one_mul, hφ] at h
 
-/-- **The variational equation of a time-dependent contact Hamiltonian flow at a second-order
-zero of the Hamiltonian.** For a contact form `α` and a jointly `C³` time-dependent Hamiltonian
-`G`, let `p` be a point where every `G_u` vanishes together with its differential, so that the
-flow `φ` of the contact Hamiltonian vector fields fixes `p` and its differentials
-`A(u) = dφ_{s,u}(p)` are operators on `T_p M`. Then `A` has derivative `B` at time `t` exactly when,
-for every `w`, the vector `B w` lies in the contact hyperplane `ξ_p` and
-`dα_p(B w, v) = -Hess G_t (p) (A(t) w, v)` for every `v ∈ ξ_p`, for the Hessian
-`TauCeti.criticalHessian` of `G_t` at its critical point `p`. Since `dα_p` is nondegenerate on
-`ξ_p`, these conditions determine `B`: it is `L_t A(t)` for the linearization `L_t` of the contact
-Hamiltonian vector field of `G_t` at `p`, which takes values in `ξ_p` and is computed from the
-Hessian of `G_t`. -/
+/-- *The variational equation of a time-dependent contact Hamiltonian flow at a second-order zero of
+the Hamiltonian.* For a contact form {lean}`α` and a jointly $`C^3` time-dependent Hamiltonian
+{lean}`G`, let {lean}`p` be a point where every $`G_u` vanishes together with its differential, so
+that the flow $`\varphi` of the contact Hamiltonian vector fields fixes {lean}`p` and its
+differentials $`A(u) = d\varphi_{s,u}(p)` are operators on $`T_p M`. Then $`A` has derivative
+{lean}`B` at time {lean}`t` exactly when, for every $`w`, the vector $`B w` lies in the contact
+hyperplane $`\xi_p` and $`d\alpha_p(B w, v) = -\operatorname{Hess} G_t(p)(A(t) w, v)` for every
+$`v \in \xi_p`, for the Hessian {name}`TauCeti.criticalHessian` of $`G_t` at its critical point
+{lean}`p`. Since $`d\alpha_p` is nondegenerate on $`\xi_p`, these conditions determine {lean}`B`: it
+is $`L_t A(t)` for the linearization $`L_t` of the contact Hamiltonian vector field of $`G_t` at
+{lean}`p`, which takes values in $`\xi_p` and is computed from the Hessian of $`G_t`. -/
 theorem hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff
     (hα : α.IsContactForm)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 3 (uncurry G)) {p : M}

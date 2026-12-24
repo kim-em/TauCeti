@@ -10,6 +10,8 @@ import TauCeti.Analysis.Convex.Exposed
 import TauCeti.Analysis.Convex.Polyhedron.Face.Ridge
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 
+set_option doc.verso true
+
 /-!
 # Cancellation at polyhedral ridges
 
@@ -22,12 +24,17 @@ to arbitrary coefficient modules, including those with two-torsion.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Ridge.lean`,
-`Mei/Geometry/Convex/PolyhedralCochain/SquareZero.lean` and
-`Mei/Analysis/Convex/Exposed/Ridge.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Ridge.lean][Ridge],
+[Mei/Geometry/Convex/PolyhedralCochain/SquareZero.lean][SquareZero] and
+[Mei/Analysis/Convex/Exposed/Ridge.lean][Ridge-2] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original authors: Claude and Codex. Original copyright: Mei contributors.
+
+[Ridge]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Ridge.lean
+[SquareZero]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/SquareZero.lean
+[Ridge-2]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Analysis/Convex/Exposed/Ridge.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -10,35 +10,43 @@ public import TauCeti.LinearAlgebra.Alternating.Conormal.Basic
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polyhedral cochains
 
-A polyhedral cochain of codimension `k` with coefficients in `E` is a finite sum of generators
-`(P, o, c)`. Here `P` is a nonempty closed rational-normal affine polyhedron of codimension `k`,
-`o` is an orientation of the normal quotient `V ⧸ dir P`, and `c ∈ E`. The generators are taken
-modulo additivity in `c`, reversal of `o` together with negation of `c`, and subdivision of `P`
-into polyhedra of the same codimension carrying the same orientation.
+A polyhedral cochain of codimension $`k` with coefficients in $`E` is a finite sum of generators
+$`(P, o, c)`. Here $`P` is a nonempty closed rational-normal affine polyhedron of codimension $`k`,
+$`o` is an orientation of the normal quotient $`V / \operatorname{dir}(P)`, and $`c \in E`. The
+generators are taken modulo additivity in $`c`, reversal of $`o` together with negation of $`c`, and
+subdivision of $`P` into polyhedra of the same codimension carrying the same orientation.
 
-The orientation is recorded on the conormal side, as a ray of alternating `k`-forms on `V`
-vanishing as soon as one argument lies in `dir P` (`Module.Ray.IsConormal`). Positive rescaling
-of a representing form does not change the generator, and the orientations of all pieces of a
-subdivision are literally equal, since the pieces have the direction of the subdivided
+The orientation is recorded on the conormal side, as a ray of alternating $`k`-forms on $`V`
+vanishing as soon as one argument lies in $`\operatorname{dir}(P)` ({name}`Module.Ray.IsConormal`).
+Positive rescaling of a representing form does not change the generator, and the orientations of all
+pieces of a subdivision are literally equal, since the pieces have the direction of the subdivided
 polyhedron.
 
-The cochains form an `R`-module for every `R`-module of coefficients, and `R`-linear coefficient
-maps act functorially. Taking `R = ℤ` gives cochains with coefficients in an abelian group, and
-the `R`-module carrier has the same underlying group as the abelian-group carrier. The quotient
-is characterized by its universal property `PolyhedralCochain.lift`. In top codimension every
+The cochains form an $`R`-module for every $`R`-module of coefficients, and $`R`-linear coefficient
+maps act functorially. Taking $`R = \mathbb{Z}` gives cochains with coefficients in an abelian
+group, and the $`R`-module carrier has the same underlying group as the abelian-group carrier. The
+quotient is characterized by its universal property
+{forward (full := TauCeti.PolyhedralCochain.lift)}`PolyhedralCochain.lift`. In top codimension every
 cell is a point, and a generator with nonzero coefficient is a nonzero cochain.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Basic.lean` in
-[Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). Original copyright and author credit are
-retained. The affine-span and relation-containment lemmas follow the same basic module at
-commit `a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+Adapted from
+[Mei/Geometry/Convex/PolyhedralCochain/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/PolyhedralCochain/Basic.lean)
+in [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). Original copyright and author
+credit are retained. The affine-span and relation-containment lemmas follow the same basic module at
+commit [a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -52,10 +60,10 @@ namespace TauCeti
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V}
 
-/-- An oriented cell of codimension `k`: a nonempty closed rational-normal affine polyhedron of
-codimension `k`, with an orientation of its normal quotient recorded as a ray of alternating
-`k`-forms on `V` conormal to the direction of the polyhedron. These are the generators of
-polyhedral cochains. -/
+/-- An oriented cell of codimension {lean}`k`: a nonempty closed rational-normal affine polyhedron
+of codimension {lean}`k`, with an orientation of its normal quotient recorded as a ray of
+alternating {lean}`k`-forms on {lean}`V` conormal to the direction of the polyhedron. These are the
+generators of polyhedral cochains. -/
 @[ext]
 structure OrientedCell (h : TauCeti.Toric.IsIntegralLattice i) (k : ℕ) where
   /-- The supporting polyhedron. -/
@@ -64,9 +72,9 @@ structure OrientedCell (h : TauCeti.Toric.IsIntegralLattice i) (k : ℕ) where
   rational : IsRationalNormalPolyhedron h carrier
   /-- The support is nonempty. -/
   nonempty : carrier.Nonempty
-  /-- The support has codimension `k`. -/
+  /-- The support has codimension {lean}`k`. -/
   finrank_direction_add : finrank ℝ (affineSpan ℝ carrier).direction + k = finrank ℝ V
-  /-- The orientation of the normal quotient, as a ray of `k`-forms. -/
+  /-- The orientation of the normal quotient, as a ray of {lean}`k`-forms. -/
   orientation : Module.Ray ℝ (V [⋀^Fin k]→ₗ[ℝ] ℝ)
   /-- The orientation is represented by forms conormal to the direction of the support. -/
   isConormal : orientation.IsConormal (affineSpan ℝ carrier).direction
@@ -176,7 +184,8 @@ theorem exists_carrier_eq_singleton (hk : k = finrank ℝ V) (σ : OrientedCell 
   exact ⟨x, hdir.eq_singleton_of_mem hx⟩
 
 variable (h) in
-/-- The point `x` as a cell of top codimension, with the orientation `o` of `V`. -/
+/-- The point {lean}`x` as a cell of top codimension, with the orientation {lean}`o` of {lean}`V`.
+-/
 def point (x : V) (o : Orientation ℝ V (Fin (finrank ℝ V))) : OrientedCell h (finrank ℝ V) where
   carrier := {x}
   rational := isRationalNormalPolyhedron_singleton h x
@@ -196,10 +205,10 @@ theorem point_carrier (x : V) (o : Orientation ℝ V (Fin (finrank ℝ V))) :
 theorem point_orientation (x : V) (o : Orientation ℝ V (Fin (finrank ℝ V))) :
     (point h x o).orientation = o := (rfl)
 
-/-- `Q` is an oriented subdivision of `σ`: the supports of the cells of `Q` cover the support of
-`σ`, have pairwise disjoint relative interiors, and carry the orientation of `σ`. Since each piece
-has the codimension of `σ` and lies in its support, it has the direction of `σ`, so this is the
-induced orientation. -/
+/-- {lean}`Q` is an oriented subdivision of {lean}`σ`: the supports of the cells of {lean}`Q` cover
+the support of {lean}`σ`, have pairwise disjoint relative interiors, and carry the orientation of
+{lean}`σ`. Since each piece has the codimension of {lean}`σ` and lies in its support, it has the
+direction of {lean}`σ`, so this is the induced orientation. -/
 structure IsOrientedSubdivision (σ : OrientedCell h k) (Q : Finset (OrientedCell h k)) :
     Prop where
   /-- The pieces cover the subdivided support. -/
@@ -254,7 +263,7 @@ end IsOrientedSubdivision
 
 end OrientedCell
 
-/-- A nonempty rational-normal polyhedron of codimension `k` admits a conormal
+/-- A nonempty rational-normal polyhedron of codimension {lean}`k` admits a conormal
 orientation, hence is the carrier of an oriented cell. -/
 theorem IsRationalNormalPolyhedron.exists_orientedCell
     {h : TauCeti.Toric.IsIntegralLattice i} {P : Set V} {k : ℕ}
@@ -283,15 +292,16 @@ open OrientedCell
 variable (R : Type*) [Ring R] (h : TauCeti.Toric.IsIntegralLattice i)
   (E : Type*) [AddCommGroup E] [Module R E] (k : ℕ)
 
-/-- The relators of polyhedral cochains: reversal `(σ.reverse, c) + (σ, c)` and
-subdivision `(σ, c) - ∑ τ ∈ Q, (τ, c)`. Additivity in the coefficient holds already in the
+/-- The relators of polyhedral cochains: reversal
+$`(\operatorname{reverse}(\sigma), c) + (\sigma, c)` and subdivision
+$`(\sigma, c) - \sum_{\tau \in Q} (\tau, c)`. Additivity in the coefficient holds already in the
 finitely supported functions. The set of relators does not depend on a ring of scalars. -/
 def cochainRelators : Set (OrientedCell h k →₀ E) :=
   {x | ∃ (σ : OrientedCell h k) (c : E), x = Finsupp.single σ.reverse c + Finsupp.single σ c} ∪
     {x | ∃ (σ : OrientedCell h k) (Q : Finset (OrientedCell h k)) (c : E),
       IsOrientedSubdivision σ Q ∧ x = Finsupp.single σ c - ∑ τ ∈ Q, Finsupp.single τ c}
 
-/-- Membership in `cochainRelators`: a reversal or a subdivision relator. -/
+/-- Membership in {name}`cochainRelators`: a reversal or a subdivision relator. -/
 theorem mem_cochainRelators_iff {x : OrientedCell h k →₀ E} :
     x ∈ cochainRelators h E k ↔
       (∃ (σ : OrientedCell h k) (c : E), x = Finsupp.single σ.reverse c + Finsupp.single σ c) ∨
@@ -299,7 +309,7 @@ theorem mem_cochainRelators_iff {x : OrientedCell h k →₀ E} :
           IsOrientedSubdivision σ Q ∧ x = Finsupp.single σ c - ∑ τ ∈ Q, Finsupp.single τ c :=
   Iff.rfl
 
-/-- The `R`-submodule of relations spanned by `cochainRelators`. -/
+/-- The {lean}`R`-submodule of relations spanned by {name}`cochainRelators`. -/
 def cochainRelations : Submodule R (OrientedCell h k →₀ E) :=
   Submodule.span R (cochainRelators h E k)
 
@@ -322,8 +332,9 @@ theorem cochainRelations_le_iff {p : Submodule R (OrientedCell h k →₀ E)} :
   · rintro ⟨hrev, hsub⟩ x (⟨σ, c, rfl⟩ | ⟨σ, Q, c, hQ, rfl⟩)
     exacts [hrev σ c, hsub σ Q c hQ]
 
-/-- Polyhedral cochains of codimension `k` with coefficients in the `R`-module `E`: finite sums
-of oriented cells with coefficients in `E`, modulo reversal and subdivision. -/
+/-- Polyhedral cochains of codimension {lean}`k` with coefficients in the {lean}`R`-module
+{lean}`E`: finite sums of oriented cells with coefficients in {lean}`E`, modulo reversal and
+subdivision. -/
 def PolyhedralCochain : Type _ :=
   (OrientedCell h k →₀ E) ⧸ cochainRelations R h E k
 
@@ -358,7 +369,8 @@ theorem ofFinsupp_eq_zero_iff {x : OrientedCell h k →₀ E} :
     ofFinsupp (R := R) x = 0 ↔ x ∈ cochainRelations R h E k := by
   rw [← LinearMap.mem_ker, ker_ofFinsupp]
 
-/-- The cochain represented by the generator `(σ, c)`, as a linear map in the coefficient `c`. -/
+/-- The cochain represented by the generator $`(\sigma, c)`, as a linear map in the coefficient
+$`c`. -/
 def mk (σ : OrientedCell h k) : E →ₗ[R] PolyhedralCochain R h E k :=
   ofFinsupp ∘ₗ Finsupp.lsingle σ
 
@@ -427,7 +439,7 @@ theorem lift_comp_mk (σ : OrientedCell h k) : lift φ reverse subdivision ∘�
   ext c
   exact lift_mk φ reverse subdivision σ c
 
-/-- `lift` is the unique linear map with the prescribed values on generators. -/
+/-- {name}`lift` is the unique linear map with the prescribed values on generators. -/
 theorem lift_unique (f : PolyhedralCochain R h E k →ₗ[R] M) (hf : ∀ σ, f ∘ₗ mk σ = φ σ) :
     f = lift φ reverse subdivision :=
   hom_ext fun σ => by rw [hf, lift_comp_mk]
@@ -437,7 +449,8 @@ section map
 variable {E' E'' : Type*} [AddCommGroup E'] [Module R E'] [AddCommGroup E''] [Module R E'']
 
 /-- A linear map of coefficients acts on cochains generator by generator. For coefficients in
-abelian groups, take `R = ℤ` and the `ℤ`-linear map underlying an additive map. -/
+abelian groups, take $`R = \mathbb{Z}` and the $`\mathbb{Z}`-linear map underlying an additive map.
+-/
 def map (f : E →ₗ[R] E') : PolyhedralCochain R h E k →ₗ[R] PolyhedralCochain R h E' k :=
   lift (fun σ => mk σ ∘ₗ f)
     (fun σ => by ext c; simp)
@@ -520,8 +533,8 @@ private theorem smul_mem_span_cochainRelators (r : R) {x : OrientedCell h k →�
   | smul n x _ hx => simpa [smul_comm r n x] using Submodule.smul_mem _ n hx
 
 variable (R h E k) in
-/-- The relations do not depend on the ring of scalars: as additive subgroups, the `R`-relations
-are the `ℤ`-relations. -/
+/-- The relations do not depend on the ring of scalars: as additive subgroups, the
+{lean}`R`-relations are the $`\mathbb{Z}`-relations. -/
 theorem restrictScalars_cochainRelations :
     (cochainRelations R h E k).restrictScalars ℤ = cochainRelations ℤ h E k := by
   refine le_antisymm ?_ (Submodule.span_le_restrictScalars ℤ R _)
@@ -532,8 +545,8 @@ theorem restrictScalars_cochainRelations :
     (Submodule.span_le (p := P) |>.mpr Submodule.subset_span)
 
 variable (R h E k) in
-/-- The `R`-module of cochains has the underlying group of the cochains with coefficients in the
-abelian group `E`. -/
+/-- The {lean}`R`-module of cochains has the underlying group of the cochains with coefficients in
+the abelian group {lean}`E`. -/
 def restrictScalarsEquiv : PolyhedralCochain ℤ h E k ≃+ PolyhedralCochain R h E k :=
   ((Submodule.quotEquivOfEq _ _ (restrictScalars_cochainRelations R h E k).symm).trans
     (Submodule.Quotient.restrictScalarsEquiv ℤ (cochainRelations R h E k))).toAddEquiv
@@ -553,8 +566,8 @@ end restrictScalars
 section top
 
 open Classical in
-/-- The coefficient of a top-codimensional cell at the point `x`, relative to the orientation
-`o`. -/
+/-- The coefficient of a top-codimensional cell at the point {lean}`x`, relative to the orientation
+{lean}`o`. -/
 private def pointValue (x : V) (o : Module.Ray ℝ (V [⋀^Fin k]→ₗ[ℝ] ℝ)) (τ : OrientedCell h k) :
     E →ₗ[R] E :=
   if τ.carrier = {x} then (if τ.orientation = o then LinearMap.id else -LinearMap.id) else 0

@@ -10,47 +10,53 @@ import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
 public import TauCeti.Geometry.Diffeomorphism.Action
 public import TauCeti.GroupTheory.GroupAction.FixingSubgroup
 public import TauCeti.Topology.Algebra.GroupAction.GermKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms fixing a subset pointwise or near the subset
 
-Relative diffeomorphism groups, such as `Diff(M, ∂M)`, are subgroups of the self-diffeomorphism
-group whose elements fix a specified subset pointwise. Mathlib already provides the generic
-pointwise fixing subgroup `fixingSubgroup` for any group action; this file specializes that
-construction to the tautological action of the diffeomorphism group on its manifold.
+Relative diffeomorphism groups, such as $`\operatorname{Diff}(M, \partial M)`, are subgroups of the
+self-diffeomorphism group whose elements fix a specified subset pointwise. Mathlib already provides
+the generic pointwise fixing subgroup {name}`fixingSubgroup` for any group action; this file
+specializes that construction to the tautological action of the diffeomorphism group on its
+manifold.
 
-In particular `Diff(M, ∂M)` is the subgroup fixing the boundary pointwise. Only the group structure
-is treated here: for a compact source manifold,
-`TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Topology` shows that these pointwise fixing
-subgroups are closed in the weak Whitney topology (`Diffeomorph.isClosed_fixingSubgroup`).
+In particular $`\operatorname{Diff}(M, \partial M)` is the subgroup fixing the boundary pointwise.
+Only the group structure is treated here: for a compact source manifold,
+{module -checked}`TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Topology` shows that these
+pointwise fixing subgroups are closed in the weak Whitney topology
+({name (scope := "TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Topology")}`Diffeomorph.isClosed_fixingSubgroup`).
 
-This file also specializes the generic `TauCeti.MulAction.nhdsFixingSubgroup` to the smaller
-subgroup `Diffeomorph.nhdsFixingSubgroup s` of diffeomorphisms that are equal to the identity on
-some neighbourhood of `s`, rather than only on `s` itself.
+This file also specializes the generic {name}`TauCeti.MulAction.nhdsFixingSubgroup` to the smaller
+subgroup {forward}`Diffeomorph.nhdsFixingSubgroup` of $`s`, consisting of diffeomorphisms that are
+equal to the identity on some neighbourhood of $`s`, rather than only on $`s` itself.
 
 ## Main definitions
 
-* `Diffeomorph.fixingSubgroup s`: self-diffeomorphisms fixing every point of `s`.
-* `TauCeti.RelativeDiff I M n s`: the corresponding relative diffeomorphism group,
-  as a type abbreviation for `Diffeomorph.fixingSubgroup s`.
-* `Diffeomorph.nhdsFixingSubgroup s`: self-diffeomorphisms equal to the identity on a neighbourhood
-  of `s`.
+* {forward}`Diffeomorph.fixingSubgroup` of $`s`: self-diffeomorphisms fixing every point of $`s`.
+* {forward}`TauCeti.RelativeDiff` applied to $`I`, $`M`, $`n` and $`s`: the corresponding relative
+  diffeomorphism group, as a type abbreviation for {forward}`Diffeomorph.fixingSubgroup` of $`s`.
+* {forward}`Diffeomorph.nhdsFixingSubgroup` of $`s`: self-diffeomorphisms equal to the identity on a
+  neighbourhood of $`s`.
 
 ## Main results
 
-* `Diffeomorph.mem_fixingSubgroup_iff`: membership is the pointwise equation `∀ x ∈ s, f x = x`.
-* `Diffeomorph.fixingSubgroup_empty` / `Diffeomorph.fixingSubgroup_univ`: the empty-set fixer is all
-  of `Diff(M)`, and
-  the whole-space fixer is trivial.
-* `Diffeomorph.fixingSubgroup_antitone`: fixing a larger set gives a smaller subgroup.
-* `Diffeomorph.fixingSubgroup_le_stabilizer`: pointwise fixing a subset implies stabilizing it
-  setwise.
-* `Diffeomorph.toHomeomorph_mem_fixingSubgroup`: forgetting smoothness sends a relative
+* {forward}`Diffeomorph.mem_fixingSubgroup_iff`: membership is the pointwise equation
+  $`\forall x \in s,\ f(x) = x`.
+* {forward}`Diffeomorph.fixingSubgroup_empty` / {forward}`Diffeomorph.fixingSubgroup_univ`: the
+  empty-set fixer is all of $`\operatorname{Diff}(M)`, and the whole-space fixer is trivial.
+* {forward}`Diffeomorph.fixingSubgroup_antitone`: fixing a larger set gives a smaller subgroup.
+* {forward}`Diffeomorph.fixingSubgroup_le_stabilizer`: pointwise fixing a subset implies stabilizing
+  it setwise.
+* {forward}`Diffeomorph.toHomeomorph_mem_fixingSubgroup`: forgetting smoothness sends a relative
   diffeomorphism to the corresponding relative homeomorphism.
-* `Diffeomorph.nhdsFixingSubgroup_antitone`, `Diffeomorph.nhdsFixingSubgroup_union`: being the
-  identity near a larger set, or near a union, gives a smaller subgroup, or the intersection.
-* `Diffeomorph.nhdsFixingSubgroup_le_fixingSubgroup`: being the identity near `s` implies fixing
-  `s` pointwise.
+* {forward}`Diffeomorph.nhdsFixingSubgroup_antitone`,
+  {forward}`Diffeomorph.nhdsFixingSubgroup_union`: being the identity near a larger set, or near a
+  union, gives a smaller subgroup, or the intersection.
+* {forward}`Diffeomorph.nhdsFixingSubgroup_le_fixingSubgroup`: being the identity near $`s` implies
+  fixing $`s` pointwise.
 -/
 
 public section
@@ -64,21 +70,21 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Diffeomorph
 
-/-- The subgroup of self-diffeomorphisms fixing every point of `s`.
+/-- The subgroup of self-diffeomorphisms fixing every point of {lean}`s`.
 
-This is Mathlib's generic `fixingSubgroup`, specialized to the tautological action of
-`M ≃ₘ^n⟮I, I⟯ M` on `M`. For a boundary set this is the algebraic part of the relative
-diffeomorphism group `Diff(M, ∂M)`. -/
+This is Mathlib's generic {name}`fixingSubgroup`, specialized to the tautological action of
+{lean}`M ≃ₘ^n⟮I, I⟯ M` on {lean}`M`. For a boundary set this is the algebraic part of the relative
+diffeomorphism group $`\operatorname{Diff}(M, \partial M)`. -/
 abbrev fixingSubgroup (s : Set M) : Subgroup (M ≃ₘ^n⟮I, I⟯ M) :=
   _root_.fixingSubgroup (M ≃ₘ^n⟮I, I⟯ M) s
 
-/-- Membership in the pointwise fixing subgroup is the pointwise fixedness equation on `s`. -/
+/-- Membership in the pointwise fixing subgroup is the pointwise fixedness equation on {lean}`s`. -/
 @[simp]
 theorem mem_fixingSubgroup_iff {s : Set M} {f : M ≃ₘ^n⟮I, I⟯ M} :
     f ∈ fixingSubgroup (I := I) (n := n) s ↔ ∀ x ∈ s, f x = x := by
   simp [fixingSubgroup, _root_.mem_fixingSubgroup_iff]
 
-/-- A member of `fixingSubgroup s` fixes each point of `s`. -/
+/-- A member of {lean}`fixingSubgroup (I := I) (n := n) s` fixes each point of {lean}`s`. -/
 theorem apply_eq_of_mem_fixingSubgroup {s : Set M} {f : M ≃ₘ^n⟮I, I⟯ M}
     (hf : f ∈ fixingSubgroup (I := I) (n := n) s) {x : M} (hx : x ∈ s) : f x = x :=
   (mem_fixingSubgroup_iff.mp hf) x hx
@@ -116,7 +122,7 @@ theorem fixingSubgroup_le_stabilizer (s : Set M) :
       MulAction.stabilizer (M ≃ₘ^n⟮I, I⟯ M) s := by
   exact MulAction.fixingSubgroup_le_stabilizer (M ≃ₘ^n⟮I, I⟯ M) s
 
-/-- Fixing `s ∪ t` pointwise is the same as fixing both `s` and `t` pointwise. -/
+/-- Fixing $`s \cup t` pointwise is the same as fixing both {lean}`s` and {lean}`t` pointwise. -/
 @[simp]
 theorem fixingSubgroup_union (s t : Set M) :
     fixingSubgroup (I := I) (n := n) (s ∪ t) =
@@ -151,16 +157,18 @@ theorem toRelativeHomeomorphHom_apply (s : Set M) (f : fixingSubgroup (I := I) (
   ext x
   simp [toRelativeHomeomorphHom, toHomeomorphHom_apply]
 
-/-- The subgroup of self-diffeomorphisms equal to the identity on a neighbourhood of `s`. For the
-boundary of a manifold these are the diffeomorphisms that are the identity near the boundary, the
-group of Smale's theorem on the diffeomorphisms of the square.
+/-- The subgroup of self-diffeomorphisms equal to the identity on a neighbourhood of {lean}`s`. For
+the boundary of a manifold these are the diffeomorphisms that are the identity near the boundary,
+the group of Smale's theorem on the diffeomorphisms of the square.
 
-This is the generic `TauCeti.MulAction.nhdsFixingSubgroup`, the intersection over `x ∈ s` of the
-germ kernels, specialized to the tautological action of `M ≃ₘ^n⟮I, I⟯ M` on `M`. -/
+This is the generic {name}`TauCeti.MulAction.nhdsFixingSubgroup`, the intersection over $`x \in s`
+of the germ kernels, specialized to the tautological action of {lean}`M ≃ₘ^n⟮I, I⟯ M` on {lean}`M`.
+-/
 abbrev nhdsFixingSubgroup (s : Set M) : Subgroup (M ≃ₘ^n⟮I, I⟯ M) :=
   TauCeti.MulAction.nhdsFixingSubgroup (M ≃ₘ^n⟮I, I⟯ M) s
 
-/-- Membership in `nhdsFixingSubgroup s` is being the identity on a neighbourhood of `s`. -/
+/-- Membership in {lean}`nhdsFixingSubgroup (I := I) (n := n) s` is being the identity on a
+neighbourhood of {lean}`s`. -/
 theorem mem_nhdsFixingSubgroup_iff {s : Set M} {f : M ≃ₘ^n⟮I, I⟯ M} :
     f ∈ nhdsFixingSubgroup (I := I) (n := n) s ↔ ∀ᶠ x in 𝓝ˢ s, f x = x := by
   simp only [nhdsFixingSubgroup, TauCeti.MulAction.mem_nhdsFixingSubgroup_iff, smul_def]
@@ -180,13 +188,14 @@ theorem nhdsFixingSubgroup_univ :
     nhdsFixingSubgroup (I := I) (M := M) (n := n) (Set.univ : Set M) = ⊥ :=
   TauCeti.MulAction.nhdsFixingSubgroup_univ (M ≃ₘ^n⟮I, I⟯ M) M
 
-/-- Being the identity near `s ∪ t` is the same as being the identity near `s` and near `t`. -/
+/-- Being the identity near $`s \cup t` is the same as being the identity near {lean}`s` and near
+{lean}`t`. -/
 theorem nhdsFixingSubgroup_union (s t : Set M) :
     nhdsFixingSubgroup (I := I) (n := n) (s ∪ t) =
       nhdsFixingSubgroup (I := I) (n := n) s ⊓ nhdsFixingSubgroup (I := I) (n := n) t :=
   TauCeti.MulAction.nhdsFixingSubgroup_union s t
 
-/-- A diffeomorphism equal to the identity near `s` fixes `s` pointwise. -/
+/-- A diffeomorphism equal to the identity near {lean}`s` fixes {lean}`s` pointwise. -/
 theorem nhdsFixingSubgroup_le_fixingSubgroup (s : Set M) :
     nhdsFixingSubgroup (I := I) (n := n) s ≤ fixingSubgroup (I := I) (n := n) s :=
   TauCeti.MulAction.nhdsFixingSubgroup_le_fixingSubgroup s
@@ -195,7 +204,7 @@ end Diffeomorph
 
 namespace TauCeti
 
-/-- The relative diffeomorphism group fixing the subset `s` pointwise. -/
+/-- The relative diffeomorphism group fixing the subset {lean}`s` pointwise. -/
 abbrev RelativeDiff (I : ModelWithCorners 𝕜 E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (n : ℕ∞ω) (s : Set M) : Type _ :=
   _root_.fixingSubgroup (M ≃ₘ^n⟮I, I⟯ M) s
@@ -207,7 +216,7 @@ theorem RelativeDiff.apply_eq {s : Set M}
     (f : M ≃ₘ^n⟮I, I⟯ M) x = x :=
   Diffeomorph.apply_eq_of_mem_fixingSubgroup f.property hx
 
-/-- The relative diffeomorphism group inherits pointwise continuity of its action on `M`. -/
+/-- The relative diffeomorphism group inherits pointwise continuity of its action on {lean}`M`. -/
 abbrev RelativeDiff.continuousConstSMul (s : Set M) :
     ContinuousConstSMul (RelativeDiff (𝕜 := 𝕜) (I := I) M n s) M :=
   inferInstance

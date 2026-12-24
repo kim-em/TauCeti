@@ -10,67 +10,70 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedHessian
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.LinearEquation
 import TauCeti.Geometry.Symplectic.Manifold.Flat.Apply
 import TauCeti.Topology.VectorBundle.Coordinates.Apply
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact flows with a prescribed linearization along a submanifold
 
-Let `α` be a contact form on a Hausdorff, second countable, finite-dimensional manifold `M`
-without boundary, with contact hyperplanes `ξ = ker α`, and let `i : Q → M` be a smooth embedding
-of a finite-dimensional smooth manifold `Q` without boundary, with closed image. Along the image,
-prescribe a time-dependent family of endomorphisms `L u q` of `T_{i q} M`, jointly smooth in
-`(u, q)` in tangent coordinates, such that
+Let $`\alpha` be a contact form on a Hausdorff, second countable, finite-dimensional manifold $`M`
+without boundary, with contact hyperplanes $`\xi = \ker \alpha`, and let $`i : Q \to M` be a smooth
+embedding of a finite-dimensional smooth manifold $`Q` without boundary, with closed image. Along
+the image, prescribe a time-dependent family of endomorphisms $`L(u, q)` of $`T_{i q} M`, jointly
+smooth in $`(u, q)` in tangent coordinates, such that
 
-* `L u q` takes values in `ξ_{i q}`;
-* the bilinear form `(v, w) ↦ dα(L u q v, w)` is symmetric;
-* `L u q` vanishes on the tangent space `d i_q (T_q Q)` of the submanifold.
+* $`L(u, q)` takes values in $`\xi_{i q}`;
+* the bilinear form $`(v, w) \mapsto d\alpha(L(u, q)\, v, w)` is symmetric;
+* $`L(u, q)` vanishes on the tangent space $`d i_q (T_q Q)` of the submanifold.
 
-Since `dα` is nondegenerate on `ξ` and vanishes on the Reeb direction, the first two conditions
-say that `L u q` maps into `ξ`, kills the Reeb vector, and is infinitesimally symplectic on
-`(ξ, dα)`; with the third, it also takes values in the `dα`-orthogonal of the tangent space of the
-submanifold.
+Since $`d\alpha` is nondegenerate on $`\xi` and vanishes on the Reeb direction, the first two
+conditions say that $`L(u, q)` maps into $`\xi`, kills the Reeb vector, and is infinitesimally
+symplectic on $`(\xi, d\alpha)`; with the third, it also takes values in the $`d\alpha`-orthogonal
+of the tangent space of the submanifold.
 
 This file realizes any such family by a contactomorphism germ
-(`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`): for
-all times `s` and `t` there is a partial diffeomorphism `φ` whose source and target are open
-neighbourhoods of `i(Q)`, which fixes `i(Q)` pointwise, pulls `α` back to a positive multiple of
-itself, equal to `α` itself along `i(Q)`, and whose differential at `i q` is `A(t)` for the
-solution `A` of the linear equation `A' = L(u, q) A` with `A(s) = 1`. Neither `Q` nor `M` need be
-compact.
+({forward}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`):
+for all times $`s` and $`t` there is a partial diffeomorphism $`\varphi` whose source and target are
+open neighbourhoods of $`i(Q)`, which fixes $`i(Q)` pointwise, pulls $`\alpha` back to a positive
+multiple of itself, equal to $`\alpha` itself along $`i(Q)`, and whose differential at $`i(q)` is
+$`A(t)` for the solution $`A` of the linear equation $`A' = L(u, q) A` with $`A(s) = 1`. Neither
+$`Q` nor $`M` need be compact.
 
-**Construction.** The forms `S u q (v, w) = -dα(L u q v, w)` are symmetric, vanish on the tangent
-space of the submanifold, and are smooth in tangent coordinates, so they are the critical Hessians
-of a jointly smooth time-dependent function `G` vanishing to first order along `i(Q)`
-(`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`). The time map `φ` of the
-contact Hamiltonian vector fields of `G` is defined near `i(Q)`, since the trajectories there are
-stationary and the flow domain is open
-(`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero`).
-The differentials `dφ_{s,u}(i q)` solve the variational equation whose velocity is determined by
-the Hessian of `G_u`
-(`hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff`, in the namespace
-`TauCeti.SmoothForm.IsContactForm`);
-for these Hessians the velocity is `L u q`, and uniqueness of solutions of linear equations
-identifies the differentials with `A`
-(`TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`, which uses that
-`L u q` is continuous in `u`, `TauCeti.Manifold.continuous_of_continuousAt_inTangentCoordinates`).
+*Construction.* The forms $`S(u, q)(v, w) = -d\alpha(L(u, q)\, v, w)` are symmetric, vanish on the
+tangent space of the submanifold, and are smooth in tangent coordinates, so they are the critical
+Hessians of a jointly smooth time-dependent function $`G` vanishing to first order along $`i(Q)`
+({name}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`). The time map
+$`\varphi` of the contact Hamiltonian vector fields of $`G` is defined near $`i(Q)`, since the
+trajectories there are stationary and the flow domain is open
+({name}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_of_jet_eq_zero`).
+The differentials $`d\varphi_{s,u}(i(q))` solve the variational equation whose velocity is
+determined by the Hessian of $`G_u`
+({name (full := TauCeti.SmoothForm.IsContactForm.hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff)}`hasDerivAt_mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_iff`,
+in the namespace {name}`TauCeti.SmoothForm.IsContactForm`); for these Hessians the velocity is
+$`L(u, q)`, and uniqueness of solutions of linear equations identifies the differentials with $`A`
+({name}`TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`, which uses
+that $`L(u, q)` is continuous in $`u`,
+{name}`TauCeti.Manifold.continuous_of_continuousAt_inTangentCoordinates`).
 
-This is the correcting flow of the isotropic neighbourhood theorem of contact geometry: there `L`
+This is the correcting flow of the isotropic neighbourhood theorem of contact geometry: there $`L`
 is a path of infinitesimally symplectic endomorphisms of the conformal symplectic normal bundle,
 extended by zero on the tangent space of the submanifold and on the Reeb direction, and the flow
 realizes the corresponding path of symplectic normal maps. At a single point, with the normal data
 given explicitly, the differential is computed in
-`TauCeti.SmoothForm.IsContactForm.mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_apply`.
+{name (scope := "TauCeti.Geometry.Contact.Hamiltonian.NormalMap")}`TauCeti.SmoothForm.IsContactForm.mfderiv_timeDependentFlowOf_contactHamiltonianVectorField_apply`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`: a
-  contactomorphism germ fixing a closed embedded submanifold, with differential along it the
+* {forward}`TauCeti.SmoothForm.IsContactForm.exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq`:
+  a contactomorphism germ fixing a closed embedded submanifold, with differential along it the
   solution of a prescribed linear equation.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem, Theorem 2.5.8, and its proof).
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
 -/
 
@@ -94,10 +97,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {L : ℝ → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q)}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The forms `-dα(L ·, ·)` are smooth in tangent coordinates.** If the endomorphisms `L u q` of
-`T_{i q} M` are jointly smooth in `(u, q)` in tangent coordinates, then so are the bilinear forms
-`(v, w) ↦ -dα(L u q v, w)`, in the form used by
-`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
+/-- *The forms $`-d\alpha(L \cdot, \cdot)` are smooth in tangent coordinates.* If the endomorphisms
+$`L(u, q)` of $`T_{i q} M` are jointly smooth in $`(u, q)` in tangent coordinates, then so are the
+bilinear forms $`(v, w) \mapsto -d\alpha(L(u, q)\, v, w)`, in the form used by
+{name}`TauCeti.SmoothEmbedding.exists_contMDiff_uncurry_criticalHessian_eq`. -/
 private theorem exists_contMDiffAt_neg_flat_comp
     (hL : ∀ p₀ : ℝ × Q, ContMDiffAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, E →L[ℝ] E) ∞
       (inTangentCoordinates I I (fun p : ℝ × Q ↦ i p.2) (fun p ↦ i p.2)
@@ -132,17 +135,17 @@ private theorem exists_contMDiffAt_neg_flat_comp
 variable [I.Boundaryless] [T2Space M] [FiniteDimensional ℝ E'] [J.Boundaryless]
   [IsManifold J ∞ Q]
 
-/-- **A contactomorphism germ with prescribed linearization along a closed embedded
-submanifold.** Let `α` be a contact form on a Hausdorff, second countable, finite-dimensional
-manifold without boundary, and `i : Q → M` a smooth embedding of a finite-dimensional smooth
-manifold `Q` without boundary, with closed image. Let `L u q` be
-endomorphisms of `T_{i q} M`, jointly smooth in `(u, q)` in tangent coordinates, with values in the
-contact hyperplane `ξ_{i q} = ker α_{i q}`, with `(v, w) ↦ dα(L u q v, w)` symmetric, and vanishing
-on the tangent space of the submanifold. Then for all times `s` and `t` there is a partial
-diffeomorphism `φ` of `M` whose source and target contain `i(Q)`, which fixes `i(Q)` pointwise,
-pulls `α` back to a positive multiple of `α` on its source and to `α` itself at the points of
-`i(Q)`, and whose differential at `i q` is `A(t)` for every solution `A` of `A' = L(u, q) A` with
-`A(s) = 1`. -/
+/-- *A contactomorphism germ with prescribed linearization along a closed embedded submanifold.* Let
+{lean}`α` be a contact form on a Hausdorff, second countable, finite-dimensional manifold without
+boundary, and $`i : Q \to M` a smooth embedding of a finite-dimensional smooth manifold {lean}`Q`
+without boundary, with closed image. Let $`L(u, q)` be endomorphisms of $`T_{i q} M`, jointly smooth
+in $`(u, q)` in tangent coordinates, with values in the contact hyperplane
+$`\xi_{i q} = \ker \alpha_{i q}`, with $`(v, w) \mapsto d\alpha(L(u, q)\, v, w)` symmetric, and
+vanishing on the tangent space of the submanifold. Then for all times {lean}`s` and {lean}`t` there
+is a partial diffeomorphism $`\varphi` of {lean}`M` whose source and target contain $`i(Q)`, which
+fixes $`i(Q)` pointwise, pulls {lean}`α` back to a positive multiple of {lean}`α` on its source and
+to {lean}`α` itself at the points of $`i(Q)`, and whose differential at $`i(q)` is $`A(t)` for every
+solution $`A` of $`A' = L(u, q) A` with $`A(s) = 1`. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_mfderiv_eq [SecondCountableTopology M]
     (hα : α.IsContactForm) (i : SmoothEmbedding J I ∞ Q M) (hi : _root_.IsClosed (range i))
     (L : ℝ → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q))

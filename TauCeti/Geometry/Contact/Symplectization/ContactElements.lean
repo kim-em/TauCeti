@@ -12,70 +12,88 @@ public import TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectizat
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectization of the space of contact elements of the plane
 
-The space of contact elements of the plane is `M = ℝ² × ℝP¹`, modelled as `ℝ² × AddCircle π`,
-with the contact structure `ξ` of tangent vectors whose `ℝ²`-component lies on the contact
-element at their base point (`TauCeti.contactElementDistribution`). This contact structure is not
-coorientable, so its symplectization is not a product `ℝ × M` trivialized by a contact form: it is
-the complement `ξ⁰ ∖ 0` of the zero section in the annihilator line of `ξ`
-(`TauCeti.IsContactDistribution.annihilatorPunctured`), with the tautological one-form `θ`. This
-file identifies it with the punctured cotangent bundle `T*ℝ² ∖ 0` of the plane, carrying `θ` to the
-Liouville form `p₁ dx + p₂ dy`.
+The space of contact elements of the plane is $`M = \mathbb{R}^2 \times \mathbb{R}P^1`, modelled as
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`, with the contact structure $`\xi` of tangent
+vectors whose $`\mathbb{R}^2`-component lies on the contact element at their base point
+({name}`TauCeti.contactElementDistribution`). This contact structure is not coorientable, so its
+symplectization is not a product $`\mathbb{R} \times M` trivialized by a contact form: it is the
+complement $`\xi^0 \setminus 0` of the zero section in the annihilator line of $`\xi`
+({name}`TauCeti.IsContactDistribution.annihilatorPunctured`), with the tautological one-form
+$`\theta`. This file identifies it with the punctured cotangent bundle
+$`T\cdot\mathbb{R}^2 \setminus 0` of the plane, carrying $`\theta` to the Liouville form
+$`p_1 dx + p_2 dy`.
 
-A nonzero covector `p` of `ℝ²` determines the line `ker p`, a contact element of the plane. Its
-angle class `contactElementOfCovector p ∈ ℝ / πℤ` is the class of the argument of
-`(p(1, 0), p(0, 1))`, so that `contactElementLine (contactElementOfCovector p) = ker p`
-(`TauCeti.contactElementLine_contactElementOfCovector`). It depends smoothly on `p ≠ 0`
-(`TauCeti.contMDiffAt_contactElementOfCovector`): near a covector the class is that of a local
-smooth branch of the argument of either `(p(1, 0), p(0, 1))` or its negative, and the two branches
-differ by `π`, which is zero in `ℝ / πℤ`.
+A nonzero covector $`p` of $`\mathbb{R}^2` determines the line $`\ker p`, a contact element of the
+plane. Its angle class $`\operatorname{contactElementOfCovector}(p) \in \mathbb{R} / \pi\mathbb{Z}`
+is the class of the argument of $`(p(1, 0), p(0, 1))`, so that
+$`\operatorname{contactElementLine}(\operatorname{contactElementOfCovector}(p)) = \ker p`
+({forward}`TauCeti.contactElementLine_contactElementOfCovector`). It depends smoothly on $`p \ne 0`
+({forward}`TauCeti.contMDiffAt_contactElementOfCovector`): near a covector the class is that of a
+local smooth branch of the argument of either $`(p(1, 0), p(0, 1))` or its negative, and the two
+branches differ by $`\pi`, which is zero in $`\mathbb{R} / \pi\mathbb{Z}`.
 
-The map `Φ` (`TauCeti.cotangentToContactElementAnnihilator`) sends a nonzero covector `p` at `q` to
-the covector `(u, w) ↦ p(u)` at the contact element `(q, ker p)`. This covector vanishes on `ξ`,
-since `ξ` consists of the vectors whose `ℝ²`-component lies on `ker p`; it is the pullback of `p`
-along the projection `M → ℝ²`. The map `Φ` is smooth, and it pulls `θ` back to the Liouville form
-`λ` of `T*ℝ²` (`TauCeti.mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm`):
-`θ` evaluates a covector on the projection of a tangent vector to `M`, and the projection of `Φ`
-followed by the projection `M → ℝ²` is the projection of `T*ℝ²`. So `Φ` pulls `dθ` back to `dλ`,
-which is nondegenerate, and its differential is injective, hence bijective between these
-four-dimensional spaces. The map is injective, and its image is all of `ξ⁰ ∖ 0`
-(`TauCeti.range_cotangentToContactElementAnnihilator`): a nonzero covector `z` annihilating `ξ` at
-`(q, θ)` vanishes on the fibre direction, so it is the pullback of the covector `p = z(·, 0)` of
-`ℝ²`, and `ker p` contains, hence is, the contact element `θ`. Therefore `Φ` is a diffeomorphism
-`T*ℝ² ∖ 0 ≃ ξ⁰ ∖ 0` (`TauCeti.contactElementSymplectizationDiffeomorph`) carrying `θ` to the
-Liouville form and `dθ` to `dλ = -ω`.
+The map $`\Phi` ({forward}`TauCeti.cotangentToContactElementAnnihilator`) sends a nonzero covector
+$`p` at $`q` to the covector $`(u, w) \mapsto p(u)` at the contact element $`(q, \ker p)`. This
+covector vanishes on $`\xi`, since $`\xi` consists of the vectors whose $`\mathbb{R}^2`-component
+lies on $`\ker p`; it is the pullback of $`p` along the projection $`M \to \mathbb{R}^2`. The map
+$`\Phi` is smooth, and it pulls $`\theta` back to the Liouville form $`\lambda` of
+$`T\cdot\mathbb{R}^2`
+({forward}`TauCeti.mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm`):
+$`\theta` evaluates a covector on the projection of a tangent vector to $`M`, and the projection of
+$`\Phi` followed by the projection $`M \to \mathbb{R}^2` is the projection of $`T\cdot\mathbb{R}^2`.
+So $`\Phi` pulls $`d\theta` back to $`d\lambda`, which is nondegenerate, and its differential is
+injective, hence bijective between these four-dimensional spaces. The map is injective, and its
+image is all of $`\xi^0 \setminus 0`
+({forward}`TauCeti.range_cotangentToContactElementAnnihilator`): a nonzero covector $`z`
+annihilating $`\xi` at $`(q, \theta)` vanishes on the fibre direction, so it is the pullback of the
+covector $`p = z(\cdot, 0)` of $`\mathbb{R}^2`, and $`\ker p` contains, hence is, the contact
+element $`\theta`. Therefore $`\Phi` is a diffeomorphism
+$`T\cdot\mathbb{R}^2 \setminus 0 \simeq \xi^0 \setminus 0`
+({forward}`TauCeti.contactElementSymplectizationDiffeomorph`) carrying $`\theta` to the Liouville
+form and $`d\theta` to $`d\lambda = -\omega`.
 
 ## Main definitions
 
-* `TauCeti.contactElementOfCovector`: the contact element `ker p` of a covector `p` of `ℝ²`, as
-  an angle class.
-* `TauCeti.cotangentToContactElementAnnihilator`: the map `T*ℝ² ∖ 0 → ξ⁰`,
-  `p_q ↦ (p ∘ dπ)_(q, ker p)`.
-* `TauCeti.contactElementSymplectizationDiffeomorph`: the diffeomorphism `T*ℝ² ∖ 0 ≃ ξ⁰ ∖ 0`.
+* {forward}`TauCeti.contactElementOfCovector`: the contact element $`\ker p` of a covector $`p` of
+  $`\mathbb{R}^2`, as an angle class.
+* {forward}`TauCeti.cotangentToContactElementAnnihilator`: the map
+  $`T\cdot\mathbb{R}^2 \setminus 0 \to \xi^0`, $`p_q \mapsto (p \circ d\pi)_{(q, \ker p)}`.
+* {forward}`TauCeti.contactElementSymplectizationDiffeomorph`: the diffeomorphism
+  $`T\cdot\mathbb{R}^2 \setminus 0 \simeq \xi^0 \setminus 0`.
 
 ## Main results
 
-* `TauCeti.contactElementLine_contactElementOfCovector`: the contact element of `p` is `ker p`.
-* `TauCeti.contMDiffAt_contactElementOfCovector`: it depends smoothly on `p ≠ 0`.
-* `TauCeti.contMDiff_cotangentToContactElementAnnihilator`,
-  `TauCeti.cotangentToContactElementAnnihilator_injective`: `Φ` is smooth and injective.
-* `TauCeti.coe_contactElementSymplectizationDiffeomorph_symm_apply`: the inverse diffeomorphism
-  sends a covector `w` of `ξ⁰ ∖ 0` over `(q, θ)` to the covector `u ↦ w(u, 0)` at `q`.
-* `TauCeti.mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm`: `Φ^* θ = λ`.
-* `TauCeti.range_cotangentToContactElementAnnihilator`: the image of `Φ` is `ξ⁰ ∖ 0`.
-* `TauCeti.mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleForm`,
-  `TauCeti.mpullback_contactElementSymplectizationDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm`:
-  the diffeomorphism carries `θ` to the Liouville form of `T*ℝ²` and `dθ` to `dλ = -ω`.
+* {forward}`TauCeti.contactElementLine_contactElementOfCovector`: the contact element of $`p` is
+  $`\ker p`.
+* {forward}`TauCeti.contMDiffAt_contactElementOfCovector`: it depends smoothly on $`p \ne 0`.
+* {forward}`TauCeti.contMDiff_cotangentToContactElementAnnihilator`,
+  {forward}`TauCeti.cotangentToContactElementAnnihilator_injective`: $`\Phi` is smooth and
+  injective.
+* {forward}`TauCeti.coe_contactElementSymplectizationDiffeomorph_symm_apply`: the inverse
+  diffeomorphism sends a covector $`w` of $`\xi^0 \setminus 0` over $`(q, \theta)` to the covector
+  $`u \mapsto w(u, 0)` at $`q`.
+* {forward}`TauCeti.mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm`:
+  $`\Phi^* \theta = \lambda`.
+* {forward}`TauCeti.range_cotangentToContactElementAnnihilator`: the image of $`\Phi` is
+  $`\xi^0 \setminus 0`.
+* {forward}`TauCeti.mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleForm`,
+  {forward}`TauCeti.mpullback_contactElementSymplectizationDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm`:
+  the diffeomorphism carries $`\theta` to the Liouville form of $`T\cdot\mathbb{R}^2` and $`d\theta`
+  to $`d\lambda = -\omega`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Springer GTM 60 (1989),
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Springer GTM 60 (1989),
   Appendix 4 (the symplectification of the manifold of contact elements as the cotangent bundle
   with the zero section removed).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.2 (the space of contact elements).
 -/
 
@@ -94,14 +112,15 @@ local instance : Fact (0 < π) := ⟨pi_pos⟩
 
 /-! ### The contact element of a covector -/
 
-/-- The **contact element of a covector** `p` of the plane, as an angle class: the class in
-`ℝ / πℤ` of the argument of `(p(1, 0), p(0, 1))`. For `p ≠ 0` it is the class of the contact
-element `ker p` (`TauCeti.contactElementLine_contactElementOfCovector`), and this characterizes
-it (`TauCeti.contactElementOfCovector_eq_iff`). The zero covector gets the junk value `0`. -/
+/-- The *contact element of a covector* {lean}`p` of the plane, as an angle class: the class in
+$`\mathbb{R} / \pi\mathbb{Z}` of the argument of $`(p(1, 0), p(0, 1))`. For $`p \ne 0` it is the
+class of the contact element $`\ker p`
+({forward}`TauCeti.contactElementLine_contactElementOfCovector`), and this characterizes it
+({forward}`TauCeti.contactElementOfCovector_eq_iff`). The zero covector gets the junk value $`0`. -/
 def contactElementOfCovector (p : (ℝ × ℝ) →L[ℝ] ℝ) : AddCircle π :=
   (Complex.arg ⟨p (1, 0), p (0, 1)⟩ : ℝ)
 
-/-- **The contact element of a nonzero covector is its kernel.** -/
+/-- *The contact element of a nonzero covector is its kernel.* -/
 theorem contactElementLine_contactElementOfCovector {p : (ℝ × ℝ) →L[ℝ] ℝ} (hp : p ≠ 0) :
     contactElementLine (contactElementOfCovector p) = LinearMap.ker (p : (ℝ × ℝ) →ₗ[ℝ] ℝ) := by
   set c : ℂ := ⟨p (1, 0), p (0, 1)⟩
@@ -120,15 +139,15 @@ theorem contactElementLine_contactElementOfCovector {p : (ℝ × ℝ) →L[ℝ] 
     ring
   rw [key, div_eq_zero_iff, or_iff_left hn]
 
-/-- The contact element of a nonzero covector `p` is the angle class `θ` exactly when the contact
-element `contactElementLine θ` is the kernel of `p`. -/
+/-- The contact element of a nonzero covector {lean}`p` is the angle class {lean}`θ` exactly when
+the contact element {lean}`contactElementLine θ` is the kernel of {lean}`p`. -/
 theorem contactElementOfCovector_eq_iff {p : (ℝ × ℝ) →L[ℝ] ℝ} (hp : p ≠ 0) {θ : AddCircle π} :
     contactElementOfCovector p = θ ↔
       contactElementLine θ = LinearMap.ker (p : (ℝ × ℝ) →ₗ[ℝ] ℝ) := by
   rw [← contactElementLine_contactElementOfCovector hp, contactElementLine_injective.eq_iff,
     eq_comm]
 
-/-- **The contact element of a covector depends smoothly on the covector** away from zero. -/
+/-- *The contact element of a covector depends smoothly on the covector* away from zero. -/
 theorem contMDiffAt_contactElementOfCovector {p : (ℝ × ℝ) →L[ℝ] ℝ} (hp : p ≠ 0)
     {n : WithTop ℕ∞} : ContMDiffAt 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ) 𝓘(ℝ) n contactElementOfCovector p := by
   -- The coordinates `(p(1, 0), p(0, 1))` of a covector, as a complex number.
@@ -151,14 +170,14 @@ theorem contMDiffAt_contactElementOfCovector {p : (ℝ × ℝ) →L[ℝ] ℝ} (h
 
 /-! ### The map from the punctured cotangent bundle of the plane -/
 
-/-- `C^(∞ + 1)` charts, needed by the annihilator bundle construction of
-`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts, needed by the annihilator bundle construction of
+{name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle` at smoothness $`\infty`. -/
 local instance : IsManifold (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((∞ : WithTop ℕ∞) + 1)
     ((ℝ × ℝ) × AddCircle π) :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- The annihilator line `ξ⁰` of the contact structure of the space of contact elements, as a fibre
-bundle of rank one (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`). -/
+/-- The annihilator line $`\xi^0` of the contact structure of the space of contact elements, as a
+fibre bundle of rank one ({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`). -/
 local instance instFiberBundleAnnihilatorSpaceContactElementDistribution :
     FiberBundle (Fin 1 → ℝ) fun x : (ℝ × ℝ) × AddCircle π ↦
       annihilatorSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution x :=
@@ -166,8 +185,8 @@ local instance instFiberBundleAnnihilatorSpaceContactElementDistribution :
     |>.annihilatorFiberBundle
       (isContactDistribution_contactElementDistribution (n := ∞)).finrank_sub_one_add_one
 
-/-- The annihilator line `ξ⁰` of the contact structure of the space of contact elements is a
-vector bundle (`TauCeti.IsContMDiffDistribution.annihilatorVectorBundle`). -/
+/-- The annihilator line $`\xi^0` of the contact structure of the space of contact elements is a
+vector bundle ({name}`TauCeti.IsContMDiffDistribution.annihilatorVectorBundle`). -/
 local instance instVectorBundleAnnihilatorSpaceContactElementDistribution :
     VectorBundle ℝ (Fin 1 → ℝ) fun x : (ℝ × ℝ) × AddCircle π ↦
       annihilatorSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution x :=
@@ -175,8 +194,8 @@ local instance instVectorBundleAnnihilatorSpaceContactElementDistribution :
     |>.annihilatorVectorBundle
       (isContactDistribution_contactElementDistribution (n := ∞)).finrank_sub_one_add_one
 
-/-- The annihilator line `ξ⁰` of the contact structure of the space of contact elements is a smooth
-vector bundle (`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`). -/
+/-- The annihilator line $`\xi^0` of the contact structure of the space of contact elements is a
+smooth vector bundle ({name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`). -/
 local instance instContMDiffVectorBundleAnnihilatorSpaceContactElementDistribution :
     ContMDiffVectorBundle ∞ (Fin 1 → ℝ) (fun x : (ℝ × ℝ) × AddCircle π ↦
       annihilatorSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution x)
@@ -187,8 +206,8 @@ local instance instContMDiffVectorBundleAnnihilatorSpaceContactElementDistributi
 
 variable (z : punctured 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))
 
-/-- The covector `(u, w) ↦ p(u)` at the contact element `(q, ker p)` annihilates the contact
-structure, for a nonzero covector `p` at `q`. -/
+/-- The covector $`(u, w) \mapsto p(u)` at the contact element $`(q, \ker p)` annihilates the
+contact structure, for a nonzero covector $`p` at $`q`. -/
 private theorem comp_fst_mem_annihilatorSpace :
     (z.val.snd ∘L ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ :
         TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ))
@@ -203,25 +222,26 @@ private theorem comp_fst_mem_annihilatorSpace :
   -- The covector `p ∘ fst` evaluates `v` to `p(v₁)`.
   exact (ContinuousLinearMap.comp_apply _ _ v).trans hv
 
-/-- The map `T*ℝ² ∖ 0 → ξ⁰` from the punctured cotangent bundle of the plane to the annihilator line
-of the contact structure of its space of contact elements: a nonzero covector `p` at `q` goes to
-the covector `(u, w) ↦ p(u)` at the contact element `(q, ker p)`, the pullback of `p` along the
-projection to `ℝ²`. It is a diffeomorphism onto the symplectization `ξ⁰ ∖ 0`
-(`TauCeti.contactElementSymplectizationDiffeomorph`). -/
+/-- The map $`T\cdot\mathbb{R}^2 \setminus 0 \to \xi^0` from the punctured cotangent bundle of the
+plane to the annihilator line of the contact structure of its space of contact elements: a nonzero
+covector $`p` at $`q` goes to the covector $`(u, w) \mapsto p(u)` at the contact element
+$`(q, \ker p)`, the pullback of $`p` along the projection to $`\mathbb{R}^2`. It is a diffeomorphism
+onto the symplectization $`\xi^0 \setminus 0`
+({forward}`TauCeti.contactElementSymplectizationDiffeomorph`). -/
 def cotangentToContactElementAnnihilator :
     TotalSpace (Fin 1 → ℝ) fun x : (ℝ × ℝ) × AddCircle π ↦
       annihilatorSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution x :=
   TotalSpace.mk' (Fin 1 → ℝ) (z.val.proj, contactElementOfCovector z.val.snd)
     ⟨_, comp_fst_mem_annihilatorSpace z⟩
 
-/-- The image of a nonzero covector `p` at `q` lies over the contact element `(q, ker p)`. -/
+/-- The image of a nonzero covector $`p` at $`q` lies over the contact element $`(q, \ker p)`. -/
 @[simp]
 theorem proj_cotangentToContactElementAnnihilator :
     (cotangentToContactElementAnnihilator z).proj =
       (z.val.proj, contactElementOfCovector z.val.snd) :=
   (rfl)
 
-/-- The image of a nonzero covector `p` evaluates a tangent vector `(u, w)` to `p(u)`. -/
+/-- The image of a nonzero covector $`p` evaluates a tangent vector $`(u, w)` to $`p(u)`. -/
 @[simp]
 theorem cotangentToContactElementAnnihilator_snd_apply
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) (cotangentToContactElementAnnihilator z).proj) :
@@ -230,8 +250,8 @@ theorem cotangentToContactElementAnnihilator_snd_apply
         v = z.val.snd v.1 :=
   (rfl)
 
-/-- The base point `(q, ker p)` of the image of a nonzero covector `p` at `q` depends smoothly on
-the covector. -/
+/-- The base point $`(q, \ker p)` of the image of a nonzero covector $`p` at $`q` depends smoothly
+on the covector. -/
 private theorem contMDiff_proj_cotangentToContactElementAnnihilator :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ)) (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ∞
       fun z : punctured 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) ↦ (z.val.proj, contactElementOfCovector z.val.snd) := by
@@ -252,8 +272,8 @@ private theorem contMDiff_proj_cotangentToContactElementAnnihilator :
       (contMDiffAt_contactElementOfCovector (mem_punctured.1 z.property)) (hsnd z)
   exact (((contMDiff_proj _).comp hval) z).prodMk hθ
 
-/-- Followed by the inclusion `ξ⁰ → T*M`, the map is the pullback of covectors along the projection
-`M → ℝ²`. -/
+/-- Followed by the inclusion $`\xi^0 \to T\cdot M`, the map is the pullback of covectors along the
+projection $`M \to \mathbb{R}^2`. -/
 private theorem annihilatorInclusion_cotangentToContactElementAnnihilator :
     annihilatorInclusion (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution (Fin 1 → ℝ)
         (cotangentToContactElementAnnihilator z) =
@@ -264,7 +284,7 @@ private theorem annihilatorInclusion_cotangentToContactElementAnnihilator :
   -- Both covectors are `p ∘ fst`; they differ only in how the tangent space is written.
   rfl
 
-/-- **The map is smooth.** -/
+/-- *The map is smooth.* -/
 theorem contMDiff_cotangentToContactElementAnnihilator :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ))
       ((𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)).prod 𝓘(ℝ, Fin 1 → ℝ)) ∞ cotangentToContactElementAnnihilator :=
@@ -286,8 +306,9 @@ theorem contMDiff_cotangentToContactElementAnnihilator :
     hj.isEmbedding.isInducing.continuousAt_iff]
   exact ⟨hκ.continuous.continuousAt, hκ z⟩
 
-/-- **The map is tautological.** It pulls the tautological one-form `θ` of the annihilator line
-back to the Liouville form `λ` of the plane, `p₁ dx + p₂ dy`, restricted to `T*ℝ² ∖ 0`. -/
+/-- *The map is tautological.* It pulls the tautological one-form $`\theta` of the annihilator line
+back to the Liouville form $`\lambda` of the plane, $`p_1 dx + p_2 dy`, restricted to
+$`T\cdot\mathbb{R}^2 \setminus 0`. -/
 theorem mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm :
     SmoothForm.mpullback cotangentToContactElementAnnihilator
         contMDiff_cotangentToContactElementAnnihilator
@@ -321,8 +342,8 @@ theorem mpullback_cotangentToContactElementAnnihilator_annihilatorLiouvilleForm 
     Matrix.cons_val_zero]
   exact (cotangentToContactElementAnnihilator_snd_apply z _).trans (congrArg z.val.snd hfst.symm)
 
-/-- **The map is injective**: the image of a nonzero covector `p` at `q` determines `q` as its base
-point and `p` by its values on the vectors `(u, 0)`. -/
+/-- *The map is injective*: the image of a nonzero covector $`p` at $`q` determines $`q` as its base
+point and $`p` by its values on the vectors $`(u, 0)`. -/
 theorem cotangentToContactElementAnnihilator_injective :
     Injective cotangentToContactElementAnnihilator := by
   intro z z' h
@@ -334,7 +355,7 @@ theorem cotangentToContactElementAnnihilator_injective :
   exact (cotangentToContactElementAnnihilator_snd_apply z (u, 0)).symm.trans
     (hu.trans (cotangentToContactElementAnnihilator_snd_apply z' (u, 0)))
 
-/-- **The image of the map is the symplectization.** The nonzero covectors annihilating the
+/-- *The image of the map is the symplectization.* The nonzero covectors annihilating the
 contact structure of the space of contact elements are exactly the images of the nonzero
 covectors of the plane. -/
 theorem range_cotangentToContactElementAnnihilator :
@@ -380,8 +401,8 @@ theorem range_cotangentToContactElementAnnihilator :
       rw [cotangentToContactElementAnnihilator_snd_apply]
       exact (hW v).symm
 
-/-- The differential of the map is injective: the map pulls `dθ` back to `dλ`, which is minus the
-nondegenerate canonical symplectic form of `T*ℝ²`. -/
+/-- The differential of the map is injective: the map pulls $`d\theta` back to $`d\lambda`, which is
+minus the nondegenerate canonical symplectic form of $`T\cdot\mathbb{R}^2`. -/
 private theorem injective_mfderiv_cotangentToContactElementAnnihilator :
     Injective (mfderiv (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ))
       ((𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)).prod 𝓘(ℝ, Fin 1 → ℝ)) cotangentToContactElementAnnihilator z) := by
@@ -406,21 +427,21 @@ private theorem injective_mfderiv_cotangentToContactElementAnnihilator :
   rw [neg_zero] at h₂
   exact h₂.symm
 
-/-- The map, with values in the symplectization `ξ⁰ ∖ 0`. -/
+/-- The map, with values in the symplectization $`\xi^0 \setminus 0`. -/
 private def toAnnihilatorPunctured :
     (isContactDistribution_contactElementDistribution (n := ∞)).annihilatorPunctured :=
   ⟨cotangentToContactElementAnnihilator z, by
     rw [← SetLike.mem_coe, ← range_cotangentToContactElementAnnihilator]
     exact mem_range_self z⟩
 
-/-- The map into `ξ⁰ ∖ 0` is the map into `ξ⁰`, with its codomain restricted. -/
+/-- The map into $`\xi^0 \setminus 0` is the map into $`\xi^0`, with its codomain restricted. -/
 private theorem coe_toAnnihilatorPunctured :
     (toAnnihilatorPunctured z : TotalSpace (Fin 1 → ℝ) fun x : (ℝ × ℝ) × AddCircle π ↦
         annihilatorSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) contactElementDistribution x) =
       cotangentToContactElementAnnihilator z :=
   rfl
 
-/-- The map into `ξ⁰ ∖ 0` is a local diffeomorphism, by the inverse function theorem. -/
+/-- The map into $`\xi^0 \setminus 0` is a local diffeomorphism, by the inverse function theorem. -/
 private theorem isLocalDiffeomorph_toAnnihilatorPunctured :
     IsLocalDiffeomorph (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ))
       ((𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)).prod 𝓘(ℝ, Fin 1 → ℝ)) ∞ toAnnihilatorPunctured := fun z ↦ by
@@ -438,7 +459,7 @@ private theorem isLocalDiffeomorph_toAnnihilatorPunctured :
   rw [finrank_prod, ← (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := ℝ × ℝ) (F' := ℝ)).finrank_eq]
   simp [finrank_prod]
 
-/-- The map into `ξ⁰ ∖ 0` is bijective. -/
+/-- The map into $`\xi^0 \setminus 0` is bijective. -/
 private theorem bijective_toAnnihilatorPunctured :
     Bijective toAnnihilatorPunctured :=
   ⟨fun _ _ h ↦ cotangentToContactElementAnnihilator_injective (congrArg Subtype.val h), fun w ↦ by
@@ -448,12 +469,13 @@ private theorem bijective_toAnnihilatorPunctured :
       exact w.property
     exact ⟨z, Subtype.ext hz⟩⟩
 
-/-- **The symplectization of the space of contact elements of the plane is the punctured cotangent
-bundle of the plane.** The map sending a nonzero covector `p` at `q` to the covector
-`(u, w) ↦ p(u)` at the contact element `(q, ker p)` is a diffeomorphism from `T*ℝ² ∖ 0` onto the
-complement `ξ⁰ ∖ 0` of the zero section in the annihilator line of the contact structure. It
-carries the tautological one-form `θ` to the Liouville form of `T*ℝ²`
-(`TauCeti.mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleForm`). -/
+/-- *The symplectization of the space of contact elements of the plane is the punctured cotangent
+bundle of the plane.* The map sending a nonzero covector $`p` at $`q` to the covector
+$`(u, w) \mapsto p(u)` at the contact element $`(q, \ker p)` is a diffeomorphism from
+$`T\cdot\mathbb{R}^2 \setminus 0` onto the complement $`\xi^0 \setminus 0` of the zero section in
+the annihilator line of the contact structure. It carries the tautological one-form $`\theta` to the
+Liouville form of $`T\cdot\mathbb{R}^2`
+({forward}`TauCeti.mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleForm`). -/
 def contactElementSymplectizationDiffeomorph :
     punctured 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ, (ℝ × ℝ) →L[ℝ] ℝ),
       (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)).prod 𝓘(ℝ, Fin 1 → ℝ)⟯
@@ -461,8 +483,8 @@ def contactElementSymplectizationDiffeomorph :
   isLocalDiffeomorph_toAnnihilatorPunctured.diffeomorphOfBijective
     bijective_toAnnihilatorPunctured
 
-/-- The diffeomorphism sends a nonzero covector `p` at `q` to the covector `(u, w) ↦ p(u)` at the
-contact element `(q, ker p)`. -/
+/-- The diffeomorphism sends a nonzero covector $`p` at $`q` to the covector $`(u, w) \mapsto p(u)`
+at the contact element $`(q, \ker p)`. -/
 @[simp]
 theorem coe_contactElementSymplectizationDiffeomorph_apply :
     (contactElementSymplectizationDiffeomorph z :
@@ -472,8 +494,8 @@ theorem coe_contactElementSymplectizationDiffeomorph_apply :
   rw [contactElementSymplectizationDiffeomorph, IsLocalDiffeomorph.coe_diffeomorphOfBijective,
     coe_toAnnihilatorPunctured]
 
-/-- The inverse of the diffeomorphism sends a nonzero covector `w` of `ξ⁰` over `(q, θ)` to the
-covector `u ↦ w(u, 0)` at `q`. -/
+/-- The inverse of the diffeomorphism sends a nonzero covector {lean}`w` of $`\xi^0` over
+$`(q, \theta)` to the covector $`u \mapsto w(u, 0)` at $`q`. -/
 @[simp]
 theorem coe_contactElementSymplectizationDiffeomorph_symm_apply
     (w : (isContactDistribution_contactElementDistribution (n := ∞)).annihilatorPunctured) :
@@ -488,9 +510,10 @@ theorem coe_contactElementSymplectizationDiffeomorph_symm_apply
   -- The image of `p` takes the value `p(u)` on `(u, 0)`.
   exact (cotangentToContactElementAnnihilator_snd_apply z (u, 0)).symm
 
-/-- **The symplectization of the space of contact elements carries the Liouville form.** The
-diffeomorphism `T*ℝ² ∖ 0 ≃ ξ⁰ ∖ 0` pulls the tautological one-form `θ`, restricted to `ξ⁰ ∖ 0`,
-back to the Liouville form `p₁ dx + p₂ dy` of `T*ℝ²`, restricted to `T*ℝ² ∖ 0`. -/
+/-- *The symplectization of the space of contact elements carries the Liouville form.* The
+diffeomorphism $`T\cdot\mathbb{R}^2 \setminus 0 \simeq \xi^0 \setminus 0` pulls the tautological
+one-form $`\theta`, restricted to $`\xi^0 \setminus 0`, back to the Liouville form
+$`p_1 dx + p_2 dy` of $`T\cdot\mathbb{R}^2`, restricted to $`T\cdot\mathbb{R}^2 \setminus 0`. -/
 theorem mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleForm :
     SmoothForm.mpullback contactElementSymplectizationDiffeomorph
         contactElementSymplectizationDiffeomorph.contMDiff
@@ -506,10 +529,11 @@ theorem mpullback_contactElementSymplectizationDiffeomorph_annihilatorLiouvilleF
   exact congrArg (fun f ↦ TauCeti.mpullback _ _ f _)
     (funext coe_contactElementSymplectizationDiffeomorph_apply)
 
-/-- **The diffeomorphism is symplectic for `dλ = -ω`.** The diffeomorphism `T*ℝ² ∖ 0 ≃ ξ⁰ ∖ 0`
-pulls the symplectic form `dθ` of the symplectization back to the exterior derivative `dλ = -ω` of
-the Liouville form of `T*ℝ²`, where `ω` is the canonical symplectic form: it is a symplectomorphism
-from `(T*ℝ² ∖ 0, -ω)` to `(ξ⁰ ∖ 0, dθ)`. -/
+/-- *The diffeomorphism is symplectic for $`d\lambda = -\omega`.* The diffeomorphism
+$`T\cdot\mathbb{R}^2 \setminus 0 \simeq \xi^0 \setminus 0` pulls the symplectic form $`d\theta` of
+the symplectization back to the exterior derivative $`d\lambda = -\omega` of the Liouville form of
+$`T\cdot\mathbb{R}^2`, where $`\omega` is the canonical symplectic form: it is a symplectomorphism
+from $`(T\cdot\mathbb{R}^2 \setminus 0, -\omega)` to $`(\xi^0 \setminus 0, d\theta)`. -/
 theorem mpullback_contactElementSymplectizationDiffeomorph_mextDerivₗ_annihilatorLiouvilleForm :
     SmoothForm.mpullback contactElementSymplectizationDiffeomorph
         contactElementSymplectizationDiffeomorph.contMDiff

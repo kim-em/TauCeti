@@ -7,61 +7,68 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Geometry.Hodge.WeilOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge form of a polarization
 
-The second Hodge–Riemann relation says that `i^(p-q) Q x (conj x)` is positive on the Hodge
-component `H^{p,q}`. That expression is not defined on an inhomogeneous vector, because the
-scalar `i^(p-q)` depends on the component. Inserting the Weil operator repairs this: the **Hodge
-form**
+The second Hodge–Riemann relation says that $`i^{p-q} Q(x, \operatorname{conj}(x))` is positive on
+the Hodge component $`H^{p,q}`. That expression is not defined on an inhomogeneous vector, because
+the scalar $`i^{p-q}` depends on the component. Inserting the Weil operator repairs this: the *Hodge
+form*
 
-`h u v = Q (C (conj u)) v`
+$`h(u, v) = Q(C(\operatorname{conj}(u)), v)`
 
-is defined on all of the ambient complex vector space, is conjugate-linear in its first argument
-and linear in its second. On the diagonal of `H^{p,q}` it gives the classical expression
-`i^(p-q) Q x (conj x)`. This file constructs it and proves that it is a positive definite
-Hermitian form.
+is defined on all of the ambient complex vector space, is conjugate-linear in its first argument and
+linear in its second. On the diagonal of $`H^{p,q}` it gives the classical expression
+$`i^{p-q} Q(x, \operatorname{conj}(x))`. This file constructs it and proves that it is a positive
+definite Hermitian form.
 
-The two inputs are the Weil operator's compatibilities with the polarizing form: `C` is an
-isometry of `Q`, and `C` commutes with conjugation. These compatibilities enter the Hermitian and
+The two inputs are the Weil operator's compatibilities with the polarizing form: $`C` is an isometry
+of $`Q`, and $`C` commutes with conjugation. These compatibilities enter the Hermitian and
 Weil-operator invariance identities. Sesquilinearity itself comes directly from composing the
-complex-bilinear form with the conjugate-linear map `latticeConj`. Positive definiteness comes
-from the Hodge decomposition: distinct Hodge components are `h`-orthogonal, so `h x x` is the sum
-of the positive contributions of the components of `x`.
+complex-bilinear form with the conjugate-linear map
+{name (full := TauCeti.Hodge.latticeConj)}`latticeConj`. Positive definiteness comes from the Hodge
+decomposition: distinct Hodge components are $`h`-orthogonal, so $`h(x, x)` is the sum of the
+positive contributions of the components of $`x`.
 
 ## Conventions
 
-Following Mathlib's `LinearMap.IsSymm`, the Hodge form is taken conjugate-linear in the first
-argument and linear in the second, whereas Hodge theory usually writes `Q (C u) (conj v)`, which
-is conjugate-linear in the second. The two conventions are exchanged by conjugating, which is
-`TauCeti.Hodge.Polarization.hodgeForm_eq_conj`; the choice made here is the one for which
-Mathlib's `IsSymm`, `IsNonneg` and `IsPosSemidef` are stated. The sign conventions for the form
-itself are those pinned in `TauCeti.Hodge.IsPolarization`.
+Following Mathlib's {name}`LinearMap.IsSymm`, the Hodge form is taken conjugate-linear in the first
+argument and linear in the second, whereas Hodge theory usually writes
+$`Q(C(u), \operatorname{conj}(v))`, which is conjugate-linear in the second. The two conventions are
+exchanged by conjugating, which is {forward}`TauCeti.Hodge.Polarization.hodgeForm_eq_conj`; the
+choice made here is the one for which Mathlib's {name (full := LinearMap.IsSymm)}`IsSymm`,
+{name (full := LinearMap.IsNonneg)}`IsNonneg` and
+{name (full := LinearMap.IsPosSemidef)}`IsPosSemidef` are stated. The sign conventions for the form
+itself are those pinned in {name}`TauCeti.Hodge.IsPolarization`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.apply_weilOperator_conj_self_of_mem_piece`: for any complex
-  form with the weight symmetry of a polarization, `B (C (conj x)) x = i^(p-q) B x (conj x)` on
-  `H^{p,q}`; this is the value of the Hodge form on a Hodge component.
-* `TauCeti.Hodge.Polarization.hodgeForm`: the Hodge form of a polarization.
-* `TauCeti.Hodge.Polarization.hodgeForm_eq_conj`: it is the conjugate of the alternate-convention
-  whole-space form `Q (C u) (conj v)`.
-* `TauCeti.Hodge.Polarization.isSymm_hodgeForm`: it is Hermitian.
-* `TauCeti.Hodge.Polarization.hodgeForm_eq_zero_of_mem_piece`: distinct Hodge components are
-  orthogonal for it.
-* `TauCeti.Hodge.Polarization.hodgeForm_self_pos`: it is positive definite.
-* `TauCeti.Hodge.IsPolarization.bilinForm_weilOperator_self_pos`: read on the diagonal
-  at a real vector, positive definiteness says that a polarizing form is positive on `(C v, v)`.
-* `TauCeti.Hodge.Polarization.isPosSemidef_hodgeForm` and
-  `TauCeti.Hodge.Polarization.hodgeForm_nondegenerate`: the packaged consequences.
-* `TauCeti.Hodge.tate_hodgeForm_apply`: the Hodge form of the polarized Tate structure `ℤ(m)` is the
-  standard Hermitian form of the complex line.
-* `TauCeti.Hodge.IsPolarization.comp`: positive definiteness makes a polarizing form pull back to a
-  polarizing form along an injective morphism of Hodge structures.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.apply_weilOperator_conj_self_of_mem_piece`: for any
+  complex form with the weight symmetry of a polarization,
+  $`B(C(\operatorname{conj}(x)), x) = i^{p-q} B(x, \operatorname{conj}(x))` on $`H^{p,q}`; this is
+  the value of the Hodge form on a Hodge component.
+* {forward}`TauCeti.Hodge.Polarization.hodgeForm`: the Hodge form of a polarization.
+* {forward}`TauCeti.Hodge.Polarization.hodgeForm_eq_conj`: it is the conjugate of the
+  alternate-convention whole-space form $`Q(C(u), \operatorname{conj}(v))`.
+* {forward}`TauCeti.Hodge.Polarization.isSymm_hodgeForm`: it is Hermitian.
+* {forward}`TauCeti.Hodge.Polarization.hodgeForm_eq_zero_of_mem_piece`: distinct Hodge components
+  are orthogonal for it.
+* {forward}`TauCeti.Hodge.Polarization.hodgeForm_self_pos`: it is positive definite.
+* {forward}`TauCeti.Hodge.IsPolarization.bilinForm_weilOperator_self_pos`: read on the diagonal
+  at a real vector, positive definiteness says that a polarizing form is positive on $`(C(v), v)`.
+* {forward}`TauCeti.Hodge.Polarization.isPosSemidef_hodgeForm` and
+  {forward}`TauCeti.Hodge.Polarization.hodgeForm_nondegenerate`: the packaged consequences.
+* {forward}`TauCeti.Hodge.tate_hodgeForm_apply`: the Hodge form of the polarized Tate structure
+  $`\mathbb{Z}(m)` is the standard Hermitian form of the complex line.
+* {forward}`TauCeti.Hodge.IsPolarization.comp`: positive definiteness makes a polarizing form pull
+  back to a polarizing form along an injective morphism of Hodge structures.
 
 The Hodge form is the form through which the polarization is used in Voisin, *Hodge Theory and
-Complex Algebraic Geometry I*, §7.1.2, and Peters–Steenbrink, *Mixed Hodge Structures*, §2.
+Complex Algebraic Geometry I*, §7.1.2, and Peters–Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -78,9 +85,9 @@ variable {V : Type u} {Vℂ : Type v}
 variable [AddCommGroup V] [AddCommGroup Vℂ] [Module ℂ Vℂ]
 variable {ιℂ : V →ₗ[ℤ] Vℂ} {hℂ : IsBaseChange ℂ ιℂ} {n : ℤ} {hs : HodgeStructure hℂ n}
 
-/-! ### Sign and power-of-`i` bookkeeping -/
+/-! ### Sign and power-of-$`i` bookkeeping -/
 
-/-- The cast of `(-1)^n` from the units of the integers is the complex power. -/
+/-- The cast of $`(-1)^n` from the units of the integers is the complex power. -/
 private theorem negOnePow_cast (k : ℤ) : ((k.negOnePow : ℤ) : ℂ) = (-1 : ℂ) ^ k := by
   rcases Int.even_or_odd k with hk | hk
   · rw [Int.negOnePow_even _ hk, hk.neg_one_zpow]
@@ -88,7 +95,7 @@ private theorem negOnePow_cast (k : ℤ) : ((k.negOnePow : ℤ) : ℂ) = (-1 : �
   · rw [Int.negOnePow_odd _ hk, hk.neg_one_zpow]
     norm_num
 
-/-- A power of `-1` is the corresponding even power of `i`. -/
+/-- A power of $`-1` is the corresponding even power of $`i`. -/
 private theorem negOne_zpow_eq_I_zpow (k : ℤ) : (-1 : ℂ) ^ k = Complex.I ^ (2 * k) := by
   have h : Complex.I ^ (2 : ℤ) = -1 := by
     have htwo : (2 : ℤ) = ((2 : ℕ) : ℤ) := rfl
@@ -96,8 +103,8 @@ private theorem negOne_zpow_eq_I_zpow (k : ℤ) : (-1 : ℂ) ^ k = Complex.I ^ (
   rw [zpow_mul, h]
 
 /-- The exponent bookkeeping behind the value of the Hodge form on a Hodge component: the scalar
-`i^(2(k-p)-k)` by which the Weil operator acts on the conjugate component, corrected by the
-weight sign `(-1)^k`, is the scalar `i^(2p-k)` of the second Hodge–Riemann relation. -/
+$`i^{2(k-p)-k}` by which the Weil operator acts on the conjugate component, corrected by the
+weight sign $`(-1)^k`, is the scalar $`i^{2p-k}` of the second Hodge–Riemann relation. -/
 private theorem I_zpow_conj_piece (p k : ℤ) :
     Complex.I ^ (2 * (k - p) - k) * (-1 : ℂ) ^ k = Complex.I ^ (2 * p - k) := by
   have hexp : 2 * (k - p) - k + 2 * k = 2 * p - k + 4 * (k - p) := by ring
@@ -105,10 +112,10 @@ private theorem I_zpow_conj_piece (p k : ℤ) :
     hexp, zpow_add₀ Complex.I_ne_zero, Complex.I_zpow_eq_zpow_mod (4 * (k - p)),
     Int.mul_emod_right, zpow_zero, mul_one]
 
-/-- For a complex bilinear form `B` with the weight symmetry `B y x = (-1)^n B x y` of a
-polarization, pairing the Weil operator of the conjugate of a vector `x` of the Hodge component
-`H^{p,q}` with `x` gives the expression `i^(p-q) B x (conj x)` of the second Hodge–Riemann
-relation. -/
+/-- For a complex bilinear form {lean}`B` with the weight symmetry $`B y x = (-1)^n B x y` of a
+polarization, pairing the Weil operator of the conjugate of a vector {lean}`x` of the Hodge
+component $`H^{p,q}` with {lean}`x` gives the expression $`i^{p-q} B(x, \operatorname{conj}(x))` of
+the second Hodge–Riemann relation. -/
 theorem HodgeStructureOn.apply_weilOperator_conj_self_of_mem_piece {W : Type*} [AddCommGroup W]
     [Module ℂ W] {ω : Conjugation W} {n : ℤ} (hs : HodgeStructureOn W ω n)
     (B : LinearMap.BilinForm ℂ W) (hB : ∀ x y, B y x = (n.negOnePow : ℤ) * B x y) {p : ℤ}
@@ -121,10 +128,12 @@ namespace Polarization
 
 /-! ### The Hodge form -/
 
-/-- **The Hodge form** of a polarization: the sesquilinear form `h u v = Q (C (conj u)) v`,
-conjugate-linear in its first argument and linear in its second. For `x` in `H^{p,q}`, conjugation
-moves `x` to `H^{q,p}`; the action of `C` there, together with the weight symmetry of `Q`, gives
-`h x x = i^(p-q) Q x (conj x)`, whose positivity is the second Hodge–Riemann relation. -/
+/-- *The Hodge form* of a polarization: the sesquilinear form
+$`h(u, v) = Q(C(\operatorname{conj}(u)), v)`, conjugate-linear in its first argument and linear in
+its second. For $`x` in $`H^{p,q}`, conjugation moves $`x` to $`H^{q,p}`; the action of $`C` there,
+together with the weight symmetry of {name}`Q`, gives
+$`h(x, x) = i^{p-q} Q(x, \operatorname{conj}(x))`, whose positivity is the second Hodge–Riemann
+relation. -/
 noncomputable def hodgeForm (P : Polarization hℂ hs) :
     Vℂ →ₛₗ[starRingEnd ℂ] Vℂ →ₗ[ℂ] ℂ :=
   (P.Q ∘ₗ hs.weilOperator) ∘ₛₗ latticeConj hℂ
@@ -135,8 +144,8 @@ theorem hodgeForm_apply (P : Polarization hℂ hs) (u v : Vℂ) :
   (rfl)
 
 /-- The Hodge form is the conjugate of the alternate-convention whole-space form
-`Q (C u) (conj v)`. For homogeneous `u ∈ H^{p,q}`, the latter becomes
-`i^(p-q) Q u (conj v)`. -/
+$`Q(C(u), \operatorname{conj}(v))`. For homogeneous $`u \in H^{p,q}`, the latter becomes
+$`i^{p-q} Q(u, \operatorname{conj}(v))`. -/
 theorem hodgeForm_eq_conj (P : Polarization hℂ hs) (u v : Vℂ) :
     P.hodgeForm u v = starRingEnd ℂ (P.Q (hs.weilOperator u) (latticeConj hℂ v)) := by
   have hconj : latticeConj hℂ (hs.weilOperator u) =
@@ -144,7 +153,7 @@ theorem hodgeForm_eq_conj (P : Polarization hℂ hs) (u v : Vℂ) :
     simpa only [latticeConjugation_toEquiv_apply] using hs.conj_weilOperator u
   rw [← P.Q_conj, hconj, latticeConj_apply_apply, hodgeForm_apply]
 
-/-- **The Hodge form is Hermitian.** -/
+/-- *The Hodge form is Hermitian.* -/
 theorem isSymm_hodgeForm (P : Polarization hℂ hs) : P.hodgeForm.IsSymm where
   eq u v := by
     have hconj : starRingEnd ℂ (P.hodgeForm u v) =
@@ -178,8 +187,8 @@ theorem hodgeForm_weilOperator (P : Polarization hℂ hs) (u v : Vℂ) :
 
 /-! ### Positive definiteness -/
 
-/-- On the Hodge component `H^{p,q}` the Hodge form is the expression `i^(p-q) Q x (conj x)` of
-the second Hodge–Riemann relation. -/
+/-- On the Hodge component $`H^{p,q}` the Hodge form is the expression
+$`i^{p-q} Q(x, \operatorname{conj}(x))` of the second Hodge–Riemann relation. -/
 theorem hodgeForm_self_of_mem_piece (P : Polarization hℂ hs) {p : ℤ} {x : Vℂ}
     (hx : x ∈ hs.piece p) :
     P.hodgeForm x x = Complex.I ^ (2 * p - n) * P.Q x (latticeConj hℂ x) := by
@@ -192,9 +201,9 @@ theorem hodgeForm_pos_of_mem_piece (P : Polarization hℂ hs) {p : ℤ} {x : V�
   rw [P.hodgeForm_self_of_mem_piece hx]
   exact P.Q_positive p hx hx0
 
-/-- **Distinct Hodge components are orthogonal for the Hodge form.** Conjugation carries the
-`p`-th component to the `(n-p)`-th and the Weil operator preserves it, so the pairing is the
-pairing of the `(n-p)`-th and `p'`-th components under `Q`. -/
+/-- *Distinct Hodge components are orthogonal for the Hodge form.* Conjugation carries the
+{lean}`p`-th component to the $`(n-p)`-th and the Weil operator preserves it, so the pairing is the
+pairing of the $`(n-p)`-th and {lean}`p'`-th components under {name}`Q`. -/
 theorem hodgeForm_eq_zero_of_mem_piece (P : Polarization hℂ hs) {p p' : ℤ} (hpp : p ≠ p')
     {x y : Vℂ} (hx : x ∈ hs.piece p) (hy : y ∈ hs.piece p') : P.hodgeForm x y = 0 := by
   have hconj_mem : latticeConj hℂ x ∈ hs.piece (n - p) := by
@@ -203,7 +212,7 @@ theorem hodgeForm_eq_zero_of_mem_piece (P : Polarization hℂ hs) {p p' : ℤ} (
   exact P.isPolarization.orthogonal_piece (by omega)
     (hs.weilOperator_mem_piece hconj_mem) hy
 
-/-- **The Hodge form is positive definite.** Expanding a nonzero vector into its Hodge components
+/-- *The Hodge form is positive definite.* Expanding a nonzero vector into its Hodge components
 and using their orthogonality, the value on the diagonal is a sum of positive contributions, one
 for each nonzero component. -/
 theorem hodgeForm_self_pos (P : Polarization hℂ hs) {x : Vℂ} (hx : x ≠ 0) :
@@ -263,8 +272,8 @@ theorem hodgeForm_nondegenerate (P : Polarization hℂ hs) :
 
 end Polarization
 
-/-- **A polarizing form is positive on `(C v, v)` for every nonzero real vector `v`.** This is the
-Hodge form of the polarization evaluated on the diagonal, where the conjugation in its first
+/-- *A polarizing form is positive on $`(C(v), v)` for every nonzero real vector {lean}`v`.* This is
+the Hodge form of the polarization evaluated on the diagonal, where the conjugation in its first
 argument acts trivially. In weight one it is the second Riemann bilinear relation. -/
 theorem IsPolarization.bilinForm_weilOperator_self_pos
     {Q : LinearMap.BilinForm ℤ V} (h : IsPolarization hℂ hs Q) {v : Vℂ}
@@ -273,8 +282,9 @@ theorem IsPolarization.bilinForm_weilOperator_self_pos
   have hpos := (⟨Q, h⟩ : Polarization hℂ hs).hodgeForm_self_pos hv0
   rwa [Polarization.hodgeForm_apply, mem_realPoints.mp hv, Polarization.Q_def] at hpos
 
-/-- The Hodge form of the polarized Tate structure `ℤ(m)` is the standard Hermitian form of the
-complex line: its Weil operator is the identity and its conjugation is complex conjugation. -/
+/-- The Hodge form of the polarized Tate structure $`\mathbb{Z}(m)` is the standard Hermitian form
+of the complex line: its Weil operator is the identity and its conjugation is complex conjugation.
+-/
 @[simp]
 theorem tate_hodgeForm_apply (m : ℤ) (x y : ℂ) :
     (tatePolarization m).hodgeForm x y = starRingEnd ℂ x * y := by
@@ -290,7 +300,7 @@ variable {V' : Type*} {V'ℂ : Type*} [AddCommGroup V'] [AddCommGroup V'ℂ] [Mo
 variable {ι'ℂ : V' →ₗ[ℤ] V'ℂ} {h'ℂ : IsBaseChange ℂ ι'ℂ} {hs' : HodgeStructure h'ℂ n}
 
 /-- The pullback of a polarization along an injective morphism is left separating: a vector whose
-image is orthogonal to the image of `f` has Hodge norm zero, so it vanishes. -/
+image is orthogonal to the image of {lean}`f` has Hodge norm zero, so it vanishes. -/
 private theorem IsPolarization.separatingLeft_comp {Q : LinearMap.BilinForm ℤ V}
     (hQ : IsPolarization hℂ hs Q) (f : HodgeStructure.Hom hs' hs)
     (hf : Function.Injective f.toIntLinearMap) :
@@ -317,10 +327,10 @@ private theorem IsPolarization.separatingLeft_comp {Q : LinearMap.BilinForm ℤ 
   rw [hu, map_zero, LinearMap.zero_apply] at hw
   exact (FaithfulSMul.algebraMap_eq_zero_iff ℤ ℂ).mp hw.symm
 
-/-- **Polarizations pull back along injective morphisms.** If `Q` polarizes `hs` and `f` is an
-injective morphism into `hs` from a Hodge structure of the same weight, then the form
-`Q (f x) (f y)` polarizes the source. Nondegeneracy of the pulled-back form is a consequence of
-the positivity of the Hodge form of `Q`. -/
+/-- *Polarizations pull back along injective morphisms.* If {lean}`Q` polarizes {lean}`hs` and
+{lean}`f` is an injective morphism into {lean}`hs` from a Hodge structure of the same weight, then
+the form $`Q(f(x), f(y))` polarizes the source. Nondegeneracy of the pulled-back form is a
+consequence of the positivity of the Hodge form of {lean}`Q`. -/
 theorem IsPolarization.comp {Q : LinearMap.BilinForm ℤ V} (hQ : IsPolarization hℂ hs Q)
     (f : HodgeStructure.Hom hs' hs) (hf : Function.Injective f.toIntLinearMap) :
     IsPolarization h'ℂ hs' (Q.comp f.toIntLinearMap f.toIntLinearMap) := by

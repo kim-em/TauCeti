@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of pure Hodge structures
@@ -15,29 +18,34 @@ whose complexification preserves the Hodge filtration.  The complex action is de
 from the integral map through the universal property of the source base change; in particular, it
 commutes with the lattice-induced conjugations.
 
-Those two properties — commuting with the conjugations and preserving the filtration — are also
-what a morphism of pure Hodge structures amounts to on the conjugation-parametric object
-`TauCeti.Hodge.HodgeStructureOn`, where no lattice is in sight.  They are recorded there as the
-unbundled predicate `TauCeti.Hodge.HodgeStructureOn.IsMorphism`, from which the integral morphism
-calculus below is derived: preservation of the filtration and compatibility with conjugation imply
-preservation of the conjugate filtration and hence of every Hodge component `H^{p,n-p}`.
+Those two properties — commuting with the conjugations and preserving the filtration — are also what
+a morphism of pure Hodge structures amounts to on the conjugation-parametric object
+{name}`TauCeti.Hodge.HodgeStructureOn`, where no lattice is in sight. They are recorded there as the
+unbundled predicate {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism`, from which the integral
+morphism calculus below is derived: preservation of the filtration and compatibility with
+conjugation imply preservation of the conjugate filtration and hence of every Hodge component
+$`H^{p,n-p}`.
 
 The rest of the file develops the elementary morphism calculus.  Morphisms are closed under
 identities and composition, and form an additive commutative group.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism`: a complex-linear map commuting with the
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism`: a complex-linear map commuting with the
   conjugations and preserving the Hodge filtration — a morphism of pure Hodge structures in
   unbundled, lattice-free form.
-* `TauCeti.Hodge.HodgeStructure.Hom`: morphisms of integral pure Hodge structures of a fixed weight,
-  with `TauCeti.Hodge.HodgeStructure.Hom.isMorphism` exhibiting one as such a map.
-* `TauCeti.Hodge.HodgeStructure.Hom.id` and `Hom.comp`: identity and composition.
-* `TauCeti.Hodge.HodgeStructure.Hom.map_conjF_le`: morphisms preserve the conjugate filtration.
-* `TauCeti.Hodge.HodgeStructure.Hom.map_piece_le`: morphisms preserve every Hodge component.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom`: morphisms of integral pure Hodge structures of a
+  fixed weight, with {forward}`TauCeti.Hodge.HodgeStructure.Hom.isMorphism` exhibiting one as such a
+  map.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.id` and
+  {forward (full := TauCeti.Hodge.HodgeStructure.Hom.comp)}`Hom.comp`: identity and composition.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.map_conjF_le`: morphisms preserve the conjugate
+  filtration.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.map_piece_le`: morphisms preserve every Hodge
+  component.
 
-This file follows the opposed-filtration convention of Deligne, *Théorie de Hodge II*, §1.2.1,
-and the usual morphism convention in Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.
+This file follows the opposed-filtration convention of Deligne, _Théorie de Hodge II_, §1.2.1,
+and the usual morphism convention in Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.
 -/
 
 public section
@@ -59,11 +67,11 @@ namespace HodgeStructureOn
 variable {ω₁ : Conjugation W₁} {ω₂ : Conjugation W₂} {n : ℤ}
 variable {hs₁ : HodgeStructureOn W₁ ω₁ n} {hs₂ : HodgeStructureOn W₂ ω₂ n} {g : W₁ →ₗ[ℂ] W₂}
 
-/-- A **morphism of pure Hodge structures** of weight `n`, in unbundled form: a complex-linear map
-commuting with the two conjugations and preserving every step of the Hodge filtration.
+/-- A *morphism of pure Hodge structures* of weight {lean}`n`, in unbundled form: a complex-linear
+map commuting with the two conjugations and preserving every step of the Hodge filtration.
 
-The bundled integral morphisms `TauCeti.Hodge.HodgeStructure.Hom` are of this form, by
-`TauCeti.Hodge.HodgeStructure.Hom.isMorphism`. -/
+The bundled integral morphisms {forward}`TauCeti.Hodge.HodgeStructure.Hom` are of this form, by
+{forward}`TauCeti.Hodge.HodgeStructure.Hom.isMorphism`. -/
 structure IsMorphism (hs₁ : HodgeStructureOn W₁ ω₁ n) (hs₂ : HodgeStructureOn W₂ ω₂ n)
     (g : W₁ →ₗ[ℂ] W₂) : Prop where
   /-- The map commutes with the two conjugations. -/
@@ -124,7 +132,7 @@ theorem map_conjF_le (h : IsMorphism hs₁ hs₂ g) (p : ℤ) : (hs₁.conjF p).
     ← ω₂.conjFiltration_def hs₂.F p]
   exact ω₁.map_conjFiltration_le ω₂ hs₁.F hs₂.F g h.commutes_conj (h.map_F_le p)
 
-/-- A morphism of pure Hodge structures preserves every Hodge component `H^{p,n-p}`. -/
+/-- A morphism of pure Hodge structures preserves every Hodge component $`H^{p,n-p}`. -/
 theorem map_piece_le (h : IsMorphism hs₁ hs₂ g) (p : ℤ) : (hs₁.piece p).map g ≤ hs₂.piece p := by
   rintro _ ⟨x, hx, rfl⟩
   exact (hs₂.mem_piece_iff p _).2
@@ -143,8 +151,8 @@ variable {h₃ : IsBaseChange ℂ ι₃} {n : ℤ}
 /-- A morphism between integral pure Hodge structures of the same weight.
 
 Its primary datum is an integral linear map. Its complexification is derived from the source
-`IsBaseChange` witness together with the target integral inclusion, and is required to preserve
-every step of the Hodge filtration. -/
+{name}`IsBaseChange` witness together with the target integral inclusion, and is required to
+preserve every step of the Hodge filtration. -/
 structure Hom (source : HodgeStructure h₁ n) (target : HodgeStructure h₂ n) where
   /-- The integral linear map underlying a Hodge morphism. -/
   toIntLinearMap : V₁ →ₗ[ℤ] V₂
@@ -162,7 +170,7 @@ noncomputable def toLinearMap (f : Hom source target) : W₁ →ₗ[ℂ] W₂ :=
   integralMapToComplex h₁ ι₂ f.toIntLinearMap
 
 /-- The complex action of a Hodge morphism is the complexification of its integral map. This is
-the bridge to the `TauCeti.Hodge.integralMapToComplex` API. -/
+the bridge to the {name}`TauCeti.Hodge.integralMapToComplex` API. -/
 theorem toLinearMap_def (f : Hom source target) :
     f.toLinearMap = integralMapToComplex h₁ ι₂ f.toIntLinearMap :=
   (rfl)
@@ -217,7 +225,7 @@ theorem map_mem_conjF (f : Hom source target) (p : ℤ) {x : W₁}
     (hx : x ∈ source.conjF p) : f x ∈ target.conjF p :=
   f.map_conjF_le p ⟨x, hx, rfl⟩
 
-/-- A Hodge morphism preserves every Hodge component `H^{p,n-p}`. -/
+/-- A Hodge morphism preserves every Hodge component $`H^{p,n-p}`. -/
 theorem map_piece_le (f : Hom source target) (p : ℤ) :
     (source.piece p).map f.toLinearMap ≤ target.piece p :=
   f.isMorphism.map_piece_le p
@@ -380,14 +388,14 @@ theorem zsmul_toIntLinearMap (k : ℤ) (f : Hom source target) :
     (k • f).toIntLinearMap = k • f.toIntLinearMap :=
   rfl
 
-/-- `Hom.toLinearMap` bundled as an additive homomorphism `Hom source target →+ (W₁ →ₗ[ℂ] W₂)`:
-addition, negation and integer multiples of Hodge morphisms pass to the corresponding operations
-on their complexifications. -/
+/-- {name}`Hom.toLinearMap` bundled as an additive homomorphism
+{lean}`Hom source target →+ (W₁ →ₗ[ℂ] W₂)`: addition, negation and integer multiples of Hodge
+morphisms pass to the corresponding operations on their complexifications. -/
 private noncomputable def toLinearMapAddMonoidHom : Hom source target →+ (W₁ →ₗ[ℂ] W₂) :=
   AddMonoidHom.mk' toLinearMap fun f g ↦ by
     simp only [toLinearMap, add_toIntLinearMap, integralMapToComplex_add]
 
-/-- The bundled additive homomorphism acts as `Hom.toLinearMap`. -/
+/-- The bundled additive homomorphism acts as {name}`Hom.toLinearMap`. -/
 @[simp]
 private theorem coe_toLinearMapAddMonoidHom :
     ⇑(toLinearMapAddMonoidHom (source := source) (target := target)) = toLinearMap :=

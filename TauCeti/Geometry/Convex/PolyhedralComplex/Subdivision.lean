@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 import TauCeti.Analysis.Normed.Affine.Generic
 
+set_option doc.verso true
+
 /-!
 # Cells in subdivisions of finite polyhedral complexes
 
@@ -16,10 +18,13 @@ affine span, including along the original cell's boundary. A wall of the subdivi
 lies in at most one original wall. These properties let one compare crossings across a
 change of complex.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean][Subdivision] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Claude.
+
+[Subdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -118,7 +123,7 @@ theorem eq_of_subset_of_mem_cellsOfCodimension
     (hPQ' ▸ hdim)).symm.trans
     (D.eq_of_subset_of_finrank_direction_le hQR hR' inter_subset_right (hPR' ▸ hdim))
 
-/-- The wall of `D` containing a given wall, if there is one. -/
+/-- The wall of {lean}`D` containing a given wall, if there is one. -/
 noncomputable def containingWall (D : FinitePolyhedralComplex h) {C : FinitePolyhedralComplex h}
     (Q : C.walls) :
     Option D.walls := by

@@ -8,30 +8,36 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.AddCircle
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Extend
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending prescribed boundary-circle maps to the ambient manifold
 
-A parametrized inward collar is a smooth open embedding of
-`EuclideanHalfSpace 1 × AddCircle T`. An orientation-preserving circle map, presented by a
-smooth degree-one lift with positive derivative, extends to a diffeomorphism of the ambient
-manifold. The extension is the final map of an ambient diffeotopy which fixes every point
-outside the compact collar of depth two at every time. Its final map is the prescribed product
-map up to depth one. In particular the motion fixes an open neighborhood of any protected set
-disjoint from that compact collar, and every time slice preserves ambient orientations.
+A parametrized inward collar is a smooth open embedding of {name}`EuclideanHalfSpace` $`1` times
+{name}`AddCircle` $`T`. An orientation-preserving circle map, presented by a smooth degree-one lift
+with positive derivative, extends to a diffeomorphism of the ambient manifold. The extension is the
+final map of an ambient diffeotopy which fixes every point outside the compact collar of depth two
+at every time. Its final map is the prescribed product map up to depth one. In particular the motion
+fixes an open neighborhood of any protected set disjoint from that compact collar, and every time
+slice preserves ambient orientations.
 
-`exists_diffeotopy_extend_boundaryCircle_of_lift` constructs this extension. It uses
-`AddCircle.halfCylinderDiffeotopyOfLift` on the inward half-cylinder and
-`Diffeotopy.exists_extend_of_isCompact` to extend by the identity.
-`exists_diffeotopy_extend_boundaryCircles_of_lifts` treats finitely many disjoint labelled
-collars simultaneously, retaining each prescribed circle parametrization on a smaller collar.
-The collars are supplied as geometric data; no collar-existence theorem is assumed or proved.
+{forward (full := TauCeti.exists_diffeotopy_extend_boundaryCircle_of_lift)}`exists_diffeotopy_extend_boundaryCircle_of_lift`
+constructs this extension. It uses {name}`AddCircle.halfCylinderDiffeotopyOfLift` on the inward
+half-cylinder and
+{name (full := TauCeti.Diffeotopy.exists_extend_of_isCompact)}`Diffeotopy.exists_extend_of_isCompact`
+to extend by the identity.
+{forward (full := TauCeti.exists_diffeotopy_extend_boundaryCircles_of_lifts)}`exists_diffeotopy_extend_boundaryCircles_of_lifts`
+treats finitely many disjoint labelled collars simultaneously, retaining each prescribed circle
+parametrization on a smaller collar. The collars are supplied as geometric data; no collar-existence
+theorem is assumed or proved.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §§1–2
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §§1–2
   (extension of isotopies across collars).
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Section 2.1
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Section 2.1
   (degree-one lifts of orientation-preserving circle maps).
 -/
 

@@ -6,53 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.Mixed.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deligne's bigrading of a mixed Hodge structure
 
 Deligne's canonical bigrading of a mixed Hodge structure is the family of complex subspaces
 
-`I^{p,q} = (F^p ∩ W_{p+q}) ∩ (conj F^q ∩ W_{p+q} + ∑_{j ≥ 2} conj F^{q-j+1} ∩ W_{p+q-j})`,
+$`I^{p,q} = (F^p \cap W_{p+q}) \cap \left(\operatorname{conj}(F)^q \cap W_{p+q} + \sum_{j \ge 2} \operatorname{conj}(F)^{q-j+1} \cap W_{p+q-j}\right)`,
 
 built from the Hodge filtration, its conjugate, and the complexified weight filtration. It is the
 working tool of the mixed theory: strictness of a morphism of mixed Hodge structures is proved
-through it, and it is what the theory of variations consumes. Accordingly it is *defined* here by
+through it, and it is what the theory of variations consumes. Accordingly it is _defined_ here by
 Deligne's closed formula rather than obtained from an existence statement, so that lemmas can be
 stated about it.
 
 This file constructs the bigrading and establishes the part of its theory that follows from the
 formula itself:
 
-* the containments `I^{p,q} ≤ F^p`, `I^{p,q} ≤ W_{p+q}` and
-  `I^{p,q} ≤ conj F^q ⊔ W_{p+q-2}` — so `I^{p,q}` lies in the Hodge step and weight step of its
-  bidegree, and modulo `W_{p+q-2}` in `conj F^q`;
-* the vanishing of `I^{p,q}` outside the range fixed by the boundedness of the two filtrations;
-* the conjugate of `I^{p,q}`, which is the same formula with the Hodge filtration and its
+* the containments $`I^{p,q} \le F^p`, $`I^{p,q} \le W_{p+q}` and
+  $`I^{p,q} \le \operatorname{conj}(F)^q \sqcup W_{p+q-2}` — so $`I^{p,q}` lies in the Hodge step
+  and weight step of its bidegree, and modulo $`W_{p+q-2}` in $`\operatorname{conj}(F)^q`;
+* the vanishing of $`I^{p,q}` outside the range fixed by the boundedness of the two filtrations;
+* the conjugate of $`I^{p,q}`, which is the same formula with the Hodge filtration and its
   conjugate exchanged;
-* functoriality: a morphism of mixed Hodge structures carries `I^{p,q}` into `I^{p,q}`;
-* the computation of the bigrading of a *pure* Hodge structure viewed as a mixed one: it is
-  concentrated on the antidiagonal `p + q = n`, where it is the Hodge component `H^{p,q}`.
+* functoriality: a morphism of mixed Hodge structures carries $`I^{p,q}` into $`I^{p,q}`;
+* the computation of the bigrading of a _pure_ Hodge structure viewed as a mixed one: it is
+  concentrated on the antidiagonal $`p + q = n`, where it is the Hodge component $`H^{p,q}`.
 
-That `⨁_{p,q} I^{p,q}` is the whole space, and the recovery `W_k = ⨆_{p+q ≤ k} I^{p,q}` of the
-weight filtration, are proved in `TauCeti/Geometry/Hodge/Mixed/Decomposition.lean`, which needs
-the pure Hodge structure carried by the graded pieces and so cannot be part of this file. The
-conjugation symmetry `I^{p,q} ≡ conj I^{q,p}` modulo lower bidegree is proved in
-`TauCeti/Geometry/Hodge/Mixed/Conjugation.lean`.
+That $`\bigoplus_{p,q} I^{p,q}` is the whole space, and the recovery
+$`W_k = \bigsqcup_{p+q \le k} I^{p,q}` of the weight filtration, are proved in
+{module -checked}`TauCeti.Geometry.Hodge.Mixed.Decomposition`, which needs the pure Hodge structure
+carried by the graded pieces and so cannot be part of this file. The conjugation symmetry
+$`I^{p,q} \equiv \operatorname{conj}(I)^{q,p}` modulo lower bidegree is proved in
+{module -checked}`TauCeti.Geometry.Hodge.Mixed.Conjugation`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.MixedHodgeStructure.deligneSplitting`: the bigrading `I^{p,q}`.
-* `TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_le_conjF_sup_WC`: the piece `I^{p,q}` lies
-  in `conj F^q` modulo the weight filtration two steps down.
-* `TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting`: the conjugate of a
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.deligneSplitting`: the bigrading $`I^{p,q}`.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.deligneSplitting_le_conjF_sup_WC`: the piece
+  $`I^{p,q}` lies in $`\operatorname{conj}(F)^q` modulo the weight filtration two steps down.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.map_latticeConj_deligneSplitting`: the conjugate of a
   bigrading piece.
-* `TauCeti.Hodge.MixedHodgeStructure.Hom.map_deligneSplitting_le`: functoriality.
-* `TauCeti.Hodge.MixedHodgeStructure.ofPure_deligneSplitting_eq_piece_of_add_eq` and
-  `…deligneSplitting_eq_bot_of_add_ne`: the bigrading of a pure Hodge structure.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.Hom.map_deligneSplitting_le`: functoriality.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.ofPure_deligneSplitting_eq_piece_of_add_eq` and
+  {forward}`TauCeti.Hodge.MixedHodgeStructure.ofPure_deligneSplitting_eq_bot_of_add_ne`: the
+  bigrading of a pure Hodge structure.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 1.2.10 and 2.3.5; Peters–Steenbrink, *Mixed Hodge Structures*,
+Deligne, _Théorie de Hodge II_, 1.2.10 and 2.3.5; Peters–Steenbrink, _Mixed Hodge Structures_,
 Lemma-Definition 3.4 and Ch. 3.
 -/
 
@@ -72,11 +77,11 @@ variable {hℚ : IsBaseChange ℚ ιℚ} {hℂ : IsBaseChange ℂ ιℂ} (mhs : 
 
 /-! ### The bigrading -/
 
-/-- **Deligne's bigrading** of a mixed Hodge structure:
+/-- *Deligne's bigrading* of a mixed Hodge structure:
 
-`I^{p,q} = (F^p ∩ W_{p+q}) ∩ (conj F^q ∩ W_{p+q} + ∑_{j ≥ 2} conj F^{q-j+1} ∩ W_{p+q-j})`,
+$`I^{p,q} = (F^p \cap W_{p+q}) \cap \left(\operatorname{conj}(F)^q \cap W_{p+q} + \sum_{j \ge 2} \operatorname{conj}(F)^{q-j+1} \cap W_{p+q-j}\right)`,
 
-with the tail sum indexed here by `j - 2 : ℕ`. -/
+with the tail sum indexed here by $`j - 2 : \mathbb{N}`. -/
 noncomputable def deligneSplitting (p q : ℤ) : Submodule ℂ Vℂ :=
   (mhs.F p ⊓ mhs.WC (p + q)) ⊓
     ((mhs.conjF q ⊓ mhs.WC (p + q)) ⊔
@@ -99,8 +104,8 @@ theorem mem_deligneSplitting_iff (p q : ℤ) (x : Vℂ) :
           ⨆ j : ℕ, mhs.conjF (q - (j : ℤ) - 1) ⊓ mhs.WC (p + q - (j : ℤ) - 2) := by
   simp only [deligneSplitting_def, Submodule.mem_inf, and_assoc]
 
-/-- Vectors lying simultaneously in `F^p`, `conj F^q`, and `W_{p+q}` lie in the corresponding
-Deligne bigrading piece. -/
+/-- Vectors lying simultaneously in $`F^p`, $`\operatorname{conj}(F)^q`, and $`W_{p+q}` lie in the
+corresponding Deligne bigrading piece. -/
 theorem F_inf_conjF_inf_WC_le_deligneSplitting (p q : ℤ) :
     mhs.F p ⊓ mhs.conjF q ⊓ mhs.WC (p + q) ≤ mhs.deligneSplitting p q := by
   rw [deligneSplitting_def]
@@ -116,7 +121,7 @@ private theorem deligneSplitting_le_conjF_inf_WC_sup_iSup (p q : ℤ) :
   exact inf_le_right
 
 /-- Deligne's bigrading repackaged as a single family indexed by bidegrees, the form in which
-`DirectSum.IsInternal` consumes it. -/
+{name}`DirectSum.IsInternal` consumes it. -/
 noncomputable def deligneSplittingFamily (pq : ℤ × ℤ) : Submodule ℂ Vℂ :=
   mhs.deligneSplitting pq.1 pq.2
 
@@ -136,8 +141,8 @@ theorem deligneSplitting_le_WC (p q : ℤ) : mhs.deligneSplitting p q ≤ mhs.WC
   rw [deligneSplitting_def]
   exact inf_le_left.trans inf_le_right
 
-/-- After shifting by `m`, a Deligne bigrading piece lies in `conj F^{q-m}` modulo the weight
-filtration step `W_{p+q-m-2}`. -/
+/-- After shifting by {lean}`m`, a Deligne bigrading piece lies in $`\operatorname{conj}(F)^{q-m}`
+modulo the weight filtration step $`W_{p+q-m-2}`. -/
 theorem deligneSplitting_le_conjF_sub_sup_WC (p q m : ℤ) (hm : 0 ≤ m) :
     mhs.deligneSplitting p q ≤
       mhs.conjF (q - m) ⊔ mhs.WC (p + q - m - 2) := by
@@ -169,8 +174,8 @@ theorem deligneSplitting_eq_F_inf_conjF_inf_WC_of_WC_eq_bot {p q : ℤ}
   rw [deligneSplitting_def, htail, sup_bot_eq]
   ac_rfl
 
-/-- If `W_m = 0` with `m ≤ p + q - 2`, then
-`I^{p,q} ≤ F^p ∩ conj F^{m+2-p}`. -/
+/-- If $`W_m = 0` with $`m \le p + q - 2`, then
+$`I^{p,q} \le F^p \cap \operatorname{conj}(F)^{m+2-p}`. -/
 theorem deligneSplitting_le_F_inf_conjF_of_WC_eq_bot {m p q : ℤ} (hm : mhs.WC m = ⊥)
     (h : m + 1 < p + q) :
     mhs.deligneSplitting p q ≤ mhs.F p ⊓ mhs.conjF (m + 2 - p) := by
@@ -182,7 +187,7 @@ theorem deligneSplitting_le_F_inf_conjF_of_WC_eq_bot {m p q : ℤ} (hm : mhs.WC 
     mhs.deligneSplitting_le_conjF_sub_sup_WC p q (p + q - m - 2) hd
 
 /-- Above a Hodge filtration index at which the filtration vanishes, the bigrading vanishes: the
-hypothesis bounds the *first* index. -/
+hypothesis bounds the _first_ index. -/
 theorem deligneSplitting_eq_bot_of_F_eq_bot_left {b : ℤ} (hb : mhs.F b = ⊥) {p q : ℤ}
     (hbp : b ≤ p) :
     mhs.deligneSplitting p q = ⊥ :=
@@ -218,8 +223,8 @@ variable {hℚ : IsBaseChange ℚ ιℚ} {hℂ : IsBaseChange ℂ ιℂ}
 variable {h'ℚ : IsBaseChange ℚ ι'ℚ} {h'ℂ : IsBaseChange ℂ ι'ℂ}
 variable {source : MixedHodgeStructure hℚ hℂ} {target : MixedHodgeStructure h'ℚ h'ℂ}
 
-/-- **Functoriality of Deligne's bigrading.** A morphism of mixed Hodge structures carries the
-bigrading piece `I^{p,q}` of its source into the bigrading piece `I^{p,q}` of its target. -/
+/-- *Functoriality of Deligne's bigrading.* A morphism of mixed Hodge structures carries the
+bigrading piece $`I^{p,q}` of its source into the bigrading piece $`I^{p,q}` of its target. -/
 theorem map_deligneSplitting_le (f : Hom source target) (p q : ℤ) :
     (source.deligneSplitting p q).map f.toLinearMap ≤ target.deligneSplitting p q := by
   rw [deligneSplitting_def, deligneSplitting_def]
@@ -244,8 +249,8 @@ namespace MixedHodgeStructure
 
 variable (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ) {n : ℤ} (hs : HodgeStructure hℂ n)
 
-/-- **On the antidiagonal the Deligne bigrading of a pure Hodge structure is its Hodge
-decomposition:** for `p + q = n` the piece `I^{p,q}` is the Hodge component `H^{p,q}`. -/
+/-- *On the antidiagonal the Deligne bigrading of a pure Hodge structure is its Hodge
+decomposition:* for $`p + q = n` the piece $`I^{p,q}` is the Hodge component $`H^{p,q}`. -/
 @[simp]
 theorem ofPure_deligneSplitting_eq_piece_of_add_eq {p q : ℤ} (hpq : p + q = n) :
     (MixedHodgeStructure.ofPure (Vℚ := Vℚ) hℚ hℂ hs).deligneSplitting p q = hs.piece p := by
@@ -258,7 +263,7 @@ theorem ofPure_deligneSplitting_eq_piece_of_add_eq {p q : ℤ} (hpq : p + q = n)
     ofPure_WC_eq_top_of_le hℚ hℂ hs (by omega), inf_top_eq,
     MixedHodgeStructure.ofPure_F, ofPure_conjF, HodgeStructureOn.piece_def]
 
-/-- **Off the antidiagonal the Deligne bigrading of a pure Hodge structure vanishes.** Below it
+/-- *Off the antidiagonal the Deligne bigrading of a pure Hodge structure vanishes.* Below it
 the weight filtration is zero; above it the defining intersection is cut out by two complementary
 filtration steps. -/
 @[simp]

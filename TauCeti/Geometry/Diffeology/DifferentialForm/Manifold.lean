@@ -12,52 +12,56 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.ModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential forms on a manifold as plotwise forms
 
-Let `M` be a finite-dimensional boundaryless real manifold modelled on `E`, carrying a diffeology
-compatible with its smooth structure (`TauCeti.IsContMDiffCompatible`), so that its plots
-`p : ℝⁿ → M` are exactly its smooth parametrizations. A smooth form `ω` on `M` defines the
-plotwise form `p ↦ p^* ω`, and every plotwise form on `M` arises in this way from a unique smooth
-form: on a manifold the two notions of differential form agree
-(`TauCeti.Diffeology.DifferentialForm.smoothFormEquiv`). The identification is a linear
+Let $`M` be a finite-dimensional boundaryless real manifold modelled on $`E`, carrying a diffeology
+compatible with its smooth structure ({name}`TauCeti.IsContMDiffCompatible`), so that its plots
+$`p : \mathbb{R}^n \to M` are exactly its smooth parametrizations. A smooth form $`\omega` on $`M`
+defines the plotwise form $`p \mapsto p^* \omega`, and every plotwise form on $`M` arises in this
+way from a unique smooth form: on a manifold the two notions of differential form agree
+({forward}`TauCeti.Diffeology.DifferentialForm.smoothFormEquiv`). The identification is a linear
 equivalence which commutes with the exterior derivative
-(`TauCeti.Diffeology.DifferentialForm.extDeriv_smoothFormEquiv`), with pullback along smooth
-maps (`TauCeti.Diffeology.DifferentialForm.pullback_smoothFormEquiv`) and with wedge products
-(`TauCeti.Diffeology.DifferentialForm.wedgeWith_smoothFormEquiv`,
-`TauCeti.Diffeology.DifferentialForm.wedge_smoothFormEquiv`).
+({forward}`TauCeti.Diffeology.DifferentialForm.extDeriv_smoothFormEquiv`), with pullback along
+smooth maps ({forward}`TauCeti.Diffeology.DifferentialForm.pullback_smoothFormEquiv`) and with wedge
+products ({forward}`TauCeti.Diffeology.DifferentialForm.wedgeWith_smoothFormEquiv`,
+{forward}`TauCeti.Diffeology.DifferentialForm.wedge_smoothFormEquiv`).
 
-The smooth form underlying a plotwise form `σ` is read in the global parametrizations
-`e : ℝᵐ → M` of `TauCeti.exists_contMDiff_parametrization`: at a point `y` of the image of the
-parametrization chosen at `y`, it is `(e⁻¹)^* σ_e`. Near any point, every plot factors smoothly
-through such an `e`, so by the locality of plotwise forms
-(`TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`) this recovers `σ` on every plot
-(`TauCeti.Diffeology.DifferentialForm.mpullback_smoothFormEquiv_symm`). Its smoothness follows
-because its pullback along each parametrization is the smooth flat form `σ_e`.
+The smooth form underlying a plotwise form $`\sigma` is read in the global parametrizations
+$`e : \mathbb{R}^m \to M` of {name}`TauCeti.exists_contMDiff_parametrization`: at a point $`y` of
+the image of the parametrization chosen at $`y`, it is $`(e^{-1})^* \sigma_e`. Near any point, every
+plot factors smoothly through such an $`e`, so by the locality of plotwise forms
+({name}`TauCeti.Diffeology.DifferentialForm.toFun_apply_eq_of_eqOn`) this recovers $`\sigma` on
+every plot ({forward}`TauCeti.Diffeology.DifferentialForm.mpullback_smoothFormEquiv_symm`). Its
+smoothness follows because its pullback along each parametrization is the smooth flat form
+$`\sigma_e`.
 
 The comparison lets forms on a manifold be pulled back to diffeological spaces which are not
-manifolds, such as the spaces of smooth maps `C^∞(X, M)` with their functional diffeology, and
-lets plotwise forms on a product `ℝⁿ × X` with a manifold `X` be treated as smooth forms, for
-instance to be integrated over `X`.
+manifolds, such as the spaces of smooth maps $`C^{\infty}(X, M)` with their functional diffeology,
+and lets plotwise forms on a product $`\mathbb{R}^n \times X` with a manifold $`X` be treated as
+smooth forms, for instance to be integrated over $`X`.
 
 ## Main declarations
 
-* `TauCeti.Diffeology.DifferentialForm.smoothFormEquiv`: the linear equivalence between smooth
-  forms and plotwise forms on a manifold with compatible diffeology.
-* `TauCeti.Diffeology.DifferentialForm.toFun_smoothFormEquiv`: the plotwise form of a smooth form
-  `ω` is `p ↦ p^* ω`.
-* `TauCeti.Diffeology.DifferentialForm.mpullback_smoothFormEquiv_symm`: the smooth form of a
-  plotwise form `σ` pulls back to `σ_p` along every plot `p`.
-* `TauCeti.Diffeology.DifferentialForm.extDeriv_smoothFormEquiv`,
-  `TauCeti.Diffeology.DifferentialForm.pullback_smoothFormEquiv`,
-  `TauCeti.Diffeology.DifferentialForm.wedgeWith_smoothFormEquiv`,
-  `TauCeti.Diffeology.DifferentialForm.wedge_smoothFormEquiv`: compatibility with the exterior
-  derivative, pullback and wedge products.
+* {forward}`TauCeti.Diffeology.DifferentialForm.smoothFormEquiv`: the linear equivalence between
+  smooth forms and plotwise forms on a manifold with compatible diffeology.
+* {forward}`TauCeti.Diffeology.DifferentialForm.toFun_smoothFormEquiv`: the plotwise form of a
+  smooth form $`\omega` is $`p \mapsto p^* \omega`.
+* {forward}`TauCeti.Diffeology.DifferentialForm.mpullback_smoothFormEquiv_symm`: the smooth form of
+  a plotwise form $`\sigma` pulls back to $`\sigma_p` along every plot $`p`.
+* {forward}`TauCeti.Diffeology.DifferentialForm.extDeriv_smoothFormEquiv`,
+  {forward}`TauCeti.Diffeology.DifferentialForm.pullback_smoothFormEquiv`,
+  {forward}`TauCeti.Diffeology.DifferentialForm.wedgeWith_smoothFormEquiv`,
+  {forward}`TauCeti.Diffeology.DifferentialForm.wedge_smoothFormEquiv`: compatibility with the
+  exterior derivative, pullback and wedge products.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 6 (differential forms on diffeological spaces, and the
   comparison with differential forms on manifolds).
 -/
@@ -76,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### From smooth forms to plotwise forms -/
 
-/-- The plotwise form `p ↦ p^* α` of a smooth form `α` on `M`. -/
+/-- The plotwise form $`p \mapsto p^* \alpha` of a smooth form {lean}`α` on {lean}`M`. -/
 private def ofSmoothForm (α : SmoothForm 𝓘(ℝ, E) M F k) : DifferentialForm M F k where
   toFun {n} p _ := TauCeti.mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, E) p α.val
   contDiff_toFun' p hp :=
@@ -89,8 +93,8 @@ private def ofSmoothForm (α : SmoothForm 𝓘(ℝ, E) M F k) : DifferentialForm
 /-! ### From plotwise forms to smooth forms -/
 
 variable (E) in
-/-- A global parametrization `e : ℝᵐ → M` whose image contains `y`, with smooth inverse on its
-image, chosen by `TauCeti.exists_contMDiff_parametrization`. -/
+/-- A global parametrization $`e : \mathbb{R}^m \to M` whose image contains {lean}`y`, with smooth
+inverse on its image, chosen by {name}`TauCeti.exists_contMDiff_parametrization`. -/
 private def param (y : M) :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) M :=
   (exists_contMDiff_parametrization (E := E) (n := ⊤) y).choose
@@ -104,8 +108,8 @@ private theorem param_spec (y : M) :
         (param E y).target :=
   (exists_contMDiff_parametrization (E := E) (n := ⊤) y).choose_spec
 
-/-- The rough form underlying a plotwise form `σ`: at `y`, the form of `σ` on the parametrization
-`e` chosen at `y`, read through `e⁻¹`. -/
+/-- The rough form underlying a plotwise form {lean}`σ`: at $`y`, the form of {lean}`σ` on the
+parametrization $`e` chosen at $`y`, read through $`e^{-1}`. -/
 private def toRoughForm (σ : DifferentialForm M F k) : RoughForm 𝓘(ℝ, E) M F k := fun y ↦
   TauCeti.mpullback 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (param E y).symm
     (σ.toFun (param E y) (param_spec E y).2.2.1.isPlot) y
@@ -116,7 +120,7 @@ private theorem toRoughForm_apply (σ : DifferentialForm M F k) (y : M) :
         (param E y).symm (σ.toFun (param E y) (param_spec E y).2.2.1.isPlot) y :=
   rfl
 
-/-- On every plot `q`, a plotwise form is the pullback of its underlying rough form. -/
+/-- On every plot {lean}`q`, a plotwise form is the pullback of its underlying rough form. -/
 private theorem toFun_eq_mpullback_toRoughForm (σ : DifferentialForm M F k) {n : ℕ}
     (q : EuclideanSpace ℝ (Fin n) → M) (hq : _root_.Diffeology.IsPlot q) :
     σ.toFun q hq = TauCeti.mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, E) q (toRoughForm σ) := by
@@ -157,9 +161,9 @@ private theorem isSmoothForm_toRoughForm (σ : DifferentialForm M F k) :
 
 /-! ### The equivalence -/
 
-/-- **Smooth forms on a manifold are its plotwise forms.** On a finite-dimensional boundaryless
-manifold with compatible diffeology, a smooth form `α` defines the plotwise form `p ↦ p^* α`, and
-every plotwise form arises in this way from a unique smooth form. -/
+/-- *Smooth forms on a manifold are its plotwise forms.* On a finite-dimensional boundaryless
+manifold with compatible diffeology, a smooth form $`\alpha` defines the plotwise form
+$`p \mapsto p^* \alpha`, and every plotwise form arises in this way from a unique smooth form. -/
 def smoothFormEquiv : SmoothForm 𝓘(ℝ, E) M F k ≃ₗ[ℝ] DifferentialForm M F k where
   toFun := ofSmoothForm
   map_add' α β := by
@@ -181,7 +185,7 @@ def smoothFormEquiv : SmoothForm 𝓘(ℝ, E) M F k ≃ₗ[ℝ] DifferentialForm
     ext n p hp : 1
     exact (toFun_eq_mpullback_toRoughForm σ p hp).symm
 
-/-- The plotwise form of a smooth form `α` is `p ↦ p^* α`. -/
+/-- The plotwise form of a smooth form {lean}`α` is $`p \mapsto p^* \alpha`. -/
 @[simp]
 theorem toFun_smoothFormEquiv (α : SmoothForm 𝓘(ℝ, E) M F k) {n : ℕ}
     (p : EuclideanSpace ℝ (Fin n) → M) (hp : _root_.Diffeology.IsPlot p) :
@@ -189,9 +193,9 @@ theorem toFun_smoothFormEquiv (α : SmoothForm 𝓘(ℝ, E) M F k) {n : ℕ}
       TauCeti.mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, E) p α.val :=
   (rfl)
 
-/-- The smooth form of a plotwise form `σ` pulls back to the form `σ_p` of `σ` on every plot `p`.
-This characterizes it, since every point of `M` is the image of a point at which some plot has
-surjective derivative. -/
+/-- The smooth form of a plotwise form {lean}`σ` pulls back to the form $`\sigma_p` of {lean}`σ` on
+every plot {lean}`p`. This characterizes it, since every point of {lean}`M` is the image of a point
+at which some plot has surjective derivative. -/
 @[simp]
 theorem mpullback_smoothFormEquiv_symm (σ : DifferentialForm M F k) {n : ℕ}
     (p : EuclideanSpace ℝ (Fin n) → M) (hp : _root_.Diffeology.IsPlot p) :

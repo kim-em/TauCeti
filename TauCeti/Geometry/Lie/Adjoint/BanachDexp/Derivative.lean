@@ -8,21 +8,25 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Exponential
 public import TauCeti.Geometry.Lie.Adjoint.BanachDexp.Integral
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed form of the Banach-algebra exponential derivative
 
 This file identifies the Fréchet derivative of the noncommutative exponential with the regularized
-commutator quotient, followed by left multiplication by `exp x`.
+commutator quotient, followed by left multiplication by $`\exp x`.
 
 ## Main results
 
-* `TauCeti.Lie.expFDeriv_apply_eq_exp_mul_banachDexpFactor`: the pointwise formula.
-* `TauCeti.Lie.expFDeriv_eq_exp_mul_banachDexpFactor`: the bundled operator formula.
-* `TauCeti.Lie.fderiv_exp_eq_exp_mul_banachDexpFactor`: the corresponding `fderiv` formula.
-* `TauCeti.Lie.fderiv_exp_apply_eq_exp_mul_integral`: the pointwise integral formula.
-* `TauCeti.Lie.fderiv_exp_apply_mul_sub_mul`: in the direction of a commutator `x y - y x` with the
-  base point, the derivative is the commutator `exp x * y - y * exp x`.
+* {forward}`TauCeti.Lie.expFDeriv_apply_eq_exp_mul_banachDexpFactor`: the pointwise formula.
+* {forward}`TauCeti.Lie.expFDeriv_eq_exp_mul_banachDexpFactor`: the bundled operator formula.
+* {forward}`TauCeti.Lie.fderiv_exp_eq_exp_mul_banachDexpFactor`: the corresponding {name}`fderiv`
+  formula.
+* {forward}`TauCeti.Lie.fderiv_exp_apply_eq_exp_mul_integral`: the pointwise integral formula.
+* {forward}`TauCeti.Lie.fderiv_exp_apply_mul_sub_mul`: in the direction of a commutator $`x y - y x`
+  with the base point, the derivative is the commutator $`\exp x \cdot y - y \cdot \exp x`.
 -/
 
 public section
@@ -37,8 +41,8 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
-/-- The exponential derivative in direction `y` is left multiplication by `exp x` applied to
-the regularized commutator factor. -/
+/-- The exponential derivative in direction {lean}`y` is left multiplication by {lean}`exp x`
+applied to the regularized commutator factor. -/
 theorem expFDeriv_apply_eq_exp_mul_banachDexpFactor {𝕂 : Type*}
     [NontriviallyNormedField 𝕂] [NormedAlgebra ℝ 𝕂] [NormedAlgebra 𝕂 R] (x y : R) :
     expFDeriv 𝕂 x y = exp x * banachDexpFactor x y := by
@@ -57,7 +61,7 @@ theorem expFDeriv_apply_eq_exp_mul_banachDexpFactor {𝕂 : Type*}
   congr 3
   module
 
-/-- The Fréchet derivative is left multiplication by `exp x` composed with the regularized
+/-- The Fréchet derivative is left multiplication by {lean}`exp x` composed with the regularized
 commutator factor. -/
 theorem expFDeriv_eq_exp_mul_banachDexpFactor (x : R) :
     expFDeriv ℝ x =
@@ -65,15 +69,15 @@ theorem expFDeriv_eq_exp_mul_banachDexpFactor (x : R) :
   ext y
   exact expFDeriv_apply_eq_exp_mul_banachDexpFactor x y
 
-/-- The Fréchet derivative of the Banach-algebra exponential is left multiplication by `exp x`
-composed with `(1 - exp (-ad x)) / ad x`. -/
+/-- The Fréchet derivative of the Banach-algebra exponential is left multiplication by {lean}`exp x`
+composed with $`(1 - \exp(-\operatorname{ad}(x))) / \operatorname{ad}(x)`. -/
 theorem fderiv_exp_eq_exp_mul_banachDexpFactor (x : R) :
     fderiv ℝ exp x =
       (ContinuousLinearMap.mul ℝ R (exp x)).comp (banachDexpFactor x) := by
   rw [TauCeti.fderiv_exp, expFDeriv_eq_exp_mul_banachDexpFactor]
 
 /-- The derivative of the exponential in the direction of a commutator with the base point is the
-commutator with the exponential: `D exp(x) (x y - y x) = exp x * y - y * exp x`. -/
+commutator with the exponential: $`D\exp(x)(x y - y x) = \exp x \cdot y - y \cdot \exp x`. -/
 theorem fderiv_exp_apply_mul_sub_mul (x y : R) :
     fderiv ℝ exp x (x * y - y * x) = exp x * y - y * exp x := by
   have hx : exp x * exp (-x) = 1 := by
@@ -82,8 +86,9 @@ theorem fderiv_exp_apply_mul_sub_mul (x y : R) :
     ← continuousCommutator_apply (𝕜 := ℝ), banachDexpFactor_continuousCommutator_apply,
     ContinuousLinearMap.mul_apply', mul_sub, ← mul_assoc, ← mul_assoc, hx, one_mul]
 
-/-- The Fréchet derivative of the Banach-algebra exponential, applied to `y`, is left
-multiplication by `exp x` applied to the integral of conjugations along the exponential line. -/
+/-- The Fréchet derivative of the Banach-algebra exponential, applied to {lean}`y`, is left
+multiplication by {lean}`exp x` applied to the integral of conjugations along the exponential line.
+-/
 theorem fderiv_exp_apply_eq_exp_mul_integral {𝕂 : Type*}
     [NontriviallyNormedField 𝕂] [NormedAlgebra ℝ 𝕂] [NormedAlgebra 𝕂 R] (x y : R) :
     fderiv 𝕂 exp x y =

@@ -14,94 +14,101 @@ public import TauCeti.CategoryTheory.IsomorphismClasses
 public import TauCeti.Geometry.Diffeology.Equiv
 public import TauCeti.Geometry.Manifold.Etale.Linearization
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarse diffeology of an étale groupoid
 
-Let `C` be a categorical groupoid whose objects form a diffeological space. Its coarse space, the
-native quotient `Quotient (isIsomorphicSetoid C)` of the objects by isomorphism, carries the
-quotient diffeology (`TauCeti.Diffeology.instDiffeologicalSpaceQuotient`). When the objects form
-a smooth manifold with its manifold diffeology, the D-topology of this coarse diffeology is the
-coarse quotient topology (`TauCeti.Diffeology.instIsDTopologyCompatibleQuotient`).
+Let $`C` be a categorical groupoid whose objects form a diffeological space. Its coarse space, the
+native quotient $`C / \cong` of the objects by isomorphism, carries the
+quotient diffeology ({name}`TauCeti.Diffeology.instDiffeologicalSpaceQuotient`). When the objects
+form a smooth manifold with its manifold diffeology, the D-topology of this coarse diffeology is the
+coarse quotient topology ({name}`TauCeti.Diffeology.instIsDTopologyCompatibleQuotient`).
 
-This file shows that this coarse diffeology is glued from the quotient diffeologies of open sets
-of objects. Let `U` be a D-open set of objects and `r` a relation on `U` relating any two objects
-joined by an arrow, for instance the orbit relation of a local action. Suppose that every
-arrow `y ⟶ u` with `u ∈ U` extends to a *smooth local transport*: a map `τ`, smooth on a D-open
-neighbourhood `V` of `y`, with `τ y = u` and an arrow `z ⟶ τ z` for every `z ∈ V`. Then the map
-`U / r → C / ≅` sending the class of `y` to its isomorphism class is an induction with D-open
-image (`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`,
-`TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk`). So near the classes meeting
-`U`, a map into the coarse space is a plot exactly when it locally lifts to a plot of `U`.
+This file shows that this coarse diffeology is glued from the quotient diffeologies of open sets of
+objects. Let $`U` be a D-open set of objects and $`r` a relation on $`U` relating any two objects
+joined by an arrow, for instance the orbit relation of a local action. Suppose that every arrow
+$`y \longrightarrow u` with $`u \in U` extends to a _smooth local transport_: a map $`\tau`, smooth
+on a D-open neighbourhood $`V` of $`y`, with $`\tau y = u` and an arrow $`z \longrightarrow \tau z`
+for every $`z \in V`. Then the map $`U / r \to C / \cong` sending the class of $`y` to its
+isomorphism class is an induction with D-open image
+({forward}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`,
+{forward}`TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk`). So near the classes
+meeting $`U`, a map into the coarse space is a plot exactly when it locally lifts to a plot of $`U`.
 
-The point is the converse of smoothness: a plot `ℓ` of the objects whose classes lie in the image
-of `U` is moved into `U` by a smooth local transport, without changing its classes.
+The point is the converse of smoothness: a plot $`\mathcal{l}` of the objects whose classes lie in
+the image of $`U` is moved into $`U` by a smooth local transport, without changing its classes.
 
-If the source of `C` is a smooth local diffeomorphism and its target is smooth, the composite of
+If the source of $`C` is a smooth local diffeomorphism and its target is smooth, the composite of
 the target with a local inverse of the source through an arrow is such a transport. Combined with
 the local isotropy action of a Hausdorff proper étale groupoid
-(`TauCeti.exists_isotropy_action_of_proper_source_target`), this gives finite quotient charts of
-the coarse diffeology: every object `x` has an open neighbourhood `U` with an action of the finite
-isotropy group `Aut x`, presenting the full subgroupoid on `U`, such that `U / Aut x → C / ≅` is an
-induction and an open embedding
-(`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`). Every isotropy
-arrow is retained as a label of this action, including arrows acting trivially on `U`; the coarse
-diffeology does not see this ineffective part of the isotropy.
+({name}`TauCeti.exists_isotropy_action_of_proper_source_target`), this gives finite quotient charts
+of the coarse diffeology: every object $`x` has an open neighbourhood $`U` with an action of the
+finite isotropy group $`\operatorname{Aut} x`, presenting the full subgroupoid on $`U`, such that
+$`U / \operatorname{Aut} x \to C / \cong` is an induction and an open embedding
+({forward}`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`). Every
+isotropy arrow is retained as a label of this action, including arrows acting trivially on $`U`; the
+coarse diffeology does not see this ineffective part of the isotropy.
 
-The same criterion applies to inductions `f : X → C` onto D-open sets of objects
-(`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`). Applied to the
-linear-ball charts of a proper étale groupoid (`TauCeti.exists_linear_ball_isotropy_chart`), it
-makes the isotropy action on a coarse chart linear: when the model space `E` carries an inner
-product, every object `x` has a coarse chart `B / Aut x` with `B` open in `E` and `Aut x` acting
-through a continuous representation `σ`, in which `σ g` is the identity exactly when the arrow `g`
-is ineffective
-(`TauCeti.Diffeology.exists_linear_isotropy_action_isInduction_of_proper_source_target`).
+The same criterion applies to inductions $`f : X \to C` onto D-open sets of objects
+({forward}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`). Applied to
+the linear-ball charts of a proper étale groupoid
+({name}`TauCeti.exists_linear_ball_isotropy_chart`), it makes the isotropy action on a coarse chart
+linear: when the model space $`E` carries an inner product, every object $`x` has a coarse chart
+$`B / \operatorname{Aut} x` with $`B` open in $`E` and $`\operatorname{Aut} x` acting through a
+continuous representation $`\sigma`, in which $`\sigma g` is the identity exactly when the arrow
+$`g` is ineffective
+({forward}`TauCeti.Diffeology.exists_linear_isotropy_action_isInduction_of_proper_source_target`).
 Dividing out the ineffective kernel gives the effective local model: an induction with D-open image
-from `B / Γ`, where the linear group `Γ`, the image of `Aut x` in the general linear group of
-`E`, is finite (as `Aut x` is, `TauCeti.finite_aut_of_proper_source_target`) and acts faithfully
-(`TauCeti.Diffeology.exists_linear_quotient_isInduction_of_proper_source_target`). So the coarse
-diffeology is locally modelled on quotients of open sets of `E` by finite linear groups, as are the
-diffeological orbifolds of Iglesias-Zemmour, Karshon and Zadka.
+from $`B / \Gamma`, where the linear group $`\Gamma`, the image of $`\operatorname{Aut} x` in the
+general linear group of $`E`, is finite (as $`\operatorname{Aut} x` is,
+{name}`TauCeti.finite_aut_of_proper_source_target`) and acts faithfully
+({forward}`TauCeti.Diffeology.exists_linear_quotient_isInduction_of_proper_source_target`). So the
+coarse diffeology is locally modelled on quotients of open sets of $`E` by finite linear groups, as
+are the diffeological orbifolds of Iglesias-Zemmour, Karshon and Zadka.
 
 Full functors between groupoids with local-diffeomorphism object maps induce inductions on these
 coarse diffeologies
-(`CategoryTheory.Functor.isInduction_isomorphismClasses_map_of_isLocalDiffeomorph`).
+({forward}`CategoryTheory.Functor.isInduction_isomorphismClasses_map_of_isLocalDiffeomorph`).
 Essentially surjective functors with local-diffeomorphism object maps, full or not, induce
-subductions (`CategoryTheory.Functor.isSubduction_isomorphismClasses_map_of_isLocalDiffeomorph`).
-So full essentially surjective ones identify the coarse diffeologies and their smooth maps. This
-includes étale refinements and does not require faithfulness, properness or effective isotropy.
-The argument lifts plots through local object inverses after smooth transport along arrows; no
-dimension or separation assumption is needed.
+subductions
+({forward}`CategoryTheory.Functor.isSubduction_isomorphismClasses_map_of_isLocalDiffeomorph`). So
+full essentially surjective ones identify the coarse diffeologies and their smooth maps. This
+includes étale refinements and does not require faithfulness, properness or effective isotropy. The
+argument lifts plots through local object inverses after smooth transport along arrows; no dimension
+or separation assumption is needed.
 
 ## Main results
 
-* `TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`: open pieces of the coarse
+* {forward}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`: open pieces of the coarse
   diffeology, given smooth local transports.
-* `TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk`: their images are D-open.
-* `TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`: finite
+* {forward}`TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk`: their images are D-open.
+* {forward}`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`: finite
   quotient charts of the coarse diffeology of a smooth proper étale groupoid.
-* `TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`,
-  `TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk_of_isOpen_range`: the same
+* {forward}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`,
+  {forward}`TauCeti.Diffeology.isOpen_range_of_mk_eq_isomorphismClassesMk_of_isOpen_range`: the same
   pieces, from inductions onto D-open sets of objects.
-* `TauCeti.Diffeology.exists_linear_isotropy_action_isInduction_of_proper_source_target`: coarse
-  charts on which the full isotropy group acts linearly, all arrows retained.
-* `TauCeti.Diffeology.exists_linear_quotient_isInduction_of_proper_source_target`: coarse charts
-  modelled on quotients of open sets by finite linear groups, the image of the isotropy group with
-  the ineffective arrows as kernel.
-* `CategoryTheory.Functor.dSmooth_isomorphismClasses_map`: functors smooth on objects induce
-  smooth coarse maps.
-* `CategoryTheory.Functor.isInduction_isomorphismClasses_map_of_isLocalDiffeomorph`: full functors
-  between groupoids with local-diffeomorphism object maps induce coarse inductions.
-* `CategoryTheory.Functor.isSubduction_isomorphismClasses_map_of_isLocalDiffeomorph`: essentially
-  surjective functors with local-diffeomorphism object maps induce coarse subductions.
+* {forward}`TauCeti.Diffeology.exists_linear_isotropy_action_isInduction_of_proper_source_target`:
+  coarse charts on which the full isotropy group acts linearly, all arrows retained.
+* {forward}`TauCeti.Diffeology.exists_linear_quotient_isInduction_of_proper_source_target`: coarse
+  charts modelled on quotients of open sets by finite linear groups, the image of the isotropy group
+  with the ineffective arrows as kernel.
+* {forward}`CategoryTheory.Functor.dSmooth_isomorphismClasses_map`: functors smooth on objects
+  induce smooth coarse maps.
+* {forward}`CategoryTheory.Functor.isInduction_isomorphismClasses_map_of_isLocalDiffeomorph`: full
+  functors between groupoids with local-diffeomorphism object maps induce coarse inductions.
+* {forward}`CategoryTheory.Functor.isSubduction_isomorphismClasses_map_of_isLocalDiffeomorph`:
+  essentially surjective functors with local-diffeomorphism object maps induce coarse subductions.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2, for the local isotropy charts
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2, for the local isotropy charts
   of a proper étale groupoid.
-* P. Iglesias-Zemmour, Y. Karshon and M. Zadka, *Orbifolds as diffeologies*, Trans. Amer. Math.
-  Soc. **362** (2010), for orbifold diffeologies locally modelled on finite quotients.
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, Y. Karshon and M. Zadka, _Orbifolds as diffeologies_, Trans. Amer. Math.
+  Soc. *362* (2010), for orbifold diffeologies locally modelled on finite quotients.
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 1, for inductions and quotient diffeologies.
 -/
 
@@ -120,12 +127,13 @@ section Transport
 variable {C : Type*} [Groupoid C] [DiffeologicalSpace C] {U : Set C} {r : Setoid U}
   {φ : Quotient r → Quotient (isIsomorphicSetoid C)}
 
-/-- **Open pieces of the coarse diffeology.** Let `U` be a D-open set of objects of a groupoid and
-`r` a relation on `U` relating any two objects joined by an arrow. Suppose every arrow
-`y ⟶ u` with `u ∈ U` extends to a smooth local transport: a map `τ` with `τ y = u`, smooth on a
-D-open neighbourhood `V` of `y`, with an arrow `z ⟶ τ z` for every `z ∈ V`. Then a map
-`U / r → C / ≅` sending the class of each `y` to its isomorphism class is an induction: a map into
-`U / r` is a plot exactly when its image in the coarse space is a plot. -/
+/-- *Open pieces of the coarse diffeology.* Let {lean}`U` be a D-open set of objects of a groupoid
+and {lean}`r` a relation on {lean}`U` relating any two objects joined by an arrow. Suppose every
+arrow $`y \longrightarrow u` with $`u \in U` extends to a smooth local transport: a map $`\tau` with
+$`\tau y = u`, smooth on a D-open neighbourhood $`V` of $`y`, with an arrow
+$`z \longrightarrow \tau z` for every $`z \in V`. Then a map $`U / r \to C / \cong` sending the
+class of each $`y` to its isomorphism class is an induction: a map into $`U / r` is a plot exactly
+when its image in the coarse space is a plot. -/
 theorem isInduction_of_mk_eq_isomorphismClassesMk
     (hU : IsOpen[_root_.Diffeology.dTopology] U)
     (htr : ∀ ⦃y u : C⦄, (y ⟶ u) → u ∈ U → ∃ V : Set C, IsOpen[_root_.Diffeology.dTopology] V ∧
@@ -167,8 +175,8 @@ theorem isInduction_of_mk_eq_isomorphismClassesMk
       Function.comp_apply, isomorphismClassesMk_eq_iff]
     exact (hτV _ hy.1.2).map Groupoid.inv
 
-/-- Under the hypotheses of `TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`, the
-image of `U / r` in the coarse space, the set of classes meeting `U`, is open for the
+/-- Under the hypotheses of {name}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`,
+the image of $`U / r` in the coarse space, the set of classes meeting {lean}`U`, is open for the
 D-topology. -/
 theorem isOpen_range_of_mk_eq_isomorphismClassesMk
     (hU : IsOpen[_root_.Diffeology.dTopology] U)
@@ -196,11 +204,12 @@ theorem isOpen_range_of_mk_eq_isomorphismClassesMk
   rw [mem_preimage, hτ]
   exact huU
 
-/-- **Inductions of quotients into the coarse diffeology.** Let `f : X → C` be an induction onto a
-D-open set of objects of a groupoid and `r` a relation on `X` relating any two points whose images
-are joined by an arrow. Suppose every arrow into the image of `f` extends to a smooth local
-transport, as in `TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`. Then a map
-`X / r → C / ≅` sending the class of each `y` to the isomorphism class of `f y` is an induction. -/
+/-- *Inductions of quotients into the coarse diffeology.* Let $`f : X \to C` be an induction onto a
+D-open set of objects of a groupoid and {lean}`r` a relation on {lean}`X` relating any two points
+whose images are joined by an arrow. Suppose every arrow into the image of {lean}`f` extends to a
+smooth local transport, as in {name}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk`.
+Then a map $`X / r \to C / \cong` sending the class of each $`y` to the isomorphism class of $`f(y)`
+is an induction. -/
 theorem isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction {X : Type*} [DiffeologicalSpace X]
     {f : X → C} {r : Setoid X} {φ : Quotient r → Quotient (isIsomorphicSetoid C)}
     (hf : IsInduction f) (hU : IsOpen[_root_.Diffeology.dTopology] (range f))
@@ -226,9 +235,9 @@ theorem isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction {X : Type*} [Di
       hf.apply_toDSmoothEquivRange_symm]
 
 /-- Under the hypotheses of
-`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`, the image of
-`X / r` in the coarse space, the set of classes meeting the image of `f`, is open for the
-D-topology. Neither `f` nor `r` needs to satisfy any further condition. -/
+{name}`TauCeti.Diffeology.isInduction_of_mk_eq_isomorphismClassesMk_of_isInduction`, the image of
+$`X / r` in the coarse space, the set of classes meeting the image of {lean}`f`, is open for the
+D-topology. Neither {lean}`f` nor {lean}`r` needs to satisfy any further condition. -/
 theorem isOpen_range_of_mk_eq_isomorphismClassesMk_of_isOpen_range {X : Type*} {f : X → C}
     {r : Setoid X} {φ : Quotient r → Quotient (isIsomorphicSetoid C)}
     (hU : IsOpen[_root_.Diffeology.dTopology] (range f))
@@ -258,9 +267,9 @@ variable {E E' H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [DiffeologicalSpace C] [IsContMDiffCompatible E C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H (Quiver.Total C)]
 
-/-- If the source is a smooth local diffeomorphism and the target is smooth, then following a
-local inverse of the source through an arrow `y ⟶ u` and then the target is a smooth local
-transport from `y` to `u`. -/
+/-- If the source is a smooth local diffeomorphism and the target is smooth, then following a local
+inverse of the source through an arrow $`y \longrightarrow u` and then the target is a smooth local
+transport from {lean}`y` to {lean}`u`. -/
 private theorem exists_transport
     (hs : IsLocalDiffeomorph J 𝓘(ℝ, E) ∞ (Quiver.Total.left : Quiver.Total C → C))
     (ht : ContMDiff J 𝓘(ℝ, E) ∞ (Quiver.Total.right : Quiver.Total C → C))
@@ -288,15 +297,16 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [DiffeologicalSpace C] [IsContMDiffCompatible E C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace E' (Quiver.Total C)]
 
-/-- **Finite quotient charts of the coarse diffeology of a proper étale groupoid.** Let `C` be a
+/-- *Finite quotient charts of the coarse diffeology of a proper étale groupoid.* Let {lean}`C` be a
 groupoid whose objects and total arrows are smooth manifolds, with source and target smooth local
 diffeomorphisms, continuous units and composition, Hausdorff arrows and proper source-target map,
-and give the objects their manifold diffeology. Every object `x` has an open neighbourhood `U` with
-a continuous action of the isotropy group `Aut x`, which is finite by
-`TauCeti.finite_hom_of_proper_source_target`, and a fully faithful functor
-`Aut x ⋉ U ⥤ C` that is the inclusion on objects, such that the map `U / Aut x → C / ≅` sending
-the orbit of `y` to its isomorphism class is an induction and an open embedding. So the coarse
-diffeology is glued from the quotient diffeologies of the finite isotropy charts `U / Aut x`. -/
+and give the objects their manifold diffeology. Every object {lean}`x` has an open neighbourhood
+$`U` with a continuous action of the isotropy group {lean}`Aut x`, which is finite by
+{name}`TauCeti.finite_hom_of_proper_source_target`, and a fully faithful functor from
+$`\operatorname{Aut} x \ltimes U` to {lean}`C` that is the inclusion on objects, such that the map
+$`U / \operatorname{Aut} x \to C / \cong` sending the orbit of $`y` to its isomorphism class is an
+induction and an open embedding. So the coarse diffeology is glued from the quotient diffeologies of
+the finite isotropy charts $`U / \operatorname{Aut} x`. -/
 theorem exists_isotropy_action_isInduction_of_proper_source_target [T2Space (Quiver.Total C)]
     (hp : IsProperMap (fun a : Quiver.Total C ↦ (a.left, a.right)))
     (hs : IsLocalDiffeomorph 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ (Quiver.Total.left : Quiver.Total C → C))
@@ -342,15 +352,16 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
   [DiffeologicalSpace C] [IsContMDiffCompatible E C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace E' (Quiver.Total C)]
 
-/-- **Retained-arrow linear charts of the coarse diffeology.** Under the hypotheses of
-`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`, with an inner
-product on the model space `E`, every object `x` has a coarse chart on which its full isotropy
-group acts linearly: there are a continuous representation `σ` of `Aut x` on `E`, an open subset
-`B` of `E` containing `0` on which `Aut x` acts through `σ`, and an induction `B / Aut x → C / ≅`
-with D-open image sending the orbit of `0` to the class of `x`.
+/-- *Retained-arrow linear charts of the coarse diffeology.* Under the hypotheses of
+{name}`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`, with an inner
+product on the model space {lean}`E`, every object {lean}`x` has a coarse chart on which its full
+isotropy group acts linearly: there are a continuous representation $`\sigma` of {lean}`Aut x` on
+{lean}`E`, an open subset $`B` of {lean}`E` containing $`0` on which {lean}`Aut x` acts through
+$`\sigma`, and an induction $`B / \operatorname{Aut} x \to C / \cong` with D-open image sending the
+orbit of $`0` to the class of {lean}`x`.
 
-Every isotropy arrow is kept as a label, and `σ g` is the identity exactly when the arrow `g` is
-ineffective, that is, induces the identity germ at `x`. -/
+Every isotropy arrow is kept as a label, and $`\sigma g` is the identity exactly when the arrow $`g`
+is ineffective, that is, induces the identity germ at {lean}`x`. -/
 theorem exists_linear_isotropy_action_isInduction_of_proper_source_target
     [T2Space (Quiver.Total C)]
     (hp : IsProperMap (fun a : Quiver.Total C ↦ (a.left, a.right)))
@@ -401,21 +412,24 @@ theorem exists_linear_isotropy_action_isInduction_of_proper_source_target
     Filter.eventually_congr (.of_forall hlr), σ.map_eq_one_iff_mem_germKernel hsmul (z := z)]
   exact MulAction.mem_germKernel
 
-/-- **Linear quotient charts of the coarse diffeology of a proper étale groupoid.** Under the
-hypotheses of `TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`,
-with an inner product on the model space `E`, every object `x` has a coarse chart modelled on a
-finite linear quotient: there are a homomorphism `ρ` from the isotropy group `Aut x` to the general
-linear group of `E` with finite image `ρ.range` (since `Aut x` is finite, by
-`TauCeti.finite_aut_of_proper_source_target`), an open subset `B` of `E` containing `0` and
-invariant under `ρ.range`, and an induction `B / ρ.range → C / ≅` with D-open image sending
-the orbit of `0` to the class of `x`. So the coarse diffeology is locally diffeomorphic to
-quotients of open subsets of `E` by finite subgroups of its general linear group.
+/-- *Linear quotient charts of the coarse diffeology of a proper étale groupoid.* Under the
+hypotheses of {name}`TauCeti.Diffeology.exists_isotropy_action_isInduction_of_proper_source_target`,
+with an inner product on the model space {lean}`E`, every object {lean}`x` has a coarse chart
+modelled on a finite linear quotient: there are a homomorphism $`\rho` from the isotropy group
+{lean}`Aut x` to the general linear group of {lean}`E` with finite image
+$`\operatorname{range} \rho` (since {lean}`Aut x` is finite, by
+{name}`TauCeti.finite_aut_of_proper_source_target`), an open subset $`B` of {lean}`E` containing
+$`0` and invariant under $`\operatorname{range} \rho`, and an induction
+$`B / \operatorname{range} \rho \to C / \cong` with D-open image sending the orbit of $`0` to the
+class of {lean}`x`. So the coarse diffeology is locally diffeomorphic to quotients of open subsets
+of {lean}`E` by finite subgroups of its general linear group.
 
-An isotropy arrow `g` lies in the kernel of `ρ` exactly when it is ineffective, that is, induces
-the identity germ at `x`. For a topological groupoid these arrows form the ineffective kernel
-`TauCeti.ineffectiveKernel` at `x`, so the faithful linear group `ρ.range` is isomorphic to the
-quotient of `Aut x` by it, which is the isotropy group of `x` in the effective quotient
-(`TauCeti.quotientIneffectiveKernelMulEquivAut`). -/
+An isotropy arrow $`g` lies in the kernel of $`\rho` exactly when it is ineffective, that is,
+induces the identity germ at {lean}`x`. For a topological groupoid these arrows form the ineffective
+kernel {name}`TauCeti.ineffectiveKernel` at {lean}`x`, so the faithful linear group
+$`\operatorname{range} \rho` is isomorphic to the quotient of {lean}`Aut x` by it, which is the
+isotropy group of {lean}`x` in the effective quotient
+({name}`TauCeti.quotientIneffectiveKernelMulEquivAut`). -/
 theorem exists_linear_quotient_isInduction_of_proper_source_target [T2Space (Quiver.Total C)]
     (hp : IsProperMap (fun a : Quiver.Total C ↦ (a.left, a.right)))
     (hs : IsLocalDiffeomorph 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ (Quiver.Total.left : Quiver.Total C → C))
@@ -476,7 +490,7 @@ variable {C D : Type u} [Category.{v} C] [Category.{v} D]
 
 /-- A functor smooth on objects induces a smooth map on isomorphism classes with their quotient
 diffeologies. This is the diffeological analogue of
-`CategoryTheory.Functor.continuous_isomorphismClasses_map`. -/
+{name}`CategoryTheory.Functor.continuous_isomorphismClasses_map`. -/
 theorem dSmooth_isomorphismClasses_map (F : C ⥤ D) (hF : _root_.Diffeology.DSmooth F.obj) :
     _root_.Diffeology.DSmooth (X := _root_.Quotient (isIsomorphicSetoid C))
       (Y := _root_.Quotient (isIsomorphicSetoid D)) (isomorphismClasses.map F.toCatHom) :=
@@ -568,7 +582,7 @@ theorem isInduction_isomorphismClasses_map_of_isLocalDiffeomorph [IsGroupoid C] 
 
 /-- An essentially surjective functor with local-diffeomorphism object map into an étale
 smooth groupoid induces a subduction on coarse diffeologies. Thus smooth maps out of the
-target coarse space descend along this map by `TauCeti.Diffeology.IsSubduction.dSmooth_iff`.
+target coarse space descend along this map by {name}`TauCeti.Diffeology.IsSubduction.dSmooth_iff`.
 Neither fullness nor faithfulness is required. -/
 theorem isSubduction_isomorphismClasses_map_of_isLocalDiffeomorph (F : C ⥤ D) [F.EssSurj]
     (hF : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ F.obj)

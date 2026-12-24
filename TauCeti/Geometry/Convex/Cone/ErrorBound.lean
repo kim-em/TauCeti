@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Geometry.Convex.Cone.Alternative
 public import TauCeti.LinearAlgebra.LinearMap.PseudoInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An error bound for homogeneous linear inequalities
 
-Let `a j` be finitely many linear functionals on a finite-dimensional vector space `V` over a
-linearly ordered field, cutting out the polyhedral cone `{w | ∀ j, 0 ≤ a j w}`. If a vector `w`
-violates each of these inequalities by at most `c`, that is `-c ≤ a j w` for every `j`, then `w`
-is within `O(c)` of the cone: there is `w'` in the cone such that `b (w - w')` is bounded by
-`C * c` for any prescribed finite family of functionals `b`, with a constant `C` that depends
-only on the two families. This is the homogeneous case of Hoffman's error bound. It is stated
-with the test functionals `b` instead of a norm, so that it needs no topology on `V`.
+Let $`a j` be finitely many linear functionals on a finite-dimensional vector space $`V` over a
+linearly ordered field, cutting out the polyhedral cone $`\{w \mid \forall j,\ 0 \le a j w\}`. If a
+vector $`w` violates each of these inequalities by at most $`c`, that is $`-c \le a j w` for every
+$`j`, then $`w` is within $`O(c)` of the cone: there is $`w'` in the cone such that $`b(w - w')` is
+bounded by $`C \cdot c` for any prescribed finite family of functionals $`b`, with a constant $`C`
+that depends only on the two families. This is the homogeneous case of Hoffman's error bound. It is
+stated with the test functionals $`b` instead of a norm, so that it needs no topology on $`V`.
 
 The proof splits the inequalities with Tucker's theorem
-(`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`). The functionals `a j`
-occurring in a nonnegative relation `∑ x j • a j = 0` with `x j > 0` vanish on the cone, and on
-`w` they are bounded in absolute value by a multiple of `c`. Projecting `w` linearly onto their
-common kernel moves it by `O(c)`. The remaining functionals are strictly positive at a single
-vector `v₀` of that kernel, so adding a multiple `O(c)` of `v₀` lands in the cone.
+({name}`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`). The functionals
+$`a j` occurring in a nonnegative relation $`\sum x j \cdot a j = 0` with $`x j > 0` vanish on the
+cone, and on $`w` they are bounded in absolute value by a multiple of $`c`. Projecting $`w` linearly
+onto their common kernel moves it by $`O(c)`. The remaining functionals are strictly positive at a
+single vector $`v_0` of that kernel, so adding a multiple $`O(c)` of $`v_0` lands in the cone.
 
 In toric geometry the bound is applied to the logarithms of absolute values of torus points: a
 point that nearly satisfies the inequalities cutting out the inverse image of a cone under a
@@ -33,13 +36,13 @@ satisfy the cone-by-cone support condition proper.
 
 ## Main declarations
 
-* `TauCeti.exists_forall_abs_apply_sub_le_of_forall_neg_le`: the homogeneous error bound.
+* {forward}`TauCeti.exists_forall_abs_apply_sub_le_of_forall_neg_le`: the homogeneous error bound.
 
 ## References
 
-* A. J. Hoffman, *On approximate solutions of systems of linear inequalities*, Journal of Research
+* A. J. Hoffman, _On approximate solutions of systems of linear inequalities_, Journal of Research
   of the National Bureau of Standards 49 (1952), 263–265.
-* A. W. Tucker, *Dual systems of homogeneous linear relations*, in *Linear Inequalities and
+* A. W. Tucker, _Dual systems of homogeneous linear relations_, in *Linear Inequalities and
   Related Systems*, Annals of Mathematics Studies 38, 1956.
 -/
 
@@ -50,9 +53,10 @@ namespace TauCeti
 variable {ι κ K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- If `x` is a nonnegative linear relation among the functionals `a j`, there is a linear map
-`P` that fixes the functionals in the support of `x` and moves every `w` violating the
-inequalities `0 ≤ a j w` by at most `c` by an amount `O(c)`, as measured by any functional `φ`. -/
+/-- If {lean}`x` is a nonnegative linear relation among the functionals $`a j`, there is a linear
+map $`P` that fixes the functionals in the support of {lean}`x` and moves every $`w` violating the
+inequalities $`0 \le a j w` by at most $`c` by an amount $`O(c)`, as measured by any functional
+$`\varphi`. -/
 private theorem exists_linearMap_forall_abs_apply_le [Fintype ι] (a : ι → Module.Dual K V)
     {x : ι → K} (hx : 0 ≤ x) (hsum : ∑ j, x j • a j = 0) :
     ∃ P : V →ₗ[K] V, (∀ w j, 0 < x j → a j (P w) = a j w) ∧
@@ -97,10 +101,10 @@ private theorem exists_linearMap_forall_abs_apply_le [Fintype ι] (a : ι → Mo
   rw [abs_mul]
   exact mul_le_mul_of_nonneg_left (hA i) (abs_nonneg _)
 
-/-- **Hoffman's error bound for a polyhedral cone.** Let `a j` be finitely many functionals on a
-finite-dimensional space. There is a constant `C` such that every `w` with `-c ≤ a j w` for all
-`j`, where `0 ≤ c`, lies within `C * c` of the cone `{w' | ∀ j, 0 ≤ a j w'}`, as measured by
-finitely many prescribed functionals `b k`. The constant `C` is nonnegative. -/
+/-- *Hoffman's error bound for a polyhedral cone.* Let $`a j` be finitely many functionals on a
+finite-dimensional space. There is a constant $`C` such that every $`w` with $`-c \le a j w` for all
+$`j`, where $`0 \le c`, lies within $`C \cdot c` of the cone {lean}`{w' | ∀ j, 0 ≤ a j w'}`, as
+measured by finitely many prescribed functionals $`b k`. The constant $`C` is nonnegative. -/
 theorem exists_forall_abs_apply_sub_le_of_forall_neg_le [Finite ι] [Finite κ]
     [FiniteDimensional K V] (a : ι → Module.Dual K V) (b : κ → Module.Dual K V) :
     ∃ C : K, 0 ≤ C ∧ ∀ c : K, 0 ≤ c → ∀ w : V, (∀ j, -c ≤ a j w) →

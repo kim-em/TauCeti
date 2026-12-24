@@ -12,6 +12,8 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Finite generation under a halfspace cut
 
@@ -22,9 +24,12 @@ The argument is algebraic and allows lineality.
 
 ## Provenance
 
-Adapted from `Mei/Geometry/Convex/Cone/FiniteGeneration.lean` in
+Adapted from [Mei/Geometry/Convex/Cone/FiniteGeneration.lean][FiniteGeneration] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`, licensed under Apache 2.0.
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612], licensed under Apache 2.0.
+
+[FiniteGeneration]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Convex/Cone/FiniteGeneration.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -37,12 +42,12 @@ variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]
 
 namespace LinearMap
 
-/-- The combination `(-f v) • u + f u • v`, which always lies in the kernel of `f`.
-Its coefficients are nonnegative when `f v ≤ 0 ≤ f u`. -/
+/-- The combination {lean}`(-f v) • u + f u • v`, which always lies in the kernel of {lean}`f`.
+Its coefficients are nonnegative when $`f v \le 0 \le f u`. -/
 def boundaryCombination (f : V →ₗ[K] K) (u v : V) : V :=
   (-f v) • u + f u • v
 
-/-- The boundary combination uses the explicit coefficients `-f v` and `f u`. -/
+/-- The boundary combination uses the explicit coefficients {lean}`-f v` and {lean}`f u`. -/
 theorem boundaryCombination_def (f : V →ₗ[K] K) (u v : V) :
     f.boundaryCombination u v = (-f v) • u + f u • v := by
   simp only [boundaryCombination]
@@ -182,7 +187,7 @@ namespace Finset
 open PointedCone
 
 /-- The retained generators and boundary pairs generate exactly the intersection
-of the original cone with the nonnegative halfspace of `f`. -/
+of the original cone with the nonnegative halfspace of {lean}`f`. -/
 theorem hull_halfspaceGenerators (s : Finset V) (f : V →ₗ[K] K) :
     hull K (halfspaceGenerators s f : Set V) =
       hull K (s : Set V) ⊓ dual (LinearMap.id : Module.Dual K V →ₗ[K] Module.Dual K V) {f} := by

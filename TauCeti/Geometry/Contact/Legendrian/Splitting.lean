@@ -11,55 +11,65 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendrian neighbourhood theorem in the twisted one-jet model
 
-Let `D` be a contact structure on a manifold `M` of dimension `2 n + 1`, given by its hyperplanes
-alone, let `ι : Λ → M` be a Legendrian embedding, and let `V` be a smooth real line bundle over
-`Λ`, possibly nontrivial, identified with the contact line `TM ⧸ D` along `ι` by linear maps
-`λ q : T_(ι q) M → V q` with kernel `D (ι q)`. A smooth covariant derivative `∇` on `V` gives the
-*twisted one-jet model*: the total space of the direct sum `V ⊕ Hom(TΛ, V)`, with tautological
-fibre coordinates `z` and `p`, carrying the `V`-valued one-form `θ_∇ = ∇z - p`
-(`TauCeti.FirstJetBundle.splitCartanForm`), whose kernel `ξ_∇`
-(`TauCeti.FirstJetBundle.splitCartanDistribution`) is a contact structure
-(`TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`).
+Let $`D` be a contact structure on a manifold $`M` of dimension $`2 n + 1`, given by its hyperplanes
+alone, let $`\iota : \Lambda \to M` be a Legendrian embedding, and let $`V` be a smooth real line
+bundle over $`\Lambda`, possibly nontrivial, identified with the contact line $`TM / D` along
+$`\iota` by linear maps $`\lambda(q) : T_{\iota(q)} M \to V(q)` with kernel $`D(\iota(q))`. A smooth
+covariant derivative $`\nabla` on $`V` gives the _twisted one-jet model_: the total space of the
+direct sum $`V \oplus \operatorname{Hom}(T\Lambda, V)`, with tautological fibre coordinates $`z` and
+$`p`, carrying the $`V`-valued one-form $`\theta_\nabla = \nabla z - p`
+({name}`TauCeti.FirstJetBundle.splitCartanForm`), whose kernel $`\xi_\nabla`
+({name}`TauCeti.FirstJetBundle.splitCartanDistribution`) is a contact structure
+({name (scope := "TauCeti.Geometry.Contact.OneJet.Splitting")}`TauCeti.FirstJetBundle.isContactDistribution_splitCartanDistribution`).
 
 This file proves the Legendrian neighbourhood theorem in this model
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_splitCartanForm`): there is a
-partial diffeomorphism `ψ` from the total space of `V ⊕ Hom(TΛ, V)` to `M`, defined near the zero
-section, with `ψ (0_q) = ι q`, whose differential carries `ξ_∇` onto `D` at every point of its
-source, and which induces `λ` on contact lines along the zero section:
+({forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_splitCartanForm`):
+there is a partial diffeomorphism $`\psi` from the total space of
+$`V \oplus \operatorname{Hom}(T\Lambda, V)` to $`M`, defined near the zero section, with
+$`\psi (0_q) = \iota q`, whose differential carries $`\xi_\nabla` onto $`D` at every point of its
+source, and which induces $`\lambda` on contact lines along the zero section:
 
-`λ q (dψ_(0_q) w) = θ_∇ (w)`.
+$`\lambda(q)(d\psi_{0_q}(w)) = \theta_\nabla(w)`.
 
-So the canonical line-valued forms correspond along `Λ`: `θ_∇` is the pullback of the quotient map
-`TM → TM ⧸ D ≅ V` read through `λ`. When `V` is trivial and `∇` is flat, `θ_∇` is the form
-`dz - Σ pᵢ dqᵢ` in coordinates (`TauCeti.Geometry.Contact.OneJet.TrivialLine`).
+So the canonical line-valued forms correspond along $`\Lambda`: $`\theta_\nabla` is the pullback of
+the quotient map $`TM \to TM / D \cong V` read through $`\lambda`. When $`V` is trivial and
+$`\nabla` is flat, $`\theta_\nabla` is the form $`dz - \Sigma p_i dq_i` in coordinates
+({module -checked}`TauCeti.Geometry.Contact.OneJet.TrivialLine`).
 
-The proof transports the theorem for the first-jet bundle `J¹V`
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`) along the
-connection splitting `Φ_∇ : J¹V ≃ V ⊕ Hom(TΛ, V)`, `j ↦ (z j, ∇ j)`
-(`TauCeti.FirstJetBundle.connectionDiffeomorph`). The splitting fixes the zero section
-(`TauCeti.FirstJetBundle.connectionDiffeomorph_zeroSection`), and it pulls `θ_∇` back to the
-Cartan form of `J¹V` (`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`), so
-its differential carries the Cartan distribution onto `ξ_∇`
-(`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). If `φ` is a
-neighbourhood map out of `J¹V`, then `ψ = φ ∘ Φ_∇⁻¹` has the stated properties.
+The proof transports the theorem for the first-jet bundle $`J^1V`
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_cartanForm`) along the
+connection splitting $`\Phi_\nabla : J^1V \simeq V \oplus \operatorname{Hom}(T\Lambda, V)`,
+$`j \mapsto (z j, \nabla j)` ({name}`TauCeti.FirstJetBundle.connectionDiffeomorph`). The splitting
+fixes the zero section ({name}`TauCeti.FirstJetBundle.connectionDiffeomorph_zeroSection`), and it
+pulls $`\theta_\nabla` back to the Cartan form of $`J^1V`
+({name}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`), so its differential
+carries the Cartan distribution onto $`\xi_\nabla`
+({name}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). If
+$`\varphi` is a neighbourhood map out of $`J^1V`, then $`\psi = \varphi \circ \Phi_\nabla^{-1}` has
+the stated properties.
 
-As for the first-jet theorem, neither compactness of `Λ` nor closedness of `ι(Λ)` is assumed.
+As for the first-jet theorem, neither compactness of $`\Lambda` nor closedness of $`\iota(\Lambda)`
+is assumed.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_splitCartanForm`: the
-  Legendrian neighbourhood theorem modelled on `(V ⊕ Hom(TΛ, V), ker (∇z - p))`, by a
-  contactomorphism inducing a given smooth identification of `V` with the contact line.
+* {forward}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_apply_mfderiv_eq_splitCartanForm`: the
+  Legendrian neighbourhood theorem modelled on
+  $`(V \oplus \operatorname{Hom}(T\Lambda, V), \ker(\nabla z - p))`, by a contactomorphism inducing
+  a given smooth identification of $`V` with the contact line.
 
 ## References
 
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Theorem 3.13 (the Legendrian neighbourhood theorem).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (neighbourhood theorems for Legendrian submanifolds).
 -/
 
@@ -98,8 +108,9 @@ variable [ContMDiffVectorBundle (∞ + 1) ℝ V I] (hcov : IsCovariantDerivative
     (TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V)) M ∞)
 
 omit [FiniteDimensional ℝ F] [J.Boundaryless] [IsManifold J ∞ M] [I.Boundaryless] in
-/-- If `φ` is defined at the zero jet over `q` and `λ ∘ dφ` is the Cartan form there, then
-`λ ∘ d(φ ∘ Φ_∇⁻¹)` is `∇z - p` at the zero vector over `q`. -/
+/-- If {lean}`φ` is defined at the zero jet over {lean}`q` and $`\lambda \circ d\varphi` is the
+Cartan form there, then $`\lambda \circ d(\varphi \circ \Phi_\nabla^{-1})` is $`\nabla z - p` at the
+zero vector over {lean}`q`. -/
 private theorem apply_mfderiv_symm_trans_eq_splitCartanForm {q : Λ} {x : M}
     (lam : TangentSpace J x →L[ℝ] V q)
     (hq : zeroSection (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V) q ∈ φ.source)
@@ -136,17 +147,19 @@ end Transport
 
 /-! ### The neighbourhood theorem -/
 
-/-- **The Legendrian neighbourhood theorem in the twisted one-jet model.** Let `D` be a contact
-structure on a Hausdorff second-countable manifold `M` of dimension `2 n + 1`, given by its
-hyperplanes alone, and let `ι : Λ → M` be a smooth embedding of a nonempty `n`-manifold which is
-Legendrian for `D`. Let `V` be a smooth real line bundle over `Λ`, possibly nontrivial, identified
-with the contact line `TM ⧸ D` along `ι`: `λ q : T_(ι q) M →L V q` is a linear map with kernel
-`D (ι q)`, depending smoothly on `q` in the preferred local frames of `V`. Let `∇` be a smooth
-covariant derivative on `V`. Then there is a partial diffeomorphism `ψ` from the total space of
-`V ⊕ Hom(TΛ, V)` to `M`, whose source contains the zero section, with `ψ (0_q) = ι q` for every
-`q`, whose differential carries the kernel of `∇z - p` onto `D` at every point of its source, and
-which induces `λ` on contact lines along the zero section: `λ q (dψ_(0_q) w) = (∇z - p)(w)`.
-Neither compactness of `Λ` nor closedness of `ι(Λ)` is needed. -/
+/-- *The Legendrian neighbourhood theorem in the twisted one-jet model.* Let {lean}`D` be a contact
+structure on a Hausdorff second-countable manifold {lean}`M` of dimension $`2 n + 1`, given by its
+hyperplanes alone, and let $`\iota : \Lambda \to M` be a smooth embedding of a nonempty
+$`n`-manifold which is Legendrian for {lean}`D`. Let {lean}`V` be a smooth real line bundle over
+{lean}`Λ`, possibly nontrivial, identified with the contact line $`TM / D` along {lean}`ι`:
+$`\lambda(q) : T_{\iota(q)} M \to V(q)` is a linear map with kernel $`D(\iota(q))`, depending
+smoothly on $`q` in the preferred local frames of {lean}`V`. Let $`\nabla` be a smooth covariant
+derivative on {lean}`V`. Then there is a partial diffeomorphism $`\psi` from the total space of
+$`V \oplus \operatorname{Hom}(T\Lambda, V)` to {lean}`M`, whose source contains the zero section,
+with $`\psi (0_q) = \iota q` for every $`q`, whose differential carries the kernel of
+$`\nabla z - p` onto {lean}`D` at every point of its source, and which induces $`\lambda` on contact
+lines along the zero section: $`\lambda(q)(d\psi_{0_q}(w)) = (\nabla z - p)(w)`. Neither compactness
+of {lean}`Λ` nor closedness of $`\iota(\Lambda)` is needed. -/
 theorem exists_partialDiffeomorph_apply_mfderiv_eq_splitCartanForm [T2Space M]
     [SecondCountableTopology M] [Nonempty Λ] (hD : IsContactDistribution J ∞ D)
     (ι : SmoothEmbedding I J ∞ Λ M) (hι : IsLegendrianImmersion I D ι)

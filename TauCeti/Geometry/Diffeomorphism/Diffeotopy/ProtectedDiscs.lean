@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.DiscConfiguration
 public import TauCeti.Topology.Connected.DiscComplement
 
+set_option doc.verso true
+
 /-!
 # Moving configurations while protecting closed discs
 
@@ -21,16 +23,16 @@ complement is proved preconnected, rather than supplied as a hypothesis. The mot
 compact support in this open complement, so it fixes a neighborhood of each protected disc
 and every point outside the original region at every time.
 
-The point motion uses `TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`; the disc
-motion uses `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`.
+The point motion uses {name}`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`; the disc
+motion uses {name}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_pairwise_disjoint`.
 Protected discs need only topological coordinates; the moving discs preserve the supplied
 orientations. The surrounding manifold is boundaryless and has real dimension greater
 than one.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.3.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint* (1965), §4.
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.3.
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_ (1965), §4.
 -/
 
 public noncomputable section

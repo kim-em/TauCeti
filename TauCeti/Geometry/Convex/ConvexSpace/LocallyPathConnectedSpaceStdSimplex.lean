@@ -9,14 +9,19 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 import TauCeti.Analysis.Convex.StdSimplex.Faces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard simplex on a finite type is locally path connected
 
-For a finite type `M`, the weights embed `StdSimplex ℝ M` onto the convex set
-`stdSimplex ℝ M ⊆ M → ℝ`, and convex subsets of locally convex spaces are locally path connected.
-Together with simple connectedness, this is the hypothesis under which maps out of a standard
-simplex lift uniquely through covering maps (`IsCoveringMap.existsUnique_continuousMap_lifts`).
+For a finite type $`M`, the weights embed
+{forward_lean (ns := Convexity.StdSimplex)}`StdSimplex ℝ M` onto the convex set
+$`\operatorname{stdSimplex}(\mathbb{R}, M) \subseteq M \to \mathbb{R}`, and convex subsets of
+locally convex spaces are locally path connected. Together with simple connectedness, this is the
+hypothesis under which maps out of a standard simplex lift uniquely through covering maps
+({name (scope := "Mathlib.Topology.Homotopy.Lifting")}`IsCoveringMap.existsUnique_continuousMap_lifts`).
 -/
 
 public section
@@ -24,7 +29,7 @@ public section
 namespace Convexity.StdSimplex
 
 /-- The standard simplex on a finite type is locally path connected, being homeomorphic to a
-convex subset of `M → ℝ`. -/
+convex subset of $`M \to \mathbb{R}`. -/
 instance locallyPathConnectedSpace (M : Type*) [Finite M] :
     LocallyPathConnectedSpace (StdSimplex ℝ M) := by
   have := Fintype.ofFinite M

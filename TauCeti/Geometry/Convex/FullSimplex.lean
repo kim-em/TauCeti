@@ -15,38 +15,43 @@ public import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Finsupp.Pi
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full-dimensional standard simplex
 
 The simplex with nonnegative coordinates whose sum is at most one is an integration domain in
-Euclidean space. Its homeomorphism with Mathlib's barycentric `Convexity.StdSimplex` adds the
+Euclidean space. Its homeomorphism with Mathlib's barycentric {name}`Convexity.StdSimplex` adds the
 zeroth weight, equal to one minus the sum of the coordinates. The face inclusions are transported
 from Mathlib's maps of barycentric simplices. The bridge reuses
-`AbstractSimplicialComplex.realizationTopHomeomorphCoordinateSimplex` and
-`AbstractSimplicialComplex.realizationTopHomeomorphStdSimplex`; `finRotate` moves the omitted
-last coordinate to the zeroth position. Every map of barycentric simplices induced by a map of
-vertices, read on full-dimensional simplices, is the restriction of the continuous affine map
-`simplexMapAmbient` of the ambient Euclidean spaces; the face inclusions are the case of the
-coface vertex maps `Fin.succAbove`. More generally, every affine map of barycentric simplices with
-arbitrary vertices is the restriction of a continuous affine map of the ambient spaces
-(`TauCeti.exists_continuousAffineMap_eq_affineMapMk`). In coordinates, the face map omitting the
-vertex `e_j` inserts a zero `j`-th coordinate, and the face map omitting the origin puts the
-missing barycentric weight in front; a permutation of the vertices induces an affine symmetry of
-the simplex. On `Δ²` the two degeneracies onto `Δ¹`, read in the unit interval through Mathlib's
-`StdSimplex.homeomorphI`, are the coordinates `y₀ + y₁` and `y₁`. Cycling the vertices relates the
-two readings of the face opposite the origin:
-through the coordinates other than the `j`-th one, and through the last coordinates as the face
-map does. The simplex is a compact convex set with nonempty interior, so derivatives within it are
-unique at every point (`TauCeti.uniqueDiffOn_fullSimplex`); this is what makes it a domain for
-derivatives and integrals of forms. The face maps are injective, hence closed embeddings of the
-ambient Euclidean spaces (`TauCeti.isClosedEmbedding_simplexMapAmbient_succAbove`), so pulling back
-along them preserves compact supports. The simplex affinely spans its ambient space
-(`TauCeti.affineSpan_fullSimplex`), so a continuous affine map is determined by its values on it.
-In particular the continuous affine representative `TauCeti.coordinateAffineMap` of a vertex tuple
-is unique, and it is compatible with faces, composition and the standard vertex tuple.
+{name}`AbstractSimplicialComplex.realizationTopHomeomorphCoordinateSimplex` and
+{name}`AbstractSimplicialComplex.realizationTopHomeomorphStdSimplex`; {name}`finRotate` moves the
+omitted last coordinate to the zeroth position. Every map of barycentric simplices induced by a map
+of vertices, read on full-dimensional simplices, is the restriction of the continuous affine map
+{forward (full := TauCeti.simplexMapAmbient)}`simplexMapAmbient` of the ambient Euclidean spaces;
+the face inclusions are the case of the coface vertex maps {name}`Fin.succAbove`. More generally,
+every affine map of barycentric simplices with arbitrary vertices is the restriction of a continuous
+affine map of the ambient spaces ({forward}`TauCeti.exists_continuousAffineMap_eq_affineMapMk`). In
+coordinates, the face map omitting the vertex $`e_j` inserts a zero $`j`-th coordinate, and the face
+map omitting the origin puts the missing barycentric weight in front; a permutation of the vertices
+induces an affine symmetry of the simplex. On $`\Delta^2` the two degeneracies onto $`\Delta^1`,
+read in the unit interval through Mathlib's
+{name (full := Convexity.StdSimplex.homeomorphI)}`StdSimplex.homeomorphI`, are the coordinates
+$`y_0 + y_1` and $`y_1`. Cycling the vertices relates the two readings of the face opposite the
+origin: through the coordinates other than the $`j`-th one, and through the last coordinates as the
+face map does. The simplex is a compact convex set with nonempty interior, so derivatives within it
+are unique at every point ({forward}`TauCeti.uniqueDiffOn_fullSimplex`); this is what makes it a
+domain for derivatives and integrals of forms. The face maps are injective, hence closed embeddings
+of the ambient Euclidean spaces ({forward}`TauCeti.isClosedEmbedding_simplexMapAmbient_succAbove`),
+so pulling back along them preserves compact supports. The simplex affinely spans its ambient space
+({forward}`TauCeti.affineSpan_fullSimplex`), so a continuous affine map is determined by its values
+on it. In particular the continuous affine representative {forward}`TauCeti.coordinateAffineMap` of
+a vertex tuple is unique, and it is compatible with faces, composition and the standard vertex
+tuple.
 
-This is the full-dimensional simplex convention used in Lee, *Introduction to Smooth Manifolds*,
+This is the full-dimensional simplex convention used in Lee, _Introduction to Smooth Manifolds_,
 Chapter 18. The barycentric simplex, its topology, and its maps are those of Mathlib.
 -/
 
@@ -58,7 +63,7 @@ open Convexity
 
 namespace TauCeti
 
-/-- The full-dimensional standard simplex in Euclidean `p`-space. -/
+/-- The full-dimensional standard simplex in Euclidean {lean}`p`-space. -/
 noncomputable def fullSimplex (p : ℕ) : Set (EuclideanSpace ℝ (Fin p)) :=
   (EuclideanSpace.equiv (Fin p) ℝ) ⁻¹' coordinateSimplex (Fin p)
 
@@ -130,9 +135,10 @@ theorem fullSimplex_one_eq_preimage_proj_zero_Icc :
   ext x
   simp
 
-/-- The point of `ℝᵖ⁺¹` obtained by inserting `t` as the `j`-th coordinate of `y` lies in the
-full-dimensional simplex exactly when `y` lies in the coordinate simplex and `t` lies between `0`
-and the unused part `1 - ∑ k, y k` of the coordinate sum. -/
+/-- The point of $`\mathbb{R}^{p+1}` obtained by inserting {lean}`t` as the {lean}`j`-th coordinate
+of {lean}`y` lies in the full-dimensional simplex exactly when {lean}`y` lies in the coordinate
+simplex and {lean}`t` lies between $`0` and the unused part {lean}`1 - ∑ k, y k` of the coordinate
+sum. -/
 theorem toLp_insertNth_mem_fullSimplex_iff {p : ℕ} (j : Fin (p + 1)) (t : ℝ) (y : Fin p → ℝ) :
     WithLp.toLp 2 (j.insertNth t y) ∈ fullSimplex (p + 1) ↔
       y ∈ coordinateSimplex (Fin p) ∧ t ∈ Set.Icc 0 (1 - ∑ k, y k) := by
@@ -177,8 +183,8 @@ theorem fullSimplexEquivStdSimplex_weights_zero {p : ℕ} (x : fullSimplex p) :
     AbstractSimplicialComplex.realizationTopHomeomorphCoordinateSimplex_symm_last]
   rfl
 
-/-- Inserting the first barycentric weight `1 - ∑ i, t i` into a vector of full simplex
-coordinates gives an affine Lipschitz map of Euclidean spaces. -/
+/-- Inserting the first barycentric weight {forward_lean}`1 - ∑ i, (t : Fin p → ℝ) i` into a vector
+of full simplex coordinates gives an affine Lipschitz map of Euclidean spaces. -/
 theorem exists_lipschitzWith_coordinateWeights (p : ℕ) :
     ∃ K, LipschitzWith K (fun t : EuclideanSpace ℝ (Fin p) ↦
       toLp 2 (Fin.cases (motive := fun _ : Fin (p + 1) ↦ ℝ) (1 - ∑ i, t i) (fun i ↦ t i))) := by
@@ -207,7 +213,8 @@ theorem fullSimplexEquivStdSimplex_symm_apply {p : ℕ}
   rw [← fullSimplexEquivStdSimplex_weights_succ]
   simp
 
-/-- The `i`-th face inclusion, obtained by inserting a zero barycentric weight at `i`. -/
+/-- The {lean}`i`-th face inclusion, obtained by inserting a zero barycentric weight at {lean}`i`.
+-/
 noncomputable def simplexFace (p : ℕ) (i : Fin (p + 2)) :
     fullSimplex p → fullSimplex (p + 1) :=
   (fullSimplexEquivStdSimplex (p + 1)).symm ∘ StdSimplex.map i.succAbove ∘
@@ -237,7 +244,8 @@ theorem fullSimplexEquivStdSimplex_simplexFace_self {p : ℕ} (i : Fin (p + 2))
   rw [fullSimplexEquivStdSimplex_simplexFace, StdSimplex.weights_map]
   exact Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 
-/-- On `Δ²`, the degeneracy `s₁ : Δ² → Δ¹` is the coordinate `y₀ + y₁` of the unit interval. -/
+/-- On $`\Delta^2`, the degeneracy $`s_1 : \Delta^2 \to \Delta^1` is the coordinate $`y_0 + y_1` of
+the unit interval. -/
 theorem homeomorphI_map_predAbove_one_fullSimplexEquivStdSimplex_coe (y : fullSimplex 2) :
     (StdSimplex.homeomorphI (StdSimplex.map (Fin.predAbove 1) (fullSimplexEquivStdSimplex 2 y)) :
       ℝ) = y.val 0 + y.val 1 := by
@@ -250,7 +258,8 @@ theorem homeomorphI_map_predAbove_one_fullSimplexEquivStdSimplex_coe (y : fullSi
     show Fin.predAbove (1 : Fin 2) (1 : Fin 3) = 1 from rfl,
     show Fin.predAbove (1 : Fin 2) (2 : Fin 3) = 1 from rfl]
 
-/-- On `Δ²`, the degeneracy `s₀ : Δ² → Δ¹` is the coordinate `y₁` of the unit interval. -/
+/-- On $`\Delta^2`, the degeneracy $`s_0 : \Delta^2 \to \Delta^1` is the coordinate $`y_1` of the
+unit interval. -/
 theorem homeomorphI_map_predAbove_zero_fullSimplexEquivStdSimplex_coe (y : fullSimplex 2) :
     (StdSimplex.homeomorphI (StdSimplex.map (Fin.predAbove 0) (fullSimplexEquivStdSimplex 2 y)) :
       ℝ) = y.val 1 := by
@@ -267,8 +276,9 @@ theorem continuous_simplexFace (p : ℕ) (i : Fin (p + 2)) : Continuous (simplex
       (fullSimplexEquivStdSimplex p).continuous)
 
 /-- The affine extension to the whole Euclidean ambient space of the map of full-dimensional
-simplices induced by a map of vertices `f`. It extends the barycentric weights affinely, pushes them
-forward along `f` with `FunOnFinite.linearMap`, and then drops the zeroth coordinate. -/
+simplices induced by a map of vertices {lean}`f`. It extends the barycentric weights affinely,
+pushes them forward along {lean}`f` with {name}`FunOnFinite.linearMap`, and then drops the zeroth
+coordinate. -/
 noncomputable def simplexMapAmbient {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) :
     EuclideanSpace ℝ (Fin m) →ᴬ[ℝ] EuclideanSpace ℝ (Fin n) := by
   let weights : Fin (m + 1) → EuclideanSpace ℝ (Fin m) →ᴬ[ℝ] ℝ :=
@@ -299,7 +309,7 @@ theorem simplexMapAmbient_apply {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1))
   cases i using Fin.cases <;> simp
 
 /-- The affine ambient extension restricts to the map of full-dimensional simplices induced by
-`f`. -/
+{lean}`f`. -/
 theorem simplexMapAmbient_coe {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) (x : fullSimplex m) :
     simplexMapAmbient f x.val =
       ((fullSimplexEquivStdSimplex n).symm ((fullSimplexEquivStdSimplex m x).map f)).val := by
@@ -309,14 +319,14 @@ theorem simplexMapAmbient_coe {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) (x :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   cases i using Fin.cases <;> simp
 
-/-- At a point of the full-dimensional simplex, the `j`-th coordinate of the affine ambient
-extension of `f` is the barycentric weight at the vertex `j + 1` of the image point. -/
+/-- At a point of the full-dimensional simplex, the {lean}`j`-th coordinate of the affine ambient
+extension of {lean}`f` is the barycentric weight at the vertex $`j + 1` of the image point. -/
 theorem simplexMapAmbient_coe_apply {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1))
     (x : fullSimplex m) (j : Fin n) :
     simplexMapAmbient f x.val j = ((fullSimplexEquivStdSimplex m x).map f).weights j.succ := by
   rw [simplexMapAmbient_coe, fullSimplexEquivStdSimplex_symm_apply]
 
-/-- The ambient extension of the `i`-th coface vertex map restricts to the face inclusion. -/
+/-- The ambient extension of the {lean}`i`-th coface vertex map restricts to the face inclusion. -/
 theorem simplexMapAmbient_succAbove_coe {p : ℕ} (i : Fin (p + 2)) (x : fullSimplex p) :
     simplexMapAmbient i.succAbove x.val = (simplexFace p i x).val :=
   simplexMapAmbient_coe _ x
@@ -327,8 +337,8 @@ theorem mapsTo_simplexMapAmbient {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) :
     Set.MapsTo (simplexMapAmbient f) (fullSimplex m) (fullSimplex n) := fun x hx ↦
   simplexMapAmbient_coe f ⟨x, hx⟩ ▸ Subtype.prop _
 
-/-- For an injective vertex map `f`, a coordinate of the ambient extension is the affinely extended
-barycentric weight of the unique vertex sent to the corresponding vertex. -/
+/-- For an injective vertex map {lean}`f`, a coordinate of the ambient extension is the affinely
+extended barycentric weight of the unique vertex sent to the corresponding vertex. -/
 theorem simplexMapAmbient_apply_of_injective {m n : ℕ} {f : Fin (m + 1) → Fin (n + 1)}
     (hf : Function.Injective f) (x : EuclideanSpace ℝ (Fin m)) {i : Fin (m + 1)} {j : Fin n}
     (h : f i = j.succ) :
@@ -356,10 +366,10 @@ theorem image_simplexMapAmbient_perm {m : ℕ} (σ : Equiv.Perm (Fin (m + 1))) :
   exact congrArg Subtype.val ((congrArg _ (StdSimplex.map_id _)).trans
     ((fullSimplexEquivStdSimplex m).symm_apply_apply _))
 
-/-- Every affine map of barycentric simplices, given by its vertices `v`, read on full-dimensional
-simplices, is the restriction of a continuous affine map of the ambient Euclidean spaces. This
-extends `simplexMapAmbient_coe` from vertex maps to arbitrary vertices, such as the barycenters
-used in barycentric subdivision. -/
+/-- Every affine map of barycentric simplices, given by its vertices {lean}`v`, read on
+full-dimensional simplices, is the restriction of a continuous affine map of the ambient Euclidean
+spaces. This extends {name}`simplexMapAmbient_coe` from vertex maps to arbitrary vertices, such as
+the barycenters used in barycentric subdivision. -/
 theorem exists_continuousAffineMap_eq_affineMapMk {k m : ℕ}
     (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) :
     ∃ A : EuclideanSpace ℝ (Fin k) →ᴬ[ℝ] EuclideanSpace ℝ (Fin m), ∀ x : fullSimplex k,
@@ -466,13 +476,14 @@ theorem coordinateAffineMap_single {k : ℕ} :
     rw [ContinuousAffineMap.coe_id, id_eq, StdSimplex.affineMapMk_apply,
       StdSimplex.iConvexComb_single, Homeomorph.symm_apply_apply]).symm
 
-/-! ### The faces in coordinates -/
+/-! ## The faces in coordinates -/
 
 section Faces
 
 variable {p : ℕ}
 
-/-- The face map of `Δᵖ⁺¹` omitting the vertex `e_j` inserts a zero `j`-th coordinate. -/
+/-- The face map of $`\Delta^{p+1}` omitting the vertex $`e_j` inserts a zero {lean}`j`-th
+coordinate. -/
 theorem simplexMapAmbient_succAbove_succ (j : Fin (p + 1))
     (y : EuclideanSpace ℝ (Fin p)) :
     simplexMapAmbient j.succ.succAbove y = WithLp.toLp 2 (j.insertNth 0 y.ofLp) := by
@@ -484,8 +495,8 @@ theorem simplexMapAmbient_succAbove_succ (j : Fin (p + 1))
       (Fin.succ_succAbove_succ j k)]
     simp
 
-/-- The face map of `Δᵖ⁺¹` omitting the origin keeps the coordinates of `y` as the last `p`
-coordinates and puts the missing barycentric weight `1 - ∑ k, y k` in front. -/
+/-- The face map of $`\Delta^{p+1}` omitting the origin keeps the coordinates of {lean}`y` as the
+last {lean}`p` coordinates and puts the missing barycentric weight {lean}`1 - ∑ k, y k` in front. -/
 theorem simplexMapAmbient_succAbove_zero (y : EuclideanSpace ℝ (Fin p)) :
     simplexMapAmbient (Fin.succAbove 0) y =
       WithLp.toLp 2 (Fin.cons (α := fun _ ↦ ℝ) (1 - ∑ k, y k) y.ofLp) := by
@@ -493,7 +504,8 @@ theorem simplexMapAmbient_succAbove_zero (y : EuclideanSpace ℝ (Fin p)) :
   rw [simplexMapAmbient_apply_of_injective (Fin.succAbove_right_injective) _
     (Fin.succAbove_zero_apply m)]
 
-/-- The `0`-th face inclusion of `Δ¹` omits the origin and sends `Δ⁰` to the vertex `e₀`. -/
+/-- The $`0`-th face inclusion of $`\Delta^1` omits the origin and sends $`\Delta^0` to the vertex
+$`e_0`. -/
 @[simp]
 theorem simplexFace_zero_zero (x : fullSimplex 0) :
     simplexFace 0 0 x = ⟨EuclideanSpace.single 0 1, single_one_mem_fullSimplex 0⟩ := by
@@ -504,7 +516,7 @@ theorem simplexFace_zero_zero (x : fullSimplex 0) :
   | zero => simp
   | succ j => exact j.elim0
 
-/-- The `1`-st face inclusion of `Δ¹` omits `e₀` and sends `Δ⁰` to the origin. -/
+/-- The $`1`-st face inclusion of $`\Delta^1` omits $`e_0` and sends $`\Delta^0` to the origin. -/
 @[simp]
 theorem simplexFace_zero_one (x : fullSimplex 0) :
     simplexFace 0 1 x = ⟨0, zero_mem_fullSimplex 1⟩ := by
@@ -517,8 +529,8 @@ theorem simplexFace_zero_one (x : fullSimplex 0) :
     | zero => simp
     | succ j => exact j.elim0)
 
-/-- The affine symmetry of `Δᵖ` cycling the vertices `0, …, j` reads the face of `Δᵖ⁺¹` opposite
-the origin in the coordinates obtained by deleting the `j`-th one. -/
+/-- The affine symmetry of $`\Delta^p` cycling the vertices $`0, \ldots, j` reads the face of
+$`\Delta^{p+1}` opposite the origin in the coordinates obtained by deleting the {lean}`j`-th one. -/
 theorem simplexMapAmbient_cycleRange_symm (j : Fin (p + 1)) (y : EuclideanSpace ℝ (Fin p)) :
     simplexMapAmbient j.cycleRange.symm y =
       WithLp.toLp 2 fun k ↦ (j.insertNth (1 - ∑ k, y k) y.ofLp : Fin (p + 1) → ℝ) k.succ := by
@@ -527,8 +539,9 @@ theorem simplexMapAmbient_cycleRange_symm (j : Fin (p + 1)) (y : EuclideanSpace 
     (j.cycleRange.symm_apply_apply m.succ)]
   simp
 
-/-- The point of the face of `Δᵖ⁺¹` opposite the origin whose coordinates other than the `j`-th are
-those of `y` is the image under the face map of the cycled point of `Δᵖ`. -/
+/-- The point of the face of $`\Delta^{p+1}` opposite the origin whose coordinates other than the
+{lean}`j`-th are those of {lean}`y` is the image under the face map of the cycled point of
+$`\Delta^p`. -/
 theorem toLp_insertNth_eq_simplexMapAmbient (j : Fin (p + 1)) (y : EuclideanSpace ℝ (Fin p)) :
     WithLp.toLp 2 (j.insertNth (1 - ∑ k, y k) y.ofLp) =
       simplexMapAmbient (Fin.succAbove 0) (simplexMapAmbient j.cycleRange.symm y) := by
@@ -540,7 +553,8 @@ theorem toLp_insertNth_eq_simplexMapAmbient (j : Fin (p + 1)) (y : EuclideanSpac
   ext m
   cases m using Fin.cases <;> simp [← hx]
 
-/-- The linear part of the face map omitting the vertex `e_j` sends `e_k` to `e_{j.succAbove k}`.
+/-- The linear part of the face map omitting the vertex $`e_j` sends $`e_k` to $`e_i` for $`i =`
+{lean}`j.succAbove k`.
 -/
 theorem contLinear_simplexMapAmbient_succAbove_succ (j : Fin (p + 1)) (k : Fin p) :
     (simplexMapAmbient j.succ.succAbove).contLinear (EuclideanSpace.single k 1) =
@@ -554,8 +568,8 @@ theorem contLinear_simplexMapAmbient_succAbove_succ (j : Fin (p + 1)) (k : Fin p
   · simp
   · simp [Pi.single_apply]
 
-/-- The linear part of the face map omitting the origin sends `e_k` to the edge vector
-`e_{k+1} - e_0`. -/
+/-- The linear part of the face map omitting the origin sends $`e_k` to the edge vector
+$`e_{k+1} - e_0`. -/
 theorem contLinear_simplexMapAmbient_succAbove_zero (k : Fin p) :
     (simplexMapAmbient (Fin.succAbove 0)).contLinear (EuclideanSpace.single k 1) =
       EuclideanSpace.single k.succ 1 - EuclideanSpace.single 0 1 := by
@@ -566,7 +580,7 @@ theorem contLinear_simplexMapAmbient_succAbove_zero (k : Fin p) :
   ext m
   cases m using Fin.cases <;> simp [Pi.single_apply]
 
-/-- The face maps of `Δᵖ⁺¹` are injective. -/
+/-- The face maps of $`\Delta^{p+1}` are injective. -/
 theorem simplexMapAmbient_succAbove_injective (i : Fin (p + 2)) :
     Function.Injective (simplexMapAmbient (m := p) i.succAbove) := by
   intro y z h
@@ -580,14 +594,14 @@ theorem simplexMapAmbient_succAbove_injective (i : Fin (p + 2)) :
     ext k
     simpa using congrArg (· (j.succAbove k)) h
 
-/-- The face maps of `Δᵖ⁺¹` are closed embeddings, so preimages of compact sets under them are
-compact. -/
+/-- The face maps of $`\Delta^{p+1}` are closed embeddings, so preimages of compact sets under them
+are compact. -/
 theorem isClosedEmbedding_simplexMapAmbient_succAbove (i : Fin (p + 2)) :
     Topology.IsClosedEmbedding (simplexMapAmbient (m := p) i.succAbove) :=
   ContinuousAffineMap.isClosedEmbedding_of_injective (simplexMapAmbient_succAbove_injective i)
 
-/-- Preimages of compact sets under the face maps of `Δᵖ⁺¹` are compact, so the face maps are
-proper from all of `ℝᵖ` and pull test forms back to test forms. -/
+/-- Preimages of compact sets under the face maps of $`\Delta^{p+1}` are compact, so the face maps
+are proper from all of $`\mathbb{R}^p` and pull test forms back to test forms. -/
 theorem isCompact_inter_preimage_simplexMapAmbient_succAbove (i : Fin (p + 2))
     {K : Set (EuclideanSpace ℝ (Fin (p + 1)))} (hK : IsCompact K) :
     IsCompact (((⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin p))) :

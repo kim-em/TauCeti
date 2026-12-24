@@ -10,13 +10,15 @@ public import TauCeti.Geometry.Euclidean.PolarGraph.Slope
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
+set_option doc.verso true
+
 /-!
 # First fundamental form and area density of a polar graph
 
-The polar parametrization of a height `h(r, θ)` takes values in the Euclidean product of the
-complex plane and the real line. Its coordinate Gram determinant is
-`r² (1 + hᵣ²) + hθ²`, including at radius zero and at negative radii. Where the height is given by a
-Cartesian germ, the area density is the absolute radius times the Cartesian graph area factor.
+The polar parametrization of a height $`h(r, \theta)` takes values in the Euclidean product of the
+complex plane and the real line. Its coordinate Gram determinant is $`r^2 (1 + h_r^2) + h_\theta^2`,
+including at radius zero and at negative radii. Where the height is given by a Cartesian germ, the
+area density is the absolute radius times the Cartesian graph area factor.
 -/
 
 public noncomputable section
@@ -27,8 +29,9 @@ open Filter
 open scoped Gradient InnerProductSpace Topology
 
 /-- The graph parametrized on all radius-angle pairs, allowing signed and zero radius, in the
-Euclidean product `ℂ × ℝ`. On positive radii this is `PolarGraph.graph` with the codomain
-transported to `WithLp 2 (ℂ × ℝ)` and the height restricted to `PolarPoint`. -/
+Euclidean product $`\mathbb{C} \times \mathbb{R}`. On positive radii this is
+{name}`PolarGraph.graph` with the codomain transported to {lean}`WithLp 2 (ℂ × ℝ)` and the height
+restricted to {name}`PolarPoint`. -/
 def graphOfProd (h : ℝ × ℝ → ℝ) (q : ℝ × ℝ) : WithLp 2 (ℂ × ℝ) :=
   WithLp.toLp 2 (Complex.polarCoord.symm q, h q)
 

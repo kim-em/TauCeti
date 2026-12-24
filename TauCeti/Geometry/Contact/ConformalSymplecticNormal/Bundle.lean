@@ -13,71 +13,77 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Quotient
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Subbundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conformal symplectic normal bundle of an isotropic immersion
 
-Let `D` be a smooth contact structure on a Hausdorff manifold `M`, and let `f : N → M` be a smooth
-isotropic immersion: `f` is horizontal for `D` (`TauCeti.IsHorizontalMap`) and its differentials
-are injective. At each `y : N` the conformal symplectic normal space
-`(T_y N)^⊥ ⧸ T_y N` (`TauCeti.ConformalSymplecticNormal`) is the quotient of the Levi orthogonal
-`(T_y N)^⊥ ⊆ D_(f y)` of the tangent image by the tangent image, with the nondegenerate form
-induced by the Levi form, valued in the contact line. This file shows that these spaces form a
-smooth vector bundle over a nonempty `N`, of rank `dim M - 2 dim N - 1`: the conformal symplectic
-normal bundle of `f`, the normal data of the isotropic neighbourhood theorem.
+Let $`D` be a smooth contact structure on a Hausdorff manifold $`M`, and let $`f : N \to M` be a
+smooth isotropic immersion: $`f` is horizontal for $`D` ({name}`TauCeti.IsHorizontalMap`) and its
+differentials are injective. At each $`y : N` the conformal symplectic normal space
+$`(T_y N)^{\perp} / T_y N` ({name}`TauCeti.ConformalSymplecticNormal`) is the quotient of the Levi
+orthogonal $`(T_y N)^{\perp} \subseteq D_{f(y)}` of the tangent image by the tangent image, with the
+nondegenerate form induced by the Levi form, valued in the contact line. This file shows that these
+spaces form a smooth vector bundle over a nonempty $`N`, of rank $`\dim M - 2 \dim N - 1`: the
+conformal symplectic normal bundle of $`f`, the normal data of the isotropic neighbourhood theorem.
 
-* **Local frames.** The Levi orthogonal `TauCeti.leviOrthogonal J D f y ⊆ T_(f y) M` of the
-  tangent image is described by a local defining form (`TauCeti.mem_leviOrthogonal_iff_of_ker_eq`)
-  and has dimension `dim M - dim N - 1` (`TauCeti.IsHorizontalMap.finrank_leviOrthogonal_add`).
-  Near each point of `N`, with a local contact form `α` defining `D` and a local frame `eᵢ` of
-  `TN`, the Levi orthogonals are the kernels of the smooth bundle map
-  `f^* TM → ℝ^(1 + dim N)`, `v ↦ (α (v), (dα (df eᵢ, v))ᵢ)`, which is fibrewise onto by the
-  dimension count. So they form a smooth subbundle of `f^* TM`
-  (`TauCeti.hasLocalContMDiffSubbundleFrames_leviOrthogonal`), and, read in `D`, of the pullback
-  `f^* D` of the contact structure (`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`).
-* **The bundle.** The tangent images form a smooth subbundle of the bundle of Levi orthogonals
-  (`TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`), and the quotient is the conformal
-  symplectic normal bundle (`TauCeti.conformalSymplecticNormalPrebundle`,
-  `TauCeti.conformalSymplecticNormalPrebundle_eq`), a smooth vector bundle
-  (`TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`).
+* *Local frames.* The Levi orthogonal {name}`TauCeti.leviOrthogonal`
+  $`(J, D, f, y) \subseteq T_{f(y)} M` of the tangent image is described by a local defining form
+  ({name}`TauCeti.mem_leviOrthogonal_iff_of_ker_eq`) and has dimension $`\dim M - \dim N - 1`
+  ({name}`TauCeti.IsHorizontalMap.finrank_leviOrthogonal_add`). Near each point of $`N`, with a
+  local contact form $`\alpha` defining $`D` and a local frame $`e_i` of $`TN`, the Levi orthogonals
+  are the kernels of the smooth bundle map $`f^* TM \to \mathbb{R}^{1 + \dim N}`,
+  $`v \mapsto (\alpha(v), (d\alpha(df(e_i), v))_i)`, which is fibrewise onto by the dimension count.
+  So they form a smooth subbundle of $`f^* TM`
+  ({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_leviOrthogonal`), and, read in $`D`, of the
+  pullback $`f^* D` of the contact structure
+  ({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`).
+* *The bundle.* The tangent images form a smooth subbundle of the bundle of Levi orthogonals
+  ({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`), and the quotient is the
+  conformal symplectic normal bundle ({forward}`TauCeti.conformalSymplecticNormalPrebundle`,
+  {forward}`TauCeti.conformalSymplecticNormalPrebundle_eq`), a smooth vector bundle
+  ({forward}`TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`).
 
-The bundle is defined from `D` alone: no contact form or coorientation is chosen, so it applies to
+The bundle is defined from $`D` alone: no contact form or coorientation is chosen, so it applies to
 contact structures that are not the kernel of any global one-form. Local defining forms enter only
 the proof that local frames exist.
 
 ## Main definitions
 
-* `TauCeti.leviOrthogonalPullback`: the Levi orthogonals of the tangent images of a map, as
+* {forward}`TauCeti.leviOrthogonalPullback`: the Levi orthogonals of the tangent images of a map, as
   subspaces of the fibres of the pullback of the contact structure.
-* `TauCeti.conformalSymplecticNormalPrebundle`: the conformal symplectic normal bundle of a smooth
-  isotropic immersion, as a vector prebundle with fibres `TauCeti.ConformalSymplecticNormal`.
+* {forward}`TauCeti.conformalSymplecticNormalPrebundle`: the conformal symplectic normal bundle of a
+  smooth isotropic immersion, as a vector prebundle with fibres
+  {name}`TauCeti.ConformalSymplecticNormal`.
 
 ## Main results
 
-* `TauCeti.hasLocalContMDiffSubbundleFrames_leviOrthogonal`,
-  `TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`: the Levi orthogonals of a smooth
-  isotropic immersion have smooth local frames.
-* `TauCeti.mem_leviOrthogonalPullback_iff`: the Levi orthogonals read in `f^* D` are those of
-  `TauCeti.leviOrthogonal`.
-* `TauCeti.contMDiffVectorBundle_leviOrthogonalPullback`: the Levi orthogonals form a smooth
-  vector bundle.
-* `TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`: the tangent images have smooth local
-  frames inside the bundle of Levi orthogonals.
-* `TauCeti.IsHorizontalMap.card_add_card_eq_finrank`: the rank count `dim N + (dim M - 2 dim N - 1)
-  = dim M - dim N - 1` for the quotient.
-* `TauCeti.conformalSymplecticNormalPrebundle_eq`: the conformal symplectic normal bundle is the
-  quotient prebundle of the bundle of Levi orthogonals by the tangent images.
-* `TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`: the conformal symplectic
-  normal bundle is a smooth vector bundle of rank `dim M - 2 dim N - 1`.
+* {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_leviOrthogonal`,
+  {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`: the Levi orthogonals of a
+  smooth isotropic immersion have smooth local frames.
+* {forward}`TauCeti.mem_leviOrthogonalPullback_iff`: the Levi orthogonals read in $`f^* D` are those
+  of {name}`TauCeti.leviOrthogonal`.
+* {forward}`TauCeti.contMDiffVectorBundle_leviOrthogonalPullback`: the Levi orthogonals form a
+  smooth vector bundle.
+* {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`: the tangent images have smooth
+  local frames inside the bundle of Levi orthogonals.
+* {forward}`TauCeti.IsHorizontalMap.card_add_card_eq_finrank`: the rank count
+  $`\dim N + (\dim M - 2 \dim N - 1) = \dim M - \dim N - 1` for the quotient.
+* {forward}`TauCeti.conformalSymplecticNormalPrebundle_eq`: the conformal symplectic normal bundle
+  is the quotient prebundle of the bundle of Levi orthogonals by the tangent images.
+* {forward}`TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`: the conformal
+  symplectic normal bundle is a smooth vector bundle of rank $`\dim M - 2 \dim N - 1`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the conformal symplectic normal bundle).
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Proposition 3.5, p. 35 (the conformal symplectic normal bundle
   with values in the contact line).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (local frame criteria for subbundles and quotient bundles).
 -/
 
@@ -98,13 +104,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {f : N → M} {y : N}
 
 omit [CompleteSpace E] [IsManifold I 2 M] in
-/-- `C^(∞ + 1)` charts on the target manifold, needed by the smooth vector bundle structure of a
-smooth distribution (`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness `∞`. -/
+/-- $`C^{\infty + 1}` charts on the target manifold, needed by the smooth vector bundle structure of
+a smooth distribution ({name}`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) at smoothness
+$`\infty`. -/
 local instance instIsManifoldConformalSymplecticNormalTarget [IsManifold I ∞ M] :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M :=
   IsManifold.of_le (n := ∞) (by simp)
 
-/-- `C^(∞ + 1)` charts on the source manifold, as for the target. -/
+/-- $`C^{\infty + 1}` charts on the source manifold, as for the target. -/
 local instance instIsManifoldConformalSymplecticNormalSource [IsManifold J ∞ N] :
     IsManifold J ((∞ : WithTop ℕ∞) + 1) N :=
   IsManifold.of_le (n := ∞) (by simp)
@@ -116,9 +123,10 @@ section Frames
 variable {K : Type*} [FunLike K N M] [ContinuousMapClass K N M]
 
 variable (f) in
-/-- The bundle map `f^* TM → ℝ^(k + 1)`, `v ↦ (α (v), (dα (Y i, v))ᵢ)`, of a one-form `α` and
-sections `Y i` of `f^* TM`. Where `α` defines a contact structure `D` and the `Y i` form a basis of
-the tangent image of `f`, its kernel is the Levi orthogonal. -/
+/-- The bundle map $`f^* TM \to \mathbb{R}^{k + 1}`, $`v \mapsto (\alpha(v), (d\alpha(Y(i), v))_i)`,
+of a one-form {lean}`α` and sections $`Y(i)` of $`f^* TM`. Where {lean}`α` defines a contact
+structure $`D` and the $`Y(i)` form a basis of the tangent image of {lean}`f`, its kernel is the
+Levi orthogonal. -/
 private def leviOrthogonalMap {k : ℕ} (α : SmoothForm I M ℝ 1)
     (Y : Fin k → Π y, TangentSpace I (f y)) (y : N) :
     ((f : N → M) *ᵖ (TangentSpace I)) y →L[ℝ] Bundle.Trivial N (Fin (k + 1) → ℝ) y :=
@@ -139,9 +147,9 @@ private theorem leviOrthogonalMap_apply {k : ℕ} {f : K} (α : SmoothForm I M �
 variable [FiniteDimensional ℝ E]
 
 omit [CompleteSpace E] in
-/-- The bundle map `TauCeti.leviOrthogonalMap` is smooth at every point where the sections `Y i`
-are smooth as maps into `TM`: its components are a one-form and a two-form evaluated along smooth
-maps into `TM`. -/
+/-- The bundle map {name}`TauCeti.leviOrthogonalMap` is smooth at every point where the sections
+$`Y(i)` are smooth as maps into $`TM`: its components are a one-form and a two-form evaluated along
+smooth maps into $`TM`. -/
 private theorem contMDiffAt_leviOrthogonalMap {k : ℕ} {f : K} (hf : ContMDiff J I ∞ f)
     (α : SmoothForm I M ℝ 1) {Y : Fin k → Π y, TangentSpace I (f y)} {y : N}
     (hY : ∀ i, ContMDiffAt J I.tangent ∞
@@ -189,10 +197,11 @@ private theorem contMDiffAt_leviOrthogonalMap {k : ℕ} {f : K} (hf : ContMDiff 
 
 variable [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M]
 
-/-- **Local frames of the Levi orthogonal.** Near every point of `N`, the Levi orthogonals of the
-tangent images of a smooth isotropic immersion `f` are the kernels of the smooth fibrewise
-surjective bundle map `TauCeti.leviOrthogonalMap` built from a local contact form `α` defining
-`D` and the pushforward of a local frame of `TN`. Hence they have smooth local frames. -/
+/-- *Local frames of the Levi orthogonal.* Near every point of {lean}`N`, the Levi orthogonals of
+the tangent images of a smooth isotropic immersion {lean}`f` are the kernels of the smooth fibrewise
+surjective bundle map {name}`TauCeti.leviOrthogonalMap` built from a local contact form $`\alpha`
+defining {lean}`D` and the pushforward of a local frame of $`TN`. Hence they have smooth local
+frames. -/
 private theorem exists_isSubbundleFrameOn_leviOrthogonal (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) (y₀ : N) :
@@ -248,9 +257,9 @@ private theorem exists_isSubbundleFrameOn_leviOrthogonal (hD : IsContactDistribu
   exact ⟨U, hU, hy₀U, X, ⟨hX.continuousOn, hX.linearIndependent,
     fun hy ↦ (hX.span_eq hy).trans (hker _ (hUS hy))⟩, hXs⟩
 
-/-- **The Levi orthogonal has smooth local frames.** For a smooth isotropic immersion `f` into a
+/-- *The Levi orthogonal has smooth local frames.* For a smooth isotropic immersion {lean}`f` into a
 smooth contact manifold, the Levi orthogonals of the tangent images form a smooth subbundle of
-`f^* TM` of rank `dim M - dim N - 1`. -/
+$`f^* TM` of rank $`\dim M - \dim N - 1`. -/
 theorem hasLocalContMDiffSubbundleFrames_leviOrthogonal (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -267,12 +276,12 @@ theorem hasLocalContMDiffSubbundleFrames_leviOrthogonal (hD : IsContactDistribut
   rw [← hX.span_eq hy, ← (finCongr hr).surjective.range_comp]
   simp only [Function.comp_def, finCongr_apply]
 
-/-- **The Levi orthogonal inside the contact structure has smooth local frames.** For a smooth
-isotropic immersion `f` into a smooth contact manifold `(M, D)`, the Levi orthogonals
-`(T_y N)^⊥ ⊆ D_(f y)` of the tangent images form a smooth subbundle, of rank
-`dim M - dim N - 1`, of the pullback `f^* D` of the contact structure, regarded as a vector bundle
-(`TauCeti.IsContMDiffDistribution.fiberBundle`). Its quotients by the tangent images are the
-conformal symplectic normal spaces. -/
+/-- *The Levi orthogonal inside the contact structure has smooth local frames.* For a smooth
+isotropic immersion {lean}`f` into a smooth contact manifold $`(M, D)`, the Levi orthogonals
+$`(T_y N)^{\perp} \subseteq D_{f(y)}` of the tangent images form a smooth subbundle, of rank
+$`\dim M - \dim N - 1`, of the pullback $`f^* D` of the contact structure, regarded as a vector
+bundle ({name}`TauCeti.IsContMDiffDistribution.fiberBundle`). Its quotients by the tangent images
+are the conformal symplectic normal spaces. -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalBilin (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -333,8 +342,8 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ 
   [T2Space M] {K : Type*} [FunLike K N M] [ContinuousMapClass K N M]
 
 variable (J D) in
-/-- The Levi orthogonals of the tangent images of `f` in `D`, as subspaces of the fibres of the
-pullback `f^* D`. -/
+/-- The Levi orthogonals of the tangent images of {lean}`f` in {lean}`D`, as subspaces of the fibres
+of the pullback $`f^* D`. -/
 abbrev leviOrthogonalPullback (f : N → M) (y : N) :
     Submodule ℝ ((f *ᵖ fun x ↦ D x) y) :=
   ((LinearMap.range (mfderiv J I f y).toLinearMap).comap (D (f y)).subtype).orthogonalBilin
@@ -342,9 +351,9 @@ abbrev leviOrthogonalPullback (f : N → M) (y : N) :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] in
-/-- A vector of the pullback `f^* D` lies in the Levi orthogonal of the tangent image of `f`, read
-in the pullback, exactly when it lies in the Levi orthogonal `TauCeti.leviOrthogonal` of the
-tangent image, a subspace of `T_(f y) M`. -/
+/-- A vector of the pullback $`f^* D` lies in the Levi orthogonal of the tangent image of {lean}`f`,
+read in the pullback, exactly when it lies in the Levi orthogonal {name}`TauCeti.leviOrthogonal` of
+the tangent image, a subspace of $`T_{f y} M`. -/
 theorem mem_leviOrthogonalPullback_iff {w : (f *ᵖ fun x ↦ D x) y} :
     w ∈ leviOrthogonalPullback J D f y ↔ (D (f y)).subtype w ∈ leviOrthogonal J D f y := by
   rw [← map_subtype_orthogonalBilin_eq_leviOrthogonal]
@@ -354,8 +363,8 @@ theorem mem_leviOrthogonalPullback_iff {w : (f *ᵖ fun x ↦ D x) y} :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] in
-/-- A basis `t` of the tangent image of a horizontal map `f` at `y`, read in the Levi orthogonal
-of the tangent image inside `D`, is a basis of the tangent image there. -/
+/-- A basis {lean}`t` of the tangent image of a horizontal map {lean}`f` at {lean}`y`, read in the
+Levi orthogonal of the tangent image inside {lean}`D`, is a basis of the tangent image there. -/
 private theorem linearIndependent_and_span_eq_comap_range (hfD : IsHorizontalMap J D f) {y : N}
     (hiso : (LinearMap.range (mfderiv J I f y).toLinearMap).comap (D (f y)).subtype ≤
       leviOrthogonalPullback J D f y)
@@ -383,9 +392,9 @@ private theorem linearIndependent_and_span_eq_comap_range (hfD : IsHorizontalMap
 
 open Classical in
 /-- The tangent images of a smooth isotropic immersion have smooth local frames inside the bundle
-of their Levi orthogonals (`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`). The
+of their Levi orthogonals ({name}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`). The
 conformal symplectic normal bundle is the quotient bundle of this subbundle
-(`TauCeti.conformalSymplecticNormalPrebundle_eq`). -/
+({forward}`TauCeti.conformalSymplecticNormalPrebundle_eq`). -/
 theorem hasLocalContMDiffSubbundleFrames_comap_range (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -442,8 +451,8 @@ theorem hasLocalContMDiffSubbundleFrames_comap_range (hD : IsContactDistribution
 
 omit [FiniteDimensional ℝ E'] [T2Space M] [ContinuousMapClass K N M] in
 /-- The ranks of the subbundles in the construction of the conformal symplectic normal bundle: the
-tangent image of rank `dim N` inside the Levi orthogonal of rank `dim M - dim N - 1`, with
-quotient of rank `dim M - 2 dim N - 1`. -/
+tangent image of rank $`\dim N` inside the Levi orthogonal of rank $`\dim M - \dim N - 1`, with
+quotient of rank $`\dim M - 2 \dim N - 1`. -/
 theorem IsHorizontalMap.card_add_card_eq_finrank [Nonempty N] (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -455,10 +464,11 @@ theorem IsHorizontalMap.card_add_card_eq_finrank [Nonempty N] (hD : IsContactDis
   rw [Fintype.card_fin, Fintype.card_fin, Module.finrank_fin_fun]
   omega
 
-/-- **The bundle of Levi orthogonals is a smooth vector bundle.** For a smooth isotropic immersion
-`f` into a smooth contact manifold `(M, D)`, the Levi orthogonals of the tangent images, a smooth
-subbundle of `f^* D` (`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`), form a smooth
-vector bundle. The conformal symplectic normal bundle is its quotient by the tangent images. -/
+/-- *The bundle of Levi orthogonals is a smooth vector bundle.* For a smooth isotropic immersion
+{lean}`f` into a smooth contact manifold $`(M, D)`, the Levi orthogonals of the tangent images, a
+smooth subbundle of $`f^* D` ({name}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`),
+form a smooth vector bundle. The conformal symplectic normal bundle is its quotient by the tangent
+images. -/
 theorem contMDiffVectorBundle_leviOrthogonalPullback (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -477,14 +487,14 @@ theorem contMDiffVectorBundle_leviOrthogonalPullback (hD : IsContactDistribution
     (E := fun x ↦ D x) (IB := I) (IB' := J) hf
   exact (hasLocalContMDiffSubbundleFrames_orthogonalBilin hD hf hfD hinj).contMDiffVectorBundle
 
-/-- **The conformal symplectic normal bundle.** Let `f : N → M` be a smooth isotropic immersion of
-a nonempty manifold into a smooth contact manifold `(M, D)`. Its conformal symplectic normal spaces
-`(T_y N)^⊥ ⧸ T_y N` (`TauCeti.ConformalSymplecticNormal`) form a vector prebundle over `N`, of rank
-`dim M - 2 dim N - 1`: the quotient of the bundle of Levi orthogonals of the tangent images, a
-smooth subbundle of `f^* D` (`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`), by the
-tangent images. Its pretrivializations are those of smooth local frames of the quotient, and it is
-a smooth vector bundle
-(`TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`). -/
+/-- *The conformal symplectic normal bundle.* Let $`f : N \to M` be a smooth isotropic immersion of
+a nonempty manifold into a smooth contact manifold $`(M, D)`. Its conformal symplectic normal spaces
+$`(T_y N)^{\perp} / T_y N` ({name}`TauCeti.ConformalSymplecticNormal`) form a vector prebundle over
+{lean}`N`, of rank $`\dim M - 2 \dim N - 1`: the quotient of the bundle of Levi orthogonals of the
+tangent images, a smooth subbundle of $`f^* D`
+({name}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalBilin`), by the tangent images. Its
+pretrivializations are those of smooth local frames of the quotient, and it is a smooth vector
+bundle ({forward}`TauCeti.contMDiffVectorBundle_conformalSymplecticNormalPrebundle`). -/
 def conformalSymplecticNormalPrebundle [Nonempty N] (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -501,13 +511,13 @@ def conformalSymplecticNormalPrebundle [Nonempty N] (hD : IsContactDistribution 
     (hfD.card_add_card_eq_finrank hD hf hinj)
 
 open Classical in
-/-- **The conformal symplectic normal bundle is a quotient bundle.** The prebundle
-`TauCeti.conformalSymplecticNormalPrebundle` is the quotient prebundle of the bundle of Levi
+/-- *The conformal symplectic normal bundle is a quotient bundle.* The prebundle
+{name}`TauCeti.conformalSymplecticNormalPrebundle` is the quotient prebundle of the bundle of Levi
 orthogonals by the smooth subbundle of tangent images
-(`TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`). So the smoothness criteria for the
+({name}`TauCeti.hasLocalContMDiffSubbundleFrames_comap_range`). So the smoothness criteria for the
 quotient map and for local lifts of sections
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`,
-`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`) apply to it. -/
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`,
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`) apply to it. -/
 theorem conformalSymplecticNormalPrebundle_eq [Nonempty N] (hD : IsContactDistribution I ∞ D)
     {f : K} (hf : ContMDiff J I ∞ f) (hfD : IsHorizontalMap J D f)
     (hinj : ∀ y, Injective (mfderiv J I f y)) :
@@ -524,11 +534,11 @@ theorem conformalSymplecticNormalPrebundle_eq [Nonempty N] (hD : IsContactDistri
   unfold conformalSymplecticNormalPrebundle
   rfl
 
-/-- **The conformal symplectic normal bundle is a smooth vector bundle.** For a smooth isotropic
-immersion `f : N → M` of a nonempty manifold into a smooth contact manifold `(M, D)`, the
-conformal symplectic normal spaces `(T_y N)^⊥ ⧸ T_y N`, with the topology and atlas of
-`TauCeti.conformalSymplecticNormalPrebundle`, form a smooth vector bundle of rank
-`dim M - 2 dim N - 1` over `N`. -/
+/-- *The conformal symplectic normal bundle is a smooth vector bundle.* For a smooth isotropic
+immersion $`f : N \to M` of a nonempty manifold into a smooth contact manifold $`(M, D)`, the
+conformal symplectic normal spaces $`(T_y N)^{\perp} / T_y N`, with the topology and atlas of
+{name}`TauCeti.conformalSymplecticNormalPrebundle`, form a smooth vector bundle of rank
+$`\dim M - 2 \dim N - 1` over {lean}`N`. -/
 theorem contMDiffVectorBundle_conformalSymplecticNormalPrebundle [Nonempty N]
     (hD : IsContactDistribution I ∞ D) {f : K} (hf : ContMDiff J I ∞ f)
     (hfD : IsHorizontalMap J D f) (hinj : ∀ y, Injective (mfderiv J I f y)) :

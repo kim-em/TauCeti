@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Hodge.Mixed.Category
 public import TauCeti.Geometry.Hodge.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of polarizable rational Hodge structures
@@ -16,30 +19,31 @@ and complex models live in one universe. Morphisms are rational linear maps whos
 complexifications preserve the Hodge filtration. Thus the polarization is a property of an object,
 not chosen data, and morphisms are ordinary Hodge morphisms rather than isometries.
 
-The resulting category is preadditive and `ℚ`-linear. Its rational realization is a faithful
-`ℚ`-linear functor to `ModuleCat ℚ`, and its complex realization is a `ℚ`-linear functor to
-`ModuleCat ℂ`. This category is the setting for formulating semisimplicity and splitting Hodge
-projectors on rational Hodge substructures.
+The resulting category is preadditive and $`\mathbb{Q}`-linear. Its rational realization is a
+faithful $`\mathbb{Q}`-linear functor to {lean}`ModuleCat ℚ`, and its complex realization is a
+$`\mathbb{Q}`-linear functor to {lean}`ModuleCat ℂ`. This category is the setting for formulating
+semisimplicity and splitting Hodge projectors on rational Hodge substructures.
 
 The implementation specializes the existing mixed-Hodge category: a pure object is sent to
-`MixedHodgeStructure.ofPure`, and its morphisms and categorical structure are inherited from
-`MixedHodgeStructureCat`.
+{name (full := TauCeti.Hodge.MixedHodgeStructure.ofPure)}`MixedHodgeStructure.ofPure`, and its
+morphisms and categorical structure are inherited from
+{forward_lean (ns := TauCeti.Hodge.PolarizableHodgeStructureCat.Hom)}`MixedHodgeStructureCat`.
 
 ## Main declarations
 
-* `TauCeti.Hodge.PolarizableHodgeStructureCat`: polarizable rational Hodge structures of a fixed
-  weight.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.Hom`: ordinary rational Hodge morphisms.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.mixed`: the fully faithful realization as mixed
-  Hodge structures.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.rational`: the faithful rational realization.
-* `TauCeti.Hodge.PolarizableHodgeStructureCat.complex`: the complex realization.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat`: polarizable rational Hodge structures of a
+  fixed weight.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.Hom`: ordinary rational Hodge morphisms.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.mixed`: the fully faithful realization as
+  mixed Hodge structures.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.rational`: the faithful rational realization.
+* {forward}`TauCeti.Hodge.PolarizableHodgeStructureCat.complex`: the complex realization.
 
 ## References
 
-The formal construction specializes `TauCeti.Geometry.Hodge.Mixed.Category`, in particular
-`TauCeti.Hodge.MixedHodgeStructureCat`. For the mathematics, see Voisin, *Hodge Theory and Complex
-Algebraic Geometry I*, §7.1.2, and Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+The formal construction specializes {module}`TauCeti.Geometry.Hodge.Mixed.Category`, in particular
+{name}`TauCeti.Hodge.MixedHodgeStructureCat`. For the mathematics, see Voisin, *Hodge Theory and
+Complex Algebraic Geometry I*, §7.1.2, and Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -51,8 +55,8 @@ open scoped ModuleCat.Algebra
 
 universe u
 
-/-- The category of finite-dimensional polarizable rational Hodge structures of weight `n`, with
-integral, rational, and complex models in `Type u`.
+/-- The category of finite-dimensional polarizable rational Hodge structures of weight {lean}`n`,
+with integral, rational, and complex models in {lean}`Type u`.
 
 The integral model is a finitely generated free lattice and determines the conjugation on the
 complexification. The rational model is the carrier on which morphisms are defined. Polarizability
@@ -301,14 +305,14 @@ theorem mixed_obj (X : PolarizableHodgeStructureCat.{u} n) : mixed.obj X = X.asM
   by rw [mixed, inducedFunctor_obj]
 
 /-- The mixed realization sends a morphism to its underlying mixed-Hodge morphism, up to the
-object equalities in `mixed_obj`. -/
+object equalities in {name}`mixed_obj`. -/
 theorem mixed_map_hom {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     HEq (mixed.map f) f.hom := by
   rw [mixed]
   exact HEq.rfl
 
 /-- The morphism formula for the mixed realization, with its source and target transported along
-`mixed_obj`. -/
+{name}`mixed_obj`. -/
 @[simp]
 theorem mixed_map {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     mixed.map f = eqToHom (mixed_obj X) ≫ f.hom ≫ eqToHom (mixed_obj Y).symm :=
@@ -336,14 +340,14 @@ theorem rational_obj (X : PolarizableHodgeStructureCat.{u} n) : rational.obj X =
   by rw [rational, Functor.comp_obj, mixed_obj, MixedHodgeStructureCat.rational_obj]
 
 /-- The rational realization sends a morphism to its underlying rational linear map, up to the
-object equalities in `rational_obj`. -/
+object equalities in {name}`rational_obj`. -/
 theorem rational_map_hom {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     HEq (rational.map f).hom f.hom.toRatLinearMap := by
   rw [rational, Functor.comp_map]
   exact HEq.rfl
 
 /-- The morphism formula for the rational realization, with its source and target transported
-along `rational_obj`. -/
+along {name}`rational_obj`. -/
 @[simp]
 theorem rational_map {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     rational.map f = eqToHom (rational_obj X) ≫ ModuleCat.ofHom f.hom.toRatLinearMap ≫
@@ -370,14 +374,14 @@ theorem complex_obj (X : PolarizableHodgeStructureCat.{u} n) :
   by rw [complex, Functor.comp_obj, mixed_obj, MixedHodgeStructureCat.complex_obj]
 
 /-- The complex realization sends a morphism to its derived complex linear map, up to the object
-equalities in `complex_obj`. -/
+equalities in {name}`complex_obj`. -/
 theorem complex_map_hom {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     HEq (complex.map f).hom f.hom.toLinearMap := by
   rw [complex, Functor.comp_map]
   exact HEq.rfl
 
 /-- The morphism formula for the complex realization, with its source and target transported
-along `complex_obj`. -/
+along {name}`complex_obj`. -/
 @[simp]
 theorem complex_map {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
     complex.map f = eqToHom (complex_obj X) ≫ ModuleCat.ofHom f.hom.toLinearMap ≫
@@ -387,7 +391,8 @@ theorem complex_map {X Y : PolarizableHodgeStructureCat.{u} n} (f : X ⟶ Y) :
 noncomputable instance : (complex (n := n)).Additive :=
   inferInstanceAs ((mixed ⋙ MixedHodgeStructureCat.complex).Additive)
 
-/-- The complex realization is rational-linear through the inclusion `ℚ → ℂ`. -/
+/-- The complex realization is rational-linear through the inclusion $`\mathbb{Q} \to \mathbb{C}`.
+-/
 noncomputable instance : (complex (n := n)).Linear ℚ :=
   inferInstanceAs ((mixed ⋙ MixedHodgeStructureCat.complex).Linear ℚ)
 

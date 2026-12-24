@@ -11,43 +11,52 @@ import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat map of a stable Hamiltonian structure
 
-A one-form `α` and a two-form `ω` on a manifold `M` give at each point the **characteristic flat
-map** `T_x M → T_x^* M`, `v ↦ ι_v ω + α(v) α` (`TauCeti.SmoothForm.characteristicFlat`). It is the
-sum of the flat map `v ↦ ι_v ω` of `ω` and of the rank-one map `v ↦ α(v) α`, and these maps form a
-smooth section of the bundle `Hom(TM, Hom(TM, ℝ))`
-(`TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicFlat`).
+A one-form $`\alpha` and a two-form $`\omega` on a manifold $`M` give at each point the
+*characteristic flat map* $`T_x M \to T_x^* M`, $`v \mapsto \iota_v \omega + \alpha(v) \alpha`
+({forward}`TauCeti.SmoothForm.characteristicFlat`). It is the sum of the flat map
+$`v \mapsto \iota_v \omega` of $`\omega` and of the rank-one map $`v \mapsto \alpha(v) \alpha`, and
+these maps form a smooth section of the bundle
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))`
+({forward}`TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicFlat`).
 
-At a point where `α_x` is contact for `ω_x`, that is, `α_x ≠ 0` and `ω_x` is nondegenerate on
-`ker α_x`, the characteristic flat map is invertible
-(`TauCeti.SmoothForm.isInvertible_characteristicFlat`), and the characteristic vector field `R`
-(`TauCeti.SmoothForm.characteristicVectorField`) is the preimage of `α_x`: the solutions of
-`ι_v ω + α(v) α = α` are exactly the vectors with `α(v) = 1` and `ι_v ω = 0`
-(`TauCeti.SmoothForm.characteristicFlat_apply_eq_iff`). Since the inverses of a smooth section of
-invertible maps form a smooth section, `R` is smooth near every such point
-(`TauCeti.SmoothForm.contMDiffAt_characteristicVectorField`), and in particular the characteristic
-vector field of a stable Hamiltonian structure is smooth
-(`TauCeti.SmoothForm.IsStableHamiltonian.contMDiff_characteristicVectorField`).
+At a point where $`\alpha_x` is contact for $`\omega_x`, that is, $`\alpha_x \ne 0` and $`\omega_x`
+is nondegenerate on $`\ker \alpha_x`, the characteristic flat map is invertible
+({forward}`TauCeti.SmoothForm.isInvertible_characteristicFlat`), and the characteristic vector field
+$`R` ({name}`TauCeti.SmoothForm.characteristicVectorField`) is the preimage of $`\alpha_x`: the
+solutions of $`\iota_v \omega + \alpha(v) \alpha = \alpha` are exactly the vectors with
+$`\alpha(v) = 1` and $`\iota_v \omega = 0`
+({forward}`TauCeti.SmoothForm.characteristicFlat_apply_eq_iff`). Since the inverses of a smooth
+section of invertible maps form a smooth section, $`R` is smooth near every such point
+({forward}`TauCeti.SmoothForm.contMDiffAt_characteristicVectorField`), and in particular the
+characteristic vector field of a stable Hamiltonian structure is smooth
+({forward}`TauCeti.SmoothForm.IsStableHamiltonian.contMDiff_characteristicVectorField`).
 
-For a contact form `α` and `ω = dα` this is the contact flat map
-(`TauCeti.SmoothForm.contactFlat`) and `R` is the Reeb vector field; the contact versions in
-`TauCeti.Geometry.Contact.Flat` are derived from the ones here.
+For a contact form $`\alpha` and $`\omega = d\alpha` this is the contact flat map
+({name (scope := "TauCeti.Geometry.Contact.Flat")}`TauCeti.SmoothForm.contactFlat`) and $`R` is the
+Reeb vector field; the contact versions in {module -checked}`TauCeti.Geometry.Contact.Flat` are
+derived from the ones here.
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.characteristicFlat`: the map `v ↦ ι_v ω + α(v) α` at a point.
-* `TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicFlat`: these maps depend smoothly on
-  the point and on parameters.
-* `TauCeti.SmoothForm.isInvertible_characteristicFlat`: invertibility where `α` is contact for `ω`.
-* `TauCeti.SmoothForm.characteristicVectorField_eq_inverse_characteristicFlat`: `R` is the inverse
-  characteristic flat map applied to `α`.
-* `TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicVectorField`,
-  `TauCeti.SmoothForm.contMDiffAt_characteristicVectorField`,
-  `TauCeti.SmoothForm.IsStableHamiltonian.contMDiff_characteristicVectorField`: smoothness of the
-  characteristic vector field.
+* {forward}`TauCeti.SmoothForm.characteristicFlat`: the map
+  $`v \mapsto \iota_v \omega + \alpha(v) \alpha` at a point.
+* {forward}`TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicFlat`: these maps depend
+  smoothly on the point and on parameters.
+* {forward}`TauCeti.SmoothForm.isInvertible_characteristicFlat`: invertibility where $`\alpha` is
+  contact for $`\omega`.
+* {forward}`TauCeti.SmoothForm.characteristicVectorField_eq_inverse_characteristicFlat`: $`R` is the
+  inverse characteristic flat map applied to $`\alpha`.
+* {forward}`TauCeti.SmoothForm.contMDiffAt_sectionAlong_characteristicVectorField`,
+  {forward}`TauCeti.SmoothForm.contMDiffAt_characteristicVectorField`,
+  {forward}`TauCeti.SmoothForm.IsStableHamiltonian.contMDiff_characteristicVectorField`: smoothness
+  of the characteristic vector field.
 
 ## References
 
@@ -68,21 +77,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]
   {α : SmoothForm I M ℝ 1} {ω : SmoothForm I M ℝ 2}
 
-/-- The **characteristic flat map** of a one-form `α` and a two-form `ω` at a point `x`: the map
-`v ↦ ι_v ω + α(v) α` from the tangent space to its dual. Where `α_x` is contact for `ω_x` it is
-invertible (`TauCeti.SmoothForm.isInvertible_characteristicFlat`). -/
+/-- The *characteristic flat map* of a one-form {lean}`α` and a two-form {lean}`ω` at a point
+{lean}`x`: the map $`v \mapsto \iota_v \omega + \alpha(v) \alpha` from the tangent space to its
+dual. Where $`\alpha_x` is contact for $`\omega_x` it is invertible
+({forward}`TauCeti.SmoothForm.isInvertible_characteristicFlat`). -/
 def characteristicFlat (α : SmoothForm I M ℝ 1) (ω : SmoothForm I M ℝ 2) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   SmoothTwoForm.flat ω x + (degreeOneEquiv α x).smulRight (degreeOneEquiv α x)
 
-/-- The characteristic flat map evaluates as `(v, w) ↦ ω(v, w) + α(v) α(w)`. -/
+/-- The characteristic flat map evaluates as $`(v, w) \mapsto \omega(v, w) + \alpha(v) \alpha(w)`.
+-/
 @[simp]
 theorem characteristicFlat_apply (α : SmoothForm I M ℝ 1) (ω : SmoothForm I M ℝ 2) (x : M)
     (v w : TangentSpace I x) :
     α.characteristicFlat ω x v w = ω.val x ![v, w] + α.val x ![v] * α.val x ![w] := by
   simp [characteristicFlat, SmoothBundleForm.eval₂_apply]
 
-/-- The characteristic flat map evaluates as the bilinear form `ω + α ⊗ α` of linear algebra. -/
+/-- The characteristic flat map evaluates as the bilinear form $`\omega + \alpha \otimes \alpha` of
+linear algebra. -/
 theorem characteristicFlat_apply_eq_bilinFormAt_add_smulRight (α : SmoothForm I M ℝ 1)
     (ω : SmoothForm I M ℝ 2) (x : M) (v w : TangentSpace I x) :
     α.characteristicFlat ω x v w = (ω.bilinFormAt x +
@@ -90,10 +102,11 @@ theorem characteristicFlat_apply_eq_bilinFormAt_add_smulRight (α : SmoothForm I
         (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)) v w := by
   simp [characteristicFlat, SmoothTwoForm.flat_apply, bilinFormAt_apply]
 
-/-- **Characteristic flat maps of a smooth family of forms.** Let `α m` and `ω m` be one- and
-two-forms on `M` depending on a parameter `m ∈ N`, and let `b : N → M`. If the values `(α m)_(b m)`
-and `(ω m)_(b m)` depend `C^n` on `m`, as sections along `b`, then so do the characteristic flat
-maps of `(α m, ω m)` at `b m`, as a section of `Hom(TM, Hom(TM, ℝ))` along `b`. -/
+/-- *Characteristic flat maps of a smooth family of forms.* Let $`\alpha m` and $`\omega m` be one-
+and two-forms on {lean}`M` depending on a parameter $`m \in N`, and let $`b : N \to M`. If the
+values $`(\alpha m)_{b m}` and $`(\omega m)_{b m}` depend $`C^n` on $`m`, as sections along
+{lean}`b`, then so do the characteristic flat maps of $`(\alpha m, \omega m)` at $`b(m)`, as a
+section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))` along {lean}`b`. -/
 theorem contMDiffAt_sectionAlong_characteristicFlat {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} {b : N → M} {α : N → SmoothForm I M ℝ 1}
@@ -118,7 +131,7 @@ theorem contMDiffAt_sectionAlong_characteristicFlat {EN HN N : Type*} [NormedAdd
   exact (SmoothTwoForm.contMDiffAt_sectionAlong_flatL hω).add_sectionAlong
     (hα₁.clm_bundle_smulRight hα₁)
 
-/-- **The characteristic flat map where `α` is contact for `ω` is invertible**, on a
+/-- *The characteristic flat map where {lean}`α` is contact for {lean}`ω` is invertible*, on a
 finite-dimensional manifold. -/
 theorem isInvertible_characteristicFlat [FiniteDimensional ℝ E] {x : M}
     (hc : Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
@@ -128,8 +141,9 @@ theorem isInvertible_characteristicFlat [FiniteDimensional ℝ E] {x : M}
     hc.separatingLeft_add_smulRight (isAlt_bilinFormAt _ x) v
       fun w ↦ (characteristicFlat_apply_eq_bilinFormAt_add_smulRight α ω x v w).symm.trans (hv w)
 
-/-- Where `α_x` is contact for `ω_x`, a vector `v` solves `ι_v ω + α(v) α = α` exactly when it
-satisfies the characteristic equations `α(v) = 1` and `ι_v ω = 0`. -/
+/-- Where $`\alpha_x` is contact for $`\omega_x`, a vector {lean}`v` solves
+$`\iota_v \omega + \alpha(v) \alpha = \alpha` exactly when it satisfies the characteristic equations
+$`\alpha(v) = 1` and $`\iota_v \omega = 0`. -/
 theorem characteristicFlat_apply_eq_iff {x : M}
     (hc : Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
       (ω.bilinFormAt x)) {v : TangentSpace I x} :
@@ -141,8 +155,8 @@ theorem characteristicFlat_apply_eq_iff {x : M}
   rw [ContinuousLinearMap.ext_iff]
   simpa [bilinFormAt_apply] using h
 
-/-- Where `α_x` is contact for `ω_x`, the characteristic vector is the image of `α` under the
-inverse characteristic flat map. -/
+/-- Where $`\alpha_x` is contact for $`\omega_x`, the characteristic vector is the image of
+{lean}`α` under the inverse characteristic flat map. -/
 theorem characteristicVectorField_eq_inverse_characteristicFlat [FiniteDimensional ℝ E] {x : M}
     (hc : Module.Dual.IsContact (degreeOneEquiv α x : TangentSpace I x →ₗ[ℝ] ℝ)
       (ω.bilinFormAt x)) :
@@ -152,11 +166,12 @@ theorem characteristicVectorField_eq_inverse_characteristicFlat [FiniteDimension
     ⟨apply_characteristicVectorField hc, apply_characteristicVectorField_left hc⟩,
     (isInvertible_characteristicFlat hc).inverse_apply_self]
 
-/-- **Characteristic vector fields of a smooth family of forms.** Let `α m` and `ω m` be one- and
-two-forms on `M` depending on a parameter `m ∈ N`, let `b : N → M`, and suppose that `(α m)_(b m)`
-is contact for `(ω m)_(b m)` for `m` near `m₀`. If the values `(α m)_(b m)` and `(ω m)_(b m)` depend
-`C^n` on `m`, as sections along `b`, then so do the characteristic vectors of `(α m, ω m)` at
-`b m`, as a map to the tangent bundle. -/
+/-- *Characteristic vector fields of a smooth family of forms.* Let $`\alpha m` and $`\omega m` be
+one- and two-forms on {lean}`M` depending on a parameter $`m \in N`, let $`b : N \to M`, and suppose
+that $`(\alpha m)_{b m}` is contact for $`(\omega m)_{b m}` for $`m` near {lean}`m₀`. If the values
+$`(\alpha m)_{b m}` and $`(\omega m)_{b m}` depend $`C^n` on $`m`, as sections along {lean}`b`, then
+so do the characteristic vectors of $`(\alpha m, \omega m)` at $`b(m)`, as a map to the tangent
+bundle. -/
 theorem contMDiffAt_sectionAlong_characteristicVectorField [FiniteDimensional ℝ E]
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {n : WithTop ℕ∞}
@@ -182,9 +197,9 @@ theorem contMDiffAt_sectionAlong_characteristicVectorField [FiniteDimensional �
   filter_upwards [hc] with m hm
   rw [characteristicVectorField_eq_inverse_characteristicFlat hm]
 
-/-- **The characteristic vector field is smooth where `α` is contact for `ω`.** If `α_y` is
-contact for `ω_y` at every point `y` near `x`, the characteristic vector field of `(α, ω)` is
-smooth at `x`. -/
+/-- *The characteristic vector field is smooth where {lean}`α` is contact for {lean}`ω`.* If
+$`\alpha_y` is contact for $`\omega_y` at every point $`y` near {lean}`x`, the characteristic vector
+field of $`(\alpha, \omega)` is smooth at {lean}`x`. -/
 theorem contMDiffAt_characteristicVectorField [FiniteDimensional ℝ E] {x : M}
     (hc : ∀ᶠ y in 𝓝 x, Module.Dual.IsContact (degreeOneEquiv α y : TangentSpace I y →ₗ[ℝ] ℝ)
       (ω.bilinFormAt y)) :
@@ -193,7 +208,7 @@ theorem contMDiffAt_characteristicVectorField [FiniteDimensional ℝ E] {x : M}
   contMDiffAt_sectionAlong_characteristicVectorField (b := id) (α := fun _ ↦ α) (ω := fun _ ↦ ω)
     hc (α.contMDiff x) (ω.contMDiff x)
 
-/-- **The characteristic vector field of a stable Hamiltonian structure is smooth.** -/
+/-- *The characteristic vector field of a stable Hamiltonian structure is smooth.* -/
 theorem IsStableHamiltonian.contMDiff_characteristicVectorField [FiniteDimensional ℝ E]
     (h : α.IsStableHamiltonian ω) :
     ContMDiff I I.tangent (⊤ : ℕ∞)

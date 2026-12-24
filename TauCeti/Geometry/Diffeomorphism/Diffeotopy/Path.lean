@@ -9,32 +9,37 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Diffeomorphism.Topology
 public import Mathlib.Topology.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path traced by a diffeotopy
 
-A diffeotopy of `M` is a `C^n` motion through self-diffeomorphisms, so its time slices are a
-jointly `C^n` family of diffeomorphisms; `Diffeomorph.ofSmoothFamily` therefore makes them a
-continuous curve in `TauCeti.Diff` for the weak Whitney topology. Since a diffeotopy starts at
-the identity, that curve is a path from `1` to the final diffeomorphism: a self-diffeomorphism
-diffeotopic to the identity lies in the path component of `1`.
+A diffeotopy of $`M` is a $`C^n` motion through self-diffeomorphisms, so its time slices are a
+jointly $`C^n` family of diffeomorphisms; {name}`Diffeomorph.ofSmoothFamily` therefore makes them a
+continuous curve in {name}`TauCeti.Diff` for the weak Whitney topology. Since a diffeotopy starts at
+the identity, that curve is a path from $`1` to the final diffeomorphism: a self-diffeomorphism
+diffeotopic to the identity lies in the path component of $`1`.
 
-This application is kept apart from `TauCeti.Geometry.Diffeomorphism.Topology` so that the
+This application is kept apart from {module}`TauCeti.Geometry.Diffeomorphism.Topology` so that the
 topology itself does not drag in diffeotopy theory and the real-manifold structure of the unit
 interval.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.toPath`: the path traced in `TauCeti.Diff` by a diffeotopy.
+* {forward}`TauCeti.Diffeotopy.toPath`: the path traced in {name}`TauCeti.Diff` by a diffeotopy.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.continuous_timeSlice`: the time slices of a diffeotopy move continuously.
-* `TauCeti.Diffeotopy.joined_one_final`: the identity is joined to the final diffeomorphism.
+* {forward}`TauCeti.Diffeotopy.continuous_timeSlice`: the time slices of a diffeotopy move
+  continuously.
+* {forward}`TauCeti.Diffeotopy.joined_one_final`: the identity is joined to the final
+  diffeomorphism.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
   isotopies and diffeotopies.
 -/
 
@@ -57,9 +62,9 @@ theorem continuous_timeSlice : Continuous Φ.timeSlice := by
   apply ContMDiff.continuous_diffeomorphWeakWhitney (I' := 𝓡∂ 1)
   simpa only [timeSlice_apply, Prod.mk.eta] using Φ.contMDiff
 
-/-- A diffeotopy is a path in `TauCeti.Diff` from the identity to its final diffeomorphism; in
+/-- A diffeotopy is a path in {name}`TauCeti.Diff` from the identity to its final diffeomorphism; in
 particular a self-diffeomorphism diffeotopic to the identity lies in the path component of
-`1`. -/
+$`1`. -/
 noncomputable def toPath : Path (1 : Diff J M n) Φ.final where
   toFun := Φ.timeSlice
   continuous_toFun := Φ.continuous_timeSlice

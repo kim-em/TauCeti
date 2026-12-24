@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of real Dolbeault complexes
 
-The product of a family of real Dolbeault complexes `Aᵢ` is a real Dolbeault complex: a family of
-vectors has type `(r, s)` when each of its coordinates has type `(r, s)`, and the conjugation and
-the operators `∂` and `∂bar` act coordinatewise. The projections onto the factors and the
-inclusions of the factors, by zero in the other coordinates, are morphisms of real Dolbeault
+The product of a family of real Dolbeault complexes $`A_i` is a real Dolbeault complex: a family of
+vectors has type $`(r, s)` when each of its coordinates has type $`(r, s)`, and the conjugation and
+the operators $`\partial` and $`\bar\partial` act coordinatewise. The projections onto the factors
+and the inclusions of the factors, by zero in the other coordinates, are morphisms of real Dolbeault
 complexes. For a finite family the product is the direct sum; the complex-valued smooth forms on a
 finite disjoint union of complex manifolds are the motivating example. The type decompositions of
 finitely many factors give the type decomposition of their product
-(`TauCeti.DirectSum.Decomposition.pi`).
+({forward}`TauCeti.DirectSum.Decomposition.pi`).
 
 ## Main definitions
 
-* `TauCeti.Hodge.DolbeaultComplex.pi`: the product of a family of real Dolbeault complexes.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.proj`: the projection of the product onto a factor.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.pi`: the morphism into the product with given components.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.single`: the inclusion of a factor into the product.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.pi`: the product of a family of real Dolbeault complexes.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.proj`: the projection of the product onto a factor.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.pi`: the morphism into the product with given
+  components.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.single`: the inclusion of a factor into the product.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.Hom.proj_comp_pi`: the components of the morphism into the
-  product are the given morphisms.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.ext_pi` and
-  `TauCeti.Hodge.DolbeaultComplex.Hom.pi_proj_comp`: a morphism into the product is determined by
-  its components, so it is the morphism with those components.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.proj_comp_single`: the projection onto a factor after its
-  inclusion is the identity.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.proj_comp_pi`: the components of the morphism into
+  the product are the given morphisms.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.ext_pi` and
+  {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.pi_proj_comp`: a morphism into the product is
+  determined by its components, so it is the morphism with those components.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.proj_comp_single`: the projection onto a factor after
+  its inclusion is the identity.
 -/
 
 public section
@@ -46,9 +50,9 @@ namespace DolbeaultComplex
 variable {ι : Type*} {A : ι → Type*} [∀ i, AddCommGroup (A i)] [∀ i, Module ℂ (A i)]
   {𝒜 : ∀ i, ℤ × ℤ → Submodule ℂ (A i)}
 
-/-- The product of a family of real Dolbeault complexes: a family of vectors has type `(r, s)` when
-each of its coordinates has type `(r, s)`, and the conjugation and the operators `∂` and `∂bar` act
-coordinatewise. -/
+/-- The product of a family of real Dolbeault complexes: a family of vectors has type $`(r, s)` when
+each of its coordinates has type $`(r, s)`, and the conjugation and the operators $`\partial` and
+$`\bar\partial` act coordinatewise. -/
 def pi (X : ∀ i, DolbeaultComplex (𝒜 i)) :
     DolbeaultComplex fun t ↦ Submodule.pi Set.univ fun i ↦ 𝒜 i t where
   conj := Conjugation.pi fun i ↦ (X i).conj
@@ -74,12 +78,12 @@ conjugations. -/
 theorem pi_conj : (pi X).conj = Conjugation.pi fun i ↦ (X i).conj :=
   (rfl)
 
-/-- The operator `∂` of a product of real Dolbeault complexes acts coordinatewise. -/
+/-- The operator $`\partial` of a product of real Dolbeault complexes acts coordinatewise. -/
 @[simp]
 theorem pi_del_apply (x : ∀ i, A i) (i : ι) : (pi X).del x i = (X i).del (x i) :=
   (rfl)
 
-/-- The operator `∂bar` of a product of real Dolbeault complexes acts coordinatewise. -/
+/-- The operator $`\bar\partial` of a product of real Dolbeault complexes acts coordinatewise. -/
 @[simp]
 theorem pi_delBar_apply (x : ∀ i, A i) (i : ι) : (pi X).delBar x i = (X i).delBar (x i) :=
   (rfl)

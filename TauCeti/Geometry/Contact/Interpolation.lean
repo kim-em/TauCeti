@@ -10,77 +10,84 @@ import TauCeti.Geometry.Contact.Gray.Stationary
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Contact.Pullback
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolating contact forms which agree along a set
 
-Let `α₀` and `α₁` be one-forms on a finite-dimensional manifold `M` and let `K ⊆ M` be a set along
-which they agree to first order on the contact hyperplanes: at each `x ∈ K`, `α₀` is contact,
-`α₁ x = α₀ x`, and `dα₁ x` agrees with `dα₀ x` on `ker α₀ x × ker α₀ x`. Then every form of the
-linear interpolation `α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, takes the value `α₀ x` at `x ∈ K`, and its
-exterior derivative agrees with `dα₀ x` on `ker α₀ x`, so it is contact at `x`
-(`TauCeti.SmoothForm.isContactFormAt_add_smul_sub`). This persists when the exterior derivatives
-agree only on pairs with one vector in a subspace `W ⊆ ker α₀ x` containing its own
-`dα₀ x`-orthogonal in `ker α₀ x`, such as the tangent space of a Legendrian submanifold
-(`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`). The contact condition is
-open in the parameter and the point
-(`TauCeti.SmoothForm.isOpen_setOf_isContactFormAt_mpullback_prodMk`), and `[0, 1]` is compact, so
-the whole interpolation is contact on an open neighbourhood of `K`
-(`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`). No compactness of `K` is
-needed, since only the parameter interval is compact.
+Let $`\alpha_0` and $`\alpha_1` be one-forms on a finite-dimensional manifold $`M` and let
+$`K \subseteq M` be a set along which they agree to first order on the contact hyperplanes: at each
+$`x \in K`, $`\alpha_0` is contact, $`\alpha_1 x = \alpha_0 x`, and $`d\alpha_1 x` agrees with
+$`d\alpha_0 x` on $`\ker \alpha_0 x \times \ker \alpha_0 x`. Then every form of the linear
+interpolation $`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, takes the value $`\alpha_0 x`
+at $`x \in K`, and its exterior derivative agrees with $`d\alpha_0 x` on $`\ker \alpha_0 x`, so it
+is contact at $`x` ({forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub`). This persists when
+the exterior derivatives agree only on pairs with one vector in a subspace
+$`W \subseteq \ker \alpha_0 x` containing its own $`d\alpha_0 x`-orthogonal in $`\ker \alpha_0 x`,
+such as the tangent space of a Legendrian submanifold
+({forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`). The contact
+condition is open in the parameter and the point
+({name}`TauCeti.SmoothForm.isOpen_setOf_isContactFormAt_mpullback_prodMk`), and $`[0, 1]` is
+compact, so the whole interpolation is contact on an open neighbourhood of $`K`
+({forward}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`). No compactness of
+$`K` is needed, since only the parameter interval is compact.
 
-The same holds when `α₁` agrees with `α₀` along `K` only up to a positive function `c`:
-`α₁ x = c x α₀ x` and `dα₁ x = c x dα₀ x` on `ker α₀ x`. The interpolation then takes the value
-`(1 + s (c x - 1)) α₀ x` at `x ∈ K`, a positive multiple of `α₀ x` for `s ∈ [0, 1]`
-(`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_eq_smul`,
-`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul`). This is the
-form of the comparison in which the two contact lines along `K` are identified by a positive
+The same holds when $`\alpha_1` agrees with $`\alpha_0` along $`K` only up to a positive function
+$`c`: $`\alpha_1 x = c x \alpha_0 x` and $`d\alpha_1 x = c x \, d\alpha_0 x` on $`\ker \alpha_0 x`.
+The interpolation then takes the value $`(1 + s (c x - 1)) \alpha_0 x` at $`x \in K`, a positive
+multiple of $`\alpha_0 x` for $`s \in [0, 1]`
+({forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_eq_smul`,
+{forward}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul`). This is
+the form of the comparison in which the two contact lines along $`K` are identified by a positive
 factor rather than equal.
 
 On this neighbourhood the interpolation, reparametrized by a smooth step function, is a smooth
-family of contact forms whose hyperplanes do not move along `K`. Relative Gray stability
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`) on the open submanifold then
-gives a partial diffeomorphism of `M`, defined on open neighbourhoods of `K`, which fixes every
-point of `K` and pulls `α₁` back to a positive multiple of `α₀`
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`, and
-`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul` up to a positive
-factor). At a point `x` of `K` the multiple is exactly `c x`: there the slices of the segment are
-the multiples `1 + s (c x - 1)` of `α₀`, and Gray's isotopy rescales by the ratio `c x / 1` of the
-factors at the two ends
-(`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_grayVectorField_apply_of_forall_apply_eq_smul`).
-So the partial diffeomorphism induces multiplication by `c` on the contact lines along `K`, read in
-the trivializations given by `α₀` and `α₁`. Hence contact structures whose defining forms have the
-same values and the same Levi forms along `K`, up to a positive factor, agree near `K` up to a
-contactomorphism fixing `K`. This is the step of the isotropic and Legendrian neighbourhood theorems
-which compares two contact structures after their first-order data along the submanifold have been
-identified.
+family of contact forms whose hyperplanes do not move along $`K`. Relative Gray stability
+({name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`) on the open submanifold
+then gives a partial diffeomorphism of $`M`, defined on open neighbourhoods of $`K`, which fixes
+every point of $`K` and pulls $`\alpha_1` back to a positive multiple of $`\alpha_0`
+({forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`, and
+{forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul` up to a
+positive factor). At a point $`x` of $`K` the multiple is exactly $`c x`: there the slices of the
+segment are the multiples $`1 + s (c x - 1)` of $`\alpha_0`, and Gray's isotopy rescales by the
+ratio $`c x / 1` of the factors at the two ends
+({name}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_grayVectorField_apply_of_forall_apply_eq_smul`).
+So the partial diffeomorphism induces multiplication by $`c` on the contact lines along $`K`, read
+in the trivializations given by $`\alpha_0` and $`\alpha_1`. Hence contact structures whose defining
+forms have the same values and the same Levi forms along $`K`, up to a positive factor, agree near
+$`K` up to a contactomorphism fixing $`K`. This is the step of the isotropic and Legendrian
+neighbourhood theorems which compares two contact structures after their first-order data along the
+submanifold have been identified.
 
 ## Main results
 
-* `TauCeti.SmoothForm.isContactFormAt_add_smul_sub`: the interpolations are contact along `K`.
-* `TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`: the same when the exterior
-  derivatives only agree on pairs with one vector in a coisotropic subspace of `ker α₀`, such as the
-  tangent space of a Legendrian submanifold.
-* `TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_eq_smul`: the interpolations are contact
-  at a point where the first-order data agree up to a positive factor.
-* `TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_isContactFormAt`: if
-  the interpolations `α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, are contact along `K`, they are contact on an
-  open neighbourhood of `K`.
-* `TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`,
-  `TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul`: this holds
-  for forms agreeing to first order along `K`, exactly or up to a positive factor.
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_forall_isContactFormAt`:
-  relative Gray stability for two forms joined by a segment of contact forms, the second a
-  multiple `c` of the first along `K`, by a partial diffeomorphism pulling the second back to
-  exactly `c` times the first along `K`.
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`,
-  `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`: relative Gray
-  stability for two contact forms agreeing to first order along `K`, exactly or up to a positive
-  factor, which the partial diffeomorphism realizes on the contact lines along `K`.
+* {forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub`: the interpolations are contact along
+  $`K`.
+* {forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_mextDeriv_eq_on`: the same when the
+  exterior derivatives only agree on pairs with one vector in a coisotropic subspace of
+  $`\ker \alpha_0`, such as the tangent space of a Legendrian submanifold.
+* {forward}`TauCeti.SmoothForm.isContactFormAt_add_smul_sub_of_eq_smul`: the interpolations are
+  contact at a point where the first-order data agree up to a positive factor.
+* {forward}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_isContactFormAt`:
+  if the interpolations $`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, are contact along
+  $`K`, they are contact on an open neighbourhood of $`K`.
+* {forward}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub`,
+  {forward}`TauCeti.SmoothForm.exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul`: this
+  holds for forms agreeing to first order along $`K`, exactly or up to a positive factor.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_forall_isContactFormAt`:
+  relative Gray stability for two forms joined by a segment of contact forms, the second a multiple
+  $`c` of the first along $`K`, by a partial diffeomorphism pulling the second back to exactly $`c`
+  times the first along $`K`.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq`,
+  {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul`: relative
+  Gray stability for two contact forms agreeing to first order along $`K`, exactly or up to a
+  positive factor, which the partial diffeomorphism realizes on the contact lines along $`K`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability) and Section 2.5 (the isotropic neighbourhood theorem, whose
   proof interpolates two contact forms agreeing along the submanifold).
 -/
@@ -100,12 +107,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The interpolation is contact near the set of agreement -/
 
-/-- **Interpolations of forms agreeing along a coisotropic subspace are contact.** Let `α₀` be
-contact at `x` and `α₁ x = α₀ x`, and let `W ⊆ ker α₀ x` be a subspace containing every vector of
-`ker α₀ x` that is `dα₀ x`-orthogonal to `W`. If `dα₁ x (w, v) = dα₀ x (w, v)` for `w ∈ W` and
-`v ∈ ker α₀ x`, then every form `α₀ + s (α₁ - α₀)` is contact at `x`. The exterior derivatives may
-differ on pairs of vectors outside `W`; for the tangent space `W` of a Legendrian submanifold
-through `x` this asks only for agreement on pairs with one vector tangent to the submanifold. -/
+/-- *Interpolations of forms agreeing along a coisotropic subspace are contact.* Let {lean}`α₀` be
+contact at {lean}`x` and $`\alpha_1 x = \alpha_0 x`, and let $`W \subseteq \ker \alpha_0 x` be a
+subspace containing every vector of $`\ker \alpha_0 x` that is $`d\alpha_0 x`-orthogonal to
+{lean}`W`. If $`d\alpha_1 x (w, v) = d\alpha_0 x (w, v)` for $`w \in W` and
+$`v \in \ker \alpha_0 x`, then every form $`\alpha_0 + s (\alpha_1 - \alpha_0)` is contact at
+{lean}`x`. The exterior derivatives may differ on pairs of vectors outside {lean}`W`; for the
+tangent space {lean}`W` of a Legendrian submanifold through {lean}`x` this asks only for agreement
+on pairs with one vector tangent to the submanifold.
+-/
 theorem isContactFormAt_add_smul_sub_of_mextDeriv_eq_on {x : M} (hc : IsContactFormAt α₀.val x)
     (hval : α₁.val x = α₀.val x) {W : Submodule ℝ (TangentSpace I x)}
     (hWk : ∀ w ∈ W, w ∈ RoughForm.ker α₀.val x)
@@ -134,9 +144,10 @@ theorem isContactFormAt_add_smul_sub_of_mextDeriv_eq_on {x : M} (hc : IsContactF
     rw [← hdW w hw v hv, hswap, hvw w (hker.2 (hWk w hw)), neg_zero]
   exact hc.nondegenerate v hv fun w hw ↦ by rw [← hdW v hvW w hw, hvw w (hker.2 hw)]
 
-/-- **Interpolations of forms agreeing to first order at a contact point are contact there.** If
-`α₀` is contact at `x`, `α₁ x = α₀ x`, and `dα₁ x` agrees with `dα₀ x` on the hyperplane
-`ker α₀ x`, then every form `α₀ + s (α₁ - α₀)` is contact at `x`. -/
+/-- *Interpolations of forms agreeing to first order at a contact point are contact there.* If
+{lean}`α₀` is contact at {lean}`x`, $`\alpha_1 x = \alpha_0 x`, and $`d\alpha_1 x` agrees with
+$`d\alpha_0 x` on the hyperplane $`\ker \alpha_0 x`, then every form
+$`\alpha_0 + s (\alpha_1 - \alpha_0)` is contact at {lean}`x`. -/
 theorem isContactFormAt_add_smul_sub {x : M} (hc : IsContactFormAt α₀.val x)
     (hval : α₁.val x = α₀.val x)
     (hd : ∀ v ∈ RoughForm.ker α₀.val x, ∀ w ∈ RoughForm.ker α₀.val x,
@@ -145,26 +156,26 @@ theorem isContactFormAt_add_smul_sub {x : M} (hc : IsContactFormAt α₀.val x)
   isContactFormAt_add_smul_sub_of_mextDeriv_eq_on (W := RoughForm.ker α₀.val x) hc hval
     (fun _ h ↦ h) (fun _ hv _ ↦ hv) hd s
 
-/-- On the segment `[0, 1]`, the factor `1 + s (c - 1) = (1 - s) + s c` by which the interpolation
-of `α₀` and `c α₀` rescales `α₀` is positive when `c` is. -/
+/-- On the segment $`[0, 1]`, the factor $`1 + s (c - 1) = (1 - s) + s c` by which the interpolation
+of $`\alpha_0` and $`c \alpha_0` rescales $`\alpha_0` is positive when {lean}`c` is. -/
 private theorem one_add_mul_sub_one_pos {s c : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (hc : 0 < c) :
     0 < 1 + s * (c - 1) := by
   rcases hs₁.lt_or_eq with hs | rfl
   · nlinarith [mul_nonneg hs₀ hc.le]
   · linarith
 
-/-- At a point where `α₁ = c α₀`, the interpolation `α₀ + s (α₁ - α₀)` is
-`(1 + s (c - 1)) α₀`. -/
+/-- At a point where $`\alpha_1 = c \alpha_0`, the interpolation
+$`\alpha_0 + s (\alpha_1 - \alpha_0)` is $`(1 + s (c - 1)) \alpha_0`. -/
 theorem add_smul_sub_apply_of_eq_smul {x : M} {c : ℝ} (hval : α₁.val x = c • α₀.val x)
     (s : ℝ) : (α₀ + s • (α₁ - α₀)).val x = (1 + s * (c - 1)) • α₀.val x := by
   simp only [Submodule.coe_add, SetLike.val_smul, AddSubgroupClass.coe_sub, Pi.add_apply,
     Pi.smul_apply, Pi.sub_apply, hval]
   module
 
-/-- **Interpolations of forms agreeing to first order up to a factor are contact.** If `α₀` is
-contact at `x`, `α₁ x = c α₀ x`, and `dα₁ x = c dα₀ x` on the hyperplane `ker α₀ x`, then the form
-`α₀ + s (α₁ - α₀)` is contact at `x` whenever `1 + s (c - 1) ≠ 0`; for `c > 0` this holds for every
-`s ∈ [0, 1]`. -/
+/-- *Interpolations of forms agreeing to first order up to a factor are contact.* If {lean}`α₀` is
+contact at {lean}`x`, $`\alpha_1 x = c \alpha_0 x`, and $`d\alpha_1 x = c \, d\alpha_0 x` on the
+hyperplane $`\ker \alpha_0 x`, then the form $`\alpha_0 + s (\alpha_1 - \alpha_0)` is contact at
+{lean}`x` whenever $`1 + s (c - 1) \ne 0`; for $`c > 0` this holds for every $`s \in [0, 1]`. -/
 theorem isContactFormAt_add_smul_sub_of_eq_smul {x : M} {c s : ℝ} (hc : IsContactFormAt α₀.val x)
     (hval : α₁.val x = c • α₀.val x)
     (hd : ∀ v ∈ RoughForm.ker α₀.val x, ∀ w ∈ RoughForm.ker α₀.val x,
@@ -180,9 +191,10 @@ theorem isContactFormAt_add_smul_sub_of_eq_smul {x : M} {c s : ℝ} (hc : IsCont
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The interpolation is contact near a set where it is contact.** If every interpolation
-`α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, is contact at the points of `K`, then there is an open
-neighbourhood of `K` on which all of them are contact. The set `K` need not be compact. -/
+/-- *The interpolation is contact near a set where it is contact.* If every interpolation
+$`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, is contact at the points of {lean}`K`, then
+there is an open neighbourhood of {lean}`K` on which all of them are contact. The set {lean}`K` need
+not be compact. -/
 theorem exists_isOpen_forall_isContactFormAt_add_smul_sub_of_isContactFormAt {K : Set M}
     (hcK : ∀ x ∈ K, ∀ s ∈ Icc (0 : ℝ) 1, IsContactFormAt (α₀ + s • (α₁ - α₀)).val x) :
     ∃ N, IsOpen N ∧ K ⊆ N ∧ ∀ x ∈ N, ∀ s ∈ Icc (0 : ℝ) 1,
@@ -198,11 +210,12 @@ theorem exists_isOpen_forall_isContactFormAt_add_smul_sub_of_isContactFormAt {K 
     isOpen_iff_mem_nhds.2 fun x hx ↦ isCompact_Icc.eventually_forall_of_forall_eventually
       fun s hs ↦ (hO.preimage continuous_swap).mem_nhds (hx s hs), hcK, fun _ hx ↦ hx⟩
 
-/-- **The interpolation is contact near the set of first-order agreement up to a factor.** Let
-`α₀` be contact at every point of `K`, and let `α₁ = c α₀` at the points of `K`, with `dα₁ = c dα₀`
-on the hyperplanes `ker α₀`, for a function `c` positive on `K`. Then there is an open neighbourhood
-of `K` on which every interpolation `α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, is contact. The set `K` need
-not be compact. -/
+/-- *The interpolation is contact near the set of first-order agreement up to a factor.* Let
+{lean}`α₀` be contact at every point of {lean}`K`, and let $`\alpha_1 = c \alpha_0` at the points of
+{lean}`K`, with $`d\alpha_1 = c \, d\alpha_0` on the hyperplanes $`\ker \alpha_0`, for a function
+{lean}`c` positive on {lean}`K`. Then there is an open neighbourhood of {lean}`K` on which every
+interpolation $`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, is contact. The set {lean}`K`
+need not be compact. -/
 theorem exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul {K : Set M} {c : M → ℝ}
     (hc : ∀ x ∈ K, IsContactFormAt α₀.val x) (hc0 : ∀ x ∈ K, 0 < c x)
     (hval : ∀ x ∈ K, α₁.val x = c x • α₀.val x)
@@ -214,10 +227,11 @@ theorem exists_isOpen_forall_isContactFormAt_add_smul_sub_of_eq_smul {K : Set M}
     isContactFormAt_add_smul_sub_of_eq_smul (hc x hx) (hval x hx) (hd x hx)
       (one_add_mul_sub_one_pos hs.1 hs.2 (hc0 x hx)).ne'
 
-/-- **The interpolation is contact near the set of first-order agreement.** Let `α₀` be contact at
-every point of `K`, and let `α₁` agree with `α₀` at the points of `K`, with `dα₁` agreeing with
-`dα₀` on the hyperplanes `ker α₀`. Then there is an open neighbourhood of `K` on which every
-interpolation `α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, is contact. The set `K` need not be compact. -/
+/-- *The interpolation is contact near the set of first-order agreement.* Let {lean}`α₀` be contact
+at every point of {lean}`K`, and let {lean}`α₁` agree with {lean}`α₀` at the points of {lean}`K`,
+with $`d\alpha_1` agreeing with $`d\alpha_0` on the hyperplanes $`\ker \alpha_0`. Then there is an
+open neighbourhood of {lean}`K` on which every interpolation $`\alpha_0 + s (\alpha_1 - \alpha_0)`,
+$`s \in [0, 1]`, is contact. The set {lean}`K` need not be compact. -/
 theorem exists_isOpen_forall_isContactFormAt_add_smul_sub {K : Set M}
     (hc : ∀ x ∈ K, IsContactFormAt α₀.val x) (hval : ∀ x ∈ K, α₁.val x = α₀.val x)
     (hd : ∀ x ∈ K, ∀ v ∈ RoughForm.ker α₀.val x, ∀ w ∈ RoughForm.ker α₀.val x,
@@ -232,13 +246,14 @@ theorem exists_isOpen_forall_isContactFormAt_add_smul_sub {K : Set M}
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- **Relative Gray stability along a segment of contact forms.** Let every interpolation
-`α₀ + s (α₁ - α₀)`, `s ∈ [0, 1]`, be a contact form, and let `α₁ = c x • α₀` at the points `x` of a
-set `K`; the factor `c x` is then positive, as the segment never passes through zero. Then there is
-a smooth partial diffeomorphism `φ` of `M`, whose source and target are open neighbourhoods of `K`,
-which fixes every point of `K`, pulls `α₁` back to a positive multiple of `α₀` on its source, and
-pulls `α₁` back to exactly `c x • α₀` at every point `x` of `K`. Neither `K` nor `M` need be
-compact. -/
+/-- *Relative Gray stability along a segment of contact forms.* Let every interpolation
+$`\alpha_0 + s (\alpha_1 - \alpha_0)`, $`s \in [0, 1]`, be a contact form, and let
+$`\alpha_1 = c x \cdot \alpha_0` at the points $`x` of a set {lean}`K`; the factor $`c x` is then
+positive, as the segment never passes through zero. Then there is a smooth partial diffeomorphism
+$`\varphi` of {lean}`M`, whose source and target are open neighbourhoods of {lean}`K`, which fixes
+every point of {lean}`K`, pulls {lean}`α₁` back to a positive multiple of {lean}`α₀` on its source,
+and pulls {lean}`α₁` back to exactly $`c x \cdot \alpha_0` at every point $`x` of {lean}`K`. Neither
+{lean}`K` nor {lean}`M` need be compact. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_of_forall_isContactFormAt {K : Set M}
     {c : M → ℝ} (hc : ∀ x, ∀ s ∈ Icc (0 : ℝ) 1, IsContactFormAt (α₀ + s • (α₁ - α₀)).val x)
     (hval : ∀ x ∈ K, α₁.val x = c x • α₀.val x) :
@@ -280,14 +295,16 @@ theorem exists_partialDiffeomorph_mpullback_eq_smul_of_forall_isContactFormAt {K
     simpa only [mpullback_prodMk_lineMapFamily, Real.smoothTransition.one,
       Real.smoothTransition.zero, hfac, one_smul, zero_smul, add_zero, add_sub_cancel] using h
 
-/-- **Relative Gray stability for contact forms agreeing to first order up to a factor.** Let `α₀`
-be contact at every point of a set `K`, and let `α₁ = c α₀` at the points of `K`, with `dα₁ = c dα₀`
-on the hyperplanes `ker α₀`, for a function `c` positive on `K`. Then there is a smooth partial
-diffeomorphism `φ` of `M`, whose source and target are open neighbourhoods of `K`, which fixes every
-point of `K`, pulls `α₁` back to a positive multiple of `α₀` on its source, and pulls `α₁` back to
-exactly `c x • α₀` at every point `x` of `K`. So `φ` induces multiplication by `c` on the contact
-lines along `K`, read in the trivializations given by `α₀` and `α₁`. Neither `K` nor `M` need be
-compact. Only `α₀` is assumed contact, and only at the points of `K`. -/
+/-- *Relative Gray stability for contact forms agreeing to first order up to a factor.* Let
+{lean}`α₀` be contact at every point of a set {lean}`K`, and let $`\alpha_1 = c \alpha_0` at the
+points of {lean}`K`, with $`d\alpha_1 = c \, d\alpha_0` on the hyperplanes $`\ker \alpha_0`, for a
+function {lean}`c` positive on {lean}`K`. Then there is a smooth partial diffeomorphism $`\varphi`
+of {lean}`M`, whose source and target are open neighbourhoods of {lean}`K`, which fixes every point
+of {lean}`K`, pulls {lean}`α₁` back to a positive multiple of {lean}`α₀` on its source, and pulls
+{lean}`α₁` back to exactly $`c x \cdot \alpha_0` at every point $`x` of {lean}`K`. So $`\varphi`
+induces multiplication by {lean}`c` on the contact lines along {lean}`K`, read in the
+trivializations given by {lean}`α₀` and {lean}`α₁`. Neither {lean}`K` nor {lean}`M` need be compact.
+Only {lean}`α₀` is assumed contact, and only at the points of {lean}`K`. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul {K : Set M} {c : M → ℝ}
     (hc : ∀ x ∈ K, IsContactFormAt α₀.val x) (hc0 : ∀ x ∈ K, 0 < c x)
     (hval : ∀ x ∈ K, α₁.val x = c x • α₀.val x)
@@ -327,13 +344,14 @@ theorem exists_partialDiffeomorph_mpullback_eq_smul_of_eq_smul {K : Set M} {c : 
   · obtain ⟨y, -, rfl, hΦy, -⟩ := hΦ x (hsrcΦ hx)
     exact (hΦy α₁.val).trans (hread (hφK y hx))
 
-/-- **Relative Gray stability for contact forms agreeing to first order along a set.** Let `α₀` be
-contact at every point of a set `K`, and let `α₁` agree with `α₀` at the points of `K`, with `dα₁`
-agreeing with `dα₀` on the hyperplanes `ker α₀`. Then there is a smooth partial diffeomorphism `φ`
-of `M`, whose source and target are open neighbourhoods of `K`, which fixes every point of `K`,
-pulls `α₁` back to a positive multiple of `α₀` on its source, and pulls `α₁` back to exactly `α₀`
-at the points of `K`. Neither `K` nor `M` need be compact. Only `α₀` is assumed contact, and only at
-the points of `K`. -/
+/-- *Relative Gray stability for contact forms agreeing to first order along a set.* Let {lean}`α₀`
+be contact at every point of a set {lean}`K`, and let {lean}`α₁` agree with {lean}`α₀` at the points
+of {lean}`K`, with $`d\alpha_1` agreeing with $`d\alpha_0` on the hyperplanes $`\ker \alpha_0`. Then
+there is a smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open
+neighbourhoods of {lean}`K`, which fixes every point of {lean}`K`, pulls {lean}`α₁` back to a
+positive multiple of {lean}`α₀` on its source, and pulls {lean}`α₁` back to exactly {lean}`α₀` at
+the points of {lean}`K`. Neither {lean}`K` nor {lean}`M` need be compact. Only {lean}`α₀` is assumed
+contact, and only at the points of {lean}`K`. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul_of_apply_eq {K : Set M}
     (hc : ∀ x ∈ K, IsContactFormAt α₀.val x) (hval : ∀ x ∈ K, α₁.val x = α₀.val x)
     (hd : ∀ x ∈ K, ∀ v ∈ RoughForm.ker α₀.val x, ∀ w ∈ RoughForm.ker α₀.val x,

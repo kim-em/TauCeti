@@ -7,74 +7,98 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homotopy
 public import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reparametrization, reversal and concatenation of diffeotopies
 
-The operations `TauCeti.Diffeotopy.trans` and `TauCeti.Diffeotopy.symm` act on diffeotopies
-pointwise in time: `Φ.trans Ψ` has time slices `ψ_t ∘ φ_t` and `Φ.symm` has time slices `φ_t⁻¹`.
-This file constructs the *temporal* operations, which act on the time variable instead.
+The operations {name}`TauCeti.Diffeotopy.trans` and {name}`TauCeti.Diffeotopy.symm` act on
+diffeotopies pointwise in time: the pointwise composite of $`\Phi` and $`\Psi`
+({name}`TauCeti.Diffeotopy.trans`) has time slices $`\psi_t \circ \varphi_t` and the inverse of
+$`\Phi` ({name}`TauCeti.Diffeotopy.symm`) has time slices $`\varphi_t^{-1}`. This file constructs
+the _temporal_ operations, which act on the time variable instead.
 
-* **Reparametrization.** For a `C^n` map `ρ` of the unit interval, `Φ.reparam ρ` has time slices
-  `φ_{ρ t} ∘ φ_{ρ 0}⁻¹`. Composing with `φ_{ρ 0}⁻¹` makes it start at the identity; when
-  `ρ 0 = 0` its slices are just `φ_{ρ t}`. Reparametrizations compose:
-  `(Φ.reparam ρ).reparam ρ' = Φ.reparam (ρ ∘ ρ')`.
-* **Time reversal.** `Φ.reverse` is the reparametrization by `t ↦ 1 - t`, with time slices
-  `φ_{1 - t} ∘ φ₁⁻¹`. It runs from the identity to `φ₁⁻¹` backwards along the motion of `Φ`, and
-  `Φ.reverse.reverse = Φ`.
-* **Concatenation.** `Φ.concat Ψ hn` first runs through `Φ` and then through `Ψ` after `φ₁`: its
-  time slices are `φ_{a t}` for `t ≤ 1 / 2` and `ψ_{b t} ∘ φ₁` for `1 / 2 ≤ t`, where `a` and `b`
-  are smooth transitions which are constant near the ends and the middle of the interval. It is the
-  pointwise composite `(Φ.reparam a).trans (Ψ.reparam b)` of two reparametrizations with disjoint
-  time supports, so it is `C^n` without any collar hypothesis on `Φ` or `Ψ`. Its final
-  diffeomorphism is `ψ₁ ∘ φ₁`, the final diffeomorphism of `Φ.trans Ψ`.
+* *Reparametrization.* For a $`C^n` map $`\rho` of the unit interval, the reparametrization of
+  $`\Phi` by $`\rho` ({forward}`TauCeti.Diffeotopy.reparam`) has time slices
+  $`\varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}`. Composing with $`\varphi_{\rho 0}^{-1}` makes it
+  start at the identity; when $`\rho 0 = 0` its slices are just $`\varphi_{\rho t}`.
+  Reparametrizations compose: reparametrizing $`\Phi` by $`\rho` and then by $`\rho'` is the same as
+  reparametrizing $`\Phi` by $`\rho \circ \rho'`.
+* *Time reversal.* The reversal of $`\Phi` ({forward}`TauCeti.Diffeotopy.reverse`) is the
+  reparametrization by $`t \mapsto 1 - t`, with time slices
+  $`\varphi_{1 - t} \circ \varphi_1^{-1}`. It runs from the identity to $`\varphi_1^{-1}` backwards
+  along the motion of $`\Phi`, and reversing $`\Phi` twice gives back $`\Phi`.
+* *Concatenation.* The concatenation of $`\Phi` and $`\Psi`
+  ({forward}`TauCeti.Diffeotopy.concat`, for $`n \le \infty`) first runs through $`\Phi` and then
+  through $`\Psi` after $`\varphi_1`: its time slices are $`\varphi_{a t}` for $`t \le 1 / 2` and
+  $`\psi_{b t} \circ \varphi_1` for $`1 / 2 \le t`, where $`a` and $`b` are smooth transitions which
+  are constant near the ends and the middle of the interval. It is the pointwise composite of the
+  reparametrizations of $`\Phi` by $`a` and of $`\Psi` by $`b`, which have disjoint time supports,
+  so it is $`C^n` without any collar hypothesis on $`\Phi` or $`\Psi`. Its final diffeomorphism is
+  $`\psi_1 \circ \varphi_1`, the final diffeomorphism of the pointwise composite
+  ({name}`TauCeti.Diffeotopy.trans`).
 
-A diffeotopy is **collared** (`TauCeti.Diffeotopy.IsCollared`) when it is stationary on
+A diffeotopy is *collared* ({forward}`TauCeti.Diffeotopy.IsCollared`) when it is stationary on
 neighbourhoods of both time ends. Native diffeotopies carry no collar data, so collared ones form a
-separately specified subclass. It is closed under `trans`, `symm` and `reverse`, and every
-concatenation is collared, whether or not its two factors are.
+separately specified subclass. It is closed under
+{forward (full := TauCeti.Diffeotopy.IsCollared.trans)}`trans`, {name}`symm` and
+{forward (full := TauCeti.Diffeotopy.IsCollared.reverse)}`reverse`, and every concatenation is
+collared, whether or not its two factors are.
 
 The temporal operations agree with the pointwise ones up to homotopy through diffeotopies fixing
-both time ends (`TauCeti.Diffeotopy.Homotopic`). A reparametrization fixing both ends of the
+both time ends ({name}`TauCeti.Diffeotopy.Homotopic`). A reparametrization fixing both ends of the
 interval is homotopic to the original diffeotopy, through the straight-line homotopy of time maps.
-Hence the concatenation of `Φ` and `Ψ` is homotopic to `Φ.trans Ψ`, and the reversal of `Φ` is
-homotopic to `Φ.symm`, through `((x, t), s) ↦ φ_{(1 - s)(1 - t)} (φ_{(1 - s) + s t}⁻¹ x)`. So on
-homotopy classes concatenation is the pointwise product and reversal is the inverse, and both
-respect homotopy.
+Hence the concatenation of $`\Phi` and $`\Psi` is homotopic to their pointwise composite
+({name}`TauCeti.Diffeotopy.trans`), and the reversal of
+$`\Phi` is homotopic to the inverse of $`\Phi` ({name}`TauCeti.Diffeotopy.symm`), through
+$`((x, t), s) \mapsto \varphi_{(1 - s)(1 - t)} (\varphi_{(1 - s) + s t}^{-1} x)`. So on homotopy
+classes concatenation is the pointwise product and reversal is the inverse, and both respect
+homotopy.
 
 ## Main definitions
 
-* `TauCeti.Diffeotopy.reparam`: the time reparametrization `t ↦ φ_{ρ t} ∘ φ_{ρ 0}⁻¹`.
-* `TauCeti.Diffeotopy.reverse`: the time reversal `t ↦ φ_{1 - t} ∘ φ₁⁻¹`.
-* `TauCeti.Diffeotopy.concat`: the smooth concatenation of two diffeotopies.
-* `TauCeti.Diffeotopy.IsCollared`: stationarity near both time ends.
+* {forward}`TauCeti.Diffeotopy.reparam`: the time reparametrization
+  $`t \mapsto \varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}`.
+* {forward}`TauCeti.Diffeotopy.reverse`: the time reversal
+  $`t \mapsto \varphi_{1 - t} \circ \varphi_1^{-1}`.
+* {forward}`TauCeti.Diffeotopy.concat`: the smooth concatenation of two diffeotopies.
+* {forward}`TauCeti.Diffeotopy.IsCollared`: stationarity near both time ends.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.reparam_reparam`, `reparam_id`: reparametrizations compose.
-* `TauCeti.Diffeotopy.final_reverse`, `reverse_reverse`: reversal ends at `φ₁⁻¹` and is
-  involutive.
-* `TauCeti.Diffeotopy.concat_apply_of_le`, `concat_apply_of_ge`: the two halves of a
+* {forward}`TauCeti.Diffeotopy.reparam_reparam`,
+  {forward (full := TauCeti.Diffeotopy.reparam_id)}`reparam_id`: reparametrizations compose.
+* {forward}`TauCeti.Diffeotopy.final_reverse`,
+  {forward (full := TauCeti.Diffeotopy.reverse_reverse)}`reverse_reverse`: reversal ends at
+  $`\varphi_1^{-1}` and is involutive.
+* {forward}`TauCeti.Diffeotopy.concat_apply_of_le`,
+  {forward (full := TauCeti.Diffeotopy.concat_apply_of_ge)}`concat_apply_of_ge`: the two halves of a
   concatenation.
-* `TauCeti.Diffeotopy.final_concat`: a concatenation ends at `ψ₁ ∘ φ₁`.
-* `TauCeti.Diffeotopy.isCollared_concat`: every concatenation is collared.
-* `TauCeti.Diffeotopy.isHomotopy_reparam`, `reparam_homotopic`: a reparametrization fixing both
-  ends is homotopic to the original diffeotopy, through time slices of the original diffeotopy.
-* `TauCeti.Diffeotopy.isHomotopy_reverse`: the homotopy from the reversal to the pointwise
+* {forward}`TauCeti.Diffeotopy.final_concat`: a concatenation ends at $`\psi_1 \circ \varphi_1`.
+* {forward}`TauCeti.Diffeotopy.isCollared_concat`: every concatenation is collared.
+* {forward}`TauCeti.Diffeotopy.isHomotopy_reparam`,
+  {forward (full := TauCeti.Diffeotopy.reparam_homotopic)}`reparam_homotopic`: a reparametrization
+  fixing both ends is homotopic to the original diffeotopy, through time slices of the original
+  diffeotopy.
+* {forward}`TauCeti.Diffeotopy.isHomotopy_reverse`: the homotopy from the reversal to the pointwise
   inverse, through composites of time slices of the original diffeotopy.
-* `TauCeti.Diffeotopy.IsHomotopy.reparam`: reparametrizing a homotopy in time.
-* `TauCeti.Diffeotopy.exists_reparam_timeSlice_eq_comp`: every diffeotopy has a reparametrization
-  fixing both ends whose time slices are those of a jointly smooth real-time family.
-* `TauCeti.Diffeotopy.concat_homotopic_trans`, `reverse_homotopic_symm`: the path-class laws of
-  concatenation and reversal.
-* `TauCeti.Diffeotopy.concat_reverse_homotopic_refl`: reversal inverts concatenation up to
+* {forward}`TauCeti.Diffeotopy.IsHomotopy.reparam`: reparametrizing a homotopy in time.
+* {forward}`TauCeti.Diffeotopy.exists_reparam_timeSlice_eq_comp`: every diffeotopy has a
+  reparametrization fixing both ends whose time slices are those of a jointly smooth real-time
+  family.
+* {forward}`TauCeti.Diffeotopy.concat_homotopic_trans`,
+  {forward (full := TauCeti.Diffeotopy.reverse_homotopic_symm)}`reverse_homotopic_symm`: the
+  path-class laws of concatenation and reversal.
+* {forward}`TauCeti.Diffeotopy.concat_reverse_homotopic_refl`: reversal inverts concatenation up to
   homotopy.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for the
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for the
   stationary-time reparametrization of isotopies.
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2, for paths of symplectomorphisms and their concatenation.
 -/
 
@@ -96,9 +120,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Reparametrization -/
 
-/-- **Reparametrize a diffeotopy in time** by a `C^n` map `ρ` of the unit interval: the time-`t`
-slice is `φ_{ρ t} ∘ φ_{ρ 0}⁻¹`. The map `ρ` need not fix either end of the interval, nor be
-monotone; composing with `φ_{ρ 0}⁻¹` makes the result start at the identity. -/
+/-- *Reparametrize a diffeotopy in time* by a $`C^n` map {lean}`ρ` of the unit interval: the
+time-$`t` slice is $`\varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}`. The map {lean}`ρ` need not fix
+either end of the interval, nor be monotone; composing with $`\varphi_{\rho 0}^{-1}` makes the
+result start at the identity. -/
 def reparam (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) : Diffeotopy J n M where
   toDiffeomorph :=
     { toFun := fun p ↦ (p.1, Φ (ρ p.1, Φ.symm (ρ 0, p.2)))
@@ -114,30 +139,33 @@ def reparam (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) : Diffeotopy J n M where
   fst_apply _ := rfl
   snd_apply_zero' x := Φ.apply_mk_symm_apply (ρ 0) x
 
-/-- The reparametrized diffeotopy at `(t, x)` is `φ_{ρ t} (φ_{ρ 0}⁻¹ x)`. -/
+/-- The reparametrized diffeotopy at $`(t, x)` is $`\varphi_{\rho t} (\varphi_{\rho 0}^{-1} x)`. -/
 @[simp]
 theorem reparam_apply (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) (p : I × M) :
     Φ.reparam ρ p = Φ (ρ p.1, Φ.symm (ρ 0, p.2)) :=
   (rfl)
 
-/-- The inverse of the reparametrized diffeotopy at `(t, x)` is `φ_{ρ 0} (φ_{ρ t}⁻¹ x)`. -/
+/-- The inverse of the reparametrized diffeotopy at $`(t, x)` is
+$`\varphi_{\rho 0} (\varphi_{\rho t}^{-1} x)`. -/
 theorem symm_reparam_apply (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) (p : I × M) :
     (Φ.reparam ρ).symm p = Φ (ρ 0, Φ.symm (ρ p.1, p.2)) := by
   -- The inverse of the total diffeomorphism of `Φ.reparam ρ` is its `invFun` field.
   rw [symm_apply]
   rfl
 
-/-- When `ρ 0 = 0`, the reparametrized diffeotopy at `(t, x)` is `φ_{ρ t} x`. -/
+/-- When {lean}`ρ 0 = 0`, the reparametrized diffeotopy at $`(t, x)` is $`\varphi_{\rho t} x`. -/
 theorem reparam_apply_of_map_zero {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (p : I × M) :
     Φ.reparam ρ p = Φ (ρ p.1, p.2) := by
   rw [reparam_apply, h₀, Φ.symm.apply_zero]
 
-/-- The time slices of a reparametrized diffeotopy are `φ_{ρ t} ∘ φ_{ρ 0}⁻¹`. -/
+/-- The time slices of a reparametrized diffeotopy are
+$`\varphi_{\rho t} \circ \varphi_{\rho 0}^{-1}`. -/
 theorem timeSlice_reparam (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) (t : I) :
     (Φ.reparam ρ).timeSlice t = (Φ.timeSlice (ρ 0)).symm.trans (Φ.timeSlice (ρ t)) :=
   _root_.Diffeomorph.ext fun x ↦ by simp
 
-/-- The final diffeomorphism of a reparametrized diffeotopy is `φ_{ρ 1} ∘ φ_{ρ 0}⁻¹`. -/
+/-- The final diffeomorphism of a reparametrized diffeotopy is
+$`\varphi_{\rho 1} \circ \varphi_{\rho 0}^{-1}`. -/
 theorem final_reparam (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) :
     (Φ.reparam ρ).final = (Φ.timeSlice (ρ 0)).symm.trans (Φ.timeSlice (ρ 1)) := by
   rw [final_def, timeSlice_reparam]
@@ -154,22 +182,22 @@ theorem reparam_const (c : I) : Φ.reparam (ContMDiffMap.const c) = refl J n M :
     rw [reparam_apply, refl_apply]
     exact Φ.apply_mk_symm_apply c p.2
 
-/-- **Reparametrizations compose.** Reparametrizing by `ρ` and then by `ρ'` is reparametrizing by
-`ρ ∘ ρ'`. -/
+/-- *Reparametrizations compose.* Reparametrizing by {lean}`ρ` and then by {lean}`ρ'` is
+reparametrizing by $`\rho \circ \rho'`. -/
 theorem reparam_reparam (ρ ρ' : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) :
     (Φ.reparam ρ).reparam ρ' = Φ.reparam (ρ.comp ρ') := by
   refine ext fun p ↦ ?_
   rw [reparam_apply, reparam_apply, reparam_apply, symm_reparam_apply, symm_apply_mk_apply,
     ContMDiffMap.comp_apply, ContMDiffMap.comp_apply]
 
-/-- Reparametrizing by a map fixing `0` commutes with pointwise composition. -/
+/-- Reparametrizing by a map fixing $`0` commutes with pointwise composition. -/
 theorem reparam_trans {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) :
     (Φ.trans Ψ).reparam ρ = (Φ.reparam ρ).trans (Ψ.reparam ρ) :=
   ext fun p ↦ by
     rw [reparam_apply_of_map_zero _ h₀, trans_apply, trans_apply, reparam_apply_of_map_zero _ h₀,
       reparam_apply_of_map_zero _ h₀]
 
-/-- Reparametrizing by a map fixing `0` commutes with pointwise inversion. -/
+/-- Reparametrizing by a map fixing $`0` commutes with pointwise inversion. -/
 theorem reparam_symm {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) :
     Φ.symm.reparam ρ = (Φ.reparam ρ).symm :=
   ext fun p ↦ by
@@ -179,26 +207,27 @@ theorem reparam_symm {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0
 
 /-! ### Time reversal -/
 
-/-- **Time reversal** of a diffeotopy: the time-`t` slice is `φ_{1 - t} ∘ φ₁⁻¹`. It runs backwards
-along the motion of `Φ`, from the identity to `φ₁⁻¹`. This is the reparametrization by
-`t ↦ 1 - t`, and differs from the pointwise inverse `Φ.symm`, whose slices are `φ_t⁻¹`. -/
+/-- *Time reversal* of a diffeotopy: the time-$`t` slice is $`\varphi_{1 - t} \circ \varphi_1^{-1}`.
+It runs backwards along the motion of {lean}`Φ`, from the identity to $`\varphi_1^{-1}`. This is the
+reparametrization by $`t \mapsto 1 - t`, and differs from the pointwise inverse {lean}`Φ.symm`,
+whose slices are $`\varphi_t^{-1}`. -/
 def reverse : Diffeotopy J n M :=
   Φ.reparam ⟨σ, contMDiff_symm⟩
 
-/-- The time reversal is the reparametrization by `t ↦ 1 - t`. -/
+/-- The time reversal is the reparametrization by $`t \mapsto 1 - t`. -/
 theorem reverse_def : Φ.reverse = Φ.reparam ⟨σ, contMDiff_symm⟩ :=
   (rfl)
 
-/-- The reversed diffeotopy at `(t, x)` is `φ_{1 - t} (φ₁⁻¹ x)`. -/
+/-- The reversed diffeotopy at $`(t, x)` is $`\varphi_{1 - t} (\varphi_1^{-1} x)`. -/
 @[simp]
 theorem reverse_apply (p : I × M) : Φ.reverse p = Φ (σ p.1, Φ.symm (1, p.2)) := by
   rw [reverse_def, Φ.reparam_apply ⟨σ, contMDiff_symm⟩, ContMDiffMap.coeFn_mk, symm_zero]
 
-/-- The inverse of the reversed diffeotopy at `(t, x)` is `φ₁ (φ_{1 - t}⁻¹ x)`. -/
+/-- The inverse of the reversed diffeotopy at $`(t, x)` is $`\varphi_1(\varphi_{1 - t}^{-1}(x))`. -/
 theorem symm_reverse_apply (p : I × M) : Φ.reverse.symm p = Φ (1, Φ.symm (σ p.1, p.2)) := by
   rw [reverse_def, Φ.symm_reparam_apply ⟨σ, contMDiff_symm⟩, ContMDiffMap.coeFn_mk, symm_zero]
 
-/-- The time slices of the reversed diffeotopy are `φ_{1 - t} ∘ φ₁⁻¹`. -/
+/-- The time slices of the reversed diffeotopy are $`\varphi_{1 - t} \circ \varphi_1^{-1}`. -/
 theorem timeSlice_reverse (t : I) :
     Φ.reverse.timeSlice t = Φ.final.symm.trans (Φ.timeSlice (σ t)) :=
   _root_.Diffeomorph.ext fun x ↦ by simp [final_def]
@@ -225,24 +254,25 @@ theorem reverse_refl : (refl J n M).reverse = refl J n M :=
 
 /-! ### Concatenation -/
 
-/-- **Concatenation** of diffeotopies: run through `Φ` and then through `Ψ` after `φ₁`. On
-`[0, 1 / 2]` the time-`t` slice is `φ_{a t}`, and on `[1 / 2, 1]` it is `ψ_{b t} ∘ φ₁`, for the
-smooth transitions `a = TauCeti.collaredFirstHalf hn` and `b = TauCeti.collaredSecondHalf hn`, so
-`a t = collaredSmoothTransitionUnit (2 t)` and `b t = collaredSmoothTransitionUnit (2 t - 1)`.
-These are constant near both ends and near the middle of the interval, so the concatenation is
-`C^n` and collared (`isCollared_concat`) without any hypothesis on `Φ` and `Ψ`. It is the
-pointwise composite of the two reparametrizations. -/
+/-- *Concatenation* of diffeotopies: run through {lean}`Φ` and then through {lean}`Ψ` after
+$`\varphi_1`. On $`[0, 1 / 2]` the time-$`t` slice is $`\varphi_{a t}`, and on $`[1 / 2, 1]` it is
+$`\psi_{b t} \circ \varphi_1`, for the smooth transitions $`a` =
+{lean}`TauCeti.collaredFirstHalf hn` and $`b` = {lean}`TauCeti.collaredSecondHalf hn`, so $`a(t)` is
+{name}`collaredSmoothTransitionUnit` at $`2 t` and $`b(t)` is {name}`collaredSmoothTransitionUnit`
+at $`2 t - 1`. These are constant near both ends and near the middle of the interval, so the
+concatenation is $`C^n` and collared ({forward}`isCollared_concat`) without any hypothesis on
+{lean}`Φ` and {lean}`Ψ`. It is the pointwise composite of the two reparametrizations. -/
 def concat (hn : n ≤ ∞) : Diffeotopy J n M :=
   (Φ.reparam (collaredFirstHalf hn)).trans (Ψ.reparam (collaredSecondHalf hn))
 
-/-- The concatenation is the pointwise composite of the reparametrizations of `Φ` and `Ψ` by the
-two collared half-interval time maps. -/
+/-- The concatenation is the pointwise composite of the reparametrizations of {lean}`Φ` and
+{lean}`Ψ` by the two collared half-interval time maps. -/
 theorem concat_def (hn : n ≤ ∞) :
     Φ.concat Ψ hn = (Φ.reparam (collaredFirstHalf hn)).trans (Ψ.reparam (collaredSecondHalf hn)) :=
   (rfl)
 
-/-- The concatenation at `(t, x)` is `ψ_{b t} (φ_{a t} x)`, where `a` and `b` are the two time
-maps of the concatenation. -/
+/-- The concatenation at $`(t, x)` is $`\psi_{b t} (\varphi_{a t} x)`, where $`a` and $`b` are the
+two time maps of the concatenation. -/
 theorem concat_apply (hn : n ≤ ∞) (p : I × M) :
     Φ.concat Ψ hn p = Ψ (collaredSmoothTransitionUnit (2 * p.1 - 1),
       Φ (collaredSmoothTransitionUnit (2 * p.1), p.2)) := by
@@ -250,18 +280,20 @@ theorem concat_apply (hn : n ≤ ∞) (p : I × M) :
     reparam_apply_of_map_zero _ (collaredSecondHalf_zero hn), collaredFirstHalf_apply,
     collaredSecondHalf_apply]
 
-/-- On the first half of the interval the concatenation runs through `Φ`. -/
+/-- On the first half of the interval the concatenation runs through {lean}`Φ`. -/
 theorem concat_apply_of_le (hn : n ≤ ∞) {t : I} (ht : (t : ℝ) ≤ 1 / 2) (x : M) :
     Φ.concat Ψ hn (t, x) = Φ (collaredSmoothTransitionUnit (2 * t), x) := by
   rw [concat_apply, collaredSmoothTransitionUnit_eq_zero_of_le (by linarith), apply_zero]
 
-/-- On the second half of the interval the concatenation runs through `Ψ` after `φ₁`. -/
+/-- On the second half of the interval the concatenation runs through {lean}`Ψ` after $`\varphi_1`.
+-/
 theorem concat_apply_of_ge (hn : n ≤ ∞) {t : I} (ht : 1 / 2 ≤ (t : ℝ)) (x : M) :
     Φ.concat Ψ hn (t, x) = Ψ (collaredSmoothTransitionUnit (2 * t - 1), Φ.final x) := by
   rw [concat_apply, collaredSmoothTransitionUnit_eq_one_of_ge (t := 2 * (t : ℝ)) (by linarith),
     final_apply]
 
-/-- The concatenation ends at `ψ₁ ∘ φ₁`, the final diffeomorphism of the pointwise composite. -/
+/-- The concatenation ends at $`\psi_1 \circ \varphi_1`, the final diffeomorphism of the pointwise
+composite. -/
 @[simp]
 theorem final_concat (hn : n ≤ ∞) : (Φ.concat Ψ hn).final = Φ.final.trans Ψ.final :=
   _root_.Diffeomorph.ext fun x ↦ by
@@ -271,13 +303,13 @@ theorem final_concat (hn : n ≤ ∞) : (Φ.concat Ψ hn).final = Φ.final.trans
 
 /-! ### Collared diffeotopies -/
 
-/-- A diffeotopy is **collared** when it is stationary on a neighbourhood of each time end: its
-time slices are the identity for all times near `0` and the final diffeomorphism for all times
-near `1`. -/
+/-- A diffeotopy is *collared* when it is stationary on a neighbourhood of each time end: its
+time slices are the identity for all times near $`0` and the final diffeomorphism for all times
+near $`1`. -/
 structure IsCollared : Prop where
-  /-- The time slices are the identity near time `0`. -/
+  /-- The time slices are the identity near time $`0`. -/
   eventually_zero : ∀ᶠ t in 𝓝 (0 : I), Φ.timeSlice t = _root_.Diffeomorph.refl J M n
-  /-- The time slices are the final diffeomorphism near time `1`. -/
+  /-- The time slices are the final diffeomorphism near time $`1`. -/
   eventually_one : ∀ᶠ t in 𝓝 (1 : I), Φ.timeSlice t = Φ.final
 
 variable {Φ Ψ}
@@ -300,7 +332,7 @@ theorem IsCollared.symm (hΦ : Φ.IsCollared) : Φ.symm.IsCollared where
   eventually_one := hΦ.eventually_one.mono fun t ht ↦ by rw [timeSlice_symm, ht, final_symm]
 
 /-- A reparametrization of a diffeotopy is collared exactly when the reparametrized slices
-`φ_{ρ t}` are constant for `t` near each end of the interval. -/
+$`\varphi_{\rho t}` are constant for $`t` near each end of the interval. -/
 theorem isCollared_reparam_iff {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} :
     (Φ.reparam ρ).IsCollared ↔ (∀ᶠ t in 𝓝 (0 : I), Φ.timeSlice (ρ t) = Φ.timeSlice (ρ 0)) ∧
       ∀ᶠ t in 𝓝 (1 : I), Φ.timeSlice (ρ t) = Φ.timeSlice (ρ 1) := by
@@ -336,8 +368,8 @@ theorem IsCollared.reverse (hΦ : Φ.IsCollared) : Φ.reverse.IsCollared := by
 
 variable (Φ Ψ)
 
-/-- **Every concatenation is collared**, whether or not its factors are: it is the identity up to
-time `1 / 8` and equal to its final diffeomorphism from time `7 / 8` on. -/
+/-- *Every concatenation is collared*, whether or not its factors are: it is the identity up to
+time $`1 / 8` and equal to its final diffeomorphism from time $`7 / 8` on. -/
 theorem isCollared_concat (hn : n ≤ ∞) : (Φ.concat Ψ hn).IsCollared := by
   -- Both time maps are constant near each end of the interval.
   rw [concat_def]
@@ -355,10 +387,10 @@ theorem isCollared_concat (hn : n ≤ ∞) : (Φ.concat Ψ hn).IsCollared := by
 
 section Homotopy
 
-/-- **A reparametrization fixing both ends is homotopic to the original diffeotopy**, through the
-straight-line homotopy `((x, t), s) ↦ φ_{(1 - s) ρ t + s t} x` of time maps, with inverse
-`((x, t), s) ↦ φ_{(1 - s) ρ t + s t}⁻¹ x` in the space variable. Every intermediate map is a time
-slice of `Φ`. -/
+/-- *A reparametrization fixing both ends is homotopic to the original diffeotopy*, through the
+straight-line homotopy $`((x, t), s) \mapsto \varphi_{(1 - s) \rho t + s t} x` of time maps, with
+inverse $`((x, t), s) \mapsto \varphi_{(1 - s) \rho t + s t}^{-1} x` in the space variable. Every
+intermediate map is a time slice of {lean}`Φ`. -/
 theorem isHomotopy_reparam {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1) :
     IsHomotopy (Φ.reparam ρ) Φ (fun q ↦ Φ (Set.Icc.convexComb (ρ q.1.2) q.1.2 q.2, q.1.1))
       (fun q ↦ Φ.symm (Set.Icc.convexComb (ρ q.1.2) q.1.2 q.2, q.1.1)) := by
@@ -374,18 +406,20 @@ theorem isHomotopy_reparam {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ
   · simp only [h₀, Set.Icc.convexComb_eq, apply_zero]
   · simp only [h₁, Set.Icc.convexComb_eq, final_apply, reparam_apply_of_map_zero _ h₀]
 
-/-- **A reparametrization fixing both ends is homotopic to the original diffeotopy**, through the
-straight-line homotopy `((x, t), s) ↦ φ_{(1 - s) ρ t + s t} x` of time maps. -/
+/-- *A reparametrization fixing both ends is homotopic to the original diffeotopy*, through the
+straight-line homotopy $`((x, t), s) \mapsto \varphi_{(1 - s) \rho t + s t} x` of time maps. -/
 theorem reparam_homotopic {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1) :
     (Φ.reparam ρ).Homotopic Φ :=
   (Φ.isHomotopy_reparam h₀ h₁).homotopic
 
-/-- **Every diffeotopy has a reparametrization by the restriction of a real-time family.** There
-are a `C^n` reparametrization `ρ` of the unit interval fixing both ends, so that `Φ.reparam ρ` is
-homotopic to `Φ` relative to both time ends (`TauCeti.Diffeotopy.reparam_homotopic`), and a `C^n`
-map `c : ℝ → [0, 1]` such that the time slices of `Φ.reparam ρ` are `φ_{c t}` and the family
-`u ↦ φ_{c u}`, `u ∈ ℝ`, and its inverses are `C^n` jointly in time and space. Here `c` is the
-collared smooth transition and `ρ` is its restriction to the unit interval. -/
+/-- *Every diffeotopy has a reparametrization by the restriction of a real-time family.* There are a
+$`C^n` reparametrization $`\rho` of the unit interval fixing both ends, so that the
+reparametrization of $`\Phi` by $`\rho` ({forward}`TauCeti.Diffeotopy.reparam`) is homotopic to
+{lean}`Φ` relative to both time ends ({name}`TauCeti.Diffeotopy.reparam_homotopic`), and a $`C^n`
+map $`c : \mathbb{R} \to [0, 1]` such that the time slices of the reparametrization of {lean}`Φ`
+by $`\rho` are $`\varphi_{c t}` and the family $`u \mapsto \varphi_{c u}`, $`u \in \mathbb{R}`, and
+its inverses are $`C^n` jointly in time and space. Here $`c` is the collared smooth transition and
+$`\rho` is its restriction to the unit interval. -/
 theorem exists_reparam_timeSlice_eq_comp (hn : n ≤ ∞) :
     ∃ (ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯) (c : ℝ → I), ρ 0 = 0 ∧ ρ 1 = 1 ∧
       ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) n c ∧ (∀ t : I, (Φ.reparam ρ).timeSlice t = Φ.timeSlice (c t)) ∧
@@ -401,17 +435,18 @@ theorem exists_reparam_timeSlice_eq_comp (hn : n ≤ ∞) :
     reparam_apply_of_map_zero _ (collaredSmoothTransitionMap_zero hn),
     collaredSmoothTransitionMap_apply]
 
-/-- **The path-class law of concatenation.** The concatenation of `Φ` and `Ψ` is homotopic to their
-pointwise composite `ψ_t ∘ φ_t`. -/
+/-- *The path-class law of concatenation.* The concatenation of {lean}`Φ` and {lean}`Ψ` is homotopic
+to their pointwise composite $`\psi_t \circ \varphi_t`. -/
 theorem concat_homotopic_trans (hn : n ≤ ∞) : (Φ.concat Ψ hn).Homotopic (Φ.trans Ψ) := by
   rw [concat_def]
   exact (Φ.reparam_homotopic (collaredFirstHalf_zero hn) (collaredFirstHalf_one hn)).trans_congr
     (Ψ.reparam_homotopic (collaredSecondHalf_zero hn) (collaredSecondHalf_one hn))
 
-/-- **Time reversal is homotopic to the pointwise inverse**, through the homotopy
-`((x, t), s) ↦ φ_{(1 - s)(1 - t)} (φ_{(1 - s) + s t}⁻¹ x)`, with inverse
-`((x, t), s) ↦ φ_{(1 - s) + s t} (φ_{(1 - s)(1 - t)}⁻¹ x)` in the space variable. Every
-intermediate map is a composite `φ_a ∘ φ_b⁻¹` of time slices of `Φ`. -/
+/-- *Time reversal is homotopic to the pointwise inverse*, through the homotopy
+$`((x, t), s) \mapsto \varphi_{(1 - s)(1 - t)} (\varphi_{(1 - s) + s t}^{-1} x)`, with inverse
+$`((x, t), s) \mapsto \varphi_{(1 - s) + s t} (\varphi_{(1 - s)(1 - t)}^{-1} x)` in the space
+variable. Every intermediate map is a composite $`\varphi_a \circ \varphi_b^{-1}` of time slices of
+{lean}`Φ`. -/
 theorem isHomotopy_reverse :
     IsHomotopy Φ.reverse Φ.symm
       (fun q ↦ Φ (Set.Icc.convexComb (σ q.1.2) 0 q.2,
@@ -438,16 +473,17 @@ theorem isHomotopy_reverse :
   · simp only [symm_one, Set.Icc.convexComb_eq, apply_zero, final_reverse]
     rw [final_def, symm_timeSlice_apply]
 
-/-- **The path-class law of time reversal.** The reversal `φ_{1 - t} ∘ φ₁⁻¹` is homotopic to the
-pointwise inverse `φ_t⁻¹`, through `((x, t), s) ↦ φ_{(1 - s)(1 - t)} (φ_{(1 - s) + s t}⁻¹ x)`. -/
+/-- *The path-class law of time reversal.* The reversal $`\varphi_{1 - t} \circ \varphi_1^{-1}` is
+homotopic to the pointwise inverse $`\varphi_t^{-1}`, through
+$`((x, t), s) \mapsto \varphi_{(1 - s)(1 - t)} (\varphi_{(1 - s) + s t}^{-1} x)`. -/
 theorem reverse_homotopic_symm : Φ.reverse.Homotopic Φ.symm :=
   Φ.isHomotopy_reverse.homotopic
 
 variable {Φ Ψ} {Φ' Ψ' : Diffeotopy J n M}
 
-/-- **Reparametrizing a homotopy.** A homotopy `G` from `Φ` to `Ψ` fixing both time ends,
-reparametrized in time by a map `ρ` fixing both ends of the interval, is a homotopy
-`((x, t), s) ↦ G ((x, ρ t), s)` from `Φ.reparam ρ` to `Ψ.reparam ρ`. -/
+/-- *Reparametrizing a homotopy.* A homotopy {lean}`G` from {lean}`Φ` to {lean}`Ψ` fixing both time
+ends, reparametrized in time by a map {lean}`ρ` fixing both ends of the interval, is a homotopy
+$`((x, t), s) \mapsto G ((x, \rho t), s)` from {lean}`Φ.reparam ρ` to {lean}`Ψ.reparam ρ`. -/
 theorem IsHomotopy.reparam {G K : (M × I) × I → M} (h : IsHomotopy Φ Ψ G K)
     {ρ : C^n⟮𝓡∂ 1, I; 𝓡∂ 1, I⟯} (h₀ : ρ 0 = 0) (h₁ : ρ 1 = 1) :
     IsHomotopy (Φ.reparam ρ) (Ψ.reparam ρ) (fun q ↦ G ((q.1.1, ρ q.1.2), q.2))
@@ -477,8 +513,8 @@ theorem Homotopic.reverse_congr (h : Φ.Homotopic Φ') (hn : n ≤ ∞) :
   ((Φ.reverse_homotopic_symm.trans h.symm_congr hn).trans Φ'.reverse_homotopic_symm.symm hn)
 
 variable (Φ) in
-/-- **Reversal inverts concatenation up to homotopy**: running through `Φ` and then back along it is
-homotopic to the constant diffeotopy. -/
+/-- *Reversal inverts concatenation up to homotopy*: running through {lean}`Φ` and then back along
+it is homotopic to the constant diffeotopy. -/
 theorem concat_reverse_homotopic_refl (hn : n ≤ ∞) :
     (Φ.concat Φ.reverse hn).Homotopic (refl J n M) := by
   have h := (Φ.concat_homotopic_trans Φ.reverse hn).trans

@@ -9,51 +9,54 @@ public import TauCeti.Geometry.Hodge.Mixed.Conjugation
 import TauCeti.LinearAlgebra.Submodule.Compl
 import TauCeti.LinearAlgebra.Submodule.Prod.Basic
 import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed Hodge structures from a bigrading
 
-Deligne's theorem (`TauCeti.Hodge.MixedHodgeStructure.isInternal_deligneSplittingFamily`) says
-that a mixed Hodge structure carries a bigrading `I^{p,q}` of its complex model from which both
+Deligne's theorem ({name}`TauCeti.Hodge.MixedHodgeStructure.isInternal_deligneSplittingFamily`) says
+that a mixed Hodge structure carries a bigrading $`I^{p,q}` of its complex model from which both
 filtrations are read off,
 
-`W_k = ⨆_{p + q ≤ k} I^{p,q}`, `F^p = ⨆_{p' ≥ p} I^{p',q'}`,
+$`W_k = \bigsqcup_{p + q \le k} I^{p,q}`, $`F^p = \bigsqcup_{p' \ge p} I^{p',q'}`,
 
-and whose pieces are conjugate to each other modulo lower weight. This file proves the converse:
-a rational weight filtration and a Hodge filtration admitting such a bigrading form a mixed Hodge
-structure. The conjugation condition used here, `conj I^{p,q} ≤ I^{q,p} ⊔ W_{p+q-1}` — the
-images of `I^{p,q}` and `I^{q,p}` in `grᵂ_{p+q}` are conjugate — is weaker than Deligne's and
-suffices for the converse, and the bigrading need not be Deligne's own: no uniqueness is claimed
-or needed.
+and whose pieces are conjugate to each other modulo lower weight. This file proves the converse: a
+rational weight filtration and a Hodge filtration admitting such a bigrading form a mixed Hodge
+structure. The conjugation condition used here,
+$`\operatorname{conj}(I)^{p,q} \le I^{q,p} \sqcup W_{p+q-1}` — the images of $`I^{p,q}` and
+$`I^{q,p}` in $`\operatorname{gr}^W_{p+q}` are conjugate — is weaker than Deligne's and suffices for
+the converse, and the bigrading need not be Deligne's own: no uniqueness is claimed or needed.
 
 The converse is a way to recognise new mixed Hodge structures. Verifying purity of every graded
 piece directly means computing induced filtrations on quotients, whereas exhibiting a bigrading is
 a statement about subspaces of the ambient complex space alone. Together with Deligne's theorem it
 characterises mixed Hodge structures among bounded pairs of filtrations
-(`TauCeti.Hodge.MixedHodgeStructure.exists_isHodgeBigrading_iff`).
+({forward}`TauCeti.Hodge.MixedHodgeStructure.exists_isHodgeBigrading_iff`).
 
-The argument takes place in the ambient space. On `grᵂ_k`, the images of `F^p` and of
-`conj F^{k+1-p}` are complementary: modulo `W_{k-1}`, the first is spanned by the pieces
-`I^{p',q'}` of total degree `k` with `p' ≥ p`, the second is contained in the span of those with
-`q' ≥ k + 1 - p`, and independence of the bigrading separates the two sets of bidegrees, while
-every piece of total degree `k` lies in one of the two spans.
+The argument takes place in the ambient space. On $`\operatorname{gr}^W_k`, the images of $`F^p` and
+of $`\operatorname{conj}(F)^{k+1-p}` are complementary: modulo $`W_{k-1}`, the first is spanned by
+the pieces $`I^{p',q'}` of total degree $`k` with $`p' \ge p`, the second is contained in the span
+of those with $`q' \ge k + 1 - p`, and independence of the bigrading separates the two sets of
+bidegrees, while every piece of total degree $`k` lies in one of the two spans.
 
 ## Main declarations
 
-* `TauCeti.Hodge.IsHodgeBigrading`: a bigrading of the complex model adapted to a rational weight
-  filtration and a Hodge filtration.
-* `TauCeti.Hodge.IsHodgeBigrading.isCompl_complexGradedF`: the induced filtration on a complex
-  graded piece is opposed to its conjugate.
-* `TauCeti.Hodge.MixedHodgeStructure.ofIsHodgeBigrading`: the mixed Hodge structure defined by a
-  bounded pair of filtrations with a bigrading.
-* `TauCeti.Hodge.MixedHodgeStructure.isHodgeBigrading_deligneSplittingFamily`: Deligne's bigrading
-  is such a bigrading.
-* `TauCeti.Hodge.MixedHodgeStructure.exists_isHodgeBigrading_iff`: a bounded pair of filtrations
-  satisfies the purity axiom exactly when it admits a bigrading.
+* {forward}`TauCeti.Hodge.IsHodgeBigrading`: a bigrading of the complex model adapted to a rational
+  weight filtration and a Hodge filtration.
+* {forward}`TauCeti.Hodge.IsHodgeBigrading.isCompl_complexGradedF`: the induced filtration on a
+  complex graded piece is opposed to its conjugate.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.ofIsHodgeBigrading`: the mixed Hodge structure defined
+  by a bounded pair of filtrations with a bigrading.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.isHodgeBigrading_deligneSplittingFamily`: Deligne's
+  bigrading is such a bigrading.
+* {forward}`TauCeti.Hodge.MixedHodgeStructure.exists_isHodgeBigrading_iff`: a bounded pair of
+  filtrations satisfies the purity axiom exactly when it admits a bigrading.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, 1.2.8 and 1.2.10; Peters–Steenbrink, *Mixed Hodge Structures*,
+Deligne, _Théorie de Hodge II_, 1.2.8 and 1.2.10; Peters–Steenbrink, _Mixed Hodge Structures_,
 Lemma-Definition 3.4 and Ch. 3.1, where mixed Hodge structures are characterised by their
 bigradings.
 -/
@@ -71,10 +74,11 @@ variable [AddCommGroup Vℤ] [AddCommGroup Vℚ] [Module ℚ Vℚ] [AddCommGroup
 variable {ιℚ : Vℤ →ₗ[ℤ] Vℚ} {ιℂ : Vℤ →ₗ[ℤ] Vℂ}
 
 variable (hℚ : IsBaseChange ℚ ιℚ) (hℂ : IsBaseChange ℂ ιℂ) in
-/-- A **Hodge bigrading** for a rational weight filtration `WQ` and a Hodge filtration `F`: an
-independent family `I^{p,q}` of complex subspaces recovering the complexified weight filtration as
-`W_k = ⨆_{p+q ≤ k} I^{p,q}` and the Hodge filtration as `F^p = ⨆_{p' ≥ p} I^{p',q'}`, whose pieces
-are conjugate modulo lower weight: `conj I^{p,q} ≤ I^{q,p} ⊔ W_{p+q-1}`. -/
+/-- A *Hodge bigrading* for a rational weight filtration {lean}`WQ` and a Hodge filtration
+{lean}`F`: an independent family $`I^{p,q}` of complex subspaces recovering the complexified weight
+filtration as $`W_k = \bigsqcup_{p+q \le k} I^{p,q}` and the Hodge filtration as
+$`F^p = \bigsqcup_{p' \ge p} I^{p',q'}`, whose pieces are conjugate modulo lower weight:
+$`\operatorname{conj}(I)^{p,q} \le I^{q,p} \sqcup W_{p+q-1}`. -/
 structure IsHodgeBigrading (WQ : ℤ → Submodule ℚ Vℚ) (F : ℤ → Submodule ℂ Vℂ)
     (I : ℤ × ℤ → Submodule ℂ Vℂ) : Prop where
   /-- The pieces of the bigrading are independent. -/
@@ -84,7 +88,7 @@ structure IsHodgeBigrading (WQ : ℤ → Submodule ℚ Vℚ) (F : ℤ → Submod
     rationalToComplexSubmodule hℚ hℂ (WQ k) = ⨆ (pq : ℤ × ℤ) (_ : pq.1 + pq.2 ≤ k), I pq
   /-- The Hodge filtration is the sum of the pieces of bounded-below first index. -/
   F_eq_iSup (p : ℤ) : F p = ⨆ (pq : ℤ × ℤ) (_ : p ≤ pq.1), I pq
-  /-- Conjugation exchanges the pieces `I^{p,q}` and `I^{q,p}` modulo lower weight. -/
+  /-- Conjugation exchanges the pieces $`I^{p,q}` and $`I^{q,p}` modulo lower weight. -/
   map_latticeConj_le (pq : ℤ × ℤ) :
     (I pq).map (latticeConj hℂ) ≤
       I pq.swap ⊔ rationalToComplexSubmodule hℚ hℂ (WQ (pq.1 + pq.2 - 1))
@@ -165,8 +169,8 @@ theorem F_inf_rationalToComplexSubmodule_eq_iSup (h : IsHodgeBigrading hℚ hℂ
   rw [h.F_eq_iSup p, h.rationalToComplexSubmodule_eq_iSup k]
   exact iSupIndep.iSup₂_inf_iSup₂_eq_iSup₂_and h.iSupIndep _ _
 
-/-- Inside `W_k`, the conjugate of the Hodge step `F^r` is spanned, modulo `W_{k-1}`, by pieces
-whose second index is at least `r`. -/
+/-- Inside $`W_k`, the conjugate of the Hodge step $`F^r` is spanned, modulo $`W_{k-1}`, by pieces
+whose second index is at least {lean}`r`. -/
 theorem map_latticeConj_F_inf_rationalToComplexSubmodule_le_iSup
     (h : IsHodgeBigrading hℚ hℂ WQ F I) (r k : ℤ) :
     (F r).map (latticeConj hℂ) ⊓ rationalToComplexSubmodule hℚ hℂ (WQ k) ≤
@@ -181,8 +185,9 @@ theorem map_latticeConj_F_inf_rationalToComplexSubmodule_le_iSup
     rw [h.rationalToComplexSubmodule_eq_iSup]
     exact biSup_mono fun _ ↦ Or.inl
 
-/-- **The filtration induced on a complex graded piece is opposed to its conjugate.** On
-`grᵂ_k`, the images of `F^p` and of `conj F^{k+1-p}` are complementary. -/
+/-- *The filtration induced on a complex graded piece is opposed to its conjugate.* On
+$`\operatorname{gr}^W_k`, the images of $`F^p` and of $`\operatorname{conj}(F)^{k+1-p}` are
+complementary. -/
 theorem isCompl_complexGradedF (h : IsHodgeBigrading hℚ hℂ WQ F I) (k p : ℤ) :
     IsCompl (complexGradedF (fun j ↦ rationalToComplexSubmodule hℚ hℂ (WQ j)) F k p)
       (complexGradedF (fun j ↦ rationalToComplexSubmodule hℚ hℂ (WQ j))
@@ -236,9 +241,10 @@ theorem isCompl_complexGradedF (h : IsHodgeBigrading hℚ hℂ WQ F I) (k p : �
     · rw [heq]
       exact le_sup_left
 
-/-- **Purity of the graded pieces.** If a Hodge filtration with a Hodge bigrading is exhaustive,
-then on every rational graded piece `grᵂ_k` the induced filtration is the Hodge filtration of a
-pure Hodge structure of weight `k`: this is the purity axiom of a mixed Hodge structure. -/
+/-- *Purity of the graded pieces.* If a Hodge filtration with a Hodge bigrading is exhaustive, then
+on every rational graded piece $`\operatorname{gr}^W_k` the induced filtration is the Hodge
+filtration of a pure Hodge structure of weight {lean}`k`: this is the purity axiom of a mixed Hodge
+structure. -/
 theorem exists_hodgeStructure_F_eq_gradedF (h : IsHodgeBigrading hℚ hℂ WQ F I)
     (hF : ∃ p, F p = ⊤) (k : ℤ) :
     ∃ hs : HodgeStructure (isBaseChange_ratTensorMap ℂ (weightGradedRat WQ k)) k,
@@ -267,7 +273,7 @@ namespace MixedHodgeStructure
 variable {hℚ : IsBaseChange ℚ ιℚ} {hℂ : IsBaseChange ℂ ιℂ}
 variable {WQ : ℤ → Submodule ℚ Vℚ} {F : ℤ → Submodule ℂ Vℂ} {I : ℤ × ℤ → Submodule ℂ Vℂ}
 
-/-- **The mixed Hodge structure defined by a bigrading.** A bounded rational weight filtration and
+/-- *The mixed Hodge structure defined by a bigrading.* A bounded rational weight filtration and
 a bounded Hodge filtration admitting a Hodge bigrading form a mixed Hodge structure. -/
 noncomputable def ofIsHodgeBigrading (h : IsHodgeBigrading hℚ hℂ WQ F I)
     (hW_top : ∃ k, WQ k = ⊤) (hW_bot : ∃ k, WQ k = ⊥) (hF_top : ∃ p, F p = ⊤)
@@ -294,7 +300,7 @@ theorem ofIsHodgeBigrading_F (h : IsHodgeBigrading hℚ hℂ WQ F I) (hW_top : �
     (ofIsHodgeBigrading h hW_top hW_bot hF_top hF_bot).F = F :=
   (rfl)
 
-/-- **Deligne's bigrading is a Hodge bigrading** of the filtrations of a mixed Hodge structure. -/
+/-- *Deligne's bigrading is a Hodge bigrading* of the filtrations of a mixed Hodge structure. -/
 theorem isHodgeBigrading_deligneSplittingFamily (mhs : MixedHodgeStructure hℚ hℂ) :
     IsHodgeBigrading hℚ hℂ mhs.WQ mhs.F mhs.deligneSplittingFamily where
   iSupIndep := mhs.iSupIndep_deligneSplittingFamily
@@ -314,8 +320,8 @@ theorem ofIsHodgeBigrading_deligneSplittingFamily (mhs : MixedHodgeStructure h�
       mhs.F_top mhs.F_bot = mhs :=
   (rfl)
 
-/-- **A pair of bounded filtrations is a mixed Hodge structure exactly when it admits a Hodge
-bigrading.** Precisely: the purity axiom holds for a bounded increasing rational weight filtration
+/-- *A pair of bounded filtrations is a mixed Hodge structure exactly when it admits a Hodge
+bigrading.* Precisely: the purity axiom holds for a bounded increasing rational weight filtration
 and a decreasing Hodge filtration that is the whole space at some step if and only if the two
 filtrations have a Hodge bigrading. That the Hodge filtration is zero at some step follows from the
 purity axiom. -/

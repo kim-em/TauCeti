@@ -19,126 +19,143 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict contact-Moser equation
 
-Let `α` be a contact form on a finite-dimensional manifold `M`, with Reeb vector field `R_α`, and
-let `β` be a one-form. The **strict contact-Moser equation** asks for a vector field `X` with
+Let $`\alpha` be a contact form on a finite-dimensional manifold $`M`, with Reeb vector field
+$`R_{\alpha}`, and let $`\beta` be a one-form. The *strict contact-Moser equation* asks for a vector
+field $`X` with
 
-`L_X α = β`.
+$`L_X \alpha = \beta`.
 
-By Cartan's formula `L_X α = ι_X dα + d(α(X))`, it splits into the equations
-`α(X) = h` and `ι_X dα + dh = β` for the function `h = α(X)`. Evaluating the second equation on
-`R_α`, which spans the kernel of `dα`, gives the scalar **Reeb-direction equation**
+By Cartan's formula $`L_X \alpha = \iota_X d\alpha + d(\alpha(X))`, it splits into the equations
+$`\alpha(X) = h` and $`\iota_X d\alpha + dh = \beta` for the function $`h = \alpha(X)`. Evaluating
+the second equation on $`R_{\alpha}`, which spans the kernel of $`d\alpha`, gives the scalar
+*Reeb-direction equation*
 
-`R_α h = β(R_α)`.
+$`R_{\alpha} h = \beta(R_{\alpha})`.
 
-Conversely, every solution `h` of the Reeb-direction equation determines exactly one solution `X`.
-The contact flat map `v ↦ ι_v dα + α(v) α` (`TauCeti.SmoothForm.contactFlat`) is invertible, and
-`X` is its inverse applied to `β - dh + h α`. This is the **strict contact-Moser vector field**
-`TauCeti.SmoothForm.strictContactMoserVectorField α β h`. The file proves:
+Conversely, every solution $`h` of the Reeb-direction equation determines exactly one solution $`X`.
+The contact flat map $`v \mapsto \iota_v d\alpha + \alpha(v) \alpha`
+({name}`TauCeti.SmoothForm.contactFlat`) is invertible, and $`X` is its inverse applied to
+$`\beta - dh + h \alpha`. This is the *strict contact-Moser vector field*
+{forward}`TauCeti.SmoothForm.strictContactMoserVectorField` of α, β and h. The file proves:
 
 * the pointwise equations are solvable exactly when the Reeb-direction equation holds
-  (`TauCeti.SmoothForm.IsContactForm.exists_apply_eq_and_mextDeriv_add_eq_iff`), and then the
-  solution is the strict contact-Moser vector
-  (`TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`);
-* if `h` is `C²` and solves the Reeb-direction equation everywhere, then `L_X α = β`
-  (`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField`); at a single
-  point `x` it suffices that `X` is differentiable at `x` and `h` solves the Reeb-direction
-  equation near `x`
-  (`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField_apply`); every
-  differentiable `X` with `L_X α = β` arises in this way from `h = α(X)`
-  (`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_eq_iff_eq_strictContactMoserVectorField`);
-* where `h` solves the Reeb-direction equation, the strict field is the horizontal
-  contact-Moser vector field of `-β` plus the contact Hamiltonian vector field of `h`
-  (`TauCeti.SmoothForm.IsContactForm.strictContactMoserVectorField_eq_add`);
-* where `h` solves the Reeb-direction equation, it vanishes at a point exactly when `h` and
-  `β - dh` vanish there
-  (`TauCeti.SmoothForm.IsContactForm.strictContactMoserVectorField_eq_zero_iff`);
-* it is `C^n` for a `C^(n+1)` function `h`, and depends smoothly on parameters
-  (`TauCeti.SmoothForm.contMDiffAt_sectionAlong_strictContactMoserVectorField`).
+  ({forward}`TauCeti.SmoothForm.IsContactForm.exists_apply_eq_and_mextDeriv_add_eq_iff`), and then
+  the solution is the strict contact-Moser vector
+  ({forward}`TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`);
+* if $`h` is $`C^2` and solves the Reeb-direction equation everywhere, then $`L_X \alpha = \beta`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField`); at a
+  single point $`x` it suffices that $`X` is differentiable at $`x` and $`h` solves the
+  Reeb-direction equation near $`x`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField_apply`);
+  every differentiable $`X` with $`L_X \alpha = \beta` arises in this way from $`h = \alpha(X)`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_eq_iff_eq_strictContactMoserVectorField`);
+* where $`h` solves the Reeb-direction equation, the strict field is the horizontal
+  contact-Moser vector field of $`-\beta` plus the contact Hamiltonian vector field of $`h`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.strictContactMoserVectorField_eq_add`);
+* where $`h` solves the Reeb-direction equation, it vanishes at a point exactly when $`h` and
+  $`\beta - dh` vanish there
+  ({forward}`TauCeti.SmoothForm.IsContactForm.strictContactMoserVectorField_eq_zero_iff`);
+* it is $`C^n` for a $`C^{n+1}` function $`h`, and depends smoothly on parameters
+  ({forward}`TauCeti.SmoothForm.contMDiffAt_sectionAlong_strictContactMoserVectorField`).
 
-Compared with Gray's horizontal contact-Moser equation (`TauCeti.Geometry.Contact.Moser`), whose
-solution `Y` only satisfies `L_Y α + β = β(R_α) α`, the strict equation prescribes `L_X α`
-exactly. For a family of contact forms `α_t`, Gray's equation with `β = ∂_t α_t` integrates to a
-flow that pulls `α_t` back to a positive multiple of `α_s`, whereas the strict equation with
-`β = -∂_t α_t` integrates to a flow that pulls `α_t` back to `α_s` itself (see below). The price is
-the Reeb-direction equation, an ordinary differential equation along the Reeb flow, which the
-Moser theorems below take as a hypothesis, and which is solved below near a transverse slice.
+Compared with Gray's horizontal contact-Moser equation ({module}`TauCeti.Geometry.Contact.Moser`),
+whose solution $`Y` only satisfies $`L_Y \alpha + \beta = \beta(R_{\alpha}) \alpha`, the strict
+equation prescribes $`L_X \alpha` exactly. For a family of contact forms $`\alpha_t`, Gray's
+equation with $`\beta = \partial_t \alpha_t` integrates to a flow that pulls $`\alpha_t` back to a
+positive multiple of $`\alpha_s`, whereas the strict equation with $`\beta = -\partial_t \alpha_t`
+integrates to a flow that pulls $`\alpha_t` back to $`\alpha_s` itself (see below). The price is the
+Reeb-direction equation, an ordinary differential equation along the Reeb flow, which the Moser
+theorems below take as a hypothesis, and which is solved below near a transverse slice.
 
-For a smooth family of contact forms `α_t`, represented by a one-form on `ℝ × M`, and a smooth
-time-dependent function `h_t`, the **strict Moser vector field**
-`TauCeti.SmoothForm.strictMoserVectorField` is at time `t` the strict contact-Moser vector field of
-`(α_t, -∂_t α_t, h_t)`. It is jointly `C^n` when `h` is `C^(n+1)`, and when the slice `α_t` is a
-contact form and `h_t` is `C²` and solves `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` it satisfies
-`L_(X_t) α_t + ∂_t α_t = 0`. On a manifold without boundary, whenever its suspension is complete,
-its time-dependent flow therefore pulls `α_t` back to `α_s` exactly
-(`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_strictMoserVectorField`). On a compact manifold
-the suspension is complete, and the flow `φ_(s,t)` (`TauCeti.SmoothForm.strictMoserDiffeomorph`)
-is a strict contactomorphism
-(`TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`), not merely a
+For a smooth family of contact forms $`\alpha_t`, represented by a one-form on
+$`\mathbb{R} \times M`, and a smooth time-dependent function $`h_t`, the *strict Moser vector field*
+{forward}`TauCeti.SmoothForm.strictMoserVectorField` is at time $`t` the strict contact-Moser vector
+field of $`(\alpha_t, -\partial_t \alpha_t, h_t)`. It is jointly $`C^n` when $`h` is $`C^{n+1}`, and
+when the slice $`\alpha_t` is a contact form and $`h_t` is $`C^2` and solves
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` it satisfies
+$`L_{X_t} \alpha_t + \partial_t \alpha_t = 0`. On a manifold without boundary, whenever its
+suspension is complete, its time-dependent flow therefore pulls $`\alpha_t` back to $`\alpha_s`
+exactly ({forward}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_strictMoserVectorField`). On a
+compact manifold the suspension is complete, and the flow $`\varphi_{s,t}`
+({forward}`TauCeti.SmoothForm.strictMoserDiffeomorph`) is a strict contactomorphism
+({forward}`TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`), not merely a
 contactomorphism as Gray's isotopy is. It fixes the points where the field vanishes at all times.
-This Moser step, with `α_t` the linear interpolation of two contact forms and `h_t` supplied by the
-Reeb-direction equation, is how strict normal forms such as the neighbourhood theorem for
+This Moser step, with $`\alpha_t` the linear interpolation of two contact forms and $`h_t` supplied
+by the Reeb-direction equation, is how strict normal forms such as the neighbourhood theorem for
 Legendrian submanifolds are proved.
 
-Without compactness the flow need not be defined for all times, but its domain is open. The time
-map from `s` to `t` is then a smooth partial diffeomorphism
-`TauCeti.SmoothForm.strictMoserPartialDiffeomorph`, defined on the open set of points whose
-trajectory exists from time `s` up to time `t`. The Moser computation only reads the
-Reeb-direction equation along trajectories: if `h_u` solves it near the point `φ_(s,u) x` at every
-time `u` between `s` and `t`, then `φ_(s,t)` pulls `α_t` back to `α_s` at `x`
-(`TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`). A point
-at which the field vanishes at all times has a constant trajectory, so it lies in the source and
-the target and is fixed. This gives the **relative strict Moser theorem**
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`): if the field vanishes at all times
-on a set `K`, and `h_t` solves the Reeb-direction equation on an open set `U ⊆ ℝ × M` containing
-`(u, x)` for every `x ∈ K` and every time `u` between `s` and `t`, the partial isotopy restricted
-to the points whose trajectories stay in `U` is a partial diffeomorphism fixing `K`, defined on
-open neighbourhoods of `K`, which pulls `α_t` back to `α_s` exactly. Neither `K` nor `M` need be
-compact, and the Reeb-direction equation need only hold near `K`.
+Without compactness the flow need not be defined for all times, but its domain is open. The time map
+from $`s` to $`t` is then a smooth partial diffeomorphism
+{forward}`TauCeti.SmoothForm.strictMoserPartialDiffeomorph`, defined on the open set of points whose
+trajectory exists from time $`s` up to time $`t`. The Moser computation only reads the
+Reeb-direction equation along trajectories: if $`h_u` solves it near the point $`\varphi_{s,u} x` at
+every time $`u` between $`s` and $`t`, then $`\varphi_{s,t}` pulls $`\alpha_t` back to $`\alpha_s`
+at $`x`
+({forward}`TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`). A
+point at which the field vanishes at all times has a constant trajectory, so it lies in the source
+and the target and is fixed. This gives the *relative strict Moser theorem*
+({forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`): if the field vanishes at all
+times on a set $`K`, and $`h_t` solves the Reeb-direction equation on an open set
+$`U \subseteq \mathbb{R} \times M` containing $`(u, x)` for every $`x \in K` and every time $`u`
+between $`s` and $`t`, the partial isotopy restricted to the points whose trajectories stay in $`U`
+is a partial diffeomorphism fixing $`K`, defined on open neighbourhoods of $`K`, which pulls
+$`\alpha_t` back to $`\alpha_s` exactly. Neither $`K` nor $`M` need be compact, and the
+Reeb-direction equation need only hold near $`K`.
 
-Such a function `h` exists near a closed embedded hypersurface `ι : S → M` transverse to every Reeb
-field `R_(α_t)`: there is a smooth `h`, vanishing on `ℝ × ι(S)`, which solves the Reeb-direction
-equation on an open neighbourhood of `ℝ × ι(S)` in `ℝ × M`
-(`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`). It is
-the solution of a transport equation along the trajectories of the Reeb fields, with zero initial
-values on the slice (`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`).
-At a point of the slice where `∂_t α_t` vanishes at all times, the strict Moser vector field of
-such an `h` vanishes at all times, so the strict Moser isotopy fixes it
-(`TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`).
+Such a function $`h` exists near a closed embedded hypersurface $`\iota : S \to M` transverse to
+every Reeb field $`R_{\alpha_t}`: there is a smooth $`h`, vanishing on
+$`\mathbb{R} \times \iota(S)`, which solves the Reeb-direction equation on an open neighbourhood of
+$`\mathbb{R} \times \iota(S)` in $`\mathbb{R} \times M`
+({forward}`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`).
+It is the solution of a transport equation along the trajectories of the Reeb fields, with zero
+initial values on the slice ({name}`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`). At
+a point of the slice where $`\partial_t \alpha_t` vanishes at all times, the strict Moser vector
+field of such an $`h` vanishes at all times, so the strict Moser isotopy fixes it
+({forward}`TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`).
 
 ## Main declarations
 
-* `TauCeti.SmoothForm.strictContactMoserVectorField`: the strict contact-Moser vector field.
-* `TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`: its characterization.
-* `TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField`: `L_X α = β`.
-* `TauCeti.SmoothForm.IsContactForm.mlieDerivForm_eq_iff_eq_strictContactMoserVectorField`: the
-  solutions of `L_X α = β`.
-* `TauCeti.SmoothForm.strictMoserVectorField`: the strict Moser vector field of a family.
-* `TauCeti.SmoothForm.mlieDerivForm_strictMoserVectorField_add`: `L_(X_t) α_t + ∂_t α_t = 0`.
-* `TauCeti.SmoothForm.mpullback_timeDependentFlowOf_strictMoserVectorField`: a complete flow of
-  the strict Moser vector field pulls `α_t` back to `α_s`.
-* `TauCeti.SmoothForm.strictMoserPartialDiffeomorph`: its flow from time `s` to time `t` as a
-  partial diffeomorphism, with no compactness.
-* `TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`: the
-  partial flow pulls `α_t` back to `α_s` at every point along whose trajectory `h` solves the
-  Reeb-direction equation.
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`: the relative strict Moser theorem.
-* `TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`: a
+* {forward}`TauCeti.SmoothForm.strictContactMoserVectorField`: the strict contact-Moser vector
+  field.
+* {forward}`TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`: its
+  characterization.
+* {forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField`:
+  $`L_X \alpha = \beta`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_eq_iff_eq_strictContactMoserVectorField`:
+  the solutions of $`L_X \alpha = \beta`.
+* {forward}`TauCeti.SmoothForm.strictMoserVectorField`: the strict Moser vector field of a family.
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_strictMoserVectorField_add`:
+  $`L_{X_t} \alpha_t + \partial_t \alpha_t = 0`.
+* {forward}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_strictMoserVectorField`: a complete
+  flow of the strict Moser vector field pulls $`\alpha_t` back to $`\alpha_s`.
+* {forward}`TauCeti.SmoothForm.strictMoserPartialDiffeomorph`: its flow from time $`s` to time $`t`
+  as a partial diffeomorphism, with no compactness.
+* {forward}`TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`:
+  the partial flow pulls $`\alpha_t` back to $`\alpha_s` at every point along whose trajectory $`h`
+  solves the Reeb-direction equation.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`: the relative strict Moser
+  theorem.
+* {forward}`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`: a
   solution of the Reeb-direction equation near a transverse slice, vanishing on the slice.
-* `TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`: the strict Moser
-  vector field vanishes on the slice where `∂_t α_t` does.
-* `TauCeti.SmoothForm.strictMoserDiffeomorph`: on a compact manifold, its flow as a diffeomorphism.
-* `TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`: the flow pulls `α_t` back
-  to `α_s`.
+* {forward}`TauCeti.SmoothForm.strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero`: the strict
+  Moser vector field vanishes on the slice where $`\partial_t \alpha_t` does.
+* {forward}`TauCeti.SmoothForm.strictMoserDiffeomorph`: on a compact manifold, its flow as a
+  diffeomorphism.
+* {forward}`TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`: the flow pulls
+  $`\alpha_t` back to $`\alpha_s`.
 
 ## References
 
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, AMS, 1997,
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, AMS, 1997,
   Proposition 43.18.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Sections 2.2 and 2.5.
 -/
 
@@ -155,14 +172,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {α β : SmoothForm I M ℝ 1} {h : M → ℝ} {X : (x : M) → TangentSpace I x}
 
-/-- The **strict contact-Moser vector field** of a one-form `α`, a one-form `β` and a function
-`h`: the inverse contact flat map applied to `β - dh + h α`. For a contact form in finite
-dimensions, at a point `x` where `h` solves the Reeb-direction equation `R_α h = β(R_α)`, it is
-the unique vector `X` with `α(X) = h` and `ι_X dα + dh = β`
-(`TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`). If moreover `h` solves
-the Reeb-direction equation near `x` and the field is differentiable at `x`, then `L_X α = β` at
-`x` (`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField_apply`).
-The inverse is `ContinuousLinearMap.inverse`, so the definition is zero wherever the contact flat
+/-- The *strict contact-Moser vector field* of a one-form {lean}`α`, a one-form {lean}`β` and a
+function {lean}`h`: the inverse contact flat map applied to $`\beta - dh + h \alpha`. For a contact
+form in finite dimensions, at a point {lean}`x` where {lean}`h` solves the Reeb-direction equation
+$`R_{\alpha} h = \beta(R_{\alpha})`, it is the unique vector $`X` with $`\alpha(X) = h` and
+$`\iota_X d\alpha + dh = \beta`
+({forward}`TauCeti.SmoothForm.IsContactForm.eq_strictContactMoserVectorField_iff`). If moreover
+{lean}`h` solves the Reeb-direction equation near {lean}`x` and the field is differentiable at
+{lean}`x`, then $`L_X \alpha = \beta` at {lean}`x`
+({forward}`TauCeti.SmoothForm.IsContactForm.mlieDerivForm_strictContactMoserVectorField_apply`). The
+inverse is {name}`ContinuousLinearMap.inverse`, so the definition is zero wherever the contact flat
 map is not invertible. -/
 def strictContactMoserVectorField (α β : SmoothForm I M ℝ 1) (h : M → ℝ) (x : M) :
     TangentSpace I x :=
@@ -181,7 +200,8 @@ theorem strictContactMoserVectorField_zero (α : SmoothForm I M ℝ 1) :
   funext x
   simp [strictContactMoserVectorField_def, mvfderiv_zero]
 
-/-- The strict contact-Moser vector field of `(-β, -h)` is the opposite of that of `(β, h)`. -/
+/-- The strict contact-Moser vector field of $`(-\beta, -h)` is the opposite of that of
+$`(\beta, h)`. -/
 @[simp]
 theorem strictContactMoserVectorField_neg (x : M) :
     α.strictContactMoserVectorField (-β) (-h) x = -α.strictContactMoserVectorField β h x := by
@@ -190,8 +210,8 @@ theorem strictContactMoserVectorField_neg (x : M) :
   simp only [map_neg, ContMDiffSection.coe_neg, Pi.neg_apply]
   module
 
-/-- The strict contact-Moser vector field commutes with multiplying `β` and `h` by the same real
-constant. -/
+/-- The strict contact-Moser vector field commutes with multiplying {lean}`β` and {lean}`h` by the
+same real constant. -/
 @[simp]
 theorem strictContactMoserVectorField_const_smul (c : ℝ) (x : M) :
     α.strictContactMoserVectorField (c • β) (c • h) x =
@@ -201,13 +221,15 @@ theorem strictContactMoserVectorField_const_smul (c : ℝ) (x : M) :
   simp only [map_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
   module
 
-/-- **Strict contact-Moser vector fields of smooth families.** Let `α m`, `β m` be one-forms and
-`h m` functions on `M`, depending on a parameter `m ∈ N`, and let `b : N → M`. Suppose that the
-contact flat map of `α m₀` is invertible at `b m₀`, as it is when `α m₀` is a contact form there
-(`TauCeti.SmoothForm.IsContactForm.isInvertible_contactFlat`). If the values `(α m)_(b m)`,
-`(β m)_(b m)`, `h m (b m)`, the exterior derivatives `(dα m)_(b m)` and the differentials
-`d(h m)_(b m)` depend `C^n` on `m` at `m₀`, as sections along `b`, then so do the strict
-contact-Moser vectors of `(α m, β m, h m)` at `b m`, as a map to the tangent bundle. -/
+/-- *Strict contact-Moser vector fields of smooth families.* Let $`\alpha m`, $`\beta m` be
+one-forms and $`h m` functions on {lean}`M`, depending on a parameter $`m \in N`, and let
+$`b : N \to M`. Suppose that the contact flat map of {lean}`α m₀` is invertible at {lean}`b m₀`, as
+it is when {lean}`α m₀` is a contact form there
+({name}`TauCeti.SmoothForm.IsContactForm.isInvertible_contactFlat`). If the values
+$`(\alpha m)_{b m}`, $`(\beta m)_{b m}`, $`h m (b m)`, the exterior derivatives $`(d\alpha m)_{b m}`
+and the differentials $`d(h m)_{b m}` depend $`C^n` on $`m` at {lean}`m₀`, as sections along
+{lean}`b`, then so do the strict contact-Moser vectors of $`(\alpha m, \beta m, h m)` at $`b m`, as
+a map to the tangent bundle. -/
 theorem contMDiffAt_sectionAlong_strictContactMoserVectorField [CompleteSpace E]
     {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
     {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {n : WithTop ℕ∞}
@@ -244,15 +266,15 @@ namespace IsContactForm
 variable [FiniteDimensional ℝ E] (hα : α.IsContactForm)
 include hα
 
-/-- The contact flat map sends the strict contact-Moser vector to `β - dh + h α`. -/
+/-- The contact flat map sends the strict contact-Moser vector to $`\beta - dh + h \alpha`. -/
 @[simp]
 theorem contactFlat_strictContactMoserVectorField (β : SmoothForm I M ℝ 1) (h : M → ℝ) (x : M) :
     α.contactFlat x (α.strictContactMoserVectorField β h x) =
       degreeOneEquiv β x - mvfderiv I h x + h x • degreeOneEquiv α x :=
   (hα.isInvertible_contactFlat x).self_apply_inverse _
 
-/-- The value of `α` on the strict contact-Moser vector is `h` corrected by the defect
-`β(R_α) - R_α h` of the Reeb-direction equation. -/
+/-- The value of {lean}`α` on the strict contact-Moser vector is {lean}`h` corrected by the defect
+$`\beta(R_{\alpha}) - R_{\alpha} h` of the Reeb-direction equation. -/
 theorem apply_strictContactMoserVectorField (β : SmoothForm I M ℝ 1) (h : M → ℝ) (x : M) :
     α.val x ![α.strictContactMoserVectorField β h x] =
       h x + (β.val x ![α.reebVectorField x] - mvfderiv I h x (α.reebVectorField x)) := by
@@ -263,8 +285,8 @@ theorem apply_strictContactMoserVectorField (β : SmoothForm I M ℝ 1) (h : M �
     smul_apply, degreeOneEquiv_apply_apply_vec, smul_eq_mul] at hR
   linarith
 
-/-- The contraction of `dα` with the strict contact-Moser vector is `β - dh`, corrected along
-`α` by the defect of the Reeb-direction equation. -/
+/-- The contraction of $`d\alpha` with the strict contact-Moser vector is $`\beta - dh`, corrected
+along {lean}`α` by the defect of the Reeb-direction equation. -/
 theorem mextDeriv_strictContactMoserVectorField_left (β : SmoothForm I M ℝ 1) (h : M → ℝ)
     (x : M) (v : TangentSpace I x) :
     mextDeriv α.val x ![α.strictContactMoserVectorField β h x, v] =
@@ -282,22 +304,22 @@ variable {x : M}
   (hR : mvfderiv I h x (α.reebVectorField x) = β.val x ![α.reebVectorField x])
 include hR
 
-/-- Where `h` solves the Reeb-direction equation, `α` takes the value `h` on the strict
-contact-Moser vector. -/
+/-- Where {lean}`h` solves the Reeb-direction equation, {lean}`α` takes the value {lean}`h` on the
+strict contact-Moser vector. -/
 theorem apply_strictContactMoserVectorField_of_mvfderiv_eq :
     α.val x ![α.strictContactMoserVectorField β h x] = h x := by
   rw [hα.apply_strictContactMoserVectorField, hR, sub_self, add_zero]
 
-/-- Where `h` solves the Reeb-direction equation, the contraction of `dα` with the strict
-contact-Moser vector is `β - dh`. -/
+/-- Where {lean}`h` solves the Reeb-direction equation, the contraction of $`d\alpha` with the
+strict contact-Moser vector is $`\beta - dh`. -/
 theorem mextDeriv_strictContactMoserVectorField_left_of_mvfderiv_eq (v : TangentSpace I x) :
     mextDeriv α.val x ![α.strictContactMoserVectorField β h x, v] =
       β.val x ![v] - mvfderiv I h x v := by
   rw [hα.mextDeriv_strictContactMoserVectorField_left, hR, sub_self, zero_mul, sub_zero]
 
-/-- **Characterization of the strict contact-Moser vector.** Where `h` solves the Reeb-direction
-equation `R_α h = β(R_α)`, a tangent vector `v` is the strict contact-Moser vector exactly when
-`α(v) = h` and `ι_v dα + dh = β`. -/
+/-- *Characterization of the strict contact-Moser vector.* Where {lean}`h` solves the Reeb-direction
+equation $`R_{\alpha} h = \beta(R_{\alpha})`, a tangent vector {lean}`v` is the strict contact-Moser
+vector exactly when $`\alpha(v) = h` and $`\iota_v d\alpha + dh = \beta`. -/
 theorem eq_strictContactMoserVectorField_iff {v : TangentSpace I x} :
     v = α.strictContactMoserVectorField β h x ↔ α.val x ![v] = h x ∧
       ∀ w, mextDeriv α.val x ![v, w] + mvfderiv I h x w = β.val x ![w] := by
@@ -314,8 +336,9 @@ theorem eq_strictContactMoserVectorField_iff {v : TangentSpace I x} :
       degreeOneEquiv_apply_apply_vec, smul_eq_mul]
     linarith
 
-/-- **Vanishing of the strict contact-Moser vector.** Where `h` solves the Reeb-direction
-equation, the strict contact-Moser vector vanishes exactly when `h` vanishes and `dh = β`. -/
+/-- *Vanishing of the strict contact-Moser vector.* Where {lean}`h` solves the Reeb-direction
+equation, the strict contact-Moser vector vanishes exactly when {lean}`h` vanishes and
+$`dh = \beta`. -/
 theorem strictContactMoserVectorField_eq_zero_iff :
     α.strictContactMoserVectorField β h x = 0 ↔
       h x = 0 ∧ ∀ w, mvfderiv I h x w = β.val x ![w] := by
@@ -325,9 +348,9 @@ theorem strictContactMoserVectorField_eq_zero_iff :
     (mextDeriv α.val x).map_coord_zero 0 rfl
   simp only [h0, h1, zero_add, eq_comm]
 
-/-- **The strict contact-Moser vector as a sum.** Where `h` solves the Reeb-direction equation,
-the strict contact-Moser vector of `(β, h)` is the horizontal contact-Moser vector of `-β` plus
-the contact Hamiltonian vector of `h`. -/
+/-- *The strict contact-Moser vector as a sum.* Where {lean}`h` solves the Reeb-direction equation,
+the strict contact-Moser vector of $`(\beta, h)` is the horizontal contact-Moser vector of $`-\beta`
+plus the contact Hamiltonian vector of {lean}`h`. -/
 theorem strictContactMoserVectorField_eq_add :
     α.strictContactMoserVectorField β h x =
       α.contactMoserVectorField (-β) x + α.contactHamiltonianVectorField h x := by
@@ -348,9 +371,9 @@ theorem strictContactMoserVectorField_eq_add :
 
 end ReebDirection
 
-/-- **Solvability of the strict contact-Moser equations.** There is a tangent vector `v` with
-`α(v) = h` and `ι_v dα + dh = β` exactly when `h` solves the Reeb-direction equation
-`R_α h = β(R_α)` at that point. -/
+/-- *Solvability of the strict contact-Moser equations.* There is a tangent vector $`v` with
+$`\alpha(v) = h` and $`\iota_v d\alpha + dh = \beta` exactly when {lean}`h` solves the
+Reeb-direction equation $`R_{\alpha} h = \beta(R_{\alpha})` at that point. -/
 theorem exists_apply_eq_and_mextDeriv_add_eq_iff {x : M} :
     (∃ v : TangentSpace I x, α.val x ![v] = h x ∧
       ∀ w, mextDeriv α.val x ![v, w] + mvfderiv I h x w = β.val x ![w]) ↔
@@ -361,9 +384,9 @@ theorem exists_apply_eq_and_mextDeriv_add_eq_iff {x : M} :
   · intro hR
     exact ⟨_, ((hα.eq_strictContactMoserVectorField_iff hR).1 rfl)⟩
 
-/-- **Contact Hamiltonian vector fields are strict contact-Moser vector fields.** If `β` is the
-multiple `(R_α h) α` of `α` at `x`, then the strict contact-Moser vector of `(β, h)` at `x` is the
-contact Hamiltonian vector of `h`. -/
+/-- *Contact Hamiltonian vector fields are strict contact-Moser vector fields.* If {lean}`β` is the
+multiple $`(R_{\alpha} h) \alpha` of {lean}`α` at {lean}`x`, then the strict contact-Moser vector of
+$`(\beta, h)` at {lean}`x` is the contact Hamiltonian vector of {lean}`h`. -/
 theorem strictContactMoserVectorField_eq_contactHamiltonianVectorField {x : M}
     (hβ : β.val x = mvfderiv I h x (α.reebVectorField x) • α.val x) :
     α.strictContactMoserVectorField β h x = α.contactHamiltonianVectorField h x := by
@@ -375,9 +398,9 @@ theorem strictContactMoserVectorField_eq_contactHamiltonianVectorField {x : M}
   rw [neg_toRoughForm, Pi.neg_apply, _root_.neg_apply, hβ,
     _root_.smul_apply, mem_kerDistribution.1 hw, smul_zero, neg_zero]
 
-/-- **Regularity of strict contact-Moser vector fields.** For a contact form on a
-finite-dimensional manifold, a smooth one-form `β` and a `C^(n+1)` function `h`, the strict
-contact-Moser vector field is a `C^n` vector field, for `n ≤ ∞`. -/
+/-- *Regularity of strict contact-Moser vector fields.* For a contact form on a finite-dimensional
+manifold, a smooth one-form {lean}`β` and a $`C^{n+1}` function {lean}`h`, the strict contact-Moser
+vector field is a $`C^n` vector field, for $`n \le \infty`. -/
 theorem contMDiff_strictContactMoserVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (β : SmoothForm I M ℝ 1) (hh : ContMDiff I 𝓘(ℝ) (n + 1) h) :
     ContMDiff I I.tangent n (T% (α.strictContactMoserVectorField β h)) := fun x ↦
@@ -386,16 +409,16 @@ theorem contMDiff_strictContactMoserVectorField {n : WithTop ℕ∞} (hn : n ≤
     ((contMDiff_mextDeriv α x).of_le hn) ((β.contMDiff x).of_le hn) ((hh x).of_le le_self_add)
     (hh.contMDiff_totalSpaceMk_mvfderiv x)
 
-/-- The strict contact-Moser vector field of a `C²` function is differentiable. -/
+/-- The strict contact-Moser vector field of a $`C^2` function is differentiable. -/
 theorem mdifferentiable_strictContactMoserVectorField (β : SmoothForm I M ℝ 1)
     (hh : ContMDiff I 𝓘(ℝ) 2 h) :
     MDifferentiable I I.tangent (T% (α.strictContactMoserVectorField β h)) :=
   (hα.contMDiff_strictContactMoserVectorField (n := 1) (by simp) β
     (by norm_num [hh])).mdifferentiable one_ne_zero
 
-/-- **The strict contact-Moser equation at a point.** If the strict contact-Moser vector field of
-`(β, h)` is differentiable at `x` and `h` solves the Reeb-direction equation `R_α h = β(R_α)` near
-`x`, then `L_X α = β` at `x`. -/
+/-- *The strict contact-Moser equation at a point.* If the strict contact-Moser vector field of
+$`(\beta, h)` is differentiable at {lean}`x` and {lean}`h` solves the Reeb-direction equation
+$`R_{\alpha} h = \beta(R_{\alpha})` near {lean}`x`, then $`L_X \alpha = \beta` at {lean}`x`. -/
 theorem mlieDerivForm_strictContactMoserVectorField_apply {x : M}
     (hXd : MDifferentiableAt I I.tangent (T% (α.strictContactMoserVectorField β h)) x)
     (hR : ∀ᶠ y in 𝓝 x, mvfderiv I h y (α.reebVectorField y) = β.val y ![α.reebVectorField y]) :
@@ -411,18 +434,19 @@ theorem mlieDerivForm_strictContactMoserVectorField_apply {x : M}
     hα.mextDeriv_strictContactMoserVectorField_left_of_mvfderiv_eq hR.self_of_nhds,
     sub_add_cancel]
 
-/-- **The strict contact-Moser equation.** For a contact form on a finite-dimensional manifold,
-if `h` is `C²` and solves the Reeb-direction equation `R_α h = β(R_α)` everywhere, then the
-strict contact-Moser vector field `X` of `(β, h)` satisfies `L_X α = β`. -/
+/-- *The strict contact-Moser equation.* For a contact form on a finite-dimensional manifold, if
+{lean}`h` is $`C^2` and solves the Reeb-direction equation $`R_{\alpha} h = \beta(R_{\alpha})`
+everywhere, then the strict contact-Moser vector field $`X` of $`(\beta, h)` satisfies
+$`L_X \alpha = \beta`. -/
 theorem mlieDerivForm_strictContactMoserVectorField (hh : ContMDiff I 𝓘(ℝ) 2 h)
     (hR : ∀ y, mvfderiv I h y (α.reebVectorField y) = β.val y ![α.reebVectorField y]) :
     mlieDerivForm (α.strictContactMoserVectorField β h) α.val = β.val :=
   funext fun x ↦ hα.mlieDerivForm_strictContactMoserVectorField_apply
     (hα.mdifferentiable_strictContactMoserVectorField β hh x) (.of_forall hR)
 
-/-- **Solutions of the strict contact-Moser equation solve the Reeb-direction equation.** If a
-vector field `X` is differentiable at `x` and `L_X α = β` at `x`, then `h = α(X)` satisfies
-`R_α h = β(R_α)` at `x`. -/
+/-- *Solutions of the strict contact-Moser equation solve the Reeb-direction equation.* If a vector
+field {lean}`X` is differentiable at {lean}`x` and $`L_X \alpha = \beta` at {lean}`x`, then
+$`h = \alpha(X)` satisfies $`R_{\alpha} h = \beta(R_{\alpha})` at {lean}`x`. -/
 theorem mvfderiv_apply_reebVectorField_of_mlieDerivForm_apply_eq {x : M}
     (hXd : MDifferentiableAt I I.tangent (T% X) x) (hL : mlieDerivForm X α.val x = β.val x) :
     mvfderiv I (fun y ↦ α.val y ![X y]) x (α.reebVectorField x) =
@@ -432,9 +456,9 @@ theorem mvfderiv_apply_reebVectorField_of_mlieDerivForm_apply_eq {x : M}
     (α.reebVectorField x)
   rwa [hL, hα.mextDeriv_reebVectorField_right, zero_add, eq_comm] at h
 
-/-- **Solutions of the strict contact-Moser equation are strict contact-Moser vectors.** If a
-vector field `X` is differentiable at `x` and `L_X α = β` at `x`, then `X` at `x` is the strict
-contact-Moser vector of `(β, α(X))`. -/
+/-- *Solutions of the strict contact-Moser equation are strict contact-Moser vectors.* If a vector
+field {lean}`X` is differentiable at {lean}`x` and $`L_X \alpha = \beta` at {lean}`x`, then
+{lean}`X` at {lean}`x` is the strict contact-Moser vector of $`(\beta, \alpha(X))`. -/
 theorem eq_strictContactMoserVectorField_of_mlieDerivForm_apply_eq {x : M}
     (hXd : MDifferentiableAt I I.tangent (T% X) x) (hL : mlieDerivForm X α.val x = β.val x) :
     X x = α.strictContactMoserVectorField β (fun y ↦ α.val y ![X y]) x := by
@@ -442,10 +466,10 @@ theorem eq_strictContactMoserVectorField_of_mlieDerivForm_apply_eq {x : M}
     (hα.mvfderiv_apply_reebVectorField_of_mlieDerivForm_apply_eq hXd hL)).2 ⟨rfl, fun w ↦ ?_⟩
   rw [← mlieDerivForm_apply_eq_mextDeriv_add (fun _ ↦ rfl) (α.mdifferentiableAt x) hXd, hL]
 
-/-- **The solutions of the strict contact-Moser equation.** For a contact form on a
-finite-dimensional manifold, a differentiable vector field `X` satisfies `L_X α = β` exactly when
-`h = α(X)` solves the Reeb-direction equation `R_α h = β(R_α)` and `X` is the strict
-contact-Moser vector field of `(β, h)`. -/
+/-- *The solutions of the strict contact-Moser equation.* For a contact form on a finite-dimensional
+manifold, a differentiable vector field {lean}`X` satisfies $`L_X \alpha = \beta` exactly when
+$`h = \alpha(X)` solves the Reeb-direction equation $`R_{\alpha} h = \beta(R_{\alpha})` and
+{lean}`X` is the strict contact-Moser vector field of $`(\beta, h)`. -/
 theorem mlieDerivForm_eq_iff_eq_strictContactMoserVectorField
     (hXd : MDifferentiable I I.tangent (T% X)) :
     mlieDerivForm X α.val = β.val ↔
@@ -471,19 +495,21 @@ section Family
 
 variable (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1) (h : ℝ × M → ℝ)
 
-/-- The **strict Moser vector field** of a smooth family of one-forms `α_t = ι_t^* α` on `M`,
-represented by a one-form `α` on `ℝ × M`, and of a time-dependent function `h_t = h (t, ·)`. At
-time `t` it is the strict contact-Moser vector field of `α_t`, of `-∂_t α_t` and of `h_t`. When
-`α_t` is a contact form on a finite-dimensional manifold and `h_t` is `C²` and solves
-`R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`, it satisfies `L_(X_t) α_t + ∂_t α_t = 0`
-(`TauCeti.SmoothForm.mlieDerivForm_strictMoserVectorField_add`). -/
+/-- The *strict Moser vector field* of a smooth family of one-forms $`\alpha_t = \iota_t^* \alpha`
+on {lean}`M`, represented by a one-form {lean}`α` on $`\mathbb{R} \times M`, and of a time-dependent
+function $`h_t = h (t, \cdot)`. At time {lean}`t` it is the strict contact-Moser vector field of
+$`\alpha_t`, of $`-\partial_t \alpha_t` and of $`h_t`. When $`\alpha_t` is a contact form on a
+finite-dimensional manifold and $`h_t` is $`C^2` and solves
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`, it satisfies
+$`L_{X_t} \alpha_t + \partial_t \alpha_t = 0`
+({forward}`TauCeti.SmoothForm.mlieDerivForm_strictMoserVectorField_add`). -/
 def strictMoserVectorField (t : ℝ) (x : M) : TangentSpace I x :=
   (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).strictContactMoserVectorField
     (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) (-α.timeDeriv))
     (fun y ↦ h (t, y)) x
 
-/-- The strict Moser vector field at time `t` is the strict contact-Moser vector field of the slice
-`α_t`, of minus its velocity and of the slice `h_t`. -/
+/-- The strict Moser vector field at time {lean}`t` is the strict contact-Moser vector field of the
+slice $`\alpha_t`, of minus its velocity and of the slice $`h_t`. -/
 theorem strictMoserVectorField_def (t : ℝ) :
     α.strictMoserVectorField h t =
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).strictContactMoserVectorField
@@ -494,8 +520,8 @@ theorem strictMoserVectorField_def (t : ℝ) :
 variable {α h} [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- The Reeb-direction equation for the strict Moser vector field at time `t`, restated with the
-velocity `-∂_t α_t` that enters the strict contact-Moser vector field. -/
+/-- The Reeb-direction equation for the strict Moser vector field at time {lean}`t`, restated with
+the velocity $`-\partial_t \alpha_t` that enters the strict contact-Moser vector field. -/
 private theorem mvfderiv_eq_mpullback_neg_timeDeriv {t : ℝ} {x : M}
     (hR : mvfderiv I (fun y ↦ h (t, y)) x
       ((mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).reebVectorField x) =
@@ -522,18 +548,19 @@ variable {x : M}
         ![(mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).reebVectorField x])
 include hR
 
-/-- If the slice `α_t` is a contact form and `h_t` solves the Reeb-direction equation
-`R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` at `x`, then `α_t` takes the value `h_t` on the strict Moser
-vector field at time `t` and at `x`. -/
+/-- If the slice $`\alpha_t` is a contact form and $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` at {lean}`x`, then $`\alpha_t` takes the
+value $`h_t` on the strict Moser vector field at time {lean}`t` and at {lean}`x`. -/
 theorem apply_strictMoserVectorField :
     (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x
       ![α.strictMoserVectorField h t x] = h (t, x) :=
   hc.apply_strictContactMoserVectorField_of_mvfderiv_eq (mvfderiv_eq_mpullback_neg_timeDeriv hR)
 
-/-- **Characterization of the strict Moser vector field.** If the slice `α_t` is a contact form
-and `h_t` solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` at `x`, a tangent
-vector `v` at `x` is the value of the strict Moser vector field at time `t` exactly when
-`α_t(v) = h_t` and `ι_v dα_t + dh_t + ∂_t α_t = 0`. -/
+/-- *Characterization of the strict Moser vector field.* If the slice $`\alpha_t` is a contact form
+and $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` at {lean}`x`, a tangent vector {lean}`v`
+at {lean}`x` is the value of the strict Moser vector field at time {lean}`t` exactly when
+$`\alpha_t(v) = h_t` and $`\iota_v d\alpha_t + dh_t + \partial_t \alpha_t = 0`. -/
 theorem eq_strictMoserVectorField_iff {v : TangentSpace I x} :
     v = α.strictMoserVectorField h t x ↔
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x ![v] = h (t, x) ∧
@@ -546,10 +573,10 @@ theorem eq_strictMoserVectorField_iff {v : TangentSpace I x} :
     hc.eq_strictContactMoserVectorField_iff (mvfderiv_eq_mpullback_neg_timeDeriv hR)]
   simp only [map_neg, neg_toRoughForm, Pi.neg_apply, _root_.neg_apply]
 
-/-- **Vanishing of the strict Moser vector field.** If the slice `α_t` is a contact form and `h_t`
-solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` at `x`, the strict Moser
-vector field vanishes at time `t` and at `x` exactly when `h_t` vanishes there and
-`dh_t = -∂_t α_t` there. -/
+/-- *Vanishing of the strict Moser vector field.* If the slice $`\alpha_t` is a contact form and
+$`h_t` solves the Reeb-direction equation $`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`
+at {lean}`x`, the strict Moser vector field vanishes at time {lean}`t` and at {lean}`x` exactly when
+$`h_t` vanishes there and $`dh_t = -\partial_t \alpha_t` there. -/
 theorem strictMoserVectorField_eq_zero_iff :
     α.strictMoserVectorField h t x = 0 ↔
       h (t, x) = 0 ∧ ∀ w, mvfderiv I (fun y ↦ h (t, y)) x w =
@@ -565,15 +592,16 @@ section TransverseSlice
 variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S]
 
-/-- **Vanishing of the strict Moser vector field on a transverse slice.** Let the slice `α_t` be a
-contact form, and let `ι : S → M` have injective differential at `s`, with `R_(α_t)(ι s)` outside
-its range, where `S` has one dimension less than `M`. If `h_t` vanishes on the slice near `s`,
-solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` at `ι s`, and `∂_t α_t`
-vanishes at `ι s`, then the strict Moser vector field vanishes at time `t` and at `ι s`. The
-function `h` of
-`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong` satisfies
-the hypotheses on `h` at every point of the slice, so its strict Moser isotopy fixes the points of
-the slice where `∂_t α_t` vanishes at all times. -/
+/-- *Vanishing of the strict Moser vector field on a transverse slice.* Let the slice $`\alpha_t` be
+a contact form, and let $`\iota : S \to M` have injective differential at {lean}`s`, with
+$`R_{\alpha_t}(\iota s)` outside its range, where {lean}`S` has one dimension less than {lean}`M`.
+If $`h_t` vanishes on the slice near {lean}`s`, solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` at {lean}`ι s`, and
+$`\partial_t \alpha_t` vanishes at {lean}`ι s`, then the strict Moser vector field vanishes at time
+{lean}`t` and at {lean}`ι s`. The function {lean}`h` of
+{forward}`TauCeti.SmoothForm.exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong`
+satisfies the hypotheses on {lean}`h` at every point of the slice, so its strict Moser isotopy fixes
+the points of the slice where $`\partial_t \alpha_t` vanishes at all times. -/
 theorem strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero {ι : S → M} {s : S}
     (hdim : Module.finrank ℝ E' + 1 = Module.finrank ℝ E)
     (himm : Function.Injective (mfderiv J I ι s))
@@ -597,9 +625,10 @@ theorem strictMoserVectorField_eq_zero_of_comp_eventuallyEq_zero {ι : S → M} 
 
 end TransverseSlice
 
-/-- **The strict Moser equation for a family, at a point.** If the slice `α_t` is a contact form,
-`h_t` is `C²` and `h_t` solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` on a
-neighbourhood of `x`, then `L_(X_t) α_t + ∂_t α_t = 0` at `x`, evaluated on a tangent vector. -/
+/-- *The strict Moser equation for a family, at a point.* If the slice $`\alpha_t` is a contact
+form, $`h_t` is $`C^2` and $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` on a neighbourhood of {lean}`x`, then
+$`L_{X_t} \alpha_t + \partial_t \alpha_t = 0` at {lean}`x`, evaluated on a tangent vector. -/
 theorem mlieDerivForm_strictMoserVectorField_add_apply
     (hh : ContMDiff I 𝓘(ℝ) 2 fun y ↦ h (t, y)) {x : M}
     (hR : ∀ᶠ y in 𝓝 x, mvfderiv I (fun z ↦ h (t, z)) y
@@ -616,9 +645,10 @@ theorem mlieDerivForm_strictMoserVectorField_add_apply
   rw [strictMoserVectorField_def, hL, map_neg, neg_toRoughForm, Pi.neg_apply,
     _root_.neg_apply, neg_add_cancel]
 
-/-- **The strict Moser equation for a family.** If the slice `α_t` is a contact form and `h_t` is
-`C²` and solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` everywhere, then
-`L_(X_t) α_t + ∂_t α_t = 0`, evaluated on a tangent vector. -/
+/-- *The strict Moser equation for a family.* If the slice $`\alpha_t` is a contact form and $`h_t`
+is $`C^2` and solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` everywhere, then
+$`L_{X_t} \alpha_t + \partial_t \alpha_t = 0`, evaluated on a tangent vector. -/
 theorem mlieDerivForm_strictMoserVectorField_add (hh : ContMDiff I 𝓘(ℝ) 2 fun y ↦ h (t, y))
     (hR : ∀ y, mvfderiv I (fun z ↦ h (t, z)) y
       ((mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).reebVectorField y) =
@@ -633,9 +663,10 @@ theorem mlieDerivForm_strictMoserVectorField_add (hh : ContMDiff I 𝓘(ℝ) 2 f
 end Slice
 
 omit [FiniteDimensional ℝ E] in
-/-- **Regularity of the strict Moser vector field at a point.** If the contact flat map of the
-slice `α_t` is invertible at `x`, as it is when `α_t` is a contact form, and `h` is `C^(n+1)`, then
-`(t, x) ↦ (x, X_t(x))` is `C^n` into the tangent bundle at `(t, x)`, for `n ≤ ∞`. -/
+/-- *Regularity of the strict Moser vector field at a point.* If the contact flat map of the slice
+$`\alpha_t` is invertible at $`x`, as it is when $`\alpha_t` is a contact form, and {lean}`h` is
+$`C^{n+1}`, then $`(t, x) \mapsto (x, X_t(x))` is $`C^n` into the tangent bundle at $`(t, x)`, for
+$`n \le \infty`. -/
 theorem contMDiffAt_strictMoserVectorField [CompleteSpace E] {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n + 1) h) {p : ℝ × M}
     (hc : ((mpullback (Prod.mk p.1) (contMDiff_const.prodMk contMDiff_id) α).contactFlat
@@ -654,19 +685,20 @@ theorem contMDiffAt_strictMoserVectorField [CompleteSpace E] {n : WithTop ℕ∞
 variable (hc : ∀ t, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
 include hc
 
-/-- The strict Moser vector field of a smooth family of contact forms and a `C^(n+1)`
-time-dependent function depends `C^n` on time and point, for `n ≤ ∞`: `(t, x) ↦ (x, X_t(x))` is
-`C^n` into the tangent bundle. -/
+/-- The strict Moser vector field of a smooth family of contact forms and a $`C^{n+1}`
+time-dependent function depends $`C^n` on time and point, for $`n \le \infty`:
+$`(t, x) \mapsto (x, X_t(x))` is $`C^n` into the tangent bundle. -/
 theorem contMDiff_strictMoserVectorField {n : WithTop ℕ∞} (hn : n ≤ ∞)
     (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n + 1) h) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
       (fun p : ℝ × M ↦ (⟨p.2, α.strictMoserVectorField h p.1 p.2⟩ : TangentBundle I M)) :=
   fun p ↦ contMDiffAt_strictMoserVectorField hn hh ((hc p.1).isInvertible_contactFlat p.2)
 
-/-- **The strict Moser equation for a family**, as an identity of forms at a point. If `h` is `C²`
-and `h_t` solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` on a
-neighbourhood of `x`, then the rate `ι_t^* L_{∂_t} α + L_{X_t} α_t` of the family along the strict
-Moser vector field vanishes at `x`. This is the hypothesis of Moser's principle for families of
+/-- *The strict Moser equation for a family*, as an identity of forms at a point. If {lean}`h` is
+$`C^2` and $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` on a neighbourhood of {lean}`x`, then the
+rate $`\iota_t^* L_{\partial_t} \alpha + L_{X_t} \alpha_t` of the family along the strict Moser
+vector field vanishes at {lean}`x`. This is the hypothesis of Moser's principle for families of
 forms. -/
 private theorem mpullback_prodMk_mlieDerivForm_add_mlieDerivForm_strictMoserVectorField_apply
     (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 h) {t : ℝ} {x : M}
@@ -696,11 +728,12 @@ variable (hR : ∀ t x, mvfderiv I (fun y ↦ h (t, y)) x
 variable [I.Boundaryless] [T2Space M]
 
 include hR in
-/-- **The strict Moser theorem along a complete flow.** On a manifold without boundary, let `α_t`
-be a smooth family of contact forms and let `h_t` be a `C³` time-dependent function solving the
-Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`. If the suspension of the strict Moser
-vector field is complete, for instance because the field has compact support, then its
-time-dependent flow from `s` to `t` pulls `α_t` back to `α_s`. -/
+/-- *The strict Moser theorem along a complete flow.* On a manifold without boundary, let
+$`\alpha_t` be a smooth family of contact forms and let $`h_t` be a $`C^3` time-dependent function
+solving the Reeb-direction equation $`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`. If
+the suspension of the strict Moser vector field is complete, for instance because the field has
+compact support, then its time-dependent flow from {lean}`s` to {lean}`t` pulls $`\alpha_t` back to
+$`\alpha_s`. -/
 theorem mpullback_timeDependentFlowOf_strictMoserVectorField
     (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 3 h)
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField (α.strictMoserVectorField h)))
@@ -723,13 +756,14 @@ section Relative
 variable (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ h)
 include hh
 
-/-- **The strict Moser partial isotopy.** The time-dependent flow of the strict Moser vector field
-of a smooth family of contact forms `α_t` and a smooth function `h`, from time `s` to time `t`, as
-a smooth partial diffeomorphism of `M`. Its source is the open set of points from which the flow
-is defined from time `s` up to time `t`, and its inverse is the flow from `t` back to `s`. Where
-`h_t` solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` along a trajectory,
-it pulls `α_t` back to `α_s` at its starting point
-(`TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`). No
+/-- *The strict Moser partial isotopy.* The time-dependent flow of the strict Moser vector field of
+a smooth family of contact forms $`\alpha_t` and a smooth function {lean}`h`, from time {lean}`s` to
+time {lean}`t`, as a smooth partial diffeomorphism of {lean}`M`. Its source is the open set of
+points from which the flow is defined from time {lean}`s` up to time {lean}`t`, and its inverse is
+the flow from {lean}`t` back to {lean}`s`. Where $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` along a trajectory, it pulls $`\alpha_t`
+back to $`\alpha_s` at its starting point
+({forward}`TauCeti.SmoothForm.mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc`). No
 compactness is needed. -/
 def strictMoserPartialDiffeomorph (s t : ℝ) : PartialDiffeomorph I I M M ∞ :=
   timeDependentFlowPartialDiffeomorph le_top
@@ -743,24 +777,26 @@ theorem strictMoserPartialDiffeomorph_apply (s t : ℝ) (x : M) :
       timeDependentFlowOf (α.strictMoserVectorField h) s t x :=
   timeDependentFlowPartialDiffeomorph_apply _ _ s t x
 
-/-- The inverse of the strict Moser partial isotopy from `s` to `t` is the time-dependent flow of
-the strict Moser vector field from `t` to `s`. -/
+/-- The inverse of the strict Moser partial isotopy from {lean}`s` to {lean}`t` is the
+time-dependent flow of the strict Moser vector field from {lean}`t` to {lean}`s`. -/
 @[simp]
 theorem strictMoserPartialDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (strictMoserPartialDiffeomorph hc hh s t).toPartialEquiv.symm x =
       timeDependentFlowOf (α.strictMoserVectorField h) t s x :=
   timeDependentFlowPartialDiffeomorph_symm_apply _ _ s t x
 
-/-- A point lies in the source of the strict Moser partial isotopy from `s` to `t` exactly when
-the flow of the strict Moser vector field from `(s, x)` is defined up to time `t`. -/
+/-- A point lies in the source of the strict Moser partial isotopy from {lean}`s` to {lean}`t`
+exactly when the flow of the strict Moser vector field from $`(s, x)` is defined up to time
+{lean}`t`. -/
 @[simp]
 theorem mem_strictMoserPartialDiffeomorph_source_iff {s t : ℝ} {x : M} :
     x ∈ (strictMoserPartialDiffeomorph hc hh s t).source ↔
       ((s, t), x) ∈ timeDependentFlowDomain (α.strictMoserVectorField h) :=
   mem_timeDependentFlowPartialDiffeomorph_source_iff _ _
 
-/-- A point lies in the target of the strict Moser partial isotopy from `s` to `t` exactly when
-the flow of the strict Moser vector field from `(t, x)` is defined back to time `s`. -/
+/-- A point lies in the target of the strict Moser partial isotopy from {lean}`s` to {lean}`t`
+exactly when the flow of the strict Moser vector field from $`(t, x)` is defined back to time
+{lean}`s`. -/
 @[simp]
 theorem mem_strictMoserPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
     x ∈ (strictMoserPartialDiffeomorph hc hh s t).target ↔
@@ -768,7 +804,7 @@ theorem mem_strictMoserPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
   mem_timeDependentFlowPartialDiffeomorph_target_iff _ _
 
 /-- The strict Moser partial isotopy depends smoothly on the final time and the point, on the open
-set of pairs `(t, x)` for which the flow from `(s, x)` is defined up to time `t`. -/
+set of pairs $`(t, x)` for which the flow from $`(s, x)` is defined up to time $`t`. -/
 theorem contMDiffOn_strictMoserPartialDiffeomorph (s : ℝ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun p : ℝ × M ↦ strictMoserPartialDiffeomorph hc hh s p.1 p.2)
@@ -779,13 +815,14 @@ theorem contMDiffOn_strictMoserPartialDiffeomorph (s : ℝ) :
     (((contMDiff_const (c := s)).prodMk contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
     fun _ hp ↦ hp
 
-/-- **The strict Moser theorem along a trajectory.** Let `α_t` be a smooth family of contact forms
-on a boundaryless manifold, `h` a smooth time-dependent function and `x` a point of the source of
-the strict Moser partial isotopy `φ_(s,t)`. If at every time `u` between `s` and `t` the slice
-`h_u` solves the Reeb-direction equation `R_(α_u) h_u = -(∂_t α_u)(R_(α_u))` on a neighbourhood of
-the point `φ_(s,u) x` of the trajectory of `x`, then `φ_(s,t)` pulls `α_t` back to `α_s` at `x`.
-The Reeb-direction equation is assumed only near the trajectory of `x`; `h` must still be smooth
-everywhere. -/
+/-- *The strict Moser theorem along a trajectory.* Let $`\alpha_t` be a smooth family of contact
+forms on a boundaryless manifold, {lean}`h` a smooth time-dependent function and {lean}`x` a point
+of the source of the strict Moser partial isotopy $`\varphi_{s,t}`. If at every time $`u` between
+{lean}`s` and {lean}`t` the slice $`h_u` solves the Reeb-direction equation
+$`R_{\alpha_u} h_u = -(\partial_t \alpha_u)(R_{\alpha_u})` on a neighbourhood of the point
+$`\varphi_{s,u} x` of the trajectory of {lean}`x`, then $`\varphi_{s,t}` pulls $`\alpha_t` back to
+$`\alpha_s` at {lean}`x`. The Reeb-direction equation is assumed only near the trajectory of
+{lean}`x`; {lean}`h` must still be smooth everywhere. -/
 theorem mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc {s t : ℝ} {x : M}
     (hx : x ∈ (strictMoserPartialDiffeomorph hc hh s t).source)
     (hR : ∀ u ∈ Set.uIcc s t, ∀ᶠ y in 𝓝 (strictMoserPartialDiffeomorph hc hh s u x),
@@ -809,10 +846,11 @@ theorem mpullback_strictMoserPartialDiffeomorph_apply_of_forall_mem_uIcc {s t : 
   simpa only [coe_mpullback, hφ] using hpull
 
 include hR in
-/-- **The strict Moser theorem along the domain of the flow.** On a manifold without boundary, let
-`α_t` be a smooth family of contact forms and let `h_t` be a smooth time-dependent function solving
-the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`. On the source of the strict Moser
-partial isotopy `φ_(s,t)`, it pulls `α_t` back to `α_s`. -/
+/-- *The strict Moser theorem along the domain of the flow.* On a manifold without boundary, let
+$`\alpha_t` be a smooth family of contact forms and let $`h_t` be a smooth time-dependent function
+solving the Reeb-direction equation $`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`. On
+the source of the strict Moser partial isotopy $`\varphi_{s,t}`, it pulls $`\alpha_t` back to
+$`\alpha_s`. -/
 theorem mpullback_strictMoserPartialDiffeomorph_apply {s t : ℝ} {x : M}
     (hx : x ∈ (strictMoserPartialDiffeomorph hc hh s t).source) :
     TauCeti.mpullback I I (strictMoserPartialDiffeomorph hc hh s t)
@@ -846,14 +884,15 @@ theorem strictMoserPartialDiffeomorph_apply_eq_self {x : M}
   exact timeDependentFlowOf_eq_self_of_forall_eq_zero
     (contMDiff_strictMoserVectorField hc (n := 1) (by simp) (hh.of_le (by simp))) hx s t
 
-/-- **The relative strict Moser theorem.** Let `α_t` be a smooth family of contact forms on a
-boundaryless manifold and `h` a smooth time-dependent function. Let `K` be a set of points at each
-of which the strict Moser vector field vanishes at all times, and let `U ⊆ ℝ × M` be an open set
-on which `h_t` solves the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` and which
-contains `(u, x)` for every `x ∈ K` and every time `u` between `s` and `t`. Then there is a smooth
-partial diffeomorphism `φ` of `M`, whose source and target are open neighbourhoods of `K`, which
-fixes every point of `K` and pulls `α_t` back to `α_s` on its source. Neither `K` nor `M` need be
-compact, and `K` need not be closed. -/
+/-- *The relative strict Moser theorem.* Let $`\alpha_t` be a smooth family of contact forms on a
+boundaryless manifold and {lean}`h` a smooth time-dependent function. Let {lean}`K` be a set of
+points at each of which the strict Moser vector field vanishes at all times, and let
+$`U \subseteq \mathbb{R} \times M` be an open set on which $`h_t` solves the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` and which contains $`(u, x)` for every
+$`x \in K` and every time $`u` between {lean}`s` and {lean}`t`. Then there is a smooth partial
+diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open neighbourhoods of
+{lean}`K`, which fixes every point of {lean}`K` and pulls $`\alpha_t` back to $`\alpha_s` on its
+source. Neither {lean}`K` nor {lean}`M` need be compact, and {lean}`K` need not be closed. -/
 theorem exists_partialDiffeomorph_mpullback_eq {K : Set M}
     (hK : ∀ x ∈ K, ∀ u, α.strictMoserVectorField h u x = 0) {U : Set (ℝ × M)} (hU : IsOpen U)
     {s t : ℝ} (hKU : ∀ x ∈ K, ∀ u ∈ Set.uIcc s t, (u, x) ∈ U)
@@ -907,17 +946,19 @@ variable [TopologicalSpace.PseudoMetrizableSpace M] [SigmaCompactSpace M]
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S] [IsManifold J ∞ S]
   [BoundarylessManifold J S] [TopologicalSpace.PseudoMetrizableSpace S] {ι : S → M}
 
-/-- **Solving the Reeb-direction equation from a transverse slice.** Let `α_t` be a smooth family
-of contact forms on a boundaryless σ-compact manifold `M`, and let `ι : S → M` be a smooth
-embedding with closed image of a boundaryless manifold of one dimension less, to which every Reeb
-vector field `R_(α_t)` is transverse. Then there is a smooth time-dependent function `h_t`,
-vanishing on the image of `ι` at all times, which solves the Reeb-direction equation
-`R_(α_t) h_t = -(∂_t α_t)(R_(α_t))` on an open neighbourhood of `ℝ × ι(S)` in `ℝ × M`.
+/-- *Solving the Reeb-direction equation from a transverse slice.* Let $`\alpha_t` be a smooth
+family of contact forms on a boundaryless σ-compact manifold {lean}`M`, and let $`\iota : S \to M`
+be a smooth embedding with closed image of a boundaryless manifold of one dimension less, to which
+every Reeb vector field $`R_{\alpha_t}` is transverse. Then there is a smooth time-dependent
+function $`h_t`, vanishing on the image of {lean}`ι` at all times, which solves the Reeb-direction
+equation $`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})` on an open neighbourhood of
+$`\mathbb{R} \times \iota(S)` in $`\mathbb{R} \times M`.
 
-This supplies the function `h` and the open set of
-`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`. It is the transport equation for the
-vertical field `(t, x) ↦ (0, R_(α_t)(x))` on `ℝ × M`, solved near the transverse hypersurface
-`ℝ × ι(S)` (`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`). -/
+This supplies the function $`h` and the open set of
+{name}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq`. It is the transport equation for
+the vertical field $`(t, x) \mapsto (0, R_{\alpha_t}(x))` on $`\mathbb{R} \times M`, solved near the
+transverse hypersurface $`\mathbb{R} \times \iota(S)`
+({name}`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`). -/
 theorem exists_contMDiff_mvfderiv_reebVectorField_eq_of_isTransverseAlong
     (hι : ContMDiff J I ∞ ι) (himm : ∀ s, Function.Injective (mfderiv J I ι s))
     (hind : Topology.IsInducing ι) (hclosed : _root_.IsClosed (Set.range ι))
@@ -971,7 +1012,7 @@ end Transport
 variable [CompactSpace M]
 
 /-- On a compact manifold, the strict Moser vector field of a smooth family of contact forms and a
-`C²` time-dependent function has a complete suspension: its time-dependent flow is defined for all
+$`C^2` time-dependent function has a complete suspension: its time-dependent flow is defined for all
 times. -/
 theorem isCompleteVectorField_timeDependentSuspensionField_strictMoserVectorField
     (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) 2 h) :
@@ -982,11 +1023,12 @@ theorem isCompleteVectorField_timeDependentSuspensionField_strictMoserVectorFiel
 variable (hh : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ h)
 include hh
 
-/-- **The strict Moser isotopy.** On a compact manifold without boundary, the time-dependent flow
-of the strict Moser vector field of a smooth family of contact forms `α_t` and a smooth function
-`h`, from time `s` to time `t`, as a diffeomorphism. When `h_t` solves the Reeb-direction equation
-`R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`, it pulls `α_t` back to `α_s`
-(`TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`). -/
+/-- *The strict Moser isotopy.* On a compact manifold without boundary, the time-dependent flow of
+the strict Moser vector field of a smooth family of contact forms $`\alpha_t` and a smooth function
+{lean}`h`, from time {lean}`s` to time {lean}`t`, as a diffeomorphism. When $`h_t` solves the
+Reeb-direction equation $`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`, it pulls
+$`\alpha_t` back to $`\alpha_s`
+({forward}`TauCeti.SmoothForm.isStrictContactomorphism_strictMoserDiffeomorph`). -/
 def strictMoserDiffeomorph (s t : ℝ) : M ≃ₘ⟮I, I⟯ M :=
   timeDependentFlowDiffeomorph
     (isCompleteVectorField_timeDependentSuspensionField_strictMoserVectorField hc
@@ -998,15 +1040,15 @@ theorem strictMoserDiffeomorph_apply (s t : ℝ) (x : M) :
     strictMoserDiffeomorph hc hh s t x = timeDependentFlowOf (α.strictMoserVectorField h) s t x :=
   timeDependentFlowDiffeomorph_apply _ _ _ s t x
 
-/-- The inverse of the strict Moser isotopy from `s` to `t`, applied to a point, is the strict
-Moser isotopy from `t` to `s`. -/
+/-- The inverse of the strict Moser isotopy from {lean}`s` to {lean}`t`, applied to a point, is the
+strict Moser isotopy from {lean}`t` to {lean}`s`. -/
 theorem strictMoserDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (strictMoserDiffeomorph hc hh s t).symm x = strictMoserDiffeomorph hc hh t s x :=
   (timeDependentFlowDiffeomorph_symm_apply _ _ _ s t x).trans
     (strictMoserDiffeomorph_apply hc hh t s x).symm
 
-/-- The inverse of the strict Moser isotopy from `s` to `t` is the strict Moser isotopy from `t` to
-`s`. -/
+/-- The inverse of the strict Moser isotopy from {lean}`s` to {lean}`t` is the strict Moser isotopy
+from {lean}`t` to {lean}`s`. -/
 @[simp]
 theorem strictMoserDiffeomorph_symm (s t : ℝ) :
     (strictMoserDiffeomorph hc hh s t).symm = strictMoserDiffeomorph hc hh t s :=
@@ -1023,8 +1065,8 @@ theorem strictMoserDiffeomorph_self (s : ℝ) :
     strictMoserDiffeomorph hc hh s s = Diffeomorph.refl I M ∞ :=
   Diffeomorph.ext (strictMoserDiffeomorph_self_apply hc hh s)
 
-/-- The strict Moser isotopy composes: flowing from `r` to `s` and then from `s` to `t` is flowing
-from `r` to `t`. -/
+/-- The strict Moser isotopy composes: flowing from {lean}`r` to {lean}`s` and then from {lean}`s`
+to {lean}`t` is flowing from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem strictMoserDiffeomorph_strictMoserDiffeomorph (r s t : ℝ) (x : M) :
     strictMoserDiffeomorph hc hh s t (strictMoserDiffeomorph hc hh r s x) =
@@ -1035,8 +1077,8 @@ theorem strictMoserDiffeomorph_strictMoserDiffeomorph (r s t : ℝ) (x : M) :
       (hh.of_le (by simp)))
     (contMDiff_strictMoserVectorField hc (n := 1) (by simp) (hh.of_le (by simp))) r s t x
 
-/-- The strict Moser isotopy from `r` to `s` followed by the strict Moser isotopy from `s` to `t`
-is the strict Moser isotopy from `r` to `t`. -/
+/-- The strict Moser isotopy from {lean}`r` to {lean}`s` followed by the strict Moser isotopy from
+{lean}`s` to {lean}`t` is the strict Moser isotopy from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem strictMoserDiffeomorph_trans_strictMoserDiffeomorph (r s t : ℝ) :
     (strictMoserDiffeomorph hc hh r s).trans (strictMoserDiffeomorph hc hh s t) =
@@ -1063,11 +1105,11 @@ theorem strictMoserDiffeomorph_apply_eq_self {x : M} (hx : ∀ u, α.strictMoser
 
 include hR
 
-/-- **The strict Moser theorem for a family of contact forms**, as an identity of forms. On a
-compact manifold without boundary, let `α_t` be a smooth family of contact forms and let `h_t` be a
+/-- *The strict Moser theorem for a family of contact forms*, as an identity of forms. On a compact
+manifold without boundary, let $`\alpha_t` be a smooth family of contact forms and let $`h_t` be a
 smooth time-dependent function solving the Reeb-direction equation
-`R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`. Then the strict Moser isotopy from `s` to `t` pulls `α_t`
-back to `α_s`. -/
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`. Then the strict Moser isotopy from
+{lean}`s` to {lean}`t` pulls $`\alpha_t` back to $`\alpha_s`. -/
 @[simp]
 theorem mpullback_strictMoserDiffeomorph (s t : ℝ) :
     mpullback (strictMoserDiffeomorph hc hh s t) (strictMoserDiffeomorph hc hh s t).contMDiff
@@ -1082,10 +1124,11 @@ theorem mpullback_strictMoserDiffeomorph (s t : ℝ) :
     (isCompleteVectorField_timeDependentSuspensionField_strictMoserVectorField hc
       (hh.of_le (by simp))) s t
 
-/-- **The strict Moser theorem for a family of contact forms.** On a compact manifold without
-boundary, let `α_t` be a smooth family of contact forms and let `h_t` be a smooth time-dependent
-function solving the Reeb-direction equation `R_(α_t) h_t = -(∂_t α_t)(R_(α_t))`. Then the strict
-Moser isotopy from `s` to `t` pulls `α_t` back to `α_s`: it is a strict contactomorphism. -/
+/-- *The strict Moser theorem for a family of contact forms.* On a compact manifold without
+boundary, let $`\alpha_t` be a smooth family of contact forms and let $`h_t` be a smooth
+time-dependent function solving the Reeb-direction equation
+$`R_{\alpha_t} h_t = -(\partial_t \alpha_t)(R_{\alpha_t})`. Then the strict Moser isotopy from
+{lean}`s` to {lean}`t` pulls $`\alpha_t` back to $`\alpha_s`: it is a strict contactomorphism. -/
 theorem isStrictContactomorphism_strictMoserDiffeomorph (s t : ℝ) :
     (strictMoserDiffeomorph hc hh s t).IsStrictContactomorphism
       (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α)

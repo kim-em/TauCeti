@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Euclidean.PolarGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of polar graph separation
 
@@ -14,10 +16,10 @@ A height linear in the unrestricted polar angle separates every pair of distinct
 exactly when its slope is nonzero. At zero slope, distinct deck sheets collapse, as in the
 constant-height non-injectivity theorem on the full polar cover in the basic API.
 
-For the open angular sector `0 < θ < 3π`, the one-turn deck overlap is precisely `0 < θ < π`.
-This illustrates how a domain limits the sheet comparisons available for a multi-valued graph.
-The radial domain `ρ > 1` projects to the exterior of the closed unit disk, the planar domain
-of the upper half-catenoid.
+For the open angular sector $`0 < \theta < 3\pi`, the one-turn deck overlap is precisely
+$`0 < \theta < \pi`. This illustrates how a domain limits the sheet comparisons available for a
+multi-valued graph. The radial domain $`\rho > 1` projects to the exterior of the closed unit disk,
+the planar domain of the upper half-catenoid.
 
 ## References
 
@@ -58,7 +60,8 @@ theorem graph_linearHeight_injective_iff {c : ℝ} :
     exact mul_ne_zero hc (mul_ne_zero (by exact_mod_cast hk)
       (mul_ne_zero (by norm_num) Real.pi_ne_zero))
 
-/-- The one-turn overlap of the open sector `0 < θ < 3π` is the sector `0 < θ < π`. -/
+/-- The one-turn overlap of the open sector $`0 < \theta < 3\pi` is the sector $`0 < \theta < \pi`.
+-/
 @[grind =] theorem mem_overlap_sector_zero_three_pi_one_iff (p : PolarPoint) :
     p ∈ overlap (sector 0 (3 * Real.pi)) 1 ↔ 0 < angle p ∧ angle p < Real.pi := by
   rw [overlap_sector_of_nonneg (by norm_num : (0 : ℤ) ≤ 1)]

@@ -8,35 +8,40 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.MappingCone
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Complexification
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.MappingCocone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of Deligne complexes
 
-A morphism `f : A → B` of real Dolbeault complexes which is a real filtered quasi-isomorphism in
-twist `p` — a quasi-isomorphism on the twisted real parts `A_ℝ(p) → B_ℝ(p)` and on the Hodge
-filtration steps `FᵖA → FᵖB` — induces quasi-isomorphisms of Deligne cones and of Deligne
-complexes. On the complexes `A → B` it is then a quasi-isomorphism too, since `A ≅ A_ℝ(p) ⊞ A_ℝ(p)`
-naturally (`TauCeti.Hodge.DolbeaultComplex.Hom.quasiIso_totalMap_iff`); and whether it is a
+A morphism $`f : A \to B` of real Dolbeault complexes which is a real filtered quasi-isomorphism in
+twist $`p` — a quasi-isomorphism on the twisted real parts
+$`A_{\mathbb{R}}(p) \to B_{\mathbb{R}}(p)` and on the Hodge filtration steps $`F^pA \to F^pB` —
+induces quasi-isomorphisms of Deligne cones and of Deligne complexes. On the complexes $`A \to B` it
+is then a quasi-isomorphism too, since $`A \cong A_{\mathbb{R}}(p) \boxplus A_{\mathbb{R}}(p)`
+naturally ({name}`TauCeti.Hodge.DolbeaultComplex.Hom.quasiIso_totalMap_iff`); and whether it is a
 quasi-isomorphism on the twisted real parts does not depend on the twist
-(`TauCeti.Hodge.DolbeaultComplex.Hom.quasiIso_twistMap_iff`).
+({name}`TauCeti.Hodge.DolbeaultComplex.Hom.quasiIso_twistMap_iff`).
 
-The Deligne cone is the mapping cocone of the Deligne arrow `A_ℝ(p) ⊞ FᵖA ⟶ A`, naturally in `f`,
-so the map of Deligne cones is the shifted map of mapping cones of a commutative square whose
-vertical maps are quasi-isomorphisms; such a map is a quasi-isomorphism by the five lemma
-(`CochainComplex.mappingCone.quasiIso_map`). The Deligne complex `D(A, p)` is homotopy equivalent
-to the Deligne cone, naturally in `f`, which transfers the conclusion to the map of Deligne
-complexes.
+The Deligne cone is the mapping cocone of the Deligne arrow
+$`A_{\mathbb{R}}(p) \boxplus F^pA \to A`, naturally in $`f`, so the map of Deligne cones is the
+shifted map of mapping cones of a commutative square whose vertical maps are quasi-isomorphisms;
+such a map is a quasi-isomorphism by the five lemma
+({name}`CochainComplex.mappingCone.quasiIso_map`). The Deligne complex $`D(A, p)` is homotopy
+equivalent to the Deligne cone, naturally in $`f`, which transfers the conclusion to the map of
+Deligne complexes.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.quasiIso_deligneConeMap`: the induced map of Deligne cones is a
-  quasi-isomorphism.
-* `TauCeti.Hodge.DolbeaultComplex.quasiIso_deligneMap`: the induced map of Deligne complexes is a
-  quasi-isomorphism.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.quasiIso_deligneConeMap`: the induced map of Deligne
+  cones is a quasi-isomorphism.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.quasiIso_deligneMap`: the induced map of Deligne
+  complexes is a quasi-isomorphism.
 
 ## References
 
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Definition 5.9 and Proposition 5.12.
 -/
 
@@ -57,7 +62,8 @@ variable {A : Type u} [AddCommGroup A] [Module ℂ A] {𝒜 : ℤ × ℤ → Sub
   {Y : DolbeaultComplex ℬ}
 
 /-- A morphism of real Dolbeault complexes which is a quasi-isomorphism on the twisted real parts
-`A_ℝ(p)` and on the Hodge filtration steps `FᵖA` induces a quasi-isomorphism of Deligne cones. -/
+$`A_{\mathbb{R}}(p)` and on the Hodge filtration steps $`F^pA` induces a quasi-isomorphism of
+Deligne cones. -/
 instance quasiIso_deligneConeMap (f : Hom X Y) (p : ℤ) [QuasiIso (f.twistMap p)]
     [QuasiIso (f.hodgeFiltrationMap p)] : QuasiIso (deligneConeMap f p) := by
   have := (f.quasiIso_totalMap_iff p).2 inferInstance
@@ -67,10 +73,10 @@ instance quasiIso_deligneConeMap (f : Hom X Y) (p : ℤ) [QuasiIso (f.twistMap p
     (Arrow.isoMk (X.deligneConeIsoMappingCocone p) (Y.deligneConeIsoMappingCocone p)
       (deligneConeMap_comp_deligneConeIsoMappingCocone_hom f p).symm)).2 inferInstance
 
-/-- **The Deligne complex is invariant under real filtered quasi-isomorphisms.** A morphism of real
-Dolbeault complexes which is a quasi-isomorphism on the twisted real parts `A_ℝ(p)` and on the
-Hodge filtration steps `FᵖA` induces a quasi-isomorphism `D(A, p) ⟶ D(B, p)` of Deligne
-complexes. -/
+/-- *The Deligne complex is invariant under real filtered quasi-isomorphisms.* A morphism of real
+Dolbeault complexes which is a quasi-isomorphism on the twisted real parts $`A_{\mathbb{R}}(p)` and
+on the Hodge filtration steps $`F^pA` induces a quasi-isomorphism $`D(A, p) \longrightarrow D(B, p)`
+of Deligne complexes. -/
 instance quasiIso_deligneMap [DirectSum.Decomposition 𝒜] [DirectSum.Decomposition ℬ]
     (f : Hom X Y) (p : ℤ) [QuasiIso (f.twistMap p)] [QuasiIso (f.hodgeFiltrationMap p)] :
     QuasiIso (deligneMap f p) := by

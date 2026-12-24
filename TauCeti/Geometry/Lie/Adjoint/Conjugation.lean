@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Geometry.Diffeomorphism.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth conjugation in a Lie group
@@ -15,19 +18,19 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 This file packages conjugation by an element of a Lie group as a smooth self-diffeomorphism. The
 resulting map from the group to its group of smooth self-diffeomorphisms is a group homomorphism.
 Differentiating each conjugation diffeomorphism at the identity yields the group adjoint action
-developed in subsequent files. With the charts and the group law of `G`, the conjugation-action
-copy `ConjAct G` is itself a Lie group, compact when `G` is, so that the orbit spaces of conjugation
-actions are treated by the quotient manifold theorems for Lie group actions.
+developed in subsequent files. With the charts and the group law of $`G`, the conjugation-action
+copy {forward_lean}`ConjAct G` is itself a Lie group, compact when $`G` is, so that the orbit spaces
+of conjugation actions are treated by the quotient manifold theorems for Lie group actions.
 
 ## Main definitions
 
-* `TauCeti.Lie.conjDiffeomorph`: conjugation by `g` as a smooth diffeomorphism.
-* `TauCeti.Lie.conj`: the conjugation homomorphism into smooth self-diffeomorphisms.
+* {forward}`TauCeti.Lie.conjDiffeomorph`: conjugation by $`g` as a smooth diffeomorphism.
+* {forward}`TauCeti.Lie.conj`: the conjugation homomorphism into smooth self-diffeomorphisms.
 
 ## Main results
 
-* `TauCeti.Lie.instLieGroupConjAct`: `ConjAct G` is a Lie group.
-* `TauCeti.Lie.instCompactSpaceConjAct`: `ConjAct G` is compact when `G` is.
+* {forward}`TauCeti.Lie.instLieGroupConjAct`: {forward_lean}`ConjAct G` is a Lie group.
+* {forward}`TauCeti.Lie.instCompactSpaceConjAct`: {forward_lean}`ConjAct G` is compact when $`G` is.
 -/
 
 public section
@@ -48,8 +51,8 @@ instance instTopologicalSpaceConjAct : TopologicalSpace (ConjAct G) := topG
 /-- The conjugation-action copy of a Lie group carries the original manifold charts. -/
 instance instChartedSpaceConjAct : ChartedSpace H (ConjAct G) := chartsG
 
-/-- The conjugation-action copy of a Lie group, with the charts and the group law of `G`, is a Lie
-group. -/
+/-- The conjugation-action copy of a Lie group, with the charts and the group law of {lean}`G`, is a
+Lie group. -/
 instance instLieGroupConjAct : LieGroup I n (ConjAct G) :=
   -- The topology, charts and group law of `ConjAct G` are by definition those of `G`.
   inferInstanceAs (LieGroup I n G)
@@ -58,9 +61,9 @@ instance instLieGroupConjAct : LieGroup I n (ConjAct G) :=
 instance instCompactSpaceConjAct [CompactSpace G] : CompactSpace (ConjAct G) :=
   inferInstanceAs (CompactSpace G)
 
-/-- **Conjugation is jointly `C^n`.** The map `(g, x) ↦ g * x * g⁻¹` on a Lie group is `C^n` as a
-map out of the product manifold; this is the manifold counterpart of
-`IsTopologicalGroup.continuous_conj_prod`. -/
+/-- *Conjugation is jointly $`C^n`.* The map $`(g, x) \mapsto g \cdot x \cdot g^{-1}` on a Lie group
+is $`C^n` as a map out of the product manifold; this is the manifold counterpart of
+{name}`IsTopologicalGroup.continuous_conj_prod`. -/
 theorem contMDiff_conj_prod :
     ContMDiff (I.prod I) I n (fun p : G × G ↦ p.1 * p.2 * p.1⁻¹) :=
   (contMDiff_fst.mul contMDiff_snd).mul contMDiff_fst.inv
@@ -73,7 +76,8 @@ instance instContMDiffSMulConjAct : ContMDiffSMul I I n (ConjAct G) G where
     change CMDiff n (fun p : G × G ↦ p.1 * p.2 * p.1⁻¹)
     exact contMDiff_conj_prod
 
-/-- Conjugation by `g`, sending `x` to `g * x * g⁻¹`, as a smooth self-diffeomorphism. -/
+/-- Conjugation by {lean}`g`, sending $`x` to $`g \cdot x \cdot g^{-1}`, as a smooth
+self-diffeomorphism. -/
 def conjDiffeomorph (g : G) : G ≃ₘ^n⟮I, I⟯ G :=
   Diffeomorph.smul I I n (ConjAct.toConjAct g)
 
@@ -87,7 +91,7 @@ theorem conjDiffeomorph_symm_apply (g x : G) :
     (conjDiffeomorph (I := I) (n := n) g).symm x = g⁻¹ * x * g :=
   ConjAct.toConjAct_inv_smul g x
 
-/-- Smooth conjugation is a group homomorphism from `G` to its group of smooth
+/-- Smooth conjugation is a group homomorphism from {lean}`G` to its group of smooth
 self-diffeomorphisms. -/
 def conj : G →* TauCeti.Diff I G n where
   toFun := conjDiffeomorph

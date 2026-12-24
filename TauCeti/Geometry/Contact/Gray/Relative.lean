@@ -12,107 +12,118 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Gray stability for families of contact structures
 
-Let `ξ_t` be a smooth family of contact structures on a boundaryless manifold `M`
-(`TauCeti.IsContactDistributionFamily`): near every time and point the hyperplanes are the kernels
-of a smooth family of contact forms, but no global defining form and no coorientation is chosen.
-Gray's stability theorem says that the flow `φ_{s,t}` of its Gray vector field
-(`TauCeti.distributionGrayVectorField`) carries the contact structures into each other:
+Let $`\xi_t` be a smooth family of contact structures on a boundaryless manifold $`M`
+({name}`TauCeti.IsContactDistributionFamily`): near every time and point the hyperplanes are the
+kernels of a smooth family of contact forms, but no global defining form and no coorientation is
+chosen. Gray's stability theorem says that the flow $`\varphi_{s,t}` of its Gray vector field
+({name}`TauCeti.distributionGrayVectorField`) carries the contact structures into each other:
 
-`dφ_{s,t}(ξ_s) = ξ_t`
+$`d\varphi_{s,t}(\xi_s) = \xi_t`
 
 wherever the flow is defined
-(`TauCeti.IsContactDistributionFamily.map_mfderiv_timeDependentFlowOf`). No compactness is needed.
-The flow fixes the points at which the hyperplane does not move, so near any set `K` of such points
-it gives a partial diffeomorphism fixing `K` and carrying `ξ_s` to `ξ_t`
-(`TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`): Gray's partial
-isotopy, the time map of the flow (`TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`).
-On a compact manifold the flow is a global isotopy of diffeomorphisms
-(`TauCeti.IsContactDistributionFamily.grayDiffeomorph`), jointly smooth in both times and the point,
-carrying `ξ_s` onto `ξ_t` (`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`,
-`TauCeti.IsContactDistributionFamily.exists_diffeomorph_map_mfderiv_eq`).
+({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_timeDependentFlowOf`). No compactness is
+needed. The flow fixes the points at which the hyperplane does not move, so near any set $`K` of
+such points it gives a partial diffeomorphism fixing $`K` and carrying $`\xi_s` to $`\xi_t`
+({forward}`TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`): Gray's
+partial isotopy, the time map of the flow
+({forward}`TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`). On a compact manifold the
+flow is a global isotopy of diffeomorphisms
+({forward}`TauCeti.IsContactDistributionFamily.grayDiffeomorph`), jointly smooth in both times and
+the point, carrying $`\xi_s` onto $`\xi_t`
+({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`,
+{forward}`TauCeti.IsContactDistributionFamily.exists_diffeomorph_map_mfderiv_eq`).
 
-Only the times of `[0, 1]` matter for the isotopy from `ξ_0` to `ξ_1`. Let `ξ_t`, `t ∈ ℝ`, be
-hyperplane fields which are jointly smooth, the subspaces `0 × ξ_t(x)` forming a smooth
-distribution on `ℝ × M`, and which are contact structures for `t ∈ [0, 1]`, but perhaps not at
-other times; let `K` be a set of points at which `ξ_t` agrees with `ξ_0` for `t ∈ [0, 1]`.
-**Relative Gray stability** (`TauCeti.exists_relative_isotopy_map_mfderiv_eq`) gives an open set
-`V ⊇ K` and a smooth map `φ : [0, 1] × V → M` with `φ_0 = id`, fixing `K` at the times of
-`[0, 1]`, each `φ_t` an injective local diffeomorphism on `V`, with `dφ_t(ξ_0) = ξ_t` on `V`.
-Neither second countability nor paracompactness of `M` is used. Near every time of `[0, 1]` and
-every point, `ξ` has local defining families, so its Gray vector field is smooth on an open set
-`Ω ⊇ [0, 1] × M` (`TauCeti.IsLocalContactFormFamily.contMDiffAt_distributionGrayVectorField`).
-Without a partition of unity it cannot be cut off to a smooth field on all of `ℝ × M` agreeing
-with it near `[0, 1] × M`, so `φ` is glued from local pieces. Near a point `x₀`, the Gray vector
-field multiplied by `a(t) b(x)`, for a smooth function `a` which is `1` near `[0, 1]` and a
-smooth bump function `b` at `x₀`, is a smooth time-dependent vector field on `M` which agrees with
-the Gray vector field near `[0, 1] × B` for an open set `B ∋ x₀`. Along its trajectories from
-time `0` which stay in `B`, its flow carries the hyperplanes along between times of `[0, 1]`
-(`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`); it fixes the points of `K`
-in `B`, where the field vanishes at the times of `[0, 1]`, and by compactness of `[0, 1]` such
-trajectories start from an open set. Wherever the trajectories of two such pieces meet, both
-fields are the Gray vector field nearby, so the trajectories agree at all times of `[0, 1]`
-(`TauCeti.timeDependentFlowOf_eq_timeDependentFlowOf_of_eventuallyEq`). Hence the pieces glue to
-one map `φ` (`TauCeti.exists_eventuallyEq_timeDependentFlowOf_of_forall_eq`), and two of its
-trajectories meeting at a time of `[0, 1]` start at the same point, which makes each `φ_t`
-injective. As throughout this file, the model `I` is assumed boundaryless
-(`[I.Boundaryless]`), which is stronger than `M` having no boundary
-(`BoundarylessManifold I M`).
+Only the times of $`[0, 1]` matter for the isotopy from $`\xi_0` to $`\xi_1`. Let $`\xi_t`,
+$`t \in \mathbb{R}`, be hyperplane fields which are jointly smooth, the subspaces
+$`0 \times \xi_t(x)` forming a smooth distribution on $`\mathbb{R} \times M`, and which are contact
+structures for $`t \in [0, 1]`, but perhaps not at other times; let $`K` be a set of points at which
+$`\xi_t` agrees with $`\xi_0` for $`t \in [0, 1]`. *Relative Gray stability*
+({forward}`TauCeti.exists_relative_isotopy_map_mfderiv_eq`) gives an open set $`V \supseteq K` and a
+smooth map $`\varphi : [0, 1] \times V \to M` with $`\varphi_0 = id`, fixing $`K` at the times of
+$`[0, 1]`, each $`\varphi_t` an injective local diffeomorphism on $`V`, with
+$`d\varphi_t(\xi_0) = \xi_t` on $`V`. Neither second countability nor paracompactness of $`M` is
+used. Near every time of $`[0, 1]` and every point, $`\xi` has local defining families, so its Gray
+vector field is smooth on an open set $`\Omega \supseteq [0, 1] \times M`
+({name}`TauCeti.IsLocalContactFormFamily.contMDiffAt_distributionGrayVectorField`). Without a
+partition of unity it cannot be cut off to a smooth field on all of $`\mathbb{R} \times M` agreeing
+with it near $`[0, 1] \times M`, so $`\varphi` is glued from local pieces. Near a point $`x_0`, the
+Gray vector field multiplied by $`a(t) b(x)`, for a smooth function $`a` which is $`1` near
+$`[0, 1]` and a smooth bump function $`b` at $`x_0`, is a smooth time-dependent vector field on $`M`
+which agrees with the Gray vector field near $`[0, 1] \times B` for an open set $`B \ni x_0`. Along
+its trajectories from time $`0` which stay in $`B`, its flow carries the hyperplanes along between
+times of $`[0, 1]` ({name}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`); it
+fixes the points of $`K` in $`B`, where the field vanishes at the times of $`[0, 1]`, and by
+compactness of $`[0, 1]` such trajectories start from an open set. Wherever the trajectories of two
+such pieces meet, both fields are the Gray vector field nearby, so the trajectories agree at all
+times of $`[0, 1]` ({name}`TauCeti.timeDependentFlowOf_eq_timeDependentFlowOf_of_eventuallyEq`).
+Hence the pieces glue to one map $`\varphi`
+({name}`TauCeti.exists_eventuallyEq_timeDependentFlowOf_of_forall_eq`), and two of its trajectories
+meeting at a time of $`[0, 1]` start at the same point, which makes each $`\varphi_t` injective. As
+throughout this file, the model $`I` is assumed boundaryless ({name}`ModelWithCorners.Boundaryless`
+for $`I`), which is stronger than $`M` having no boundary ({name}`BoundarylessManifold` for $`I` and
+$`M`).
 
-At a fixed point `x` the differential of Gray's partial isotopy preserves `ξ_s x`, and so acts on
-the contact line `T_x M ⧸ ξ_s x`. If near `x` the hyperplanes are, at all times, the kernels of one
-local defining family whose value at `x` does not move, this action is the identity
-(`TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`): on that open set the
-Gray vector field is the one of the family, whose flow pulls the family back exactly at `x`
-(`TauCeti.SmoothForm.apply_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq`). This
-is how relative Gray stability fixes the contact line along the set where two contact structures
-agree to first order.
+At a fixed point $`x` the differential of Gray's partial isotopy preserves $`\xi_s x`, and so acts
+on the contact line $`T_x M / \xi_s x`. If near $`x` the hyperplanes are, at all times, the kernels
+of one local defining family whose value at $`x` does not move, this action is the identity
+({forward}`TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`): on that open
+set the Gray vector field is the one of the family, whose flow pulls the family back exactly at $`x`
+({name}`TauCeti.SmoothForm.apply_mfderiv_timeDependentFlowOf_grayVectorField_of_forall_apply_eq`).
+This is how relative Gray stability fixes the contact line along the set where two contact
+structures agree to first order.
 
-The proof is local in time and space. Near a time `u₀` and a point `y₀`, the contact structures
-are the kernels of a local defining family `α_t` on an open set `U`, contact for the times of an
-interval `T` around `u₀`. On `U` the Gray vector field is that of `α_t`, so Gray's equation
-`L_{Y_t} α_t + ∂_t α_t = μ_t α_t` holds there at the times of `T`, and along the flow it integrates
-to `φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s` for `s, t ∈ T`
-(`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`). Hence
-the flow maps `ker α_s` into `ker α_t` for nearby times. The flow on `U` is the flow on `M`
-(`TauCeti.timeDependentFlowOf_restrict_opens`), and the two-time composition law propagates the
-local statement along a whole trajectory, by connectedness of its interval of times
-(`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`).
+The proof is local in time and space. Near a time $`u_0` and a point $`y_0`, the contact structures
+are the kernels of a local defining family $`\alpha_t` on an open set $`U`, contact for the times of
+an interval $`T` around $`u_0`. On $`U` the Gray vector field is that of $`\alpha_t`, so Gray's
+equation $`L_{Y_t} \alpha_t + \partial_t \alpha_t = \mu_t \alpha_t` holds there at the times of
+$`T`, and along the flow it integrates to
+$`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s` for
+$`s, t \in T`
+({name}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`).
+Hence the flow maps $`\ker \alpha_s` into $`\ker \alpha_t` for nearby times. The flow on $`U` is the
+flow on $`M` ({name}`TauCeti.timeDependentFlowOf_restrict_opens`), and the two-time composition law
+propagates the local statement along a whole trajectory, by connectedness of its interval of times
+({name}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`).
 
 ## Main definitions
 
-* `TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`: the flow of the Gray vector field
-  from time `s` to time `t`, as a partial diffeomorphism.
-* `TauCeti.IsContactDistributionFamily.grayDiffeomorph`: on a compact manifold, the same flow as a
-  diffeomorphism.
+* {forward}`TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`: the flow of the Gray vector
+  field from time $`s` to time $`t`, as a partial diffeomorphism.
+* {forward}`TauCeti.IsContactDistributionFamily.grayDiffeomorph`: on a compact manifold, the same
+  flow as a diffeomorphism.
 
 ## Main results
 
-* `TauCeti.IsContactDistributionFamily.map_mfderiv_timeDependentFlowOf`: the flow of the Gray
-  vector field carries `ξ_s` to `ξ_t`.
-* `TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`: relative Gray
-  stability near a set of points with stationary contact hyperplanes.
-* `TauCeti.exists_relative_isotopy_map_mfderiv_eq`: relative Gray stability for jointly smooth
-  hyperplane fields which are contact structures for `t ∈ [0, 1]`, by one isotopy on an open
-  neighbourhood of `K`, jointly smooth in time and point.
-* `TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`: Gray's partial isotopy
-  induces the identity on the contact line at a point where a local defining family does not move.
-* `TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`,
-  `TauCeti.IsContactDistributionFamily.exists_diffeomorph_map_mfderiv_eq`: Gray's stability
+* {forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_timeDependentFlowOf`: the flow of the
+  Gray vector field carries $`\xi_s` to $`\xi_t`.
+* {forward}`TauCeti.IsContactDistributionFamily.exists_partialDiffeomorph_map_mfderiv_eq`: relative
+  Gray stability near a set of points with stationary contact hyperplanes.
+* {forward}`TauCeti.exists_relative_isotopy_map_mfderiv_eq`: relative Gray stability for jointly
+  smooth hyperplane fields which are contact structures for $`t \in [0, 1]`, by one isotopy on an
+  open neighbourhood of $`K`, jointly smooth in time and point.
+* {forward}`TauCeti.IsContactDistributionFamily.mkQ_mfderiv_grayPartialDiffeomorph`: Gray's partial
+  isotopy induces the identity on the contact line at a point where a local defining family does not
+  move.
+* {forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`,
+  {forward}`TauCeti.IsContactDistributionFamily.exists_diffeomorph_map_mfderiv_eq`: Gray's stability
   theorem for contact structures on a compact manifold.
-* `TauCeti.IsContactDistributionFamily.contMDiff_grayDiffeomorph`: Gray's isotopy depends smoothly
-  on both times and the point.
+* {forward}`TauCeti.IsContactDistributionFamily.contMDiff_grayDiffeomorph`: Gray's isotopy depends
+  smoothly on both times and the point.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability) and its proof, which works with local defining forms.
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, lecture notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, lecture notes,
   Theorem 3.9 (relative Gray stability near a compact set).
-* J. W. Gray, *Some global properties of contact structures*, Ann. of Math. 69 (1959), 421–450.
+* J. W. Gray, _Some global properties of contact structures_, Ann. of Math. 69 (1959), 421–450.
 -/
 
 public section
@@ -131,12 +142,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   {ξ : ℝ → (x : M) → Submodule ℝ (TangentSpace I x)}
 
-/-- **The local step of Gray's theorem.** Let `X` be a smooth time-dependent vector field which,
-near `(u₀, y₀)`, is the Gray vector field of a family of hyperplane fields `ξ` having a local
-defining family near `u₀` on an open set containing `y₀`. For all times `u` near `u₀`, the flow of
-`X` from `(u₀, y₀)` to time `u` and its differentials map `ξ_{u₀}` into `ξ_u` and `ξ_u` back into
-`ξ_{u₀}`. The field `X` must be smooth everywhere, but it is required to agree with the Gray vector
-field of `ξ` only near `(u₀, y₀)`. -/
+/-- *The local step of Gray's theorem.* Let {lean}`X` be a smooth time-dependent vector field which,
+near $`(u_0, y_0)`, is the Gray vector field of a family of hyperplane fields {lean}`ξ` having a
+local defining family near {lean}`u₀` on an open set containing {lean}`y₀`. For all times $`u` near
+{lean}`u₀`, the flow of {lean}`X` from $`(u_0, y_0)` to time $`u` and its differentials map
+$`\xi_{u_0}` into $`\xi_u` and $`\xi_u` back into $`\xi_{u_0}`. The field {lean}`X` must be smooth
+everywhere, but it is required to agree with the Gray vector field of {lean}`ξ` only near
+$`(u_0, y_0)`. -/
 private theorem eventually_mfderiv_timeDependentFlowOf_mem_of_eventuallyEq
     {X : ℝ → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -203,9 +215,9 @@ namespace IsContactDistributionFamily
 variable (hξ : IsContactDistributionFamily ξ)
 include hξ
 
-/-- **The local step of Gray's theorem.** For all times `u` near `u₀`, the flow of the Gray vector
-field of a smooth family of contact structures `ξ` from `(u₀, y₀)` to time `u` and its
-differentials map `ξ_{u₀}` into `ξ_u` and `ξ_u` back into `ξ_{u₀}`. -/
+/-- *The local step of Gray's theorem.* For all times $`u` near {lean}`u₀`, the flow of the Gray
+vector field of a smooth family of contact structures {lean}`ξ` from $`(u_0, y_0)` to time $`u` and
+its differentials map $`\xi_{u_0}` into $`\xi_u` and $`\xi_u` back into $`\xi_{u_0}`. -/
 private theorem eventually_mfderiv_timeDependentFlowOf_mem (u₀ : ℝ) (y₀ : M) :
     ∀ᶠ u in 𝓝 u₀,
       (∀ v ∈ ξ u₀ y₀, mfderiv I I (timeDependentFlowOf (distributionGrayVectorField ξ) u₀ u) y₀ v ∈
@@ -217,11 +229,11 @@ private theorem eventually_mfderiv_timeDependentFlowOf_mem (u₀ : ℝ) (y₀ : 
   exact eventually_mfderiv_timeDependentFlowOf_mem_of_eventuallyEq
     hξ.contMDiff_distributionGrayVectorField hy₀ hα (.of_forall fun _ ↦ rfl)
 
-/-- **The flow of the Gray vector field carries the contact structures into each other.** If the
-flow `φ` of the Gray vector field of a smooth family of contact structures `ξ` on a boundaryless
-manifold runs from `(s, x)` up to time `t`, then its differential at `x` maps the hyperplane `ξ_s`
-at `x` onto the hyperplane `ξ_t` at `φ_{s,t} x`. No compactness, global defining form or
-coorientation is needed. -/
+/-- *The flow of the Gray vector field carries the contact structures into each other.* If the flow
+$`\varphi` of the Gray vector field of a smooth family of contact structures {lean}`ξ` on a
+boundaryless manifold runs from $`(s, x)` up to time {lean}`t`, then its differential at {lean}`x`
+maps the hyperplane $`\xi_s` at {lean}`x` onto the hyperplane $`\xi_t` at $`\varphi_{s,t} x`. No
+compactness, global defining form or coorientation is needed. -/
 theorem map_mfderiv_timeDependentFlowOf {s t : ℝ} {x : M}
     (h : ((s, t), x) ∈ timeDependentFlowDomain (distributionGrayVectorField ξ)) :
     (ξ s x).map
@@ -231,10 +243,10 @@ theorem map_mfderiv_timeDependentFlowOf {s t : ℝ} {x : M}
     (hξ.contMDiff_distributionGrayVectorField.of_le (by simp))
     (eventually_mfderiv_timeDependentFlowOf_mem hξ) h
 
-/-- **The flow of the Gray vector field preserves the contact structures.** If the flow of the
-Gray vector field of a smooth family of contact structures is defined from `(s, x)` up to time
-`t`, its differential at `x` maps every vector of `ξ_s` at `x` to a vector of `ξ_t` at the image
-point. -/
+/-- *The flow of the Gray vector field preserves the contact structures.* If the flow of the Gray
+vector field of a smooth family of contact structures is defined from $`(s, x)` up to time
+{lean}`t`, its differential at {lean}`x` maps every vector of $`\xi_s` at {lean}`x` to a vector of
+$`\xi_t` at the image point. -/
 theorem mfderiv_timeDependentFlowOf_mem {s t : ℝ} {x : M}
     (h : ((s, t), x) ∈ timeDependentFlowDomain (distributionGrayVectorField ξ))
     {v : TangentSpace I x} (hv : v ∈ ξ s x) :
@@ -244,11 +256,11 @@ theorem mfderiv_timeDependentFlowOf_mem {s t : ℝ} {x : M}
 
 /-! ### Gray's partial isotopy and relative Gray stability -/
 
-/-- **Gray's partial isotopy** of a smooth family of contact structures: the time-dependent flow
-of its Gray vector field from time `s` to time `t`, as a smooth partial diffeomorphism of `M`. It
-carries `ξ_s` to `ξ_t` on its source
-(`TauCeti.IsContactDistributionFamily.map_mfderiv_grayPartialDiffeomorph`), whose points are those
-from which the flow is defined up to time `t`. -/
+/-- *Gray's partial isotopy* of a smooth family of contact structures: the time-dependent flow of
+its Gray vector field from time {lean}`s` to time {lean}`t`, as a smooth partial diffeomorphism of
+{lean}`M`. It carries $`\xi_s` to $`\xi_t` on its source
+({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayPartialDiffeomorph`), whose points
+are those from which the flow is defined up to time {lean}`t`. -/
 def grayPartialDiffeomorph (s t : ℝ) : PartialDiffeomorph I I M M ∞ :=
   timeDependentFlowPartialDiffeomorph le_top hξ.contMDiff_distributionGrayVectorField s t
 
@@ -263,24 +275,24 @@ theorem coe_grayPartialDiffeomorph (s t : ℝ) :
     ⇑(hξ.grayPartialDiffeomorph s t) = timeDependentFlowOf (distributionGrayVectorField ξ) s t :=
   funext (hξ.grayPartialDiffeomorph_apply s t)
 
-/-- The inverse of Gray's partial isotopy from `s` to `t` is the time-dependent flow of the Gray
-vector field from `t` to `s`. -/
+/-- The inverse of Gray's partial isotopy from {lean}`s` to {lean}`t` is the time-dependent flow of
+the Gray vector field from {lean}`t` to {lean}`s`. -/
 @[simp]
 theorem grayPartialDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (hξ.grayPartialDiffeomorph s t).toPartialEquiv.symm x =
       timeDependentFlowOf (distributionGrayVectorField ξ) t s x :=
   timeDependentFlowPartialDiffeomorph_symm_apply _ _ s t x
 
-/-- A point lies in the source of Gray's partial isotopy from `s` to `t` exactly when the flow of
-the Gray vector field from `(s, x)` is defined up to time `t`. -/
+/-- A point lies in the source of Gray's partial isotopy from {lean}`s` to {lean}`t` exactly when
+the flow of the Gray vector field from $`(s, x)` is defined up to time {lean}`t`. -/
 @[simp]
 theorem mem_grayPartialDiffeomorph_source_iff {s t : ℝ} {x : M} :
     x ∈ (hξ.grayPartialDiffeomorph s t).source ↔
       ((s, t), x) ∈ timeDependentFlowDomain (distributionGrayVectorField ξ) :=
   mem_timeDependentFlowPartialDiffeomorph_source_iff _ _
 
-/-- A point lies in the target of Gray's partial isotopy from `s` to `t` exactly when the flow of
-the Gray vector field from `(t, x)` is defined back to time `s`. -/
+/-- A point lies in the target of Gray's partial isotopy from {lean}`s` to {lean}`t` exactly when
+the flow of the Gray vector field from $`(t, x)` is defined back to time {lean}`s`. -/
 @[simp]
 theorem mem_grayPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
     x ∈ (hξ.grayPartialDiffeomorph s t).target ↔
@@ -288,7 +300,7 @@ theorem mem_grayPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
   mem_timeDependentFlowPartialDiffeomorph_target_iff _ _
 
 /-- Gray's partial isotopy depends smoothly on the final time and the point, on the open set of
-pairs `(t, x)` for which the flow from `(s, x)` is defined up to time `t`. -/
+pairs $`(t, x)` for which the flow from $`(s, x)` is defined up to time $`t`. -/
 theorem contMDiffOn_grayPartialDiffeomorph (s : ℝ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ hξ.grayPartialDiffeomorph s p.1 p.2)
       {p | ((s, p.1), p.2) ∈ timeDependentFlowDomain (distributionGrayVectorField ξ)} := by
@@ -297,8 +309,8 @@ theorem contMDiffOn_grayPartialDiffeomorph (s : ℝ) :
     (((contMDiff_const (c := s)).prodMk contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
     fun _ hp ↦ hp
 
-/-- **Gray's stability theorem on the source of the partial isotopy.** Gray's partial isotopy from
-`s` to `t` carries `ξ_s` onto `ξ_t` at every point of its source. -/
+/-- *Gray's stability theorem on the source of the partial isotopy.* Gray's partial isotopy from
+{lean}`s` to {lean}`t` carries $`\xi_s` onto $`\xi_t` at every point of its source. -/
 theorem map_mfderiv_grayPartialDiffeomorph {s t : ℝ} {x : M}
     (hx : x ∈ (hξ.grayPartialDiffeomorph s t).source) :
     (ξ s x).map (mfderiv I I (hξ.grayPartialDiffeomorph s t) x).toLinearMap =
@@ -306,22 +318,22 @@ theorem map_mfderiv_grayPartialDiffeomorph {s t : ℝ} {x : M}
   rw [coe_grayPartialDiffeomorph]
   exact hξ.map_mfderiv_timeDependentFlowOf ((hξ.mem_grayPartialDiffeomorph_source_iff).1 hx)
 
-/-- A point at which the contact hyperplane `ξ_u` is the same for all times lies in the source of
+/-- A point at which the contact hyperplane $`\xi_u` is the same for all times lies in the source of
 Gray's partial isotopy between any two times. -/
 theorem mem_grayPartialDiffeomorph_source {x : M} (hx : ∀ u, ξ u x = ξ 0 x) (s t : ℝ) :
     x ∈ (hξ.grayPartialDiffeomorph s t).source :=
   (hξ.mem_grayPartialDiffeomorph_source_iff).2 (mem_timeDependentFlowDomain_of_forall_eq_zero
     (hξ.distributionGrayVectorField_eq_zero_of_forall_eq hx) s t)
 
-/-- A point at which the contact hyperplane `ξ_u` is the same for all times lies in the target of
+/-- A point at which the contact hyperplane $`\xi_u` is the same for all times lies in the target of
 Gray's partial isotopy between any two times. -/
 theorem mem_grayPartialDiffeomorph_target {x : M} (hx : ∀ u, ξ u x = ξ 0 x) (s t : ℝ) :
     x ∈ (hξ.grayPartialDiffeomorph s t).target :=
   (hξ.mem_grayPartialDiffeomorph_target_iff).2 (mem_timeDependentFlowDomain_of_forall_eq_zero
     (hξ.distributionGrayVectorField_eq_zero_of_forall_eq hx) t s)
 
-/-- Gray's partial isotopy fixes every point at which the contact hyperplane `ξ_u` is the same for
-all times. -/
+/-- Gray's partial isotopy fixes every point at which the contact hyperplane $`\xi_u` is the same
+for all times. -/
 theorem grayPartialDiffeomorph_apply_eq_self {x : M} (hx : ∀ u, ξ u x = ξ 0 x) (s t : ℝ) :
     hξ.grayPartialDiffeomorph s t x = x := by
   rw [grayPartialDiffeomorph_apply]
@@ -329,11 +341,11 @@ theorem grayPartialDiffeomorph_apply_eq_self {x : M} (hx : ∀ u, ξ u x = ξ 0 
     (hξ.contMDiff_distributionGrayVectorField.of_le (by simp))
     (hξ.distributionGrayVectorField_eq_zero_of_forall_eq hx) s t
 
-/-- **Gray's partial isotopy induces the identity on the contact line where a defining family does
-not move.** Let `α` be a local defining family of `ξ` near every time, on an open set `U ∋ x`, whose
-value at `x` does not depend on the time. Then Gray's partial isotopy from `s` to `t`, which fixes
-`x`, has a differential at `x` inducing the identity on the contact line `T_x M ⧸ ξ_s x`: it
-preserves the value of `α_s` at `x`. -/
+/-- *Gray's partial isotopy induces the identity on the contact line where a defining family does
+not move.* Let {lean}`α` be a local defining family of {lean}`ξ` near every time, on an open set
+$`U \ni x`, whose value at {lean}`x` does not depend on the time. Then Gray's partial isotopy from
+{lean}`s` to {lean}`t`, which fixes {lean}`x`, has a differential at {lean}`x` inducing the identity
+on the contact line $`T_x M / \xi_s x`: it preserves the value of $`\alpha_s` at {lean}`x`. -/
 theorem mkQ_mfderiv_grayPartialDiffeomorph {U : Opens M} {x : M} (hxU : x ∈ U)
     {α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × U) ℝ 1} (hα : ∀ t, IsLocalContactFormFamily ξ U α t)
     (hx : ∀ u, (SmoothForm.mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).val
@@ -369,14 +381,15 @@ theorem mkQ_mfderiv_grayPartialDiffeomorph {U : Opens M} {x : M} (hxU : x ∈ U)
   -- both the model space `E`, which is how `hpres`, stated in `U`, closes the goal in `M`.
   exact (ContinuousAlternatingMap.map_vecCons_sub _ _ _ ![]).trans (sub_eq_zero.2 hpres)
 
-/-- **Relative Gray stability for contact structures.** Let `ξ_t` be a smooth family of contact
-structures on a boundaryless manifold, and let `K` be a set of points at each of which the contact
-hyperplane `ξ_t` is the same for all times. Then for all times `s` and `t` there is a smooth partial
-diffeomorphism `φ` of `M`, whose source and target are open neighbourhoods of `K`, which fixes
-every point of `K` and whose differential carries `ξ_s` onto `ξ_t` at every point of its source.
-It is Gray's partial isotopy `TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`.
-Neither `K` nor `M` need be compact, `K` need not be closed, and no global defining form or
-coorientation of `ξ` is needed. -/
+/-- *Relative Gray stability for contact structures.* Let $`\xi_t` be a smooth family of contact
+structures on a boundaryless manifold, and let {lean}`K` be a set of points at each of which the
+contact hyperplane $`\xi_t` is the same for all times. Then for all times {lean}`s` and {lean}`t`
+there is a smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open
+neighbourhoods of {lean}`K`, which fixes every point of {lean}`K` and whose differential carries
+$`\xi_s` onto $`\xi_t` at every point of its source. It is Gray's partial isotopy
+{name}`TauCeti.IsContactDistributionFamily.grayPartialDiffeomorph`. Neither {lean}`K` nor {lean}`M`
+need be compact, {lean}`K` need not be closed, and no global defining form or coorientation of
+{lean}`ξ` is needed. -/
 theorem exists_partialDiffeomorph_map_mfderiv_eq {K : Set M} (hK : ∀ x ∈ K, ∀ u, ξ u x = ξ 0 x)
     (s t : ℝ) :
     ∃ φ : PartialDiffeomorph I I M M ∞, K ⊆ φ.source ∧ K ⊆ φ.target ∧ (∀ x ∈ K, φ x = x) ∧
@@ -397,10 +410,10 @@ theorem isCompleteVectorField_timeDependentSuspensionField_distributionGrayVecto
   isCompleteVectorField_timeDependentSuspensionField
     (hξ.contMDiff_distributionGrayVectorField.of_le (by simp)) isCompact_univ (by simp)
 
-/-- **Gray's isotopy** of a smooth family of contact structures on a compact manifold without
-boundary: the time-dependent flow of its Gray vector field from time `s` to time `t`, as a
-diffeomorphism. It carries `ξ_s` onto `ξ_t`
-(`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`). -/
+/-- *Gray's isotopy* of a smooth family of contact structures on a compact manifold without
+boundary: the time-dependent flow of its Gray vector field from time {lean}`s` to time {lean}`t`, as
+a diffeomorphism. It carries $`\xi_s` onto $`\xi_t`
+({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeomorph`). -/
 def grayDiffeomorph (s t : ℝ) : M ≃ₘ⟮I, I⟯ M :=
   timeDependentFlowDiffeomorph
     hξ.isCompleteVectorField_timeDependentSuspensionField_distributionGrayVectorField le_top
@@ -416,7 +429,8 @@ theorem coe_grayDiffeomorph (s t : ℝ) :
     ⇑(hξ.grayDiffeomorph s t) = timeDependentFlowOf (distributionGrayVectorField ξ) s t :=
   funext (hξ.grayDiffeomorph_apply s t)
 
-/-- The inverse of Gray's isotopy from `s` to `t` is Gray's isotopy from `t` to `s`. -/
+/-- The inverse of Gray's isotopy from {lean}`s` to {lean}`t` is Gray's isotopy from {lean}`t` to
+{lean}`s`. -/
 @[simp]
 theorem grayDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (hξ.grayDiffeomorph s t).symm x = hξ.grayDiffeomorph t s x :=
@@ -427,8 +441,8 @@ theorem grayDiffeomorph_symm_apply (s t : ℝ) (x : M) :
 theorem grayDiffeomorph_self (s : ℝ) (x : M) : hξ.grayDiffeomorph s s x = x := by
   rw [grayDiffeomorph_apply, timeDependentFlowOf_self]
 
-/-- Gray's isotopy composes: flowing from `r` to `s` and then from `s` to `t` is flowing from `r`
-to `t`. -/
+/-- Gray's isotopy composes: flowing from {lean}`r` to {lean}`s` and then from {lean}`s` to
+{lean}`t` is flowing from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem grayDiffeomorph_grayDiffeomorph (r s t : ℝ) (x : M) :
     hξ.grayDiffeomorph s t (hξ.grayDiffeomorph r s x) = hξ.grayDiffeomorph r t x := by
@@ -446,9 +460,9 @@ theorem contMDiff_grayDiffeomorph :
     hξ.isCompleteVectorField_timeDependentSuspensionField_distributionGrayVectorField le_top
     hξ.contMDiff_distributionGrayVectorField
 
-/-- **Gray's stability theorem on a compact manifold.** On a compact manifold without boundary,
-Gray's isotopy of a smooth family of contact structures carries `ξ_s` onto `ξ_t` at every point:
-it is a contactomorphism from `ξ_s` to `ξ_t`. -/
+/-- *Gray's stability theorem on a compact manifold.* On a compact manifold without boundary, Gray's
+isotopy of a smooth family of contact structures carries $`\xi_s` onto $`\xi_t` at every point: it
+is a contactomorphism from $`\xi_s` to $`\xi_t`. -/
 theorem map_mfderiv_grayDiffeomorph (s t : ℝ) (x : M) :
     (ξ s x).map (mfderiv I I (hξ.grayDiffeomorph s t) x).toLinearMap =
       ξ t (hξ.grayDiffeomorph s t x) := by
@@ -457,7 +471,7 @@ theorem map_mfderiv_grayDiffeomorph (s t : ℝ) (x : M) :
     hξ.isCompleteVectorField_timeDependentSuspensionField_distributionGrayVectorField).symm ▸
       mem_univ _)
 
-/-- Gray's isotopy fixes every point at which the contact hyperplane `ξ_u` is the same for all
+/-- Gray's isotopy fixes every point at which the contact hyperplane $`\xi_u` is the same for all
 times. -/
 theorem grayDiffeomorph_apply_eq_self {x : M} (hx : ∀ u, ξ u x = ξ 0 x) (s t : ℝ) :
     hξ.grayDiffeomorph s t x = x := by
@@ -466,11 +480,12 @@ theorem grayDiffeomorph_apply_eq_self {x : M} (hx : ∀ u, ξ u x = ξ 0 x) (s t
     (hξ.contMDiff_distributionGrayVectorField.of_le (by simp))
     (hξ.distributionGrayVectorField_eq_zero_of_forall_eq hx) s t
 
-/-- **Gray's stability theorem for contact structures.** On a compact boundaryless manifold, a
-smooth family of contact structures `ξ_t` is carried along by an isotopy: there are diffeomorphisms
-`φ_{s,t}`, jointly smooth in both times and the point, with `φ_{s,s} = id`, whose differentials
-carry `ξ_s` onto `ξ_t`. It is Gray's isotopy `TauCeti.IsContactDistributionFamily.grayDiffeomorph`.
-No global defining form or coorientation of `ξ` is needed. -/
+/-- *Gray's stability theorem for contact structures.* On a compact boundaryless manifold, a smooth
+family of contact structures $`\xi_t` is carried along by an isotopy: there are diffeomorphisms
+$`\varphi_{s,t}`, jointly smooth in both times and the point, with $`\varphi_{s,s} = id`, whose
+differentials carry $`\xi_s` onto $`\xi_t`. It is Gray's isotopy
+{name}`TauCeti.IsContactDistributionFamily.grayDiffeomorph`. No global defining form or
+coorientation of {lean}`ξ` is needed. -/
 theorem exists_diffeomorph_map_mfderiv_eq :
     ∃ φ : ℝ → ℝ → M ≃ₘ⟮I, I⟯ M,
       ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞ (fun p : (ℝ × ℝ) × M ↦ φ p.1.1 p.1.2 p.2) ∧
@@ -481,16 +496,17 @@ theorem exists_diffeomorph_map_mfderiv_eq :
 
 end IsContactDistributionFamily
 
-/-! ### Relative Gray stability for families which are contact on `[0, 1]` -/
+/-! ### Relative Gray stability for families which are contact on $`[0, 1]` -/
 
 section Interval
 
 variable {X Y : ℝ → (x : M) → TangentSpace I x} {B B' : Set M}
 
-/-- **The flow of a field which is the Gray vector field along a trajectory.** Let `X` be a smooth
-time-dependent vector field which, near every time `t ∈ [0, 1]` and every point of a set `B`, is
-the Gray vector field of `ξ`, where `ξ` has local defining families. Along a trajectory of `X` from
-time `0` which stays in `B` at the times of `[0, 1]`, the flow of `X` carries `ξ_0` onto `ξ_t`. -/
+/-- *The flow of a field which is the Gray vector field along a trajectory.* Let {lean}`X` be a
+smooth time-dependent vector field which, near every time $`t \in [0, 1]` and every point of a set
+{lean}`B`, is the Gray vector field of {lean}`ξ`, where {lean}`ξ` has local defining families. Along
+a trajectory of {lean}`X` from time $`0` which stays in {lean}`B` at the times of $`[0, 1]`, the
+flow of {lean}`X` carries $`\xi_0` onto $`\xi_t`. -/
 private theorem map_mfderiv_timeDependentFlowOf_of_eventuallyEq
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -511,10 +527,10 @@ private theorem map_mfderiv_timeDependentFlowOf_of_eventuallyEq
     ⟨le_rfl, zero_le_one⟩ ht (fun u hu _ ↦ ⟨trivial, (hx u hu).2⟩) (hx t ht).1
 
 omit [T2Space M] in
-/-- **A field which is the Gray vector field vanishes where the hyperplanes do not move.** If `X`
-is, near the times of `[0, 1]` and the points of `B`, the Gray vector field of `ξ`, then `X`
-vanishes at the times of `[0, 1]` at every point of `B` at which `ξ_t` agrees with `ξ_0` for
-`t ∈ [0, 1]`. -/
+/-- *A field which is the Gray vector field vanishes where the hyperplanes do not move.* If
+{lean}`X` is, near the times of $`[0, 1]` and the points of {lean}`B`, the Gray vector field of
+{lean}`ξ`, then {lean}`X` vanishes at the times of $`[0, 1]` at every point of {lean}`B` at which
+$`\xi_t` agrees with $`\xi_0` for $`t \in [0, 1]`. -/
 private theorem eq_zero_of_eventuallyEq_distributionGrayVectorField {x : M}
     (hXB : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ B,
       (∃ U : Opens M, x ∈ U ∧
@@ -529,11 +545,11 @@ private theorem eq_zero_of_eventuallyEq_distributionGrayVectorField {x : M}
   filter_upwards [self_mem_nhdsWithin] with v hv
   rw [hagree v hv, hagree u hu]
 
-/-- **Two fields which are the Gray vector field have the same trajectories.** Let `X` and `Y` be
-smooth time-dependent vector fields which are the Gray vector field of `ξ` near the times of
-`[0, 1]` and the points of `B`, respectively `B'`. If a trajectory of `X` from time `0` staying in
-`B` and a trajectory of `Y` from time `0` staying in `B'` meet at one time of `[0, 1]`, they agree
-at all times of `[0, 1]`. -/
+/-- *Two fields which are the Gray vector field have the same trajectories.* Let {lean}`X` and
+{lean}`Y` be smooth time-dependent vector fields which are the Gray vector field of {lean}`ξ` near
+the times of $`[0, 1]` and the points of {lean}`B`, respectively {lean}`B'`. If a trajectory of
+{lean}`X` from time $`0` staying in {lean}`B` and a trajectory of {lean}`Y` from time $`0` staying
+in {lean}`B'` meet at one time of $`[0, 1]`, they agree at all times of $`[0, 1]`. -/
 private theorem timeDependentFlowOf_eq_of_eventuallyEq_distributionGrayVectorField
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -563,13 +579,13 @@ variable (hsmooth : IsContMDiffDistribution (𝓘(ℝ, ℝ).prod I) ∞ (Module.
   (hcontact : ∀ t ∈ Set.Icc (0 : ℝ) 1, IsContactDistribution I ∞ (ξ t))
 include hsmooth hcontact
 
-/-- **A Gray vector field cut off near a point.** For jointly smooth hyperplane fields `ξ_t` which
-are contact structures for `t ∈ [0, 1]`, and a point `x₀`, there are a smooth time-dependent vector
-field `X` on `M` and an open set `B ∋ x₀` such that near every time `t ∈ [0, 1]` and every point
-`x ∈ B`, `X` is the Gray vector field of `ξ`, and `ξ` has a local defining family near `t` on an
-open set containing `x`. It is the Gray vector field multiplied by `a(t) b(x)`, for a smooth
-function `a` which is `1` near `[0, 1]` and a smooth bump function `b` at `x₀`, supported where `ξ`
-has local defining families. -/
+/-- *A Gray vector field cut off near a point.* For jointly smooth hyperplane fields $`\xi_t` which
+are contact structures for $`t \in [0, 1]`, and a point {lean}`x₀`, there are a smooth
+time-dependent vector field $`X` on {lean}`M` and an open set $`B \ni x_0` such that near every time
+$`t \in [0, 1]` and every point $`x \in B`, $`X` is the Gray vector field of {lean}`ξ`, and
+{lean}`ξ` has a local defining family near $`t` on an open set containing $`x`. It is the Gray
+vector field multiplied by $`a(t) b(x)`, for a smooth function $`a` which is $`1` near $`[0, 1]` and
+a smooth bump function $`b` at {lean}`x₀`, supported where {lean}`ξ` has local defining families. -/
 private theorem exists_contMDiff_eventuallyEq_distributionGrayVectorField (x₀ : M) :
     ∃ X : ℝ → (x : M) → TangentSpace I x,
       ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -623,19 +639,21 @@ private theorem exists_contMDiff_eventuallyEq_distributionGrayVectorField (x₀ 
     have hb1 : b q.2 = 1 := interior_subset hq.2
     simp [ρ, (ha1 q.1).1 (subset_closure hq.1), hb1]
 
-/-- **Relative Gray stability for jointly smooth hyperplane fields which are contact on
-`[0, 1]`.** Let `ξ_t`, `t ∈ ℝ`, be hyperplane fields on a Hausdorff manifold `M` modelled on a
-boundaryless model `I` (`[I.Boundaryless]`, stronger than `BoundarylessManifold I M`), jointly
-smooth in the sense that the subspaces `0 × ξ_t(x)` form a smooth distribution on `ℝ × M` of
-rank `dim M - 1`, such that `ξ_t` is a contact structure for every `t ∈ [0, 1]`, and let `K`
-be a set of points at which `ξ_t` agrees with `ξ_0` for every `t ∈ [0, 1]`. Then there are an
-open set `V ⊇ K` and a smooth map `φ : [0, 1] × V → M` with `φ_0 = id`, fixing `K` at all times
-`t ∈ [0, 1]`, each `φ_t` an injective local diffeomorphism on `V` (so a diffeomorphism of `V` onto
-an open subset of `M`), whose differentials carry `ξ_0` onto `ξ_t`.
+/-- *Relative Gray stability for jointly smooth hyperplane fields which are contact on $`[0, 1]`.*
+Let $`\xi_t`, $`t \in \mathbb{R}`, be hyperplane fields on a Hausdorff manifold {lean}`M` modelled
+on a boundaryless model {lean}`I` ({lean}`[I.Boundaryless]`, stronger than
+{lean}`BoundarylessManifold I M`), jointly smooth in the sense that the subspaces
+$`0 \times \xi_t(x)` form a smooth distribution on $`\mathbb{R} \times M` of rank $`\dim M - 1`,
+such that $`\xi_t` is a contact structure for every $`t \in [0, 1]`, and let {lean}`K` be a set of
+points at which $`\xi_t` agrees with $`\xi_0` for every $`t \in [0, 1]`. Then there are an open set
+$`V \supseteq K` and a smooth map $`\varphi : [0, 1] \times V \to M` with $`\varphi_0 = id`, fixing
+{lean}`K` at all times $`t \in [0, 1]`, each $`\varphi_t` an injective local diffeomorphism on $`V`
+(so a diffeomorphism of $`V` onto an open subset of {lean}`M`), whose differentials carry $`\xi_0`
+onto $`\xi_t`.
 
-Nothing is assumed at times outside `[0, 1]`, neither `K` nor `M` need be compact, `M` need not be
-second countable or paracompact, `K` need not be closed, and no global defining form or
-coorientation is needed. -/
+Nothing is assumed at times outside $`[0, 1]`, neither {lean}`K` nor {lean}`M` need be compact,
+{lean}`M` need not be second countable or paracompact, {lean}`K` need not be closed, and no global
+defining form or coorientation is needed. -/
 theorem exists_relative_isotopy_map_mfderiv_eq {K : Set M}
     (hagree : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ξ t x = ξ 0 x) :
     ∃ V : Set M, IsOpen V ∧ K ⊆ V ∧ ∃ φ : ℝ → M → M,

@@ -12,6 +12,9 @@ public import TauCeti.Analysis.Sobolev.W1p.ContDiff
 public import TauCeti.Geometry.Euclidean.MinimalGraph.Equation.Linearization
 import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak linearization of the minimal graph equation at finite regularity
@@ -24,15 +27,15 @@ has a native H¹ realization with the same value and gradient almost everywhere 
 zero principal energy pairing against every H¹₀ test. This weak equation
 supplies the solution input for divergence-form interior estimates on the height derivatives.
 The weak equation holds on finite-dimensional real inner-product spaces; the H¹ realization
-and its matrix energy pairing are stated in `EuclideanSpace ℝ ι`.
+and its matrix energy pairing are stated in {forward_lean}`EuclideanSpace ℝ ι`.
 
 Adapted from Otis Chodosh's finite-regularity formalization in ColdingMinicozziTheory,
-[`f2d78185`](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/f2d78185).
+[commit f2d78185](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/f2d78185).
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Lemma 19.1.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Lemma 19.1.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 13.
 -/
 

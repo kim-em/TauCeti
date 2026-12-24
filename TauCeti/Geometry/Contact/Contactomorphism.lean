@@ -12,89 +12,100 @@ public import TauCeti.Geometry.Manifold.Distribution.Coorientation.Pullback
 public import TauCeti.Geometry.Manifold.Distribution.Coorientation.Quotient.Pullback
 import TauCeti.Geometry.Contact.Family
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contactomorphisms
 
-Let `α` be a one-form on `M`, `β` a one-form on `N`, and `e : M ≃ N` a diffeomorphism. There are
-three successively stronger ways in which `e` can respect the contact data, distinguished in
-Geiges' book:
+Let $`\alpha` be a one-form on $`M`, $`\beta` a one-form on $`N`, and $`e : M \simeq N` a
+diffeomorphism. There are three successively stronger ways in which $`e` can respect the contact
+data, distinguished in Geiges' book:
 
-* `e` is a **contactomorphism** (`Diffeomorph.IsContactomorphism`) when it carries the hyperplane
-  field `ker α` onto `ker β`, that is, when `e^* β` and `α` have the same kernels. Only the
-  hyperplane fields enter, not the forms.
-* `e` **preserves the coorientation** (`Diffeomorph.PreservesCoorientation`) when `e^* β` is a
-  positive multiple of `α` at every point. The coorientation of `ker α` given by `α` is then
-  carried to the coorientation of `ker β` given by `β`.
-* `e` is a **strict contactomorphism** (`Diffeomorph.IsStrictContactomorphism`) when
-  `e^* β = α`.
+* $`e` is a *contactomorphism* ({forward}`Diffeomorph.IsContactomorphism`) when it carries the
+  hyperplane field $`\ker \alpha` onto $`\ker \beta`, that is, when $`e^* \beta` and $`\alpha` have
+  the same kernels. Only the hyperplane fields enter, not the forms.
+* $`e` *preserves the coorientation* ({forward}`Diffeomorph.PreservesCoorientation`) when
+  $`e^* \beta` is a positive multiple of $`\alpha` at every point. The coorientation of
+  $`\ker \alpha` given by $`\alpha` is then carried to the coorientation of $`\ker \beta` given by
+  $`\beta`.
+* $`e` is a *strict contactomorphism* ({forward}`Diffeomorph.IsStrictContactomorphism`) when
+  $`e^* \beta = \alpha`.
 
-Each notion is closed under identities, composition and inverses, and each implies the previous
-one. When `α` vanishes nowhere the first two are expressed by a smooth multiplier: `e` is a
-contactomorphism exactly when `e^* β = f α` for a unique nowhere vanishing smooth function `f`
-(`Diffeomorph.isContactomorphism_iff_existsUnique_fun_smul`), and it preserves the coorientation
-exactly when moreover `f > 0` (`Diffeomorph.preservesCoorientation_iff_exists_fun_smul`). On a
-connected manifold the multiplier has constant sign, so a contactomorphism preserves either the
-coorientation given by `β` or the opposite one given by `-β`
-(`Diffeomorph.IsContactomorphism.preservesCoorientation_or_neg`). For nowhere vanishing forms
-with kernels `D` and `D'` and `D = e^* D'`, preserving the coorientation is the same as pulling
-the coorientation of `D'` given by `β` back to the coorientation of `D` given by `α`, in the sense
-of the coorientations of hyperplane fields
-(`Diffeomorph.preservesCoorientation_iff_pullbackCoorientation_eq`). Equivalently, when `D` and
-`D'` are smooth, it pulls the orientation of the quotient line `TN ⧸ D'` defined by `β` back to the
-orientation of `TM ⧸ D` defined by `α`
-(`Diffeomorph.preservesCoorientation_iff_pullbackQuotientOrientation_eq`); for contact forms these
-are the orientations of the contact lines. A contactomorphism preserves
-and reflects contactness (`Diffeomorph.IsContactomorphism.isContactForm_iff`), and a strict
-contactomorphism carries the Reeb vector field of `α` to that of `β`
-(`Diffeomorph.IsStrictContactomorphism.mfderiv_reebVectorField`). The same holds pointwise for a
-partial diffeomorphism pulling `β` back to `α` on its source
-(`PartialDiffeomorph.mfderiv_reebVectorField_of_mpullback_eq`).
+Each notion is closed under identities, composition and inverses, and each implies the previous one.
+When $`\alpha` vanishes nowhere the first two are expressed by a smooth multiplier: $`e` is a
+contactomorphism exactly when $`e^* \beta = f \alpha` for a unique nowhere vanishing smooth function
+$`f` ({forward}`Diffeomorph.isContactomorphism_iff_existsUnique_fun_smul`), and it preserves the
+coorientation exactly when moreover $`f > 0`
+({forward}`Diffeomorph.preservesCoorientation_iff_exists_fun_smul`). On a connected manifold the
+multiplier has constant sign, so a contactomorphism preserves either the coorientation given by
+$`\beta` or the opposite one given by $`-\beta`
+({forward}`Diffeomorph.IsContactomorphism.preservesCoorientation_or_neg`). For nowhere vanishing
+forms with kernels $`D` and $`D'` and $`D = e^* D'`, preserving the coorientation is the same as
+pulling the coorientation of $`D'` given by $`\beta` back to the coorientation of $`D` given by
+$`\alpha`, in the sense of the coorientations of hyperplane fields
+({forward}`Diffeomorph.preservesCoorientation_iff_pullbackCoorientation_eq`). Equivalently, when
+$`D` and $`D'` are smooth, it pulls the orientation of the quotient line $`TN / D'` defined by
+$`\beta` back to the orientation of $`TM / D` defined by $`\alpha`
+({forward}`Diffeomorph.preservesCoorientation_iff_pullbackQuotientOrientation_eq`); for contact
+forms these are the orientations of the contact lines. A contactomorphism preserves and reflects
+contactness ({forward}`Diffeomorph.IsContactomorphism.isContactForm_iff`), and a strict
+contactomorphism carries the Reeb vector field of $`\alpha` to that of $`\beta`
+({forward}`Diffeomorph.IsStrictContactomorphism.mfderiv_reebVectorField`). The same holds pointwise
+for a partial diffeomorphism pulling $`\beta` back to $`\alpha` on its source
+({forward}`PartialDiffeomorph.mfderiv_reebVectorField_of_mpullback_eq`).
 
-The differential of a map pulling `β` back to a multiple of `α` is conformally symplectic for the
-Levi forms: if a partial diffeomorphism `φ` pulls `β` back to `h α` for a pointwise multiplier `h`,
-then at each point where `α` is contact, `dβ(dφ v, dφ w) = h dα(v, w)` for `v, w ∈ ker α`
-(`PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`). The multiplier is smooth
-there, and `d(h α) = dh ∧ α + h dα` restricts to `h dα` on `ker α`.
+The differential of a map pulling $`\beta` back to a multiple of $`\alpha` is conformally symplectic
+for the Levi forms: if a partial diffeomorphism $`\varphi` pulls $`\beta` back to $`h \alpha` for a
+pointwise multiplier $`h`, then at each point where $`\alpha` is contact,
+$`d\beta(d\varphi(v), d\varphi(w)) = h \, d\alpha(v, w)` for $`v, w \in \ker \alpha`
+({forward}`PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`). The multiplier is
+smooth there, and $`d(h \alpha) = dh \wedge \alpha + h \, d\alpha` restricts to $`h \, d\alpha` on
+$`\ker \alpha`.
 
-The three notions are distinct. On the standard contact space `V × V × ℝ` with the form
-`α = dz - ⟪p, dq⟫`, the linear map `(q, p, z) ↦ (q, c p, c z)` for a nonzero real `c` pulls `α`
-back to `c α`. It is a contactomorphism for every `c ≠ 0`, it preserves the coorientation exactly
-when `c > 0`, and it is strict exactly when `c = 1`
-(`TauCeti.isContactomorphism_innerProductContactForm_of_coe_eq`,
-`TauCeti.preservesCoorientation_innerProductContactForm_iff_of_coe_eq`,
-`TauCeti.isStrictContactomorphism_innerProductContactForm_iff_of_coe_eq`).
+The three notions are distinct. On the standard contact space $`V \times V \times \mathbb{R}` with
+the form $`\alpha = dz - \langle p, dq \rangle`, the linear map $`(q, p, z) \mapsto (q, c p, c z)`
+for a nonzero real $`c` pulls $`\alpha` back to $`c \alpha`. It is a contactomorphism for every
+$`c \ne 0`, it preserves the coorientation exactly when $`c > 0`, and it is strict exactly when
+$`c = 1` ({forward}`TauCeti.isContactomorphism_innerProductContactForm_of_coe_eq`,
+{forward}`TauCeti.preservesCoorientation_innerProductContactForm_iff_of_coe_eq`,
+{forward}`TauCeti.isStrictContactomorphism_innerProductContactForm_iff_of_coe_eq`).
 
 ## Main definitions
 
-* `Diffeomorph.IsContactomorphism e α β`: `e` carries `ker α` onto `ker β`.
-* `Diffeomorph.PreservesCoorientation e α β`: `e^* β` is a positive multiple of `α` at every
-  point.
-* `Diffeomorph.IsStrictContactomorphism e α β`: `e^* β = α`.
+* {forward_lean}`Diffeomorph.IsContactomorphism e α β`: $`e` carries $`\ker \alpha` onto
+  $`\ker \beta`.
+* {forward_lean}`Diffeomorph.PreservesCoorientation e α β`: $`e^* \beta` is a positive multiple of
+  $`\alpha` at every point.
+* {forward_lean}`Diffeomorph.IsStrictContactomorphism e α β`: $`e^* \beta = \alpha`.
 
 ## Main results
 
-* `Diffeomorph.isContactomorphism_iff`,
-  `Diffeomorph.isContactomorphism_iff_map_kerDistribution`: pointwise descriptions of
+* {forward}`Diffeomorph.isContactomorphism_iff`,
+  {forward}`Diffeomorph.isContactomorphism_iff_map_kerDistribution`: pointwise descriptions of
   contactomorphisms by the differential.
-* `Diffeomorph.isContactomorphism_iff_existsUnique_fun_smul`,
-  `Diffeomorph.preservesCoorientation_iff_exists_fun_smul`: descriptions by smooth multipliers.
-* `Diffeomorph.IsContactomorphism.preservesCoorientation_or_neg`: on a connected manifold, a
-  contactomorphism preserves or reverses the coorientation.
-* `Diffeomorph.preservesCoorientation_iff_pullbackCoorientation_eq`,
-  `Diffeomorph.preservesCoorientation_iff_pullbackQuotientOrientation_eq`: preserving the
+* {forward}`Diffeomorph.isContactomorphism_iff_existsUnique_fun_smul`,
+  {forward}`Diffeomorph.preservesCoorientation_iff_exists_fun_smul`: descriptions by smooth
+  multipliers.
+* {forward}`Diffeomorph.IsContactomorphism.preservesCoorientation_or_neg`: on a connected manifold,
+  a contactomorphism preserves or reverses the coorientation.
+* {forward}`Diffeomorph.preservesCoorientation_iff_pullbackCoorientation_eq`,
+  {forward}`Diffeomorph.preservesCoorientation_iff_pullbackQuotientOrientation_eq`: preserving the
   coorientation is pulling back the coorientation of the hyperplane field, or the orientation of
   its quotient line.
-* `PartialDiffeomorph.mfderiv_reebVectorField_of_mpullback_eq`: a partial diffeomorphism pulling
-  `β` back to `α` carries the Reeb vector field of `α` to that of `β`.
-* `PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`: a partial diffeomorphism
-  pulling `β` back to a multiple of `α` is conformally symplectic for the Levi forms.
-* `TauCeti.exists_isContactomorphism_not_preservesCoorientation`,
-  `TauCeti.exists_preservesCoorientation_not_isStrictContactomorphism`: the three notions differ.
+* {forward}`PartialDiffeomorph.mfderiv_reebVectorField_of_mpullback_eq`: a partial diffeomorphism
+  pulling $`\beta` back to $`\alpha` carries the Reeb vector field of $`\alpha` to that of $`\beta`.
+* {forward}`PartialDiffeomorph.mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul`: a partial
+  diffeomorphism pulling $`\beta` back to a multiple of $`\alpha` is conformally symplectic for the
+  Levi forms.
+* {forward}`TauCeti.exists_isContactomorphism_not_preservesCoorientation`,
+  {forward}`TauCeti.exists_preservesCoorientation_not_isStrictContactomorphism`: the three notions
+  differ.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Sections 1.1 and 2.1.
 -/
 
@@ -118,42 +129,45 @@ namespace Diffeomorph
 
 variable (e : M ≃ₘ⟮I, J⟯ N) (α : SmoothForm I M ℝ 1) (β : SmoothForm J N ℝ 1)
 
-/-- A diffeomorphism `e : M ≃ N` is a **contactomorphism** from `ker α` to `ker β` when the
-pulled-back form `e^* β` has the same kernel hyperplanes as `α`. Equivalently, the differential of
-`e` carries each hyperplane `ker α_x` onto `ker β_(e x)`
-(`Diffeomorph.isContactomorphism_iff_map_kerDistribution`). Only the hyperplane fields enter, not
-the forms or their coorientations. -/
+/-- A diffeomorphism $`e : M \simeq N` is a *contactomorphism* from $`\ker \alpha` to $`\ker \beta`
+when the pulled-back form $`e^* \beta` has the same kernel hyperplanes as {lean}`α`. Equivalently,
+the differential of {lean}`e` carries each hyperplane $`\ker \alpha_x` onto $`\ker \beta_{e x}`
+({forward}`Diffeomorph.isContactomorphism_iff_map_kerDistribution`). Only the hyperplane fields
+enter, not the forms or their coorientations. -/
 def IsContactomorphism : Prop :=
   (SmoothForm.mpullback e e.contMDiff β).kerDistribution = α.kerDistribution
 
-/-- A diffeomorphism `e : M ≃ N` **preserves the coorientation** from `α` to `β` when at every
-point the pulled-back covector `(e^* β)_x` is a positive multiple of `α_x`. For nowhere vanishing
-forms this says that `e` is a contactomorphism carrying the coorientation of `ker α` given by `α`
-to the coorientation of `ker β` given by `β`. -/
+/-- A diffeomorphism $`e : M \simeq N` *preserves the coorientation* from {lean}`α` to {lean}`β`
+when at every point the pulled-back covector $`(e^* \beta)_x` is a positive multiple of $`\alpha_x`.
+For nowhere vanishing forms this says that {lean}`e` is a contactomorphism carrying the
+coorientation of $`\ker \alpha` given by {lean}`α` to the coorientation of $`\ker \beta` given by
+{lean}`β`. -/
 def PreservesCoorientation : Prop :=
   ∀ x, ∃ c : ℝ, 0 < c ∧ (SmoothForm.mpullback e e.contMDiff β).val x = c • α.val x
 
-/-- A diffeomorphism `e : M ≃ N` is a **strict contactomorphism** from `α` to `β` when it pulls
-`β` back to `α`. -/
+/-- A diffeomorphism $`e : M \simeq N` is a *strict contactomorphism* from {lean}`α` to {lean}`β`
+when it pulls {lean}`β` back to {lean}`α`. -/
 def IsStrictContactomorphism : Prop :=
   SmoothForm.mpullback e e.contMDiff β = α
 
 variable {e α β}
 
-/-- A contactomorphism is a diffeomorphism under which `e^* β` and `α` have the same kernels. -/
+/-- A contactomorphism is a diffeomorphism under which $`e^* \beta` and {lean}`α` have the same
+kernels.
+-/
 theorem isContactomorphism_def :
     e.IsContactomorphism α β ↔
       (SmoothForm.mpullback e e.contMDiff β).kerDistribution = α.kerDistribution :=
   Iff.rfl
 
-/-- A diffeomorphism preserves the coorientation when `e^* β` is a positive multiple of `α` at
-every point. -/
+/-- A diffeomorphism preserves the coorientation when $`e^* \beta` is a positive multiple of
+{lean}`α` at every point. -/
 theorem preservesCoorientation_def :
     e.PreservesCoorientation α β ↔
       ∀ x, ∃ c : ℝ, 0 < c ∧ (SmoothForm.mpullback e e.contMDiff β).val x = c • α.val x :=
   Iff.rfl
 
-/-- A strict contactomorphism is a diffeomorphism pulling `β` back to `α`. -/
+/-- A strict contactomorphism is a diffeomorphism pulling {lean}`β` back to {lean}`α`. -/
 theorem isStrictContactomorphism_def :
     e.IsStrictContactomorphism α β ↔ SmoothForm.mpullback e e.contMDiff β = α :=
   Iff.rfl
@@ -161,8 +175,8 @@ theorem isStrictContactomorphism_def :
 /-! ### Contactomorphisms -/
 
 /-- A diffeomorphism is a contactomorphism exactly when its differential at each point carries a
-tangent vector into the hyperplane of `β` precisely when the vector lies in the hyperplane of
-`α`. -/
+tangent vector into the hyperplane of {lean}`β` precisely when the vector lies in the hyperplane of
+{lean}`α`. -/
 theorem isContactomorphism_iff :
     e.IsContactomorphism α β ↔ ∀ x (v : TangentSpace I x),
       mfderiv I J e x v ∈ β.kerDistribution (e x) ↔ v ∈ α.kerDistribution x := by
@@ -170,7 +184,7 @@ theorem isContactomorphism_iff :
     Submodule.ext_iff, Submodule.mem_comap, ContinuousLinearMap.coe_coe]
 
 /-- A diffeomorphism is a contactomorphism exactly when its differential at each point maps the
-hyperplane of `α` onto the hyperplane of `β`. -/
+hyperplane of {lean}`α` onto the hyperplane of {lean}`β`. -/
 theorem isContactomorphism_iff_map_kerDistribution :
     e.IsContactomorphism α β ↔ ∀ x,
       (α.kerDistribution x).map (mfderiv I J e x : TangentSpace I x →ₗ[ℝ] TangentSpace J (e x)) =
@@ -183,8 +197,8 @@ theorem isContactomorphism_iff_map_kerDistribution :
   · rw [← h]
     exact Submodule.comap_map_eq_of_injective (hbij x).1 _
 
-/-- The differential of a contactomorphism maps the hyperplane of `α` onto the hyperplane of
-`β`. -/
+/-- The differential of a contactomorphism maps the hyperplane of {lean}`α` onto the hyperplane of
+{lean}`β`. -/
 theorem IsContactomorphism.map_kerDistribution (h : e.IsContactomorphism α β) (x : M) :
     (α.kerDistribution x).map (mfderiv I J e x : TangentSpace I x →ₗ[ℝ] TangentSpace J (e x)) =
       β.kerDistribution (e x) :=
@@ -225,8 +239,8 @@ theorem isContactomorphism_smul_right {c : ℝ} (hc : c ≠ 0) :
     e.IsContactomorphism α (c • β) ↔ e.IsContactomorphism α β := by
   simp only [IsContactomorphism, map_smul, SmoothForm.kerDistribution_smul hc]
 
-/-- For a nowhere vanishing form `α`: a diffeomorphism is a contactomorphism exactly when it pulls
-`β` back to `f α` for a unique nowhere vanishing smooth function `f`. -/
+/-- For a nowhere vanishing form {lean}`α`: a diffeomorphism is a contactomorphism exactly when it
+pulls {lean}`β` back to $`f \alpha` for a unique nowhere vanishing smooth function $`f`. -/
 theorem isContactomorphism_iff_existsUnique_fun_smul (hα : ∀ x, α.val x ≠ 0) :
     e.IsContactomorphism α β ↔
       ∃! f : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ f ∧ (∀ x, f x ≠ 0) ∧
@@ -272,8 +286,8 @@ theorem PreservesCoorientation.symm (h : e.PreservesCoorientation α β) :
   refine ⟨c⁻¹, inv_pos.mpr hc, (SmoothForm.mpullback_apply_eq_smul_iff e _ _ _ x).mp ?_⟩
   rw [SmoothForm.mpullback_mpullback_symm, hx, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
 
-/-- For a nowhere vanishing form `α`: a diffeomorphism preserves the coorientation exactly when
-it pulls `β` back to `f α` for a positive smooth function `f`. -/
+/-- For a nowhere vanishing form {lean}`α`: a diffeomorphism preserves the coorientation exactly
+when it pulls {lean}`β` back to $`f \alpha` for a positive smooth function $`f`. -/
 theorem preservesCoorientation_iff_exists_fun_smul (hα : ∀ x, α.val x ≠ 0) :
     e.PreservesCoorientation α β ↔
       ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ f ∧ (∀ x, 0 < f x) ∧
@@ -286,11 +300,12 @@ theorem preservesCoorientation_iff_exists_fun_smul (hα : ∀ x, α.val x ≠ 0)
   have hcf : c = f x := smul_left_injective ℝ (hα x) (hx.symm.trans (hmul x))
   exact hcf ▸ hc
 
-/-- **Preserving the coorientation is pulling the coorientation back.** Let `α` and `β` vanish
-nowhere, with kernels `D` and `D'`, and let the diffeomorphism `e` satisfy `D = e^* D'`. Then `e`
-preserves the coorientation from `α` to `β` exactly when it pulls the coorientation of `D'` given
-by `β` back to the coorientation of `D` given by `α`
-(`IsLocalDiffeomorph.pullbackCoorientation`, `TauCeti.SmoothForm.coorientation`). -/
+/-- *Preserving the coorientation is pulling the coorientation back.* Let {lean}`α` and {lean}`β`
+vanish nowhere, with kernels {lean}`D` and {lean}`D'`, and let the diffeomorphism {lean}`e` satisfy
+$`D = e^* D'`. Then {lean}`e` preserves the coorientation from {lean}`α` to {lean}`β` exactly when
+it pulls the coorientation of {lean}`D'` given by {lean}`β` back to the coorientation of {lean}`D`
+given by {lean}`α` ({name}`IsLocalDiffeomorph.pullbackCoorientation`,
+{name}`TauCeti.SmoothForm.coorientation`). -/
 theorem preservesCoorientation_iff_pullbackCoorientation_eq
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} {D' : Π y : N, Submodule ℝ (TangentSpace J y)}
     (hD : ∀ x, (D' (e x)).comap (mfderiv I J e x).toLinearMap = D x)
@@ -308,12 +323,13 @@ theorem preservesCoorientation_iff_pullbackCoorientation_eq
     (SmoothForm.degreeOneEquiv_ne_zero (hα x).1)
   exact ⟨c, hc, SmoothForm.degreeOneEquiv_eq_smul_iff.1 hcv⟩
 
-/-- **Preserving the coorientation is pulling the orientation of the quotient line back.** Let
-`α` and `β` vanish nowhere, with kernels the smooth hyperplane fields `D` and `D'`, and let the
-diffeomorphism `e` satisfy `D = e^* D'`. Then `e` preserves the coorientation from `α` to `β`
-exactly when it pulls the orientation of the quotient line `TN ⧸ D'` defined by `β` back to the
-orientation of `TM ⧸ D` defined by `α` (`IsLocalDiffeomorph.pullbackQuotientOrientation`,
-`TauCeti.SmoothForm.quotientOrientation`). For contact forms these are the orientations of the
+/-- *Preserving the coorientation is pulling the orientation of the quotient line back.* Let
+{lean}`α` and {lean}`β` vanish nowhere, with kernels the smooth hyperplane fields {lean}`D` and
+{lean}`D'`, and let the diffeomorphism {lean}`e` satisfy $`D = e^* D'`. Then {lean}`e` preserves the
+coorientation from {lean}`α` to {lean}`β` exactly when it pulls the orientation of the quotient line
+$`TN / D'` defined by {lean}`β` back to the orientation of $`TM / D` defined by {lean}`α`
+({name}`IsLocalDiffeomorph.pullbackQuotientOrientation`,
+{name}`TauCeti.SmoothForm.quotientOrientation`). For contact forms these are the orientations of the
 contact lines. -/
 theorem preservesCoorientation_iff_pullbackQuotientOrientation_eq [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {k k' : ℕ}
@@ -336,9 +352,9 @@ theorem preservesCoorientation_iff_pullbackQuotientOrientation_eq [FiniteDimensi
     SmoothForm.orientationQuotientEquivAnnihilator_quotientOrientation]
   simp only [SmoothForm.orientationQuotientEquivAnnihilator_quotientOrientation]
 
-/-- On a connected manifold, a contactomorphism from a nowhere vanishing form either preserves
-the coorientation given by `β` or the opposite coorientation given by `-β`: its multiplier is a
-continuous nowhere vanishing function, so it has constant sign. -/
+/-- On a connected manifold, a contactomorphism from a nowhere vanishing form either preserves the
+coorientation given by {lean}`β` or the opposite coorientation given by $`-\beta`: its multiplier is
+a continuous nowhere vanishing function, so it has constant sign. -/
 theorem IsContactomorphism.preservesCoorientation_or_neg [PreconnectedSpace M]
     (h : e.IsContactomorphism α β) (hα : ∀ x, α.val x ≠ 0) :
     e.PreservesCoorientation α β ∨ e.PreservesCoorientation α (-β) := by
@@ -391,8 +407,8 @@ theorem IsStrictContactomorphism.symm (h : e.IsStrictContactomorphism α β) :
     e.symm.IsStrictContactomorphism β α :=
   SmoothForm.mpullback_symm_eq_of_mpullback_eq h
 
-/-- The differential of a strict contactomorphism carries the Reeb vector field of `α` to the Reeb
-vector field of `β`. -/
+/-- The differential of a strict contactomorphism carries the Reeb vector field of {lean}`α` to the
+Reeb vector field of {lean}`β`. -/
 theorem IsStrictContactomorphism.mfderiv_reebVectorField [FiniteDimensional ℝ E]
     (h : e.IsStrictContactomorphism α β) (hβ : β.IsContactForm) (x : M) :
     mfderiv I J e x (α.reebVectorField x) = β.reebVectorField (e x) := by
@@ -406,10 +422,10 @@ namespace PartialDiffeomorph
 
 /-! ### Reeb fields under strict pullbacks -/
 
-/-- **Strict pullbacks carry Reeb vectors to Reeb vectors.** Let `φ` be a partial diffeomorphism
-from `M` to `N` which pulls `β` back to `α` on its source, and let `β` be a contact form at `φ x`
-for a point `x` of the source. Then the differential of `φ` at `x` carries the Reeb vector
-`R_α(x)` to `R_β(φ x)`. -/
+/-- *Strict pullbacks carry Reeb vectors to Reeb vectors.* Let {lean}`φ` be a partial diffeomorphism
+from {lean}`M` to {lean}`N` which pulls {lean}`β` back to {lean}`α` on its source, and let {lean}`β`
+be a contact form at {lean}`φ x` for a point {lean}`x` of the source. Then the differential of
+{lean}`φ` at {lean}`x` carries the Reeb vector $`R_{\alpha}(x)` to $`R_{\beta}(\varphi x)`. -/
 theorem mfderiv_reebVectorField_of_mpullback_eq [FiniteDimensional ℝ F]
     {α : SmoothForm I M ℝ 1} {β : SmoothForm J N ℝ 1} (φ : PartialDiffeomorph I J M N ∞)
     (hφ : ∀ y ∈ φ.source, TauCeti.mpullback I J φ β.val y = α.val y) {x : M}
@@ -424,11 +440,12 @@ theorem mfderiv_reebVectorField_of_mpullback_eq [FiniteDimensional ℝ F]
 
 variable [FiniteDimensional ℝ E] {α : SmoothForm I M ℝ 1} {β : SmoothForm J N ℝ 1}
 
-/-- **The Levi data of a conformal pullback.** Let `φ` be a partial diffeomorphism from `M` to `N`
-which pulls `β` back to a multiple of `α` at every point of its source, and let `α` be contact at
-a point `x` of the source, where `φ^* β = h α`. Then `dβ(dφ v, dφ w) = h dα(v, w)` for `v` and `w`
-in `ker α_x`: the differential of `φ` at `x` is conformally symplectic for the Levi forms, with
-the factor `h`. -/
+/-- *The Levi data of a conformal pullback.* Let {lean}`φ` be a partial diffeomorphism from
+{lean}`M` to {lean}`N` which pulls {lean}`β` back to a multiple of {lean}`α` at every point of its
+source, and let {lean}`α` be contact at a point {lean}`x` of the source, where
+$`\varphi^* \beta = h \alpha`. Then $`d\beta(d\varphi(v), d\varphi(w)) = h \, d\alpha(v, w)` for
+{lean}`v` and {lean}`w` in $`\ker \alpha_x`: the differential of {lean}`φ` at {lean}`x` is
+conformally symplectic for the Levi forms, with the factor {lean}`h`. -/
 theorem mextDeriv_mfderiv_eq_mul_of_mpullback_eq_smul (φ : PartialDiffeomorph I J M N ∞)
     (hφ : ∀ y ∈ φ.source, ∃ h : ℝ, TauCeti.mpullback I J φ β.val y = h • α.val y) {x : M}
     (hx : x ∈ φ.source) (hαx : IsContactFormAt α.val x) {h : ℝ}
@@ -483,8 +500,8 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space pulls the standard
-contact form back to `c` times itself. -/
+/-- A diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact space pulls the
+standard contact form back to {lean}`c` times itself. -/
 theorem mpullback_innerProductContactForm_of_coe_eq {c : ℝ}
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) :
     SmoothForm.mpullback e e.contMDiff (innerProductContactForm V) =
@@ -492,24 +509,24 @@ theorem mpullback_innerProductContactForm_of_coe_eq {c : ℝ}
   apply Subtype.ext
   rw [SmoothForm.coe_mpullback, he, mpullback_innerProductContactForm_smul]
 
-/-- A diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space pulls the standard
-contact form back to `c` times itself, pointwise. -/
+/-- A diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact space pulls the
+standard contact form back to {lean}`c` times itself, pointwise. -/
 theorem mpullback_innerProductContactForm_apply_of_coe_eq {c : ℝ}
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) (x : V × V × ℝ) :
     (SmoothForm.mpullback e e.contMDiff (innerProductContactForm V)).val x =
       c • (innerProductContactForm V).val x := by
   rw [mpullback_innerProductContactForm_of_coe_eq he, SmoothForm.smul_toRoughForm, Pi.smul_apply]
 
-/-- For `c ≠ 0`, a diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space is a
-contactomorphism. -/
+/-- For $`c \ne 0`, a diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact
+space is a contactomorphism. -/
 theorem isContactomorphism_innerProductContactForm_of_coe_eq {c : ℝ} (hc : c ≠ 0)
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) :
     e.IsContactomorphism (innerProductContactForm V) (innerProductContactForm V) := by
   rw [Diffeomorph.IsContactomorphism, mpullback_innerProductContactForm_of_coe_eq he]
   exact SmoothForm.kerDistribution_smul hc
 
-/-- A diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space preserves the
-coorientation exactly when `c > 0`. -/
+/-- A diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact space preserves the
+coorientation exactly when $`c > 0`. -/
 theorem preservesCoorientation_innerProductContactForm_iff_of_coe_eq {c : ℝ}
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) :
     e.PreservesCoorientation (innerProductContactForm V) (innerProductContactForm V) ↔ 0 < c := by
@@ -520,8 +537,8 @@ theorem preservesCoorientation_innerProductContactForm_iff_of_coe_eq {c : ℝ}
     smul_left_injective ℝ ((isContactForm_innerProductContactForm V).apply_ne_zero 0) h₀
   exact hcd ▸ hd
 
-/-- A diffeomorphism `(q, p, z) ↦ (q, c p, c z)` of the standard contact space is a strict
-contactomorphism exactly when `c = 1`. -/
+/-- A diffeomorphism $`(q, p, z) \mapsto (q, c p, c z)` of the standard contact space is a strict
+contactomorphism exactly when $`c = 1`. -/
 theorem isStrictContactomorphism_innerProductContactForm_iff_of_coe_eq {c : ℝ}
     {e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ)} (he : ⇑e = fun x ↦ (x.1, c • x.2)) :
     e.IsStrictContactomorphism (innerProductContactForm V) (innerProductContactForm V) ↔
@@ -533,7 +550,7 @@ theorem isStrictContactomorphism_innerProductContactForm_iff_of_coe_eq {c : ℝ}
   exact smul_left_injective ℝ ((isContactForm_innerProductContactForm V).apply_ne_zero 0)
     (h₀.trans (one_smul ℝ _).symm)
 
-/-- For every `c ≠ 0` the map `(q, p, z) ↦ (q, c p, c z)` is a diffeomorphism. -/
+/-- For every $`c \ne 0` the map $`(q, p, z) \mapsto (q, c p, c z)` is a diffeomorphism. -/
 private theorem exists_diffeomorph_coe_eq {c : ℝ} (hc : c ≠ 0) :
     ∃ e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ), ⇑e = fun x ↦ (x.1, c • x.2) :=
   ⟨((ContinuousLinearEquiv.refl ℝ V).prodCongr
@@ -541,8 +558,8 @@ private theorem exists_diffeomorph_coe_eq {c : ℝ} (hc : c ≠ 0) :
       funext x
       simp [Units.smul_def]⟩
 
-/-- Not every contactomorphism preserves the coorientation: `(q, p, z) ↦ (q, -p, -z)` reverses
-the coorientation of the standard contact structure. -/
+/-- Not every contactomorphism preserves the coorientation: $`(q, p, z) \mapsto (q, -p, -z)`
+reverses the coorientation of the standard contact structure. -/
 theorem exists_isContactomorphism_not_preservesCoorientation :
     ∃ e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ),
       e.IsContactomorphism (innerProductContactForm V) (innerProductContactForm V) ∧
@@ -552,8 +569,8 @@ theorem exists_isContactomorphism_not_preservesCoorientation :
   rw [preservesCoorientation_innerProductContactForm_iff_of_coe_eq he]
   norm_num
 
-/-- Not every coorientation-preserving contactomorphism is strict: `(q, p, z) ↦ (q, 2 p, 2 z)`
-pulls the standard contact form `α` back to `2 α`. -/
+/-- Not every coorientation-preserving contactomorphism is strict:
+$`(q, p, z) \mapsto (q, 2 p, 2 z)` pulls the standard contact form $`\alpha` back to $`2 \alpha`. -/
 theorem exists_preservesCoorientation_not_isStrictContactomorphism :
     ∃ e : (V × V × ℝ) ≃ₘ[ℝ] (V × V × ℝ),
       e.PreservesCoorientation (innerProductContactForm V) (innerProductContactForm V) ∧

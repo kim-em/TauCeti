@@ -9,23 +9,29 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Boundary
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 import TauCeti.LinearAlgebra.Alternating.EdgeFrame
 
+set_option doc.verso true
+
 /-!
 # Signed intersection indices at a boundary facet
 
 If a convex combination of the test vertices lies on the facet with positive weight at vertex
-`l`, and the opposite test face contains a point of the cell away from the facet, the facet
-intersection index equals `(-1)^l` times the cell's index on that face. The sign follows from
+$`l`, and the opposite test face contains a point of the cell away from the facet, the facet
+intersection index equals $`(-1)^l` times the cell's index on that face. The sign follows from
 the outward contraction of the facet orientation and the omitted vertex's barycentric coordinate.
 
 The pairing with a boundary presentation sums the facet indices weighted by the parent
 coefficients. If the test meets one cell and avoids the other cells of its codimension in
 the ambient complex, only the signed incidences at that cell contribute.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Stokes/Basic.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Incidence.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Stokes/Basic.lean][Basic] and
+[Mei/Geometry/Convex/PolyhedralCochain/Incidence.lean][Incidence] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright: Mei contributors.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Basic.lean
+[Incidence]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Incidence.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -75,8 +81,8 @@ private theorem evalSign_boundaryFacet_eq (σ : OrientedCell h k) {F : Set V}
   simpa only [← mul_assoc, hpow, one_mul] using h.symm
 
 /-- If a convex combination of the test vertices lies on the facet with positive weight at
-vertex `l`, and the opposite test face contains a point of the cell away from the facet,
-the facet intersection index equals `(-1)^l` times the cell's index on that face. -/
+vertex {lean}`l`, and the opposite test face contains a point of the cell away from the facet,
+the facet intersection index equals $`(-1)^l` times the cell's index on that face. -/
 theorem intersectionIndex_boundaryFacet_eq_neg_one_pow_mul_intersectionIndex_comp_succAbove
     (σ : OrientedCell h k)
     {F : Set V} (hF : IsExposed ℝ σ.carrier F) (hne : F.Nonempty)
@@ -127,8 +133,8 @@ theorem intersectionPairing_coboundaryPresentation (v : Fin (k + 2) → V)
   rw [coboundaryPresentation_apply]
   simp only [map_sum, OrientedCell.intersectionPairing_single]
 
-/-- If the test meets `J` and avoids every other codimension-`(k + 1)` cell of the ambient
-complex, the boundary pairing is the signed sum of incidences at `J`. Each incidence uses
+/-- If the test meets {lean}`J` and avoids every other codimension-$`(k + 1)` cell of the ambient
+complex, the boundary pairing is the signed sum of incidences at {lean}`J`. Each incidence uses
 its parent's coefficient and its own induced orientation. -/
 theorem intersectionPairing_coboundaryPresentation_eq_sum_incident {k : ℕ}
     (C : FinitePolyhedralComplex h) (f : OrientedCell h k →₀ E)

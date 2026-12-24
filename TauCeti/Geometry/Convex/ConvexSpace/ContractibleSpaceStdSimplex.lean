@@ -7,23 +7,31 @@ module
 
 public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 public import Mathlib.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard simplex is contractible
 
-The straight-line homotopy towards a vertex contracts `StdSimplex ℝ M` for any nonempty `M`.
-Contractibility upgrades the path-connectedness already recorded for the standard simplex to
-simple connectedness, which is what makes transport of a local coefficient system along a path
-inside a simplex independent of the path.
+The straight-line homotopy towards a vertex contracts
+{forward_lean (ns := Convexity.StdSimplex)}`StdSimplex ℝ M` for any nonempty $`M`. Contractibility
+upgrades the path-connectedness already recorded for the standard simplex to simple connectedness,
+which is what makes transport of a local coefficient system along a path inside a simplex
+independent of the path.
 
 The contraction needs the straight-line homotopy to be jointly continuous in time and in the
-starting point (`StdSimplex.continuous_uncurry_convexCombPair`). For a finite `M` this follows
-from `StdSimplex.isEmbedding_toFun_comp_weights`, since the topology of `StdSimplex ℝ M` is then
-induced by the weights; for an arbitrary `M` the homotopy is tested on the finite faces through
-`StdSimplex.continuous_iff'`.
+starting point
+({forward (full := Convexity.StdSimplex.continuous_uncurry_convexCombPair)}`StdSimplex.continuous_uncurry_convexCombPair`).
+For a finite $`M` this follows from
+{name (full := Convexity.StdSimplex.isEmbedding_toFun_comp_weights)}`StdSimplex.isEmbedding_toFun_comp_weights`,
+since the topology of {forward_lean (ns := Convexity.StdSimplex)}`StdSimplex ℝ M` is then induced by
+the weights; for an arbitrary $`M` the homotopy is tested on the finite faces through
+{name (full := Convexity.StdSimplex.continuous_iff')}`StdSimplex.continuous_iff'`.
 
-The argument is adapted from Joël Riou's proof of `Convexity.StdSimplex.continuous_convexCombPair`
-in `Mathlib/Geometry/Convex/ConvexSpace/PathConnectedSpaceStdSimplex.lean`, which establishes
+The argument is adapted from Joël Riou's proof of
+{name}`Convexity.StdSimplex.continuous_convexCombPair` in
+{module}`Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex`, which establishes
 continuity in the time variable alone.
 -/
 
@@ -33,8 +41,8 @@ namespace Convexity.StdSimplex
 
 open unitInterval
 
-/-- The straight-line homotopy from a point of the standard simplex towards a fixed point `y` is
-jointly continuous in the time and the starting point. -/
+/-- The straight-line homotopy from a point of the standard simplex towards a fixed point {lean}`y`
+is jointly continuous in the time and the starting point. -/
 @[fun_prop]
 lemma continuous_uncurry_convexCombPair {M : Type*} (y : StdSimplex ℝ M) :
     Continuous (Function.uncurry fun (t : I) (x : StdSimplex ℝ M) ↦

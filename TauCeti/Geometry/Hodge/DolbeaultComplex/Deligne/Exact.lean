@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the Deligne functor
 
-A short exact sequence `0 → A' → A → A'' → 0` of real Dolbeault complexes induces, for every
-integer `p`, a short exact sequence `0 → D(A', p) → D(A, p) → D(A'', p) → 0` of Deligne
-complexes. The terms of `D(A, p)` are the vectors of a real twist `A_ℝ(q)` lying in a sum of type
-pieces, for a set of types stable under exchanging the two indices; since morphisms of real
-Dolbeault complexes commute with conjugation and with the type projections, an injective morphism
-reflects these conditions, and a surjective one maps the terms onto each other: a preimage of a
-vector of `D(A'', p)` is corrected to one in `D(A, p)` by projecting it to the types and to the
-real twist.
+A short exact sequence $`0 \to A' \to A \to A'' \to 0` of real Dolbeault complexes induces, for
+every integer $`p`, a short exact sequence $`0 \to D(A', p) \to D(A, p) \to D(A'', p) \to 0` of
+Deligne complexes. The terms of $`D(A, p)` are the vectors of a real twist $`A_{\mathbb{R}}(q)`
+lying in a sum of type pieces, for a set of types stable under exchanging the two indices; since
+morphisms of real Dolbeault complexes commute with conjugation and with the type projections, an
+injective morphism reflects these conditions, and a surjective one maps the terms onto each other: a
+preimage of a vector of $`D(A'', p)` is corrected to one in $`D(A, p)` by projecting it to the types
+and to the real twist.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultComplex.Hom.map_mem_delignePiece_iff`: an injective morphism reflects
-  membership in the Deligne terms.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.exists_mem_delignePiece`: a surjective morphism maps each
-  Deligne term onto the corresponding one.
-* `TauCeti.Hodge.DolbeaultComplex.shortExact_deligneMap`: the Deligne functor `D(·, p)` is exact.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.map_mem_delignePiece_iff`: an injective morphism
+  reflects membership in the Deligne terms.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.exists_mem_delignePiece`: a surjective morphism maps
+  each Deligne term onto the corresponding one.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.shortExact_deligneMap`: the Deligne functor
+  $`D(\cdot, p)` is exact.
 
 ## References
 
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Definition 5.10 and Remark 5.11.
 -/
 
@@ -50,9 +54,9 @@ variable {A : Type*} [AddCommGroup A] [Module ℂ A] {𝒜 : ℤ × ℤ → Subm
   {B : Type*} [AddCommGroup B] [Module ℂ B] {ℬ : ℤ × ℤ → Submodule ℂ B}
   [DirectSum.Decomposition ℬ] {Y : DolbeaultComplex ℬ}
 
-/-- A morphism of real Dolbeault complexes carries the projection of `x` to the types in `S` and
-then to the real twist `A_ℝ(q)` to `f x`, when `f x` lies in the sum of the type pieces indexed by
-`S` and in `B_ℝ(q)`. -/
+/-- A morphism of real Dolbeault complexes carries the projection of {lean}`x` to the types in
+{lean}`S` and then to the real twist $`A_{\mathbb{R}}(q)` to {lean}`f x`, when {lean}`f x` lies in
+the sum of the type pieces indexed by {lean}`S` and in $`B_{\mathbb{R}}(q)`. -/
 private theorem Hom.map_twistProj_supportedProj_eq (f : Hom X Y) {S : Set (ℤ × ℤ)} {q : ℤ}
     {x : A} (hS : f x ∈ ⨆ i : S, ℬ i) (hq : f x ∈ Y.conj.twist q) :
     f (X.conj.twistProj q (supportedProj 𝒜 S x)) = f x := by
@@ -98,9 +102,9 @@ theorem deligneMap_comp_deligneMap_eq_zero {f : Hom X Y} {g : Hom Y Z} (h : ∀ 
   ext a x
   exact Subtype.ext (by simp [h])
 
-/-- **The Deligne functor is exact.** A short exact sequence `0 → A' → A → A'' → 0` of real
-Dolbeault complexes induces, for every integer `p`, a short exact sequence
-`0 → D(A', p) → D(A, p) → D(A'', p) → 0` of Deligne complexes. -/
+/-- *The Deligne functor is exact.* A short exact sequence $`0 \to A' \to A \to A'' \to 0` of real
+Dolbeault complexes induces, for every integer {lean}`p`, a short exact sequence
+$`0 \to D(A', p) \to D(A, p) \to D(A'', p) \to 0` of Deligne complexes. -/
 theorem shortExact_deligneMap {f : Hom X Y} {g : Hom Y Z} (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) (p : ℤ) :
     (ShortComplex.mk (deligneMap f p) (deligneMap g p)

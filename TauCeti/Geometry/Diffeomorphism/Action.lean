@@ -8,44 +8,49 @@ module
 public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 public import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group actions by diffeomorphisms
 
-The self-diffeomorphism group `M ≃ₘ^n⟮I, I⟯ M` acts on the underlying manifold by evaluation:
-`φ • x = φ x`. This file records that action, its faithfulness, and continuity in the point.
+The self-diffeomorphism group $`M \simeq_{m}^{n}\langle I, I\rangle M` acts on the underlying
+manifold by evaluation: $`\varphi \cdot x = \varphi x`. This file records that action, its
+faithfulness, and continuity in the point.
 
-The action formalization mirrors Mathlib's `Homeomorph.applyMulAction`
-(`Mathlib.Topology.Algebra.ConstMulAction`, added in Kim Morrison's mathlib4#40135), which
-generalizes `Equiv.Perm.applyMulAction`.
+The action formalization mirrors Mathlib's {name}`Homeomorph.applyMulAction`
+({module}`Mathlib.Topology.Algebra.ConstMulAction`, added in Kim Morrison's mathlib4#40135), which
+generalizes {name}`Equiv.Perm.applyMulAction`.
 
-The evaluation action and the forgetful homomorphism `Diff(M) → Homeomorph(M)` are the basic
-API relating the abstract group `Diff(M)` to the space it acts on: faithfulness identifies a
-diffeomorphism with the permutation of `M` it induces, and continuity in the point records that
-each diffeomorphism acts by a homeomorphism.
+The evaluation action and the forgetful homomorphism
+$`\operatorname{Diff}(M) \to \operatorname{Homeomorph}(M)` are the basic API relating the abstract
+group $`\operatorname{Diff}(M)` to the space it acts on: faithfulness identifies a diffeomorphism
+with the permutation of $`M` it induces, and continuity in the point records that each
+diffeomorphism acts by a homeomorphism.
 
-Conversely, whenever each element of a group acts by a `C^n` map, the action defines a
+Conversely, whenever each element of a group acts by a $`C^n` map, the action defines a
 homomorphism to the group of self-diffeomorphisms. No topology on the acting group is needed.
 
 ## Main definitions
 
-* `Diffeomorph.applyMulAction`: the `MulAction (M ≃ₘ^n⟮I, I⟯ M) M` with
-  `φ • x = φ x`.
-* `Diffeomorph.applyFaithfulSMul`: the action is faithful.
-* `Diffeomorph.applyContinuousConstSMul`: each diffeomorphism acts continuously.
-* `Diffeomorph.applySubgroupContinuousConstSMul`: subgroups inherit continuity in the
+* {forward}`Diffeomorph.applyMulAction`: the {name}`MulAction` of
+  $`M \simeq_{m}^{n}\langle I, I\rangle M` on $`M` with $`\varphi \cdot x = \varphi x`.
+* {forward}`Diffeomorph.applyFaithfulSMul`: the action is faithful.
+* {forward}`Diffeomorph.applyContinuousConstSMul`: each diffeomorphism acts continuously.
+* {forward}`Diffeomorph.applySubgroupContinuousConstSMul`: subgroups inherit continuity in the
   point.
-* `Diffeomorph.smulMonoidHom`: the homomorphism to the diffeomorphism group induced by an
-  action by `C^n` maps.
+* {forward}`Diffeomorph.smulMonoidHom`: the homomorphism to the diffeomorphism group induced by an
+  action by $`C^n` maps.
 
 ## Main statements
 
-* `Diffeomorph.isFixedPt_zpow_iff_minimalPeriod_dvd`: a point is fixed by `f ^ k` exactly when
-  its minimal period under `f` divides `k`.
-* `Diffeomorph.exists_zpow_apply_eq_iff`: the orbit of a periodic point under the integer powers
-  of `f` consists of its iterates below the minimal period.
-* `Diffeomorph.apply_zpow_apply_of_invariant`: a function invariant under `f` is invariant under
-  every integer power of `f`.
+* {forward}`Diffeomorph.isFixedPt_zpow_iff_minimalPeriod_dvd`: a point is fixed by $`f^k` exactly
+  when its minimal period under $`f` divides $`k`.
+* {forward}`Diffeomorph.exists_zpow_apply_eq_iff`: the orbit of a periodic point under the integer
+  powers of $`f` consists of its iterates below the minimal period.
+* {forward}`Diffeomorph.apply_zpow_apply_of_invariant`: a function invariant under $`f` is invariant
+  under every integer power of $`f`.
 -/
 
 public section
@@ -68,7 +73,7 @@ instance applyMulAction : MulAction (M ≃ₘ^n⟮I, I⟯ M) M where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- The tautological action of `M ≃ₘ^n⟮I, I⟯ M` on `M` is given by evaluation. -/
+/-- The tautological action of {lean}`M ≃ₘ^n⟮I, I⟯ M` on {lean}`M` is given by evaluation. -/
 @[simp]
 theorem smul_def (f : M ≃ₘ^n⟮I, I⟯ M) (x : M) : f • x = f x := rfl
 
@@ -81,15 +86,15 @@ theorem toPermHom_eq_toPerm :
   simp only [MulAction.toPermHom_apply, MulAction.toPerm_apply, smul_def, toPerm_apply,
     coe_toEquiv]
 
-/-- A point `x` is a fixed point of the power `f ^ k` of a self-diffeomorphism exactly when the
-minimal period of `x` under `f` divides `k`. -/
+/-- A point {lean}`x` is a fixed point of the power $`f^k` of a self-diffeomorphism exactly when the
+minimal period of {lean}`x` under {lean}`f` divides {lean}`k`. -/
 theorem isFixedPt_zpow_iff_minimalPeriod_dvd (f : M ≃ₘ^n⟮I, I⟯ M) (x : M) (k : ℤ) :
     Function.IsFixedPt (f ^ k) x ↔ (Function.minimalPeriod f x : ℤ) ∣ k := by
   simpa [Function.IsFixedPt] using MulAction.zpow_smul_eq_iff_minimalPeriod_dvd (a := f) (b := x)
     (n := k)
 
-/-- For a periodic point `x` of a self-diffeomorphism `f`, the points `(f ^ k) x` with `k ∈ ℤ` are
-the iterates `f^[j] x` with `j` below the least period of `x`. -/
+/-- For a periodic point {lean}`x` of a self-diffeomorphism {lean}`f`, the points $`(f^k) x` with
+$`k \in \mathbb{Z}` are the iterates $`f^j x` with $`j` below the least period of {lean}`x`. -/
 theorem exists_zpow_apply_eq_iff {f : M ≃ₘ^n⟮I, I⟯ M} {x : M} (hx : x ∈ Function.periodicPts f)
     {y : M} : (∃ k : ℤ, (f ^ k) x = y) ↔ ∃ j < Function.minimalPeriod f x, f^[j] x = y := by
   have hm := Function.minimalPeriod_pos_of_mem_periodicPts hx
@@ -107,8 +112,8 @@ theorem exists_zpow_apply_eq_iff {f : M ≃ₘ^n⟮I, I⟯ M} {x : M} (hx : x �
   · rintro ⟨j, -, rfl⟩
     exact ⟨j, hiter j⟩
 
-/-- A function invariant under a self-diffeomorphism `f` is invariant under every integer power
-of `f`. -/
+/-- A function invariant under a self-diffeomorphism {lean}`f` is invariant under every integer
+power of {lean}`f`. -/
 theorem apply_zpow_apply_of_invariant {β : Type*} {g : M → β} (f : M ≃ₘ^n⟮I, I⟯ M)
     (hg : ∀ x, g (f x) = g x) (k : ℤ) (x : M) : g ((f ^ k) x) = g x := by
   induction k using Int.induction_on generalizing x with
@@ -116,16 +121,16 @@ theorem apply_zpow_apply_of_invariant {β : Type*} {g : M → β} (f : M ≃ₘ^
   | succ k ih => rw [zpow_add_one, mul_apply, ih, hg]
   | pred k ih => rw [zpow_sub_one, mul_apply, ih, inv_apply, ← hg, apply_symm_apply]
 
-/-- The tautological action of `M ≃ₘ^n⟮I, I⟯ M` on `M` is faithful. -/
+/-- The tautological action of {lean}`M ≃ₘ^n⟮I, I⟯ M` on {lean}`M` is faithful. -/
 instance applyFaithfulSMul : FaithfulSMul (M ≃ₘ^n⟮I, I⟯ M) M :=
   ⟨fun h => Diffeomorph.ext h⟩
 
-/-- The action of each self-diffeomorphism on `M` is continuous. -/
+/-- The action of each self-diffeomorphism on {lean}`M` is continuous. -/
 instance applyContinuousConstSMul : ContinuousConstSMul (M ≃ₘ^n⟮I, I⟯ M) M :=
   ⟨fun f => f.continuous⟩
 
-/-- A subgroup of the self-diffeomorphism group acts continuously on `M` in the point, by the
-generic subgroup transfer for `ContinuousConstSMul`. -/
+/-- A subgroup of the self-diffeomorphism group acts continuously on {lean}`M` in the point, by the
+generic subgroup transfer for {name}`ContinuousConstSMul`. -/
 abbrev applySubgroupContinuousConstSMul (G : Subgroup (M ≃ₘ^n⟮I, I⟯ M)) :
     ContinuousConstSMul G M :=
   inferInstance
@@ -136,8 +141,9 @@ variable {n : ℕ∞ω} {G M : Type*} [Group G] [TopologicalSpace M] [ChartedSpa
   [MulAction G M] [ContMDiffConstSMul I n G M]
 
 variable (I n G M) in
-/-- An action by `C^n` maps defines a homomorphism into the group of `C^n` self-diffeomorphisms.
-The individual maps are `Diffeomorph.constSmul`, with inverses given by the inverse elements. -/
+/-- An action by $`C^n` maps defines a homomorphism into the group of $`C^n` self-diffeomorphisms.
+The individual maps are {name}`Diffeomorph.constSmul`, with inverses given by the inverse elements.
+-/
 def smulMonoidHom : G →* (M ≃ₘ^n⟮I, I⟯ M) where
   toFun := constSmul I n
   map_one' := constSmul_one.trans one_def.symm

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 import TauCeti.Geometry.Convex.ConvexSpace.NNReal
 
+set_option doc.verso true
+
 /-!
 # Normalizing and scaling nonnegative simplex weights
 

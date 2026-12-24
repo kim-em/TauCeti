@@ -16,56 +16,70 @@ import Mathlib.MeasureTheory.Measure.Prod
 import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging the energies of the projections of a measure
 
-For a measure `μ` on the Euclidean plane and a real exponent `α`, the `α`-energy of `μ` is
-`TauCeti.energy α μ = ∫⁻ x, ∫⁻ y, edist x y ^ (-α) ∂μ ∂μ`. This file proves that averaging the
-`α`-energies of the projected measures `μ.map (planeLineProj θ)` over the directions
-`θ ∈ [0, π)` multiplies the energy of `μ` by the constant
-`∫⁻ θ in Ico 0 π, ENNReal.ofReal |cos θ| ^ (-α)` (`TauCeti.setLIntegral_energy_map_planeLineProj`).
-This is the identity behind Kaufman's proof that a measure of finite `α`-energy, `α < 1`, has
-projections of finite `α`-energy in almost every direction.
+For a measure $`\mu` on the Euclidean plane and a real exponent $`\alpha`, the $`\alpha`-energy of
+$`\mu` is
+{forward_lean (ns := TauCeti)}`TauCeti.energy (α : ℝ) (μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))) = ∫⁻ x, ∫⁻ y, edist x y ^ (-α) ∂μ ∂μ`.
+This file proves that averaging the $`\alpha`-energies of the projected measures
+{forward_lean (ns := TauCeti)}`(μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))).map (planeLineProj θ)`
+over the directions $`\theta \in [0, \pi)` multiplies the energy of $`\mu` by the constant
+$`\int_{[0, \pi)} \operatorname{ofReal}(|\cos \theta|)^{-\alpha} \, d\theta`
+({forward}`TauCeti.setLIntegral_energy_map_planeLineProj`). This is the identity behind Kaufman's
+proof that a measure of finite $`\alpha`-energy, $`\alpha < 1`, has projections of finite
+$`\alpha`-energy in almost every direction.
 
-The proof writes the energy of `μ.map (planeLineProj θ)` as the integral of
-`|planeLineProj θ (x - y)| ^ (-α)` against `μ ⊗ μ` (`TauCeti.energy_map`) and moves the
-integral over `θ` inside by Tonelli's theorem. Writing `x - y = ‖x - y‖ (cos φ, sin φ)`, the
-inner integral is `‖x - y‖ ^ (-α)` times the integral of `|cos (θ - φ)| ^ (-α)` over `[0, π)`,
-which does not depend on `φ` because `|cos|` is `π`-periodic
-(`TauCeti.setLIntegral_abs_cos_sub_rpow`). The kernel takes the value `0 ^ (-α)` on the diagonal
-on both sides, so no case distinction on the sign of `α` is needed.
+The proof writes the energy of
+{forward_lean (ns := TauCeti)}`(μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))).map (planeLineProj θ)`
+as the integral of
+{forward_lean (ns := TauCeti)}`|planeLineProj θ ((x : EuclideanSpace ℝ (Fin 2)) - y)| ^ (-(α : ℝ))`
+against $`\mu \otimes \mu` ({name}`TauCeti.energy_map`) and moves the integral over $`\theta` inside
+by Tonelli's theorem. Writing $`x - y = \|x - y\| (\cos \varphi, \sin \varphi)`, the inner integral
+is $`\|x - y\|^{-\alpha}` times the integral of $`|\cos (\theta - \varphi)|^{-\alpha}` over
+$`[0, \pi)`, which does not depend on $`\varphi` because $`|\cos|` is $`\pi`-periodic
+({forward}`TauCeti.setLIntegral_abs_cos_sub_rpow`). The kernel takes the value $`0^{-\alpha}` on the
+diagonal on both sides, so no case distinction on the sign of $`\alpha` is needed.
 
-The constant `C_α = ∫⁻ θ in Ico 0 π, ENNReal.ofReal |cos θ| ^ (-α)` is finite exactly when `α < 1`
-(`TauCeti.setLIntegral_abs_cos_rpow_lt_top_iff`): near `θ = π / 2` the integrand behaves like
-`|θ - π / 2| ^ (-α)`. So for `α < 1` a measure of finite `α`-energy has projections of finite
-`α`-energy for almost every `θ ∈ [0, π)`, while for `α ≥ 1` the identity only says that the
-averaged energy is infinite unless `μ = 0`. Since the projection in the direction `θ + π` is the
-reflection of the projection in the direction `θ`, the energy of the projection is `π`-periodic in
-`θ` (`TauCeti.energy_map_planeLineProj_add_pi`), so for `α < 1` it is finite for almost every
-`θ ∈ ℝ`: this is Kaufman's theorem for energies (`TauCeti.ae_energy_map_planeLineProj_lt_top`).
+The constant $`C_{\alpha} =`
+{forward_lean (ns := TauCeti)}`∫⁻ θ in Set.Ico 0 Real.pi, ENNReal.ofReal |Real.cos θ| ^ (-(α : ℝ))`
+is finite exactly when $`\alpha < 1` ({forward}`TauCeti.setLIntegral_abs_cos_rpow_lt_top_iff`): near
+$`\theta = \pi / 2` the integrand behaves like $`|\theta - \pi / 2|^{-\alpha}`. So for $`\alpha < 1`
+a measure of finite $`\alpha`-energy has projections of finite $`\alpha`-energy for almost every
+$`\theta \in [0, \pi)`, while for $`\alpha \ge 1` the identity only says that the averaged energy is
+infinite unless $`\mu = 0`. Since the projection in the direction $`\theta + \pi` is the reflection
+of the projection in the direction $`\theta`, the energy of the projection is $`\pi`-periodic in
+$`\theta` ({forward}`TauCeti.energy_map_planeLineProj_add_pi`), so for $`\alpha < 1` it is finite
+for almost every $`\theta \in \mathbb{R}`: this is Kaufman's theorem for energies
+({forward}`TauCeti.ae_energy_map_planeLineProj_lt_top`).
 
 ## Main results
 
-* `TauCeti.setLIntegral_abs_cos_sub_rpow`: `C_α` is unchanged when `cos θ` is replaced by
-  `cos (θ - φ)`.
-* `TauCeti.setLIntegral_abs_cos_rpow_eq`: `C_α = 2 ∫⁻ u in Ioo 0 (π / 2), (sin u) ^ (-α)`.
-* `TauCeti.setLIntegral_abs_cos_rpow_lt_top_iff`: `C_α < ∞ ↔ α < 1`.
-* `TauCeti.setLIntegral_edist_planeLineProj_rpow`: the identity for a pair of points.
-* `TauCeti.measurable_energy_map_planeLineProj`: the energy of the projected measure depends
-  measurably on the direction.
-* `TauCeti.setLIntegral_energy_map_planeLineProj`: the identity for the energies of an s-finite
-  measure.
-* `TauCeti.energy_map_planeLineProj_add_pi`: the projections in the directions `θ` and `θ + π`
-  have the same energy.
-* `TauCeti.ae_energy_map_planeLineProj_lt_top`: Kaufman's theorem for energies.
+* {forward}`TauCeti.setLIntegral_abs_cos_sub_rpow`: $`C_{\alpha}` is unchanged when $`\cos \theta`
+  is replaced by $`\cos (\theta - \varphi)`.
+* {forward}`TauCeti.setLIntegral_abs_cos_rpow_eq`:
+  $`C_{\alpha} = 2 \int_{(0, \pi / 2)} (\sin u)^{-\alpha} \, du`.
+* {forward}`TauCeti.setLIntegral_abs_cos_rpow_lt_top_iff`:
+  $`C_{\alpha} < \infty \leftrightarrow \alpha < 1`.
+* {forward}`TauCeti.setLIntegral_edist_planeLineProj_rpow`: the identity for a pair of points.
+* {forward}`TauCeti.measurable_energy_map_planeLineProj`: the energy of the projected measure
+  depends measurably on the direction.
+* {forward}`TauCeti.setLIntegral_energy_map_planeLineProj`: the identity for the energies of an
+  s-finite measure.
+* {forward}`TauCeti.energy_map_planeLineProj_add_pi`: the projections in the directions $`\theta`
+  and $`\theta + \pi` have the same energy.
+* {forward}`TauCeti.ae_energy_map_planeLineProj_lt_top`: Kaufman's theorem for energies.
 
 ## References
 
-* R. Kaufman, *On Hausdorff dimension of projections*, Mathematika 15 (1968), 153–155.
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, draft of 1 December 2015,
+* R. Kaufman, _On Hausdorff dimension of projections_, Mathematika 15 (1968), 153–155.
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, draft of 1 December 2015,
   proof of Theorem 3.5.1.
-* M. Hochman, *Lectures on fractal geometry and dynamics*, notes of 27 June 2012, proof of
+* M. Hochman, _Lectures on fractal geometry and dynamics_, notes of 27 June 2012, proof of
   Theorem 7.2.
 -/
 
@@ -76,7 +90,8 @@ open scoped ENNReal Real
 
 namespace TauCeti
 
-/-- The integral of `|cos (θ - φ)| ^ (-α)` over `θ ∈ [0, π)` does not depend on `φ`. -/
+/-- The integral of $`|\cos (\theta - \varphi)|^{-\alpha}` over $`\theta \in [0, \pi)` does not
+depend on {lean}`φ`. -/
 theorem setLIntegral_abs_cos_sub_rpow (φ α : ℝ) :
     ∫⁻ θ in Ico 0 π, ENNReal.ofReal |Real.cos (θ - φ)| ^ (-α) =
       ∫⁻ θ in Ico 0 π, ENNReal.ofReal |Real.cos θ| ^ (-α) := by
@@ -90,7 +105,8 @@ theorem setLIntegral_abs_cos_sub_rpow (φ α : ℝ) :
     hg.setLIntegral_Ioc_add_eq (-φ) 0, zero_add]
 
 /-- The constant of the averaging identity as an integral over a quarter period:
-`∫⁻ θ in Ico 0 π, |cos θ| ^ (-α) = 2 ∫⁻ u in Ioo 0 (π / 2), (sin u) ^ (-α)`. -/
+$`\int_{[0, \pi)} |\cos \theta|^{-\alpha} \, d\theta = 2 \int_{(0, \pi / 2)} (\sin u)^{-\alpha} \, du`.
+-/
 theorem setLIntegral_abs_cos_rpow_eq (α : ℝ) :
     ∫⁻ θ in Ico 0 π, ENNReal.ofReal |Real.cos θ| ^ (-α) =
       2 * ∫⁻ u in Ioo 0 (π / 2), ENNReal.ofReal (Real.sin u) ^ (-α) := by
@@ -128,8 +144,8 @@ theorem setLIntegral_abs_cos_rpow_eq (α : ℝ) :
     exact setLIntegral_congr Ioo_ae_eq_Ico.symm
   rw [← h₁, hsplit, hleft, hright, two_mul]
 
-/-- The constant `∫⁻ θ in Ico 0 π, ENNReal.ofReal |cos θ| ^ (-α)` of the averaging identity is
-finite exactly when `α < 1`. -/
+/-- The constant $`\int_{[0, \pi)} \operatorname{ofReal}(|\cos \theta|)^{-\alpha} \, d\theta` of the
+averaging identity is finite exactly when $`\alpha < 1`. -/
 theorem setLIntegral_abs_cos_rpow_lt_top_iff (α : ℝ) :
     ∫⁻ θ in Ico 0 π, ENNReal.ofReal |Real.cos θ| ^ (-α) < ∞ ↔ α < 1 := by
   have hπ : 0 < π / 2 := by positivity
@@ -167,9 +183,11 @@ theorem setLIntegral_abs_cos_rpow_lt_top_iff (α : ℝ) :
         rw [lintegral_const_mul' _ _ hc, lintegral_ofReal_rpow_Ioo (by linarith) hπ.le]
         exact ENNReal.mul_lt_top hc.lt_top ENNReal.ofReal_lt_top
 
-/-- Averaging the kernel `edist ^ (-α)` over the projections: for all points `x` and `y`,
-the integral over `θ ∈ [0, π)` of `|planeLineProj θ x - planeLineProj θ y| ^ (-α)` is
-`∫⁻ θ in Ico 0 π, ENNReal.ofReal |cos θ| ^ (-α)` times `‖x - y‖ ^ (-α)`. -/
+/-- Averaging the kernel $`\operatorname{edist}^{-\alpha}` over the projections: for all points
+{lean}`x` and {lean}`y`, the integral over $`\theta \in [0, \pi)` of
+$`|\operatorname{planeLineProj}(\theta, x) - \operatorname{planeLineProj}(\theta, y)|^{-\alpha}` is
+$`\int_{[0, \pi)} \operatorname{ofReal}(|\cos \theta|)^{-\alpha} \, d\theta` times
+$`\|x - y\|^{-\alpha}`. -/
 theorem setLIntegral_edist_planeLineProj_rpow (x y : EuclideanSpace ℝ (Fin 2)) (α : ℝ) :
     ∫⁻ θ in Ico 0 π, edist (planeLineProj θ x) (planeLineProj θ y) ^ (-α) =
       (∫⁻ θ in Ico 0 π, ENNReal.ofReal |Real.cos θ| ^ (-α)) * edist x y ^ (-α) := by
@@ -183,8 +201,9 @@ theorem setLIntegral_edist_planeLineProj_rpow (x y : EuclideanSpace ℝ (Fin 2))
   simp_rw [h]
   rw [lintegral_const_mul _ (by fun_prop), setLIntegral_abs_cos_sub_rpow, mul_comm]
 
-/-- The kernel `edist (planeLineProj θ x) (planeLineProj θ y) ^ (-α)` is jointly measurable in the
-direction `θ` and the points `x` and `y`. -/
+/-- The kernel
+$`\operatorname{edist}(\operatorname{planeLineProj}(\theta, x), \operatorname{planeLineProj}(\theta, y))^{-\alpha}`
+is jointly measurable in the direction $`\theta` and the points $`x` and $`y`. -/
 theorem measurable_edist_planeLineProj_rpow (α : ℝ) :
     Measurable fun q : (ℝ × EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 2) =>
       edist (planeLineProj q.1.1 q.1.2) (planeLineProj q.1.1 q.2) ^ (-α) :=
@@ -192,17 +211,19 @@ theorem measurable_edist_planeLineProj_rpow (α : ℝ) :
     (f := fun q : (ℝ × EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 2) =>
       (planeLineProj q.1.1 q.1.2, planeLineProj q.1.1 q.2)) (by fun_prop)
 
-/-- For an s-finite measure `μ`, the energy of the projection of `μ` depends measurably on the
-direction. -/
+/-- For an s-finite measure {lean}`μ`, the energy of the projection of {lean}`μ` depends measurably
+on the direction. -/
 theorem measurable_energy_map_planeLineProj (μ : Measure (EuclideanSpace ℝ (Fin 2))) [SFinite μ]
     (α : ℝ) : Measurable fun θ => energy α (μ.map (planeLineProj θ)) := by
   simp_rw [energy_map (planeLineProj _).measurable]
   exact (measurable_edist_planeLineProj_rpow α).lintegral_prod_right'.lintegral_prod_right'
 
-/-- **The averaging identity for energies**: for an s-finite measure `μ` on the plane and any
-real `α`, the integral over the directions `θ ∈ [0, π)` of the `α`-energy of the projected
-measure `μ.map (planeLineProj θ)` is `∫⁻ θ in Ico 0 π, ENNReal.ofReal |cos θ| ^ (-α)` times the
-`α`-energy of `μ`. -/
+/-- *The averaging identity for energies*: for an s-finite measure {lean}`μ` on the plane and any
+real {lean}`α`, the integral over the directions $`\theta \in [0, \pi)` of the {lean}`α`-energy of
+the projected measure
+{forward_lean (ns := TauCeti)}`(μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))).map (planeLineProj θ)`
+is $`\int_{[0, \pi)} \operatorname{ofReal}(|\cos \theta|)^{-\alpha} \, d\theta` times the
+{lean}`α`-energy of {lean}`μ`. -/
 theorem setLIntegral_energy_map_planeLineProj (μ : Measure (EuclideanSpace ℝ (Fin 2))) [SFinite μ]
     (α : ℝ) :
     ∫⁻ θ in Ico 0 π, energy α (μ.map (planeLineProj θ)) =
@@ -223,8 +244,8 @@ theorem setLIntegral_energy_map_planeLineProj (μ : Measure (EuclideanSpace ℝ 
   rw [energy_def]
   exact lintegral_const_mul _ (measurable_edist.pow_const _).lintegral_prod_right'
 
-/-- The projections of a measure in the directions `θ` and `θ + π`, reflections of each other,
-have the same energy. -/
+/-- The projections of a measure in the directions {lean}`θ` and $`\theta + \pi`, reflections of
+each other, have the same energy. -/
 theorem energy_map_planeLineProj_add_pi (μ : Measure (EuclideanSpace ℝ (Fin 2))) [SFinite μ]
     (θ α : ℝ) :
     energy α (μ.map (planeLineProj (θ + π))) = energy α (μ.map (planeLineProj θ)) := by
@@ -232,9 +253,10 @@ theorem energy_map_planeLineProj_add_pi (μ : Measure (EuclideanSpace ℝ (Fin 2
     planeLineProj_add_pi]
   simp only [neg_apply, edist_neg_neg]
 
-/-- **Kaufman's projection theorem for energies.** If `α < 1` and an s-finite measure `μ` on the
-plane has finite `α`-energy, then for almost every direction `θ` the projection
-`μ.map (planeLineProj θ)` has finite `α`-energy. -/
+/-- *Kaufman's projection theorem for energies.* If $`\alpha < 1` and an s-finite measure {lean}`μ`
+on the plane has finite {lean}`α`-energy, then for almost every direction $`\theta` the projection
+{forward_lean (ns := TauCeti)}`(μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2))).map (planeLineProj θ)`
+has finite {lean}`α`-energy. -/
 theorem ae_energy_map_planeLineProj_lt_top (μ : Measure (EuclideanSpace ℝ (Fin 2))) [SFinite μ]
     {α : ℝ} (hα : α < 1) (hμ : energy α μ ≠ ∞) :
     ∀ᵐ θ, energy α (μ.map (planeLineProj θ)) < ∞ := by

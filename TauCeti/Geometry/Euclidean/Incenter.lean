@@ -8,28 +8,31 @@ module
 public import Mathlib.Geometry.Euclidean.Incenter.Basic
 public import TauCeti.Geometry.Euclidean.Altitude
 import Mathlib.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inscribed ball of a simplex
 
 The insphere of a simplex is tangent to the affine spans of all its facets, from the inside
-(`Affine.Simplex.signedInfDist_incenter`), so a point closer to the incenter than the inradius
-has positive signed distance to every facet (`Affine.Simplex.signedInfDist_pos_of_mem_ball`).
-This file draws the metric consequences: every point of
-the affine span of the simplex lying in the open ball about the incenter with radius the inradius
-is a point of the open simplex
-(`Affine.Simplex.ball_incenter_inradius_inter_affineSpan_subset_interior`). For a simplex spanning
-the whole space, the open ball itself lies in the open simplex
-(`Affine.Simplex.ball_incenter_inradius_subset_interior`).
+({name}`Affine.Simplex.signedInfDist_incenter`), so a point closer to the incenter than the inradius
+has positive signed distance to every facet
+({forward}`Affine.Simplex.signedInfDist_pos_of_mem_ball`). This file draws the metric consequences:
+every point of the affine span of the simplex lying in the open ball about the incenter with radius
+the inradius is a point of the open simplex
+({forward}`Affine.Simplex.ball_incenter_inradius_inter_affineSpan_subset_interior`). For a simplex
+spanning the whole space, the open ball itself lies in the open simplex
+({forward}`Affine.Simplex.ball_incenter_inradius_subset_interior`).
 
-The inradius `r` and the heights `hᵢ` of a simplex of positive dimension satisfy
-`r⁻¹ = ∑ᵢ hᵢ⁻¹` (`Affine.Simplex.inv_inradius_eq_sum_inv_height`), and every height is at least
-`2 r` (`Affine.Simplex.two_mul_inradius_le_height`), with equality for a segment
-(`Affine.Simplex.two_mul_inradius_eq_dist`). A height is at most the length of each edge at its
-vertex (`Affine.Simplex.height_le_dist`), so every edge of a simplex is at least `2 r` long
-(`Affine.Simplex.two_mul_inradius_le_dist`), and in particular the diameter of the closed simplex
-is at least `2 r`
-(`Affine.Simplex.two_mul_inradius_le_diam_closedInterior`).
+The inradius $`r` and the heights $`h_i` of a simplex of positive dimension satisfy
+$`r^{-1} = \sum_i h_i^{-1}` ({forward}`Affine.Simplex.inv_inradius_eq_sum_inv_height`), and every
+height is at least $`2 r` ({forward}`Affine.Simplex.two_mul_inradius_le_height`), with equality for
+a segment ({forward}`Affine.Simplex.two_mul_inradius_eq_dist`). A height is at most the length of
+each edge at its vertex ({name}`Affine.Simplex.height_le_dist`), so every edge of a simplex is at
+least $`2 r` long ({forward}`Affine.Simplex.two_mul_inradius_le_dist`), and in particular the
+diameter of the closed simplex is at least $`2 r`
+({forward}`Affine.Simplex.two_mul_inradius_le_diam_closedInterior`).
 
 In finite element analysis these facts say that a simplicial cell is star-shaped with respect to
 its inscribed ball, and that the ratio of the diameter of a cell to the diameter of its inscribed
@@ -38,7 +41,7 @@ control the size of its faces.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Definition 11.2 and the proof of Proposition 11.6.
 -/
 
@@ -99,7 +102,7 @@ theorem inv_inradius_eq_sum_inv_height : s.inradius⁻¹ = ∑ i, (s.height i)�
     inv_inv]
   simp
 
-/-- The diameter `2 r` of the inscribed ball of a simplex is at most each of its heights. -/
+/-- The diameter $`2 r` of the inscribed ball of a simplex is at most each of its heights. -/
 theorem two_mul_inradius_le_height (i : Fin (n + 1)) : 2 * s.inradius ≤ s.height i := by
   -- The inverse heights of the other vertices sum to at least the inverse height of `i`: for a
   -- segment both heights are its length, and in higher dimension Mathlib's
@@ -118,12 +121,12 @@ theorem two_mul_inradius_le_height (i : Fin (n + 1)) : 2 * s.inradius ≤ s.heig
   field_simp at hinv
   linarith
 
-/-- Every edge of a simplex is at least as long as the diameter `2 r` of its inscribed ball. -/
+/-- Every edge of a simplex is at least as long as the diameter $`2 r` of its inscribed ball. -/
 theorem two_mul_inradius_le_dist {i j : Fin (n + 1)} (hij : i ≠ j) :
     2 * s.inradius ≤ dist (s.points i) (s.points j) :=
   (s.two_mul_inradius_le_height i).trans (s.height_le_dist hij)
 
-/-- The diameter `2 r` of the inscribed ball of a segment is its length. -/
+/-- The diameter $`2 r` of the inscribed ball of a segment is its length. -/
 theorem two_mul_inradius_eq_dist (s : Simplex ℝ P 1) :
     2 * s.inradius = dist (s.points 0) (s.points 1) := by
   have h := s.inv_inradius_eq_sum_inv_height
@@ -133,7 +136,7 @@ theorem two_mul_inradius_eq_dist (s : Simplex ℝ P 1) :
   field_simp at h
   linarith
 
-/-- The diameter of a closed simplex is at least the diameter `2 r` of its inscribed ball. -/
+/-- The diameter of a closed simplex is at least the diameter $`2 r` of its inscribed ball. -/
 theorem two_mul_inradius_le_diam_closedInterior : 2 * s.inradius ≤ diam s.closedInterior :=
   (s.two_mul_inradius_le_dist (Fin.last_pos'.ne' : Fin.last n ≠ 0)).trans <|
     dist_le_diam_of_mem s.isCompact_closedInterior.isBounded (s.point_mem_closedInterior _)

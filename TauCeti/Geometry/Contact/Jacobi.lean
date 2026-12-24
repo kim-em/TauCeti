@@ -10,53 +10,59 @@ import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi bracket of a contact form
 
-Let `α` be a contact form on a finite-dimensional manifold `M`, with Reeb vector field `R_α`, and
-write `X_f` for the contact Hamiltonian vector field of a function `f`, so that `α(X_f) = f` and
-`ι_(X_f) dα = (R_α f) α - df`. The **Jacobi bracket** of two functions is
+Let $`\alpha` be a contact form on a finite-dimensional manifold $`M`, with Reeb vector field
+$`R_{\alpha}`, and write $`X_f` for the contact Hamiltonian vector field of a function $`f`, so that
+$`\alpha(X_f) = f` and $`\iota_{X_f} d\alpha = (R_{\alpha} f) \alpha - df`. The *Jacobi bracket* of
+two functions is
 
-`{f, g}_α = dα(X_f, X_g) + f R_α(g) - g R_α(f)`
+$`\{f, g\}_{\alpha} = d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)`
 
-(`TauCeti.SmoothForm.jacobiBracket`). It is the bracket of functions induced by the Lie bracket of
-contact vector fields: for `C²` functions,
+({forward}`TauCeti.SmoothForm.jacobiBracket`). It is the bracket of functions induced by the Lie
+bracket of contact vector fields: for $`C^2` functions,
 
-`{f, g}_α = α([X_f, X_g])` and `X_({f, g}_α) = [X_f, X_g]`
+$`\{f, g\}_{\alpha} = \alpha([X_f, X_g])` and $`X_{\{f, g\}_{\alpha}} = [X_f, X_g]`
 
-(`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactHamiltonianVectorField` and
-`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`). The second
-identity rests on `d(dα) = 0`: the bracket of two contact Hamiltonian vector fields is again a
+({forward}`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactHamiltonianVectorField` and
+{forward}`TauCeti.SmoothForm.IsContactForm.contactHamiltonianVectorField_jacobiBracket`). The second
+identity rests on $`d(d\alpha) = 0`: the bracket of two contact Hamiltonian vector fields is again a
 contact Hamiltonian vector field
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket`).
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.mlieBracket`).
 
-Consequently it is a **Jacobi bracket** in the sense of Lichnerowicz:
+Consequently it is a *Jacobi bracket* in the sense of Lichnerowicz:
 
-* it is antisymmetric (`TauCeti.SmoothForm.neg_jacobiBracket`) and bilinear on differentiable
-  functions (`TauCeti.SmoothForm.jacobiBracket_add_left`,
-  `TauCeti.SmoothForm.jacobiBracket_const_smul_left`);
-* it is a first-order differential operator in each argument rather than a derivation, obeying
-  the generalized Leibniz rule `{f, g k} = g {f, k} + k {f, g} + g k R_α(f)`, where
-  `R_α(f) = -{f, 1}` (`TauCeti.SmoothForm.IsContactForm.jacobiBracket_mul_right`);
-* it satisfies the **Jacobi identity** `{f, {g, k}} + {g, {k, f}} + {k, {f, g}} = 0` for `C²`
-  functions (`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). The proof expands
-  `X_({g, k}) = [X_g, X_k]` and uses the Reeb derivative of the bracket,
-  `R_α({f, g}) = X_f(R_α g) - X_g(R_α f)`
-  (`TauCeti.SmoothForm.IsContactForm.mvfderiv_jacobiBracket_reebVectorField`).
+* it is antisymmetric ({forward}`TauCeti.SmoothForm.neg_jacobiBracket`) and bilinear on
+  differentiable functions ({forward}`TauCeti.SmoothForm.jacobiBracket_add_left`,
+  {forward}`TauCeti.SmoothForm.jacobiBracket_const_smul_left`);
+* it is a first-order differential operator in each argument rather than a derivation, obeying the
+  generalized Leibniz rule $`\{f, g k\} = g \{f, k\} + k \{f, g\} + g k R_{\alpha}(f)`, where
+  $`R_{\alpha}(f) = -\{f, 1\}`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_mul_right`);
+* it satisfies the *Jacobi identity* $`\{f, \{g, k\}\} + \{g, \{k, f\}\} + \{k, \{f, g\}\} = 0` for
+  $`C^2` functions ({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_jacobi`). The proof
+  expands $`X_{\{g, k\}} = [X_g, X_k]` and uses the Reeb derivative of the bracket,
+  $`R_{\alpha}(\{f, g\}) = X_f(R_{\alpha} g) - X_g(R_{\alpha} f)`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.mvfderiv_jacobiBracket_reebVectorField`).
 
-Unlike a Poisson bracket, `{1, g}_α = R_α(g)` need not vanish
-(`TauCeti.SmoothForm.IsContactForm.jacobiBracket_const_left`). The bracket can also be computed as
-the derivative of `g` along `X_f`, corrected by the Reeb derivative of `f`:
-`{f, g}_α = X_f(g) - g R_α(f)` (`TauCeti.SmoothForm.IsContactForm.jacobiBracket_eq_mvfderiv`).
-In particular the Jacobi bracket of two smooth functions is smooth
-(`TauCeti.SmoothForm.IsContactForm.contMDiff_jacobiBracket`).
+Unlike a Poisson bracket, $`\{1, g\}_{\alpha} = R_{\alpha}(g)` need not vanish
+({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_const_left`). The bracket can also be
+computed as the derivative of $`g` along $`X_f`, corrected by the Reeb derivative of $`f`:
+$`\{f, g\}_{\alpha} = X_f(g) - g R_{\alpha}(f)`
+({forward}`TauCeti.SmoothForm.IsContactForm.jacobiBracket_eq_mvfderiv`). In particular the Jacobi
+bracket of two smooth functions is smooth
+({forward}`TauCeti.SmoothForm.IsContactForm.contMDiff_jacobiBracket`).
 
 ## References
 
-* Hansjörg Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced
+* Hansjörg Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced
   Mathematics 109 (2008), Section 2.3.
-* André Lichnerowicz, *Les variétés de Jacobi et leurs algèbres de Lie associées*, J. Math. Pures
+* André Lichnerowicz, _Les variétés de Jacobi et leurs algèbres de Lie associées_, J. Math. Pures
   Appl. 57 (1978), 453–488.
 -/
 
@@ -77,15 +83,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### The bracket -/
 
-/-- The **Jacobi bracket** `{f, g}_α = dα(X_f, X_g) + f R_α(g) - g R_α(f)` of two functions, where
-`X_f` and `X_g` are the contact Hamiltonian vector fields of `f` and `g` and `R_α` is the Reeb
-vector field of `α`. For a contact form and `C²` functions it equals `α([X_f, X_g])`
-(`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactHamiltonianVectorField`). -/
+/-- The *Jacobi bracket*
+$`\{f, g\}_{\alpha} = d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)` of two functions, where
+$`X_f` and $`X_g` are the contact Hamiltonian vector fields of {lean}`f` and {lean}`g` and
+$`R_{\alpha}` is the Reeb vector field of {lean}`α`. For a contact form and $`C^2` functions it
+equals $`\alpha([X_f, X_g])`
+({forward}`TauCeti.SmoothForm.IsContactForm.apply_mlieBracket_contactHamiltonianVectorField`). -/
 def jacobiBracket (α : SmoothForm I M ℝ 1) (f g : M → ℝ) (x : M) : ℝ :=
   mextDeriv α.val x ![α.contactHamiltonianVectorField f x, α.contactHamiltonianVectorField g x] +
     f x * mvfderiv I g x (α.reebVectorField x) - g x * mvfderiv I f x (α.reebVectorField x)
 
-/-- The Jacobi bracket unfolds as `dα(X_f, X_g) + f R_α(g) - g R_α(f)`. -/
+/-- The Jacobi bracket unfolds as $`d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f)`. -/
 theorem jacobiBracket_def (α : SmoothForm I M ℝ 1) (f g : M → ℝ) (x : M) :
     α.jacobiBracket f g x =
       mextDeriv α.val x ![α.contactHamiltonianVectorField f x, α.contactHamiltonianVectorField g x]
@@ -93,16 +101,16 @@ theorem jacobiBracket_def (α : SmoothForm I M ℝ 1) (f g : M → ℝ) (x : M) 
         f x * mvfderiv I g x (α.reebVectorField x) - g x * mvfderiv I f x (α.reebVectorField x) :=
   (rfl)
 
-/-- The value at `x` of the Jacobi bracket only depends on the germs of the two functions at
-`x`. -/
+/-- The value at {lean}`x` of the Jacobi bracket only depends on the germs of the two functions at
+{lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.jacobiBracket_eq (α : SmoothForm I M ℝ 1) {f' g' : M → ℝ}
     (hf : f =ᶠ[𝓝 x] f') (hg : g =ᶠ[𝓝 x] g') : α.jacobiBracket f g x = α.jacobiBracket f' g' x := by
   rw [jacobiBracket_def, jacobiBracket_def, hf.contactHamiltonianVectorField_eq,
     hg.contactHamiltonianVectorField_eq, hf.eq_of_nhds, hg.eq_of_nhds, hf.mvfderiv_eq,
     hg.mvfderiv_eq]
 
-/-- **The Jacobi bracket is a first-order operator in each argument.** Its value at `x` only
-depends on the values and the differentials at `x` of the two functions. -/
+/-- *The Jacobi bracket is a first-order operator in each argument.* Its value at {lean}`x` only
+depends on the values and the differentials at {lean}`x` of the two functions. -/
 theorem jacobiBracket_eq_of_jet_eq (α : SmoothForm I M ℝ 1) {f' g' : M → ℝ} (hf : f x = f' x)
     (hdf : mvfderiv I f x = mvfderiv I f' x) (hg : g x = g' x)
     (hdg : mvfderiv I g x = mvfderiv I g' x) :
@@ -172,9 +180,9 @@ theorem jacobiBracket_add_right (hf : MDifferentiableAt I 𝓘(ℝ) f x)
 
 namespace IsContactHamiltonianVectorField
 
-/-- **Derivative of a contact Hamiltonian along another contact Hamiltonian vector field.** If `X`
-and `Y` are contact Hamiltonian vector fields of `f` and `g`, then
-`X(g) = f R_α(g) + dα(X, Y)`. -/
+/-- *Derivative of a contact Hamiltonian along another contact Hamiltonian vector field.* If
+{lean}`X` and {lean}`Y` are contact Hamiltonian vector fields of {lean}`f` and {lean}`g`, then
+$`X(g) = f R_{\alpha}(g) + d\alpha(X, Y)`. -/
 theorem mvfderiv_apply_eq (hY : α.IsContactHamiltonianVectorField g Y)
     (hX : α.IsContactHamiltonianVectorField f X) (x : M) :
     mvfderiv I g x (X x) =
@@ -183,9 +191,10 @@ theorem mvfderiv_apply_eq (hY : α.IsContactHamiltonianVectorField g Y)
   rw [hX.apply_eq, mextDeriv_apply_swap] at h
   linarith
 
-/-- **The contact form on the bracket of contact Hamiltonian vector fields.** If `X` and `Y` are
-contact Hamiltonian vector fields of `f` and `g`, differentiable at `x`, then
-`α([X, Y]) = dα(X, Y) + f R_α(g) - g R_α(f)` at `x`. -/
+/-- *The contact form on the bracket of contact Hamiltonian vector fields.* If {lean}`X` and
+{lean}`Y` are contact Hamiltonian vector fields of {lean}`f` and {lean}`g`, differentiable at
+{lean}`x`, then $`\alpha([X, Y]) = d\alpha(X, Y) + f R_{\alpha}(g) - g R_{\alpha}(f)` at {lean}`x`.
+-/
 theorem apply_mlieBracket (hX : α.IsContactHamiltonianVectorField f X)
     (hY : α.IsContactHamiltonianVectorField g Y)
     (hXd : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x)
@@ -201,10 +210,12 @@ theorem apply_mlieBracket (hX : α.IsContactHamiltonianVectorField f X)
     mextDeriv_apply_swap α.val x (Y x)] at h
   linarith
 
-/-- The contraction of `dα` with the bracket of contact Hamiltonian vector fields `X` of `f` and
-`Y` of `g`: `ι_([X, Y]) dα = (X(R_α g) - Y(R_α f)) α - dh`, where
-`h = dα(X, Y) + f R_α(g) - g R_α(f)`. It is obtained by evaluating `d(dα)(X, Y, W) = 0` with the
-invariant formula and substituting the defining equations of `X` and `Y`. -/
+/-- The contraction of $`d\alpha` with the bracket of contact Hamiltonian vector fields {lean}`X` of
+{lean}`f` and {lean}`Y` of {lean}`g`:
+$`\iota_{[X, Y]} d\alpha = (X(R_{\alpha} g) - Y(R_{\alpha} f)) \alpha - dh`, where
+$`h = d\alpha(X, Y) + f R_{\alpha}(g) - g R_{\alpha}(f)`. It is obtained by evaluating
+$`d(d\alpha)(X, Y, W) = 0` with the invariant formula and substituting the defining equations of
+{lean}`X` and {lean}`Y`. -/
 private theorem mextDeriv_mlieBracket_apply [CompleteSpace E]
     (hX : α.IsContactHamiltonianVectorField f X)
     (hY : α.IsContactHamiltonianVectorField g Y) (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
@@ -284,10 +295,10 @@ end IsContactHamiltonianVectorField
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The bracket of contact Hamiltonian vector fields is a contact Hamiltonian vector field.**
-For a contact form `α` and differentiable contact Hamiltonian vector fields `X` of `f` and `Y` of
-`g`, with `f` and `g` of class `C²`, the Lie bracket `[X, Y]` is the contact Hamiltonian vector
-field of `α([X, Y])`. -/
+/-- *The bracket of contact Hamiltonian vector fields is a contact Hamiltonian vector field.* For a
+contact form {lean}`α` and differentiable contact Hamiltonian vector fields {lean}`X` of {lean}`f`
+and {lean}`Y` of {lean}`g`, with {lean}`f` and {lean}`g` of class $`C^2`, the Lie bracket $`[X, Y]`
+is the contact Hamiltonian vector field of $`\alpha([X, Y])`. -/
 theorem IsContactHamiltonianVectorField.mlieBracket (hα : α.IsContactForm)
     (hX : α.IsContactHamiltonianVectorField f X) (hY : α.IsContactHamiltonianVectorField g Y)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
@@ -314,8 +325,8 @@ namespace IsContactForm
 variable (hα : α.IsContactForm)
 include hα
 
-/-- The Jacobi bracket is the derivative of `g` along `X_f`, corrected by the Reeb derivative of
-`f`: `{f, g}_α = X_f(g) - g R_α(f)`. -/
+/-- The Jacobi bracket is the derivative of {lean}`g` along $`X_f`, corrected by the Reeb derivative
+of {lean}`f`: $`\{f, g\}_{\alpha} = X_f(g) - g R_{\alpha}(f)`. -/
 theorem jacobiBracket_eq_mvfderiv (f g : M → ℝ) (x : M) :
     α.jacobiBracket f g x = mvfderiv I g x (α.contactHamiltonianVectorField f x) -
       g x * mvfderiv I f x (α.reebVectorField x) := by
@@ -324,17 +335,17 @@ theorem jacobiBracket_eq_mvfderiv (f g : M → ℝ) (x : M) :
       (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField f)]
   ring
 
-/-- The Jacobi bracket is minus the derivative of `f` along `X_g`, corrected by the Reeb
-derivative of `g`: `{f, g}_α = -X_g(f) + f R_α(g)`. -/
+/-- The Jacobi bracket is minus the derivative of {lean}`f` along $`X_g`, corrected by the Reeb
+derivative of {lean}`g`: $`\{f, g\}_{\alpha} = -X_g(f) + f R_{\alpha}(g)`. -/
 theorem jacobiBracket_eq_neg_mvfderiv (f g : M → ℝ) (x : M) :
     α.jacobiBracket f g x = -mvfderiv I f x (α.contactHamiltonianVectorField g x) +
       f x * mvfderiv I g x (α.reebVectorField x) := by
   rw [← neg_jacobiBracket, hα.jacobiBracket_eq_mvfderiv]
   ring
 
-/-- **Regularity of the Jacobi bracket.** For a contact form on a finite-dimensional manifold, the
-Jacobi bracket of two `C^(n+1)` functions is `C^n`, for `n ≤ ∞`. In particular the Jacobi bracket
-of two smooth functions is smooth. -/
+/-- *Regularity of the Jacobi bracket.* For a contact form on a finite-dimensional manifold, the
+Jacobi bracket of two $`C^{n+1}` functions is $`C^n`, for $`n \le \infty`. In particular the Jacobi
+bracket of two smooth functions is smooth. -/
 theorem contMDiff_jacobiBracket {n : WithTop ℕ∞} (hn : n ≤ ∞) (hf : ContMDiff I 𝓘(ℝ) (n + 1) f)
     (hg : ContMDiff I 𝓘(ℝ) (n + 1) g) : ContMDiff I 𝓘(ℝ) n (α.jacobiBracket f g) := by
   rw [funext (hα.jacobiBracket_eq_mvfderiv f g)]
@@ -343,24 +354,25 @@ theorem contMDiff_jacobiBracket {n : WithTop ℕ∞} (hn : n ≤ ∞) (hf : Cont
     (hα.contMDiff_contactHamiltonianVectorField hn hf)).sub
       ((hg.of_le le_self_add).smul (hα.contMDiff_mvfderiv_reebVectorField hn hf))
 
-/-- The Jacobi bracket with a constant `c` on the left is `c` times the Reeb derivative:
-`{c, g}_α = c R_α(g)`. In particular `{1, g}_α = R_α(g)`, so the Jacobi bracket is not a Poisson
-bracket. -/
+/-- The Jacobi bracket with a constant {lean}`c` on the left is {lean}`c` times the Reeb derivative:
+$`\{c, g\}_{\alpha} = c R_{\alpha}(g)`. In particular $`\{1, g\}_{\alpha} = R_{\alpha}(g)`, so the
+Jacobi bracket is not a Poisson bracket. -/
 theorem jacobiBracket_const_left (c : ℝ) (g : M → ℝ) (x : M) :
     α.jacobiBracket (fun _ ↦ c) g x = c * mvfderiv I g x (α.reebVectorField x) := by
   rw [jacobiBracket_def, hα.contactHamiltonianVectorField_const, Pi.smul_apply,
     mextDeriv_apply_smul_left, hα.mextDeriv_reebVectorField_left, mvfderiv_const]
   simp
 
-/-- The Jacobi bracket with a constant `c` on the right is `-c` times the Reeb derivative:
-`{f, c}_α = -c R_α(f)`. -/
+/-- The Jacobi bracket with a constant {lean}`c` on the right is $`-c` times the Reeb derivative:
+$`\{f, c\}_{\alpha} = -c R_{\alpha}(f)`. -/
 theorem jacobiBracket_const_right (f : M → ℝ) (c : ℝ) (x : M) :
     α.jacobiBracket f (fun _ ↦ c) x = -(c * mvfderiv I f x (α.reebVectorField x)) := by
   rw [← neg_jacobiBracket, hα.jacobiBracket_const_left]
 
-/-- **The generalized Leibniz rule** in the second argument, on functions differentiable at the
-point: `{f, g k}_α = g {f, k}_α + k {f, g}_α + g k R_α(f)`. Since `R_α(f) = -{f, 1}_α`, this is
-the first-order Leibniz rule `{f, g k} = g {f, k} + k {f, g} - g k {f, 1}` of a Jacobi bracket. -/
+/-- *The generalized Leibniz rule* in the second argument, on functions differentiable at the point:
+$`\{f, g k\}_{\alpha} = g \{f, k\}_{\alpha} + k \{f, g\}_{\alpha} + g k R_{\alpha}(f)`. Since
+$`R_{\alpha}(f) = -\{f, 1\}_{\alpha}`, this is the first-order Leibniz rule
+$`\{f, g k\} = g \{f, k\} + k \{f, g\} - g k \{f, 1\}` of a Jacobi bracket. -/
 theorem jacobiBracket_mul_right (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     (hk : MDifferentiableAt I 𝓘(ℝ) k x) :
     α.jacobiBracket f (g * k) x = g x * α.jacobiBracket f k x + k x * α.jacobiBracket f g x +
@@ -369,8 +381,8 @@ theorem jacobiBracket_mul_right (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     smul_eq_mul, Pi.mul_apply]
   ring
 
-/-- **The generalized Leibniz rule** in the first argument, on functions differentiable at the
-point: `{g k, f}_α = g {k, f}_α + k {g, f}_α - g k R_α(f)`. -/
+/-- *The generalized Leibniz rule* in the first argument, on functions differentiable at the
+point: $`\{g k, f\}_{\alpha} = g \{k, f\}_{\alpha} + k \{g, f\}_{\alpha} - g k R_{\alpha}(f)`. -/
 theorem jacobiBracket_mul_left (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     (hk : MDifferentiableAt I 𝓘(ℝ) k x) :
     α.jacobiBracket (g * k) f x = g x * α.jacobiBracket k f x + k x * α.jacobiBracket g f x -
@@ -379,10 +391,10 @@ theorem jacobiBracket_mul_left (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     ← neg_jacobiBracket α g f]
   ring
 
-/-- **The Jacobi bracket is induced by the Lie bracket of contact vector fields**:
-`α([X_f, X_g]) = {f, g}_α` at points where `X_f` and `X_g` are differentiable, for instance
-everywhere when `f` and `g` are `C²`
-(`TauCeti.SmoothForm.IsContactForm.mdifferentiable_contactHamiltonianVectorField`). -/
+/-- *The Jacobi bracket is induced by the Lie bracket of contact vector fields*:
+$`\alpha([X_f, X_g]) = \{f, g\}_{\alpha}` at points where $`X_f` and $`X_g` are differentiable, for
+instance everywhere when {lean}`f` and {lean}`g` are $`C^2`
+({name}`TauCeti.SmoothForm.IsContactForm.mdifferentiable_contactHamiltonianVectorField`). -/
 theorem apply_mlieBracket_contactHamiltonianVectorField
     (hf : MDifferentiableAt I I.tangent
       (fun y ↦ (α.contactHamiltonianVectorField f y : TangentBundle I M)) x)
@@ -393,8 +405,8 @@ theorem apply_mlieBracket_contactHamiltonianVectorField
   (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField f).apply_mlieBracket
     (hα.isContactHamiltonianVectorField_contactHamiltonianVectorField g) hf hg
 
-/-- **The contact Hamiltonian vector field of a Jacobi bracket** of `C²` functions is the Lie
-bracket of their contact Hamiltonian vector fields: `X_({f, g}_α) = [X_f, X_g]`. -/
+/-- *The contact Hamiltonian vector field of a Jacobi bracket* of $`C^2` functions is the Lie
+bracket of their contact Hamiltonian vector fields: $`X_{\{f, g\}_{\alpha}} = [X_f, X_g]`. -/
 theorem contactHamiltonianVectorField_jacobiBracket (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) :
     α.contactHamiltonianVectorField (α.jacobiBracket f g) =
@@ -409,8 +421,8 @@ theorem contactHamiltonianVectorField_jacobiBracket (hf : ContMDiff I 𝓘(ℝ) 
   rw [hfun] at h
   exact (hα.isContactHamiltonianVectorField_iff_eq.1 h).symm
 
-/-- **The Reeb derivative of a Jacobi bracket.** For `C²` functions `f` and `g`,
-`R_α({f, g}_α) = X_f(R_α g) - X_g(R_α f)`. -/
+/-- *The Reeb derivative of a Jacobi bracket.* For $`C^2` functions {lean}`f` and {lean}`g`,
+$`R_{\alpha}(\{f, g\}_{\alpha}) = X_f(R_{\alpha} g) - X_g(R_{\alpha} f)`. -/
 theorem mvfderiv_jacobiBracket_reebVectorField (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff I 𝓘(ℝ) 2 g) (x : M) :
     mvfderiv I (α.jacobiBracket f g) x (α.reebVectorField x) =
@@ -434,9 +446,10 @@ theorem mvfderiv_jacobiBracket_reebVectorField (hf : ContMDiff I 𝓘(ℝ) 2 f)
   rw [hfun]
   linarith
 
-/-- **The Jacobi identity for the Jacobi bracket.** For a contact form on a finite-dimensional
-manifold and `C²` functions `f`, `g`, `k`,
-`{f, {g, k}_α}_α + {g, {k, f}_α}_α + {k, {f, g}_α}_α = 0`. -/
+/-- *The Jacobi identity for the Jacobi bracket.* For a contact form on a finite-dimensional
+manifold and $`C^2` functions {lean}`f`, {lean}`g`, {lean}`k`,
+$`\{f, \{g, k\}_{\alpha}\}_{\alpha} + \{g, \{k, f\}_{\alpha}\}_{\alpha} + \{k, \{f, g\}_{\alpha}\}_{\alpha} = 0`.
+-/
 theorem jacobiBracket_jacobi (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g)
     (hk : ContMDiff I 𝓘(ℝ) 2 k) (x : M) :
     α.jacobiBracket f (α.jacobiBracket g k) x + α.jacobiBracket g (α.jacobiBracket k f) x +

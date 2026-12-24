@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Euclidean.MinimalGraph.Equation.Scaling
 public import TauCeti.Geometry.Euclidean.PolarGraph.AngleBranch
 
+set_option doc.verso true
+
 /-!
 # The minimal graph equation for helicoid height branches
 

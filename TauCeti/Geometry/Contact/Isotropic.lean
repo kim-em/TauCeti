@@ -12,61 +12,68 @@ import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic and Legendrian maps into contact manifolds
 
-Let `ξ` be a hyperplane field on a manifold `M`. A map `f : N → M` is horizontal for `ξ`
-(`TauCeti.IsHorizontalMap`) when every tangent image `df_y(T_y N)` lies in the hyperplane
-`ξ_(f y)`. When `ξ` is a contact structure such maps are called **isotropic**; an isotropic smooth
-immersion parametrizes an immersed isotropic submanifold. The source is an arbitrary charted space
-and `f` need not be injective, so embedded and immersed submanifolds are treated alike.
+Let $`\xi` be a hyperplane field on a manifold $`M`. A map $`f : N \to M` is horizontal for $`\xi`
+({name}`TauCeti.IsHorizontalMap`) when every tangent image $`df_y(T_y N)` lies in the hyperplane
+$`\xi_{f y}`. When $`\xi` is a contact structure such maps are called *isotropic*; an isotropic
+smooth immersion parametrizes an immersed isotropic submanifold. The source is an arbitrary charted
+space and $`f` need not be injective, so embedded and immersed submanifolds are treated alike.
 
-The Levi form `L_ξ(u, v) = -[U, V] mod ξ` of a `C¹` hyperplane field vanishes on the tangent
-images of every `C²` horizontal map (`TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`, in
-`TauCeti.Geometry.Contact.Levi`). Since the Levi form of a contact structure is a nondegenerate
-alternating form with values in the line `TM ⧸ ξ`, a tangent image on which it vanishes has at
-most half the dimension of `ξ`. So an isotropic map with injective differential
-into a contact manifold of dimension `2 n + 1` has a source of dimension at most `n`
-(`TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`). None of this uses a coorientation of `ξ`.
+The Levi form $`L_\xi(u, v) = -[U, V] \bmod \xi` of a $`C^1` hyperplane field vanishes on the
+tangent images of every $`C^2` horizontal map
+({name}`TauCeti.IsHorizontalMap.distributionLeviForm_eq_zero`, in
+{module}`TauCeti.Geometry.Contact.Levi`). Since the Levi form of a contact structure is a
+nondegenerate alternating form with values in the line $`TM / \xi`, a tangent image on which it
+vanishes has at most half the dimension of $`\xi`. So an isotropic map with injective differential
+into a contact manifold of dimension $`2 n + 1` has a source of dimension at most $`n`
+({forward}`TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`). None of this uses a coorientation
+of $`\xi`.
 
-For a global one-form `α`, a smooth map is horizontal for `ker α` exactly when it pulls `α` back
-to zero (`TauCeti.SmoothForm.isHorizontalMap_kerDistribution_iff_mpullback_eq_zero`, in
-`TauCeti.Geometry.Contact.Pullback`), and then it also pulls `dα` back to zero.
+For a global one-form $`\alpha`, a smooth map is horizontal for $`\ker \alpha` exactly when it pulls
+$`\alpha` back to zero
+({name (scope := "TauCeti.Geometry.Contact.Pullback")}`TauCeti.SmoothForm.isHorizontalMap_kerDistribution_iff_mpullback_eq_zero`,
+in {module}`TauCeti.Geometry.Contact.Pullback`), and then it also pulls $`d\alpha` back to zero.
 
-A **Legendrian immersion** (`TauCeti.IsLegendrianImmersion`) into a contact manifold of
-dimension `2 n + 1` is a smooth isotropic immersion from a manifold of dimension `n`, the
-largest dimension allowed. A **Legendrian embedding** (`TauCeti.IsLegendrianEmbedding`) is
-moreover a topological embedding, so that it parametrizes an embedded Legendrian submanifold;
-the image of a Legendrian immersion may have self-intersections.
-The tangent image of a Legendrian immersion at every point is isotropic
-(`TauCeti.IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero`), and is its own Levi
+A *Legendrian immersion* ({forward}`TauCeti.IsLegendrianImmersion`) into a contact manifold of
+dimension $`2 n + 1` is a smooth isotropic immersion from a manifold of dimension $`n`, the largest
+dimension allowed. A *Legendrian embedding* ({forward}`TauCeti.IsLegendrianEmbedding`) is moreover a
+topological embedding, so that it parametrizes an embedded Legendrian submanifold; the image of a
+Legendrian immersion may have self-intersections. The tangent image of a Legendrian immersion at
+every point is isotropic
+({forward}`TauCeti.IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero`), and is its own Levi
 orthogonal in the contact hyperplane
-(`TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`), the contact
-counterpart of the maximality of Lagrangian subspaces. Both notions are unchanged by
-reparametrizing the source (`TauCeti.isLegendrianImmersion_comp_diffeomorph_iff`) and are
-transported by contactomorphisms (`TauCeti.isLegendrianImmersion_diffeomorph_comp_iff`).
+({forward}`TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`), the
+contact counterpart of the maximality of Lagrangian subspaces. Both notions are unchanged by
+reparametrizing the source ({forward}`TauCeti.isLegendrianImmersion_comp_diffeomorph_iff`) and are
+transported by contactomorphisms ({forward}`TauCeti.isLegendrianImmersion_diffeomorph_comp_iff`).
 
 ## Main declarations
 
-* `TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`: the dimension bound `2 dim N + 1 ≤ dim M`
-  for isotropic maps into a contact manifold with injective differential at some point.
-* `TauCeti.IsLegendrianImmersion`, `TauCeti.IsLegendrianEmbedding`: Legendrian immersions and
-  embeddings.
-* `TauCeti.IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero`,
-  `TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`: the tangent
-  images of a Legendrian immersion are isotropic, and maximal isotropic, for the Levi form.
-* `TauCeti.isLegendrianImmersion_comp_diffeomorph_iff`,
-  `TauCeti.isLegendrianImmersion_diffeomorph_comp_iff`: invariance under reparametrization and
-  transport by contactomorphisms, with their embedding counterparts.
-* `TauCeti.IsLegendrianImmersion.codRestrict`: a Legendrian immersion with image in an open subset
-  is Legendrian for the restricted contact structure.
-* `TauCeti.IsLegendrianImmersion.comp_subtypeVal`: a Legendrian immersion restricted to an open
-  subset of its source is a Legendrian immersion.
+* {forward}`TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`: the dimension bound
+  $`2 \dim N + 1 \le \dim M` for isotropic maps into a contact manifold with injective differential
+  at some point.
+* {forward}`TauCeti.IsLegendrianImmersion`, {forward}`TauCeti.IsLegendrianEmbedding`: Legendrian
+  immersions and embeddings.
+* {forward}`TauCeti.IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero`,
+  {forward}`TauCeti.IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero`: the
+  tangent images of a Legendrian immersion are isotropic, and maximal isotropic, for the Levi form.
+* {forward}`TauCeti.isLegendrianImmersion_comp_diffeomorph_iff`,
+  {forward}`TauCeti.isLegendrianImmersion_diffeomorph_comp_iff`: invariance under reparametrization
+  and transport by contactomorphisms, with their embedding counterparts.
+* {forward}`TauCeti.IsLegendrianImmersion.codRestrict`: a Legendrian immersion with image in an open
+  subset is Legendrian for the restricted contact structure.
+* {forward}`TauCeti.IsLegendrianImmersion.comp_subtypeVal`: a Legendrian immersion restricted to an
+  open subset of its source is a Legendrian immersion.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Chapters 1 and 2 (isotropic and Legendrian submanifolds and the bound on their
   dimension).
 -/
@@ -106,10 +113,11 @@ theorem IsHorizontalMap.le_orthogonalBilin [IsManifold I (n + 1) M]
   rintro ⟨_, hu⟩ ⟨v, rfl⟩ ⟨_, hu'⟩ ⟨w, rfl⟩
   exact hf.distributionLeviForm_eq_zero hD.isContMDiffDistribution hk hn hfy w v
 
-/-- **Isotropic maps into a contact manifold have at most half the dimension of the contact
-hyperplanes.** If `D` is a `C^n` contact structure, with `1 ≤ n`, on a manifold of dimension
-`2 m + 1`, and `f` is horizontal for `D`, that is isotropic, of class `C²` at `y` and with
-injective differential at `y`, then `N` has dimension at most `m`: `2 dim N + 1 ≤ dim M`. -/
+/-- *Isotropic maps into a contact manifold have at most half the dimension of the contact
+hyperplanes.* If {lean}`D` is a $`C^n` contact structure, with $`1 \le n`, on a manifold of
+dimension $`2 m + 1`, and {lean}`f` is horizontal for {lean}`D`, that is isotropic, of class $`C^2`
+at {lean}`y` and with injective differential at {lean}`y`, then {lean}`N` has dimension at most
+$`m`: $`2 \dim N + 1 \le \dim M`. -/
 theorem IsHorizontalMap.two_mul_finrank_add_one_le [IsManifold I (n + 1) M]
     (hD : IsContactDistribution I n D) (hn : 1 ≤ n) (hf : IsHorizontalMap J D f) {y : N}
     (hfy : ContMDiffAt J I 2 f y) (hinj : Injective (mfderiv J I f y)) :
@@ -135,10 +143,11 @@ end DimensionBound
 variable [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I 2 M]
 
 variable (J) in
-/-- A **Legendrian immersion** for a contact structure `D` on a manifold of dimension `2 n + 1` is
-a smooth immersion `f : N → M`, horizontal for `D`, from a manifold of dimension `n`. This is the
-largest dimension of an isotropic immersion
-(`TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`). Its image may have self-intersections. -/
+/-- A *Legendrian immersion* for a contact structure {lean}`D` on a manifold of dimension $`2 n + 1`
+is a smooth immersion $`f : N \to M`, horizontal for {lean}`D`, from a manifold of dimension $`n`.
+This is the largest dimension of an isotropic immersion
+({name}`TauCeti.IsHorizontalMap.two_mul_finrank_add_one_le`). Its image may have self-intersections.
+-/
 structure IsLegendrianImmersion (D : Π x : M, Submodule ℝ (TangentSpace I x)) (f : N → M) :
     Prop where
   /-- The distribution of a Legendrian immersion is a contact structure. -/
@@ -147,12 +156,12 @@ structure IsLegendrianImmersion (D : Π x : M, Submodule ℝ (TangentSpace I x))
   isImmersion : Manifold.IsImmersion J I ∞ f
   /-- A Legendrian immersion is tangent to the contact structure. -/
   isHorizontalMap : IsHorizontalMap J D f
-  /-- A Legendrian immersion has a source of dimension `n` in a manifold of dimension
-  `2 n + 1`. -/
+  /-- A Legendrian immersion has a source of dimension $`n` in a manifold of dimension
+  $`2 n + 1`. -/
   two_mul_finrank_add_one : 2 * finrank ℝ E' + 1 = finrank ℝ E
 
 variable (J) in
-/-- A **Legendrian embedding** for a contact structure `D` is a Legendrian immersion which is a
+/-- A *Legendrian embedding* for a contact structure {lean}`D` is a Legendrian immersion which is a
 homeomorphism onto its image. It parametrizes an embedded Legendrian submanifold. -/
 structure IsLegendrianEmbedding (D : Π x : M, Submodule ℝ (TangentSpace I x)) (f : N → M) : Prop
     extends IsLegendrianImmersion J D f where
@@ -177,9 +186,9 @@ theorem isLegendrianEmbedding_iff_of_isSmoothEmbedding (hf : Manifold.IsSmoothEm
     IsLegendrianEmbedding J D f ↔ IsLegendrianImmersion J D f :=
   ⟨fun h ↦ h.toIsLegendrianImmersion, fun h ↦ ⟨h, hf.isEmbedding⟩⟩
 
-/-- A smooth isotropic immersion into a contact manifold of dimension `2 n + 1` from a nonempty
+/-- A smooth isotropic immersion into a contact manifold of dimension $`2 n + 1` from a nonempty
 manifold is a Legendrian immersion exactly when its source has the largest possible dimension
-`n`, equivalently when `2 dim N + 1 ≥ dim M`. -/
+{lean}`n`, equivalently when $`2 \dim N + 1 \ge \dim M`. -/
 theorem isLegendrianImmersion_iff_finrank_le [IsManifold J 2 N] [Nonempty N] {n : ℕ∞ω}
     (hD : IsContactDistribution I n D) (hn : 1 ≤ n)
     (hf : Manifold.IsImmersion J I ∞ f) (hfD : IsHorizontalMap J D f) :
@@ -191,8 +200,8 @@ theorem isLegendrianImmersion_iff_finrank_le [IsManifold J 2 N] [Nonempty N] {n 
   exact hfD.two_mul_finrank_add_one_le (hD.of_le hn) le_rfl
     ((hf.contMDiff y).of_le (by simp)) (hf.mfderiv_injective (by simp) y)
 
-/-- **The tangent images of a Legendrian immersion are isotropic.** The Levi form of the contact
-structure vanishes on the tangent image `df_y(T_y N)`. -/
+/-- *The tangent images of a Legendrian immersion are isotropic.* The Levi form of the contact
+structure vanishes on the tangent image $`df_y(T_y N)`. -/
 theorem IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero [IsManifold J 2 N]
     (h : IsLegendrianImmersion J D f) (y : N) (v w : TangentSpace J y) :
     distributionLeviForm D (f y) ⟨_, h.isHorizontalMap.mfderiv_mem y v⟩
@@ -203,9 +212,9 @@ theorem IsLegendrianImmersion.distributionLeviForm_mfderiv_eq_zero [IsManifold J
   exact h.isHorizontalMap.distributionLeviForm_eq_zero hD.isContMDiffDistribution
     hD.finrank_sub_one_add_one le_rfl ((h.isImmersion.contMDiff y).of_le (by simp)) v w
 
-/-- **The tangent images of a Legendrian immersion are maximal isotropic.** A vector of the contact
-hyperplane at `f y` which is Levi-orthogonal to the tangent image `df_y(T_y N)` lies in it. This is
-the contact counterpart of the fact that Lagrangian subspaces are maximal isotropic. -/
+/-- *The tangent images of a Legendrian immersion are maximal isotropic.* A vector of the contact
+hyperplane at {lean}`f y` which is Levi-orthogonal to the tangent image $`df_y(T_y N)` lies in it.
+This is the contact counterpart of the fact that Lagrangian subspaces are maximal isotropic. -/
 theorem IsLegendrianImmersion.mem_range_mfderiv_of_distributionLeviForm_eq_zero
     [IsManifold J 2 N] (h : IsLegendrianImmersion J D f) {y : N} {a : D (f y)}
     (ha : ∀ u, distributionLeviForm D (f y) a ⟨_, h.isHorizontalMap.mfderiv_mem y u⟩ = 0) :
@@ -238,7 +247,7 @@ section Reparametrization
 
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J ∞ N] [IsManifold J ∞ P]
 
-/-- **Independence of the parametrization.** Precomposing with a diffeomorphism of the source
+/-- *Independence of the parametrization.* Precomposing with a diffeomorphism of the source
 does not change whether a map is a Legendrian immersion. -/
 @[simp]
 theorem isLegendrianImmersion_comp_diffeomorph_iff (φ : P ≃ₘ⟮J, J⟯ N) :
@@ -250,7 +259,7 @@ theorem isLegendrianImmersion_comp_diffeomorph_iff (φ : P ≃ₘ⟮J, J⟯ N) :
       (isHorizontalMap_comp_diffeomorph_iff φ (by simp)).2 h.isHorizontalMap,
       h.two_mul_finrank_add_one⟩⟩
 
-/-- **Independence of the parametrization.** Precomposing with a diffeomorphism of the source
+/-- *Independence of the parametrization.* Precomposing with a diffeomorphism of the source
 does not change whether a map is a Legendrian embedding. -/
 @[simp]
 theorem isLegendrianEmbedding_comp_diffeomorph_iff (φ : P ≃ₘ⟮J, J⟯ N) :
@@ -269,9 +278,10 @@ section Transport
 variable {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂] [IsManifold I ∞ M]
   [IsManifold I ∞ M₂] {D₂ : Π x : M₂, Submodule ℝ (TangentSpace I x)}
 
-/-- **Transport by contactomorphisms.** If the differential of a diffeomorphism `ψ : M → M₂`
-carries the contact structure `D` onto the contact structure `D₂`, then `ψ ∘ f` is a Legendrian
-immersion for `D₂` exactly when `f` is a Legendrian immersion for `D`. -/
+/-- *Transport by contactomorphisms.* If the differential of a diffeomorphism $`\psi : M \to M_2`
+carries the contact structure {lean}`D` onto the contact structure {lean}`D₂`, then $`\psi \circ f`
+is a Legendrian immersion for {lean}`D₂` exactly when {lean}`f` is a Legendrian immersion for
+{lean}`D`. -/
 theorem isLegendrianImmersion_diffeomorph_comp_iff (ψ : M ≃ₘ⟮I, I⟯ M₂)
     (hD : IsContactDistribution I 1 D) (hD₂ : IsContactDistribution I 1 D₂)
     (hψ : ∀ x (v : TangentSpace I x), v ∈ D x ↔ mfderiv I I ψ x v ∈ D₂ (ψ x)) :
@@ -283,9 +293,10 @@ theorem isLegendrianImmersion_diffeomorph_comp_iff (ψ : M ≃ₘ⟮I, I⟯ M₂
       (isHorizontalMap_diffeomorph_comp_iff ψ (by simp) hψ).2 h.isHorizontalMap,
       h.two_mul_finrank_add_one⟩⟩
 
-/-- **Transport by contactomorphisms.** If the differential of a diffeomorphism `ψ : M → M₂`
-carries the contact structure `D` onto the contact structure `D₂`, then `ψ ∘ f` is a Legendrian
-embedding for `D₂` exactly when `f` is a Legendrian embedding for `D`. -/
+/-- *Transport by contactomorphisms.* If the differential of a diffeomorphism $`\psi : M \to M_2`
+carries the contact structure {lean}`D` onto the contact structure {lean}`D₂`, then $`\psi \circ f`
+is a Legendrian embedding for {lean}`D₂` exactly when {lean}`f` is a Legendrian embedding for
+{lean}`D`. -/
 theorem isLegendrianEmbedding_diffeomorph_comp_iff (ψ : M ≃ₘ⟮I, I⟯ M₂)
     (hD : IsContactDistribution I 1 D) (hD₂ : IsContactDistribution I 1 D₂)
     (hψ : ∀ x (v : TangentSpace I x), v ∈ D x ↔ mfderiv I I ψ x v ∈ D₂ (ψ x)) :
@@ -299,8 +310,9 @@ theorem isLegendrianEmbedding_diffeomorph_comp_iff (ψ : M ≃ₘ⟮I, I⟯ M₂
 
 end Transport
 
-/-- **Restriction to an open subset.** A Legendrian immersion with image in an open subset `U` is
-a Legendrian immersion into `U`, for the restriction of the contact structure to `U`. -/
+/-- *Restriction to an open subset.* A Legendrian immersion with image in an open subset {lean}`U`
+is a Legendrian immersion into {lean}`U`, for the restriction of the contact structure to {lean}`U`.
+-/
 theorem IsLegendrianImmersion.codRestrict [IsManifold I ∞ M] (hf : IsLegendrianImmersion J D f)
     (U : TopologicalSpace.Opens M) (h : ∀ y, f y ∈ U) :
     IsLegendrianImmersion (I := I) (M := U) J (fun x ↦ D x) (fun y ↦ ⟨f y, h y⟩) := by
@@ -310,8 +322,8 @@ theorem IsLegendrianImmersion.codRestrict [IsManifold I ∞ M] (hf : IsLegendria
   rw [← Manifold.mfderiv_subtype_val_comp_apply]
   exact hf.isHorizontalMap.mfderiv_mem y v
 
-/-- **Restriction of the source.** A Legendrian immersion restricted to an open subset `U` of its
-source is a Legendrian immersion. -/
+/-- *Restriction of the source.* A Legendrian immersion restricted to an open subset {lean}`U` of
+its source is a Legendrian immersion. -/
 theorem IsLegendrianImmersion.comp_subtypeVal [IsManifold J ∞ N]
     (hf : IsLegendrianImmersion J D f) (U : TopologicalSpace.Opens N) :
     IsLegendrianImmersion J D (f ∘ (Subtype.val : U → N)) where

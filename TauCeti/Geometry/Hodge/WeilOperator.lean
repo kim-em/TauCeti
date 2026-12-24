@@ -13,48 +13,55 @@ public import TauCeti.LinearAlgebra.Complex.Conjugation
 
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil operator of a pure Hodge structure
 
-The Weil operator `C` of a pure Hodge structure of weight `n` is the complex-linear automorphism
-acting on the Hodge component `H^{p,q}` by the scalar `i^{p-q}`. Since `q = n - p` on the
-component `piece p`, that scalar is `i^{2p-n}`, and the Hodge decomposition
-`TauCeti.Hodge.HodgeStructureOn.isInternal_piece` extends it to the whole ambient space: `C` is
-`TauCeti.Hodge.HodgeStructureOn.pieceSMul` of these scalars.
+The Weil operator $`C` of a pure Hodge structure of weight $`n` is the complex-linear automorphism
+acting on the Hodge component $`H^{p,q}` by the scalar $`i^{p-q}`. Since $`q = n - p` on the
+component $`\operatorname{piece}(p)`, that scalar is $`i^{2p-n}`, and the Hodge decomposition
+{name}`TauCeti.Hodge.HodgeStructureOn.isInternal_piece` extends it to the whole ambient space: $`C`
+is {name}`TauCeti.Hodge.HodgeStructureOn.pieceSMul` of these scalars.
 
-Two identities make `C` the carrier of the Hermitian theory. It squares to the weight sign,
-`C ∘ C = (-1)^n`, so `C` is an automorphism, and is a complex structure in odd weight.
-And it commutes with the conjugation, so it is defined over the real form: this is what allows a
-symmetric bilinear form `Q` to be turned into the Hermitian form `h(u, v) = Q(C u, conj v)` on all
-of the ambient space, rather than only on homogeneous vectors where `i^{p-q}` makes sense.
+Two identities make $`C` the carrier of the Hermitian theory. It squares to the weight sign,
+$`C \circ C = (-1)^n`, so $`C` is an automorphism, and is a complex structure in odd weight. And it
+commutes with the conjugation, so it is defined over the real form: this is what allows a symmetric
+bilinear form $`Q` to be turned into the Hermitian form $`h(u, v) = Q(C(u), \operatorname{conj}(v))`
+on all of the ambient space, rather than only on homogeneous vectors where $`i^{p-q}` makes sense.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator`: the Weil operator `C`.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_apply_of_mem`: `C` acts on `H^{p,n-p}` by
-  `i^{2p-n}`.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_unique`: that action characterizes `C`.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_piece`, `…_F`, `…_conjF`: `C` preserves the Hodge
-  components and both filtrations.
-* `TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator`: the `μ`-eigenspace of `C` is spanned
-  by the Hodge components on which `i^{2p-n} = μ`.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_comp_weilOperator`: `C ∘ C = (-1)^n`.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperatorEquiv`: `C` bundled as a linear automorphism.
-* `TauCeti.Hodge.HodgeStructureOn.weilOperator_comap`: `C` is compatible with transport of Hodge
-  structures along equivalences.
-* `TauCeti.Hodge.HodgeStructureOn.conj_weilOperator`: `C` commutes with the conjugation.
-* `TauCeti.Hodge.HodgeStructureOn.realAlmostComplexStructure`: in odd weight, `C` restricted to the
-  real form as an almost complex structure, together with its scalar-extension comparison.
-* `TauCeti.Hodge.HodgeStructureOn.almostComplexStructure`: on a literal complexification in odd
-  weight, the almost complex structure whose scalar extension is `C`.
-* `TauCeti.Hodge.IsPolarization.isOrthogonal_weilOperator`: `C` is an isometry of a complexified
-  polarizing form.
-* `TauCeti.Hodge.HodgeStructure.Hom.commutes_weilOperator`: morphisms commute with `C`.
-* `TauCeti.Hodge.tate_weilOperator`: the Weil operator of `ℤ(m)` is the identity.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator`: the Weil operator $`C`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_apply_of_mem`: $`C` acts on $`H^{p,n-p}` by
+  $`i^{2p-n}`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_unique`: that action characterizes $`C`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_piece`,
+  {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_F` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_conjF`: $`C` preserves the Hodge components
+  and both filtrations.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator`: the $`\mu`-eigenspace of $`C`
+  is spanned by the Hodge components on which $`i^{2p-n} = \mu`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_comp_weilOperator`: $`C \circ C = (-1)^n`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperatorEquiv`: $`C` bundled as a linear
+  automorphism.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.weilOperator_comap`: $`C` is compatible with transport of
+  Hodge structures along equivalences.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.conj_weilOperator`: $`C` commutes with the conjugation.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.realAlmostComplexStructure`: in odd weight, $`C`
+  restricted to the real form as an almost complex structure, together with its scalar-extension
+  comparison.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.almostComplexStructure`: on a literal complexification in
+  odd weight, the almost complex structure whose scalar extension is $`C`.
+* {forward}`TauCeti.Hodge.IsPolarization.isOrthogonal_weilOperator`: $`C` is an isometry of a
+  complexified polarizing form.
+* {forward}`TauCeti.Hodge.HodgeStructure.Hom.commutes_weilOperator`: morphisms commute with $`C`.
+* {forward}`TauCeti.Hodge.tate_weilOperator`: the Weil operator of $`\mathbb{Z}(m)` is the identity.
 
-The sign conventions are those of Voisin, *Hodge Theory and Complex Algebraic Geometry I*,
-§7.1.2, and Peters–Steenbrink, *Mixed Hodge Structures*, §2.
+The sign conventions are those of Voisin, _Hodge Theory and Complex Algebraic Geometry I_,
+§7.1.2, and Peters–Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -70,13 +77,13 @@ namespace HodgeStructureOn
 variable {W : Type u} [AddCommGroup W] [Module ℂ W]
 variable {ω : Conjugation W} {n : ℤ}
 
-/-- The square of a power of `i` is the corresponding power of `-1`. -/
+/-- The square of a power of $`i` is the corresponding power of $`-1`. -/
 private theorem I_zpow_mul_self (k : ℤ) :
     Complex.I ^ k * Complex.I ^ k = (-1 : ℂ) ^ k := by
   rw [← zpow_add₀ Complex.I_ne_zero, ← two_mul, zpow_mul]
   norm_num
 
-/-- An even shift does not change a power of `-1`. -/
+/-- An even shift does not change a power of $`-1`. -/
 private theorem negOne_zpow_two_mul_sub (p k : ℤ) :
     (-1 : ℂ) ^ (2 * p - k) = (-1 : ℂ) ^ k := by
   have hne : (-1 : ℂ) ≠ 0 := by norm_num
@@ -88,23 +95,23 @@ private theorem negOne_zpow_two_mul_sub (p k : ℤ) :
   refine mul_right_cancel₀ (b := (-1 : ℂ) ^ k) (zpow_ne_zero _ hne) ?_
   rw [← zpow_add₀ hne, ← zpow_add₀ hne, hp, hk, hkey, hkey]
 
-/-- **The Weil operator** of a pure Hodge structure of weight `n`: the complex-linear map acting
-on the Hodge component `H^{p,q}` by `i^{p-q} = i^{2p-n}`. -/
+/-- *The Weil operator* of a pure Hodge structure of weight {lean}`n`: the complex-linear map acting
+on the Hodge component $`H^{p,q}` by $`i^{p-q} = i^{2p-n}`. -/
 noncomputable def weilOperator (hs : HodgeStructureOn W ω n) : W →ₗ[ℂ] W :=
   hs.pieceSMul fun p ↦ Complex.I ^ (2 * p - n)
 
-/-- The Weil operator is `pieceSMul` of the scalars `i^{2p-n}`. -/
+/-- The Weil operator is {name}`pieceSMul` of the scalars $`i^{2p-n}`. -/
 theorem weilOperator_eq_pieceSMul (hs : HodgeStructureOn W ω n) :
     hs.weilOperator = hs.pieceSMul fun p ↦ Complex.I ^ (2 * p - n) :=
   (rfl)
 
-/-- The Weil operator acts on the Hodge component `H^{p,n-p}` by the scalar `i^{2p-n}`. -/
+/-- The Weil operator acts on the Hodge component $`H^{p,n-p}` by the scalar $`i^{2p-n}`. -/
 theorem weilOperator_apply_of_mem (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W}
     (hx : x ∈ hs.piece p) : hs.weilOperator x = Complex.I ^ (2 * p - n) • x := by
   rw [weilOperator_eq_pieceSMul, hs.pieceSMul_apply_of_mem _ hx]
 
-/-- The Weil operator is the only complex-linear map acting on each Hodge component `H^{p,n-p}`
-by `i^{2p-n}`. -/
+/-- The Weil operator is the only complex-linear map acting on each Hodge component $`H^{p,n-p}`
+by $`i^{2p-n}`. -/
 theorem weilOperator_unique (hs : HodgeStructureOn W ω n) (f : W →ₗ[ℂ] W)
     (hf : ∀ p : ℤ, ∀ x ∈ hs.piece p, f x = Complex.I ^ (2 * p - n) • x) :
     f = hs.weilOperator :=
@@ -151,13 +158,13 @@ theorem weilOperator_mem_conjF (hs : HodgeStructureOn W ω n) {p : ℤ} {x : W}
     (hx : x ∈ hs.conjF p) : hs.weilOperator x ∈ hs.conjF p :=
   (hs.weilOperator_conjF p).le ⟨x, hx, rfl⟩
 
-/-- The Hodge projections intertwine the Weil operator with multiplication by `i^{2p-n}`. -/
+/-- The Hodge projections intertwine the Weil operator with multiplication by $`i^{2p-n}`. -/
 theorem proj_weilOperator (hs : HodgeStructureOn W ω n) (p : ℤ) (x : W) :
     hs.proj p (hs.weilOperator x) = Complex.I ^ (2 * p - n) • hs.proj p x := by
   rw [weilOperator_eq_pieceSMul, proj_pieceSMul]
 
-/-- **The eigenspaces of the Weil operator.** The `μ`-eigenspace of the Weil operator is spanned
-by the Hodge components `H^{p,n-p}` on which it acts by `i^{2p-n} = μ`. -/
+/-- *The eigenspaces of the Weil operator.* The {lean}`μ`-eigenspace of the Weil operator is spanned
+by the Hodge components $`H^{p,n-p}` on which it acts by $`i^{2p-n} = \mu`. -/
 theorem eigenspace_weilOperator (hs : HodgeStructureOn W ω n) (μ : ℂ) :
     Module.End.eigenspace hs.weilOperator μ =
       ⨆ p, ⨆ (_ : Complex.I ^ (2 * p - n) = μ), hs.piece p := by
@@ -173,7 +180,7 @@ theorem eigenspace_weilOperator (hs : HodgeStructureOn W ω n) (μ : ℂ) :
       exact zero_mem _
   · rw [Module.End.mem_eigenspace_iff, hs.weilOperator_apply_of_mem hx, hp]
 
-/-- **The Weil operator squares to the weight sign:** `C ∘ C = (-1)^n`. -/
+/-- *The Weil operator squares to the weight sign:* $`C \circ C = (-1)^n`. -/
 theorem weilOperator_comp_weilOperator (hs : HodgeStructureOn W ω n) :
     hs.weilOperator ∘ₗ hs.weilOperator = ((-1 : ℂ) ^ n) • LinearMap.id :=
   hs.addHom_ext_of_piece fun p x hx ↦ by
@@ -181,7 +188,7 @@ theorem weilOperator_comp_weilOperator (hs : HodgeStructureOn W ω n) :
       hs.weilOperator_apply_of_mem hx, smul_smul, I_zpow_mul_self,
       negOne_zpow_two_mul_sub, LinearMap.smul_apply, LinearMap.id_apply]
 
-/-- The Weil operator squares to `-1` in odd weight, where it is therefore a complex structure. -/
+/-- The Weil operator squares to $`-1` in odd weight, where it is therefore a complex structure. -/
 theorem weilOperator_comp_weilOperator_of_odd (hs : HodgeStructureOn W ω n) (hn : Odd n) :
     hs.weilOperator ∘ₗ hs.weilOperator = -LinearMap.id := by
   rw [hs.weilOperator_comp_weilOperator, hn.neg_one_zpow, neg_one_smul]
@@ -191,13 +198,13 @@ theorem weilOperator_comp_weilOperator_of_even (hs : HodgeStructureOn W ω n) (h
     hs.weilOperator ∘ₗ hs.weilOperator = LinearMap.id := by
   rw [hs.weilOperator_comp_weilOperator, hn.neg_one_zpow, one_smul]
 
-/-- The Weil operator is inverted by `(-1)^n` times itself, on the right. -/
+/-- The Weil operator is inverted by $`(-1)^n` times itself, on the right. -/
 theorem weilOperator_comp_smul_weilOperator (hs : HodgeStructureOn W ω n) :
     hs.weilOperator ∘ₗ (((-1 : ℂ) ^ n) • hs.weilOperator) = LinearMap.id := by
   rw [LinearMap.comp_smul, hs.weilOperator_comp_weilOperator, smul_smul,
     TauCeti.neg_one_zpow_mul_neg_one_zpow, one_smul]
 
-/-- The Weil operator is inverted by `(-1)^n` times itself, on the left. -/
+/-- The Weil operator is inverted by $`(-1)^n` times itself, on the left. -/
 theorem smul_weilOperator_comp_weilOperator (hs : HodgeStructureOn W ω n) :
     (((-1 : ℂ) ^ n) • hs.weilOperator) ∘ₗ hs.weilOperator = LinearMap.id := by
   rw [LinearMap.smul_comp, hs.weilOperator_comp_weilOperator, smul_smul,
@@ -214,7 +221,7 @@ theorem weilOperatorEquiv_apply (hs : HodgeStructureOn W ω n) (x : W) :
     hs.weilOperatorEquiv x = hs.weilOperator x := by
   simp [weilOperatorEquiv]
 
-/-- The inverse of the bundled Weil operator is `(-1)^n` times the Weil operator. -/
+/-- The inverse of the bundled Weil operator is $`(-1)^n` times the Weil operator. -/
 @[simp]
 theorem weilOperatorEquiv_symm_apply (hs : HodgeStructureOn W ω n) (x : W) :
     hs.weilOperatorEquiv.symm x = ((-1 : ℂ) ^ n) • hs.weilOperator x := by
@@ -238,21 +245,22 @@ theorem weilOperator_comap {W' : Type*} [AddCommGroup W'] [Module ℂ W'] {ω' :
   simp only [comap_piece, Submodule.mem_comap, LinearEquiv.coe_toLinearMap] at hx
   simpa using congrArg e.symm (hs.weilOperator_apply_of_mem hx)
 
-/-- In weight one the Weil operator acts on `H^{1,0}` by `i`. Together with the next lemma this
+/-- In weight one the Weil operator acts on $`H^{1,0}` by $`i`. Together with the next lemma this
 identifies it with the complex structure of an effective weight-one Hodge structure. -/
 theorem weilOperator_apply_of_mem_piece_one {hs : HodgeStructureOn W ω 1} {x : W}
     (hx : x ∈ hs.piece 1) : hs.weilOperator x = Complex.I • x := by
   rw [hs.weilOperator_apply_of_mem hx]
   norm_num
 
-/-- In weight one the Weil operator acts on `H^{0,1}` by `-i`. -/
+/-- In weight one the Weil operator acts on $`H^{0,1}` by $`-i`. -/
 theorem weilOperator_apply_of_mem_piece_zero {hs : HodgeStructureOn W ω 1} {x : W}
     (hx : x ∈ hs.piece 0) : hs.weilOperator x = -(Complex.I • x) := by
   have h_exp : 2 * (0 : ℤ) - 1 = -1 := by ring
   rw [hs.weilOperator_apply_of_mem hx, h_exp, zpow_neg, zpow_one, Complex.inv_I, neg_smul]
 
-/-- **The Weil operator is real:** it commutes with the conjugation of the Hodge structure. This
-is what lets the Hermitian form `Q(C u, conj v)` be assembled from the scalars `i^{p-q}`. -/
+/-- *The Weil operator is real:* it commutes with the conjugation of the Hodge structure. This is
+what lets the Hermitian form $`Q(C(u), \operatorname{conj}(v))` be assembled from the scalars
+$`i^{p-q}`. -/
 @[simp]
 theorem conj_weilOperator (hs : HodgeStructureOn W ω n) (x : W) :
     ω.toEquiv (hs.weilOperator x) = hs.weilOperator (ω.toEquiv x) := by
@@ -268,7 +276,7 @@ theorem conj_weilOperator (hs : HodgeStructureOn W ω n) (x : W) :
   rw [map_zpow₀, Complex.conj_I, h_exp, zpow_neg, ← inv_zpow, Complex.inv_I]
 
 /-- The Weil operator of an odd-weight Hodge structure, restricted to the real form fixed by its
-conjugation. It squares to `-1`, so it is an almost complex structure on that real vector space. -/
+conjugation. It squares to $`-1`, so it is an almost complex structure on that real vector space. -/
 noncomputable def realAlmostComplexStructure (hs : HodgeStructureOn W ω n) (hn : Odd n) :
     AlmostComplexStructure (realPoints ω.toEquiv.toLinearMap) where
   toLinearMap :=
@@ -293,9 +301,9 @@ theorem coe_realAlmostComplexStructure_apply (hs : HodgeStructureOn W ω n) (hn 
     (hs.realAlmostComplexStructure hn x : W) = hs.weilOperator x :=
   (rfl)
 
-/-- **The real almost complex structure complexifies to the Weil operator.** Under the canonical
-equivalence `ℂ ⊗[ℝ] V_ℝ ≃ₗ[ℂ] W`, extending `J` from the real form sends the same vectors to the
-same place as the Weil operator on `W`. -/
+/-- *The real almost complex structure complexifies to the Weil operator.* Under the canonical
+equivalence $`\mathbb{C} \otimes_{\mathbb{R}} V_{\mathbb{R}} \simeq_{\mathbb{C}} W`, extending $`J`
+from the real form sends the same vectors to the same place as the Weil operator on {lean}`W`. -/
 @[simp]
 theorem realPointsEquiv_baseChange_realAlmostComplexStructure_apply
     (hs : HodgeStructureOn W ω n)
@@ -326,7 +334,7 @@ open scoped TensorProduct
 variable {U : Type*} [AddCommGroup U] [Module ℝ U]
 
 /-- The Weil operator of a Hodge structure on a complexification commutes with conjugation, so it
-sends a real vector `1 ⊗ₜ u` to a real vector. -/
+sends a real vector $`1 \otimes u` to a real vector. -/
 private theorem weilOperator_one_tmul_eq_one_tmul_realPart
     (hs : HodgeStructureOn (ℂ ⊗[ℝ] U) (complexificationConjugation U) n) (u : U) :
     hs.weilOperator (1 ⊗ₜ[ℝ] u) = 1 ⊗ₜ[ℝ] realPart U (hs.weilOperator (1 ⊗ₜ[ℝ] u)) := by
@@ -337,9 +345,11 @@ private theorem weilOperator_one_tmul_eq_one_tmul_realPart
   obtain ⟨w, hw⟩ := (tmulConj_eq_self_iff U _).1 hfix
   rw [hw, realPart_one_tmul]
 
-/-- The almost complex structure on a real vector space `U` determined by a Hodge structure of odd
-weight on its complexification `ℂ ⊗[ℝ] U`. The Weil operator commutes with conjugation, so it
-preserves the real vectors `1 ⊗ₜ u`, and it squares to `-1` in odd weight. -/
+/-- The almost complex structure on a real vector space {lean}`U` determined by a Hodge structure of
+odd weight on its complexification $`\mathbb{C} \otimes_{\mathbb{R}} U`. The Weil operator commutes
+with conjugation, so it preserves the real vectors $`1 \otimes u`, and it squares to $`-1` in odd
+weight.
+-/
 noncomputable def almostComplexStructure
     (hs : HodgeStructureOn (ℂ ⊗[ℝ] U) (complexificationConjugation U) n) (hn : Odd n) :
     AlmostComplexStructure U where
@@ -352,7 +362,7 @@ noncomputable def almostComplexStructure
     rw [← hs.weilOperator_one_tmul_eq_one_tmul_realPart, h, ← TensorProduct.tmul_neg,
       realPart_one_tmul]
 
-/-- On a real vector `1 ⊗ₜ u` the Weil operator acts through the induced almost complex
+/-- On a real vector $`1 \otimes u` the Weil operator acts through the induced almost complex
 structure. -/
 @[simp]
 theorem weilOperator_one_tmul
@@ -360,7 +370,7 @@ theorem weilOperator_one_tmul
     hs.weilOperator (1 ⊗ₜ[ℝ] u) = 1 ⊗ₜ[ℝ] hs.almostComplexStructure hn u :=
   hs.weilOperator_one_tmul_eq_one_tmul_realPart u
 
-/-- **The induced almost complex structure complexifies to the Weil operator.** -/
+/-- *The induced almost complex structure complexifies to the Weil operator.* -/
 @[simp]
 theorem baseChange_almostComplexStructure
     (hs : HodgeStructureOn (ℂ ⊗[ℝ] U) (complexificationConjugation U) n) (hn : Odd n) :
@@ -387,9 +397,9 @@ namespace IsPolarization
 
 variable {Q : LinearMap.BilinForm ℤ V}
 
-/-- **The Weil operator is an isometry of the polarizing form.** Two Hodge components pair to
+/-- *The Weil operator is an isometry of the polarizing form.* Two Hodge components pair to
 zero unless their degrees add up to the weight, and on a pair of components that do, the two
-scalars `i^(2p-n)` and `i^(2p'-n)` by which the Weil operator acts are inverse to each other. -/
+scalars $`i^{2p-n}` and $`i^{2p'-n}` by which the Weil operator acts are inverse to each other. -/
 theorem isOrthogonal_weilOperator (h : IsPolarization hℂ hs Q) :
     (bilinForm hℂ Q).IsOrthogonal hs.weilOperator := by
   have key : ((bilinForm hℂ Q) ∘ₗ hs.weilOperator).compl₂ hs.weilOperator =
@@ -445,8 +455,8 @@ theorem commutes_weilOperator (f : Hom source target) (x : W₁) :
 
 end HodgeStructure.Hom
 
-/-- The Weil operator of the Tate structure `ℤ(m)` is the identity: its single Hodge component
-has `p = q = -m`, where the scalar `i^{p-q}` is one. -/
+/-- The Weil operator of the Tate structure $`\mathbb{Z}(m)` is the identity: its single Hodge
+component has $`p = q = -m`, where the scalar $`i^{p-q}` is one. -/
 @[simp]
 theorem tate_weilOperator (m : ℤ) : (tate m).weilOperator = LinearMap.id := by
   refine LinearMap.ext fun x ↦ ?_

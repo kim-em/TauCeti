@@ -19,55 +19,64 @@ import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Group
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Path
 import TauCeti.Geometry.Manifold.ContMDiffMap.WeakWhitney.Open
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of a sphere near the identity are diffeotopic to it
 
-Let `Sⁿ` be the unit sphere of a real inner product space `E` of dimension `n + 1`, and let `f` be
-a `C^k` diffeomorphism of `Sⁿ`, `1 ≤ k`. Its displacement `x ↦ f x - x` extends to `E` as the cone
-`u = TauCeti.sphereCone (fun x ↦ f x - x)`, positively homogeneous of degree one. When `u` is
-`L`-Lipschitz with `L < 1`, every map `y ↦ y + c • u y`, `0 ≤ c ≤ 1`, is a homeomorphism of `E`
-(`LipschitzWith.idAddSmulHomeomorph`) commuting with positive dilations, so
+Let $`S^n` be the unit sphere of a real inner product space $`E` of dimension $`n + 1`, and let $`f`
+be a $`C^k` diffeomorphism of $`S^n`, $`1 \le k`. Its displacement $`x \mapsto f x - x` extends to
+$`E` as the cone $`u` equal to {name}`TauCeti.sphereCone` applied to $`x \mapsto f(x) - x`,
+positively homogeneous of degree one. When $`u` is $`L`-Lipschitz with $`L < 1`, every map
+$`y \mapsto y + c \cdot u y`, $`0 \le c \le 1`, is a homeomorphism of $`E`
+({name}`LipschitzWith.idAddSmulHomeomorph`) commuting with positive dilations, so
 
-`x ↦ (x + c • (f x - x)) / ‖x + c • (f x - x)‖`
+$`x \mapsto (x + c \cdot (f x - x)) / \|x + c \cdot (f x - x)\|`
 
-is a bijection of `Sⁿ`, with inverse the normalized inverse of `y ↦ y + c • u y`. Running `c` from
-`0` to `1` along the analytic weight `TauCeti.sinSqWeight t = sin (π t / 2) ^ 2` gives a diffeotopy
-from the identity to `f` (`TauCeti.sphereInterpolationDiffeotopy`): away from the origin, where `u`
-is `C^k`, the inverses of `y ↦ y + c(t) • u y` depend smoothly on `(t, y)` by the parametric inverse
-function theorem (`LipschitzWith.contDiffAt_idAddSmulHomeomorph_symm`).
+is a bijection of $`S^n`, with inverse the normalized inverse of $`y \mapsto y + c \cdot u y`.
+Running $`c` from $`0` to $`1` along the analytic weight
+$`\operatorname{sinSqWeight}(t) = \sin(\pi t / 2)^2` ({name}`TauCeti.sinSqWeight`) gives a
+diffeotopy from the identity to $`f` ({forward}`TauCeti.sphereInterpolationDiffeotopy`): away from
+the origin, where $`u` is $`C^k`, the inverses of $`y \mapsto y + c(t) \cdot u y` depend smoothly on
+$`(t, y)` by the parametric inverse function theorem
+({name}`LipschitzWith.contDiffAt_idAddSmulHomeomorph_symm`).
 
-The weak Whitney topology controls the first derivatives of `f` on the sphere, read in `E` through
-the radial projection of the punctured space, so for `f` near the identity the displacement is
-small and `1 / 4`-Lipschitz, and its cone is `5 / 8`-Lipschitz (`TauCeti.lipschitzWith_sphereCone`).
-This is the **local isotopy lemma** for spheres: every diffeomorphism in a neighbourhood of the
-identity of `Diff(Sⁿ)` is the final diffeomorphism of a diffeotopy
-(`TauCeti.eventually_exists_diffeotopy_final_eq`). So the final diffeomorphisms of diffeotopies,
-the range of the homomorphism `TauCeti.Diffeotopy.finalHom`, form a subgroup of `Diff(Sⁿ)`
-which is a neighbourhood of the identity, hence open and closed: two diffeomorphisms of `Sⁿ` are
-joined by a path in the weak Whitney topology exactly when they differ
-by the final diffeomorphism of a diffeotopy (`TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`).
-So the path components of the group of `C^k` diffeomorphisms of `Sⁿ` are its `C^k` diffeotopy
-classes.
+The weak Whitney topology controls the first derivatives of $`f` on the sphere, read in $`E` through
+the radial projection of the punctured space, so for $`f` near the identity the displacement is
+small and $`1 / 4`-Lipschitz, and its cone is $`5 / 8`-Lipschitz
+({name}`TauCeti.lipschitzWith_sphereCone`). This is the *local isotopy lemma* for spheres: every
+diffeomorphism in a neighbourhood of the identity of $`\operatorname{Diff}(S^n)` is the final
+diffeomorphism of a diffeotopy ({forward}`TauCeti.eventually_exists_diffeotopy_final_eq`). So the
+final diffeomorphisms of diffeotopies, the range of the homomorphism
+{name}`TauCeti.Diffeotopy.finalHom`, form a subgroup of $`\operatorname{Diff}(S^n)` which is a
+neighbourhood of the identity, hence open and closed: two diffeomorphisms of $`S^n` are joined by a
+path in the weak Whitney topology exactly when they differ by the final diffeomorphism of a
+diffeotopy ({forward}`TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`). So the path components of
+the group of $`C^k` diffeomorphisms of $`S^n` are its $`C^k` diffeotopy classes.
 
 ## Main definitions
 
-* `TauCeti.sphereInterpolationDiffeotopy`: the diffeotopy
-  `(t, x) ↦ normalize (x + sin (π t / 2) ^ 2 • (f x - x))` from the identity to a diffeomorphism
-  `f` of the sphere whose displacement has a cone of Lipschitz constant less than one.
+* {forward}`TauCeti.sphereInterpolationDiffeotopy`: the diffeotopy
+  $`(t, x) \mapsto \operatorname{normalize}(x + \sin(\pi t / 2)^2 \cdot (f(x) - x))` from the
+  identity to a diffeomorphism $`f` of the sphere whose displacement has a cone of Lipschitz
+  constant less than one.
 
 ## Main results
 
-* `TauCeti.coe_sphereInterpolationDiffeotopy_apply`, `TauCeti.sphereInterpolationDiffeotopy_final`:
-  the formula of the diffeotopy, and that it ends at `f`.
-* `TauCeti.coe_sphereInterpolationDiffeotopy_symm_apply`: the formula of its inverse slices.
-* `TauCeti.eventually_exists_diffeotopy_final_eq`: the local isotopy lemma.
-* `TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`: the path components of the group of `C^k`
-  diffeomorphisms of `Sⁿ` are its `C^k` diffeotopy classes.
+* {forward}`TauCeti.coe_sphereInterpolationDiffeotopy_apply`,
+  {forward}`TauCeti.sphereInterpolationDiffeotopy_final`: the formula of the diffeotopy, and that it
+  ends at $`f`.
+* {forward}`TauCeti.coe_sphereInterpolationDiffeotopy_symm_apply`: the formula of its inverse
+  slices.
+* {forward}`TauCeti.eventually_exists_diffeotopy_final_eq`: the local isotopy lemma.
+* {forward}`TauCeti.joined_iff_exists_diffeotopy_mul_final_eq`: the path components of the group of
+  $`C^k` diffeomorphisms of $`S^n` are its $`C^k` diffeotopy classes.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 2, §1, for the weak `C^k`
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 2, §1, for the weak $`C^k`
   topology, and Chapter 8, §8.1, for isotopies.
 -/
 
@@ -90,7 +99,7 @@ section Interpolation
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {u : V → V}
   {L : ℝ≥0}
 
-/-- The homeomorphism `y ↦ y + sinSqWeight s • u y` of `V`. -/
+/-- The homeomorphism {lean}`fun y ↦ y + sinSqWeight s • u y` of {lean}`V`. -/
 private def slice (hu : LipschitzWith L u) (hL : L < 1) (s : ℝ) : V ≃ₜ V :=
   hu.idAddSmulHomeomorph hL (sinSqWeight s) (norm_sinSqWeight_le_one s)
 
@@ -98,7 +107,7 @@ private theorem slice_apply (hu : LipschitzWith L u) (hL : L < 1) (s : ℝ) (y :
     slice hu hL s y = y + sinSqWeight s • u y := by
   simp only [slice, LipschitzWith.coe_idAddSmulHomeomorph]
 
-/-- A slice fixes the origin when `u` does. -/
+/-- A slice fixes the origin when {lean}`u` does. -/
 private theorem slice_ne_zero (hu : LipschitzWith L u) (hL : L < 1) (h0 : u 0 = 0) (s : ℝ)
     {y : V} (hy : y ≠ 0) : slice hu hL s y ≠ 0 := fun h ↦
   hy ((slice hu hL s).injective (h.trans (by rw [slice_apply, h0, smul_zero, add_zero])))
@@ -107,7 +116,7 @@ private theorem slice_symm_ne_zero (hu : LipschitzWith L u) (hL : L < 1) (h0 : u
     {y : V} (hy : y ≠ 0) : (slice hu hL s).symm y ≠ 0 := fun h ↦
   hy (by rw [← (slice hu hL s).apply_symm_apply y, h, slice_apply, h0, smul_zero, add_zero])
 
-/-- A slice commutes with dilations by nonnegative scalars when `u` does. -/
+/-- A slice commutes with dilations by nonnegative scalars when {lean}`u` does. -/
 private theorem slice_smul (hu : LipschitzWith L u) (hL : L < 1)
     (hh : ∀ c : ℝ, 0 ≤ c → ∀ y, u (c • y) = c • u y) (s : ℝ) {c : ℝ} (hc : 0 ≤ c) (y : V) :
     slice hu hL s (c • y) = c • slice hu hL s y := by
@@ -127,7 +136,8 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The pair `(s, x) ↦ (s, x)` of a parameter and a point of the sphere, read in `ℝ × E`. -/
+/-- The pair $`(s, x) \mapsto (s, x)` of a parameter and a point of the sphere, read in
+$`\mathbb{R} \times E`. -/
 private theorem contMDiff_prodMk_coe_sphere :
     ContMDiff (𝓘(ℝ).prod (𝓡 n)) 𝓘(ℝ, ℝ × E) k fun p : ℝ × sphere (0 : E) 1 ↦ (p.1, (p.2 : E)) :=
   contMDiff_fst.prodMk_space (contMDiff_coe_sphere.comp contMDiff_snd)
@@ -137,7 +147,7 @@ private theorem completeSpace_of_fact (n : ℕ) [Fact (finrank ℝ E = n + 1)] :
   haveI := FiniteDimensional.of_fact_finrank_eq_succ (K := ℝ) (V := E) n
   FiniteDimensional.completeSpace ℝ E
 
-/-- A `C^k` family indexed by `ℝ`, restricted to the times in `[0, 1]`. -/
+/-- A $`C^k` family indexed by $`\mathbb{R}`, restricted to the times in $`[0, 1]`. -/
 private theorem contMDiff_comp_coe_Icc {g : ℝ × sphere (0 : E) 1 → sphere (0 : E) 1}
     (hg : ContMDiff (𝓘(ℝ).prod (𝓡 n)) (𝓡 n) k g) :
     ContMDiff ((𝓡∂ 1).prod (𝓡 n)) (𝓡 n) k fun p : I × sphere (0 : E) 1 ↦ g ((p.1 : ℝ), p.2) :=
@@ -145,14 +155,14 @@ private theorem contMDiff_comp_coe_Icc {g : ℝ × sphere (0 : E) 1 → sphere (
 
 variable [CompleteSpace E] {f : sphere (0 : E) 1 → sphere (0 : E) 1} {L : ℝ≥0}
 
-/-- The slice at `s` of the interpolation, read on the sphere:
-`x ↦ normalize (x + sinSqWeight s • (f x - x))`. -/
+/-- The slice at {lean}`s` of the interpolation, read on the sphere:
+{lean}`fun x : sphere (0 : E) 1 ↦ normalize ((x : E) + sinSqWeight s • ((f x : E) - x))`. -/
 private def sphereSlice (hu : LipschitzWith L (sphereCone fun x ↦ (f x : E) - x)) (hL : L < 1)
     (s : ℝ) (x : sphere (0 : E) 1) : sphere (0 : E) 1 :=
   ⟨normalize (slice hu hL s x), mem_sphere_zero_iff_norm.2 (norm_normalize
     (slice_ne_zero hu hL (sphereCone_zero _) s (ne_zero_of_mem_unit_sphere x)))⟩
 
-/-- The inverse of `sphereSlice`: the normalized inverse of the slice of `E`. -/
+/-- The inverse of {name}`sphereSlice`: the normalized inverse of the slice of {lean}`E`. -/
 private def sphereSliceSymm (hu : LipschitzWith L (sphereCone fun x ↦ (f x : E) - x))
     (hL : L < 1) (s : ℝ) (y : sphere (0 : E) 1) : sphere (0 : E) 1 :=
   ⟨normalize ((slice hu hL s).symm y), mem_sphere_zero_iff_norm.2 (norm_normalize
@@ -230,11 +240,13 @@ variable (f : Diff (𝓡 n) (sphere (0 : E) 1) k) {L : ℝ≥0} (hL : L < 1)
   (hlip : LipschitzWith L (sphereCone fun x ↦ (f x : E) - x)) (hk : 1 ≤ k)
 
 omit [CompleteSpace E] in
-/-- **Interpolation from the identity to a diffeomorphism of the sphere.** Let `f` be a `C^k`
-diffeomorphism of the unit sphere, `1 ≤ k`, whose displacement `x ↦ f x - x` has an `L`-Lipschitz
-cone `TauCeti.sphereCone`, `L < 1`. Then `(t, x) ↦ normalize (x + sin (π t / 2) ^ 2 • (f x - x))`
-is a `C^k` diffeotopy of the sphere from the identity to `f`
-(`TauCeti.coe_sphereInterpolationDiffeotopy_apply`, `TauCeti.sphereInterpolationDiffeotopy_final`).
+/-- *Interpolation from the identity to a diffeomorphism of the sphere.* Let {lean}`f` be a $`C^k`
+diffeomorphism of the unit sphere, $`1 \le k`, whose displacement $`x \mapsto f x - x` has an
+{lean}`L`-Lipschitz cone {name}`TauCeti.sphereCone`, $`L < 1`. Then
+$`(t, x) \mapsto \operatorname{normalize}(x + \sin(\pi t / 2)^2 \cdot (f(x) - x))` is a $`C^k`
+diffeotopy of the sphere from the identity to {lean}`f`
+({forward}`TauCeti.coe_sphereInterpolationDiffeotopy_apply`,
+{forward}`TauCeti.sphereInterpolationDiffeotopy_final`).
 -/
 def sphereInterpolationDiffeotopy : Diffeotopy (𝓡 n) k (sphere (0 : E) 1) :=
   letI := completeSpace_of_fact (E := E) n
@@ -250,14 +262,15 @@ def sphereInterpolationDiffeotopy : Diffeotopy (𝓡 n) k (sphere (0 : E) 1) :=
     fst_apply _ := rfl
     snd_apply_zero' x := sphereSlice_zero hlip hL x }
 
-/-- At time `t`, the interpolation diffeotopy is the slice of the sphere at `t`. -/
+/-- At time $`t`, the interpolation diffeotopy is the slice of the sphere at $`t`. -/
 private theorem sphereInterpolationDiffeotopy_apply_eq (p : I × sphere (0 : E) 1) :
     sphereInterpolationDiffeotopy f hL hlip hk p = sphereSlice hlip hL p.1 p.2 :=
   (rfl)
 
 omit [CompleteSpace E] in
-/-- At time `t`, the interpolation diffeotopy sends `x` to the normalization of
-`x + sinSqWeight t • (f x - x)`, where `sinSqWeight t = sin (π t / 2) ^ 2`. -/
+/-- At time $`t`, the interpolation diffeotopy sends $`x` to the normalization of
+$`x + \operatorname{sinSqWeight}(t) \cdot (f(x) - x)`, where
+$`\operatorname{sinSqWeight}(t) = \sin(\pi t / 2)^2`. -/
 @[simp]
 theorem coe_sphereInterpolationDiffeotopy_apply (p : I × sphere (0 : E) 1) :
     (sphereInterpolationDiffeotopy f hL hlip hk p : E) =
@@ -265,16 +278,16 @@ theorem coe_sphereInterpolationDiffeotopy_apply (p : I × sphere (0 : E) 1) :
   let := completeSpace_of_fact (E := E) n
   rw [sphereInterpolationDiffeotopy_apply_eq, coe_sphereSlice, slice_apply, sphereCone_coe]
 
-/-- At time `t`, the inverse of the interpolation diffeotopy is the inverse slice of the sphere. -/
+/-- At time $`t`, the inverse of the interpolation diffeotopy is the inverse slice of the sphere. -/
 private theorem sphereInterpolationDiffeotopy_symm_apply_eq (p : I × sphere (0 : E) 1) :
     (sphereInterpolationDiffeotopy f hL hlip hk).symm p = sphereSliceSymm hlip hL p.1 p.2 := by
   -- The inverse of the diffeomorphism of `I × Sⁿ` is assembled from `sphereSliceSymm`.
   rw [Diffeotopy.symm_apply]
   rfl
 
-/-- At time `t`, the inverse of the interpolation diffeotopy sends `y` to the normalization of the
-solution `x` of `x + sinSqWeight t • u x = y`, where `u` is the cone over the displacement
-`x ↦ f x - x` (`LipschitzWith.idAddSmulHomeomorph`). -/
+/-- At time $`t`, the inverse of the interpolation diffeotopy sends $`y` to the normalization of the
+solution $`x` of $`x + \operatorname{sinSqWeight}(t) \cdot u(x) = y`, where $`u` is the cone over
+the displacement $`x \mapsto f x - x` ({name}`LipschitzWith.idAddSmulHomeomorph`). -/
 theorem coe_sphereInterpolationDiffeotopy_symm_apply (p : I × sphere (0 : E) 1) :
     ((sphereInterpolationDiffeotopy f hL hlip hk).symm p : E) =
       normalize ((hlip.idAddSmulHomeomorph hL (sinSqWeight p.1)
@@ -282,7 +295,7 @@ theorem coe_sphereInterpolationDiffeotopy_symm_apply (p : I × sphere (0 : E) 1)
   rw [sphereInterpolationDiffeotopy_symm_apply_eq, coe_sphereSliceSymm, slice]
 
 omit [CompleteSpace E] in
-/-- The interpolation diffeotopy ends at `f`. -/
+/-- The interpolation diffeotopy ends at {lean}`f`. -/
 @[simp]
 theorem sphereInterpolationDiffeotopy_final :
     (sphereInterpolationDiffeotopy f hL hlip hk).final = f :=
@@ -303,14 +316,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] [FiniteDimensional ℝ E]
 
 omit [InnerProductSpace ℝ E] [Fact (finrank ℝ E = n + 1)] [FiniteDimensional ℝ E] in
-/-- The points of the annulus `1 / 2 ≤ ‖y‖` lie in the punctured space. -/
+/-- The points of the annulus $`1 / 2 \le \|y\|` lie in the punctured space. -/
 private theorem mem_puncturedSpace_of_half_le_norm {y : E} (hy : 1 / 2 ≤ ‖y‖) :
     y ∈ puncturedSpace E :=
   mem_puncturedSpace.mpr (norm_pos_iff.1 (lt_of_lt_of_le (by norm_num) hy))
 
 omit [FiniteDimensional ℝ E] in
-/-- The displacement `y ↦ f (y / ‖y‖) - y / ‖y‖` of `f`, read on the punctured space through the
-radial projection, as a `C^k` map. -/
+/-- The displacement $`y \mapsto f (y / \|y\|) - y / \|y\|` of {lean}`f`, read on the punctured
+space through the radial projection, as a $`C^k` map. -/
 private def displacement (f : Diff (𝓡 n) (sphere (0 : E) 1) k) :
     C^k⟮𝓘(ℝ, E), puncturedSpace E; 𝓘(ℝ, E), E⟯ :=
   ContMDiffMap.comp (ContMDiffMap.comp coeSphereMap f.toContMDiffMap - coeSphereMap)
@@ -323,7 +336,7 @@ private theorem displacement_apply (f : Diff (𝓡 n) (sphere (0 : E) 1) k) (y :
     ContMDiffMap.comp_apply, coeSphereMap_apply, coeSphereMap_apply,
     Diffeomorph.coe_toContMDiffMap, coe_normalizeSphereMap_apply]
 
-/-- The displacement depends continuously on `f`. -/
+/-- The displacement depends continuously on $`f`. -/
 private theorem continuous_displacement :
     Continuous (displacement : Diff (𝓡 n) (sphere (0 : E) 1) k → _) := by
   have h₁ : Continuous fun g : C^k⟮𝓡 n, sphere (0 : E) 1; 𝓡 n, sphere (0 : E) 1⟯ ↦
@@ -337,7 +350,8 @@ private theorem continuous_displacement :
   exact h₃.comp (h₂.comp (h₁.comp Diffeomorph.continuous_toContMDiffMap))
 
 omit [FiniteDimensional ℝ E] in
-/-- On the punctured space, the displacement is the `0`-homogeneous extension of `x ↦ f x - x`. -/
+/-- On the punctured space, the displacement is the $`0`-homogeneous extension of
+$`x \mapsto f x - x`. -/
 private theorem extend_displacement_eqOn (f : Diff (𝓡 n) (sphere (0 : E) 1) k) :
     EqOn (Function.extend Subtype.val (displacement f) fun _ ↦ (0 : E))
       (sphereExtend fun x ↦ (f x : E) - x) (puncturedSpace E) := fun y hy ↦ by
@@ -348,7 +362,7 @@ private theorem extend_displacement_eqOn (f : Diff (𝓡 n) (sphere (0 : E) 1) k
     displacement_apply, sphereExtend_of_ne_zero _ (mem_puncturedSpace.mp hy), hy']
 
 /-- Near the identity, the jets of order at most one of the displacement are small on the closed
-annulus `1 / 2 ≤ ‖y‖ ≤ 1`, a compact subset of the punctured space. -/
+annulus $`1 / 2 \le \|y\| \le 1`, a compact subset of the punctured space. -/
 private theorem eventually_forall_norm_iteratedFDerivWithin_lt (m : ℕ) (hm : (m : ℕ∞ω) ≤ k)
     {r : ℝ} (hr : 0 < r) :
     ∀ᶠ f in 𝓝 (1 : Diff (𝓡 n) (sphere (0 : E) 1) k), ∀ y : E, 1 / 2 ≤ ‖y‖ → ‖y‖ ≤ 1 →
@@ -385,8 +399,8 @@ private theorem eventually_forall_norm_iteratedFDerivWithin_lt (m : ℕ) (hm : (
     ⟨mem_closedBall_zero_iff.2 hy₂, hy₁⟩
   simpa only [mem_ball_zero_iff, hjet] using hf hyA
 
-/-- Near the identity, the displacement `x ↦ f x - x` is bounded by `1 / 8` and `1 / 4`-Lipschitz
-on the sphere, so its cone is Lipschitz with constant `1 / 8 + 2 / 4 < 1`. -/
+/-- Near the identity, the displacement $`x \mapsto f x - x` is bounded by $`1 / 8` and
+$`1 / 4`-Lipschitz on the sphere, so its cone is Lipschitz with constant $`1 / 8 + 2 / 4 < 1`. -/
 private theorem eventually_exists_lipschitzWith_sphereCone_sub (hk : 1 ≤ k) :
     ∀ᶠ f in 𝓝 (1 : Diff (𝓡 n) (sphere (0 : E) 1) k),
       ∃ L : ℝ≥0, L < 1 ∧ LipschitzWith L (sphereCone fun x ↦ (f x : E) - (x : E)) := by
@@ -431,18 +445,19 @@ section Path
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] [FiniteDimensional ℝ E]
 
-/-- **The local isotopy lemma for spheres.** Every `C^k` diffeomorphism of the unit sphere close
-enough to the identity in the weak Whitney topology, `1 ≤ k`, is the final diffeomorphism of a
-`C^k` diffeotopy (`TauCeti.sphereInterpolationDiffeotopy`). -/
+/-- *The local isotopy lemma for spheres.* Every $`C^k` diffeomorphism of the unit sphere close
+enough to the identity in the weak Whitney topology, $`1 \le k`, is the final diffeomorphism of a
+$`C^k` diffeotopy ({name}`TauCeti.sphereInterpolationDiffeotopy`). -/
 theorem eventually_exists_diffeotopy_final_eq (hk : 1 ≤ k) :
     ∀ᶠ f in 𝓝 (1 : Diff (𝓡 n) (sphere (0 : E) 1) k),
       ∃ Φ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1), Φ.final = f :=
   (eventually_exists_lipschitzWith_sphereCone_sub hk).mono fun f ⟨_, hL, hlip⟩ ↦
     ⟨sphereInterpolationDiffeotopy f hL hlip hk, sphereInterpolationDiffeotopy_final f hL hlip hk⟩
 
-/-- **The path components of `Diff(Sⁿ)` are its diffeotopy classes.** Two `C^k` diffeomorphisms
-`f` and `g` of the unit sphere, `1 ≤ k`, are joined by a path in the weak Whitney topology exactly
-when `g = f ∘ φ₁` for the final diffeomorphism `φ₁` of a `C^k` diffeotopy. -/
+/-- *The path components of $`\operatorname{Diff}(S^n)` are its diffeotopy classes.* Two $`C^k`
+diffeomorphisms {lean}`f` and {lean}`g` of the unit sphere, $`1 \le k`, are joined by a path in the
+weak Whitney topology exactly when $`g = f \circ \varphi_1` for the final diffeomorphism
+$`\varphi_1` of a $`C^k` diffeotopy. -/
 theorem joined_iff_exists_diffeotopy_mul_final_eq (hk : 1 ≤ k)
     {f g : Diff (𝓡 n) (sphere (0 : E) 1) k} :
     Joined f g ↔ ∃ Φ : Diffeotopy (𝓡 n) k (sphere (0 : E) 1), f * Φ.final = g := by

@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Geometry.Hodge.Realification
 public import TauCeti.Geometry.Hodge.WeightOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-one Hodge structures from complex structures on integral modules
 
-Let `V` be an integral module and let `J` be an almost complex structure on its realification
-`Vℝ = ℝ ⊗[ℤ] V`.  Extending `J` to `ℂ` and transporting it to any chosen abstract
-complexification `Vℂ` of `V` gives complementary `i`- and `-i`-eigenspaces.  They define an
-effective Hodge structure of weight one on `V`.
+Let $`V` be an integral module and let $`J` be an almost complex structure on its realification
+$`V_{\mathbb{R}} = \mathbb{R} \otimes_{\mathbb{Z}} V`. Extending $`J` to $`\mathbb{C}` and
+transporting it to any chosen abstract complexification $`V_{\mathbb{C}}` of $`V` gives
+complementary $`i`- and $`-i`-eigenspaces. They define an effective Hodge structure of weight one on
+$`V`.
 
 This file carries the construction on a real vector space through the base-change comparison from
-`TauCeti.Geometry.Hodge.Realification`.  In particular the resulting filtration, Hodge pieces, and
-Weil operator are described directly in the chosen ambient complexification, so geometric models
-need no transport isomorphism in their public statements.
+{module}`TauCeti.Geometry.Hodge.Realification`. In particular the resulting filtration, Hodge
+pieces, and Weil operator are described directly in the chosen ambient complexification, so
+geometric models need no transport isomorphism in their public statements.
 
-Conversely, the Weil operator of an effective Hodge structure of weight one on `V` is real and
-squares to `-1`, so it restricts to a complex structure on `Vℝ`. The two constructions are
-mutually inverse. Effective weight-one examples, such as the first cohomology of a complex torus,
-can therefore be given either by a Hodge filtration or by a complex structure on the real
+Conversely, the Weil operator of an effective Hodge structure of weight one on $`V` is real and
+squares to $`-1`, so it restricts to a complex structure on $`V_{\mathbb{R}}`. The two constructions
+are mutually inverse. Effective weight-one examples, such as the first cohomology of a complex
+torus, can therefore be given either by a Hodge filtration or by a complex structure on the real
 lattice span, and the two descriptions agree.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.latticeComplexification`: the complex-linear extension of `J`
-  acting on the chosen abstract complexification; on the real points coming from the realification
-  it acts by `J` (`latticeComplexification_realificationComplexEquiv_one_tmul`).
-* `TauCeti.AlmostComplexStructure.latticeComplexification_neg`: the transported extension of `-J`
-  is minus that of `J`.
-* `TauCeti.AlmostComplexStructure.latticeHodgeStructure`: the associated effective integral Hodge
-  structure of weight one.
-* `TauCeti.AlmostComplexStructure.latticeHodgeStructure_piece_one` and
-  `TauCeti.AlmostComplexStructure.latticeHodgeStructure_piece_zero`: its degree-one and
+* {forward}`TauCeti.AlmostComplexStructure.latticeComplexification`: the complex-linear extension of
+  $`J` acting on the chosen abstract complexification; on the real points coming from the
+  realification it acts by $`J`
+  ({forward (full := TauCeti.AlmostComplexStructure.latticeComplexification_realificationComplexEquiv_one_tmul)}`latticeComplexification_realificationComplexEquiv_one_tmul`).
+* {forward}`TauCeti.AlmostComplexStructure.latticeComplexification_neg`: the transported extension
+  of $`-J` is minus that of $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.latticeHodgeStructure`: the associated effective integral
+  Hodge structure of weight one.
+* {forward}`TauCeti.AlmostComplexStructure.latticeHodgeStructure_piece_one` and
+  {forward}`TauCeti.AlmostComplexStructure.latticeHodgeStructure_piece_zero`: its degree-one and
   degree-zero pieces.
-* `TauCeti.AlmostComplexStructure.latticeHodgeStructure_weilOperator`: the Weil operator recovers
-  the transported complex structure.
-* `TauCeti.AlmostComplexStructure.two_mul_latticeHodgeStructure_hodgeNumber`: on a finite free
-  lattice, `h^{1,0} = h^{0,1}` is half the rank and all other Hodge numbers vanish.
-* `TauCeti.Hodge.HodgeStructureOn.latticeAlmostComplexStructure`: conversely, the complex structure
-  on `Vℝ` induced by an integral Hodge structure of odd weight on `V`, which complexifies to its
-  Weil operator (`latticeComplexification_latticeAlmostComplexStructure`).
-* `TauCeti.AlmostComplexStructure.latticeHodgeStructureEquiv`: the two constructions are mutually
-  inverse, so complex structures on `Vℝ` are exactly the effective integral Hodge structures of
-  weight one on `V`.
+* {forward}`TauCeti.AlmostComplexStructure.latticeHodgeStructure_weilOperator`: the Weil operator
+  recovers the transported complex structure.
+* {forward}`TauCeti.AlmostComplexStructure.two_mul_latticeHodgeStructure_hodgeNumber`: on a finite
+  free lattice, $`h^{1,0} = h^{0,1}` is half the rank and all other Hodge numbers vanish.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.latticeAlmostComplexStructure`: conversely, the complex
+  structure on $`V_{\mathbb{R}}` induced by an integral Hodge structure of odd weight on $`V`, which
+  complexifies to its Weil operator
+  ({forward (full := TauCeti.Hodge.HodgeStructureOn.latticeComplexification_latticeAlmostComplexStructure)}`latticeComplexification_latticeAlmostComplexStructure`).
+* {forward}`TauCeti.AlmostComplexStructure.latticeHodgeStructureEquiv`: the two constructions are
+  mutually inverse, so complex structures on $`V_{\mathbb{R}}` are exactly the effective integral
+  Hodge structures of weight one on $`V`.
 
-The construction follows Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §6, and
-Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+The construction follows Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §6, and
+Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -73,7 +79,7 @@ noncomputable def latticeComplexification
     Vℂ →ₗ[ℂ] Vℂ :=
   (Hodge.realificationComplexEquiv hℂ).conj (J.toLinearMap.baseChange ℂ)
 
-/-- The realification comparison intertwines the scalar extension of `J` with its transported
+/-- The realification comparison intertwines the scalar extension of {lean}`J` with its transported
 action on the abstract complexification. -/
 @[simp]
 theorem realificationComplexEquiv_baseChange_apply
@@ -100,7 +106,7 @@ theorem latticeComplexification_comp_self
   rw [latticeComplexification, ← LinearEquiv.conj_comp, J.baseChange_comp_self,
     map_neg, LinearEquiv.conj_id]
 
-/-- The transported complex-linear extension of `-J` is minus that of `J`. -/
+/-- The transported complex-linear extension of $`-J` is minus that of {lean}`J`. -/
 @[simp]
 theorem latticeComplexification_neg (J : AlmostComplexStructure (Hodge.Realification V))
     (hℂ : IsBaseChange ℂ ιℂ) :
@@ -130,7 +136,7 @@ noncomputable def latticeHodgeStructure
         Hodge.realificationComplexEquiv_symm_conj hℂ x) J.hodgeStructure
 
 /-- The filtration associated with the complex structure is top in nonpositive degrees, its
-`i`-eigenspace in degree one, and bottom above degree one. -/
+$`i`-eigenspace in degree one, and bottom above degree one. -/
 @[simp]
 theorem latticeHodgeStructure_F
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) (p : ℤ) :
@@ -151,7 +157,7 @@ theorem isEffective_latticeHodgeStructure
     (J.latticeHodgeStructure hℂ).IsEffective := by
   simp [Hodge.HodgeStructureOn.isEffective_iff]
 
-/-- The `H^{1,0}` component associated with the complex structure is its `i`-eigenspace. -/
+/-- The $`H^{1,0}` component associated with the complex structure is its $`i`-eigenspace. -/
 @[simp]
 theorem latticeHodgeStructure_piece_one
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) :
@@ -161,7 +167,7 @@ theorem latticeHodgeStructure_piece_one
     Submodule.comap_equiv_eq_map_symm]
   exact (J.eigenspace_latticeComplexification hℂ Complex.I).symm
 
-/-- The `H^{0,1}` component associated with the complex structure is its `-i`-eigenspace. -/
+/-- The $`H^{0,1}` component associated with the complex structure is its $`-i`-eigenspace. -/
 @[simp]
 theorem latticeHodgeStructure_piece_zero
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) :
@@ -172,7 +178,7 @@ theorem latticeHodgeStructure_piece_zero
   exact (J.eigenspace_latticeComplexification hℂ (-Complex.I)).symm
 
 /-- Every Hodge component of the structure associated with the complex structure other than
-`H^{1,0}` and `H^{0,1}` vanishes. -/
+$`H^{1,0}` and $`H^{0,1}` vanishes. -/
 theorem latticeHodgeStructure_piece_eq_bot
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) {p : ℤ}
     (hpzero : p ≠ 0) (hpone : p ≠ 1) : (J.latticeHodgeStructure hℂ).piece p = ⊥ := by
@@ -203,8 +209,8 @@ theorem latticeHodgeStructure_weilOperator
   subst x
   simp
 
-/-- **The Hodge numbers of the structure associated with a complex structure**: `h^{1,0}` and
-`h^{0,1}` are both half the rank of `V`, and all other Hodge numbers vanish. -/
+/-- *The Hodge numbers of the structure associated with a complex structure*: $`h^{1,0}` and
+$`h^{0,1}` are both half the rank of {lean}`V`, and all other Hodge numbers vanish. -/
 theorem two_mul_latticeHodgeStructure_hodgeNumber [Module.Free ℤ V] [Module.Finite ℤ V]
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) (p : ℤ) :
     2 * (J.latticeHodgeStructure hℂ).hodgeNumber p =
@@ -247,15 +253,15 @@ private theorem realificationComplexEquiv_conjugation (hℂ : IsBaseChange ℂ �
   rw [complexificationConjugation_toEquiv_apply, latticeConjugation_toEquiv_apply,
     realificationComplexEquiv_conj]
 
-/-- The almost complex structure on the realification `ℝ ⊗[ℤ] V` determined by an integral Hodge
-structure of odd weight on `V`: its Weil operator, which is real, restricted to the real points of
-the complexification. -/
+/-- The almost complex structure on the realification $`\mathbb{R} \otimes_{\mathbb{Z}} V`
+determined by an integral Hodge structure of odd weight on {lean}`V`: its Weil operator, which is
+real, restricted to the real points of the complexification. -/
 noncomputable def latticeAlmostComplexStructure (hs : HodgeStructure hℂ n) (hn : Odd n) :
     AlmostComplexStructure (Realification V) :=
   (hs.comap (realificationComplexEquiv hℂ)
     (realificationComplexEquiv_conjugation hℂ)).almostComplexStructure hn
 
-/-- **The induced complex structure complexifies to the Weil operator** on the chosen abstract
+/-- *The induced complex structure complexifies to the Weil operator* on the chosen abstract
 complexification. -/
 @[simp]
 theorem latticeComplexification_latticeAlmostComplexStructure (hs : HodgeStructure hℂ n)
@@ -295,17 +301,17 @@ theorem latticeComplexification_injective (hℂ : IsBaseChange ℂ ιℂ) :
   simp only [latticeComplexification] at h
   exact baseChange_injective ((Hodge.realificationComplexEquiv hℂ).conj.injective h)
 
-/-- The complex structure induced by the weight-one Hodge structure of `J` is `J`. -/
+/-- The complex structure induced by the weight-one Hodge structure of {lean}`J` is {lean}`J`. -/
 @[simp]
 theorem latticeAlmostComplexStructure_latticeHodgeStructure
     (J : AlmostComplexStructure (Hodge.Realification V)) (hℂ : IsBaseChange ℂ ιℂ) :
     (J.latticeHodgeStructure hℂ).latticeAlmostComplexStructure odd_one = J :=
   latticeComplexification_injective hℂ (by simp)
 
-/-- **Complex structures on the realification of `V` are the effective integral Hodge structures
-of weight one on `V`**, for any chosen abstract complexification of `V`. The forward map is
-`TauCeti.AlmostComplexStructure.latticeHodgeStructure`, and the inverse restricts the Weil operator
-to the real points. -/
+/-- *Complex structures on the realification of {lean}`V` are the effective integral Hodge
+structures of weight one on {lean}`V`*, for any chosen abstract complexification of {lean}`V`. The
+forward map is {name}`TauCeti.AlmostComplexStructure.latticeHodgeStructure`, and the inverse
+restricts the Weil operator to the real points. -/
 noncomputable def latticeHodgeStructureEquiv (hℂ : IsBaseChange ℂ ιℂ) :
     AlmostComplexStructure (Hodge.Realification V) ≃
       {hs : Hodge.HodgeStructure hℂ 1 // hs.IsEffective} where
@@ -316,7 +322,7 @@ noncomputable def latticeHodgeStructureEquiv (hℂ : IsBaseChange ℂ ιℂ) :
     (hs.val.latticeHodgeStructure_latticeAlmostComplexStructure
         (hs.val.isEffective_iff.mp hs.property))
 
-/-- The equivalence sends `J` to its integral weight-one Hodge structure. -/
+/-- The equivalence sends {lean}`J` to its integral weight-one Hodge structure. -/
 @[simp]
 theorem coe_latticeHodgeStructureEquiv_apply (hℂ : IsBaseChange ℂ ιℂ)
     (J : AlmostComplexStructure (Hodge.Realification V)) :

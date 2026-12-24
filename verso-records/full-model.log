@@ -3865,3 +3865,5 @@
 2026-12-24 10:52:28 chunk 137: 500 files from TauCeti/Examples/Topology/VectorBundle/GrassmannBundle/Sphere.lean to TauCeti/FieldTheory/GaloisCohomology/Coefficients.lean
 2026-12-24 11:26:01 chunk 137 done in 2013s: 500 files, chunk cost $29.22, escalated 104, errors 0; total 36051 files, $2308.11
 2026-12-24 11:26:02 chunk 138: 500 files from TauCeti/FieldTheory/GaloisCohomology/Congr.lean to TauCeti/Geometry/Contact/VectorField/PrescribedHessian.lean
+2026-12-24 11:57:14 chunk 138 done in 1872s: 500 files, chunk cost $28.25, escalated 70, errors 0; total 36551 files, $2336.36
+2026-12-24 11:57:16 chunk 139: 500 files from TauCeti/Geometry/Contact/VectorField/PrescribedLinearization.lean to TauCeti/Geometry/Lie/LeftInvariantForm.lean

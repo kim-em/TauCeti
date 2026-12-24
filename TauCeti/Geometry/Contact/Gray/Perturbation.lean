@@ -6,45 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Contact.Gray.Diffeotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gray stability for small perturbations of a contact form
 
-Let `α` be a contact form on a compact manifold `M` without boundary, and let `β` be any smooth
-one-form on `M`. This file shows that the straight-line perturbations `α + t β` of `α` behave as
-Gray's stability theorem predicts.
+Let $`\alpha` be a contact form on a compact manifold $`M` without boundary, and let $`\beta` be any
+smooth one-form on $`M`. This file shows that the straight-line perturbations $`\alpha + t \beta` of
+$`\alpha` behave as Gray's stability theorem predicts.
 
-* **Gray stability along a segment.** If `α + t β` is a contact form for every `t ∈ [0, 1]`, then
-  there are a diffeotopy `Φ` of `M` and a positive function `g` with
-  `Φ_t^* (α + t β) = g_t α` for every `t ∈ [0, 1]`
-  (`TauCeti.SmoothForm.exists_diffeotopy_mpullback_add_smul_eq_pos_smul`). This is Gray's theorem
-  `TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul` for the family `α + t β`.
-* **Small perturbations.** Since being contact is open along the line `α + t β`
-  (`TauCeti.SmoothForm.IsContactForm.eventually_isContactForm_add_smul`, in
-  `TauCeti.Geometry.Contact.Family`), for every one-form `β` and every small enough `ε`,
-  the family `α_t = α + t ε β`, `t ∈ [0, 1]`, is carried to `α` by a diffeotopy up to a positive
-  multiplier
-  (`TauCeti.SmoothForm.IsContactForm.eventually_exists_diffeotopy_mpullback_add_smul_eq_pos_smul`).
-  In particular every contact form `α + ε β` close enough to `α` along this line defines a contact
-  structure isotopic to `ker α`.
+* *Gray stability along a segment.* If $`\alpha + t \beta` is a contact form for every
+  $`t \in [0, 1]`, then there are a diffeotopy $`\Phi` of $`M` and a positive function $`g` with
+  $`\Phi_t^* (\alpha + t \beta) = g_t \alpha` for every $`t \in [0, 1]`
+  ({forward}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_add_smul_eq_pos_smul`). This is Gray's
+  theorem {name}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul` for the family
+  $`\alpha + t \beta`.
+* *Small perturbations.* Since being contact is open along the line $`\alpha + t \beta`
+  ({name}`TauCeti.SmoothForm.IsContactForm.eventually_isContactForm_add_smul`, in
+  {module}`TauCeti.Geometry.Contact.Family`), for every one-form $`\beta` and every small enough
+  $`\varepsilon`, the family $`\alpha_t = \alpha + t \varepsilon \beta`, $`t \in [0, 1]`, is carried
+  to $`\alpha` by a diffeotopy up to a positive multiplier
+  ({forward}`TauCeti.SmoothForm.IsContactForm.eventually_exists_diffeotopy_mpullback_add_smul_eq_pos_smul`).
+  In particular every contact form $`\alpha + \varepsilon \beta` close enough to $`\alpha` along
+  this line defines a contact structure isotopic to $`\ker \alpha`.
 
-The positive multiplier cannot be dropped: for `β = α` the forms `α + t α = (1 + t) α` have the
-same kernel, but their contact volumes differ
-(`TauCeti.SmoothForm.IsContactForm.contactVolume_smul`). Compactness of `M` is used both for the
-openness and for the completeness of the Gray vector field.
+The positive multiplier cannot be dropped: for $`\beta = \alpha` the forms
+$`\alpha + t \alpha = (1 + t) \alpha` have the same kernel, but their contact volumes differ
+({name (scope := "TauCeti.Geometry.Contact.Volume.Integral")}`TauCeti.SmoothForm.IsContactForm.contactVolume_smul`).
+Compactness of $`M` is used both for the openness and for the completeness of the Gray vector field.
 
 ## Main results
 
-* `TauCeti.SmoothForm.exists_diffeotopy_mpullback_add_smul_eq_pos_smul`: Gray stability along a
-  segment of contact forms.
-* `TauCeti.SmoothForm.IsContactForm.eventually_exists_diffeotopy_mpullback_add_smul_eq_pos_smul`:
+* {forward}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_add_smul_eq_pos_smul`: Gray stability
+  along a segment of contact forms.
+* {forward}`TauCeti.SmoothForm.IsContactForm.eventually_exists_diffeotopy_mpullback_add_smul_eq_pos_smul`:
   Gray stability for small perturbations.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability).
-* J. W. Gray, *Some global properties of contact structures*, Annals of Mathematics 69 (1959),
+* J. W. Gray, _Some global properties of contact structures_, Annals of Mathematics 69 (1959),
   421–450.
 -/
 
@@ -65,10 +69,12 @@ variable [FiniteDimensional ℝ E] [CompactSpace M]
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- **Gray's stability theorem along a segment.** Let `M` be compact, Hausdorff and without
-boundary, and let `α` and `β` be smooth one-forms on `M` such that `α + t β` is a contact form for
-every `t ∈ [0, 1]`. Then there are a diffeotopy `Φ` of `M` and a positive function `g` with
-`Φ_t^* (α + t β) = g_t α` for every `t ∈ [0, 1]`. -/
+/-- *Gray's stability theorem along a segment.* Let {lean}`M` be compact, Hausdorff and without
+boundary, and let {lean}`α` and {lean}`β` be smooth one-forms on {lean}`M` such that
+$`\alpha + t \beta` is a contact form for every $`t \in [0, 1]`. Then there are a diffeotopy $`\Phi`
+of {lean}`M` and a positive function $`g` with $`\Phi_t^* (\alpha + t \beta) = g_t \alpha` for every
+$`t \in [0, 1]`.
+-/
 theorem exists_diffeotopy_mpullback_add_smul_eq_pos_smul
     (h : ∀ t ∈ Icc (0 : ℝ) 1, (α + t • β).IsContactForm) :
     ∃ Φ : Diffeotopy I ∞ M, ∃ g : unitInterval → M → ℝ, (∀ t x, 0 < g t x) ∧
@@ -82,11 +88,12 @@ theorem exists_diffeotopy_mpullback_add_smul_eq_pos_smul
   simpa only [mpullback_prodMk_lineMapFamily, add_sub_cancel_left, id, zero_smul, add_zero] using
     exists_diffeotopy_mpullback_eq_pos_smul hc
 
-/-- **Gray stability for small perturbations of a contact form.** Let `α` be a contact form on a
-compact Hausdorff manifold `M` without boundary and `β` any smooth one-form on `M`. For every small
-enough `ε`, there are a diffeotopy `Φ` of `M` and a positive function `g` with
-`Φ_t^* (α + t ε β) = g_t α` for every `t ∈ [0, 1]`: the family `α + t ε β` is carried to `α` up
-to a positive multiplier. -/
+/-- *Gray stability for small perturbations of a contact form.* Let {lean}`α` be a contact form on a
+compact Hausdorff manifold {lean}`M` without boundary and {lean}`β` any smooth one-form on
+{lean}`M`. For every small enough $`\varepsilon`, there are a diffeotopy $`\Phi` of {lean}`M` and a
+positive function $`g` with $`\Phi_t^* (\alpha + t \varepsilon \beta) = g_t \alpha` for every
+$`t \in [0, 1]`: the family $`\alpha + t \varepsilon \beta` is carried to {lean}`α` up to a positive
+multiplier. -/
 theorem IsContactForm.eventually_exists_diffeotopy_mpullback_add_smul_eq_pos_smul
     (hα : α.IsContactForm) (β : SmoothForm I M ℝ 1) :
     ∀ᶠ ε in 𝓝 (0 : ℝ), ∃ Φ : Diffeotopy I ∞ M, ∃ g : unitInterval → M → ℝ, (∀ t x, 0 < g t x) ∧

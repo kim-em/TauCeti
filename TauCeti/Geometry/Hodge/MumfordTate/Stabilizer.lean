@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.MumfordTate.Stabilizer
 public import TauCeti.Geometry.Hodge.MumfordTate.HodgeComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subspaces stable under the Mumford–Tate group of a Hodge structure
 
-Let `V` be a rational Hodge structure, pure of weight `n`, with a basis `b` of `V_ℚ`, so that
-`GL_V ≅ GL_d`. Its Mumford–Tate group `MT(V) ⊆ GL_d` is the smallest closed `ℚ`-subgroup through
-whose real extension `h_V : S → GL_{d,ℝ}` factors
-(`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`). This file proves that the rational
-subspaces of `V_ℚ` stable under `MT(V)` are exactly the rational sub-Hodge structures, which is
-`TauCeti.Hodge.HodgeStructureOn.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_piece`.
+Let $`V` be a rational Hodge structure, pure of weight $`n`, with a basis $`b` of $`V_{\mathbb{Q}}`,
+so that $`\operatorname{GL}_V \cong \operatorname{GL}_d`. Its Mumford–Tate group
+$`\operatorname{MT}(V) \subseteq \operatorname{GL}_d` is the smallest closed $`\mathbb{Q}`-subgroup
+through whose real extension $`h_V : S \to \operatorname{GL}_{d,\mathbb{R}}` factors
+({name}`TauCeti.Hodge.HodgeStructureOn.mumfordTateHopfIdeal`). This file proves that the rational
+subspaces of $`V_{\mathbb{Q}}` stable under $`\operatorname{MT}(V)` are exactly the rational
+sub-Hodge structures, which is
+{forward}`TauCeti.Hodge.HodgeStructureOn.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_piece`.
 
 This specializes the statement for an arbitrary homomorphism from the Deligne torus
-(`TauCeti.DeligneTorus.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_hodgeComponent`)
-to `h_V`. The identification `ℝ ⊗[ℚ] ℚ^d ≃ ℝ^d` is a morphism of representations of `S`
-(`TauCeti.Hodge.HodgeStructureOn.realComoduleHom`), and the Hodge components of `ℝ^d` are those
-of `V` (`TauCeti.Hodge.HodgeStructureOn.hodgeComponent_corestrictStandardComodule`).
+({name}`TauCeti.DeligneTorus.stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_hodgeComponent`)
+to $`h_V`. The identification $`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^d \simeq \mathbb{R}^d` is
+a morphism of representations of $`S` ({forward}`TauCeti.Hodge.HodgeStructureOn.realComoduleHom`),
+and the Hodge components of $`\mathbb{R}^d` are those of $`V`
+({name}`TauCeti.Hodge.HodgeStructureOn.hodgeComponent_corestrictStandardComodule`).
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, p. 31 (the aside after Definition 2.16).
-* P. Deligne, *Hodge cycles on abelian varieties* (notes by J. S. Milne), §3, pp. 24–25.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, p. 31 (the aside after Definition 2.16).
+* P. Deligne, _Hodge cycles on abelian varieties_ (notes by J. S. Milne), §3, pp. 24–25.
 -/
 
 public section
@@ -42,9 +48,10 @@ variable {Vℤ Vℚ Vℂ : Type*} [AddCommGroup Vℤ] [AddCommGroup Vℚ] [Modul
   (hℚ : IsBaseChange ℚ ιℚ) {hℂ : IsBaseChange ℂ ιℂ} {n : ℤ} {d : ℕ}
   (b : Module.Basis (Fin d) ℚ Vℚ) (hs : HodgeStructureOn Vℂ (latticeConjugation hℂ) n)
 
-/-- The identification `ℝ ⊗[ℚ] ℚ^d ≃ ℝ^d` intertwines the coaction of `S` on the real extension
-of the standard representation through `h_V` with the coaction of `S` on `ℝ^d` through
-`realCoordinateBialgHom`: both send `1 ⊗ e_j` to `∑ i, e_i ⊗ h(X_{ij})`. -/
+/-- The identification $`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^d \simeq \mathbb{R}^d`
+intertwines the coaction of {name}`S` on the real extension of the standard representation through
+$`h_V` with the coaction of {name}`S` on $`\mathbb{R}^d` through {name}`realCoordinateBialgHom`:
+both send $`1 \otimes e_j` to $`\sum_i e_i \otimes h(X_{ij})`. -/
 private theorem map_coact_realComodule :
     letI := standardComodule ℚ d
     TensorProduct.map (TensorProduct.piScalarRight ℚ ℝ ℝ (Fin d)).toLinearMap
@@ -74,11 +81,13 @@ private theorem map_coact_realComodule :
   congr 1
   exact hs.deligneHom_one_tmul_X hℚ b i j
 
-/-- **The real representation of `S` of a rational Hodge structure in coordinates.** For a basis
-`b` of `V_ℚ`, the identification `ℝ ⊗[ℚ] ℚ^d ≃ ℝ^d` is a morphism of representations of `S`,
-from the real extension of the standard representation of `GL_d` restricted along `h_V`
-(`TauCeti.DeligneTorus.realComodule`) to `ℝ^d` with `S` acting through
-`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom` in the induced basis of `V_ℂ`. -/
+/-- *The real representation of {name}`S` of a rational Hodge structure in coordinates.* For a basis
+{lean}`b` of $`V_{\mathbb{Q}}`, the identification
+$`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^d \simeq \mathbb{R}^d` is a morphism of representations
+of {name}`S`, from the real extension of the standard representation of $`\operatorname{GL}_d`
+restricted along $`h_V` ({name}`TauCeti.DeligneTorus.realComodule`) to $`\mathbb{R}^d` with
+{name}`S` acting through {name}`TauCeti.Hodge.HodgeStructureOn.realCoordinateBialgHom` in the
+induced basis of $`V_{\mathbb{C}}`. -/
 noncomputable def realComoduleHom :
     letI := standardComodule ℚ d
     letI := realComodule (Fin d → ℚ) (hs.deligneHom hℚ b)
@@ -92,7 +101,8 @@ noncomputable def realComoduleHom :
   { toLinearMap := (TensorProduct.piScalarRight ℚ ℝ ℝ (Fin d)).toLinearMap
     map_coact := hs.map_coact_realComodule hℚ b }
 
-/-- The underlying linear map of `realComoduleHom` is `ℝ ⊗[ℚ] ℚ^d ≃ ℝ^d`. -/
+/-- The underlying linear map of {name}`realComoduleHom` is
+$`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^d \simeq \mathbb{R}^d`. -/
 @[simp]
 theorem realComoduleHom_toLinearMap :
     letI := standardComodule ℚ d
@@ -103,7 +113,8 @@ theorem realComoduleHom_toLinearMap :
       (TensorProduct.piScalarRight ℚ ℝ ℝ (Fin d)).toLinearMap :=
   (rfl)
 
-/-- `realComoduleHom` acts as `ℝ ⊗[ℚ] ℚ^d ≃ ℝ^d`. -/
+/-- {name}`realComoduleHom` acts as
+$`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^d \simeq \mathbb{R}^d`. -/
 @[simp]
 theorem realComoduleHom_apply (x : ℝ ⊗[ℚ] (Fin d → ℚ)) :
     letI := standardComodule ℚ d
@@ -113,8 +124,9 @@ theorem realComoduleHom_apply (x : ℝ ⊗[ℚ] (Fin d → ℚ)) :
     hs.realComoduleHom hℚ b x = TensorProduct.piScalarRight ℚ ℝ ℝ (Fin d) x :=
   (rfl)
 
-/-- The complexification of `ℝ ⊗ W ⊆ ℝ^d`, carried to `V_ℂ` by the basis induced by `b`, is the
-complexification of the image of `W` in `V_ℚ`. -/
+/-- The complexification of $`\mathbb{R} \otimes W \subseteq \mathbb{R}^d`, carried to
+$`V_{\mathbb{C}}` by the basis induced by {lean}`b`, is the complexification of the image of
+{lean}`W` in $`V_{\mathbb{Q}}`. -/
 private theorem map_tensorPiEquiv_baseChange_map_piScalarRight (W : Submodule ℚ (Fin d → ℚ)) :
     (((W.baseChange ℝ).map (TensorProduct.piScalarRight ℚ ℝ ℝ (Fin d)).toLinearMap).baseChange
         ℂ).map ((rationalBasis hℚ hℂ b).tensorPiEquiv ℝ).toLinearMap =
@@ -132,7 +144,7 @@ private theorem map_tensorPiEquiv_baseChange_map_piScalarRight (W : Submodule �
     TensorProduct.tmul_smul, ← algebraMap_smul ℂ (w i), map_smul, Function.comp_apply,
     ← IsScalarTower.algebraMap_apply ℚ ℝ ℂ]
 
-/-- Reindexing the Hodge components of weight `n` by the pairs `(p, q)` with `p + q = n`. -/
+/-- Reindexing the Hodge components of weight {lean}`n` by the pairs $`(p, q)` with $`p + q = n`. -/
 private theorem iSup_inf_ite_piece (A : Submodule ℂ Vℂ) :
     (⨆ pq : ℤ × ℤ, A ⊓ if pq.1 + pq.2 = n then hs.piece pq.1 else ⊥) = ⨆ p, A ⊓ hs.piece p := by
   refine le_antisymm (iSup_le fun pq ↦ ?_) (iSup_le fun p ↦ ?_)
@@ -142,11 +154,11 @@ private theorem iSup_inf_ite_piece (A : Submodule ℂ Vℂ) :
   · refine le_iSup_of_le (p, n - p) ?_
     simp
 
-/-- **The sub-Hodge structures are the subspaces stable under the Mumford–Tate group.** In the
-coordinates given by a basis `b` of `V_ℚ`, a subspace `W ≤ ℚ^d` is stable under `MT(V)` (its
-stabilizer Hopf ideal lies below the Mumford–Tate ideal) exactly when its image in `V_ℚ` is a
-rational sub-Hodge structure: the complexification is the sum of its intersections with the
-`H^{p,n-p}`. -/
+/-- *The sub-Hodge structures are the subspaces stable under the Mumford–Tate group.* In the
+coordinates given by a basis {lean}`b` of $`V_{\mathbb{Q}}`, a subspace $`W \le \mathbb{Q}^d` is
+stable under $`\operatorname{MT}(V)` (its stabilizer Hopf ideal lies below the Mumford–Tate ideal)
+exactly when its image in $`V_{\mathbb{Q}}` is a rational sub-Hodge structure: the complexification
+is the sum of its intersections with the $`H^{p,n-p}`. -/
 theorem stabilizerHopfIdeal_le_mumfordTateHopfIdeal_iff_eq_iSup_inf_piece
     (W : Submodule ℚ (Fin d → ℚ)) :
     letI := standardComodule ℚ d

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Hodge.Mixed.Zero
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+set_option doc.verso true
+
 /-!
 # Products of mixed Hodge structures
 
@@ -22,7 +24,7 @@ mixed Hodge structures.
 
 ## References
 
-Deligne, *Théorie de Hodge II*, §2.3; Peters–Steenbrink, *Mixed Hodge Structures*, Ch. 3.
+Deligne, _Théorie de Hodge II_, §2.3; Peters–Steenbrink, _Mixed Hodge Structures_, Ch. 3.
 -/
 
 public section

@@ -9,22 +9,28 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Cochain
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Transverse.Coboundary
 import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Boundary
 
+set_option doc.verso true
+
 /-!
 # The sweep homotopy on polyhedral cochains
 
 On cochains transverse to an integral direction, negative-ray sweep satisfies
-`d S + S d = -id`. The two sides are equal as cochains, so this applies even
+$`dS + Sd = -\operatorname{id}`. The two sides are equal as cochains, so this applies even
 when signed facets cancel only after subdivision. A closed transverse cochain is
 cancelled by the coboundary of its sweep. Choosing a common integral direction
 for a finite presentation gives exactness in every positive codimension.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Sweep/Homotopy.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Exact.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Sweep/Homotopy.lean][Homotopy] and
+[Mei/Geometry/Convex/PolyhedralCochain/Exact.lean][Exact] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
-See Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183](https://arxiv.org/abs/1503.06183), proof of Theorem 2.6.
+
+[Homotopy]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Homotopy.lean
+[Exact]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Exact.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

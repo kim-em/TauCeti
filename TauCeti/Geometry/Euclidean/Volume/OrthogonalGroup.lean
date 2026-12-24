@@ -15,67 +15,75 @@ import TauCeti.MeasureTheory.Function.SpecialFunctions.Reflection
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume of the orthogonal group
 
-The orthogonal group `O(n + 1)` fibres over the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` by the orbit map
-`g ↦ g eₙ` of the last basis vector, and the fibre through `g` is the coset `g · O(n)` of the
-stabilizer `O(n)`, embedded by `TauCeti.orthogonalBlockSucc`. This file builds the measure on
-`O(n)` determined by the Euclidean surface measure of the spheres along this fibration, and
-computes its total mass:
+The orthogonal group $`O(n + 1)` fibres over the unit sphere $`S^n \subseteq \mathbb{R}^{n+1}` by
+the orbit map $`g \mapsto g e_n` of the last basis vector, and the fibre through $`g` is the coset
+$`g \cdot O(n)` of the stabilizer $`O(n)`, embedded by {name}`TauCeti.orthogonalBlockSucc`. This
+file builds the measure on $`O(n)` determined by the Euclidean surface measure of the spheres along
+this fibration, and computes its total mass:
 
-  `vol(O(n)) = ∏_{j = 1}^{n} 2 π ^ (j / 2) / Γ(j / 2)`,
-  `vol(SO(n)) = ∏_{j = 2}^{n} 2 π ^ (j / 2) / Γ(j / 2)`, and `vol(O(n)) = 2 vol(SO(n))` for
-  `n ≥ 1`.
+  $`\operatorname{vol}(O(n)) = \prod_{j = 1}^n 2 \pi^{j / 2} / \Gamma(j / 2)`,
+  $`\operatorname{vol}(\operatorname{SO}(n)) = \prod_{j = 2}^n 2 \pi^{j / 2} / \Gamma(j / 2)`, and
+  $`\operatorname{vol}(O(n)) = 2 \operatorname{vol}(\operatorname{SO}(n))` for $`n \ge 1`.
 
-The construction is recursive. `O(0)` is the trivial group, with the unit point mass. For the
-step, a measurable choice `u ↦ s(u)` of orthogonal matrices with `s(u) eₙ = u` (the reflection
-exchanging `eₙ` and `u`) identifies `Sⁿ × O(n)` with `O(n + 1)` through `(u, h) ↦ s(u) h`, and
-the measure on `O(n + 1)` is the image of the product of the surface measure of `Sⁿ` with the
-measure on `O(n)`. The main theorem is that this measure is **left invariant**, so that it is a
-Haar measure of the compact group `O(n)`: a left translate `g s(u) h` equals `s(g u) h' h` with
-`h' ∈ O(n)` depending only on `g` and `u`, so left translation acts on `Sⁿ × O(n)` as a skew
-product of a rotation of the sphere, which preserves the surface measure, with left translations
-of `O(n)`, which preserve the measure on `O(n)` by induction. As a Haar measure is determined by
-its total mass, which here is the product of the areas of the spheres, the measure does not depend
-on the chosen section.
+The construction is recursive. $`O(0)` is the trivial group, with the unit point mass. For the step,
+a measurable choice $`u \mapsto s(u)` of orthogonal matrices with $`s(u) e_n = u` (the reflection
+exchanging $`e_n` and $`u`) identifies $`S^n \times O(n)` with $`O(n + 1)` through
+$`(u, h) \mapsto s(u) h`, and the measure on $`O(n + 1)` is the image of the product of the surface
+measure of $`S^n` with the measure on $`O(n)`. The main theorem is that this measure is *left
+invariant*, so that it is a Haar measure of the compact group $`O(n)`: a left translate
+$`g\, s(u)\, h` equals $`s(g u)\, h'\, h` with $`h' \in O(n)` depending only on $`g` and $`u`, so
+left translation acts on $`S^n \times O(n)` as a skew product of a rotation of the sphere, which
+preserves the surface measure, with left translations of $`O(n)`, which preserve the measure on
+$`O(n)` by induction. As a Haar measure is determined by its total mass, which here is the product
+of the areas of the spheres, the measure does not depend on the chosen section.
 
 Its normalization is the Euclidean one: the image of the measure under the orbit map is
-`vol(O(n))` times the surface measure of `Sⁿ`, so the fibres of `O(n + 1) → Sⁿ` carry the
-volume of `O(n)` and the base carries the Euclidean area of the sphere. This is the normalization
-of the Riemannian volume of the bi-invariant metric `⟨X, Y⟩ = ½ tr (Xᵀ Y)`, for which the orbit
-map is a Riemannian submersion; that comparison is not formalized here.
+$`\operatorname{vol}(O(n))` times the surface measure of $`S^n`, so the fibres of
+$`O(n + 1) \to S^n` carry the volume of $`O(n)` and the base carries the Euclidean area of the
+sphere. This is the normalization of the Riemannian volume of the bi-invariant metric
+$`\langle X, Y \rangle = \tfrac{1}{2} \operatorname{tr}(X^\top Y)`, for which the orbit map is a
+Riemannian submersion; that comparison is not formalized here.
 
 Finally, the volume is put in the form in which it enters the Minkowski–Siegel mass formula,
 
-  `2 π ^ (-n (n + 1) / 4) ∏_{j = 1}^{n} Γ(j / 2) = 2 ^ (n + 1) / vol(O(n))`.
+  $`2 \pi^{-n (n + 1) / 4} \prod_{j = 1}^n \Gamma(j / 2) = 2^{n + 1} / \operatorname{vol}(O(n))`.
 
 ## Main definitions
 
-* `TauCeti.orthogonalGroupLastColumn`: the orbit map `O(n + 1) → Sⁿ`, `g ↦ g eₙ`.
-* `TauCeti.orthogonalGroupMeasure`: the Euclidean Haar measure on the matrix group `O(n)`.
-* `TauCeti.orthogonalGroupVolume`, `TauCeti.specialOrthogonalGroupVolume`: the volumes of `O(n)`
-  and of `SO(n)` for this measure.
+* {forward}`TauCeti.orthogonalGroupLastColumn`: the orbit map $`O(n + 1) \to S^n`,
+  $`g \mapsto g e_n`.
+* {forward}`TauCeti.orthogonalGroupMeasure`: the Euclidean Haar measure on the matrix group $`O(n)`.
+* {forward}`TauCeti.orthogonalGroupVolume`, {forward}`TauCeti.specialOrthogonalGroupVolume`: the
+  volumes of $`O(n)` and of $`\operatorname{SO}(n)` for this measure.
 
 ## Main results
 
-* `TauCeti.instIsMulLeftInvariantOrthogonalGroupMeasure` and
-  `TauCeti.instIsHaarMeasureOrthogonalGroupMeasure`: the measure is a Haar measure.
-* `TauCeti.orthogonalGroupLastColumn_surjective` and `TauCeti.orthogonalGroupLastColumn_eq_iff`:
-  the orbit map is onto the sphere, and its fibres are the cosets of `O(n)`.
-* `TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`: the fibration
-  `O(n + 1) → Sⁿ` pushes the measure forward to `vol(O(n))` times the surface measure.
-* `TauCeti.orthogonalGroupVolume_eq_prod` and `TauCeti.specialOrthogonalGroupVolume_eq_prod`:
-  the product formulas for `vol(O(n))` and `vol(SO(n))`.
-* `TauCeti.orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume`:
-  `vol(O(n)) = 2 vol(SO(n))` for `n ≥ 1`.
-* `TauCeti.two_mul_pi_rpow_mul_prod_Gamma_eq_two_pow_div_orthogonalGroupVolume`: the form of the
-  volume that enters the mass formula.
+* {forward}`TauCeti.instIsMulLeftInvariantOrthogonalGroupMeasure` and
+  {forward}`TauCeti.instIsHaarMeasureOrthogonalGroupMeasure`: the measure is a Haar measure.
+* {forward}`TauCeti.orthogonalGroupLastColumn_surjective` and
+  {forward}`TauCeti.orthogonalGroupLastColumn_eq_iff`: the orbit map is onto the sphere, and its
+  fibres are the cosets of $`O(n)`.
+* {forward}`TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`: the fibration
+  $`O(n + 1) \to S^n` pushes the measure forward to $`\operatorname{vol}(O(n))` times the surface
+  measure.
+* {forward}`TauCeti.orthogonalGroupVolume_eq_prod` and
+  {forward}`TauCeti.specialOrthogonalGroupVolume_eq_prod`: the product formulas for
+  $`\operatorname{vol}(O(n))` and $`\operatorname{vol}(\operatorname{SO}(n))`.
+* {forward}`TauCeti.orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume`:
+  $`\operatorname{vol}(O(n)) = 2 \operatorname{vol}(\operatorname{SO}(n))` for $`n \ge 1`.
+* {forward}`TauCeti.two_mul_pi_rpow_mul_prod_Gamma_eq_two_pow_div_orthogonalGroupVolume`: the form
+  of the volume that enters the mass formula.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Low-dimensional lattices. IV. The mass formula*,
+* J. H. Conway and N. J. A. Sloane, _Low-dimensional lattices. IV. The mass formula_,
   Proc. R. Soc. Lond. A 419 (1988), 259–285.
 -/
 
@@ -90,9 +98,9 @@ open scoped ENNReal
 
 /-! ### The fibration over the sphere -/
 
-/-- The orbit map `O(n + 1) → Sⁿ` of the last standard basis vector `eₙ`: an orthogonal matrix
-goes to its last column, a point of the unit sphere of `ℝⁿ⁺¹`. Its fibres are the left cosets of
-the stabilizer `O(n)` of `eₙ`, embedded by `TauCeti.orthogonalBlockSucc`. -/
+/-- The orbit map $`O(n + 1) \to S^n` of the last standard basis vector $`e_n`: an orthogonal matrix
+goes to its last column, a point of the unit sphere of $`\mathbb{R}^{n+1}`. Its fibres are the left
+cosets of the stabilizer $`O(n)` of $`e_n`, embedded by {name}`TauCeti.orthogonalBlockSucc`. -/
 def orthogonalGroupLastColumn (n : ℕ) (g : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) :
     sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
   ⟨Matrix.UnitaryGroup.toLinearIsometryEquiv g (EuclideanSpace.single (Fin.last n) 1), by
@@ -106,7 +114,7 @@ theorem coe_orthogonalGroupLastColumn (n : ℕ) (g : Matrix.orthogonalGroup (Fin
       Matrix.UnitaryGroup.toLinearIsometryEquiv g (EuclideanSpace.single (Fin.last n) 1) :=
   (rfl)
 
-/-- The orbit map `O(n + 1) → Sⁿ` is continuous. -/
+/-- The orbit map $`O(n + 1) \to S^n` is continuous. -/
 theorem continuous_orthogonalGroupLastColumn (n : ℕ) :
     Continuous (orthogonalGroupLastColumn n) := by
   refine Continuous.subtype_mk ?_ _
@@ -134,7 +142,8 @@ private theorem measurePreserving_rotateSphere (g : Matrix.orthogonalGroup (Fin 
   rw [rotateSphere, LinearIsometryEquiv.map_toSphere,
     (Matrix.UnitaryGroup.toLinearIsometryEquiv g).measurePreserving.map_eq]
 
-/-- The reflection of `ℝⁿ⁺¹` exchanging the last basis vector with a point `u` of the sphere. -/
+/-- The reflection of $`\mathbb{R}^{n+1}` exchanging the last basis vector with a point {lean}`u` of
+the sphere. -/
 private def sphereReflection (u : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     EuclideanSpace ℝ (Fin (n + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   (ℝ ∙ (EuclideanSpace.single (Fin.last n) (1 : ℝ) - u))ᗮ.reflection
@@ -143,8 +152,8 @@ private theorem sphereReflection_last (u : sphere (0 : EuclideanSpace ℝ (Fin (
     sphereReflection u (EuclideanSpace.single (Fin.last n) 1) = u :=
   Submodule.reflection_sub (by simp)
 
-/-- The section of the orbit map: the matrix of `sphereReflection u`, an orthogonal matrix whose
-last column is `u`. -/
+/-- The section of the orbit map: the matrix of {lean}`sphereReflection u`, an orthogonal matrix
+whose last column is {lean}`u`. -/
 private def sphereSection (u : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     Matrix.orthogonalGroup (Fin (n + 1)) ℝ :=
   Matrix.UnitaryGroup.ofLinearIsometryEquiv (sphereReflection u)
@@ -168,13 +177,13 @@ private theorem measurable_sphereSection :
     Function.comp_def]
     using (PiLp.continuous_apply 2 (fun _ : Fin (n + 1) ↦ ℝ) i).measurable.comp h
 
-/-- The trivialization map `Sⁿ × O(n) → O(n + 1)`, `(u, h) ↦ s(u) h`. -/
+/-- The trivialization map $`S^n \times O(n) \to O(n + 1)`, $`(u, h) \mapsto s(u) h`. -/
 private def decompose
     (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 × Matrix.orthogonalGroup (Fin n) ℝ) :
     Matrix.orthogonalGroup (Fin (n + 1)) ℝ :=
   sphereSection p.1 * orthogonalBlockSucc ℝ n p.2
 
-/-- A map into `O(m)` is measurable once its underlying matrix is. -/
+/-- A map into $`O(m)` is measurable once its underlying matrix is. -/
 private theorem measurable_of_measurable_coe {α : Type*} [MeasurableSpace α] {m : ℕ}
     {f : α → Matrix.orthogonalGroup (Fin m) ℝ}
     (hf : Measurable fun x ↦ (f x : Matrix (Fin m) (Fin m) ℝ)) : Measurable f :=
@@ -213,15 +222,15 @@ private theorem orthogonalGroupLastColumn_decompose
     hfix, sphereSection, Matrix.UnitaryGroup.toLinearIsometryEquiv_ofLinearIsometryEquiv]
   exact sphereReflection_last p.1
 
-/-- The orbit map `O(n + 1) → Sⁿ` is surjective: `O(n + 1)` acts transitively on the unit
+/-- The orbit map $`O(n + 1) \to S^n` is surjective: $`O(n + 1)` acts transitively on the unit
 sphere. -/
 theorem orthogonalGroupLastColumn_surjective (n : ℕ) :
     Function.Surjective (orthogonalGroupLastColumn n) :=
   fun u ↦ ⟨decompose (u, 1), orthogonalGroupLastColumn_decompose (u, 1)⟩
 
-/-- **The fibres of the orbit map are the cosets of `O(n)`.** Two orthogonal matrices have the same
-last column exactly when they differ on the right by an element of the stabilizer `O(n)` of the
-last basis vector, embedded by `TauCeti.orthogonalBlockSucc`. -/
+/-- *The fibres of the orbit map are the cosets of $`O(n)`.* Two orthogonal matrices have the same
+last column exactly when they differ on the right by an element of the stabilizer $`O(n)` of the
+last basis vector, embedded by {name}`TauCeti.orthogonalBlockSucc`. -/
 theorem orthogonalGroupLastColumn_eq_iff {g g' : Matrix.orthogonalGroup (Fin (n + 1)) ℝ} :
     orthogonalGroupLastColumn n g = orthogonalGroupLastColumn n g' ↔
       ∃ h, g * orthogonalBlockSucc ℝ n h = g' := by
@@ -233,7 +242,7 @@ theorem orthogonalGroupLastColumn_eq_iff {g g' : Matrix.orthogonalGroup (Fin (n 
     Subtype.ext_iff, coe_orthogonalGroupLastColumn]
   exact eq_comm
 
-/-- The element `s(g u) g s(u)` of `O(n + 1)`, which fixes the last basis vector. -/
+/-- The element $`s(g u)\, g\, s(u)` of $`O(n + 1)`, which fixes the last basis vector. -/
 private def fibreShift (g : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
     (u : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     Matrix.orthogonalGroup (Fin (n + 1)) ℝ :=
@@ -257,8 +266,8 @@ private theorem exists_orthogonalBlockSucc_eq_fibreShift
     ← coe_rotateSphere]
     using hrot
 
-/-- The element of `O(n)` by which left translation by `g` moves the fibre coordinate over `u`:
-the upper-left block of `fibreShift g u`. -/
+/-- The element of $`O(n)` by which left translation by {lean}`g` moves the fibre coordinate over
+{lean}`u`: the upper-left block of {lean}`fibreShift g u`. -/
 private def fibreCorner (g : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
     (u : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : Matrix.orthogonalGroup (Fin n) ℝ :=
   ⟨(fibreShift g u : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ).submatrix Fin.castSucc Fin.castSucc, by
@@ -298,8 +307,8 @@ private theorem measurable_fibreCorner_mul (g : Matrix.orthogonalGroup (Fin (n +
   simp only [Submonoid.coe_mul]
   exact (hcorner.comp measurable_fst).mul (measurable_subtypeVal.comp measurable_snd)
 
-/-- Left translation by `g` acts on the trivialization as the skew product
-`(u, h) ↦ (g u, fibreCorner g u * h)`. -/
+/-- Left translation by {lean}`g` acts on the trivialization as the skew product
+$`(u, h) \mapsto (g u, c(g, u) h)`, where $`c` is {name}`TauCeti.fibreCorner`. -/
 private theorem mul_decompose (g : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
     (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 × Matrix.orthogonalGroup (Fin n) ℝ) :
     g * decompose p = decompose (rotateSphere g p.1, fibreCorner g p.1 * p.2) := by
@@ -308,21 +317,21 @@ private theorem mul_decompose (g : Matrix.orthogonalGroup (Fin (n + 1)) ℝ)
 
 /-! ### The measure -/
 
-/-- **The Euclidean Haar measure on the orthogonal group** `O(n)` of `n × n` real matrices.
+/-- *The Euclidean Haar measure on the orthogonal group* $`O(n)` of $`n \times n` real matrices.
 
-`O(0)` is the trivial group and carries the unit point mass. The measure on `O(n + 1)` is the
-image of the product of the surface measure of the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` with the measure on
-`O(n)` under a measurable trivialization `Sⁿ × O(n) → O(n + 1)` of the orbit map
-`TauCeti.orthogonalGroupLastColumn`. It is left invariant
-(`TauCeti.instIsMulLeftInvariantOrthogonalGroupMeasure`), hence a Haar measure, and the orbit map
-pushes it forward to `vol(O(n))` times the surface measure
-(`TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`). -/
+$`O(0)` is the trivial group and carries the unit point mass. The measure on $`O(n + 1)` is the
+image of the product of the surface measure of the unit sphere $`S^n \subseteq \mathbb{R}^{n+1}`
+with the measure on $`O(n)` under a measurable trivialization $`S^n \times O(n) \to O(n + 1)` of the
+orbit map {name}`TauCeti.orthogonalGroupLastColumn`. It is left invariant
+({forward}`TauCeti.instIsMulLeftInvariantOrthogonalGroupMeasure`), hence a Haar measure, and the
+orbit map pushes it forward to $`\operatorname{vol}(O(n))` times the surface measure
+({forward}`TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`). -/
 def orthogonalGroupMeasure : (n : ℕ) → Measure (Matrix.orthogonalGroup (Fin n) ℝ)
   | 0 => Measure.dirac 1
   | n + 1 => (((volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).toSphere).prod
       (orthogonalGroupMeasure n)).map decompose
 
-/-- The measure on the trivial group `O(0)` is the unit point mass. -/
+/-- The measure on the trivial group $`O(0)` is the unit point mass. -/
 @[simp]
 theorem orthogonalGroupMeasure_zero : orthogonalGroupMeasure 0 = Measure.dirac 1 :=
   (rfl)
@@ -339,10 +348,10 @@ instance instIsFiniteMeasureOrthogonalGroupMeasure (n : ℕ) :
   | zero => rw [orthogonalGroupMeasure_zero]; infer_instance
   | succ n ih => rw [orthogonalGroupMeasure_succ]; infer_instance
 
-/-- **The Euclidean measure on `O(n)` is left invariant.** A left translation acts on the
-trivialization `Sⁿ × O(n) ≃ O(n + 1)` as a skew product of a rotation of the sphere, which
-preserves the surface measure, with left translations of `O(n)`, which preserve the measure on
-`O(n)` by induction. -/
+/-- *The Euclidean measure on $`O(n)` is left invariant.* A left translation acts on the
+trivialization $`S^n \times O(n) \simeq O(n + 1)` as a skew product of a rotation of the sphere,
+which preserves the surface measure, with left translations of $`O(n)`, which preserve the measure
+on $`O(n)` by induction. -/
 instance instIsMulLeftInvariantOrthogonalGroupMeasure (n : ℕ) :
     (orthogonalGroupMeasure n).IsMulLeftInvariant := by
   induction n with
@@ -364,9 +373,10 @@ instance instIsMulLeftInvariantOrthogonalGroupMeasure (n : ℕ) :
       measurable_decompose, hcomp, ← Measure.map_map measurable_decompose hT.measurable,
       hT.map_eq]
 
-/-- **The fibration `O(n + 1) → Sⁿ`.** The orbit map `g ↦ g eₙ` pushes the Euclidean measure on
-`O(n + 1)` forward to `vol(O(n))` times the surface measure of the unit sphere: the base of the
-fibration carries the Euclidean area of `Sⁿ`, and each fibre the volume of `O(n)`. -/
+/-- *The fibration $`O(n + 1) \to S^n`.* The orbit map $`g \mapsto g e_n` pushes the Euclidean
+measure on $`O(n + 1)` forward to $`\operatorname{vol}(O(n))` times the surface measure of the unit
+sphere: the base of the fibration carries the Euclidean area of $`S^n`, and each fibre the volume of
+$`O(n)`. -/
 theorem map_orthogonalGroupLastColumn_orthogonalGroupMeasure (n : ℕ) :
     (orthogonalGroupMeasure (n + 1)).map (orthogonalGroupLastColumn n) =
       orthogonalGroupMeasure n univ •
@@ -377,8 +387,8 @@ theorem map_orthogonalGroupLastColumn_orthogonalGroupMeasure (n : ℕ) :
     funext orthogonalGroupLastColumn_decompose
   rw [this, Measure.map_fst_prod]
 
-/-- The total mass of the Euclidean measure on `O(n + 1)` is the area of `Sⁿ` times the total
-mass on `O(n)`. -/
+/-- The total mass of the Euclidean measure on $`O(n + 1)` is the area of $`S^n` times the total
+mass on $`O(n)`. -/
 theorem orthogonalGroupMeasure_univ_succ (n : ℕ) :
     orthogonalGroupMeasure (n + 1) univ =
       (volume : Measure (EuclideanSpace ℝ (Fin (n + 1)))).toSphere univ *
@@ -389,36 +399,37 @@ theorem orthogonalGroupMeasure_univ_succ (n : ℕ) :
     MeasurableSet.univ, preimage_univ, _root_.smul_apply, smul_eq_mul] at h
   rw [h, mul_comm]
 
-/-! ### The volumes of `O(n)` and `SO(n)` -/
+/-! ### The volumes of $`O(n)` and $`\operatorname{SO}(n)` -/
 
-/-- The volume `vol(O(n))` of the orthogonal group for its Euclidean measure
-`TauCeti.orthogonalGroupMeasure`. -/
+/-- The volume $`\operatorname{vol}(O(n))` of the orthogonal group for its Euclidean measure
+{name}`TauCeti.orthogonalGroupMeasure`. -/
 def orthogonalGroupVolume (n : ℕ) : ℝ :=
   (orthogonalGroupMeasure n).real univ
 
-/-- The volume `vol(SO(n))` of the special orthogonal group `Matrix.specialOrthogonalGroup`, the
-subgroup of determinant one, for the Euclidean measure `TauCeti.orthogonalGroupMeasure` of
-`O(n)`. -/
+/-- The volume $`\operatorname{vol}(\operatorname{SO}(n))` of the special orthogonal group
+{name}`Matrix.specialOrthogonalGroup`, the subgroup of determinant one, for the Euclidean measure
+{name}`TauCeti.orthogonalGroupMeasure` of $`O(n)`. -/
 def specialOrthogonalGroupVolume (n : ℕ) : ℝ :=
   (orthogonalGroupMeasure n).real
     {g | (g : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ}
 
-/-- The volume of `O(n)` is the total mass of its Euclidean measure. -/
+/-- The volume of $`O(n)` is the total mass of its Euclidean measure. -/
 theorem orthogonalGroupVolume_def (n : ℕ) :
     orthogonalGroupVolume n = (orthogonalGroupMeasure n).real univ :=
   (rfl)
 
-/-- The volume of `SO(n)` is the Euclidean measure of the matrices of `O(n)` that lie in
-`Matrix.specialOrthogonalGroup`. -/
+/-- The volume of $`\operatorname{SO}(n)` is the Euclidean measure of the matrices of $`O(n)` that
+lie in {name}`Matrix.specialOrthogonalGroup`. -/
 theorem specialOrthogonalGroupVolume_def (n : ℕ) :
     specialOrthogonalGroupVolume n =
       (orthogonalGroupMeasure n).real
         {g | (g : Matrix (Fin n) (Fin n) ℝ) ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ} :=
   (rfl)
 
-/-- **The volume of the orthogonal group**:
-`vol(O(n)) = ∏_{j = 1}^{n} 2 π ^ (j / 2) / Γ(j / 2)`, the product of the areas of the spheres
-`S⁰, S¹, …, Sⁿ⁻¹` along the tower of fibrations `O(j) → Sʲ⁻¹`. -/
+/-- *The volume of the orthogonal group*:
+$`\operatorname{vol}(O(n)) = \prod_{j = 1}^n 2 \pi^{j / 2} / \Gamma(j / 2)`, the product of the
+areas of the spheres $`S^0, S^1, \ldots, S^{n-1}` along the tower of fibrations $`O(j) \to S^{j-1}`.
+-/
 theorem orthogonalGroupVolume_eq_prod (n : ℕ) :
     orthogonalGroupVolume n =
       ∏ j ∈ Finset.Icc 1 n, 2 * Real.pi ^ ((j : ℝ) / 2) / Real.Gamma ((j : ℝ) / 2) := by
@@ -437,17 +448,17 @@ theorem orthogonalGroupVolume_pos (n : ℕ) : 0 < orthogonalGroupVolume n := by
     have : (0 : ℝ) < j := by exact_mod_cast (Finset.mem_Icc.1 hj).1
     positivity
 
-/-- **The Euclidean measure on `O(n)` is a Haar measure.** It is finite and left invariant, and
-it is positive on nonempty open sets because the compact group `O(n)` has positive measure. -/
+/-- *The Euclidean measure on $`O(n)` is a Haar measure.* It is finite and left invariant, and
+it is positive on nonempty open sets because the compact group $`O(n)` has positive measure. -/
 instance instIsHaarMeasureOrthogonalGroupMeasure (n : ℕ) :
     (orthogonalGroupMeasure n).IsHaarMeasure where
   toIsOpenPosMeasure := isOpenPosMeasure_of_mulLeftInvariant_of_compact univ isCompact_univ
     fun h ↦ (orthogonalGroupVolume_pos n).ne' (by rw [orthogonalGroupVolume, measureReal_def, h,
       ENNReal.toReal_zero])
 
-/-- **`vol(O(n)) = 2 vol(SO(n))`** for `n ≥ 1`: left translation by a reflection exchanges the
-two cosets of `SO(n)` and preserves the Haar measure. For `n = 0` both groups are trivial and
-both volumes are `1`. -/
+/-- *$`\operatorname{vol}(O(n)) = 2 \operatorname{vol}(\operatorname{SO}(n))`* for $`n \ge 1`: left
+translation by a reflection exchanges the two cosets of $`\operatorname{SO}(n)` and preserves the
+Haar measure. For $`n = 0` both groups are trivial and both volumes are $`1`. -/
 theorem orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume {n : ℕ} (hn : 1 ≤ n) :
     orthogonalGroupVolume n = 2 * specialOrthogonalGroupVolume n := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
@@ -471,9 +482,10 @@ theorem orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume {n : ℕ} 
   rw [orthogonalGroupVolume, specialOrthogonalGroupVolume, hSO, measureReal_def, measureReal_def,
     ← measure_add_measure_compl hS, hcompl, ← two_mul, ENNReal.toReal_mul, ENNReal.toReal_ofNat]
 
-/-- **The volume of the special orthogonal group**:
-`vol(SO(n)) = ∏_{j = 2}^{n} 2 π ^ (j / 2) / Γ(j / 2)`. The factor `j = 1` of the product for
-`vol(O(n))` is the area `2` of the zero-sphere `S⁰ = {±1}`, the index of `SO(n)` in `O(n)`. -/
+/-- *The volume of the special orthogonal group*:
+$`\operatorname{vol}(\operatorname{SO}(n)) = \prod_{j = 2}^n 2 \pi^{j / 2} / \Gamma(j / 2)`. The
+factor $`j = 1` of the product for $`\operatorname{vol}(O(n))` is the area $`2` of the zero-sphere
+$`S^0 = \{\pm 1\}`, the index of $`\operatorname{SO}(n)` in $`O(n)`. -/
 theorem specialOrthogonalGroupVolume_eq_prod (n : ℕ) :
     specialOrthogonalGroupVolume n =
       ∏ j ∈ Finset.Icc 2 n, 2 * Real.pi ^ ((j : ℝ) / 2) / Real.Gamma ((j : ℝ) / 2) := by
@@ -488,8 +500,8 @@ theorem specialOrthogonalGroupVolume_eq_prod (n : ℕ) :
     ← Finset.Icc_add_one_left_eq_Ioc] at h
   exact (mul_left_cancel₀ two_ne_zero h).symm
 
-/-- **The archimedean factor of the mass formula**:
-`2 π ^ (-n (n + 1) / 4) ∏_{j = 1}^{n} Γ(j / 2) = 2 ^ (n + 1) / vol(O(n))`. -/
+/-- *The archimedean factor of the mass formula*:
+$`2 \pi^{-n (n + 1) / 4} \prod_{j = 1}^n \Gamma(j / 2) = 2^{n + 1} / \operatorname{vol}(O(n))`. -/
 theorem two_mul_pi_rpow_mul_prod_Gamma_eq_two_pow_div_orthogonalGroupVolume (n : ℕ) :
     2 * Real.pi ^ (-((n : ℝ) * (n + 1) / 4)) * ∏ j ∈ Finset.Icc 1 n, Real.Gamma ((j : ℝ) / 2) =
       2 ^ (n + 1) / orthogonalGroupVolume n := by

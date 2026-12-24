@@ -8,62 +8,68 @@ module
 public import TauCeti.Geometry.Contact.Hamiltonian
 public import TauCeti.Geometry.Contact.Symplectization.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.PoissonBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields on the symplectization
 
-Let `α` be a contact form on a finite-dimensional manifold `M`, and let `ℝ × M` carry the
-symplectic form `ω = d(eᵗ α)` of its symplectization (`TauCeti.SmoothForm.symplectization`). We use
-the conventions `ι_(X_F) ω = dF` and `{F, G} = ω(X_F, X_G)` for symplectic Hamiltonian vector fields
-and Poisson brackets, and `α(X_f) = f`, `ι_(X_f) dα = (R_α f) α - df` for contact Hamiltonian
-vector fields, where `R_α` is the Reeb vector field.
+Let $`\alpha` be a contact form on a finite-dimensional manifold $`M`, and let
+$`\mathbb{R} \times M` carry the symplectic form $`\omega = d(e^t \alpha)` of its symplectization
+({name}`TauCeti.SmoothForm.symplectization`). We use the conventions $`\iota_{X_F} \omega = dF` and
+$`\{F, G\} = \omega(X_F, X_G)` for symplectic Hamiltonian vector fields and Poisson brackets, and
+$`\alpha(X_f) = f`, $`\iota_{X_f} d\alpha = (R_{\alpha} f) \alpha - df` for contact Hamiltonian
+vector fields, where $`R_{\alpha}` is the Reeb vector field.
 
-A function `f` on `M` determines the function `eᵗ f` on `ℝ × M`, homogeneous of degree one for
-the positive fibre coordinate `r = eᵗ`. Its symplectic Hamiltonian vector field is
+A function $`f` on $`M` determines the function $`e^t f` on $`\mathbb{R} \times M`, homogeneous of
+degree one for the positive fibre coordinate $`r = e^t`. Its symplectic Hamiltonian vector field is
 
-`X_(eᵗ f) = (R_α f) ∂_t - X_f`
+$`X_{e^t f} = (R_{\alpha} f) \partial_t - X_f`
 
-(`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp_mul`): it is
-independent of `t`, its component along `M` is minus the contact Hamiltonian vector field of `f`,
-and its component along the real factor is the Reeb derivative of `f`. In terms of `r`, where
-`∂_t = r ∂_r`, this reads `X_(r f) = r (R_α f) ∂_r - X_f`. For `f = 1` it gives
-`X_(eᵗ) = -R_α` (`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp`).
-The equation `ι_Y ω = d(eᵗ f)` for `Y = (R_α f) ∂_t - X` holds for any contact Hamiltonian
-vector field `X` of `f` and any one-form `α`
-(`TauCeti.SmoothForm.IsContactHamiltonianVectorField.isHamiltonianVectorField_symplectization`);
-the contact condition is only used to identify `Y` with the Hamiltonian vector field.
+({forward}`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp_mul`): it is
+independent of $`t`, its component along $`M` is minus the contact Hamiltonian vector field of $`f`,
+and its component along the real factor is the Reeb derivative of $`f`. In terms of $`r`, where
+$`\partial_t = r \partial_r`, this reads $`X_{r f} = r (R_{\alpha} f) \partial_r - X_f`. For
+$`f = 1` it gives $`X_{e^t} = -R_{\alpha}`
+({forward}`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp`). The
+equation $`\iota_Y \omega = d(e^t f)` for $`Y = (R_{\alpha} f) \partial_t - X` holds for any contact
+Hamiltonian vector field $`X` of $`f` and any one-form $`\alpha`
+({forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.isHamiltonianVectorField_symplectization`);
+the contact condition is only used to identify $`Y` with the Hamiltonian vector field.
 
 Consequently the Poisson bracket of two homogeneous functions is again homogeneous:
 
-`{eᵗ f, eᵗ g} = eᵗ (dα(X_f, X_g) + f R_α(g) - g R_α(f))`
+$`\{e^t f, e^t g\} = e^t (d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f))`
 
-(`TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp_mul`). The bracket on the
-right is the Jacobi bracket of the contact form `α`; in terms of `r` the identity reads
-`{r f, r g} = r {f, g}_α`. In particular `{eᵗ, eᵗ g} = eᵗ R_α(g)`
-(`TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp`).
+({forward}`TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp_mul`). The bracket on
+the right is the Jacobi bracket of the contact form $`\alpha`; in terms of $`r` the identity reads
+$`\{r f, r g\} = r \{f, g\}_{\alpha}`. In particular $`\{e^t, e^t g\} = e^t R_{\alpha}(g)`
+({forward}`TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp`).
 
 ## Main results
 
-* `TauCeti.SmoothForm.IsContactHamiltonianVectorField.isHamiltonianVectorField_symplectization`:
-  `(R_α f) ∂_t - X` is a Hamiltonian vector field of `eᵗ f`.
-* `TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp_mul`:
-  `X_(eᵗ f) = (R_α f) ∂_t - X_f`.
-* `TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp`:
-  `X_(eᵗ) = -R_α`.
-* `TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp_mul`:
-  `{eᵗ f, eᵗ g} = eᵗ (dα(X_f, X_g) + f R_α(g) - g R_α(f))`.
+* {forward}`TauCeti.SmoothForm.IsContactHamiltonianVectorField.isHamiltonianVectorField_symplectization`:
+  $`(R_{\alpha} f) \partial_t - X` is a Hamiltonian vector field of $`e^t f`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp_mul`:
+  $`X_{e^t f} = (R_{\alpha} f) \partial_t - X_f`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.hamiltonianVectorField_symplectization_exp`:
+  $`X_{e^t} = -R_{\alpha}`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.poissonBracket_symplectization_exp_mul`:
+  $`\{e^t f, e^t g\} = e^t (d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f))`.
 
-The formulas for `X_(eᵗ f)` and `{eᵗ f, eᵗ g}` hold at `(t, x)` as soon as `α` is a contact form
-at `x` (`TauCeti.SmoothForm.hamiltonianVectorField_symplectization_exp_mul_of_isContactFormAt`,
-`TauCeti.SmoothForm.poissonBracket_symplectization_exp_mul_of_isContactFormAt`), which is what a
-local contact form of a contact structure provides.
+The formulas for $`X_{e^t f}` and $`\{e^t f, e^t g\}` hold at $`(t, x)` as soon as $`\alpha` is a
+contact form at $`x`
+({forward}`TauCeti.SmoothForm.hamiltonianVectorField_symplectization_exp_mul_of_isContactFormAt`,
+{forward}`TauCeti.SmoothForm.poissonBracket_symplectization_exp_mul_of_isContactFormAt`), which is
+what a local contact form of a contact structure provides.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Appendix 4 (contact structures, symplectization and contact
   Hamiltonians).
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 2.3 (contact Hamiltonians).
 -/
 
@@ -81,10 +87,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {α : SmoothForm I M ℝ 1} {f g : M → ℝ} {X : (x : M) → TangentSpace I x}
 
-/-- **Contraction of `d(eᵗ α)` with the lift of a tangent vector solving the contact Hamiltonian
-equations at a point.** If a tangent vector `X` at `x` satisfies `α(X) = f(x)` and
-`ι_X dα = (R_α f) α - df` at `x`, and `f` is differentiable at `x`, then at `(t, x)` the
-contraction of `d(eᵗ α)` with `(R_α f)(x) ∂_t - X` is the differential of `(t, x) ↦ eᵗ f(x)`. -/
+/-- *Contraction of $`d(e^t \alpha)` with the lift of a tangent vector solving the contact
+Hamiltonian equations at a point.* If a tangent vector {lean}`X` at $`x` satisfies
+$`\alpha(X) = f(x)` and $`\iota_X d\alpha = (R_{\alpha} f) \alpha - df` at $`x`, and {lean}`f` is
+differentiable at $`x`, then at $`(t, x)` the contraction of $`d(e^t \alpha)` with
+$`(R_{\alpha} f)(x) \partial_t - X` is the differential of $`(t, x) \mapsto e^t f(x)`. -/
 private theorem eval₂_mextDerivₗ_symplectization_of_apply_eq {p : ℝ × M}
     {X : TangentSpace I p.2} (hX : α.val p.2 ![X] = f p.2)
     (hdX : ∀ v, mextDeriv α.val p.2 ![X, v] =
@@ -110,10 +117,10 @@ private theorem eval₂_mextDerivₗ_symplectization_of_apply_eq {p : ℝ × M}
     Manifold.tangentSpaceProdEquiv_apply]
   linear_combination -f p.2 * hexp w.1
 
-/-- **Contraction of `d(eᵗ α)` with the lift of a contact Hamiltonian vector field.** If `X` is a
-contact Hamiltonian vector field of `f` for a one-form `α`, and `f` is differentiable at `x`, then
-at `(t, x)` the contraction of `d(eᵗ α)` with `(R_α f)(x) ∂_t - X(x)` is the differential of
-`(t, x) ↦ eᵗ f(x)`. -/
+/-- *Contraction of $`d(e^t \alpha)` with the lift of a contact Hamiltonian vector field.* If
+{lean}`X` is a contact Hamiltonian vector field of {lean}`f` for a one-form {lean}`α`, and {lean}`f`
+is differentiable at $`x`, then at $`(t, x)` the contraction of $`d(e^t \alpha)` with
+$`(R_{\alpha} f)(x) \partial_t - X(x)` is the differential of $`(t, x) \mapsto e^t f(x)`. -/
 theorem IsContactHamiltonianVectorField.eval₂_mextDerivₗ_symplectization
     (hX : α.IsContactHamiltonianVectorField f X) {p : ℝ × M}
     (hf : MDifferentiableAt I 𝓘(ℝ) f p.2) (w : TangentSpace (𝓘(ℝ).prod I) p) :
@@ -124,10 +131,10 @@ theorem IsContactHamiltonianVectorField.eval₂_mextDerivₗ_symplectization
       mvfderiv (𝓘(ℝ).prod I) (fun q : ℝ × M ↦ Real.exp q.1 * f q.2) p w :=
   eval₂_mextDerivₗ_symplectization_of_apply_eq (hX.apply_eq p.2) (hX.mextDeriv_apply_eq p.2) hf w
 
-/-- **Hamiltonian vector fields of homogeneous functions on the symplectization.** If `X` is a
-contact Hamiltonian vector field of a differentiable function `f` for a one-form `α`, then
-`(t, x) ↦ (R_α f)(x) ∂_t - X(x)` is a Hamiltonian vector field of `(t, x) ↦ eᵗ f(x)` for
-`d(eᵗ α)`. No contact condition on `α` is needed. -/
+/-- *Hamiltonian vector fields of homogeneous functions on the symplectization.* If {lean}`X` is a
+contact Hamiltonian vector field of a differentiable function {lean}`f` for a one-form {lean}`α`,
+then $`(t, x) \mapsto (R_{\alpha} f)(x) \partial_t - X(x)` is a Hamiltonian vector field of
+$`(t, x) \mapsto e^t f(x)` for $`d(e^t \alpha)`. No contact condition on {lean}`α` is needed. -/
 theorem IsContactHamiltonianVectorField.isHamiltonianVectorField_symplectization
     (hX : α.IsContactHamiltonianVectorField f X) (hf : MDifferentiable I 𝓘(ℝ) f) :
     SmoothTwoForm.IsHamiltonianVectorField (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
@@ -142,10 +149,11 @@ section Pointwise
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The Hamiltonian vector field of a homogeneous function on the symplectization, at a point.**
-If `α` is a contact form at `x` and `f` is differentiable at `x`, the Hamiltonian vector field of
-`(t, x) ↦ eᵗ f(x)` for `d(eᵗ α)` at `(t, x)` is `(R_α f) ∂_t - X_f`, where `X_f` is the contact
-Hamiltonian vector field of `f`. No contact condition is needed away from `x`. -/
+/-- *The Hamiltonian vector field of a homogeneous function on the symplectization, at a point.* If
+{lean}`α` is a contact form at $`x` and {lean}`f` is differentiable at $`x`, the Hamiltonian vector
+field of $`(t, x) \mapsto e^t f(x)` for $`d(e^t \alpha)` at $`(t, x)` is
+$`(R_{\alpha} f) \partial_t - X_f`, where $`X_f` is the contact Hamiltonian vector field of
+{lean}`f`. No contact condition is needed away from $`x`. -/
 theorem hamiltonianVectorField_symplectization_exp_mul_of_isContactFormAt {p : ℝ × M}
     (hα : IsContactFormAt α.val p.2) (hf : MDifferentiableAt I 𝓘(ℝ) f p.2) :
     SmoothTwoForm.hamiltonianVectorField (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
@@ -162,11 +170,11 @@ theorem hamiltonianVectorField_symplectization_exp_mul_of_isContactFormAt {p : �
       (apply_contactHamiltonianVectorField_of_isContactFormAt hα f)
       (mextDeriv_contactHamiltonianVectorField_left_of_isContactFormAt hα f) hf]
 
-/-- **Poisson brackets of homogeneous functions on the symplectization, at a point.** If `α` is a
-contact form at `x` and `f` and `g` are differentiable at `x`, the Poisson bracket for `d(eᵗ α)`
-of `(t, x) ↦ eᵗ f(x)` and `(t, x) ↦ eᵗ g(x)` at `(t, x)` is
-`eᵗ (dα(X_f, X_g) + f R_α(g) - g R_α(f))`, where `X_f`, `X_g` are the contact Hamiltonian vector
-fields. No contact condition is needed away from `x`. -/
+/-- *Poisson brackets of homogeneous functions on the symplectization, at a point.* If {lean}`α` is
+a contact form at $`x` and {lean}`f` and {lean}`g` are differentiable at $`x`, the Poisson bracket
+for $`d(e^t \alpha)` of $`(t, x) \mapsto e^t f(x)` and $`(t, x) \mapsto e^t g(x)` at $`(t, x)` is
+$`e^t (d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f))`, where $`X_f`, $`X_g` are the contact
+Hamiltonian vector fields. No contact condition is needed away from $`x`. -/
 theorem poissonBracket_symplectization_exp_mul_of_isContactFormAt {p : ℝ × M}
     (hα : IsContactFormAt α.val p.2) (hf : MDifferentiableAt I 𝓘(ℝ) f p.2)
     (hg : MDifferentiableAt I 𝓘(ℝ) g p.2) :
@@ -193,10 +201,11 @@ namespace IsContactForm
 variable [FiniteDimensional ℝ E] (hα : α.IsContactForm)
 include hα
 
-/-- **The Hamiltonian vector field of a homogeneous function on the symplectization.** For a
-contact form `α` and a function `f` differentiable at `x`, the Hamiltonian vector field of
-`(t, x) ↦ eᵗ f(x)` for `d(eᵗ α)` at `(t, x)` is `(R_α f) ∂_t - X_f`, where `X_f` is the contact
-Hamiltonian vector field of `f`. With `r = eᵗ`, this is `X_(r f) = r (R_α f) ∂_r - X_f`. -/
+/-- *The Hamiltonian vector field of a homogeneous function on the symplectization.* For a contact
+form {lean}`α` and a function {lean}`f` differentiable at $`x`, the Hamiltonian vector field of
+$`(t, x) \mapsto e^t f(x)` for $`d(e^t \alpha)` at $`(t, x)` is $`(R_{\alpha} f) \partial_t - X_f`,
+where $`X_f` is the contact Hamiltonian vector field of {lean}`f`. With $`r = e^t`, this is
+$`X_{r f} = r (R_{\alpha} f) \partial_r - X_f`. -/
 theorem hamiltonianVectorField_symplectization_exp_mul {p : ℝ × M}
     (hf : MDifferentiableAt I 𝓘(ℝ) f p.2) :
     SmoothTwoForm.hamiltonianVectorField (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
@@ -207,9 +216,9 @@ theorem hamiltonianVectorField_symplectization_exp_mul {p : ℝ × M}
   hamiltonianVectorField_symplectization_exp_mul_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα p.2) hf
 
-/-- **The Hamiltonian vector field of the fibre coordinate.** For a contact form `α`, the
-Hamiltonian vector field of `(t, x) ↦ eᵗ` for `d(eᵗ α)` is `-R_α`, minus the Reeb vector field
-along `M`. -/
+/-- *The Hamiltonian vector field of the fibre coordinate.* For a contact form {lean}`α`, the
+Hamiltonian vector field of $`(t, x) \mapsto e^t` for $`d(e^t \alpha)` is $`-R_{\alpha}`, minus the
+Reeb vector field along {lean}`M`. -/
 @[simp]
 theorem hamiltonianVectorField_symplectization_exp (p : ℝ × M) :
     SmoothTwoForm.hamiltonianVectorField (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
@@ -221,11 +230,12 @@ theorem hamiltonianVectorField_symplectization_exp (p : ℝ × M) :
     hα.contactHamiltonianVectorField_const, Pi.smul_apply, one_smul] at h
   exact h
 
-/-- **Poisson brackets of homogeneous functions on the symplectization.** For a contact form `α`
-and functions `f` and `g` differentiable at `x`, the Poisson bracket for `d(eᵗ α)` of
-`(t, x) ↦ eᵗ f(x)` and `(t, x) ↦ eᵗ g(x)` is `eᵗ (dα(X_f, X_g) + f R_α(g) - g R_α(f))`, where
-`X_f`, `X_g` are the contact Hamiltonian vector fields. With `r = eᵗ`, this is
-`{r f, r g} = r {f, g}_α` for the Jacobi bracket `{f, g}_α` of `α`. -/
+/-- *Poisson brackets of homogeneous functions on the symplectization.* For a contact form {lean}`α`
+and functions {lean}`f` and {lean}`g` differentiable at $`x`, the Poisson bracket for
+$`d(e^t \alpha)` of $`(t, x) \mapsto e^t f(x)` and $`(t, x) \mapsto e^t g(x)` is
+$`e^t (d\alpha(X_f, X_g) + f R_{\alpha}(g) - g R_{\alpha}(f))`, where $`X_f`, $`X_g` are the contact
+Hamiltonian vector fields. With $`r = e^t`, this is $`\{r f, r g\} = r \{f, g\}_{\alpha}` for the
+Jacobi bracket $`\{f, g\}_{\alpha}` of {lean}`α`. -/
 theorem poissonBracket_symplectization_exp_mul {p : ℝ × M} (hf : MDifferentiableAt I 𝓘(ℝ) f p.2)
     (hg : MDifferentiableAt I 𝓘(ℝ) g p.2) :
     SmoothTwoForm.poissonBracket (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
@@ -237,9 +247,9 @@ theorem poissonBracket_symplectization_exp_mul {p : ℝ × M} (hf : MDifferentia
   poissonBracket_symplectization_exp_mul_of_isContactFormAt
     (isContactForm_iff_forall_isContactFormAt.1 hα p.2) hf hg
 
-/-- **The Poisson bracket with the fibre coordinate.** For a contact form `α` and a
-function `g` differentiable at `x`, the Poisson bracket for `d(eᵗ α)` of `(t, x) ↦ eᵗ` and
-`(t, x) ↦ eᵗ g(x)` is `eᵗ R_α(g)`. -/
+/-- *The Poisson bracket with the fibre coordinate.* For a contact form {lean}`α` and a function
+{lean}`g` differentiable at $`x`, the Poisson bracket for $`d(e^t \alpha)` of $`(t, x) \mapsto e^t`
+and $`(t, x) \mapsto e^t g(x)` is $`e^t R_{\alpha}(g)`. -/
 theorem poissonBracket_symplectization_exp {p : ℝ × M} (hg : MDifferentiableAt I 𝓘(ℝ) g p.2) :
     SmoothTwoForm.poissonBracket (mextDerivₗ (𝓘(ℝ).prod I) 1 α.symplectization)
         (fun q ↦ Real.exp q.1) (fun q ↦ Real.exp q.1 * g q.2) p =

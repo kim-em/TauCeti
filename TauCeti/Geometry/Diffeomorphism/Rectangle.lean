@@ -26,90 +26,96 @@ import TauCeti.Geometry.Manifold.Riemannian.Interval.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Geometry.Manifold.Instances.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of a rectangle preserving the horizontal segments
 
-Let `R = [a, b] × [c, d]`, `a < b`, `c < d`, be a closed rectangle, a manifold with corners. This
-file shows that the `C^n` diffeomorphisms of `R`, `n ≠ 0`, which are the identity on a
-neighbourhood of the boundary of `R` and map every horizontal segment `[a, b] × {y}` to itself
-form a contractible space for the weak Whitney topology
-(`TauCeti.contractibleSpace_horizontalRectangleDiff`).
+Let $`R = [a, b] \times [c, d]`, $`a < b`, $`c < d`, be a closed rectangle, a manifold with corners.
+This file shows that the $`C^n` diffeomorphisms of $`R`, $`n \ne 0`, which are the identity on a
+neighbourhood of the boundary of $`R` and map every horizontal segment $`[a, b] \times \{y\}` to
+itself form a contractible space for the weak Whitney topology
+({forward}`TauCeti.contractibleSpace_horizontalRectangleDiff`).
 
-Such a diffeomorphism has the form `f (x, y) = (f₁ (x, y), y)`. The contraction moves only the
-first coordinate, along the straight line to the identity: at time `t ∈ [0, 1]` the diffeomorphism
-`f` is moved to
+Such a diffeomorphism has the form $`f (x, y) = (f_1 (x, y), y)`. The contraction moves only the
+first coordinate, along the straight line to the identity: at time $`t \in [0, 1]` the
+diffeomorphism $`f` is moved to
 
-`(x, y) ↦ ((1 - t) f₁ (x, y) + t x, y)`
+$`(x, y) \mapsto ((1 - t) f_1 (x, y) + t x, y)`
 
-(`TauCeti.straightenRectangle`). This is the parametric form of the straight-line contraction of
-the diffeomorphisms of an interval (`TauCeti.straightenIcc`), with the height `y` as parameter.
-The contraction is smooth in the time parameter and the point jointly
-(`TauCeti.contMDiff_straightenRectangle`), it fixes the identity at all times, and it is continuous
-in the diffeomorphism (`TauCeti.continuous_straightenRectangle`).
+({forward}`TauCeti.straightenRectangle`). This is the parametric form of the straight-line
+contraction of the diffeomorphisms of an interval
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Interval")}`TauCeti.straightenIcc`), with the
+height $`y` as parameter. The contraction is smooth in the time parameter and the point jointly
+({forward}`TauCeti.contMDiff_straightenRectangle`), it fixes the identity at all times, and it is
+continuous in the diffeomorphism ({forward}`TauCeti.continuous_straightenRectangle`).
 
-In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary
-form a contractible space, these diffeomorphisms are the fibre over the horizontal field `∂_x` of
-the map `f ↦ f_* ∂_x / |f_* ∂_x|` to the unit vector fields equal to `∂_x` near the boundary. This
-file proves that description, in two halves. First, horizontality: a diffeomorphism equal to the
-identity near the boundary preserves every horizontal segment exactly when its pushforward of `∂_x`
-is horizontal, that is, when its differential sends each horizontal tangent vector `(v, 0)` to a
-vector with vanishing second component
-(`TauCeti.mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero`): along each segment its
-second coordinate then has zero differential, and it is the identity on the left side. Second,
+In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary form
+a contractible space, these diffeomorphisms are the fibre over the horizontal field $`\partial_x` of
+the map $`f \mapsto f_* \partial_x / |f_* \partial_x|` to the unit vector fields equal to
+$`\partial_x` near the boundary. This file proves that description, in two halves. First,
+horizontality: a diffeomorphism equal to the identity near the boundary preserves every horizontal
+segment exactly when its pushforward of $`\partial_x` is horizontal, that is, when its differential
+sends each horizontal tangent vector $`(v, 0)` to a vector with vanishing second component
+({forward}`TauCeti.mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero`): along each segment
+its second coordinate then has zero differential, and it is the identity on the left side. Second,
 positivity: such a diffeomorphism is strictly increasing on each segment
-(`TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`), since it is injective and fixes
-both endpoints. So its differential sends the horizontal unit vector `(1, 0)` to a positive multiple
-`(r • 1, 0)` of the horizontal unit vector
-(`TauCeti.exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff`): the derivative of
-an increasing function is nonnegative, and it is nonzero since the differential is invertible.
-Together, a diffeomorphism equal to the identity near the boundary preserves the horizontal
-segments exactly when it pushes `∂_x` forward to a positive multiple of `∂_x`
-(`TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`), so these
-diffeomorphisms are the fibre over `∂_x` of `f ↦ f_* ∂_x / |f_* ∂_x|`. That map itself and its
-homotopy lifting property are not formalized here.
+({forward}`TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`), since it is injective and
+fixes both endpoints. So its differential sends the horizontal unit vector $`(1, 0)` to a positive
+multiple $`(r \cdot 1, 0)` of the horizontal unit vector
+({forward}`TauCeti.exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff`): the
+derivative of an increasing function is nonnegative, and it is nonzero since the differential is
+invertible. Together, a diffeomorphism equal to the identity near the boundary preserves the
+horizontal segments exactly when it pushes $`\partial_x` forward to a positive multiple of
+$`\partial_x`
+({forward}`TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`), so these
+diffeomorphisms are the fibre over $`\partial_x` of $`f \mapsto f_* \partial_x / |f_* \partial_x|`.
+That map itself and its homotopy lifting property are not formalized here.
 
-The intermediate maps are diffeomorphisms by the following argument. Write `δ (x, y)` for the
-horizontal displacement `f₁ (x, y) - x`, extended to the plane through the nearest point
-projection onto `R`. It vanishes off the open rectangle, and near every such point, since `f` is
-the identity near the boundary, so it is a `C^n` function on `ℝ²`. On each horizontal line the map
-`x ↦ x + δ (x, y)` is inverted by the corresponding map of `f⁻¹`, so its derivative never vanishes,
-and it is `1` far out; hence `1 + ∂ₓ δ > 0` everywhere. So for `t ∈ [0, 1]` each line map
-`x ↦ x + (1 - t) δ (x, y)` is a strictly increasing bijection of `ℝ` mapping `[a, b]` onto
-itself, and by the parametric inverse function theorem
-(`ContDiffOn.parametric_invFun_of_injective_fderiv`) its inverse depends `C^n` on the height and
-the point jointly.
+The intermediate maps are diffeomorphisms by the following argument. Write $`\delta (x, y)` for the
+horizontal displacement $`f_1 (x, y) - x`, extended to the plane through the nearest point
+projection onto $`R`. It vanishes off the open rectangle, and near every such point, since $`f` is
+the identity near the boundary, so it is a $`C^n` function on $`\mathbb{R}^2`. On each horizontal
+line the map $`x \mapsto x + \delta (x, y)` is inverted by the corresponding map of $`f^{-1}`, so
+its derivative never vanishes, and it is $`1` far out; hence $`1 + \partial_x \delta > 0`
+everywhere. So for $`t \in [0, 1]` each line map $`x \mapsto x + (1 - t) \delta (x, y)` is a
+strictly increasing bijection of $`\mathbb{R}` mapping $`[a, b]` onto itself, and by the parametric
+inverse function theorem ({name}`ContDiffOn.parametric_invFun_of_injective_fderiv`) its inverse
+depends $`C^n` on the height and the point jointly.
 
 ## Main definitions
 
-* `TauCeti.horizontalRectangleDiff a b c d n`: the `C^n` diffeomorphisms of `[a, b] × [c, d]` equal
-  to the identity near the boundary and preserving the second coordinate.
-* `TauCeti.straightenRectangle`: the straight-line contraction
-  `(x, y) ↦ ((1 - t) f₁ (x, y) + t x, y)`.
-* `TauCeti.straighteningHomotopyRectangle`: the contraction as a homotopy from the identity to the
-  constant map at the identity, fixing the identity.
+* {forward}`TauCeti.horizontalRectangleDiff` of $`a`, $`b`, $`c`, $`d`, $`n`: the $`C^n`
+  diffeomorphisms of $`[a, b] \times [c, d]` equal to the identity near the boundary and preserving
+  the second coordinate.
+* {forward}`TauCeti.straightenRectangle`: the straight-line contraction
+  $`(x, y) \mapsto ((1 - t) f_1 (x, y) + t x, y)`.
+* {forward}`TauCeti.straighteningHomotopyRectangle`: the contraction as a homotopy from the identity
+  to the constant map at the identity, fixing the identity.
 
 ## Main results
 
-* `TauCeti.continuous_straightenRectangle`: the contraction is jointly continuous.
-* `TauCeti.contMDiff_straightenRectangle`: the contraction is jointly `C^n` in the time and the
-  point.
-* `TauCeti.contractibleSpace_horizontalRectangleDiff`: the diffeomorphisms of `[a, b] × [c, d]`
-  equal to the identity near the boundary and preserving the second coordinate form a contractible
-  space.
-* `TauCeti.mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero`: a diffeomorphism equal to
-  the identity near the boundary preserves the second coordinate exactly when its pushforward of
-  `∂_x` is horizontal.
-* `TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`: a diffeomorphism preserving the
-  horizontal segments is strictly increasing on each of them.
-* `TauCeti.exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff`,
-  `TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`: a diffeomorphism
-  equal to the identity near the boundary preserves the horizontal segments exactly when its
-  pushforward of `∂_x` is a positive multiple of `∂_x`.
+* {forward}`TauCeti.continuous_straightenRectangle`: the contraction is jointly continuous.
+* {forward}`TauCeti.contMDiff_straightenRectangle`: the contraction is jointly $`C^n` in the time
+  and the point.
+* {forward}`TauCeti.contractibleSpace_horizontalRectangleDiff`: the diffeomorphisms of
+  $`[a, b] \times [c, d]` equal to the identity near the boundary and preserving the second
+  coordinate form a contractible space.
+* {forward}`TauCeti.mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero`: a diffeomorphism
+  equal to the identity near the boundary preserves the second coordinate exactly when its
+  pushforward of $`\partial_x` is horizontal.
+* {forward}`TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`: a diffeomorphism
+  preserving the horizontal segments is strictly increasing on each of them.
+* {forward}`TauCeti.exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff`,
+  {forward}`TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`: a
+  diffeomorphism equal to the identity near the boundary preserves the horizontal segments exactly
+  when its pushforward of $`\partial_x` is a positive multiple of $`\partial_x`.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626,
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626,
   Theorem B and its proof.
 -/
 
@@ -125,9 +131,9 @@ namespace TauCeti
 variable {a b c d : ℝ} [Fact (a < b)] [Fact (c < d)] {n : ℕ∞ω}
 
 variable (a b c d n) in
-/-- The `C^n` diffeomorphisms of the rectangle `[a, b] × [c, d]` that are the identity on a
+/-- The $`C^n` diffeomorphisms of the rectangle $`[a, b] \times [c, d]` that are the identity on a
 neighbourhood of its boundary and preserve the second coordinate, so map every horizontal segment
-`[a, b] × {y}` to itself. -/
+$`[a, b] \times \{y\}` to itself. -/
 abbrev horizontalRectangleDiff : Subgroup
     ((Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)) :=
   Diffeomorph.nhdsFixingSubgroup (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d)) ⊓
@@ -135,8 +141,8 @@ abbrev horizontalRectangleDiff : Subgroup
 
 /-! ### The horizontal displacement, extended to the plane -/
 
-/-- The horizontal displacement `(x, y) ↦ f₁ (x, y) - x` of a self-map `f` of the rectangle,
-extended to the plane through the nearest point projection. -/
+/-- The horizontal displacement $`(x, y) \mapsto f_1 (x, y) - x` of a self-map {lean}`f` of the
+rectangle, extended to the plane through the nearest point projection. -/
 private def hDisp (f : Icc a b × Icc c d → Icc a b × Icc c d) (z : ℝ × ℝ) : ℝ :=
   ((f (projIccProd z)).1 : ℝ) - (projIccProd (a := a) (b := b) (c := c) (d := d) z).1
 
@@ -163,7 +169,7 @@ private theorem hDisp_eq_zero
     {z : ℝ × ℝ} (hz : z ∉ Ioo a b ×ˢ Ioo c d) : hDisp f z = 0 :=
   (hDisp_eventuallyEq_zero hf hz).eq_of_nhds
 
-/-- The displacement of a diffeomorphism equal to the identity near the boundary is a `C^n`
+/-- The displacement of a diffeomorphism equal to the identity near the boundary is a $`C^n`
 function on the plane. -/
 private theorem contDiff_hDisp
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d))) :
@@ -180,8 +186,8 @@ private theorem contDiff_hDisp
     exact hon.contDiffAt (prod_mem_nhds (Icc_mem_nhds hz.1.1 hz.1.2) (Icc_mem_nhds hz.2.1 hz.2.2))
   · exact contDiffAt_const.congr_of_eventuallyEq (hDisp_eventuallyEq_zero hf hz)
 
-/-- On each horizontal line, `x ↦ x + δ (x, y)` for the displacement `δ` of `f⁻¹` inverts the
-corresponding map for `f`. -/
+/-- On each horizontal line, $`x \mapsto x + \delta (x, y)` for the displacement $`\delta` of
+$`f^{-1}` inverts the corresponding map for {lean}`f`. -/
 private theorem add_hDisp_inv (hf : f ∈ horizontalRectangleDiff a b c d n) (z : ℝ × ℝ) :
     z.1 + hDisp f z + hDisp ⇑f⁻¹ (z.1 + hDisp f z, z.2) = z.1 := by
   by_cases hz : z ∈ Icc a b ×ˢ Icc c d
@@ -204,8 +210,8 @@ private theorem contDiff_hDisp_line
     (y : ℝ) : ContDiff ℝ n fun x ↦ hDisp f (x, y) :=
   (contDiff_hDisp hf).comp (contDiff_id.prodMk contDiff_const)
 
-/-- On each horizontal line, `x ↦ x + δ (x, y)` has positive derivative: it is inverted by the
-corresponding map of `f⁻¹`, and its derivative is `1` to the left of the rectangle. -/
+/-- On each horizontal line, $`x \mapsto x + \delta (x, y)` has positive derivative: it is inverted
+by the corresponding map of $`f^{-1}`, and its derivative is $`1` to the left of the rectangle. -/
 private theorem one_add_deriv_hDisp_pos (hn : n ≠ 0) (hf : f ∈ horizontalRectangleDiff a b c d n)
     (x y : ℝ) : 0 < 1 + deriv (fun x ↦ hDisp f (x, y)) x := by
   -- To the left of the rectangle the displacement vanishes, so the slope is `1` there.
@@ -228,8 +234,8 @@ private theorem one_add_mul_deriv_hDisp_pos (hn : n ≠ 0)
 
 /-! ### The straightening of each horizontal line -/
 
-/-- The map `x ↦ x + (1 - t) δ (x, y)` on the horizontal line at height `y`, for the displacement
-`δ` of `f`, as a function of `(y, x)`. -/
+/-- The map $`x \mapsto x + (1 - t) \delta (x, y)` on the horizontal line at height $`y`, for the
+displacement $`\delta` of {lean}`f`, as a function of $`(y, x)`. -/
 private def straightenLine (f : Icc a b × Icc c d → Icc a b × Icc c d) (t : ℝ) (q : ℝ × ℝ) : ℝ :=
   q.2 + (1 - t) * hDisp f (q.2, q.1)
 
@@ -250,8 +256,8 @@ private theorem hasDerivAt_straightenLine (hn : n ≠ 0)
       (1 + (1 - t) * deriv (fun x ↦ hDisp f (x, y)) x) x :=
   (hasDerivAt_id x).add ((((contDiff_hDisp_line hf y).differentiable hn x).hasDerivAt).const_mul _)
 
-/-- Each line map is a bijection of `ℝ`: it is strictly increasing, and equal to the identity
-outside `[a, b]`. -/
+/-- Each line map is a bijection of $`\mathbb{R}`: it is strictly increasing, and equal to the
+identity outside $`[a, b]`. -/
 private theorem bijective_straightenLine (hn : n ≠ 0) (hf : f ∈ horizontalRectangleDiff a b c d n)
     (t : unitInterval) (y : ℝ) : Bijective fun x ↦ straightenLine f t (y, x) := by
   refine ⟨(strictMono_of_deriv_pos fun x ↦ (hasDerivAt_straightenLine hn hf.1 t y x).deriv ▸
@@ -265,7 +271,7 @@ private theorem bijective_straightenLine (hn : n ≠ 0) (hf : f ∈ horizontalRe
     (tendsto_id.congr' ((eventually_lt_atBot a).mono fun x hx ↦
       (straightenLine_of_notMem hf.1 t fun h ↦ lt_asymm hx h.1).symm))
 
-/-- The inverses of the line maps depend `C^n` on the height and the point jointly, by the
+/-- The inverses of the line maps depend $`C^n` on the height and the point jointly, by the
 parametric inverse function theorem. -/
 private theorem contDiff_invFun_straightenLine (hn : n ≠ 0)
     (hf : f ∈ horizontalRectangleDiff a b c d n) (t : unitInterval) :
@@ -282,7 +288,7 @@ private theorem contDiff_invFun_straightenLine (hn : n ≠ 0)
     rw [hmul, hmul] at hvw
     exact mul_right_cancel₀ (one_add_mul_deriv_hDisp_pos hn hf t x y).ne' hvw
 
-/-- The inverse of a line map sends `[a, b]` into itself: a point outside `[a, b]` is fixed by the
+/-- The inverse of a line map sends $`[a, b]` into itself: a point outside $`[a, b]` is fixed by the
 line map. -/
 private theorem invFun_straightenLine_mem (hn : n ≠ 0)
     (hf : f ∈ horizontalRectangleDiff a b c d n) (t : unitInterval) (y : ℝ) {x : ℝ}
@@ -294,8 +300,8 @@ private theorem invFun_straightenLine_mem (hn : n ≠ 0)
 
 /-! ### The straightening of the rectangle -/
 
-/-- On the rectangle, the line map is the convex combination of `f` and the identity in the first
-coordinate. -/
+/-- On the rectangle, the line map is the convex combination of {lean}`f` and the identity in the
+first coordinate. -/
 private theorem coe_convexComb_eq_straightenLine (t : unitInterval) (p : Icc a b × Icc c d) :
     (Icc.convexComb (f p).1 p.1 t : ℝ) = straightenLine f t ((p.2 : ℝ), (p.1 : ℝ)) := by
   have h := hDisp_valIccProd f p
@@ -303,9 +309,9 @@ private theorem coe_convexComb_eq_straightenLine (t : unitInterval) (p : Icc a b
   rw [Icc.coe_convexComb, straightenLine, h]
   ring
 
-/-- For `t ∈ [0, 1]`, the map `(x, y) ↦ ((1 - t) f₁ (x, y) + t x, y)` of a diffeomorphism `f` of
-the rectangle equal to the identity near the boundary and preserving the second coordinate is a
-diffeomorphism. Its inverse inverts the line maps. -/
+/-- For $`t \in [0, 1]`, the map $`(x, y) \mapsto ((1 - t) f_1 (x, y) + t x, y)` of a diffeomorphism
+{lean}`f` of the rectangle equal to the identity near the boundary and preserving the second
+coordinate is a diffeomorphism. Its inverse inverts the line maps. -/
 private theorem exists_diffeomorph_convexComb (hn : n ≠ 0)
     (hf : f ∈ horizontalRectangleDiff a b c d n) (t : unitInterval) :
     ∃ g : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d),
@@ -338,11 +344,12 @@ end Displacement
 
 /-! ### The straight-line contraction -/
 
-/-- **The straight-line contraction of the diffeomorphisms of a rectangle preserving the horizontal
-segments.** For `n ≠ 0`, a `C^n` diffeomorphism `f` of `[a, b] × [c, d]` equal to the identity
-near the boundary and preserving the second coordinate, and a time `t ∈ [0, 1]`, give the
-diffeomorphism `(x, y) ↦ ((1 - t) f₁ (x, y) + t x, y)` (`TauCeti.straightenRectangle_apply`), again
-of this kind. It is `f` at time `0` and the identity at time `1`. -/
+/-- *The straight-line contraction of the diffeomorphisms of a rectangle preserving the horizontal
+segments.* For $`n \ne 0`, a $`C^n` diffeomorphism {lean}`f` of $`[a, b] \times [c, d]` equal to the
+identity near the boundary and preserving the second coordinate, and a time $`t \in [0, 1]`, give
+the diffeomorphism $`(x, y) \mapsto ((1 - t) f_1 (x, y) + t x, y)`
+({forward}`TauCeti.straightenRectangle_apply`), again of this kind. It is {lean}`f` at time $`0` and
+the identity at time $`1`. -/
 def straightenRectangle (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n) (t : unitInterval) :
     horizontalRectangleDiff a b c d n :=
   ⟨(exists_diffeomorph_convexComb hn f.property t).choose, by
@@ -352,7 +359,8 @@ def straightenRectangle (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n) (
     filter_upwards [Diffeomorph.mem_nhdsFixingSubgroup_iff.mp f.property.1] with p hp
     rw [h, hp, Icc.convexComb_eq]⟩
 
-/-- The straight-line contraction at time `t` is `(x, y) ↦ ((1 - t) f₁ (x, y) + t x, y)`. -/
+/-- The straight-line contraction at time {lean}`t` is
+$`(x, y) \mapsto ((1 - t) f_1 (x, y) + t x, y)`. -/
 @[simp]
 theorem straightenRectangle_apply (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n)
     (t : unitInterval) (p : Icc a b × Icc c d) :
@@ -362,7 +370,7 @@ theorem straightenRectangle_apply (hn : n ≠ 0) (f : horizontalRectangleDiff a 
         (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)) p).1 p.1 t, p.2) :=
   (exists_diffeomorph_convexComb hn f.property t).choose_spec p
 
-/-- At time `0` the straight-line contraction is the diffeomorphism itself. -/
+/-- At time $`0` the straight-line contraction is the diffeomorphism itself. -/
 @[simp]
 theorem straightenRectangle_zero (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n) :
     straightenRectangle hn f 0 = f :=
@@ -370,7 +378,7 @@ theorem straightenRectangle_zero (hn : n ≠ 0) (f : horizontalRectangleDiff a b
     rw [straightenRectangle_apply, Icc.convexComb_zero]
     exact Prod.ext rfl (Diffeomorph.mem_sndPreservingSubgroup_iff.mp f.property.2 p).symm)
 
-/-- At time `1` the straight-line contraction is the identity. -/
+/-- At time $`1` the straight-line contraction is the identity. -/
 @[simp]
 theorem straightenRectangle_one (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n) :
     straightenRectangle hn f 1 = 1 :=
@@ -384,8 +392,8 @@ theorem straightenRectangle_one_left (hn : n ≠ 0) (t : unitInterval) :
   Subtype.ext (Diffeomorph.ext fun p ↦ by
     rw [straightenRectangle_apply, OneMemClass.coe_one, Diffeomorph.one_apply, Icc.convexComb_eq])
 
-/-- **The straight-line contraction is smooth in the time parameter**: for a fixed `f`, the map
-`(t, (x, y)) ↦ ((1 - t) f₁ (x, y) + t x, y)` is jointly `C^n`. -/
+/-- *The straight-line contraction is smooth in the time parameter*: for a fixed {lean}`f`, the map
+$`(t, (x, y)) \mapsto ((1 - t) f_1 (x, y) + t x, y)` is jointly $`C^n`. -/
 theorem contMDiff_straightenRectangle (hn : n ≠ 0) (f : horizontalRectangleDiff a b c d n) :
     ContMDiff ((𝓡∂ 1).prod ((𝓡∂ 1).prod (𝓡∂ 1))) ((𝓡∂ 1).prod (𝓡∂ 1)) n
       fun q : unitInterval × (Icc a b × Icc c d) ↦
@@ -396,7 +404,7 @@ theorem contMDiff_straightenRectangle (hn : n ≠ 0) (f : horizontalRectangleDif
     (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)).contMDiff.comp contMDiff_snd))
     (contMDiff_fst.comp contMDiff_snd) contMDiff_fst).prodMk (contMDiff_snd.comp contMDiff_snd)
 
-/-- **The straight-line contraction is continuous** in the diffeomorphism and the time jointly,
+/-- *The straight-line contraction is continuous* in the diffeomorphism and the time jointly,
 for the weak Whitney topology. -/
 theorem continuous_straightenRectangle (hn : n ≠ 0) :
     Continuous fun q : horizontalRectangleDiff a b c d n × unitInterval ↦
@@ -438,9 +446,9 @@ theorem continuous_straightenRectangle (hn : n ≠ 0) :
     (straightenRectangle hn q.1 q.2).property.2 p).symm
 
 variable (a b c d) in
-/-- **The straight-line contraction as a homotopy.** It joins the identity map of the group of
-diffeomorphisms of `[a, b] × [c, d]` equal to the identity near the boundary and preserving the
-second coordinate to the constant map at the identity diffeomorphism, and fixes the identity
+/-- *The straight-line contraction as a homotopy.* It joins the identity map of the group of
+diffeomorphisms of $`[a, b] \times [c, d]` equal to the identity near the boundary and preserving
+the second coordinate to the constant map at the identity diffeomorphism, and fixes the identity
 diffeomorphism throughout. -/
 def straighteningHomotopyRectangle (hn : n ≠ 0) :
     ContinuousMap.HomotopyRel (ContinuousMap.id (horizontalRectangleDiff a b c d n))
@@ -453,18 +461,19 @@ def straighteningHomotopyRectangle (hn : n ≠ 0) :
     obtain rfl := mem_singleton_iff.mp hf
     exact straightenRectangle_one_left hn t
 
-/-- The straight-line homotopy at time `t` is the straight-line contraction at time `t`. -/
+/-- The straight-line homotopy at time {lean}`t` is the straight-line contraction at time {lean}`t`.
+-/
 @[simp]
 theorem straighteningHomotopyRectangle_apply (hn : n ≠ 0) (t : unitInterval)
     (f : horizontalRectangleDiff a b c d n) :
     straighteningHomotopyRectangle a b c d hn (t, f) = straightenRectangle hn f t :=
   (rfl)
 
-/-! ### The pushforward of `∂_x` -/
+/-! ### The pushforward of $`\partial_x` -/
 
 open Fact.Manifold in
 /-- A diffeomorphism of the rectangle equal to the identity near the boundary fixes the points
-`(a, y)` and `(b, y)` of the vertical sides. -/
+$`(a, y)` and $`(b, y)` of the vertical sides. -/
 private theorem apply_bot_top_eq {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1),
       (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
     (hf : f ∈ Diffeomorph.nhdsFixingSubgroup (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d)))
@@ -475,16 +484,17 @@ private theorem apply_bot_top_eq {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1
     exact (mem_boundary_Icc_prod_iff _).2 (by simp)
 
 open Fact.Manifold in
-/-- **The diffeomorphisms of a rectangle preserving the horizontal segments are those whose
-pushforward of `∂_x` is horizontal.** For `n ≠ 0`, a `C^n` diffeomorphism `f` of `[a, b] × [c, d]`
-equal to the identity near the boundary maps every horizontal segment `[a, b] × {y}` to itself
-exactly when its differential sends every horizontal tangent vector `(v, 0)` to a vector with
-vanishing second component.
+/-- *The diffeomorphisms of a rectangle preserving the horizontal segments are those whose
+pushforward of $`\partial_x` is horizontal.* For $`n \ne 0`, a $`C^n` diffeomorphism {lean}`f` of
+$`[a, b] \times [c, d]` equal to the identity near the boundary maps every horizontal segment
+$`[a, b] \times \{y\}` to itself exactly when its differential sends every horizontal tangent vector
+$`(v, 0)` to a vector with vanishing second component.
 
-In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary
-form a contractible space, this is the horizontality half of the description of the fibre over
-`∂_x` of the map `f ↦ f_* ∂_x / |f_* ∂_x|`; such an `f` is increasing on each horizontal segment
-(`TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`). -/
+In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary form
+a contractible space, this is the horizontality half of the description of the fibre over
+$`\partial_x` of the map $`f \mapsto f_* \partial_x / |f_* \partial_x|`; such an {lean}`f` is
+increasing on each horizontal segment
+({forward}`TauCeti.strictMono_fst_apply_of_mem_horizontalRectangleDiff`). -/
 theorem mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero (hn : n ≠ 0)
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)} :
     f ∈ horizontalRectangleDiff a b c d n ↔
@@ -500,9 +510,9 @@ theorem mem_horizontalRectangleDiff_iff_snd_mfderiv_apply_eq_zero (hn : n ≠ 0)
         (fun y ↦ by rw [(apply_bot_top_eq hfix y).1]) hzero)⟩⟩
 
 open Fact.Manifold in
-/-- **A diffeomorphism of a rectangle preserving the horizontal segments is increasing on each of
-them.** For `f` in `horizontalRectangleDiff a b c d n`, every map `x ↦ (f (x, y)).1` of `[a, b]` to
-itself is strictly increasing. -/
+/-- *A diffeomorphism of a rectangle preserving the horizontal segments is increasing on each of
+them.* For {lean}`f` in {name}`horizontalRectangleDiff` of $`a`, $`b`, $`c`, $`d`, $`n`, every map
+{lean}`fun x : Icc a b ↦ (f (x, y)).1` of $`[a, b]` to itself is strictly increasing. -/
 theorem strictMono_fst_apply_of_mem_horizontalRectangleDiff
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
     (hf : f ∈ horizontalRectangleDiff a b c d n) (y : Icc c d) :
@@ -518,15 +528,16 @@ theorem strictMono_fst_apply_of_mem_horizontalRectangleDiff
     exact congrArg Prod.fst h
 
 open Fact.Manifold in
-/-- **A diffeomorphism of a rectangle preserving the horizontal segments pushes `∂_x` forward to
-a positive multiple of `∂_x`.** For `n ≠ 0` and `f` in `horizontalRectangleDiff a b c d n`, the
-differential of `f` at every point `p` sends the horizontal unit vector `(1, 0)` at `p` to
-`(r • 1, 0)` at `f p` for some `r > 0`, where `1` is the unit tangent vector of `[a, b]`.
+/-- *A diffeomorphism of a rectangle preserving the horizontal segments pushes $`\partial_x` forward
+to a positive multiple of $`\partial_x`.* For $`n \ne 0` and {lean}`f` in
+{lean}`horizontalRectangleDiff a b c d n`, the differential of {lean}`f` at every point {lean}`p`
+sends the horizontal unit vector $`(1, 0)` at {lean}`p` to $`(r \cdot 1, 0)` at {lean}`f p` for some
+$`r > 0`, where $`1` is the unit tangent vector of $`[a, b]`.
 
 In Smale's proof that the diffeomorphisms of the square equal to the identity near the boundary
 form a contractible space, this is the positivity half of the description of the fibre over
-`∂_x` of the map `f ↦ f_* ∂_x / |f_* ∂_x|`
-(`TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`). -/
+$`\partial_x` of the map $`f \mapsto f_* \partial_x / |f_* \partial_x|`
+({forward}`TauCeti.mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq`). -/
 theorem exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff (hn : n ≠ 0)
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)}
     (hf : f ∈ horizontalRectangleDiff a b c d n) (p : Icc a b × Icc c d) :
@@ -575,15 +586,16 @@ theorem exists_pos_mfderiv_apply_one_zero_eq_of_mem_horizontalRectangleDiff (hn 
   exact zero_ne_one h1'
 
 open Fact.Manifold in
-/-- **The diffeomorphisms of a rectangle preserving the horizontal segments are those pushing
-`∂_x` forward to a positive multiple of `∂_x`.** For `n ≠ 0`, a `C^n` diffeomorphism `f` of
-`[a, b] × [c, d]` equal to the identity near the boundary maps every horizontal segment
-`[a, b] × {y}` to itself exactly when its differential at every point `p` sends the horizontal
-unit vector `(1, 0)` at `p` to `(r • 1, 0)` at `f p` for some `r > 0`.
+/-- *The diffeomorphisms of a rectangle preserving the horizontal segments are those pushing
+$`\partial_x` forward to a positive multiple of $`\partial_x`.* For $`n \ne 0`, a $`C^n`
+diffeomorphism {lean}`f` of $`[a, b] \times [c, d]` equal to the identity near the boundary maps
+every horizontal segment $`[a, b] \times \{y\}` to itself exactly when its differential at every
+point $`p` sends the horizontal unit vector $`(1, 0)` at $`p` to $`(r \cdot 1, 0)` at $`f(p)` for
+some $`r > 0`.
 
-This identifies `horizontalRectangleDiff a b c d n` with the fibre over `∂_x` of Smale's map
-`f ↦ f_* ∂_x / |f_* ∂_x|` on the diffeomorphisms of the rectangle equal to the identity near the
-boundary. -/
+This identifies {lean}`horizontalRectangleDiff a b c d n` with the fibre over $`\partial_x` of
+Smale's map $`f \mapsto f_* \partial_x / |f_* \partial_x|` on the diffeomorphisms of the rectangle
+equal to the identity near the boundary. -/
 theorem mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq (hn : n ≠ 0)
     {f : (Icc a b × Icc c d) ≃ₘ^n⟮(𝓡∂ 1).prod (𝓡∂ 1), (𝓡∂ 1).prod (𝓡∂ 1)⟯ (Icc a b × Icc c d)} :
     f ∈ horizontalRectangleDiff a b c d n ↔
@@ -616,10 +628,10 @@ theorem mem_horizontalRectangleDiff_iff_exists_pos_mfderiv_apply_one_zero_eq (hn
     _ = 0 := smul_zero s
 
 variable (a b c d) in
-/-- **The diffeomorphisms of a rectangle preserving the horizontal segments form a contractible
-space.** For `a < b`, `c < d` and `n ≠ 0`, the `C^n` diffeomorphisms of `[a, b] × [c, d]` that are
-the identity on a neighbourhood of the boundary and map every horizontal segment `[a, b] × {y}` to
-itself form a contractible space in the weak Whitney topology. -/
+/-- *The diffeomorphisms of a rectangle preserving the horizontal segments form a contractible
+space.* For $`a < b`, $`c < d` and $`n \ne 0`, the $`C^n` diffeomorphisms of $`[a, b] \times [c, d]`
+that are the identity on a neighbourhood of the boundary and map every horizontal segment
+$`[a, b] \times \{y\}` to itself form a contractible space in the weak Whitney topology. -/
 theorem contractibleSpace_horizontalRectangleDiff (hn : n ≠ 0) :
     ContractibleSpace (horizontalRectangleDiff a b c d n) :=
   (contractible_iff_id_nullhomotopic _).mpr

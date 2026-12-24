@@ -11,47 +11,52 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contact structure of the first jets of a real line bundle
 
-On the model space `E × (ℝ × (E →L[ℝ] ℝ))` of the first-jet bundles of real line bundles over
-manifolds modelled on `E`, with coordinates `(q, z, A)`, the coordinate Cartan form is the one-form
-`dz - A dq` (`TauCeti.firstJetContactForm`), whose exterior derivative is the evaluation pairing
-`dq ∧ dA` (`TauCeti.mextDeriv_firstJetContactForm_apply`). It is a contact form
-(`TauCeti.isContactForm_firstJetContactForm`): a kernel vector `(u, A u, B)` orthogonal under
-`dq ∧ dA` to every kernel vector `(0, 0, B')` has `u = 0`, since the dual of `E` separates its
-points, and orthogonal to every `(u', A u', 0)` it has `B = 0`.
+On the model space $`E \times (\mathbb{R} \times (E \to_{L[\mathbb{R}]} \mathbb{R}))` of the
+first-jet bundles of real line bundles over manifolds modelled on $`E`, with coordinates
+$`(q, z, A)`, the coordinate Cartan form is the one-form $`dz - A\,dq`
+({forward}`TauCeti.firstJetContactForm`), whose exterior derivative is the evaluation pairing
+$`dq \wedge dA` ({forward}`TauCeti.mextDeriv_firstJetContactForm_apply`). It is a contact form
+({forward}`TauCeti.isContactForm_firstJetContactForm`): a kernel vector $`(u, A(u), B)`
+orthogonal under $`dq \wedge dA` to every kernel vector $`(0, 0, B')` has $`u = 0`, since the dual
+of $`E` separates its points, and orthogonal to every $`(u', A(u'), 0)` it has $`B = 0`.
 
-Let `V` be a smooth real line bundle over a smooth finite-dimensional manifold `M` without
-boundary. The Cartan distribution of the first-jet bundle `J¹V`
-(`TauCeti.FirstJetBundle.cartanDistribution`) is, near each first jet, the pullback of the kernel
-of `dz - A dq` along the chart of the total space at that jet
-(`TauCeti.FirstJetBundle.eventually_cartanDistribution_eq_comap_kerDistribution`). The charts
-are local diffeomorphisms, and both local frames and the nondegeneracy of the Levi form transfer
-along local diffeomorphisms, so the Cartan distribution is a contact structure
-(`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`).
+Let $`V` be a smooth real line bundle over a smooth finite-dimensional manifold $`M` without
+boundary. The Cartan distribution of the first-jet bundle $`J^1V`
+({name}`TauCeti.FirstJetBundle.cartanDistribution`) is, near each first jet, the pullback of the
+kernel of $`dz - A\,dq` along the chart of the total space at that jet
+({forward}`TauCeti.FirstJetBundle.eventually_cartanDistribution_eq_comap_kerDistribution`). The
+charts are local diffeomorphisms, and both local frames and the nondegeneracy of the Levi form
+transfer along local diffeomorphisms, so the Cartan distribution is a contact structure
+({forward}`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`).
 
-No connection, trivialization or contact form is chosen. The Cartan form takes values in the
-fibres of `V` and is onto (`TauCeti.FirstJetBundle.cartanForm_surjective`), so the contact line of
-`J¹V` is the pullback of `V`, which may be a nontrivial line bundle. This is the twisted one-jet
+No connection, trivialization or contact form is chosen. The Cartan form takes values in the fibres
+of $`V` and is onto ({name}`TauCeti.FirstJetBundle.cartanForm_surjective`), so the contact line of
+$`J^1V` is the pullback of $`V`, which may be a nontrivial line bundle. This is the twisted one-jet
 model of a neighbourhood of a Legendrian submanifold whose contact line is nontrivial.
 
 ## Main definitions
 
-* `TauCeti.firstJetContactForm`: the contact form `dz - A dq` on `E × (ℝ × (E →L[ℝ] ℝ))`.
+* {forward}`TauCeti.firstJetContactForm`: the contact form $`dz - A\,dq` on
+  $`E \times (\mathbb{R} \times E^{*})`, with $`E^{*}` the continuous dual of $`E`,.
 
 ## Main results
 
-* `TauCeti.isContactForm_firstJetContactForm`: `dz - A dq` is a contact form.
-* `TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`: the Cartan distribution of
-  the first jets of a real line bundle is a contact structure.
+* {forward}`TauCeti.isContactForm_firstJetContactForm`: $`dz - A\,dq` is a contact form.
+* {forward}`TauCeti.FirstJetBundle.isContactDistribution_cartanDistribution`: the Cartan
+  distribution of the first jets of a real line bundle is a contact structure.
 
 ## References
 
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Chapter 4 (first-order jet bundles and their contact structure).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer (1989), Appendix 4 (the contact structure of the space of one-jets).
 -/
 
@@ -68,7 +73,7 @@ section Model
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The family of covectors `(u, w, B) ↦ w - A u` at the points `(q, z, A)`. -/
+/-- The family of covectors $`(u, w, B) \mapsto w - A u` at the points $`(q, z, A)`. -/
 private def firstJetContactFormFun (p : E × (ℝ × (E →L[ℝ] ℝ))) :
     (E × (ℝ × (E →L[ℝ] ℝ))) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ (E × (ℝ × (E →L[ℝ] ℝ))) ℝ (0 : Fin 1)
@@ -93,24 +98,26 @@ private theorem contDiff_firstJetContactFormFun :
       ((contDiff_snd (𝕜 := ℝ) (E := ℝ) (F := E →L[ℝ] ℝ)).comp
         (contDiff_snd (𝕜 := ℝ) (E := E) (F := ℝ × (E →L[ℝ] ℝ)))).clm_comp contDiff_const
 
-/-- The **first-jet contact form** `dz - A dq` on `E × (ℝ × (E →L[ℝ] ℝ))`, with coordinates
-`(q, z, A)`: the coordinate Cartan form of the first jets of real functions on `E`. It is the
+/-- The *first-jet contact form* $`dz - A\,dq` on {lean}`E × (ℝ × (E →L[ℝ] ℝ))`, with coordinates
+$`(q, z, A)`: the coordinate Cartan form of the first jets of real functions on {lean}`E`. It is the
 model of the Cartan form of the first jets of a real line bundle in its charts. In linear
-coordinates `qᵢ` on `E` and the dual coordinates `Aᵢ` of `A`, it reads `dz - Σᵢ Aᵢ dqᵢ`. -/
+coordinates $`q_i` on {lean}`E` and the dual coordinates $`A_i` of $`A`, it reads
+$`dz - \Sigma_i A_i dq_i`. -/
 def firstJetContactForm : SmoothForm 𝓘(ℝ, E × (ℝ × (E →L[ℝ] ℝ))) (E × (ℝ × (E →L[ℝ] ℝ))) ℝ 1 :=
   ⟨firstJetContactFormFun E,
     (isSmoothForm_modelSpace_iff.mpr (contDiff_firstJetContactFormFun E)).mem_smoothBundleForms⟩
 
-/-- The first-jet contact form evaluates a tangent vector `(u, w, B)` at `(q, z, A)` as
-`w - A u`. -/
+/-- The first-jet contact form evaluates a tangent vector $`(u, w, B)` at $`(q, z, A)` as
+$`w - A(u)`. -/
 @[simp]
 theorem firstJetContactForm_apply (p : E × (ℝ × (E →L[ℝ] ℝ)))
     (v : TangentSpace 𝓘(ℝ, E × (ℝ × (E →L[ℝ] ℝ))) p) :
     (firstJetContactForm E).val p ![v] = v.2.1 - p.2.2 v.1 :=
   firstJetContactFormFun_apply E p ![v]
 
-/-- Evaluating the first-jet contact form on a fixed vector `v` gives a function with derivative
-`δp ↦ -δA (v.1)`: only the derivative coordinate `A` of the base point varies. -/
+/-- Evaluating the first-jet contact form on a fixed vector {lean}`v` gives a function with
+derivative $`\delta p \mapsto -\delta A(v_1)`, where $`v_1` is the first component of {lean}`v`:
+only the derivative coordinate $`A` of the base point varies. -/
 private theorem hasFDerivAt_firstJetContactFormFun_apply (v : Fin 1 → E × (ℝ × (E →L[ℝ] ℝ)))
     (p : E × (ℝ × (E →L[ℝ] ℝ))) :
     HasFDerivAt (fun q ↦ firstJetContactFormFun E q v)
@@ -136,23 +143,23 @@ private theorem extDeriv_firstJetContactFormFun_apply (p : E × (ℝ × (E →L[
   simp [Fin.removeNth]
   ring
 
-/-- The exterior derivative of the first-jet contact form is `dq ∧ dA`, paired by evaluation:
-`d(dz - A dq)((u, w, B), (u', w', B')) = B' u - B u'`. -/
+/-- The exterior derivative of the first-jet contact form is $`dq \wedge dA`, paired by evaluation:
+$`d(dz - A\,dq)((u, w, B), (u', w', B')) = B'(u) - B(u')`. -/
 theorem mextDeriv_firstJetContactForm_apply (p : E × (ℝ × (E →L[ℝ] ℝ)))
     (v w : TangentSpace 𝓘(ℝ, E × (ℝ × (E →L[ℝ] ℝ))) p) :
     mextDeriv (firstJetContactForm E).val p ![v, w] = w.2.2 v.1 - v.2.2 w.1 :=
   (congrArg (fun A ↦ A ![v, w]) (mextDeriv_eq_extDeriv (firstJetContactForm E).val p)).trans
     (extDeriv_firstJetContactFormFun_apply E p ![v, w])
 
-/-- A tangent vector `(u, w, B)` lies in the kernel of the first-jet contact form at `(q, z, A)`
-exactly when `w = A u`. -/
+/-- A tangent vector $`(u, w, B)` lies in the kernel of the first-jet contact form at $`(q, z, A)`
+exactly when $`w = A(u)`. -/
 theorem mem_kerDistribution_firstJetContactForm {p : E × (ℝ × (E →L[ℝ] ℝ))}
     {v : TangentSpace 𝓘(ℝ, E × (ℝ × (E →L[ℝ] ℝ))) p} :
     v ∈ (firstJetContactForm E).kerDistribution p ↔ v.2.1 = p.2.2 v.1 := by
   rw [SmoothForm.mem_kerDistribution, firstJetContactForm_apply, sub_eq_zero]
 
-/-- The first-jet contact form `dz - A dq` on `E × (ℝ × (E →L[ℝ] ℝ))` is a contact form. No
-finite-dimensionality is needed: the continuous dual of `E` separates its points. -/
+/-- The first-jet contact form $`dz - A\,dq` on {lean}`E × (ℝ × (E →L[ℝ] ℝ))` is a contact form. No
+finite-dimensionality is needed: the continuous dual of {lean}`E` separates its points. -/
 theorem isContactForm_firstJetContactForm : (firstJetContactForm E).IsContactForm := by
   refine SmoothForm.isContactForm_iff.2 fun p ↦ ⟨?_, fun v hv hvw ↦ ?_⟩
   · -- The form takes the value `1` on `∂_z`. Here and below a model vector is named as a tangent
@@ -194,9 +201,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace FirstJetBundle
 
-/-- **The Cartan distribution of `J¹V` in a chart.** For a real line bundle `V`, near each first
-jet `j₀` the Cartan distribution is the pullback, along the chart of the total space at `j₀`, of
-the kernel of the first-jet contact form `dz - A dq`. -/
+/-- *The Cartan distribution of $`J^1V` in a chart.* For a real line bundle {lean}`V`, near each
+first jet {lean}`j₀` the Cartan distribution is the pullback, along the chart of the total space at
+{lean}`j₀`, of the kernel of the first-jet contact form $`dz - A\,dq`. -/
 theorem eventually_cartanDistribution_eq_comap_kerDistribution
     (j₀ : TotalSpace (ℝ × (E →L[ℝ] ℝ)) (FirstJetBundle I ℝ V)) :
     ∀ᶠ j in 𝓝 j₀, cartanDistribution I ℝ V j =
@@ -219,11 +226,11 @@ theorem eventually_cartanDistribution_eq_comap_kerDistribution
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
 
-/-- **The first jets of a real line bundle form a contact manifold.** For a smooth real line bundle
-`V` over a smooth boundaryless finite-dimensional manifold, the Cartan distribution of `J¹V` is a
-contact structure of every class `C^n`, `n ≤ ∞`: in the charts of `J¹V` it is the kernel of the
-first-jet contact form `dz - A dq`. It is the kernel of no global contact form unless the contact
-line, which is `V` pulled back to `J¹V`, is trivial. -/
+/-- *The first jets of a real line bundle form a contact manifold.* For a smooth real line bundle
+{lean}`V` over a smooth boundaryless finite-dimensional manifold, the Cartan distribution of $`J^1V`
+is a contact structure of every class $`C^n`, $`n \le \infty`: in the charts of $`J^1V` it is the
+kernel of the first-jet contact form $`dz - A\,dq`. It is the kernel of no global contact form
+unless the contact line, which is {lean}`V` pulled back to $`J^1V`, is trivial. -/
 theorem isContactDistribution_cartanDistribution {n : ℕ∞ω} [ENat.LEInfty n] :
     IsContactDistribution (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) n (cartanDistribution I ℝ V) := by
   suffices h : IsContactDistribution (I.prod 𝓘(ℝ, ℝ × (E →L[ℝ] ℝ))) ∞

@@ -11,76 +11,94 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Contact.Darboux.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact Darboux charts on manifolds
 
-Let `M` be a smooth manifold with finite-dimensional real model space `E`. **The contact Darboux
-theorem** states that a contact structure is locally standard: around every point of `M` there is
-a chart onto an open subset of `ℝⁿ × ℝⁿ × ℝ` carrying the contact structure to the kernel of the
-standard contact form `α_std = dz - Σᵢ pᵢ dqᵢ` (`TauCeti.innerProductContactForm`).
+Let $`M` be a smooth manifold with finite-dimensional real model space $`E`. *The contact Darboux
+theorem* states that a contact structure is locally standard: around every point of $`M` there is a
+chart onto an open subset of $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` carrying the
+contact structure to the kernel of the standard contact form
+$`\alpha_{\mathrm{std}} = dz - \sum_i p_i \, dq_i` ({name}`TauCeti.innerProductContactForm`).
 
-For forms, let `α` be a one-form, smooth on an open set `U`, which is a contact form at an interior
-point `x₀ ∈ U` (`TauCeti.IsContactFormAt`). Then
-`TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint` gives `n` with `dim E = 2n + 1`, a
-smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ`, with `x₀ ∈ chart.source ⊆ U` and
-`chart x₀ = 0`, and a function `g`, positive on `chart.source`, such that for every
-`x ∈ chart.source` and `v : T_x M`,
+For forms, let $`\alpha` be a one-form, smooth on an open set $`U`, which is a contact form at an
+interior point $`x_0 \in U` ({name}`TauCeti.IsContactFormAt`). Then
+{forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint` gives $`n` with
+$`\dim E = 2n + 1`, a smooth partial diffeomorphism $`\operatorname{chart}` from $`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`, with $`x_0` in the source of
+$`\operatorname{chart}`, which is contained in $`U` and $`\operatorname{chart}(x_0) = 0`, and a
+function $`g`, positive on the source of $`\operatorname{chart}`, such that for every $`x` in the
+source of $`\operatorname{chart}` and $`v : T_x M`,
 
-`α_std (chart x) (d chart_x v) = g x * α x v`.
+$`\alpha_{\mathrm{std}}(\operatorname{chart}(x))(d\operatorname{chart}_x(v)) = g(x) \cdot \alpha(x)(v)`.
 
-So `chart` pulls `α_std` back to the positive multiple `g α` of `α`. In particular it carries
-`ker α` onto `ker α_std` and preserves the coorientations defined by `α` and `α_std`. Applied to the
-contact form `-α`, the same theorem gives a chart reversing the coorientation. Only the contact
-condition at `x₀` and the smoothness of `α` near `x₀` are assumed. When `M` has dimension `2 n + 1`,
-the chart lands in `ℝⁿ × ℝⁿ × ℝ` for this prescribed `n`
-(`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`). On boundaryless
-manifolds every point is interior (`TauCeti.IsContactFormAt.exists_darbouxChart` and
-`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq`). The global versions for smooth
-contact forms are `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint` and,
-on boundaryless manifolds, `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart`, each with a
-`_of_finrank_eq` variant prescribing the dimension.
+So $`\operatorname{chart}` pulls $`\alpha_{\mathrm{std}}` back to the positive multiple $`g \alpha`
+of $`\alpha`. In particular it carries $`\ker \alpha` onto $`\ker \alpha_{\mathrm{std}}` and
+preserves the coorientations defined by $`\alpha` and $`\alpha_{\mathrm{std}}`. Applied to the
+contact form $`-\alpha`, the same theorem gives a chart reversing the coorientation. Only the
+contact condition at $`x_0` and the smoothness of $`\alpha` near $`x_0` are assumed. When $`M` has
+dimension $`2n + 1`, the chart lands in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for
+this prescribed $`n`
+({forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`). On
+boundaryless manifolds every point is interior
+({forward}`TauCeti.IsContactFormAt.exists_darbouxChart` and
+{forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq`). The global versions for
+smooth contact forms are
+{forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint` and, on
+boundaryless manifolds, {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart`, with the
+variants
+{forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`
+and {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq` prescribing the
+dimension.
 
 A contact structure need not be the kernel of any global one-form, and need not be cooriented. For a
-smooth contact distribution `ξ` (`TauCeti.IsContactDistribution`), the local defining forms of `ξ`
-(`TauCeti.IsContactDistribution.exists_isContactFormAt`) give contact charts
-(`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint` and
-`TauCeti.IsContactDistribution.exists_darbouxChart`): around every interior point there is a
-smooth partial diffeomorphism to `ℝⁿ × ℝⁿ × ℝ` whose differential carries `ξ_x` onto the standard
-contact hyperplane `ker α_std` at `chart x`, for every `x` in its source.
+smooth contact distribution $`\xi` ({name}`TauCeti.IsContactDistribution`), the local defining forms
+of $`\xi` ({name}`TauCeti.IsContactDistribution.exists_isContactFormAt`) give contact charts
+({forward}`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint` and
+{forward}`TauCeti.IsContactDistribution.exists_darbouxChart`): around every interior point there is
+a smooth partial diffeomorphism to $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` whose
+differential carries $`\xi_x` onto the standard contact hyperplane $`\ker \alpha_{\mathrm{std}}` at
+$`\operatorname{chart}(x)`, for every $`x` in its source.
 
-The proof reads `α` in the preferred extended chart at `x₀`. There it is a smooth one-form on the
-interior of the chart target which is a contact form at the chart image of `x₀`
-(`TauCeti.isContactFormAt_inChartAt_iff`), so the contact Darboux theorem on normed spaces
-(`TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`) gives a
-diffeomorphism `Φ` onto `ℝⁿ × ℝⁿ × ℝ` pulling `α_std` back to a positive multiple of the coordinate
-expression of `α` near that point. The chart is `Φ` composed with the extended chart, restricted
-to the inverse image of a neighbourhood on which this identity holds.
+The proof reads $`\alpha` in the preferred extended chart at $`x_0`. There it is a smooth one-form
+on the interior of the chart target which is a contact form at the chart image of $`x_0`
+({name}`TauCeti.isContactFormAt_inChartAt_iff`), so the contact Darboux theorem on normed spaces
+({name}`TauCeti.exists_diffeomorph_eventually_innerProductContactForm_apply_fderiv_eq_mul`) gives a
+diffeomorphism $`\Phi` onto $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` pulling
+$`\alpha_{\mathrm{std}}` back to a positive multiple of the coordinate expression of $`\alpha` near
+that point. The chart is $`\Phi` composed with the extended chart, restricted to the inverse image
+of a neighbourhood on which this identity holds.
 
 ## Main results
 
-* `TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint`: Darboux charts for a locally
-  defined one-form which is a contact form at an interior point.
-* `TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`: the same, with the
-  dimension `n` of the model `ℝⁿ × ℝⁿ × ℝ` prescribed by `dim M = 2 n + 1`.
-* `TauCeti.IsContactFormAt.exists_darbouxChart`,
-  `TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq`: the same on boundaryless manifolds.
-* `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint`,
-  `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart`: Darboux charts for smooth contact forms.
-* `TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`,
-  `TauCeti.IsContactDistribution.exists_darbouxChart`: contact charts for smooth contact
+* {forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_isInteriorPoint`: Darboux charts for a
+  locally defined one-form which is a contact form at an interior point.
+* {forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`: the same,
+  with the dimension $`n` of the model $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}`
+  prescribed by $`\dim M = 2n + 1`.
+* {forward}`TauCeti.IsContactFormAt.exists_darbouxChart`,
+  {forward}`TauCeti.IsContactFormAt.exists_darbouxChart_of_finrank_eq`: the same on boundaryless
+  manifolds.
+* {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart`: Darboux charts for smooth contact
+  forms.
+* {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_of_isInteriorPoint`,
+  {forward}`TauCeti.IsContactDistribution.exists_darbouxChart`: contact charts for smooth contact
   distributions, with no contact form or coorientation chosen.
-* `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`,
-  `TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq`,
-  `TauCeti.IsContactDistribution.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`,
-  `TauCeti.IsContactDistribution.exists_darbouxChart_of_finrank_eq`: the same, with the dimension
-  `n` of the model prescribed by `dim M = 2 n + 1`.
+* {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`,
+  {forward}`TauCeti.SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq`,
+  {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint`,
+  {forward}`TauCeti.IsContactDistribution.exists_darbouxChart_of_finrank_eq`: the same, with the
+  dimension $`n` of the model prescribed by $`\dim M = 2n + 1`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.5.1.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Theorem 3.5.14.
 -/
 
@@ -97,12 +115,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The contact Darboux theorem** for a locally defined one-form. Let `α` be a one-form on `M`
-which is smooth on an open set `U` and is a contact form at an interior point `x₀ ∈ U`. Then there
-are `n` with `dim E = 2n + 1`, a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ`
-with `x₀ ∈ chart.source ⊆ U` and `chart x₀ = 0`, and a function `g`, positive on `chart.source`,
-such that `chart` pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back to `g α` on
-`chart.source`. -/
+/-- *The contact Darboux theorem* for a locally defined one-form. Let {lean}`α` be a one-form on
+{lean}`M` which is smooth on an open set {lean}`U` and is a contact form at an interior point
+$`x_0 \in U`. Then there are $`n` with $`\dim E = 2n + 1`, a smooth partial diffeomorphism
+$`\operatorname{chart}` from {lean}`M` to $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with
+$`x_0` in the source of $`\operatorname{chart}`, which is contained in $`U` and
+$`\operatorname{chart}(x_0) = 0`, and a function $`g`, positive on the source of
+$`\operatorname{chart}`, such that $`\operatorname{chart}` pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` back to $`g \alpha` on the source of $`\operatorname{chart}`. -/
 theorem IsContactFormAt.exists_darbouxChart_of_isInteriorPoint {α : RoughForm I M ℝ 1}
     {U : Set M} {x₀ : M} (hc : IsContactFormAt α x₀) (hU : IsOpen U) (hx₀U : x₀ ∈ U)
     (hα : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) ∞
@@ -156,9 +176,9 @@ theorem IsContactFormAt.exists_darbouxChart_of_isInteriorPoint {α : RoughForm I
     rw [hmvf x hx v, hcoe, hΦ, RoughForm.apply_eq_inChartAt_mvfderiv α hxS.1, hvec]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- A partial diffeomorphism from a manifold of dimension `2 n + 1` to `ℝᵐ × ℝᵐ × ℝ` with nonempty
-source forces `m = n`: its differential at a point of the source is a linear isomorphism between
-the two model spaces. -/
+/-- A partial diffeomorphism from a manifold of dimension $`2n + 1` to
+$`\mathbb{R}^m \times \mathbb{R}^m \times \mathbb{R}` with nonempty source forces $`m = n`: its
+differential at a point of the source is a linear isomorphism between the two model spaces. -/
 private theorem eq_of_finrank_eq_of_mem_source {m n : ℕ}
     (chart : PartialDiffeomorph I
       𝓘(ℝ, EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m) × ℝ) M
@@ -171,9 +191,9 @@ private theorem eq_of_finrank_eq_of_mem_source {m n : ℕ}
   rw [finrank_prod, finrank_prod, finrank_euclideanSpace_fin, finrank_self] at hL
   omega
 
-/-- **The contact Darboux theorem at an interior point, in dimension `2 n + 1`.** On a manifold of
-dimension `2 n + 1`, the contact Darboux chart of a local contact form at an interior point lands
-in `ℝⁿ × ℝⁿ × ℝ` for this `n`. -/
+/-- *The contact Darboux theorem at an interior point, in dimension $`2n + 1`.* On a manifold of
+dimension $`2n + 1`, the contact Darboux chart of a local contact form at an interior point lands
+in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this {lean}`n`. -/
 theorem IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint
     {α : RoughForm I M ℝ 1} {U : Set M} {x₀ : M} (hc : IsContactFormAt α x₀) {n : ℕ}
     (hn : finrank ℝ E = 2 * n + 1) (hU : IsOpen U) (hx₀U : x₀ ∈ U)
@@ -191,11 +211,13 @@ theorem IsContactFormAt.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint
   obtain rfl := eq_of_finrank_eq_of_mem_source chart hx₀' hn
   exact ⟨chart, g, hx₀', h⟩
 
-/-- **The contact Darboux theorem at an interior point.** Around any interior point `x₀` of a
-manifold with a smooth contact form `α`, there are `n` with `dim E = 2n + 1`, a smooth partial
-diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with `x₀ ∈ chart.source` and `chart x₀ = 0`, and
-a function `g`, positive on `chart.source`, such that `chart` pulls the standard contact form
-`dz - Σᵢ pᵢ dqᵢ` back to `g α` on `chart.source`. -/
+/-- *The contact Darboux theorem at an interior point.* Around any interior point {lean}`x₀` of a
+manifold with a smooth contact form {lean}`α`, there are $`n` with $`\dim E = 2n + 1`, a smooth
+partial diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0`, and a function $`g`, positive on the
+source of $`\operatorname{chart}`, such that $`\operatorname{chart}` pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` back to $`g \alpha` on the source of $`\operatorname{chart}`. -/
 theorem SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint
     {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
     ∃ (n : ℕ) (chart : PartialDiffeomorph I
@@ -211,12 +233,15 @@ theorem SmoothForm.IsContactForm.exists_darbouxChart_of_isInteriorPoint
       isOpen_univ (mem_univ x₀) α.contMDiff.contMDiffOn hx₀
   exact ⟨n, chart, g, hdim, hx₀', h0, hchart⟩
 
-/-- **The contact Darboux theorem for contact structures at an interior point.** Around any
-interior point `x₀` of a manifold with a smooth contact distribution `D`, there are `n` with
-`dim E = 2n + 1` and a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with
-`x₀ ∈ chart.source` and `chart x₀ = 0` whose differential at each `x ∈ chart.source` carries `D x`
-onto the kernel of the standard contact form `dz - Σᵢ pᵢ dqᵢ` at `chart x`: `D x` is the inverse
-image of that kernel. No contact form or coorientation of `D` is chosen. -/
+/-- *The contact Darboux theorem for contact structures at an interior point.* Around any interior
+point {lean}`x₀` of a manifold with a smooth contact distribution {lean}`D`, there are $`n` with
+$`\dim E = 2n + 1` and a smooth partial diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0` whose differential at each $`x` in the
+source of $`\operatorname{chart}` carries $`D(x)` onto the kernel of the standard contact form
+$`dz - \Sigma_i p_i dq_i` at $`\operatorname{chart}(x)`: $`D(x)` is the inverse image of that
+kernel. No contact form or coorientation of {lean}`D` is chosen.
+-/
 theorem IsContactDistribution.exists_darbouxChart_of_isInteriorPoint
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsContactDistribution I ∞ D) {x₀ : M}
     (hx₀ : I.IsInteriorPoint x₀) :
@@ -240,9 +265,9 @@ theorem IsContactDistribution.exists_darbouxChart_of_isInteriorPoint
     RoughForm.mem_ker,
     (hchart x hx).2 v, mul_eq_zero, or_iff_right (hchart x hx).1.ne']
 
-/-- **The contact Darboux theorem at an interior point, in dimension `2 n + 1`.** On a manifold of
-dimension `2 n + 1` with a smooth contact form, the contact Darboux chart at an interior point lands
-in `ℝⁿ × ℝⁿ × ℝ` for this `n`. -/
+/-- *The contact Darboux theorem at an interior point, in dimension $`2n + 1`.* On a manifold of
+dimension $`2n + 1` with a smooth contact form, the contact Darboux chart at an interior point lands
+in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this {lean}`n`. -/
 theorem SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint
     {α : SmoothForm I M ℝ 1} (hα : α.IsContactForm) {n : ℕ} (hn : finrank ℝ E = 2 * n + 1)
     {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -257,9 +282,10 @@ theorem SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq_of_isInterior
   obtain rfl := eq_of_finrank_eq_of_mem_source chart hx₀' hn
   exact ⟨chart, g, hx₀', h⟩
 
-/-- **The contact Darboux theorem for contact structures at an interior point, in dimension
-`2 n + 1`.** On a manifold of dimension `2 n + 1` with a smooth contact distribution, the contact
-chart at an interior point lands in `ℝⁿ × ℝⁿ × ℝ` for this `n`. -/
+/-- *The contact Darboux theorem for contact structures at an interior point, in dimension
+$`2n + 1`.* On a manifold of dimension $`2n + 1` with a smooth contact distribution, the contact
+chart at an interior point lands in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this
+{lean}`n`. -/
 theorem IsContactDistribution.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsContactDistribution I ∞ D) {n : ℕ}
     (hn : finrank ℝ E = 2 * n + 1) {x₀ : M} (hx₀ : I.IsInteriorPoint x₀) :
@@ -279,12 +305,14 @@ section Boundaryless
 
 variable [BoundarylessManifold I M]
 
-/-- **The contact Darboux theorem** for a locally defined one-form on a boundaryless manifold. Let
-`α` be a one-form, smooth on an open set `U`, which is a contact form at `x₀ ∈ U`. Then there are
-`n` with `dim E = 2n + 1`, a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ`
-with `x₀ ∈ chart.source ⊆ U` and `chart x₀ = 0`, and a function `g`, positive on `chart.source`,
-such that `chart` pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back to `g α` on
-`chart.source`. -/
+/-- *The contact Darboux theorem* for a locally defined one-form on a boundaryless manifold. Let
+{lean}`α` be a one-form, smooth on an open set {lean}`U`, which is a contact form at $`x_0 \in U`.
+Then there are $`n` with $`\dim E = 2n + 1`, a smooth partial diffeomorphism $`\operatorname{chart}`
+from {lean}`M` to $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}`, which is contained in $`U` and $`\operatorname{chart}(x_0) = 0`, and a
+function $`g`, positive on the source of $`\operatorname{chart}`, such that $`\operatorname{chart}`
+pulls the standard contact form $`dz - \Sigma_i p_i dq_i` back to $`g \alpha` on the source of
+$`\operatorname{chart}`. -/
 theorem IsContactFormAt.exists_darbouxChart {α : RoughForm I M ℝ 1} {U : Set M} {x₀ : M}
     (hc : IsContactFormAt α x₀) (hU : IsOpen U) (hx₀U : x₀ ∈ U)
     (hα : ContMDiffOn I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ)) ∞
@@ -298,9 +326,9 @@ theorem IsContactFormAt.exists_darbouxChart {α : RoughForm I M ℝ 1} {U : Set 
           ![mvfderiv I chart x v] = g x * α x ![v] :=
   hc.exists_darbouxChart_of_isInteriorPoint hU hx₀U hα BoundarylessManifold.isInteriorPoint
 
-/-- **The contact Darboux theorem in dimension `2 n + 1`.** On a boundaryless manifold of dimension
-`2 n + 1`, the contact Darboux chart of a local contact form lands in `ℝⁿ × ℝⁿ × ℝ` for this
-`n`. -/
+/-- *The contact Darboux theorem in dimension $`2n + 1`.* On a boundaryless manifold of dimension
+$`2n + 1`, the contact Darboux chart of a local contact form lands in
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this {lean}`n`. -/
 theorem IsContactFormAt.exists_darbouxChart_of_finrank_eq {α : RoughForm I M ℝ 1} {U : Set M}
     {x₀ : M} (hc : IsContactFormAt α x₀) {n : ℕ} (hn : finrank ℝ E = 2 * n + 1) (hU : IsOpen U)
     (hx₀U : x₀ ∈ U)
@@ -316,11 +344,13 @@ theorem IsContactFormAt.exists_darbouxChart_of_finrank_eq {α : RoughForm I M �
   hc.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint hn hU hx₀U hα
     BoundarylessManifold.isInteriorPoint
 
-/-- **The contact Darboux theorem.** Around every point `x₀` of a boundaryless manifold with a
-smooth contact form `α`, there are `n` with `dim E = 2n + 1`, a smooth partial diffeomorphism
-`chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with `x₀ ∈ chart.source` and `chart x₀ = 0`, and a function `g`,
-positive on `chart.source`, such that `chart` pulls the standard contact form `dz - Σᵢ pᵢ dqᵢ` back
-to `g α` on `chart.source`. -/
+/-- *The contact Darboux theorem.* Around every point {lean}`x₀` of a boundaryless manifold with a
+smooth contact form {lean}`α`, there are $`n` with $`\dim E = 2n + 1`, a smooth partial
+diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0`, and a function $`g`, positive on the
+source of $`\operatorname{chart}`, such that $`\operatorname{chart}` pulls the standard contact form
+$`dz - \Sigma_i p_i dq_i` back to $`g \alpha` on the source of $`\operatorname{chart}`. -/
 theorem SmoothForm.IsContactForm.exists_darbouxChart {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) (x₀ : M) :
     ∃ (n : ℕ) (chart : PartialDiffeomorph I
@@ -332,11 +362,13 @@ theorem SmoothForm.IsContactForm.exists_darbouxChart {α : SmoothForm I M ℝ 1}
           ![mvfderiv I chart x v] = g x * α.val x ![v] :=
   hα.exists_darbouxChart_of_isInteriorPoint BoundarylessManifold.isInteriorPoint
 
-/-- **The contact Darboux theorem for contact structures.** Around every point `x₀` of a
-boundaryless manifold with a smooth contact distribution `D`, there are `n` with `dim E = 2n + 1`
-and a smooth partial diffeomorphism `chart` from `M` to `ℝⁿ × ℝⁿ × ℝ` with `x₀ ∈ chart.source` and
-`chart x₀ = 0` whose differential at each `x ∈ chart.source` carries `D x` onto the kernel of the
-standard contact form `dz - Σᵢ pᵢ dqᵢ` at `chart x`. -/
+/-- *The contact Darboux theorem for contact structures.* Around every point {lean}`x₀` of a
+boundaryless manifold with a smooth contact distribution {lean}`D`, there are $`n` with
+$`\dim E = 2n + 1` and a smooth partial diffeomorphism $`\operatorname{chart}` from {lean}`M` to
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` with $`x_0` in the source of
+$`\operatorname{chart}` and $`\operatorname{chart}(x_0) = 0` whose differential at each $`x` in the
+source of $`\operatorname{chart}` carries $`D(x)` onto the kernel of the standard contact form
+$`dz - \Sigma_i p_i dq_i` at $`\operatorname{chart}(x)`. -/
 theorem IsContactDistribution.exists_darbouxChart
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsContactDistribution I ∞ D) (x₀ : M) :
     ∃ (n : ℕ) (chart : PartialDiffeomorph I
@@ -349,9 +381,9 @@ theorem IsContactDistribution.exists_darbouxChart
             x).toLinearMap :=
   hD.exists_darbouxChart_of_isInteriorPoint BoundarylessManifold.isInteriorPoint
 
-/-- **The contact Darboux theorem in dimension `2 n + 1`.** On a boundaryless manifold of dimension
-`2 n + 1` with a smooth contact form, the contact Darboux chart lands in `ℝⁿ × ℝⁿ × ℝ` for this
-`n`. -/
+/-- *The contact Darboux theorem in dimension $`2n + 1`.* On a boundaryless manifold of dimension
+$`2n + 1` with a smooth contact form, the contact Darboux chart lands in
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this {lean}`n`. -/
 theorem SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq {α : SmoothForm I M ℝ 1}
     (hα : α.IsContactForm) {n : ℕ} (hn : finrank ℝ E = 2 * n + 1) (x₀ : M) :
     ∃ (chart : PartialDiffeomorph I
@@ -363,9 +395,9 @@ theorem SmoothForm.IsContactForm.exists_darbouxChart_of_finrank_eq {α : SmoothF
           ![mvfderiv I chart x v] = g x * α.val x ![v] :=
   hα.exists_darbouxChart_of_finrank_eq_of_isInteriorPoint hn BoundarylessManifold.isInteriorPoint
 
-/-- **The contact Darboux theorem for contact structures in dimension `2 n + 1`.** On a
-boundaryless manifold of dimension `2 n + 1` with a smooth contact distribution, the contact chart
-lands in `ℝⁿ × ℝⁿ × ℝ` for this `n`. -/
+/-- *The contact Darboux theorem for contact structures in dimension $`2n + 1`.* On a
+boundaryless manifold of dimension $`2n + 1` with a smooth contact distribution, the contact chart
+lands in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}` for this {lean}`n`. -/
 theorem IsContactDistribution.exists_darbouxChart_of_finrank_eq
     {D : Π x : M, Submodule ℝ (TangentSpace I x)} (hD : IsContactDistribution I ∞ D) {n : ℕ}
     (hn : finrank ℝ E = 2 * n + 1) (x₀ : M) :

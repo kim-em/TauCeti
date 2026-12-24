@@ -15,76 +15,89 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The space of contact elements of the plane
 
-A *contact element* of the plane at a point `q ∈ ℝ²` is a line through the origin of the tangent
-plane `T_q ℝ² = ℝ²`. These lines are parametrized by `ℝ / πℤ`, a model of the real projective line:
-the class `θ` of `τ ∈ ℝ` gives the line `ℓ_θ` perpendicular to `(cos τ, sin τ)`
-(`TauCeti.contactElementLine`), which does not change when `τ` is replaced by `τ + π`, and distinct
-classes give distinct lines (`TauCeti.contactElementLine_injective`). A nonzero covector of `ℝ²`
-vanishing on a contact element has that line as its kernel
-(`TauCeti.contactElementLine_eq_ker_of_le`). The space of contact elements
-is the three-manifold `ℝ² × ℝP¹ = ℝ² × AddCircle π`, and it carries the hyperplane field `ξ` of
-tangent vectors whose `ℝ²`-component lies in the contact element at their base point
-(`TauCeti.contactElementDistribution`):
+A _contact element_ of the plane at a point $`q \in \mathbb{R}^2` is a line through the origin of
+the tangent plane $`T_q \mathbb{R}^2 = \mathbb{R}^2`. These lines are parametrized by
+$`\mathbb{R} / \pi\mathbb{Z}`, a model of the real projective line: the class $`\theta` of
+$`\tau \in \mathbb{R}` gives the line $`\mathcal{l}_{\theta}` perpendicular to
+$`(\cos \tau, \sin \tau)` ({forward}`TauCeti.contactElementLine`), which does not change when
+$`\tau` is replaced by $`\tau + \pi`, and distinct classes give distinct lines
+({forward}`TauCeti.contactElementLine_injective`). A nonzero covector of $`\mathbb{R}^2` vanishing
+on a contact element has that line as its kernel
+({forward}`TauCeti.contactElementLine_eq_ker_of_le`). The space of contact elements is the
+three-manifold
+$`\mathbb{R}^2 \times \mathbb{R}P^1 = \mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`, and it
+carries the hyperplane field $`\xi` of tangent vectors whose $`\mathbb{R}^2`-component lies in the
+contact element at their base point ({forward}`TauCeti.contactElementDistribution`):
 
-`ξ_(q, θ) = {(u, w) ∈ ℝ² × ℝ : u ∈ ℓ_θ}`.
+$`\xi_{(q, \theta)} = \{(u, w) \in \mathbb{R}^2 \times \mathbb{R} : u \in \mathcal{l}_{\theta}\}`.
 
-On the cover `ℝ² × ℝ`, with coordinates `(x, y, τ)`, this hyperplane field is the kernel of the
-one-form `α = cos τ dx + sin τ dy` (`TauCeti.contactElementForm`,
-`TauCeti.comap_mfderiv_contactElementDistribution`), whose exterior derivative is
-`dα = dτ ∧ (cos τ dy - sin τ dx)` (`TauCeti.mextDeriv_contactElementForm_apply`). It is a contact
-form (`TauCeti.isContactForm_contactElementForm`): on its kernel, spanned by
-`(-sin τ, cos τ, 0)` and `(0, 0, 1)`, `dα` takes the value `-1`. The quotient map
-`ℝ² × ℝ → ℝ² × AddCircle π` is a surjective local diffeomorphism, so `ξ` is a contact structure
-(`TauCeti.isContactDistribution_contactElementDistribution`), by descent of contact structures
-along surjective local diffeomorphisms
-(`TauCeti.IsContactDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`).
+On the cover $`\mathbb{R}^2 \times \mathbb{R}`, with coordinates $`(x, y, \tau)`, this hyperplane
+field is the kernel of the one-form $`\alpha = \cos \tau dx + \sin \tau dy`
+({forward}`TauCeti.contactElementForm`,
+{forward}`TauCeti.comap_mfderiv_contactElementDistribution`), whose exterior derivative is
+$`d\alpha = d\tau \wedge (\cos \tau dy - \sin \tau dx)`
+({forward}`TauCeti.mextDeriv_contactElementForm_apply`). It is a contact form
+({forward}`TauCeti.isContactForm_contactElementForm`): on its kernel, spanned by
+$`(-\sin \tau, \cos \tau, 0)` and $`(0, 0, 1)`, $`d\alpha` takes the value $`-1`. The quotient map
+$`\mathbb{R}^2 \times \mathbb{R} \to \mathbb{R}^2 \times \operatorname{AddCircle}(\pi)` is a
+surjective local diffeomorphism, so $`\xi` is a contact structure
+({forward}`TauCeti.isContactDistribution_contactElementDistribution`), by descent of contact
+structures along surjective local diffeomorphisms
+({name}`TauCeti.IsContactDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`).
 
-The deck transformation `τ ↦ τ + π` sends `α` to `-α`, so `α` itself does not descend. In fact,
-over each point `q ∈ ℝ²`, the annihilator line `ξ⁰` has no continuous section vanishing nowhere
-along the circle `θ ↦ (q, θ)` of contact elements at `q`
-(`TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk`). Along the
-line `τ ↦ (q, τ)` such a section would take nonzero values `f τ` on the normal
-`((cos τ, sin τ), 0)` of the contact elements, which is reversed from `τ` to `τ + π`, so
-`f (τ + π) = -f τ` and `f` would change sign. So the contact line is nontrivial along each of these
-circles, and `ξ` is the kernel of no global one-form vanishing nowhere
-(`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`). Hence the contact structure `ξ`
-has no global contact form
-(`TauCeti.not_exists_isContactForm_kerDistribution_eq_contactElementDistribution`) and no
-coorientation (`TauCeti.not_exists_isCoorientation_contactElementDistribution`), and its
-contact line `TM ⧸ ξ` is not trivial
-(`TauCeti.not_exists_trivialization_quotient_contactElementDistribution`). A definition of contact
-structures as kernels of global contact forms would miss this example.
+The deck transformation $`\tau \mapsto \tau + \pi` sends $`\alpha` to $`-\alpha`, so $`\alpha`
+itself does not descend. In fact, over each point $`q \in \mathbb{R}^2`, the annihilator line
+$`\xi^0` has no continuous section vanishing nowhere along the circle $`\theta \mapsto (q, \theta)`
+of contact elements at $`q`
+({forward}`TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk`). Along
+the line $`\tau \mapsto (q, \tau)` such a section would take nonzero values $`f \tau` on the normal
+$`((\cos \tau, \sin \tau), 0)` of the contact elements, which is reversed from $`\tau` to
+$`\tau + \pi`, so $`f (\tau + \pi) = -f \tau` and $`f` would change sign. So the contact line is
+nontrivial along each of these circles, and $`\xi` is the kernel of no global one-form vanishing
+nowhere ({forward}`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`). Hence the
+contact structure $`\xi` has no global contact form
+({forward}`TauCeti.not_exists_isContactForm_kerDistribution_eq_contactElementDistribution`) and no
+coorientation ({forward}`TauCeti.not_exists_isCoorientation_contactElementDistribution`), and its
+contact line $`TM / \xi` is not trivial
+({forward}`TauCeti.not_exists_trivialization_quotient_contactElementDistribution`). A definition of
+contact structures as kernels of global contact forms would miss this example.
 
 ## Main definitions
 
-* `TauCeti.contactElementForm`: the contact form `cos τ dx + sin τ dy` on `ℝ² × ℝ`.
-* `TauCeti.contactElementLine`: the line of `ℝ²` with angle class `θ ∈ ℝ / πℤ`.
-* `TauCeti.contactElementDistribution`: the contact structure of the space of contact elements
-  `ℝ² × AddCircle π`.
+* {forward}`TauCeti.contactElementForm`: the contact form $`\cos \tau dx + \sin \tau dy` on
+  $`\mathbb{R}^2 \times \mathbb{R}`.
+* {forward}`TauCeti.contactElementLine`: the line of $`\mathbb{R}^2` with angle class
+  $`\theta \in \mathbb{R} / \pi\mathbb{Z}`.
+* {forward}`TauCeti.contactElementDistribution`: the contact structure of the space of contact
+  elements $`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`.
 
 ## Main results
 
-* `TauCeti.isContactForm_contactElementForm`: `cos τ dx + sin τ dy` is a contact form.
-* `TauCeti.isContactDistribution_contactElementDistribution`: the space of contact elements is a
-  contact manifold.
-* `TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk`: the contact
-  line is nontrivial along the circle of contact elements at each point of the plane.
-* `TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`,
-  `TauCeti.not_exists_isContactForm_kerDistribution_eq_contactElementDistribution`,
-  `TauCeti.not_exists_isCoorientation_contactElementDistribution`: its contact structure is not
-  coorientable.
-* `TauCeti.not_exists_trivialization_quotient_contactElementDistribution`: its contact line is not
-  trivial.
+* {forward}`TauCeti.isContactForm_contactElementForm`: $`\cos \tau dx + \sin \tau dy` is a contact
+  form.
+* {forward}`TauCeti.isContactDistribution_contactElementDistribution`: the space of contact elements
+  is a contact manifold.
+* {forward}`TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk`: the
+  contact line is nontrivial along the circle of contact elements at each point of the plane.
+* {forward}`TauCeti.not_exists_smoothForm_ker_eq_contactElementDistribution`,
+  {forward}`TauCeti.not_exists_isContactForm_kerDistribution_eq_contactElementDistribution`,
+  {forward}`TauCeti.not_exists_isCoorientation_contactElementDistribution`: its contact structure is
+  not coorientable.
+* {forward}`TauCeti.not_exists_trivialization_quotient_contactElementDistribution`: its contact line
+  is not trivial.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.2 (the space of contact elements) and Section 2.1 (coorientability).
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Springer GTM 60 (1989),
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Springer GTM 60 (1989),
   Appendix 4 (contact elements and the contact structure of their space).
 -/
 
@@ -101,12 +114,12 @@ local instance : Fact (0 < π) := ⟨pi_pos⟩
 
 /-! ### The contact form on the cover -/
 
-/-- The coordinate one-form `dx` on `ℝ² × ℝ`. -/
+/-- The coordinate one-form $`dx` on $`\mathbb{R}^2 \times \mathbb{R}`. -/
 private def coverDx : ((ℝ × ℝ) × ℝ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ ((ℝ × ℝ) × ℝ) ℝ (0 : Fin 1)
     ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ))
 
-/-- The coordinate one-form `dy` on `ℝ² × ℝ`. -/
+/-- The coordinate one-form $`dy` on $`\mathbb{R}^2 \times \mathbb{R}`. -/
 private def coverDy : ((ℝ × ℝ) × ℝ) [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingleton ℝ ((ℝ × ℝ) × ℝ) ℝ (0 : Fin 1)
     ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.fst ℝ (ℝ × ℝ) ℝ))
@@ -119,7 +132,8 @@ private theorem coverDy_apply {p : (ℝ × ℝ) × ℝ} (v : TangentSpace 𝓘(�
     coverDy ![v] = v.1.2 :=
   ContinuousAlternatingMap.ofSubsingleton_apply_apply ..
 
-/-- A smooth function `g` of the angle `τ`, as a smooth function on `ℝ² × ℝ`. -/
+/-- A smooth function {lean}`g` of the angle $`\tau`, as a smooth function on
+$`\mathbb{R}^2 \times \mathbb{R}`. -/
 private def angleFun (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g) : C^∞⟮𝓘(ℝ, (ℝ × ℝ) × ℝ), (ℝ × ℝ) × ℝ; ℝ⟯ :=
   ⟨fun p ↦ g p.2, (hg.comp contDiff_snd).contMDiff⟩
 
@@ -127,7 +141,7 @@ private theorem coe_angleFun (g : ℝ → ℝ) (hg : ContDiff ℝ ∞ g) :
     ⇑(angleFun g hg) = fun p ↦ g p.2 :=
   (rfl)
 
-/-- The derivative of a function of the angle `τ` alone. -/
+/-- The derivative of a function of the angle $`\tau` alone. -/
 private theorem mvfderiv_comp_snd {g : ℝ → ℝ} {g' : ℝ → ℝ} (hg : ∀ τ, HasDerivAt g (g' τ) τ)
     (p : (ℝ × ℝ) × ℝ) (v : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p) :
     mvfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) (fun q : (ℝ × ℝ) × ℝ ↦ g q.2) p v = g' p.2 * v.2 := by
@@ -136,7 +150,8 @@ private theorem mvfderiv_comp_snd {g : ℝ → ℝ} {g' : ℝ → ℝ} (hg : ∀
     (hg p.2).comp_hasFDerivAt p hasFDerivAt_snd
   simp [mvfderiv_eq_fderiv, h.fderiv, NormedSpace.fromTangentSpace_apply]
 
-/-- The exterior derivative of `g(τ) A` for a constant one-form `A`: `d(g A) = g'(τ) dτ ∧ A`. -/
+/-- The exterior derivative of $`g(\tau) A` for a constant one-form {lean}`A`:
+$`d(g A) = g'(\tau) d\tau \wedge A`. -/
 private theorem mextDeriv_funSMulₗ_angleFun_apply {g g' : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hg' : ∀ τ, HasDerivAt g (g' τ) τ) (A : ((ℝ × ℝ) × ℝ) [⋀^Fin 1]→L[ℝ] ℝ)
     (p : (ℝ × ℝ) × ℝ) (v w : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p) :
@@ -151,15 +166,15 @@ private theorem mextDeriv_funSMulₗ_angleFun_apply {g g' : ℝ → ℝ} (hg : C
     mul_zero, add_zero]
   ring
 
-/-- The contact form `cos τ dx + sin τ dy` on `ℝ² × ℝ`, with coordinates `p = ((x, y), τ)`. Its
-kernel at `p` consists of the tangent vectors whose `ℝ²`-component is perpendicular to
-`(cos τ, sin τ)`. -/
+/-- The contact form $`\cos \tau dx + \sin \tau dy` on $`\mathbb{R}^2 \times \mathbb{R}`, with
+coordinates $`p = ((x, y), \tau)`. Its kernel at $`p` consists of the tangent vectors whose
+$`\mathbb{R}^2`-component is perpendicular to $`(\cos \tau, \sin \tau)`. -/
 def contactElementForm : SmoothForm 𝓘(ℝ, (ℝ × ℝ) × ℝ) ((ℝ × ℝ) × ℝ) ℝ 1 :=
   SmoothForm.funSMulₗ (angleFun cos contDiff_cos) (SmoothForm.const coverDx) +
     SmoothForm.funSMulₗ (angleFun sin contDiff_sin) (SmoothForm.const coverDy)
 
-/-- The form `cos τ dx + sin τ dy` evaluates a tangent vector `v = ((a, b), c)` at `((x, y), τ)`
-as `cos τ a + sin τ b`. -/
+/-- The form $`\cos \tau dx + \sin \tau dy` evaluates a tangent vector $`v = ((a, b), c)` at
+$`((x, y), \tau)` as $`\cos \tau a + \sin \tau b`. -/
 @[simp]
 theorem contactElementForm_apply (p : (ℝ × ℝ) × ℝ) (v : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p) :
     contactElementForm.val p ![v] = cos p.2 * v.1.1 + sin p.2 * v.1.2 := by
@@ -167,8 +182,8 @@ theorem contactElementForm_apply (p : (ℝ × ℝ) × ℝ) (v : TangentSpace �
     Pi.add_apply, _root_.add_apply, _root_.smul_apply,
     SmoothForm.const_apply_one, coverDx_apply, coverDy_apply, smul_eq_mul]
 
-/-- The exterior derivative of `cos τ dx + sin τ dy` is
-`dτ ∧ (cos τ dy - sin τ dx)`. -/
+/-- The exterior derivative of $`\cos \tau dx + \sin \tau dy` is
+$`d\tau \wedge (\cos \tau dy - \sin \tau dx)`. -/
 theorem mextDeriv_contactElementForm_apply (p : (ℝ × ℝ) × ℝ)
     (v w : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p) :
     mextDeriv contactElementForm.val p ![v, w] =
@@ -184,7 +199,8 @@ theorem mextDeriv_contactElementForm_apply (p : (ℝ × ℝ) × ℝ)
   rw [coverDx_apply, coverDx_apply, coverDy_apply, coverDy_apply]
   ring
 
-/-- The form `cos τ dx + sin τ dy` takes the value `1` on the unit normal `(cos τ, sin τ, 0)`. -/
+/-- The form $`\cos \tau dx + \sin \tau dy` takes the value $`1` on the unit normal
+$`(\cos \tau, \sin \tau, 0)`. -/
 private theorem exists_contactElementForm_apply_eq_one (p : (ℝ × ℝ) × ℝ) :
     ∃ e : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p, contactElementForm.val p ![e] = 1 := by
   obtain ⟨e, he⟩ : ∃ e : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p, e = ((cos p.2, sin p.2), 0) :=
@@ -193,14 +209,15 @@ private theorem exists_contactElementForm_apply_eq_one (p : (ℝ × ℝ) × ℝ)
   rw [contactElementForm_apply, he]
   nlinarith [sin_sq_add_cos_sq p.2]
 
-/-- The form `cos τ dx + sin τ dy` vanishes nowhere. -/
+/-- The form $`\cos \tau dx + \sin \tau dy` vanishes nowhere. -/
 theorem contactElementForm_apply_ne_zero (p : (ℝ × ℝ) × ℝ) : contactElementForm.val p ≠ 0 := by
   obtain ⟨e, he⟩ := exists_contactElementForm_apply_eq_one p
   intro h
   rw [h, FunLike.coe_zero, Pi.zero_apply] at he
   exact zero_ne_one he
 
-/-- **The form `cos τ dx + sin τ dy` is a contact form** on `ℝ² × ℝ`. -/
+/-- *The form $`\cos \tau dx + \sin \tau dy` is a contact form* on
+$`\mathbb{R}^2 \times \mathbb{R}`. -/
 theorem isContactForm_contactElementForm : contactElementForm.IsContactForm := by
   refine SmoothForm.isContactForm_iff.2 fun p ↦ ⟨?_, fun v hv hvw ↦ ?_⟩
   · obtain ⟨e, he⟩ := exists_contactElementForm_apply_eq_one p
@@ -222,7 +239,8 @@ theorem isContactForm_contactElementForm : contactElementForm.IsContactForm := b
   -- The components of the zero tangent vector are by definition those of `0 : (ℝ × ℝ) × ℝ`.
   exact Prod.ext (Prod.ext h₁₁ h₁₂) h₂₂
 
-/-- The deck transformation `τ ↦ τ + π` reverses the sign of `cos τ dx + sin τ dy`. -/
+/-- The deck transformation $`\tau \mapsto \tau + \pi` reverses the sign of
+$`\cos \tau dx + \sin \tau dy`. -/
 theorem contactElementForm_apply_add_pi (p : (ℝ × ℝ) × ℝ) (v : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) p) :
     contactElementForm.val (p.1, p.2 + π) ![v] = -contactElementForm.val p ![v] := by
   rw [contactElementForm_apply (p.1, p.2 + π) v, contactElementForm_apply, cos_add_pi, sin_add_pi]
@@ -230,7 +248,7 @@ theorem contactElementForm_apply_add_pi (p : (ℝ × ℝ) × ℝ) (v : TangentSp
 
 /-! ### The contact structure on the space of contact elements -/
 
-/-- The linear form `u ↦ cos τ u₁ + sin τ u₂` on `ℝ²`. -/
+/-- The linear form $`u \mapsto \cos \tau u_1 + \sin \tau u_2` on $`\mathbb{R}^2`. -/
 private def angleCovector (τ : ℝ) : ℝ × ℝ →ₗ[ℝ] ℝ :=
   cos τ • LinearMap.fst ℝ ℝ ℝ + sin τ • LinearMap.snd ℝ ℝ ℝ
 
@@ -244,13 +262,14 @@ private theorem periodic_ker_angleCovector :
     ext <;> simp [angleCovector_apply, cos_add_pi, sin_add_pi]
   simp only [h, LinearMap.ker_neg]
 
-/-- The **contact element** of angle class `θ ∈ ℝ / πℤ`: the line of `ℝ²` perpendicular to
-`(cos τ, sin τ)` for any representative `τ` of `θ`. -/
+/-- The *contact element* of angle class $`\theta \in \mathbb{R} / \pi\mathbb{Z}`: the line of
+$`\mathbb{R}^2` perpendicular to $`(\cos \tau, \sin \tau)` for any representative $`\tau` of
+$`\theta`. -/
 def contactElementLine : AddCircle π → Submodule ℝ (ℝ × ℝ) :=
   periodic_ker_angleCovector.lift
 
-/-- A vector `u` lies on the contact element of angle `τ` exactly when it is perpendicular to
-`(cos τ, sin τ)`. -/
+/-- A vector {lean}`u` lies on the contact element of angle {lean}`τ` exactly when it is
+perpendicular to {lean}`(cos τ, sin τ)`. -/
 @[simp]
 theorem mem_contactElementLine_coe {τ : ℝ} {u : ℝ × ℝ} :
     u ∈ contactElementLine τ ↔ cos τ * u.1 + sin τ * u.2 = 0 := by
@@ -273,8 +292,8 @@ theorem contactElementLine_injective : Injective contactElementLine := by
   simp only [zsmul_eq_mul, hk]
   ring
 
-/-- A nonzero covector of `ℝ²` vanishing on the contact element of angle class `θ` has kernel
-exactly that contact element. -/
+/-- A nonzero covector of $`\mathbb{R}^2` vanishing on the contact element of angle class {lean}`θ`
+has kernel exactly that contact element. -/
 theorem contactElementLine_eq_ker_of_le {θ : AddCircle π} {P : (ℝ × ℝ) →L[ℝ] ℝ}
     (hP : P ≠ 0) (h : contactElementLine θ ≤ LinearMap.ker (P : (ℝ × ℝ) →ₗ[ℝ] ℝ)) :
     contactElementLine θ = LinearMap.ker (P : (ℝ × ℝ) →ₗ[ℝ] ℝ) := by
@@ -300,9 +319,10 @@ theorem contactElementLine_eq_ker_of_le {θ : AddCircle π} {P : (ℝ × ℝ) �
 
 variable (z : (ℝ × ℝ) × AddCircle π)
 
-/-- The **contact structure of the space of contact elements** `ℝ² × AddCircle π` of the plane: at
-`(q, θ)`, the tangent vectors whose `ℝ²`-component lies on the contact element
-`contactElementLine θ`. -/
+/-- The *contact structure of the space of contact elements*
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)` of the plane: at $`(q, \theta)`, the tangent
+vectors whose $`\mathbb{R}^2`-component lies on the contact element
+{forward_lean}`contactElementLine θ`. -/
 def contactElementDistribution :
     Submodule ℝ (TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) z) :=
   (contactElementLine z.2).comap (LinearMap.fst ℝ (ℝ × ℝ) ℝ)
@@ -313,8 +333,10 @@ theorem mem_contactElementDistribution {v : TangentSpace (𝓘(ℝ, ℝ × ℝ).
     v ∈ contactElementDistribution z ↔ v.1 ∈ contactElementLine z.2 :=
   Iff.rfl
 
-/-- The quotient map `ℝ² × ℝ → ℝ² × AddCircle π` pulls the contact structure of the space of
-contact elements back to the kernel of `cos τ dx + sin τ dy`. -/
+/-- The quotient map
+$`\mathbb{R}^2 \times \mathbb{R} \to \mathbb{R}^2 \times \operatorname{AddCircle}(\pi)` pulls the
+contact structure of the space of contact elements back to the kernel of
+$`\cos \tau dx + \sin \tau dy`. -/
 theorem comap_mfderiv_contactElementDistribution :
     (fun p ↦ (contactElementDistribution (Prod.map id ((↑) : ℝ → AddCircle π) p)).comap
       (mfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ))
@@ -325,9 +347,10 @@ theorem comap_mfderiv_contactElementDistribution :
     SmoothForm.mem_kerDistribution, contactElementForm_apply]
   exact mem_contactElementDistribution.trans mem_contactElementLine_coe
 
-/-- **The space of contact elements of the plane is a contact manifold.** The hyperplane field of
-tangent vectors whose `ℝ²`-component lies on the contact element at their base point is a contact
-structure on `ℝ² × AddCircle π`, of every class `C^n` with `n ≤ ∞`. -/
+/-- *The space of contact elements of the plane is a contact manifold.* The hyperplane field of
+tangent vectors whose $`\mathbb{R}^2`-component lies on the contact element at their base point is a
+contact structure on $`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`, of every class $`C^n`
+with $`n \le \infty`. -/
 theorem isContactDistribution_contactElementDistribution {n : ℕ∞ω} [ENat.LEInfty n] :
     IsContactDistribution (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) n contactElementDistribution := by
   have h : IsContactDistribution (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ∞ contactElementDistribution := by
@@ -340,29 +363,32 @@ theorem isContactDistribution_contactElementDistribution {n : ℕ∞ω} [ENat.LE
 
 /-! ### The contact structure is not coorientable -/
 
-/-- The tangent vector `((cos τ, sin τ), 0)` of `ℝ² × AddCircle π` at `z`, normal to the contact
-element of angle `τ`. -/
+/-- The tangent vector {lean}`((cos τ, sin τ), 0)` of
+$`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)` at {lean}`z`, normal to the contact element of
+angle {lean}`τ`. -/
 private noncomputable def angleNormal (z : (ℝ × ℝ) × AddCircle π) (τ : ℝ) :
     TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) z :=
   (((cos τ, sin τ), 0) : (ℝ × ℝ) × ℝ)
 
-/-- The contact-element component of a tangent vector `v` minus a multiple of the normal
-`((cos τ, sin τ), 0)`. The vector operations of the tangent space of the model are those of
-`(ℝ × ℝ) × ℝ`. -/
+/-- The contact-element component of a tangent vector {lean}`v` minus a multiple of the normal
+{lean}`((cos τ, sin τ), 0)`. The vector operations of the tangent space of the model are those of
+$`(\mathbb{R} \times \mathbb{R}) \times \mathbb{R}`. -/
 private theorem sub_smul_angleNormal_fst {z : (ℝ × ℝ) × AddCircle π}
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) z) (c τ : ℝ) :
     (v - c • angleNormal z τ).1 = (v.1.1 - c * cos τ, v.1.2 - c * sin τ) :=
   rfl
 
-/-- The normal of the contact element of angle `τ + π` is the negative of that of angle `τ`. -/
+/-- The normal of the contact element of angle $`\tau + \pi` is the negative of that of angle
+{lean}`τ`. -/
 private theorem angleNormal_add_pi (z : (ℝ × ℝ) × AddCircle π) (τ : ℝ) :
     angleNormal z (τ + π) = -angleNormal z τ := by
   -- Negation on the tangent space of the model is negation on `(ℝ × ℝ) × ℝ`.
   change (((cos (τ + π), sin (τ + π)), 0) : (ℝ × ℝ) × ℝ) = -(((cos τ, sin τ), 0) : (ℝ × ℝ) × ℝ)
   simp [cos_add_pi, sin_add_pi]
 
-/-- A covector at `(q, τ)` annihilating the contact element of angle `τ` and vanishing on its normal
-`((cos τ, sin τ), 0)` is zero: the contact element and its normal span the tangent space. -/
+/-- A covector at $`(q, \tau)` annihilating the contact element of angle {lean}`τ` and vanishing on
+its normal {lean}`((cos τ, sin τ), 0)` is zero: the contact element and its normal span the tangent
+space. -/
 private theorem eq_zero_of_mem_annihilatorSpace_of_apply_angleNormal (q : ℝ × ℝ) (τ : ℝ)
     {σ : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((q, (τ : AddCircle π)) : (ℝ × ℝ) × AddCircle π)
       →L[ℝ] ℝ}
@@ -380,10 +406,10 @@ private theorem eq_zero_of_mem_annihilatorSpace_of_apply_angleNormal (q : ℝ ×
   rw [map_sub, map_smul, h₀, smul_zero, sub_zero] at h
   simpa using h
 
-/-- **The fibres of the space of contact elements have nontrivial contact line.** For every
-`q ∈ ℝ²`, the annihilator line of the contact structure has no continuous section vanishing nowhere
-along the circle `θ ↦ (q, θ)` of contact elements at `q`: the annihilator line, and with it the
-contact line `TM ⧸ ξ`, is not trivial along this circle. -/
+/-- *The fibres of the space of contact elements have nontrivial contact line.* For every
+$`q \in \mathbb{R}^2`, the annihilator line of the contact structure has no continuous section
+vanishing nowhere along the circle $`\theta \mapsto (q, \theta)` of contact elements at {lean}`q`:
+the annihilator line, and with it the contact line $`TM / \xi`, is not trivial along this circle. -/
 theorem not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk (q : ℝ × ℝ) :
     ¬ ∃ σ : Π θ : AddCircle π,
         TangentSpace (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((q, θ) : (ℝ × ℝ) × AddCircle π) →L[ℝ] ℝ,
@@ -431,10 +457,10 @@ theorem not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk
       rw [show π = 0 + π by ring, hdeck]; linarith, hpos.le⟩
     exact hg₀ τ hτ
 
-/-- **The space of contact elements is not coorientable.** Its contact structure is not the kernel
-of any smooth one-form on `ℝ² × AddCircle π` vanishing nowhere. See also
-`TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk` for the
-nontriviality of the contact line along each circle of contact elements. -/
+/-- *The space of contact elements is not coorientable.* Its contact structure is not the kernel of
+any smooth one-form on $`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)` vanishing nowhere. See
+also {name}`TauCeti.not_exists_continuous_annihilatorSpace_contactElementDistribution_prodMk` for
+the nontriviality of the contact line along each circle of contact elements. -/
 theorem not_exists_smoothForm_ker_eq_contactElementDistribution :
     ¬ ∃ β : SmoothForm (𝓘(ℝ, ℝ × ℝ).prod 𝓘(ℝ)) ((ℝ × ℝ) × AddCircle π) ℝ 1,
       ∀ z, β.val z ≠ 0 ∧ RoughForm.ker β.val z = contactElementDistribution z := by
@@ -460,10 +486,10 @@ theorem not_exists_isCoorientation_contactElementDistribution :
     (IsContactDistribution.exists_isContactForm_kerDistribution_eq_iff_exists_isCoorientation
       isContactDistribution_contactElementDistribution).2 h
 
-/-- **The contact line of the space of contact elements of the plane is not trivial.** The line
-bundle `TM ⧸ ξ` of the contact structure `ξ` of `ℝ² × AddCircle π`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has no smooth linear trivialization over the
-whole space. -/
+/-- *The contact line of the space of contact elements of the plane is not trivial.* The line bundle
+$`TM / \xi` of the contact structure $`\xi` of $`\mathbb{R}^2 \times \operatorname{AddCircle}(\pi)`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has no smooth linear trivialization over
+the whole space. -/
 theorem not_exists_trivialization_quotient_contactElementDistribution :
     letI hξ := (isContactDistribution_contactElementDistribution (n := ∞)).isContMDiffDistribution
     letI hk := (isContactDistribution_contactElementDistribution (n := ∞)).finrank_sub_one_add_one

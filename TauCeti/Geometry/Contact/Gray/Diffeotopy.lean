@@ -8,83 +8,91 @@ module
 public import TauCeti.Geometry.Contact.Gray.Relative
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Flow
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gray stability on closed manifolds, as a diffeotopy
 
-Let `M` be a compact manifold without boundary and let `α_t` be a smooth family of one-forms on
-`M`, represented by a smooth one-form `α` on `ℝ × M` whose slices `α_t = ι_t^* α` are the forms of
-the family. **Gray's stability theorem** says that if `α_t` is a contact form for every
-`t ∈ [0, 1]`, then there is a diffeotopy `Φ` of `M` (`TauCeti.Diffeotopy`), a smooth motion of `M`
-through diffeomorphisms starting at the identity, which carries the contact structures into each
-other up to a positive multiplier:
+Let $`M` be a compact manifold without boundary and let $`\alpha_t` be a smooth family of one-forms
+on $`M`, represented by a smooth one-form $`\alpha` on $`\mathbb{R} \times M` whose slices
+$`\alpha_t = \iota_t^* \alpha` are the forms of the family. *Gray's stability theorem* says that if
+$`\alpha_t` is a contact form for every $`t \in [0, 1]`, then there is a diffeotopy $`\Phi` of $`M`
+({name}`TauCeti.Diffeotopy`), a smooth motion of $`M` through diffeomorphisms starting at the
+identity, which carries the contact structures into each other up to a positive multiplier:
 
-`Φ_t^* α_t = g_t α_0` with `g_t > 0`, for every `t ∈ [0, 1]`
+$`\Phi_t^* \alpha_t = g_t \alpha_0` with $`g_t > 0`, for every $`t \in [0, 1]`
 
-(`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`). So every time slice `Φ_t` is a
-contactomorphism from `ker α_0` to `ker α_t` carrying the coorientation given by `α_0` to that
-given by `α_t` (`TauCeti.SmoothForm.exists_diffeotopy_preservesCoorientation`). A positive
-multiplier cannot be avoided: for `α_t = (1 + t) α_0` the contact volume `∫ α_t ∧ (dα_t)ⁿ` grows
-with `t`, while a diffeomorphism preserves it up to sign
-(`TauCeti.SmoothForm.IsContactForm.abs_eq_one_of_isStrictContactomorphism_smul`).
+({forward}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`). So every time slice
+$`\Phi_t` is a contactomorphism from $`\ker \alpha_0` to $`\ker \alpha_t` carrying the coorientation
+given by $`\alpha_0` to that given by $`\alpha_t`
+({forward}`TauCeti.SmoothForm.exists_diffeotopy_preservesCoorientation`). A positive multiplier
+cannot be avoided: for $`\alpha_t = (1 + t) \alpha_0` the contact volume
+$`\int \alpha_t \wedge (d\alpha_t)^n` grows with $`t`, while a diffeomorphism preserves it up to
+sign
+({name (scope := "TauCeti.Geometry.Contact.Volume.Integral")}`TauCeti.SmoothForm.IsContactForm.abs_eq_one_of_isStrictContactomorphism_smul`).
 
-When every slice of `α` is a contact form, the diffeotopy is the time-dependent flow of the Gray
-vector field from time `0` (`TauCeti.SmoothForm.grayDiffeotopy`), whose time slices are Gray's
-isotopy `TauCeti.SmoothForm.grayDiffeomorph` from time `0`
-(`TauCeti.SmoothForm.timeSlice_grayDiffeotopy`). They rescale the forms by
-`exp (∫₀ᵗ μ_u ∘ φ_{0,u} du)`, where `μ_u = (∂_t α_u)(R_{α_u})`
-(`TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`).
+When every slice of $`\alpha` is a contact form, the diffeotopy is the time-dependent flow of the
+Gray vector field from time $`0` ({forward}`TauCeti.SmoothForm.grayDiffeotopy`), whose time slices
+are Gray's isotopy {name}`TauCeti.SmoothForm.grayDiffeomorph` from time $`0`
+({forward}`TauCeti.SmoothForm.timeSlice_grayDiffeotopy`). They rescale the forms by
+$`\exp\left(\int_0^t \mu_u \circ \varphi_{0,u} \, du\right)`, where
+$`\mu_u = (\partial_t \alpha_u)(R_{\alpha_u})`
+({forward}`TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`).
 
-Only the times `t ∈ [0, 1]` are assumed to give contact forms. Since `M` is compact, the slices are
-then contact forms for all times of an open neighbourhood `U` of `[0, 1]`
-(`TauCeti.SmoothForm.isOpen_setOf_isContactForm_mpullback_prodMk`). A smooth map `ρ : ℝ → U` which
-is the identity near `[0, 1]` (`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`)
-reparametrizes the family to `α_(ρ t)`, all of whose slices are contact forms and which agrees
-with `α_t` for `t ∈ [0, 1]` (`TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap_id`). Gray's
+Only the times $`t \in [0, 1]` are assumed to give contact forms. Since $`M` is compact, the slices
+are then contact forms for all times of an open neighbourhood $`U` of $`[0, 1]`
+({name}`TauCeti.SmoothForm.isOpen_setOf_isContactForm_mpullback_prodMk`). A smooth map
+$`\rho : \mathbb{R} \to U` which is the identity near $`[0, 1]`
+({name}`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`) reparametrizes the family to
+$`\alpha_{\rho t}`, all of whose slices are contact forms and which agrees with $`\alpha_t` for
+$`t \in [0, 1]` ({name}`TauCeti.SmoothForm.mpullback_prodMk_mpullback_prodMap_id`). Gray's
 diffeotopy of the reparametrized family is the diffeotopy of the theorem.
 
 The same holds for contact structures without chosen contact forms or coorientations. Gray's
-diffeotopy of a smooth family of contact structures `ξ_t`
-(`TauCeti.IsContactDistributionFamily.grayDiffeotopy`), the flow of its Gray vector field from
-time `0`, carries `ξ_0` onto `ξ_t`
-(`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`).
-Now let `ξ_t`, `t ∈ ℝ`, be hyperplane fields which are only jointly smooth, the subspaces
-`0 × ξ_t(x)` forming a smooth distribution on `ℝ × M`, and which are contact structures for
-`t ∈ [0, 1]`. Near every time of `[0, 1]` and every point they have local defining families of
-contact forms, so by compactness of `M` they do near every time of an open neighbourhood of
-`[0, 1]`. Reparametrizing time into that neighbourhood as above gives a smooth family of contact
-structures agreeing with `ξ_t` for `t ∈ [0, 1]`, and its Gray diffeotopy carries `ξ_0` onto `ξ_t`
-for every `t ∈ [0, 1]` (`TauCeti.exists_diffeotopy_map_mfderiv_eq`).
+diffeotopy of a smooth family of contact structures $`\xi_t`
+({forward}`TauCeti.IsContactDistributionFamily.grayDiffeotopy`), the flow of its Gray vector field
+from time $`0`, carries $`\xi_0` onto $`\xi_t`
+({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`). Now let $`\xi_t`,
+$`t \in \mathbb{R}`, be hyperplane fields which are only jointly smooth, the subspaces
+$`0 \times \xi_t(x)` forming a smooth distribution on $`\mathbb{R} \times M`, and which are contact
+structures for $`t \in [0, 1]`. Near every time of $`[0, 1]` and every point they have local
+defining families of contact forms, so by compactness of $`M` they do near every time of an open
+neighbourhood of $`[0, 1]`. Reparametrizing time into that neighbourhood as above gives a smooth
+family of contact structures agreeing with $`\xi_t` for $`t \in [0, 1]`, and its Gray diffeotopy
+carries $`\xi_0` onto $`\xi_t` for every $`t \in [0, 1]`
+({forward}`TauCeti.exists_diffeotopy_map_mfderiv_eq`).
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.grayDiffeotopy`: Gray's diffeotopy of a smooth family of contact forms on a
-  compact manifold.
-* `TauCeti.IsContactDistributionFamily.grayDiffeotopy`: Gray's diffeotopy of a smooth family of
-  contact structures on a compact manifold.
+* {forward}`TauCeti.SmoothForm.grayDiffeotopy`: Gray's diffeotopy of a smooth family of contact
+  forms on a compact manifold.
+* {forward}`TauCeti.IsContactDistributionFamily.grayDiffeotopy`: Gray's diffeotopy of a smooth
+  family of contact structures on a compact manifold.
 
 ## Main results
 
-* `TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`: Gray's diffeotopy rescales the
-  forms by an explicit positive factor.
-* `TauCeti.SmoothForm.preservesCoorientation_timeSlice_grayDiffeotopy`: its time slices are
+* {forward}`TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`: Gray's diffeotopy rescales
+  the forms by an explicit positive factor.
+* {forward}`TauCeti.SmoothForm.preservesCoorientation_timeSlice_grayDiffeotopy`: its time slices are
   coorientation-preserving contactomorphisms.
-* `TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`: Gray's stability theorem on a
-  compact manifold, for a family of one-forms which are contact forms for `t ∈ [0, 1]`.
-* `TauCeti.SmoothForm.exists_diffeotopy_preservesCoorientation`: the same, in terms of
+* {forward}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`: Gray's stability theorem on
+  a compact manifold, for a family of one-forms which are contact forms for $`t \in [0, 1]`.
+* {forward}`TauCeti.SmoothForm.exists_diffeotopy_preservesCoorientation`: the same, in terms of
   coorientation-preserving contactomorphisms.
-* `TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`: Gray's diffeotopy of a smooth
-  family of contact structures carries `ξ_0` onto `ξ_t`.
-* `TauCeti.exists_diffeotopy_map_mfderiv_eq`: Gray's stability theorem on a compact manifold, for
-  jointly smooth hyperplane fields which are contact structures for `t ∈ [0, 1]`, with no
-  coorientation.
+* {forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`: Gray's diffeotopy of a
+  smooth family of contact structures carries $`\xi_0` onto $`\xi_t`.
+* {forward}`TauCeti.exists_diffeotopy_map_mfderiv_eq`: Gray's stability theorem on a compact
+  manifold, for jointly smooth hyperplane fields which are contact structures for $`t \in [0, 1]`,
+  with no coorientation.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability) and its proof.
-* J. W. Gray, *Some global properties of contact structures*, Ann. of Math. 69 (1959), 421–450.
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, lecture notes,
+* J. W. Gray, _Some global properties of contact structures_, Ann. of Math. 69 (1959), 421–450.
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, lecture notes,
   Theorem 3.10 (Gray stability for contact structures without coorientation).
 -/
 
@@ -108,29 +116,32 @@ section Diffeotopy
 
 variable (hc : ∀ t, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
 
-/-- **Gray's diffeotopy.** On a compact manifold without boundary, the time-dependent flow of the
-Gray vector field of a smooth family of contact forms `α_t`, from time `0` to times `t ∈ [0, 1]`,
-as a diffeotopy. Its time slices are Gray's isotopy from time `0`
-(`TauCeti.SmoothForm.timeSlice_grayDiffeotopy`), and they pull `α_t` back to a positive multiple of
-`α_0` (`TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`). -/
+/-- *Gray's diffeotopy.* On a compact manifold without boundary, the time-dependent flow of the Gray
+vector field of a smooth family of contact forms $`\alpha_t`, from time $`0` to times
+$`t \in [0, 1]`, as a diffeotopy. Its time slices are Gray's isotopy from time $`0`
+({forward}`TauCeti.SmoothForm.timeSlice_grayDiffeotopy`), and they pull $`\alpha_t` back to a
+positive multiple of $`\alpha_0`
+({forward}`TauCeti.SmoothForm.mpullback_timeSlice_grayDiffeotopy_apply`). -/
 def grayDiffeotopy : Diffeotopy I ∞ M :=
   timeDependentFlowDiffeotopy (n := ⊤) le_top (contMDiff_grayVectorField hc)
     (isCompleteVectorField_timeDependentSuspensionField_grayVectorField hc)
 
-/-- Gray's diffeotopy at time `t` is Gray's isotopy from time `0` to time `t`. -/
+/-- Gray's diffeotopy at time $`t` is Gray's isotopy from time $`0` to time $`t`. -/
 @[simp]
 theorem grayDiffeotopy_apply (p : unitInterval × M) :
     grayDiffeotopy hc p = grayDiffeomorph hc 0 p.1 p.2 :=
   (timeDependentFlowDiffeotopy_apply _ _ _ p).trans (grayDiffeomorph_apply hc 0 p.1 p.2).symm
 
-/-- The time-`t` slice of Gray's diffeotopy is Gray's isotopy from time `0` to time `t`. -/
+/-- The time-{lean}`t` slice of Gray's diffeotopy is Gray's isotopy from time $`0` to time
+{lean}`t`. -/
 theorem timeSlice_grayDiffeotopy (t : unitInterval) :
     ⇑((grayDiffeotopy hc).timeSlice t) = grayDiffeomorph hc 0 t :=
   funext fun x ↦ (Diffeotopy.timeSlice_apply _ t x).trans (grayDiffeotopy_apply hc (t, x))
 
-/-- **Gray's stability theorem, as a diffeotopy.** The time-`t` slice `φ_t` of Gray's diffeotopy
-rescales the forms: `φ_t^* α_t = exp (∫₀ᵗ μ_u ∘ φ_u du) α_0`, where `μ_u = (∂_t α_u)(R_{α_u})` is
-the Gray rate. -/
+/-- *Gray's stability theorem, as a diffeotopy.* The time-{lean}`t` slice $`\varphi_t` of Gray's
+diffeotopy rescales the forms:
+$`\varphi_t^* \alpha_t = \exp\left(\int_0^t \mu_u \circ \varphi_u \, du\right) \alpha_0`, where
+$`\mu_u = (\partial_t \alpha_u)(R_{\alpha_u})` is the Gray rate. -/
 theorem mpullback_timeSlice_grayDiffeotopy_apply (t : unitInterval) (x : M) :
     (mpullback ((grayDiffeotopy hc).timeSlice t) ((grayDiffeotopy hc).timeSlice t).contMDiff
         (mpullback (Prod.mk (t : ℝ)) (contMDiff_const.prodMk contMDiff_id) α)).val x =
@@ -139,8 +150,8 @@ theorem mpullback_timeSlice_grayDiffeotopy_apply (t : unitInterval) (x : M) :
   rw [coe_mpullback, timeSlice_grayDiffeotopy, ← coe_mpullback]
   exact mpullback_grayDiffeomorph_apply hc 0 t x
 
-/-- The time slices of Gray's diffeotopy are contactomorphisms from `ker α_0` to `ker α_t`,
-carrying the coorientation given by `α_0` to that given by `α_t`. -/
+/-- The time slices of Gray's diffeotopy are contactomorphisms from $`\ker \alpha_0` to
+$`\ker \alpha_t`, carrying the coorientation given by $`\alpha_0` to that given by $`\alpha_t`. -/
 theorem preservesCoorientation_timeSlice_grayDiffeotopy (t : unitInterval) :
     ((grayDiffeotopy hc).timeSlice t).PreservesCoorientation
       (mpullback (Prod.mk 0) (contMDiff_const.prodMk contMDiff_id) α)
@@ -150,13 +161,14 @@ theorem preservesCoorientation_timeSlice_grayDiffeotopy (t : unitInterval) :
 
 end Diffeotopy
 
-/-! ### Families which are contact on `[0, 1]` -/
+/-! ### Families which are contact on $`[0, 1]` -/
 
-/-- **Gray's stability theorem on a closed manifold.** Let `M` be compact, Hausdorff and without
-boundary, and let `α` be a smooth one-form on `ℝ × M` whose slice `α_t = ι_t^* α` is a contact form
-for every `t ∈ [0, 1]`. Then there are a diffeotopy `Φ` of `M` and a positive function `g` with
-`Φ_t^* α_t = g_t α_0` for every `t ∈ [0, 1]`. The slices at other times are not assumed to be
-contact forms. -/
+/-- *Gray's stability theorem on a closed manifold.* Let {lean}`M` be compact, Hausdorff and without
+boundary, and let {lean}`α` be a smooth one-form on $`\mathbb{R} \times M` whose slice
+$`\alpha_t = \iota_t^* \alpha` is a contact form for every $`t \in [0, 1]`. Then there are a
+diffeotopy $`\Phi` of {lean}`M` and a positive function $`g` with
+$`\Phi_t^* \alpha_t = g_t \alpha_0` for every $`t \in [0, 1]`. The slices at other times are not
+assumed to be contact forms. -/
 theorem exists_diffeotopy_mpullback_eq_pos_smul
     (hc : ∀ t ∈ Icc (0 : ℝ) 1,
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm) :
@@ -193,10 +205,11 @@ theorem exists_diffeotopy_mpullback_eq_pos_smul
     funext (Diffeotopy.timeSlice_apply _ t)] at h
   exact h
 
-/-- **Gray's stability theorem on a closed manifold, coorientation form.** Under the hypotheses of
-`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`, there is a diffeotopy of `M` whose
-time-`t` slice, for every `t ∈ [0, 1]`, is a contactomorphism from `ker α_0` to `ker α_t` carrying
-the coorientation given by `α_0` to that given by `α_t`. -/
+/-- *Gray's stability theorem on a closed manifold, coorientation form.* Under the hypotheses of
+{name}`TauCeti.SmoothForm.exists_diffeotopy_mpullback_eq_pos_smul`, there is a diffeotopy of
+{lean}`M` whose time-$`t` slice, for every $`t \in [0, 1]`, is a contactomorphism from
+$`\ker \alpha_0` to $`\ker \alpha_t` carrying the coorientation given by $`\alpha_0` to that given
+by $`\alpha_t`. -/
 theorem exists_diffeotopy_preservesCoorientation
     (hc : ∀ t ∈ Icc (0 : ℝ) 1,
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm) :
@@ -223,28 +236,29 @@ namespace IsContactDistributionFamily
 variable (hξ : IsContactDistributionFamily ξ)
 include hξ
 
-/-- **Gray's diffeotopy** of a smooth family of contact structures `ξ_t` on a compact manifold
-without boundary: the time-dependent flow of its Gray vector field from time `0` to times
-`t ∈ [0, 1]`, as a diffeotopy. Its time-`t` slice is Gray's isotopy from time `0`
-(`TauCeti.IsContactDistributionFamily.timeSlice_grayDiffeotopy`) and carries `ξ_0` onto `ξ_t`
-(`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`). -/
+/-- *Gray's diffeotopy* of a smooth family of contact structures $`\xi_t` on a compact manifold
+without boundary: the time-dependent flow of its Gray vector field from time $`0` to times
+$`t \in [0, 1]`, as a diffeotopy. Its time-$`t` slice is Gray's isotopy from time $`0`
+({forward}`TauCeti.IsContactDistributionFamily.timeSlice_grayDiffeotopy`) and carries $`\xi_0` onto
+$`\xi_t` ({forward}`TauCeti.IsContactDistributionFamily.map_mfderiv_grayDiffeotopy`). -/
 def grayDiffeotopy : Diffeotopy I ∞ M :=
   timeDependentFlowDiffeotopy (n := ⊤) le_top hξ.contMDiff_distributionGrayVectorField
     hξ.isCompleteVectorField_timeDependentSuspensionField_distributionGrayVectorField
 
-/-- Gray's diffeotopy at time `t` is Gray's isotopy from time `0` to time `t`. -/
+/-- Gray's diffeotopy at time $`t` is Gray's isotopy from time $`0` to time $`t`. -/
 @[simp]
 theorem grayDiffeotopy_apply (p : unitInterval × M) :
     hξ.grayDiffeotopy p = hξ.grayDiffeomorph 0 p.1 p.2 :=
   (timeDependentFlowDiffeotopy_apply _ _ _ p).trans (hξ.grayDiffeomorph_apply 0 p.1 p.2).symm
 
-/-- The time-`t` slice of Gray's diffeotopy is Gray's isotopy from time `0` to time `t`. -/
+/-- The time-{lean}`t` slice of Gray's diffeotopy is Gray's isotopy from time $`0` to time
+{lean}`t`. -/
 theorem timeSlice_grayDiffeotopy (t : unitInterval) :
     ⇑(hξ.grayDiffeotopy.timeSlice t) = hξ.grayDiffeomorph 0 t :=
   funext fun x ↦ (Diffeotopy.timeSlice_apply _ t x).trans (hξ.grayDiffeotopy_apply (t, x))
 
-/-- **Gray's stability theorem, as a diffeotopy.** At every time `t`, Gray's diffeotopy carries
-the contact structure `ξ_0` onto `ξ_t` at every point. -/
+/-- *Gray's stability theorem, as a diffeotopy.* At every time {lean}`t`, Gray's diffeotopy carries
+the contact structure $`\xi_0` onto $`\xi_t` at every point. -/
 theorem map_mfderiv_grayDiffeotopy (t : unitInterval) (x : M) :
     (ξ 0 x).map (mfderiv I I (fun y ↦ hξ.grayDiffeotopy (t, y)) x).toLinearMap =
       ξ t (hξ.grayDiffeotopy (t, x)) := by
@@ -255,14 +269,15 @@ theorem map_mfderiv_grayDiffeotopy (t : unitInterval) (x : M) :
 
 end IsContactDistributionFamily
 
-/-! ### Jointly smooth hyperplane fields which are contact on `[0, 1]` -/
+/-! ### Jointly smooth hyperplane fields which are contact on $`[0, 1]` -/
 
-/-- **Gray's stability theorem on a closed manifold, for contact structures.** Let `M` be compact,
-Hausdorff and without boundary, and let `ξ_t`, `t ∈ ℝ`, be hyperplane fields on `M`, jointly
-smooth in the sense that the subspaces `0 × ξ_t(x)` form a smooth distribution of rank `dim M - 1`
-on `ℝ × M`. If `ξ_t` is a contact structure for every `t ∈ [0, 1]`, then there is a diffeotopy `Φ`
-of `M` whose time-`t` slice carries `ξ_0` onto `ξ_t` for every `t ∈ [0, 1]`. No coorientation of
-the `ξ_t` is assumed, and the hyperplane fields at times outside `[0, 1]` need not be contact. -/
+/-- *Gray's stability theorem on a closed manifold, for contact structures.* Let {lean}`M` be
+compact, Hausdorff and without boundary, and let $`\xi_t`, $`t \in \mathbb{R}`, be hyperplane fields
+on {lean}`M`, jointly smooth in the sense that the subspaces $`0 \times \xi_t(x)` form a smooth
+distribution of rank $`\dim M - 1` on $`\mathbb{R} \times M`. If $`\xi_t` is a contact structure for
+every $`t \in [0, 1]`, then there is a diffeotopy $`\Phi` of {lean}`M` whose time-$`t` slice carries
+$`\xi_0` onto $`\xi_t` for every $`t \in [0, 1]`. No coorientation of the $`\xi_t` is assumed, and
+the hyperplane fields at times outside $`[0, 1]` need not be contact. -/
 theorem exists_diffeotopy_map_mfderiv_eq
     (hsmooth : IsContMDiffDistribution (𝓘(ℝ, ℝ).prod I) ∞ (Module.finrank ℝ E - 1)
       (fun p : ℝ × M ↦ (ξ p.1 p.2).map (LinearMap.inr ℝ ℝ E)))

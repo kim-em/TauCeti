@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 import TauCeti.Analysis.Convex.Between
 import TauCeti.LinearAlgebra.Alternating.Conormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Subdivision of one-dimensional intersection tests
 
@@ -18,9 +20,10 @@ cut avoids every cell with nonzero coefficient. An interior cut on a cell can co
 nonzero intersection twice. The subdivision theorems allow real offsets, unbounded cells
 and lineality.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`,
-`Mei/Geometry/Convex/PolyhedralCochain/ParameterSubdivision.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bf3986029ff4d3eb4025d4067489511b0724374e](https://github.com/yuma-mizuno-lean/Mei/commit/bf3986029ff4d3eb4025d4067489511b0724374e),
+[Mei/Geometry/Convex/PolyhedralCochain/ParameterSubdivision.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Convex/PolyhedralCochain/ParameterSubdivision.lean)
+(Apache 2.0).
 -/
 
 public section

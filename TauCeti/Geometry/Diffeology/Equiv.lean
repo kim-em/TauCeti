@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Geometry.Diffeology.Induced
 public import TauCeti.Geometry.Diffeology.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of diffeological spaces
 
-This file defines `TauCeti.Diffeology.DSmoothEquiv X Y`, the type of bundled diffeomorphisms
-between diffeological spaces `X` and `Y`: bijections that are smooth in both directions.
+This file defines {forward_lean}`TauCeti.Diffeology.DSmoothEquiv X Y`, the type of bundled
+diffeomorphisms between diffeological spaces $`X` and $`Y`: bijections that are smooth in both
+directions.
 
 Every diffeological diffeomorphism is both an induction and a subduction, preserves plots and
 smoothness under composition on either side, and induces a homeomorphism when both spaces carry
-topologies compatible with their D-topologies (`TauCeti.Diffeology.DSmoothEquiv.toHomeomorph`).
-Conversely, an induction defines a diffeomorphism onto its range with the subspace diffeology
-(`TauCeti.Diffeology.IsInduction.toDSmoothEquivRange`).
+topologies compatible with their D-topologies
+({forward}`TauCeti.Diffeology.DSmoothEquiv.toHomeomorph`). Conversely, an induction defines a
+diffeomorphism onto its range with the subspace diffeology
+({forward}`TauCeti.Diffeology.IsInduction.toDSmoothEquivRange`).
 
 ## Main declarations
 
-* `TauCeti.Diffeology.DSmoothEquiv`: bundled diffeomorphisms of diffeological spaces.
-* `TauCeti.Diffeology.DSmoothEquiv.refl`, `TauCeti.Diffeology.DSmoothEquiv.symm`,
-  `TauCeti.Diffeology.DSmoothEquiv.trans`: identity, inverse, and composition.
-* `TauCeti.Diffeology.DSmoothEquiv.prodCongr`, `TauCeti.Diffeology.DSmoothEquiv.prodComm`,
-  `TauCeti.Diffeology.DSmoothEquiv.prodAssoc`, `TauCeti.Diffeology.DSmoothEquiv.prodUnique`,
-  `TauCeti.Diffeology.DSmoothEquiv.uniqueProd`: product congruences, associator/commutator, and
-  unit laws for `[Unique _]` factors.
-* `TauCeti.Diffeology.DSmoothEquiv.quotientCongr`: diffeomorphism of quotient diffeologies induced
-  by a diffeomorphism carrying one equivalence relation onto another.
-* `TauCeti.Diffeology.DSmoothEquiv.instHomeomorphClass`,
-  `TauCeti.Diffeology.DSmoothEquiv.toHomeomorph`: `HomeomorphClass` instance and underlying
-  homeomorphism for spaces with compatible D-topologies.
-* `TauCeti.Diffeology.IsInduction.toDSmoothEquivRange`: diffeomorphism from the source of an
-  induction onto its range.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv`: bundled diffeomorphisms of diffeological spaces.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv.refl`, {forward}`TauCeti.Diffeology.DSmoothEquiv.symm`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.trans`: identity, inverse, and composition.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv.prodCongr`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.prodComm`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.prodAssoc`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.prodUnique`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.uniqueProd`: product congruences, associator/commutator,
+  and unit laws for {lean}`[Unique _]` factors.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv.quotientCongr`: diffeomorphism of quotient diffeologies
+  induced by a diffeomorphism carrying one equivalence relation onto another.
+* {forward}`TauCeti.Diffeology.DSmoothEquiv.instHomeomorphClass`,
+  {forward}`TauCeti.Diffeology.DSmoothEquiv.toHomeomorph`: {name}`HomeomorphClass` instance and
+  underlying homeomorphism for spaces with compatible D-topologies.
+* {forward}`TauCeti.Diffeology.IsInduction.toDSmoothEquivRange`: diffeomorphism from the source of
+  an induction onto its range.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 1, Articles 1.15–1.17 and 1.29.
 -/
 
@@ -76,10 +83,10 @@ instance instEquivLike : EquivLike (DSmoothEquiv X Y) X Y where
     cases e₁ with | mk f₁ _ _ => cases e₂ with | mk f₂ _ _ =>
     congr; exact Equiv.coe_fn_injective h
 
-/-- The coercion of `toEquiv` agrees with the `EquivLike` coercion. -/
+/-- The coercion of {name}`toEquiv` agrees with the {name}`EquivLike` coercion. -/
 @[simp, grind =] theorem coe_toEquiv (e : DSmoothEquiv X Y) : ⇑e.toEquiv = ⇑e := (rfl)
 
-/-- `toEquiv` is injective. -/
+/-- {name}`toEquiv` is injective. -/
 theorem toEquiv_injective : Injective (toEquiv : DSmoothEquiv X Y → (X ≃ Y)) :=
   fun _ _ h ↦ DFunLike.ext _ _ (Equiv.ext_iff.mp h)
 
@@ -224,7 +231,7 @@ def prodAssoc (X Y Z : Type*) [DiffeologicalSpace X] [DiffeologicalSpace Y]
     (prodAssoc X Y Z).symm p = ((p.1, p.2.1), p.2.2) := (rfl)
 
 /-- A diffeomorphism carrying one equivalence relation onto another induces a diffeomorphism of
-the quotients with their quotient diffeologies, lifting `Quotient.congr`. -/
+the quotients with their quotient diffeologies, lifting {name}`Quotient.congr`. -/
 def quotientCongr {s : Setoid X} {t : Setoid Y} (e : DSmoothEquiv X Y)
     (h : ∀ a b, s a b ↔ t (e a) (e b)) : DSmoothEquiv (Quotient s) (Quotient t) where
   toEquiv := Quotient.congr e.toEquiv h
@@ -310,7 +317,8 @@ namespace DSmoothEquiv
 
 variable (X Y : Type*) [DiffeologicalSpace X] [DiffeologicalSpace Y]
 
-/-- Right unit law `X × Y ≃ X` for the product diffeology when `Y` has a unique element. -/
+/-- Right unit law $`X \times Y \simeq X` for the product diffeology when {lean}`Y` has a unique
+element. -/
 def prodUnique [Unique Y] : DSmoothEquiv (X × Y) X :=
   ⟨Equiv.prodUnique X Y, dSmooth_fst, dSmooth_id.prodMk dSmooth_of_subsingleton⟩
 
@@ -321,7 +329,8 @@ def prodUnique [Unique Y] : DSmoothEquiv (X × Y) X :=
 @[simp] theorem toEquiv_prodUnique [Unique Y] :
     (prodUnique X Y).toEquiv = Equiv.prodUnique X Y := (rfl)
 
-/-- Left unit law `X × Y ≃ Y` for the product diffeology when `X` has a unique element. -/
+/-- Left unit law $`X \times Y \simeq Y` for the product diffeology when {lean}`X` has a unique
+element. -/
 def uniqueProd [Unique X] : DSmoothEquiv (X × Y) Y :=
   (prodComm X Y).trans (prodUnique Y X)
 

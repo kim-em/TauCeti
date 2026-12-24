@@ -13,63 +13,69 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 public import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Data.Set.InjOnUnion
 import TauCeti.Topology.Compactness.Injectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms form an open set of maps
 
-Let `M` be a compact boundaryless manifold modelled on a finite-dimensional space over `ℝ` or `ℂ`,
-let `N` be a Hausdorff manifold and let `1 ≤ n`. In the weak Whitney `C^n` topology on the maps
-`C^n⟮I, M; J, N⟯`, every map close enough to a `C^n` diffeomorphism `f₀ : M → N` is itself a `C^n`
-diffeomorphism (`Diffeomorph.eventually_exists_diffeomorph_coe_eq`). So the diffeomorphisms form
-an open subset of the space of `C^n` maps
-(`Diffeomorph.isOpen_range_toContMDiffMap`).
+Let $`M` be a compact boundaryless manifold modelled on a finite-dimensional space over
+$`\mathbb{R}` or $`\mathbb{C}`, let $`N` be a Hausdorff manifold and let $`1 \le n`. In the weak
+Whitney $`C^n` topology on the maps $`C^n\langle I, M; J, N \rangle`, every map close enough to a
+$`C^n` diffeomorphism $`f_0 : M \to N` is itself a $`C^n` diffeomorphism
+({forward}`Diffeomorph.eventually_exists_diffeomorph_coe_eq`). So the diffeomorphisms form an open
+subset of the space of $`C^n` maps ({forward}`Diffeomorph.isOpen_range_toContMDiffMap`).
 
-A typical use is a map built from a map `h` of `M` which depends continuously on `h` and is the
-identity when `h` is, such as the projection to `M` of the image of the graph `{(x, h x)}` under a
-fixed diffeomorphism of a neighbourhood of the diagonal of `M × M`: for `h` close to the identity
-such a map is close to the identity, hence a diffeomorphism.
+A typical use is a map built from a map $`h` of $`M` which depends continuously on $`h` and is the
+identity when $`h` is, such as the projection to $`M` of the image of the graph $`\{(x, h(x))\}`
+under a fixed diffeomorphism of a neighbourhood of the diagonal of $`M \times M`: for $`h` close to
+the identity such a map is close to the identity, hence a diffeomorphism.
 
-The same holds over a noncompact `M` for perturbations with compact support: every map close
-enough to `f₀` which agrees with `f₀` off a fixed compact set `S` is a diffeomorphism
-(`Diffeomorph.eventually_exists_diffeomorph_coe_eq_of_isCompact`). This is the form needed for maps
-of a noncompact manifold equal to the identity outside a common compact set, such as compactly
-supported symplectomorphisms read through a chart of the diagonal.
+The same holds over a noncompact $`M` for perturbations with compact support: every map close enough
+to $`f_0` which agrees with $`f_0` off a fixed compact set $`S` is a diffeomorphism
+({forward}`Diffeomorph.eventually_exists_diffeomorph_coe_eq_of_isCompact`). This is the form needed
+for maps of a noncompact manifold equal to the identity outside a common compact set, such as
+compactly supported symplectomorphisms read through a chart of the diagonal.
 
-**Local picture.** Fix `x ∈ M`, the extended charts `φ` at `x` and `ψ` at `f₀ x`, and the
-coordinate representative `u₀ = ψ ∘ f₀ ∘ φ⁻¹` near `c = φ x`. Its derivative `A` at `c` is
-invertible, and on `closedBall c r` the derivative of `u₀` stays within `K / 2` of `A`, where `K`
-is small against `‖A⁻¹‖⁻¹`. The coordinate derivatives of maps near `f₀` converge uniformly on
-`closedBall c r` (`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`), so for every
-`g` near `f₀` the representative `u = ψ ∘ g ∘ φ⁻¹` has derivative within `K` of `A` on the ball.
-By the mean value inequality `u` then approximates the linear map `A` on the ball in the
-sense of `ApproximatesLinearOn`, which makes it injective there (`ApproximatesLinearOn.injOn`) and
-onto a ball of fixed radius around `u c`
-(`ApproximatesLinearOn.surjOn_closedBall_of_nonlinearRightInverse`), and `u c` is close to
-`u₀ c`. Its derivative is invertible, being close to `A`. Hence, uniformly
-for `g` near `f₀`: `g` is injective on a fixed neighbourhood of `x`, has invertible differential
-there, and its image contains a fixed neighbourhood of `f₀ x`.
+*Local picture.* Fix $`x \in M`, the extended charts $`\varphi` at $`x` and $`\psi` at $`f_0 x`, and
+the coordinate representative $`u_0 = \psi \circ f_0 \circ \varphi^{-1}` near $`c = \varphi x`. Its
+derivative $`A` at $`c` is invertible, and on $`\operatorname{closedBall}(c, r)` the derivative of
+$`u_0` stays within $`K / 2` of $`A`, where $`K` is small against $`\|A^{-1}\|^{-1}`. The coordinate
+derivatives of maps near $`f_0` converge uniformly on $`\operatorname{closedBall}(c, r)`
+({name}`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`), so for every $`g` near
+$`f_0` the representative $`u = \psi \circ g \circ \varphi^{-1}` has derivative within $`K` of $`A`
+on the ball. By the mean value inequality $`u` then approximates the linear map $`A` on the ball in
+the sense of {name}`ApproximatesLinearOn`, which makes it injective there
+({name}`ApproximatesLinearOn.injOn`) and onto a ball of fixed radius around $`u(c)`
+({name}`ApproximatesLinearOn.surjOn_closedBall_of_nonlinearRightInverse`), and $`u(c)` is close to
+$`u_0 c`. Its derivative is invertible, being close to $`A`. Hence, uniformly for $`g` near $`f_0`:
+$`g` is injective on a fixed neighbourhood of $`x`, has invertible differential there, and its image
+contains a fixed neighbourhood of $`f_0 x`.
 
-**Global picture.** Compactness makes these local statements uniform on a compact neighbourhood
-`L` of `S` and on `f₀ '' S`: injectivity on a neighbourhood of every point and of the diagonal
-persists on `L` (`TauCeti.eventually_injOn_of_injOn_fst_prodMk`, applied to the evaluation map,
-which is continuous), the maps near `f₀` send `S` into `f₀ '' L`, have invertible differentials
-on `S`, and their images contain `f₀ '' S`. Off `S` a map agreeing with `f₀` is injective with
-invertible differentials, and it reaches every point off `f₀ '' S`. Two points with the same image
-therefore both lie in `L` unless both lie off `S`. A bijective local diffeomorphism is a
-diffeomorphism (`IsLocalDiffeomorph.diffeomorphOfBijective`). For compact `M` take `S = M`.
+*Global picture.* Compactness makes these local statements uniform on a compact neighbourhood $`L`
+of $`S` and on $`f_0 '' S`: injectivity on a neighbourhood of every point and of the diagonal
+persists on $`L` ({name}`TauCeti.eventually_injOn_of_injOn_fst_prodMk`, applied to the evaluation
+map, which is continuous), the maps near $`f_0` send $`S` into $`f_0 '' L`, have invertible
+differentials on $`S`, and their images contain $`f_0 '' S`. Off $`S` a map agreeing with $`f_0` is
+injective with invertible differentials, and it reaches every point off $`f_0 '' S`. Two points with
+the same image therefore both lie in $`L` unless both lie off $`S`. A bijective local diffeomorphism
+is a diffeomorphism ({name}`IsLocalDiffeomorph.diffeomorphOfBijective`). For compact $`M` take
+$`S = M`.
 
 ## Main results
 
-* `Diffeomorph.eventually_exists_diffeomorph_coe_eq_of_isCompact`: maps near a diffeomorphism in
-  the weak Whitney topology which agree with it off a fixed compact set are diffeomorphisms.
-* `Diffeomorph.eventually_exists_diffeomorph_coe_eq`: for compact `M`, maps near a diffeomorphism
-  in the weak Whitney topology are diffeomorphisms.
-* `Diffeomorph.isOpen_range_toContMDiffMap`: the diffeomorphisms form an open subset of the
-  `C^n` maps.
+* {forward}`Diffeomorph.eventually_exists_diffeomorph_coe_eq_of_isCompact`: maps near a
+  diffeomorphism in the weak Whitney topology which agree with it off a fixed compact set are
+  diffeomorphisms.
+* {forward}`Diffeomorph.eventually_exists_diffeomorph_coe_eq`: for compact $`M`, maps near a
+  diffeomorphism in the weak Whitney topology are diffeomorphisms.
+* {forward}`Diffeomorph.isOpen_range_toContMDiffMap`: the diffeomorphisms form an open subset of the
+  $`C^n` maps.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 2, §1 (the diffeomorphisms form an open set of maps).
 -/
 
@@ -90,10 +96,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
 
 omit [FiniteDimensional 𝕜 E] in
-/-- Let `A` be the derivative at `c = φ x` of the coordinate representative `ψ ∘ f₀ ∘ φ⁻¹` of `f₀`
-in the charts `φ` at `x` and `ψ` at `f₀ x`, and let `K > 0`. For some `r > 0`, `closedBall c r`
-lies in the chart target, its preimage is mapped by `f₀` into the source of `ψ`, and the derivative
-of `ψ ∘ f₀ ∘ φ⁻¹` stays within `K / 2` of `A` on it. -/
+/-- Let {lean}`A` be the derivative at $`c = \varphi x` of the coordinate representative
+$`\psi \circ f_0 \circ \varphi^{-1}` of {lean}`f₀` in the charts $`\varphi` at {lean}`x` and $`\psi`
+at {lean}`f₀ x`, and let $`K > 0`. For some $`r > 0`, $`\operatorname{closedBall}(c, r)` lies in the
+chart target, its preimage is mapped by {lean}`f₀` into the source of $`\psi`, and the derivative of
+$`\psi \circ f_0 \circ \varphi^{-1}` stays within $`K / 2` of {lean}`A` on it. -/
 private theorem exists_pos_forall_mem_closedBall (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) (x : M)
     {A : E →L[𝕜] F}
     (hA : A = fderiv 𝕜 (extChartAt J (f₀ x) ∘ f₀ ∘ (extChartAt I x).symm) (extChartAt I x x))
@@ -122,9 +129,10 @@ private theorem exists_pos_forall_mem_closedBall (f₀ : M ≃ₘ^n⟮I, J⟯ N)
   obtain ⟨hzT, hzs⟩ := hρD (Metric.mem_ball.2 (hz'.trans_le (min_le_right δ ρ)))
   exact ⟨hzT, hzs, hA ▸ hδc (hz'.trans_le (min_le_left δ ρ))⟩
 
-/-- On `closedBall c r` as in `exists_pos_forall_mem_closedBall`, every map `g` near `f₀` still
-carries the preimage of the ball into the target chart, and the derivative of its coordinate
-representative `ψ ∘ g ∘ φ⁻¹` stays within `K / 2` of that of `f₀`. -/
+/-- On $`\operatorname{closedBall}(c, r)` as in {name}`exists_pos_forall_mem_closedBall`, every map
+$`g` near {lean}`f₀` still carries the preimage of the ball into the target chart, and the
+derivative of its coordinate representative $`\psi \circ g \circ \varphi^{-1}` stays within $`K / 2`
+of that of {lean}`f₀`. -/
 private theorem eventually_forall_mem_closedBall (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) (x : M)
     {r : ℝ} (hr : ∀ z ∈ Metric.closedBall (extChartAt I x x) r, z ∈ (extChartAt I x).target ∧
       f₀ ((extChartAt I x).symm z) ∈ (extChartAt J (f₀ x)).source) {K : ℝ≥0} (hK : 0 < K) :
@@ -159,11 +167,13 @@ private theorem eventually_forall_mem_closedBall (f₀ : M ≃ₘ^n⟮I, J⟯ N)
     fderivWithin_of_isOpen hT (hCT hz)] at h
   exact ⟨(ContMDiffMap.mem_chartJetSet.1 hgs ⟨z, hCT hz⟩ hz).1, h⟩
 
-/-- **Uniform chart estimate.** Let `A` be the derivative at `c = φ x` of the coordinate
-representative `ψ ∘ f₀ ∘ φ⁻¹` of `f₀` in the charts `φ` at `x` and `ψ` at `f₀ x`, and let `K > 0`.
-Then for some `r > 0` and every map `g` near `f₀`, `closedBall c r` lies in the chart target and
-`g` maps its preimage into the source of `ψ`, the derivative of `ψ ∘ g ∘ φ⁻¹` stays within `K` of
-`A` on `ball c r`, and `ψ ∘ g ∘ φ⁻¹` approximates `A` there with constant `K`. -/
+/-- *Uniform chart estimate.* Let {lean}`A` be the derivative at $`c = \varphi x` of the coordinate
+representative $`\psi \circ f_0 \circ \varphi^{-1}` of {lean}`f₀` in the charts $`\varphi` at
+{lean}`x` and $`\psi` at {lean}`f₀ x`, and let $`K > 0`. Then for some $`r > 0` and every map $`g`
+near {lean}`f₀`, $`\operatorname{closedBall}(c, r)` lies in the chart target and $`g` maps its
+preimage into the source of $`\psi`, the derivative of $`\psi \circ g \circ \varphi^{-1}` stays
+within {lean}`K` of {lean}`A` on $`\operatorname{ball}(c, r)`, and
+$`\psi \circ g \circ \varphi^{-1}` approximates {lean}`A` there with constant {lean}`K`. -/
 private theorem exists_pos_eventually_approximatesLinearOn (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n)
     (x : M) {A : E →L[𝕜] F}
     (hA : A = fderiv 𝕜 (extChartAt J (f₀ x) ∘ f₀ ∘ (extChartAt I x).symm) (extChartAt I x x))
@@ -203,10 +213,10 @@ private theorem exists_pos_eventually_approximatesLinearOn (f₀ : M ≃ₘ^n⟮
     fun z hz ↦ (hbound z hz).le
 
 omit [I.Boundaryless] in
-/-- A map `g` whose coordinate representative `ψ ∘ g ∘ φ⁻¹` approximates an invertible linear map
-`A` closely enough on `ball c r`, with derivative there in a set of invertible maps, is
-injective with invertible differential on the preimage `φ⁻¹(ball c r)` of the ball in the chart
-domain. -/
+/-- A map {lean}`g` whose coordinate representative $`\psi \circ g \circ \varphi^{-1}` approximates
+an invertible linear map {lean}`A` closely enough on $`\operatorname{ball}(c, r)`, with derivative
+there in a set of invertible maps, is injective with invertible differential on the preimage
+$`\varphi^{-1}(\operatorname{ball}(c, r))` of the ball in the chart domain. -/
 private theorem injOn_and_isInvertible_mfderiv (hn : 1 ≤ n) {x : M} {y : N}
     {g : C^n⟮I, M; J, N⟯} {A : E ≃L[𝕜] F} {K : ℝ≥0} {r : ℝ}
     (hKN : Subsingleton E ∨ K < ‖(A.symm : F →L[𝕜] E)‖₊⁻¹)
@@ -249,8 +259,8 @@ private theorem injOn_and_isInvertible_mfderiv (hn : 1 ≤ n) {x : M} {y : N}
   exact (TauCeti.isInvertible_mfderiv_of_isInvertible_mfderiv_comp rfl hψd hgd hcomp).1
 
 omit [FiniteDimensional 𝕜 E] in
-/-- For an invertible linear map `A` and `ε > 0` there is `K > 0` below `ε` and, unless `E` is
-trivial, below `‖A⁻¹‖⁻¹`. -/
+/-- For an invertible linear map {lean}`A` and $`\varepsilon > 0` there is $`K > 0` below {lean}`ε`
+and, unless {lean}`E` is trivial, below $`\|A^{-1}\|^{-1}`. -/
 private theorem exists_pos_lt_and_lt_inv (A : E ≃L[𝕜] F) {ε : ℝ} (hε : 0 < ε) :
     ∃ K : ℝ≥0, 0 < K ∧ (K : ℝ) < ε ∧ (Subsingleton E ∨ K < ‖(A.symm : F →L[𝕜] E)‖₊⁻¹) := by
   set ε₂ : ℝ≥0 := ⟨ε / 2, (half_pos hε).le⟩
@@ -262,10 +272,13 @@ private theorem exists_pos_lt_and_lt_inv (A : E ≃L[𝕜] F) {ε : ℝ} (hε : 
       Or.inr ((min_le_right _ _).trans_lt (NNReal.half_lt_self (inv_pos.2 hN).ne'))⟩
 
 omit [I.Boundaryless] [IsManifold I n M] [IsManifold J n N] in
-/-- If the coordinate representative `ψ ∘ g ∘ φ⁻¹` of `g`, in the charts `φ` at `x` and `ψ` at `y`,
-approximates an invertible linear map `A` with constant `K` on `ball (φ x) r`, then the image
-of `g` contains the points `w` of the chart domain of `ψ` with `ψ w` within `ρ / 2` of `ψ y`, for
-`ρ = (‖A⁻¹‖⁻¹ - K) r / 2`, as soon as `ψ (g x)` is within `ρ / 2` of `ψ y`. -/
+/-- If the coordinate representative $`\psi \circ g \circ \varphi^{-1}` of {lean}`g`, in the charts
+$`\varphi` at {lean}`x` and $`\psi` at {lean}`y`, approximates an invertible linear map {lean}`A`
+with constant {lean}`K` on $`\operatorname{ball}(\varphi(x), r)`, then the image of {lean}`g`
+contains the points $`w` of the chart domain of $`\psi` with $`\psi w` within $`\rho / 2` of
+$`\psi y`, for $`\rho = (\|A^{-1}\|^{-1} - K) r / 2`, as soon as $`\psi(g(x))` is within $`\rho / 2`
+of $`\psi y`.
+-/
 private theorem inter_preimage_ball_subset_range {x : M} {y : N} {g : C^n⟮I, M; J, N⟯}
     {A : E ≃L[𝕜] F} {K : ℝ≥0} {r : ℝ} (hr : 0 < r)
     (hsrc : ∀ z ∈ Metric.closedBall (extChartAt I x x) r,
@@ -292,9 +305,9 @@ private theorem inter_preimage_ball_subset_range {x : M} {y : N} {g : C^n⟮I, M
     A.toNonlinearRightInverse (half_pos hr).le hsub hwρ
   exact ⟨φ.symm z, ψ.injOn (hsrc z (Metric.ball_subset_closedBall (hsub hz))) hw.1 hzw⟩
 
-/-- **Local stability of diffeomorphisms.** For every point `x`, uniformly for maps `g` near a
-diffeomorphism `f₀`, `g` is injective with invertible differential on a fixed neighbourhood of
-`x`, and its image contains a fixed neighbourhood of `f₀ x`. -/
+/-- *Local stability of diffeomorphisms.* For every point {lean}`x`, uniformly for maps $`g` near a
+diffeomorphism {lean}`f₀`, $`g` is injective with invertible differential on a fixed neighbourhood
+of {lean}`x`, and its image contains a fixed neighbourhood of {lean}`f₀ x`. -/
 private theorem exists_nhds_eventually_injOn (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) (x : M) :
     ∃ O ∈ 𝓝 x, ∃ Y ∈ 𝓝 (f₀ x), ∀ᶠ g : C^n⟮I, M; J, N⟯ in 𝓝 f₀.toContMDiffMap,
       InjOn g O ∧ (∀ p ∈ O, (mfderiv I J g p).IsInvertible) ∧ Y ⊆ range g := by
@@ -349,11 +362,12 @@ private theorem exists_nhds_eventually_injOn (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn
 
 variable [T2Space N]
 
-/-- **Diffeomorphisms are stable under small compactly supported perturbations.** Let `M` be a
-boundaryless manifold modelled on a finite-dimensional space over `ℝ` or `ℂ`, let `N` be
-Hausdorff, `1 ≤ n`, and let `S ⊆ M` be compact. Every `C^n` map `M → N` close enough to a `C^n`
-diffeomorphism `f₀` in the weak Whitney topology which agrees with `f₀` off `S` is a `C^n`
-diffeomorphism. The manifold `M` need not be compact. -/
+/-- *Diffeomorphisms are stable under small compactly supported perturbations.* Let {lean}`M` be a
+boundaryless manifold modelled on a finite-dimensional space over $`\mathbb{R}` or $`\mathbb{C}`,
+let {lean}`N` be Hausdorff, $`1 \le n`, and let $`S \subseteq M` be compact. Every $`C^n` map
+$`M \to N` close enough to a $`C^n` diffeomorphism {lean}`f₀` in the weak Whitney topology which
+agrees with {lean}`f₀` off {lean}`S` is a $`C^n` diffeomorphism. The manifold {lean}`M` need not be
+compact. -/
 theorem eventually_exists_diffeomorph_coe_eq_of_isCompact (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n)
     {S : Set M} (hS : IsCompact S) :
     ∀ᶠ g : C^n⟮I, M; J, N⟯ in 𝓝 f₀.toContMDiffMap,
@@ -411,20 +425,21 @@ theorem eventually_exists_diffeomorph_coe_eq_of_isCompact (f₀ : M ≃ₘ^n⟮I
 
 variable [CompactSpace M]
 
-/-- **Diffeomorphisms are stable under small perturbations in the weak Whitney topology.** Let `M`
-be a compact boundaryless manifold modelled on a finite-dimensional space over `ℝ` or `ℂ`, let `N`
-be Hausdorff and `1 ≤ n`. Every `C^n` map `M → N` close enough to a `C^n` diffeomorphism `f₀` in
-the weak Whitney topology is a `C^n` diffeomorphism. -/
+/-- *Diffeomorphisms are stable under small perturbations in the weak Whitney topology.* Let
+{lean}`M` be a compact boundaryless manifold modelled on a finite-dimensional space over
+$`\mathbb{R}` or $`\mathbb{C}`, let {lean}`N` be Hausdorff and $`1 \le n`. Every $`C^n` map
+$`M \to N` close enough to a $`C^n` diffeomorphism {lean}`f₀` in the weak Whitney topology is a
+$`C^n` diffeomorphism. -/
 theorem eventually_exists_diffeomorph_coe_eq (f₀ : M ≃ₘ^n⟮I, J⟯ N) (hn : 1 ≤ n) :
     ∀ᶠ g : C^n⟮I, M; J, N⟯ in 𝓝 f₀.toContMDiffMap, ∃ f : M ≃ₘ^n⟮I, J⟯ N, ⇑f = ⇑g := by
   filter_upwards [eventually_exists_diffeomorph_coe_eq_of_isCompact f₀ hn isCompact_univ]
     with g hg
   exact hg fun x hx ↦ absurd (mem_univ x) hx
 
-/-- **The diffeomorphisms form an open set of maps.** For a compact boundaryless manifold `M`
-modelled on a finite-dimensional space over `ℝ` or `ℂ`, a Hausdorff manifold `N` and `1 ≤ n`, the
-`C^n` diffeomorphisms `M → N` form an open subset of the `C^n` maps in the weak Whitney
-topology. -/
+/-- *The diffeomorphisms form an open set of maps.* For a compact boundaryless manifold {lean}`M`
+modelled on a finite-dimensional space over $`\mathbb{R}` or $`\mathbb{C}`, a Hausdorff manifold
+{lean}`N` and $`1 \le n`, the $`C^n` diffeomorphisms $`M \to N` form an open subset of the $`C^n`
+maps in the weak Whitney topology. -/
 theorem isOpen_range_toContMDiffMap (hn : 1 ≤ n) :
     IsOpen (range (toContMDiffMap : (M ≃ₘ^n⟮I, J⟯ N) → C^n⟮I, M; J, N⟯)) := by
   refine isOpen_iff_mem_nhds.2 ?_

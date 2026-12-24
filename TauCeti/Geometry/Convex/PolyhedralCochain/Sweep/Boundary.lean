@@ -8,22 +8,31 @@ module
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Transverse.Coboundary
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Cochain
 import TauCeti.Analysis.Convex.Sweep.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a transverse polyhedral sweep
 
-The signed facets of a transverse negative-ray sweep are the original cell and the
-sweeps of its facets, all with reversed orientations. This gives
-`OrientedCell.cellCoboundary_sweep`, the identity on generators underlying the sweep
-homotopy.
+The signed facets of a transverse negative-ray sweep are the original cell and the sweeps of its
+facets, all with reversed orientations. This gives
+{forward (full := TauCeti.OrientedCell.cellCoboundary_sweep)}`OrientedCell.cellCoboundary_sweep`,
+the identity on generators underlying the sweep homotopy.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Prism.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Sweep/{SideFacet,Boundary}.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Prism.lean][Prism],
+[Mei/Geometry/Convex/PolyhedralCochain/Sweep/SideFacet.lean][SideFacet] and
+[Mei/Geometry/Convex/PolyhedralCochain/Sweep/Boundary.lean][MeiBoundary] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Prism]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Prism.lean
+[SideFacet]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/SideFacet.lean
+[MeiBoundary]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Boundary.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

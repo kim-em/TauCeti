@@ -10,51 +10,57 @@ public import TauCeti.Geometry.Contact.Standard
 public import TauCeti.Topology.Codiscrete
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendrian curves in the standard contact space and their fronts
 
-The standard contact form on `V × V × ℝ`, with coordinates `(q, p, z)`, is
-`α = dz - ⟪p, dq⟫` (`TauCeti.innerProductContactForm`). A differentiable curve
-`t ↦ (q t, p t, z t)` is horizontal for its kernel exactly when
+The standard contact form on $`V \times V \times \mathbb{R}`, with coordinates $`(q, p, z)`, is
+$`\alpha = dz - \langle p, dq \rangle` ({name}`TauCeti.innerProductContactForm`). A differentiable
+curve $`t \mapsto (q t, p t, z t)` is horizontal for its kernel exactly when
 
-`z' = ⟪p, q'⟫`
+$`z' = \langle p, q' \rangle`
 
-at every time (`TauCeti.isHorizontalMap_innerProductContactForm_iff`).
+at every time ({forward}`TauCeti.isHorizontalMap_innerProductContactForm_iff`).
 
-This file specialises to `V = ℝ`, the space `ℝ³` with the form `dz - p dq`, where a curve
-`(q, p, z)` is horizontal exactly when `z' = p q'`
-(`TauCeti.isHorizontalMap_innerProductContactForm_real_iff`). A smooth curve is then a Legendrian
-immersion exactly when moreover `(q', p') ≠ 0` at every time
-(`TauCeti.isLegendrianImmersion_innerProductContactForm_real_iff`).
+This file specialises to $`V = \mathbb{R}`, the space $`\mathbb{R}^3` with the form $`dz - p\, dq`,
+where a curve $`(q, p, z)` is horizontal exactly when $`z' = p q'`
+({forward}`TauCeti.isHorizontalMap_innerProductContactForm_real_iff`). A smooth curve is then a
+Legendrian immersion exactly when moreover $`(q', p') \ne 0` at every time
+({forward}`TauCeti.isLegendrianImmersion_innerProductContactForm_real_iff`).
 
-The **front** of a curve `(q, p, z)` is its projection `t ↦ (q t, z t)` to the `(q, z)`-plane.
-Along a horizontal curve the front has velocity `(q', p q')`, so it is singular exactly where
-`q' = 0` (`TauCeti.deriv_prodMk_eq_zero_iff_of_isHorizontalMap_innerProductContactForm`). Where it
-is regular it determines the momentum as its slope, `p = z' / q'`
-(`TauCeti.eq_div_deriv_of_isHorizontalMap_innerProductContactForm`). In particular a curve whose
-front is the graph of a function `f`, `t ↦ (t, p t, f t)`, is horizontal exactly when `p = f'`, so
-that it is the one-jet `t ↦ (t, f' t, f t)`
-(`TauCeti.isHorizontalMap_innerProductContactForm_graph_iff`), a Legendrian embedding when `f` is
-smooth (`TauCeti.isLegendrianEmbedding_innerProductContactForm_oneJet`).
+The *front* of a curve $`(q, p, z)` is its projection $`t \mapsto (q t, z t)` to the
+$`(q, z)`-plane. Along a horizontal curve the front has velocity $`(q', p q')`, so it is singular
+exactly where $`q' = 0`
+({forward}`TauCeti.deriv_prodMk_eq_zero_iff_of_isHorizontalMap_innerProductContactForm`). Where it
+is regular it determines the momentum as its slope, $`p = z' / q'`
+({forward}`TauCeti.eq_div_deriv_of_isHorizontalMap_innerProductContactForm`). In particular a curve
+whose front is the graph of a function $`f`, $`t \mapsto (t, p t, f t)`, is horizontal exactly when
+$`p = f'`, so that it is the one-jet $`t \mapsto (t, f' t, f t)`
+({forward}`TauCeti.isHorizontalMap_innerProductContactForm_graph_iff`), a Legendrian embedding when
+$`f` is smooth ({forward}`TauCeti.isLegendrianEmbedding_innerProductContactForm_oneJet`).
 
-Curves are parametrized by `ℝ`, which is diffeomorphic to every open interval; horizontality does
-not depend on the parametrization (`TauCeti.isHorizontalMap_comp_diffeomorph_iff`).
+Curves are parametrized by $`\mathbb{R}`, which is diffeomorphic to every open interval;
+horizontality does not depend on the parametrization
+({name}`TauCeti.isHorizontalMap_comp_diffeomorph_iff`).
 
-Since the momentum is continuous, a horizontal curve whose front is regular on a dense set of
-times, for instance outside a closed discrete set, is determined by its front
-(`TauCeti.eq_of_isHorizontalMap_innerProductContactForm_of_dense`,
-`TauCeti.eq_of_isHorizontalMap_innerProductContactForm_of_codiscrete`). Without that condition it
-is not: the lines `t ↦ (0, c t, 0)` along the momentum axis are Legendrian embeddings for every
-`c ≠ 0` (`TauCeti.isLegendrianEmbedding_innerProductContactForm_momentumLine`), and they all have
-the one-point front `(0, 0)`.
+Since the momentum is continuous, a horizontal curve whose front is regular on a dense set of times,
+for instance outside a closed discrete set, is determined by its front
+({forward}`TauCeti.eq_of_isHorizontalMap_innerProductContactForm_of_dense`,
+{forward}`TauCeti.eq_of_isHorizontalMap_innerProductContactForm_of_codiscrete`). Without that
+condition it is not: the lines $`t \mapsto (0, c t, 0)` along the momentum axis are Legendrian
+embeddings for every $`c \ne 0`
+({forward}`TauCeti.isLegendrianEmbedding_innerProductContactForm_momentumLine`), and they all have
+the one-point front $`(0, 0)`.
 
 ## References
 
-* H. Geiges, *Contact geometry*, in Handbook of Differential Geometry, vol. 2, North-Holland,
+* H. Geiges, _Contact geometry_, in Handbook of Differential Geometry, vol. 2, North-Holland,
   2006, 315–382, arXiv:math/0307242, Lemma 2.45 (a Legendrian curve is determined by its front;
-  stated there for the form `dz + x dy`, which is `dz - p dq` in the coordinates
-  `(x, y) = (-p, q)`).
+  stated there for the form $`dz + x\, dy`, which is $`dz - p\, dq` in the coordinates
+  $`(x, y) = (-p, q)`).
 -/
 
 public section
@@ -69,9 +75,10 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {q p : ℝ → V} {z : ℝ → ℝ} {t : ℝ} {q' p' : V} {z' : ℝ}
 
-/-- The tangent image of a curve `(q, p, z)` in `V × V × ℝ` at a time `t` where its components
-have derivatives `q'`, `p'` and `z'` lies in the kernel of the standard contact form
-`dz - ⟪p, dq⟫` exactly when `z' = ⟪p, q'⟫`. -/
+/-- The tangent image of a curve $`(q, p, z)` in $`V \times V \times \mathbb{R}` at a time {lean}`t`
+where its components have derivatives {lean}`q'`, {lean}`p'` and {lean}`z'` lies in the kernel of
+the standard contact form $`dz - \langle p, dq \rangle` exactly when $`z' = \langle p, q' \rangle`.
+-/
 theorem range_mfderiv_le_kerDistribution_innerProductContactForm_iff
     (hq : HasDerivAt q q' t) (hp : HasDerivAt p p' t) (hz : HasDerivAt z z' t) :
     LinearMap.range (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, V × V × ℝ) (fun s ↦ (q s, p s, z s)) t).toLinearMap ≤
@@ -94,8 +101,9 @@ theorem range_mfderiv_le_kerDistribution_innerProductContactForm_iff
   · rw [hv c]
     simp [h, inner_smul_right]
 
-/-- A differentiable curve `t ↦ (q t, p t, z t)` in `V × V × ℝ` is horizontal for the standard
-contact structure `ker (dz - ⟪p, dq⟫)` exactly when `z' = ⟪p, q'⟫` at every time. -/
+/-- A differentiable curve $`t \mapsto (q t, p t, z t)` in $`V \times V \times \mathbb{R}` is
+horizontal for the standard contact structure $`\ker(dz - \langle p, dq \rangle)` exactly when
+$`z' = \langle p, q' \rangle` at every time. -/
 theorem isHorizontalMap_innerProductContactForm_iff (hq : Differentiable ℝ q)
     (hp : Differentiable ℝ p) (hz : Differentiable ℝ z) :
     IsHorizontalMap 𝓘(ℝ, ℝ) (innerProductContactForm V).kerDistribution
@@ -111,8 +119,8 @@ section Real
 
 variable {q p z : ℝ → ℝ}
 
-/-- On `ℝ³` with the contact form `dz - p dq`, a differentiable curve `t ↦ (q t, p t, z t)` is
-horizontal exactly when `z' = p q'` at every time. -/
+/-- On $`\mathbb{R}^3` with the contact form $`dz - p\, dq`, a differentiable curve
+$`t \mapsto (q t, p t, z t)` is horizontal exactly when $`z' = p q'` at every time. -/
 theorem isHorizontalMap_innerProductContactForm_real_iff (hq : Differentiable ℝ q)
     (hp : Differentiable ℝ p) (hz : Differentiable ℝ z) :
     IsHorizontalMap 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -120,9 +128,10 @@ theorem isHorizontalMap_innerProductContactForm_real_iff (hq : Differentiable �
       ∀ t, deriv z t = p t * deriv q t := by
   simp only [isHorizontalMap_innerProductContactForm_iff hq hp hz, Real.inner_apply]
 
-/-- On `ℝ³` with the contact form `dz - p dq`, a smooth curve `t ↦ (q t, p t, z t)` is a Legendrian
-immersion exactly when `z' = p q'` and `(q', p') ≠ 0` at every time. Since `z'` is determined by
-`q'`, the velocity `(q', p', z')` vanishes exactly when `q'` and `p'` do. -/
+/-- On $`\mathbb{R}^3` with the contact form $`dz - p\, dq`, a smooth curve
+$`t \mapsto (q t, p t, z t)` is a Legendrian immersion exactly when $`z' = p q'` and
+$`(q', p') \ne 0` at every time. Since $`z'` is determined by $`q'`, the velocity $`(q', p', z')`
+vanishes exactly when $`q'` and $`p'` do. -/
 theorem isLegendrianImmersion_innerProductContactForm_real_iff (hq : ContDiff ℝ ∞ q)
     (hp : ContDiff ℝ ∞ p) (hz : ContDiff ℝ ∞ z) :
     IsLegendrianImmersion 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -156,8 +165,8 @@ theorem isLegendrianImmersion_innerProductContactForm_real_iff (hq : ContDiff �
     · exact h1 h0.2.1
   · simp
 
-/-- Along a horizontal curve of `ℝ³`, the front `t ↦ (q t, z t)` has velocity `(q', p q')`, so it
-is singular exactly at the times where `q' = 0`. -/
+/-- Along a horizontal curve of $`\mathbb{R}^3`, the front $`t \mapsto (q t, z t)` has velocity
+$`(q', p q')`, so it is singular exactly at the times where $`q' = 0`. -/
 theorem deriv_prodMk_eq_zero_iff_of_isHorizontalMap_innerProductContactForm
     (hq : Differentiable ℝ q) (hp : Differentiable ℝ p) (hz : Differentiable ℝ z)
     (h : IsHorizontalMap 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -169,8 +178,9 @@ theorem deriv_prodMk_eq_zero_iff_of_isHorizontalMap_innerProductContactForm
     Prod.mk_eq_zero]
   exact ⟨And.left, fun h0 ↦ ⟨h0, by rw [h0, mul_zero]⟩⟩
 
-/-- **The front determines the momentum where it is regular.** Along a horizontal curve of `ℝ³`,
-at a time where `q' ≠ 0` the momentum is the slope `p = z' / q'` of the front. -/
+/-- *The front determines the momentum where it is regular.* Along a horizontal curve of
+$`\mathbb{R}^3`, at a time where $`q' \ne 0` the momentum is the slope $`p = z' / q'` of the front.
+-/
 theorem eq_div_deriv_of_isHorizontalMap_innerProductContactForm
     (hq : Differentiable ℝ q) (hp : Differentiable ℝ p) (hz : Differentiable ℝ z)
     (h : IsHorizontalMap 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -179,8 +189,9 @@ theorem eq_div_deriv_of_isHorizontalMap_innerProductContactForm
   rw [(isHorizontalMap_innerProductContactForm_real_iff hq hp hz).1 h t,
     mul_div_cancel_right₀ _ ht]
 
-/-- **Fronts that are graphs.** A curve `t ↦ (t, p t, f t)` of `ℝ³`, whose front is the graph of
-`f`, is horizontal exactly when `p = f'`, that is, when it is the one-jet `t ↦ (t, f' t, f t)`. -/
+/-- *Fronts that are graphs.* A curve $`t \mapsto (t, p t, f t)` of $`\mathbb{R}^3`, whose front is
+the graph of {lean}`f`, is horizontal exactly when $`p = f'`, that is, when it is the one-jet
+$`t \mapsto (t, f' t, f t)`. -/
 theorem isHorizontalMap_innerProductContactForm_graph_iff {f : ℝ → ℝ} (hp : Differentiable ℝ p)
     (hf : Differentiable ℝ f) :
     IsHorizontalMap 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -189,8 +200,8 @@ theorem isHorizontalMap_innerProductContactForm_graph_iff {f : ℝ → ℝ} (hp 
     funext_iff]
   simp [eq_comm]
 
-/-- The one-jet `t ↦ (t, f' t, f t)` of a smooth function `f` is a Legendrian embedding of `ℝ`
-into `ℝ³` with the contact form `dz - p dq`. -/
+/-- The one-jet $`t \mapsto (t, f' t, f t)` of a smooth function {lean}`f` is a Legendrian embedding
+of $`\mathbb{R}` into $`\mathbb{R}^3` with the contact form $`dz - p\, dq`. -/
 theorem isLegendrianEmbedding_innerProductContactForm_oneJet {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) :
     IsLegendrianEmbedding 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
@@ -201,10 +212,10 @@ theorem isLegendrianEmbedding_innerProductContactForm_oneJet {f : ℝ → ℝ}
   exact Function.LeftInverse.isEmbedding (f := Prod.fst) (fun _ ↦ rfl) continuous_fst
     (continuous_id.prodMk (hf'.continuous.prodMk hf.continuous))
 
-/-- **A Legendrian curve is determined by its front** (Geiges, Lemma 2.45). Two differentiable
-horizontal curves `(q, p₁, z)` and `(q, p₂, z)` of `ℝ³` with the same front `(q, z)` coincide when
-the front is regular, `q' ≠ 0`, on a dense set of times: there `p₁ = z' / q' = p₂`, and the
-momenta are continuous. -/
+/-- *A Legendrian curve is determined by its front* (Geiges, Lemma 2.45). Two differentiable
+horizontal curves $`(q, p_1, z)` and $`(q, p_2, z)` of $`\mathbb{R}^3` with the same front $`(q, z)`
+coincide when the front is regular, $`q' \ne 0`, on a dense set of times: there
+$`p_1 = z' / q' = p_2`, and the momenta are continuous. -/
 theorem eq_of_isHorizontalMap_innerProductContactForm_of_dense {p₁ p₂ : ℝ → ℝ}
     (hq : Differentiable ℝ q) (hp₁ : Differentiable ℝ p₁) (hp₂ : Differentiable ℝ p₂)
     (hz : Differentiable ℝ z)
@@ -218,9 +229,9 @@ theorem eq_of_isHorizontalMap_innerProductContactForm_of_dense {p₁ p₂ : ℝ 
   rw [eq_div_deriv_of_isHorizontalMap_innerProductContactForm hq hp₁ hz h₁ ht,
     eq_div_deriv_of_isHorizontalMap_innerProductContactForm hq hp₂ hz h₂ ht]
 
-/-- **A Legendrian curve is determined by its front** (Geiges, Lemma 2.45). Two differentiable
-horizontal curves `(q, p₁, z)` and `(q, p₂, z)` of `ℝ³` with the same front `(q, z)` coincide when
-the front is regular, `q' ≠ 0`, outside a discrete closed set of times. -/
+/-- *A Legendrian curve is determined by its front* (Geiges, Lemma 2.45). Two differentiable
+horizontal curves $`(q, p_1, z)` and $`(q, p_2, z)` of $`\mathbb{R}^3` with the same front $`(q, z)`
+coincide when the front is regular, $`q' \ne 0`, outside a discrete closed set of times. -/
 theorem eq_of_isHorizontalMap_innerProductContactForm_of_codiscrete {p₁ p₂ : ℝ → ℝ}
     (hq : Differentiable ℝ q) (hp₁ : Differentiable ℝ p₁) (hp₂ : Differentiable ℝ p₂)
     (hz : Differentiable ℝ z)
@@ -234,10 +245,11 @@ theorem eq_of_isHorizontalMap_innerProductContactForm_of_codiscrete {p₁ p₂ :
   rw [dense_iff_closure_eq, ← univ_subset_iff]
   simpa using isOpen_univ.subset_closure_inter_of_mem_codiscreteWithin hcod
 
-/-- For `c ≠ 0`, the line `t ↦ (0, c t, 0)` along the momentum axis is a Legendrian embedding of
-`ℝ` into `ℝ³` with the contact form `dz - p dq`. Its front is the single point `(0, 0)`, so for
-`c = 1` and `c = 2` two different Legendrian embeddings have the same front: without regularity of
-the front on a dense set, a Legendrian curve is not determined by its front. -/
+/-- For $`c \ne 0`, the line $`t \mapsto (0, c t, 0)` along the momentum axis is a Legendrian
+embedding of $`\mathbb{R}` into $`\mathbb{R}^3` with the contact form $`dz - p\, dq`. Its front is
+the single point $`(0, 0)`, so for $`c = 1` and $`c = 2` two different Legendrian embeddings have
+the same front: without regularity of the front on a dense set, a Legendrian curve is not determined
+by its front. -/
 theorem isLegendrianEmbedding_innerProductContactForm_momentumLine {c : ℝ} (hc : c ≠ 0) :
     IsLegendrianEmbedding 𝓘(ℝ, ℝ) (innerProductContactForm ℝ).kerDistribution
       (fun t ↦ ((0 : ℝ), c * t, (0 : ℝ))) := by

@@ -11,107 +11,114 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gray stability for families of contact forms
 
-A smooth time-dependent family of one-forms `α_t` on a manifold `M` is represented by a single
-smooth one-form `α` on `ℝ × M`, whose slices `α_t = ι_t^* α` are the forms of the family, and
-whose time derivative `∂_t α` (`TauCeti.SmoothForm.timeDeriv`) has as slices the velocities
-`d/dt α_t`. When every `α_t` is a contact form, the **Gray vector field**
-`TauCeti.SmoothForm.grayVectorField` is the time-dependent vector field `Y_t` which at each time
-is the horizontal contact-Moser vector field of `(α_t, ∂_t α_t)`: the unique vector field in the
-contact hyperplanes `ker α_t` with `(ι_{Y_t} dα_t + ∂_t α_t)|ker α_t = 0`. It depends smoothly on
-time and point, and satisfies Gray's equation
-`L_{Y_t} α_t + ∂_t α_t = μ_t α_t` with `μ_t = (∂_t α_t)(R_{α_t})`, where `R_{α_t}` is the Reeb
-field.
+A smooth time-dependent family of one-forms $`\alpha_t` on a manifold $`M` is represented by a
+single smooth one-form $`\alpha` on $`\mathbb{R} \times M`, whose slices
+$`\alpha_t = \iota_t^* \alpha` are the forms of the family, and whose time derivative
+$`\partial_t \alpha` ({name}`TauCeti.SmoothForm.timeDeriv`) has as slices the velocities
+$`d/dt \alpha_t`. When every $`\alpha_t` is a contact form, the *Gray vector field*
+{forward}`TauCeti.SmoothForm.grayVectorField` is the time-dependent vector field $`Y_t` which at
+each time is the horizontal contact-Moser vector field of $`(\alpha_t, \partial_t \alpha_t)`: the
+unique vector field in the contact hyperplanes $`\ker \alpha_t` with
+$`(\iota_{Y_t} d\alpha_t + \partial_t \alpha_t)|_{\ker \alpha_t} = 0`. It depends smoothly on time
+and point, and satisfies Gray's equation $`L_{Y_t} \alpha_t + \partial_t \alpha_t = \mu_t \alpha_t`
+with $`\mu_t = (\partial_t \alpha_t)(R_{\alpha_t})`, where $`R_{\alpha_t}` is the Reeb field.
 
-On a compact manifold without boundary, the time-dependent flow `φ_{s,t}` of the Gray vector field
-is defined for all times. **Gray's stability theorem** says that it carries the contact
+On a compact manifold without boundary, the time-dependent flow $`\varphi_{s,t}` of the Gray vector
+field is defined for all times. *Gray's stability theorem* says that it carries the contact
 structures into one another, preserving their coorientations:
-`φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s`
-(`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). So the diffeomorphisms
-`TauCeti.SmoothForm.grayDiffeomorph` form a smooth isotopy of coorientation-preserving
-contactomorphisms from `ker α_s` to `ker α_t`. The isotopy fixes every point at which the contact
-hyperplane `ker α_t` does not move with `t`, because the Gray vector field vanishes there.
+$`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s`
+({forward}`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). So the diffeomorphisms
+{forward}`TauCeti.SmoothForm.grayDiffeomorph` form a smooth isotopy of coorientation-preserving
+contactomorphisms from $`\ker \alpha_s` to $`\ker \alpha_t`. The isotopy fixes every point at which
+the contact hyperplane $`\ker \alpha_t` does not move with $`t`, because the Gray vector field
+vanishes there.
 
 Without compactness the flow need not be defined for all times, but its domain is open, and on it
-the same computation applies. The time map from `s` to `t` is then a smooth partial
-diffeomorphism `TauCeti.SmoothForm.grayPartialDiffeomorph`, defined on the open set of points
-whose trajectory exists from time `s` up to time `t`, with inverse the flow back from `t` to `s`.
-It rescales the forms by `exp (∫ₛᵗ μ_u ∘ φ_{s,u} du)` on its source
-(`TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`). At a point where the contact
-hyperplane does not move, the Gray vector field vanishes at all times, so the constant trajectory
-is defined for all times. Hence the source and the target contain every such point, and the
-partial isotopy fixes it. This is **relative Gray stability**: if the contact hyperplanes of the
-family agree along a set `K` of points, a partial contactomorphism from `ker α_s` to `ker α_t`
-fixing `K` is defined on an open neighbourhood of `K`
-(`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`). Neither `K` nor `M` need be
-compact.
+the same computation applies. The time map from $`s` to $`t` is then a smooth partial diffeomorphism
+{forward}`TauCeti.SmoothForm.grayPartialDiffeomorph`, defined on the open set of points whose
+trajectory exists from time $`s` up to time $`t`, with inverse the flow back from $`t` to $`s`. It
+rescales the forms by $`\exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right)` on its source
+({forward}`TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`). At a point where the contact
+hyperplane does not move, the Gray vector field vanishes at all times, so the constant trajectory is
+defined for all times. Hence the source and the target contain every such point, and the partial
+isotopy fixes it. This is *relative Gray stability*: if the contact hyperplanes of the family agree
+along a set $`K` of points, a partial contactomorphism from $`\ker \alpha_s` to $`\ker \alpha_t`
+fixing $`K` is defined on an open neighbourhood of $`K`
+({forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`). Neither $`K` nor $`M`
+need be compact.
 
-The Gray vector field only depends on the contact hyperplanes: if `α'_t` has the same kernel as
-`α_t` for all times near `t₀`, so that locally `α'_t = f_t α_t` for a nowhere-zero function `f`
-of either sign, the two families have the same Gray vector field at `t₀`
-(`TauCeti.SmoothForm.grayVectorField_eq_of_kerDistribution_eq`). It is also natural under smooth
-maps `f` with bijective differentials, such as inclusions of open sets: `f` carries the Gray
-vector field of `f^* α_t` to that of `α_t`
-(`TauCeti.SmoothForm.mfderiv_grayVectorField_mpullback_prodMap`). Together these let local Gray
-vector fields glue for a family of contact structures that has no global defining forms
-(`TauCeti.Geometry.Contact.Gray.Distribution`).
+The Gray vector field only depends on the contact hyperplanes: if $`\alpha'_t` has the same kernel
+as $`\alpha_t` for all times near $`t_0`, so that locally $`\alpha'_t = f_t \alpha_t` for a
+nowhere-zero function $`f` of either sign, the two families have the same Gray vector field at
+$`t_0` ({forward}`TauCeti.SmoothForm.grayVectorField_eq_of_kerDistribution_eq`). It is also natural
+under smooth maps $`f` with bijective differentials, such as inclusions of open sets: $`f` carries
+the Gray vector field of $`f^* \alpha_t` to that of $`\alpha_t`
+({forward}`TauCeti.SmoothForm.mfderiv_grayVectorField_mpullback_prodMap`). Together these let local
+Gray vector fields glue for a family of contact structures that has no global defining forms
+({module -checked}`TauCeti.Geometry.Contact.Gray.Distribution`).
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.grayVectorField`: the Gray vector field of a family of one-forms.
-* `TauCeti.SmoothForm.grayPartialDiffeomorph`: its time-dependent flow from time `s` to time `t`,
-  as a partial diffeomorphism.
-* `TauCeti.SmoothForm.grayDiffeomorph`: on a compact manifold, its time-dependent flow from time
-  `s` to time `t`, as a diffeomorphism.
+* {forward}`TauCeti.SmoothForm.grayVectorField`: the Gray vector field of a family of one-forms.
+* {forward}`TauCeti.SmoothForm.grayPartialDiffeomorph`: its time-dependent flow from time $`s` to
+  time $`t`, as a partial diffeomorphism.
+* {forward}`TauCeti.SmoothForm.grayDiffeomorph`: on a compact manifold, its time-dependent flow from
+  time $`s` to time $`t`, as a diffeomorphism.
 
 ## Main results
 
-* `TauCeti.SmoothForm.eq_grayVectorField_iff`: the Gray vector field is characterized by the
-  horizontal contact-Moser equation.
-* `TauCeti.SmoothForm.mlieDerivForm_grayVectorField_add`: Gray's equation.
-* `TauCeti.SmoothForm.mpullback_prodMk_mlieDerivForm_add_mlieDerivForm_grayVectorField`: Gray's
-  equation at a single time, as the identity of forms that Moser's principle for families of forms
-  consumes.
-* `TauCeti.SmoothForm.contMDiff_grayVectorField`: the Gray vector field is jointly smooth.
-* `TauCeti.SmoothForm.grayVectorField_eq_zero`: the Gray vector field vanishes at points where the
-  contact hyperplane is stationary near the given time;
-  `TauCeti.SmoothForm.grayVectorField_eq_zero_of_nhdsWithin` only asks for stationarity at the
-  times of a set near the given time, such as an interval ending there.
-* `TauCeti.SmoothForm.grayVectorField_eq_of_kerDistribution_eq`: families with the same kernels
-  have the same Gray vector field.
-* `TauCeti.SmoothForm.mfderiv_grayVectorField_mpullback_prodMap`: naturality under maps with
-  bijective differentials.
-* `TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`: Gray's stability theorem on the
-  domain of the flow, `φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s`.
-* `TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`: the
-  same along a trajectory for a family whose slices are contact forms only on an interval of
-  times, and `TauCeti.SmoothForm.mfderiv_timeDependentFlowOf_mem_kerDistribution_iff`: there the
-  flow carries `ker α_s` to `ker α_t`. Local defining forms of contact structures are of this kind
-  (`TauCeti.Geometry.Contact.Gray.Relative`).
-* `TauCeti.SmoothForm.mem_grayPartialDiffeomorph_source`,
-  `TauCeti.SmoothForm.mem_grayPartialDiffeomorph_target`,
-  `TauCeti.SmoothForm.grayPartialDiffeomorph_apply_eq_self`: the partial isotopy is defined at, and
-  fixes, the points at which the contact hyperplane is stationary.
-* `TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`: relative Gray stability near
-  a set of points with stationary contact hyperplanes.
-* `TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`: Gray's stability theorem on a compact
-  manifold, in the explicit form `φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s`.
-* `TauCeti.SmoothForm.preservesCoorientation_grayDiffeomorph`,
-  `TauCeti.SmoothForm.isContactomorphism_grayDiffeomorph`: the flow maps are
+* {forward}`TauCeti.SmoothForm.eq_grayVectorField_iff`: the Gray vector field is characterized by
+  the horizontal contact-Moser equation.
+* {forward}`TauCeti.SmoothForm.mlieDerivForm_grayVectorField_add`: Gray's equation.
+* {forward}`TauCeti.SmoothForm.mpullback_prodMk_mlieDerivForm_add_mlieDerivForm_grayVectorField`:
+  Gray's equation at a single time, as the identity of forms that Moser's principle for families of
+  forms consumes.
+* {forward}`TauCeti.SmoothForm.contMDiff_grayVectorField`: the Gray vector field is jointly smooth.
+* {forward}`TauCeti.SmoothForm.grayVectorField_eq_zero`: the Gray vector field vanishes at points
+  where the contact hyperplane is stationary near the given time;
+  {forward}`TauCeti.SmoothForm.grayVectorField_eq_zero_of_nhdsWithin` only asks for stationarity at
+  the times of a set near the given time, such as an interval ending there.
+* {forward}`TauCeti.SmoothForm.grayVectorField_eq_of_kerDistribution_eq`: families with the same
+  kernels have the same Gray vector field.
+* {forward}`TauCeti.SmoothForm.mfderiv_grayVectorField_mpullback_prodMap`: naturality under maps
+  with bijective differentials.
+* {forward}`TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`: Gray's stability theorem on
+  the domain of the flow,
+  $`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s`.
+* {forward}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`:
+  the same along a trajectory for a family whose slices are contact forms only on an interval of
+  times, and {forward}`TauCeti.SmoothForm.mfderiv_timeDependentFlowOf_mem_kerDistribution_iff`:
+  there the flow carries $`\ker \alpha_s` to $`\ker \alpha_t`. Local defining forms of contact
+  structures are of this kind ({module -checked}`TauCeti.Geometry.Contact.Gray.Relative`).
+* {forward}`TauCeti.SmoothForm.mem_grayPartialDiffeomorph_source`,
+  {forward}`TauCeti.SmoothForm.mem_grayPartialDiffeomorph_target`,
+  {forward}`TauCeti.SmoothForm.grayPartialDiffeomorph_apply_eq_self`: the partial isotopy is defined
+  at, and fixes, the points at which the contact hyperplane is stationary.
+* {forward}`TauCeti.SmoothForm.exists_partialDiffeomorph_mpullback_eq_smul`: relative Gray stability
+  near a set of points with stationary contact hyperplanes.
+* {forward}`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`: Gray's stability theorem on a
+  compact manifold, in the explicit form
+  $`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s`.
+* {forward}`TauCeti.SmoothForm.preservesCoorientation_grayDiffeomorph`,
+  {forward}`TauCeti.SmoothForm.isContactomorphism_grayDiffeomorph`: the flow maps are
   coorientation-preserving contactomorphisms.
-* `TauCeti.SmoothForm.contMDiff_grayDiffeomorph`: they form a smooth isotopy, jointly smooth in
-  both times and the point.
-* `TauCeti.SmoothForm.grayDiffeomorph_apply_eq_self`: the isotopy fixes the points at which the
-  contact hyperplane is stationary.
+* {forward}`TauCeti.SmoothForm.contMDiff_grayDiffeomorph`: they form a smooth isotopy, jointly
+  smooth in both times and the point.
+* {forward}`TauCeti.SmoothForm.grayDiffeomorph_apply_eq_self`: the isotopy fixes the points at which
+  the contact hyperplane is stationary.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Theorem 2.2.2 (Gray stability) and its proof.
-* J. W. Gray, *Some global properties of contact structures*, Ann. of Math. 69 (1959), 421–450.
+* J. W. Gray, _Some global properties of contact structures_, Ann. of Math. 69 (1959), 421–450.
 -/
 
 public section
@@ -130,11 +137,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
 
-/-- The **Gray vector field** of a smooth family of one-forms `α_t = ι_t^* α` on `M`, represented
-by a one-form `α` on `ℝ × M`. At time `t` it is the horizontal contact-Moser vector field of `α_t`
-and of the velocity `∂_t α_t`: when `α_t` is a contact form, this is the unique vector field `Y_t`
-with `α_t(Y_t) = 0` and `(ι_{Y_t} dα_t + ∂_t α_t)|ker α_t = 0`
-(`TauCeti.SmoothForm.eq_grayVectorField_iff`). -/
+/-- The *Gray vector field* of a smooth family of one-forms $`\alpha_t = \iota_t^* \alpha` on
+{lean}`M`, represented by a one-form {lean}`α` on $`\mathbb{R} \times M`. At time {lean}`t` it is
+the horizontal contact-Moser vector field of $`\alpha_t` and of the velocity $`\partial_t \alpha_t`:
+when $`\alpha_t` is a contact form, this is the unique vector field $`Y_t` with $`\alpha_t(Y_t) = 0`
+and $`(\iota_{Y_t} d\alpha_t + \partial_t \alpha_t)|_{\ker \alpha_t} = 0`
+({forward}`TauCeti.SmoothForm.eq_grayVectorField_iff`). -/
 def grayVectorField (t : ℝ) (x : M) : TangentSpace I x :=
   (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).contactMoserVectorField
     (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α.timeDeriv) x
@@ -146,12 +154,13 @@ theorem grayVectorField_def (t : ℝ) (x : M) :
         (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α.timeDeriv) x :=
   (rfl)
 
-/-- The **Gray rate** `μ_t = (∂_t α_t)(R_{α_t})` of a smooth family of one-forms `α_t = ι_t^* α`,
-as a function of time and point. When every `α_t` is a contact form, it is the coefficient in
-Gray's equation `L_{Y_t} α_t + ∂_t α_t = μ_t α_t`
-(`TauCeti.SmoothForm.mlieDerivForm_grayVectorField_add`), and the flow of the Gray vector field
-rescales `α_t` by the exponential of its integral
-(`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). -/
+/-- The *Gray rate* $`\mu_t = (\partial_t \alpha_t)(R_{\alpha_t})` of a smooth family of one-forms
+$`\alpha_t = \iota_t^* \alpha`, as a function of time and point. When every $`\alpha_t` is a contact
+form, it is the coefficient in Gray's equation
+$`L_{Y_t} \alpha_t + \partial_t \alpha_t = \mu_t \alpha_t`
+({forward}`TauCeti.SmoothForm.mlieDerivForm_grayVectorField_add`), and the flow of the Gray vector
+field rescales $`\alpha_t` by the exponential of its integral
+({forward}`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). -/
 def grayRate (p : ℝ × M) : ℝ :=
   (mpullback (Prod.mk p.1) (contMDiff_const.prodMk contMDiff_id) α.timeDeriv).val p.2
     ![(mpullback (Prod.mk p.1) (contMDiff_const.prodMk contMDiff_id) α).reebVectorField p.2]
@@ -171,16 +180,17 @@ variable {t : ℝ}
   (hc : (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
 include hc
 
-/-- The Gray vector field is horizontal: `α_t(Y_t) = 0` whenever the slice `α_t` is a contact
-form. -/
+/-- The Gray vector field is horizontal: $`\alpha_t(Y_t) = 0` whenever the slice $`\alpha_t` is a
+contact form. -/
 theorem apply_grayVectorField (x : M) :
     (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x
       ![α.grayVectorField t x] = 0 :=
   hc.apply_contactMoserVectorField _ x
 
-/-- **The Gray vector field is characterized by the horizontal contact-Moser equation**: if the
-slice `α_t` is a contact form, a tangent vector is the value of the Gray vector field at time `t`
-exactly when it lies in `ker α_t` and `(ι_v dα_t + ∂_t α_t)|ker α_t = 0`. -/
+/-- *The Gray vector field is characterized by the horizontal contact-Moser equation*: if the slice
+$`\alpha_t` is a contact form, a tangent vector is the value of the Gray vector field at time
+{lean}`t` exactly when it lies in $`\ker \alpha_t` and
+$`(\iota_v d\alpha_t + \partial_t \alpha_t)|_{\ker \alpha_t} = 0`. -/
 theorem eq_grayVectorField_iff {x : M} {v : TangentSpace I x} :
     v = α.grayVectorField t x ↔
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x ![v] = 0 ∧
@@ -190,9 +200,9 @@ theorem eq_grayVectorField_iff {x : M} {v : TangentSpace I x} :
               0 :=
   hc.eq_contactMoserVectorField_iff
 
-/-- **Gray's equation**: if the slice `α_t` is a contact form, then
-`L_{Y_t} α_t + ∂_t α_t = μ_t α_t`, where `μ_t = (∂_t α_t)(R_{α_t})` is the Gray rate, evaluated on
-a tangent vector. -/
+/-- *Gray's equation*: if the slice $`\alpha_t` is a contact form, then
+$`L_{Y_t} \alpha_t + \partial_t \alpha_t = \mu_t \alpha_t`, where
+$`\mu_t = (\partial_t \alpha_t)(R_{\alpha_t})` is the Gray rate, evaluated on a tangent vector. -/
 theorem mlieDerivForm_grayVectorField_add (x : M) (v : TangentSpace I x) :
     mlieDerivForm (α.grayVectorField t)
         (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x ![v] +
@@ -201,10 +211,11 @@ theorem mlieDerivForm_grayVectorField_add (x : M) (v : TangentSpace I x) :
           (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).val x ![v] :=
   hc.mlieDerivForm_contactMoserVectorField_add _ x v
 
-/-- **Gray's equation** as an identity of forms on `M` at time `t`: if the slice `α_t` is a contact
-form, the rate `ι_t^* L_{∂_t} α + L_{Y_t} α_t` of the family `α_t` along the Gray vector field is
-`μ_t α_t`. This is the hypothesis of Moser's principle for families of forms, which turns it into
-the rescaling of the slices by the flow of the Gray vector field. -/
+/-- *Gray's equation* as an identity of forms on {lean}`M` at time {lean}`t`: if the slice
+$`\alpha_t` is a contact form, the rate $`\iota_t^* L_{\partial_t} \alpha + L_{Y_t} \alpha_t` of the
+family $`\alpha_t` along the Gray vector field is $`\mu_t \alpha_t`. This is the hypothesis of
+Moser's principle for families of forms, which turns it into the rescaling of the slices by the flow
+of the Gray vector field. -/
 theorem mpullback_prodMk_mlieDerivForm_add_mlieDerivForm_grayVectorField :
     TauCeti.mpullback I (𝓘(ℝ, ℝ).prod I) (Prod.mk t)
         (mlieDerivForm (fun _ ↦ ((1 : ℝ), (0 : E))) α.val) +
@@ -219,11 +230,12 @@ theorem mpullback_prodMk_mlieDerivForm_add_mlieDerivForm_grayVectorField :
     _root_.smul_apply, smul_eq_mul] at h ⊢
   rw [add_comm, h]
 
-/-- **The Gray vector field vanishes where the hyperplane is stationary within a set of times.** If
-`α_t` is a contact form and the hyperplane `ker α_u` at `x` is the same for all times `u` of a set
-`S` near `t`, at which `S` has unique derivatives (for instance an interval `[a, b]` with `a < b`
-containing `t`), then `Y_t(x) = 0`: the velocity `∂_t α_t`, a derivative within `S`, annihilates the
-hyperplane at `x`, which the contact-Moser field then ignores. -/
+/-- *The Gray vector field vanishes where the hyperplane is stationary within a set of times.* If
+$`\alpha_t` is a contact form and the hyperplane $`\ker \alpha_u` at {lean}`x` is the same for all
+times $`u` of a set {lean}`S` near {lean}`t`, at which {lean}`S` has unique derivatives (for
+instance an interval $`[a, b]` with $`a < b` containing {lean}`t`), then $`Y_t(x) = 0`: the velocity
+$`\partial_t \alpha_t`, a derivative within {lean}`S`, annihilates the hyperplane at {lean}`x`,
+which the contact-Moser field then ignores. -/
 theorem grayVectorField_eq_zero_of_nhdsWithin [I.Boundaryless] {x : M} {S : Set ℝ}
     (hS : UniqueDiffWithinAt ℝ S t)
     (hx : ∀ᶠ u in 𝓝[S] t,
@@ -249,10 +261,10 @@ theorem grayVectorField_eq_zero_of_nhdsWithin [I.Boundaryless] {x : M} {S : Set 
   exact hS.eq_deriv _ hd.hasDerivWithinAt
     ((hasDerivWithinAt_const t S (0 : ℝ)).congr_of_eventuallyEq hfun.symm h0)
 
-/-- **The Gray vector field vanishes where the contact hyperplane is stationary.** If the slice
-`α_t` is a contact form and the hyperplane `ker α_u` at `x` is the same for all times `u` near `t`,
-then `Y_t(x) = 0`: the velocity `∂_t α_t` annihilates the hyperplane at `x`, which the
-contact-Moser field then ignores. -/
+/-- *The Gray vector field vanishes where the contact hyperplane is stationary.* If the slice
+$`\alpha_t` is a contact form and the hyperplane $`\ker \alpha_u` at {lean}`x` is the same for all
+times $`u` near {lean}`t`, then $`Y_t(x) = 0`: the velocity $`\partial_t \alpha_t` annihilates the
+hyperplane at {lean}`x`, which the contact-Moser field then ignores. -/
 theorem grayVectorField_eq_zero [I.Boundaryless] {x : M}
     (hx : ∀ᶠ u in 𝓝 t,
       (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
@@ -270,10 +282,11 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
   [I.Boundaryless] [I'.Boundaryless]
 
-/-- **Naturality of the Gray vector field.** Let `f : M → M'` be a smooth map whose differentials
-are bijective, such as a local diffeomorphism or the inclusion of an open subset, and let `α_t` be
-a family of one-forms on `M'` whose slice at time `t` is a contact form. Then `f` carries the Gray
-vector field of the pulled-back family `f^* α_t` at time `t` to the Gray vector field of `α_t`. -/
+/-- *Naturality of the Gray vector field.* Let $`f : M \to M'` be a smooth map whose differentials
+are bijective, such as a local diffeomorphism or the inclusion of an open subset, and let
+$`\alpha_t` be a family of one-forms on {lean}`M'` whose slice at time {lean}`t` is a contact form.
+Then {lean}`f` carries the Gray vector field of the pulled-back family $`f^* \alpha_t` at time
+{lean}`t` to the Gray vector field of $`\alpha_t`. -/
 theorem mfderiv_grayVectorField_mpullback_prodMap
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I') (ℝ × M') ℝ 1) {t : ℝ}
     (hc : (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
@@ -302,11 +315,12 @@ theorem mfderiv_grayVectorField_mpullback_prodMap
       mpullback_prodMk_timeDeriv_mpullback_prodMap f hf, mpullback_apply_one] at h
 
 omit [I'.Boundaryless] in
-/-- **The Gray vector field depends only on the contact structures.** Let `α_t` and `α'_t` be
-smooth families of one-forms on `M` such that, for all times near `t₀`, the forms `α_t` are contact
-forms and `α'_t` has the same kernel as `α_t` at every point. Then the two families have the same
-Gray vector field at time `t₀`. Locally `α'_t = f_t α_t` for a nowhere-zero function `f`, which may
-be negative, and the horizontal contact-Moser equation only sees the contact hyperplanes. -/
+/-- *The Gray vector field depends only on the contact structures.* Let $`\alpha_t` and $`\alpha'_t`
+be smooth families of one-forms on {lean}`M` such that, for all times near {lean}`t₀`, the forms
+$`\alpha_t` are contact forms and $`\alpha'_t` has the same kernel as $`\alpha_t` at every point.
+Then the two families have the same Gray vector field at time {lean}`t₀`. Locally
+$`\alpha'_t = f_t \alpha_t` for a nowhere-zero function $`f`, which may be negative, and the
+horizontal contact-Moser equation only sees the contact hyperplanes. -/
 theorem grayVectorField_eq_of_kerDistribution_eq
     {α α' : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1} {t₀ : ℝ}
     (hc : ∀ᶠ t in 𝓝 t₀,
@@ -360,8 +374,8 @@ theorem grayVectorField_eq_of_kerDistribution_eq
 
 end Naturality
 
-/-- The Gray rate `μ_t = (∂_t α_t)(R_{α_t})` is smooth at every point `(t, x)` such that the
-slices `α_u` are contact forms for all times `u` near `t`. -/
+/-- The Gray rate $`\mu_t = (\partial_t \alpha_t)(R_{\alpha_t})` is smooth at every point $`(t, x)`
+such that the slices $`\alpha_u` are contact forms for all times $`u` near $`t`. -/
 theorem contMDiffAt_grayRate {p : ℝ × M}
     (hc : ∀ᶠ t in 𝓝 p.1,
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm) :
@@ -374,19 +388,19 @@ variable (hc : ∀ t, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_i
 include hc
 
 /-- The Gray vector field of a smooth family of contact forms depends smoothly on time and point:
-`(t, x) ↦ (x, Y_t(x))` is smooth into the tangent bundle. -/
+$`(t, x) \mapsto (x, Y_t(x))` is smooth into the tangent bundle. -/
 theorem contMDiff_grayVectorField :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun p : ℝ × M ↦ (⟨p.2, α.grayVectorField p.1 p.2⟩ : TangentBundle I M)) :=
   contMDiff_contactMoserVectorField_mpullback_prodMk α α.timeDeriv hc
 
-/-- The Gray rate `μ_t = (∂_t α_t)(R_{α_t})` of a smooth family of contact forms depends smoothly
-on time and point. -/
+/-- The Gray rate $`\mu_t = (\partial_t \alpha_t)(R_{\alpha_t})` of a smooth family of contact forms
+depends smoothly on time and point. -/
 theorem contMDiff_grayRate : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞ α.grayRate := fun _ ↦
   contMDiffAt_grayRate (.of_forall hc)
 
 /-- The Gray vector field of a smooth family of contact forms vanishes at every time at a point
-where the contact hyperplane `ker α_u` is the same for all times `u`. -/
+where the contact hyperplane $`\ker \alpha_u` is the same for all times {lean}`u`. -/
 theorem grayVectorField_eq_zero_of_kerDistribution_eq [I.Boundaryless] {x : M} {t₀ : ℝ}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
       (mpullback (Prod.mk t₀) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x)
@@ -399,13 +413,14 @@ section Relative
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- **Gray's partial isotopy.** The time-dependent flow of the Gray vector field of a smooth
-family of contact forms, from time `s` to time `t`, as a smooth partial diffeomorphism of `M`. Its
-source is the open set of points from which the flow is defined from time `s` up to time `t`, and
-its inverse is the flow from `t` back to `s`. It contains every point at which the contact
-hyperplane does not move (`TauCeti.SmoothForm.mem_grayPartialDiffeomorph_source`), and it pulls
-`α_t` back to a positive multiple of `α_s` on its source
-(`TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`). No compactness is needed. -/
+/-- *Gray's partial isotopy.* The time-dependent flow of the Gray vector field of a smooth family of
+contact forms, from time {lean}`s` to time {lean}`t`, as a smooth partial diffeomorphism of
+{lean}`M`. Its source is the open set of points from which the flow is defined from time {lean}`s`
+up to time {lean}`t`, and its inverse is the flow from {lean}`t` back to {lean}`s`. It contains
+every point at which the contact hyperplane does not move
+({forward}`TauCeti.SmoothForm.mem_grayPartialDiffeomorph_source`), and it pulls $`\alpha_t` back to
+a positive multiple of $`\alpha_s` on its source
+({forward}`TauCeti.SmoothForm.mpullback_grayPartialDiffeomorph_apply`). No compactness is needed. -/
 def grayPartialDiffeomorph (s t : ℝ) : PartialDiffeomorph I I M M ∞ :=
   timeDependentFlowPartialDiffeomorph le_top (contMDiff_grayVectorField hc) s t
 
@@ -420,24 +435,24 @@ theorem coe_grayPartialDiffeomorph (s t : ℝ) :
     ⇑(grayPartialDiffeomorph hc s t) = timeDependentFlowOf α.grayVectorField s t :=
   funext (grayPartialDiffeomorph_apply hc s t)
 
-/-- The inverse of Gray's partial isotopy from `s` to `t` is the time-dependent flow of the Gray
-vector field from `t` to `s`. -/
+/-- The inverse of Gray's partial isotopy from {lean}`s` to {lean}`t` is the time-dependent flow of
+the Gray vector field from {lean}`t` to {lean}`s`. -/
 @[simp]
 theorem grayPartialDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (grayPartialDiffeomorph hc s t).toPartialEquiv.symm x =
       timeDependentFlowOf α.grayVectorField t s x :=
   timeDependentFlowPartialDiffeomorph_symm_apply _ _ s t x
 
-/-- A point lies in the source of Gray's partial isotopy from `s` to `t` exactly when the flow of
-the Gray vector field from `(s, x)` is defined up to time `t`. -/
+/-- A point lies in the source of Gray's partial isotopy from {lean}`s` to {lean}`t` exactly when
+the flow of the Gray vector field from $`(s, x)` is defined up to time {lean}`t`. -/
 @[simp]
 theorem mem_grayPartialDiffeomorph_source_iff {s t : ℝ} {x : M} :
     x ∈ (grayPartialDiffeomorph hc s t).source ↔
       ((s, t), x) ∈ timeDependentFlowDomain α.grayVectorField :=
   mem_timeDependentFlowPartialDiffeomorph_source_iff _ _
 
-/-- A point lies in the target of Gray's partial isotopy from `s` to `t` exactly when the flow of
-the Gray vector field from `(t, x)` is defined back to time `s`. -/
+/-- A point lies in the target of Gray's partial isotopy from {lean}`s` to {lean}`t` exactly when
+the flow of the Gray vector field from $`(t, x)` is defined back to time {lean}`s`. -/
 @[simp]
 theorem mem_grayPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
     x ∈ (grayPartialDiffeomorph hc s t).target ↔
@@ -445,7 +460,7 @@ theorem mem_grayPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
   mem_timeDependentFlowPartialDiffeomorph_target_iff _ _
 
 /-- Gray's partial isotopy depends smoothly on the final time and the point, on the open set of
-pairs `(t, x)` for which the flow from `(s, x)` is defined up to time `t`. -/
+pairs $`(t, x)` for which the flow from $`(s, x)` is defined up to time $`t`. -/
 theorem contMDiffOn_grayPartialDiffeomorph (s : ℝ) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ grayPartialDiffeomorph hc s p.1 p.2)
       {p | ((s, p.1), p.2) ∈ timeDependentFlowDomain α.grayVectorField} := by
@@ -454,10 +469,11 @@ theorem contMDiffOn_grayPartialDiffeomorph (s : ℝ) :
     (((contMDiff_const (c := s)).prodMk contMDiff_fst).prodMk contMDiff_snd).contMDiffOn
     fun _ hp ↦ hp
 
-/-- **Gray's stability theorem along the domain of the flow.** On the source of Gray's partial
-isotopy `φ_{s,t}`, the flow of the Gray vector field of a smooth family of contact forms `α_t`
-rescales the forms: `φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s`, where
-`μ_u = (∂_t α_u)(R_{α_u})`. -/
+/-- *Gray's stability theorem along the domain of the flow.* On the source of Gray's partial isotopy
+$`\varphi_{s,t}`, the flow of the Gray vector field of a smooth family of contact forms $`\alpha_t`
+rescales the forms:
+$`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s`,
+where $`\mu_u = (\partial_t \alpha_u)(R_{\alpha_u})`. -/
 theorem mpullback_grayPartialDiffeomorph_apply {s t : ℝ} {x : M}
     (hx : x ∈ (grayPartialDiffeomorph hc s t).source) :
     TauCeti.mpullback I I (grayPartialDiffeomorph hc s t)
@@ -472,12 +488,13 @@ theorem mpullback_grayPartialDiffeomorph_apply {s t : ℝ} {x : M}
   simpa only [coe_mpullback, coe_grayPartialDiffeomorph] using h
 
 omit hc in
-/-- **Gray's stability theorem on an interval of times, along a trajectory.** Let `α_t` be a smooth
-family of one-forms whose slices are contact forms at the times of an open interval `T`, and let
-`Z` be a jointly `C²` time-dependent vector field which is the Gray vector field of `α` at the
-times of `T`. If the flow `φ` of `Z` runs from `(s, x)` up to time `t`, with `s, t ∈ T`, then it
-rescales the forms: `(φ_{s,t}^* α_t)ₓ = exp (∫ₛᵗ μ_u(φ_{s,u} x) du) (α_s)ₓ`, where
-`μ_u = (∂_t α_u)(R_{α_u})` is the Gray rate. -/
+/-- *Gray's stability theorem on an interval of times, along a trajectory.* Let $`\alpha_t` be a
+smooth family of one-forms whose slices are contact forms at the times of an open interval
+{lean}`T`, and let {lean}`Z` be a jointly $`C^2` time-dependent vector field which is the Gray
+vector field of {lean}`α` at the times of {lean}`T`. If the flow $`\varphi` of {lean}`Z` runs from
+$`(s, x)` up to time {lean}`t`, with $`s, t \in T`, then it rescales the forms:
+$`(\varphi_{s,t}^* \alpha_t)_x = \exp\left(\int_s^t \mu_u(\varphi_{s,u}(x)) \, du\right) (\alpha_s)_x`,
+where $`\mu_u = (\partial_t \alpha_u)(R_{\alpha_u})` is the Gray rate. -/
 theorem mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul {T : Set ℝ}
     {Z : ℝ → (x : M) → TangentSpace I x} (hT : IsOpen T) (hTc : T.OrdConnected)
     (hc : ∀ t ∈ T, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
@@ -499,11 +516,11 @@ theorem mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul {T : S
   simpa only [coe_mpullback] using h'
 
 omit hc in
-/-- **The flow of the Gray vector field carries the kernels of a family of contact forms into each
-other, on an interval of times.** Under the hypotheses of
-`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`, the
-differential of the flow from `s` to `t` at `x` maps a tangent vector into `ker α_t` exactly when
-the vector lies in `ker α_s`. -/
+/-- *The flow of the Gray vector field carries the kernels of a family of contact forms into each
+other, on an interval of times.* Under the hypotheses of
+{name}`TauCeti.SmoothForm.mpullback_timeDependentFlowOf_apply_eq_exp_integral_grayRate_smul`, the
+differential of the flow from {lean}`s` to {lean}`t` at {lean}`x` maps a tangent vector into
+$`\ker \alpha_t` exactly when the vector lies in $`\ker \alpha_s`. -/
 theorem mfderiv_timeDependentFlowOf_mem_kerDistribution_iff {T : Set ℝ}
     {Z : ℝ → (x : M) → TangentSpace I x} (hT : IsOpen T) (hTc : T.OrdConnected)
     (hc : ∀ t ∈ T, (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)
@@ -528,8 +545,8 @@ theorem mfderiv_timeDependentFlowOf_mem_kerDistribution_iff {T : Set ℝ}
   rw [hv] at h₁
   rw [h₁, mul_eq_zero, or_iff_right (Real.exp_pos _).ne']
 
-/-- A point at which the contact hyperplane `ker α_t` is the same for all times lies in the source
-of Gray's partial isotopy between any two times: the Gray vector field vanishes there, so the
+/-- A point at which the contact hyperplane $`\ker \alpha_t` is the same for all times lies in the
+source of Gray's partial isotopy between any two times: the Gray vector field vanishes there, so the
 constant trajectory is defined for all times. -/
 theorem mem_grayPartialDiffeomorph_source {x : M}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
@@ -539,8 +556,8 @@ theorem mem_grayPartialDiffeomorph_source {x : M}
     (mem_timeDependentFlowDomain_of_forall_eq_zero
       (grayVectorField_eq_zero_of_kerDistribution_eq hc hx) s t)
 
-/-- A point at which the contact hyperplane `ker α_t` is the same for all times lies in the target
-of Gray's partial isotopy between any two times. -/
+/-- A point at which the contact hyperplane $`\ker \alpha_t` is the same for all times lies in the
+target of Gray's partial isotopy between any two times. -/
 theorem mem_grayPartialDiffeomorph_target {x : M}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
       (mpullback (Prod.mk 0) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x)
@@ -549,8 +566,8 @@ theorem mem_grayPartialDiffeomorph_target {x : M}
     (mem_timeDependentFlowDomain_of_forall_eq_zero
       (grayVectorField_eq_zero_of_kerDistribution_eq hc hx) t s)
 
-/-- Gray's partial isotopy fixes every point at which the contact hyperplane `ker α_t` is the same
-for all times. -/
+/-- Gray's partial isotopy fixes every point at which the contact hyperplane $`\ker \alpha_t` is the
+same for all times. -/
 theorem grayPartialDiffeomorph_apply_eq_self {x : M}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
       (mpullback (Prod.mk 0) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x)
@@ -560,14 +577,15 @@ theorem grayPartialDiffeomorph_apply_eq_self {x : M}
     ((contMDiff_grayVectorField hc).of_le (by simp))
     (grayVectorField_eq_zero_of_kerDistribution_eq hc hx) s t
 
-/-- **Relative Gray stability.** Let `α_t` be a smooth family of contact forms on a boundaryless
-manifold, and let `K` be a set of points at each of which the contact hyperplane `ker α_t` is the
-same for all times. Then for all times `s` and `t` there is a smooth partial diffeomorphism `φ` of
-`M`, whose source and target are open neighbourhoods of `K`, which fixes every point of `K` and
-pulls `α_t` back to a positive multiple of `α_s` on its source. It is Gray's partial isotopy
-`TauCeti.SmoothForm.grayPartialDiffeomorph`, so as a function it is the time-dependent flow of the
-Gray vector field from `s` to `t`. Neither `K` nor `M` need be compact, and `K` need not be
-closed. -/
+/-- *Relative Gray stability.* Let $`\alpha_t` be a smooth family of contact forms on a boundaryless
+manifold, and let {lean}`K` be a set of points at each of which the contact hyperplane
+$`\ker \alpha_t` is the same for all times. Then for all times {lean}`s` and {lean}`t` there is a
+smooth partial diffeomorphism $`\varphi` of {lean}`M`, whose source and target are open
+neighbourhoods of {lean}`K`, which fixes every point of {lean}`K` and pulls $`\alpha_t` back to a
+positive multiple of $`\alpha_s` on its source. It is Gray's partial isotopy
+{name}`TauCeti.SmoothForm.grayPartialDiffeomorph`, so as a function it is the time-dependent flow of
+the Gray vector field from {lean}`s` to {lean}`t`. Neither {lean}`K` nor {lean}`M` need be compact,
+and {lean}`K` need not be closed. -/
 theorem exists_partialDiffeomorph_mpullback_eq_smul {K : Set M}
     (hK : ∀ x ∈ K, ∀ u,
       (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
@@ -598,10 +616,10 @@ theorem isCompleteVectorField_timeDependentSuspensionField_grayVectorField :
   isCompleteVectorField_timeDependentSuspensionField_of_compactSpace
     ((contMDiff_grayVectorField hc).of_le (by simp))
 
-/-- **Gray's isotopy.** On a compact manifold without boundary, the time-dependent flow of the
-Gray vector field of a smooth family of contact forms, from time `s` to time `t`, as a
-diffeomorphism. It pulls `α_t` back to a positive multiple of `α_s`
-(`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). -/
+/-- *Gray's isotopy.* On a compact manifold without boundary, the time-dependent flow of the
+Gray vector field of a smooth family of contact forms, from time {lean}`s` to time {lean}`t`, as a
+diffeomorphism. It pulls $`\alpha_t` back to a positive multiple of $`\alpha_s`
+({forward}`TauCeti.SmoothForm.mpullback_grayDiffeomorph_apply`). -/
 def grayDiffeomorph (s t : ℝ) : M ≃ₘ⟮I, I⟯ M :=
   timeDependentFlowDiffeomorph (isCompleteVectorField_timeDependentSuspensionField_grayVectorField
     hc) le_top (contMDiff_grayVectorField hc) s t
@@ -611,7 +629,8 @@ theorem grayDiffeomorph_apply (s t : ℝ) (x : M) :
     grayDiffeomorph hc s t x = timeDependentFlowOf α.grayVectorField s t x :=
   timeDependentFlowDiffeomorph_apply _ _ _ s t x
 
-/-- The inverse of Gray's isotopy from `s` to `t` is Gray's isotopy from `t` to `s`. -/
+/-- The inverse of Gray's isotopy from {lean}`s` to {lean}`t` is Gray's isotopy from {lean}`t` to
+{lean}`s`. -/
 @[simp]
 theorem grayDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (grayDiffeomorph hc s t).symm x = grayDiffeomorph hc t s x :=
@@ -622,8 +641,8 @@ theorem grayDiffeomorph_symm_apply (s t : ℝ) (x : M) :
 theorem grayDiffeomorph_self (s : ℝ) (x : M) : grayDiffeomorph hc s s x = x := by
   rw [grayDiffeomorph_apply, timeDependentFlowOf_self]
 
-/-- Gray's isotopy composes: flowing from `r` to `s` and then from `s` to `t` is flowing from `r`
-to `t`. -/
+/-- Gray's isotopy composes: flowing from {lean}`r` to {lean}`s` and then from {lean}`s` to
+{lean}`t` is flowing from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem grayDiffeomorph_grayDiffeomorph (r s t : ℝ) (x : M) :
     grayDiffeomorph hc s t (grayDiffeomorph hc r s x) = grayDiffeomorph hc r t x := by
@@ -641,9 +660,11 @@ theorem contMDiff_grayDiffeomorph :
     (isCompleteVectorField_timeDependentSuspensionField_grayVectorField hc) le_top
     (contMDiff_grayVectorField hc)
 
-/-- **Gray's stability theorem.** On a compact manifold without boundary, the time-dependent flow
-`φ_{s,t}` of the Gray vector field of a smooth family of contact forms `α_t` rescales the forms:
-`φ_{s,t}^* α_t = exp (∫ₛᵗ μ_u ∘ φ_{s,u} du) α_s`, where `μ_u = (∂_t α_u)(R_{α_u})`. -/
+/-- *Gray's stability theorem.* On a compact manifold without boundary, the time-dependent flow
+$`\varphi_{s,t}` of the Gray vector field of a smooth family of contact forms $`\alpha_t` rescales
+the forms:
+$`\varphi_{s,t}^* \alpha_t = \exp\left(\int_s^t \mu_u \circ \varphi_{s,u} \, du\right) \alpha_s`,
+where $`\mu_u = (\partial_t \alpha_u)(R_{\alpha_u})`. -/
 theorem mpullback_grayDiffeomorph_apply (s t : ℝ) (x : M) :
     (mpullback (grayDiffeomorph hc s t) (grayDiffeomorph hc s t).contMDiff
         (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α)).val x =
@@ -658,9 +679,9 @@ theorem mpullback_grayDiffeomorph_apply (s t : ℝ) (x : M) :
     funext (grayDiffeomorph_apply hc s t)
   simpa only [coe_mpullback, grayDiffeomorph_apply, hφ] using h
 
-/-- **Gray's stability theorem**, coorientation form: Gray's isotopy from `s` to `t` is a
-contactomorphism from `ker α_s` to `ker α_t` carrying the coorientation given by `α_s` to that
-given by `α_t`. -/
+/-- *Gray's stability theorem*, coorientation form: Gray's isotopy from {lean}`s` to {lean}`t` is a
+contactomorphism from $`\ker \alpha_s` to $`\ker \alpha_t` carrying the coorientation given by
+$`\alpha_s` to that given by $`\alpha_t`. -/
 theorem preservesCoorientation_grayDiffeomorph (s t : ℝ) :
     (grayDiffeomorph hc s t).PreservesCoorientation
       (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α)
@@ -668,16 +689,16 @@ theorem preservesCoorientation_grayDiffeomorph (s t : ℝ) :
   Diffeomorph.preservesCoorientation_def.2 fun x ↦
     ⟨_, Real.exp_pos _, mpullback_grayDiffeomorph_apply hc s t x⟩
 
-/-- **Gray's stability theorem**: Gray's isotopy from `s` to `t` is a contactomorphism from
-`ker α_s` to `ker α_t`. -/
+/-- *Gray's stability theorem*: Gray's isotopy from {lean}`s` to {lean}`t` is a contactomorphism
+from $`\ker \alpha_s` to $`\ker \alpha_t`. -/
 theorem isContactomorphism_grayDiffeomorph (s t : ℝ) :
     (grayDiffeomorph hc s t).IsContactomorphism
       (mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) α)
       (mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α) :=
   (preservesCoorientation_grayDiffeomorph hc s t).isContactomorphism
 
-/-- Gray's isotopy fixes every point at which the contact hyperplane `ker α_t` is the same for all
-times. -/
+/-- Gray's isotopy fixes every point at which the contact hyperplane $`\ker \alpha_t` is the same
+for all times. -/
 theorem grayDiffeomorph_apply_eq_self {x : M}
     (hx : ∀ u, (mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x =
       (mpullback (Prod.mk 0) (contMDiff_const.prodMk contMDiff_id) α).kerDistribution x)

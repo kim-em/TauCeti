@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Convex.FullSimplex
 public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Euclidean barycentric simplex
 

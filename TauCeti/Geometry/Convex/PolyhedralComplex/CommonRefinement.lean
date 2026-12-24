@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Map
 public import TauCeti.Analysis.Convex.Polyhedron.Face.Intersection
 
+set_option doc.verso true
+
 /-!
 # Common refinements of finite rational-normal polyhedral complexes
 
@@ -17,9 +19,12 @@ intersection of polyhedra. The support is the intersection of the supports,
 and every common weak refinement weakly refines this complex. Equal supports
 therefore give an actual common subdivision. Lineality is allowed.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/CommonRefinement.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/CommonRefinement.lean][CommonRefinement] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+commit [7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
+
+[CommonRefinement]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Convex/PolyhedralComplex/CommonRefinement.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section

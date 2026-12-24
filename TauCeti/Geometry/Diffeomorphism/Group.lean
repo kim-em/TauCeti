@@ -7,48 +7,57 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Topology.Homeomorph.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of self-diffeomorphisms
 
-Mathlib's `Diffeomorph I I' M M' n` is the type of `Cⁿ` diffeomorphisms between two manifolds,
-with composition (`Diffeomorph.trans`), inverse (`Diffeomorph.symm`), and the identity
-(`Diffeomorph.refl`) already in place. When the source and target coincide these assemble into a
-group: this file equips the self-diffeomorphisms `M ≃ₘ^n⟮I, I⟯ M` with `One`, `Mul`, and `Inv`
-instances and proves the `Group` axioms, exactly as Mathlib does for `Equiv.Perm`
-(`Mathlib/Algebra/Group/End.lean`). The multiplication is `f * g = g.trans f`, so that `f * g`
-acts as the function composition `f ∘ g`, matching the `Equiv.Perm` convention.
+Mathlib's {name}`Diffeomorph` (with models $`I`, $`I'`, manifolds $`M`, $`M'` and smoothness $`n`)
+is the type of $`C^n` diffeomorphisms between two manifolds, with composition
+({name}`Diffeomorph.trans`), inverse ({name}`Diffeomorph.symm`), and the identity
+({name}`Diffeomorph.refl`) already in place. When the source and target coincide these assemble into
+a group: this file equips the self-diffeomorphisms {forward_lean}`M ≃ₘ^n⟮I, I⟯ M` with
+{name}`One`, {name}`Mul`, and {name}`Inv` instances and proves the {name}`Group` axioms, exactly
+as Mathlib does for {name}`Equiv.Perm` ({module}`Mathlib.Algebra.Group.End`). The multiplication
+is $`f \cdot g` given by {name}`Diffeomorph.trans` of $`g` and $`f`, so that $`f \cdot g` acts as
+the function composition $`f \circ g`, matching the {name}`Equiv.Perm` convention.
 
-For `n = ∞` this is the group `Diff(M) := M ≃ₘ^∞⟮I, I⟯ M` under composition, the underlying group
-of the topological group `Diff(M)` whose homotopy type the Smale conjecture
-`[Kir97, Problem 4.34]` is about. This file stops at the bare group structure; for a compact
-Hausdorff manifold with a locally compact model space, the weak Whitney topology makes it a
-topological group (`Diffeomorph.isTopologicalGroup`, in
-`TauCeti.Geometry.Diffeomorphism.Inversion`). The construction works for every smoothness exponent
-`n`.
+For $`n = \infty` this is the group $`\operatorname{Diff}(M)`, that is
+{forward_lean}`M ≃ₘ^∞⟮I, I⟯ M`, under composition, the underlying group of the topological group
+$`\operatorname{Diff}(M)` whose homotopy type the Smale conjecture \[Kir97, Problem 4.34\] is about.
+This file stops at the bare group structure; for a compact Hausdorff manifold with a locally compact
+model space, the weak Whitney topology makes it a topological group
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Inversion")}`Diffeomorph.isTopologicalGroup`, in
+{module -checked}`TauCeti.Geometry.Diffeomorphism.Inversion`). The construction works for every
+smoothness exponent $`n`.
 
 ## Main definitions
 
-* `TauCeti.Diff I M n`: an abbreviation for the group `M ≃ₘ^n⟮I, I⟯ M` of `Cⁿ`
-  self-diffeomorphisms of `M`.
-* the `One`, `Mul`, `Inv`, and `Group` instances on `M ≃ₘ^n⟮I, I⟯ M`.
-* `Diffeomorph.toPerm`: the forgetful group homomorphism to the underlying permutation
-  group `Equiv.Perm M`, which is injective.
-* `Diffeomorph.toHomeomorphHom`: the forgetful group homomorphism to the underlying
+* {forward}`TauCeti.Diff` applied to $`I`, $`M`, $`n`: an abbreviation for the group
+  {forward_lean}`M ≃ₘ^n⟮I, I⟯ M` of $`C^n` self-diffeomorphisms of $`M`.
+* the {name}`One`, {name}`Mul`, {name}`Inv`, and {name}`Group` instances on
+  {forward_lean}`M ≃ₘ^n⟮I, I⟯ M`.
+* {forward}`Diffeomorph.toPerm`: the forgetful group homomorphism to the underlying permutation
+  group {forward_lean}`Equiv.Perm M`, which is injective.
+* {forward}`Diffeomorph.toHomeomorphHom`: the forgetful group homomorphism to the underlying
   homeomorphism group, which is injective.
-* `TauCeti.Diff.ofLE`: the forgetful group homomorphism `Diff I M n →* Diff I M m` for `m ≤ n`,
-  which is injective.
+* {forward}`TauCeti.Diff.ofLE`: the forgetful group homomorphism from
+  $`\operatorname{Diff}(I, M, n)` to $`\operatorname{Diff}(I, M, m)` for $`m \le n`, which is
+  injective.
 
 ## Main results
 
-* `Diffeomorph.mul_apply` / `one_apply` / `inv_apply` and the `coe_*` companions: the group
-  operations act by composition, the identity, and the inverse diffeomorphism.
-* `Diffeomorph.prodComm_mul_prodComm`: the factor swap of `M × M` is an involution.
-* `Diffeomorph.contMDiff_mul_apply`, `Diffeomorph.contMDiff_list_prod_apply`: pointwise products
-  of jointly smooth families of self-diffeomorphisms are jointly smooth.
-* `Diffeomorph.contMDiff_zpow_apply`: the integer powers of a jointly smooth family of
+* {forward}`Diffeomorph.mul_apply` / {name}`one_apply` / {name}`inv_apply` and the companions
+  {forward}`Diffeomorph.coe_mul`, {forward}`Diffeomorph.coe_one` and {forward}`Diffeomorph.coe_inv`:
+  the group operations act by composition, the identity, and the inverse diffeomorphism.
+* {forward}`Diffeomorph.prodComm_mul_prodComm`: the factor swap of $`M \times M` is an involution.
+* {forward}`Diffeomorph.contMDiff_mul_apply`, {forward}`Diffeomorph.contMDiff_list_prod_apply`:
+  pointwise products of jointly smooth families of self-diffeomorphisms are jointly smooth.
+* {forward}`Diffeomorph.contMDiff_zpow_apply`: the integer powers of a jointly smooth family of
   self-diffeomorphisms with jointly smooth inverses are jointly smooth.
-* `Function.Semiconj.diffeomorph_zpow_right`: a map intertwining two self-diffeomorphisms
+* {forward}`Function.Semiconj.diffeomorph_zpow_right`: a map intertwining two self-diffeomorphisms
   intertwines all of their integer powers.
 -/
 
@@ -66,8 +75,8 @@ namespace Diffeomorph
 /-- The identity diffeomorphism is the unit of the self-diffeomorphism group. -/
 instance instOne : One (M ≃ₘ^n⟮I, I⟯ M) where one := Diffeomorph.refl I M n
 
-/-- Multiplication of self-diffeomorphisms is composition: `f * g` follows `g` then `f`, so that it
-acts as `f ∘ g`, matching the `Equiv.Perm` convention. -/
+/-- Multiplication of self-diffeomorphisms is composition: $`f \cdot g` follows $`g` then $`f`, so
+that it acts as $`f \circ g`, matching the {name}`Equiv.Perm` convention. -/
 instance instMul : Mul (M ≃ₘ^n⟮I, I⟯ M) where mul f g := g.trans f
 
 /-- The inverse in the self-diffeomorphism group is the inverse diffeomorphism. -/
@@ -86,7 +95,7 @@ theorem trans_assoc {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     (f.trans g).trans h = f.trans (g.trans h) :=
   Diffeomorph.ext fun _ => rfl
 
-/-- The `Cⁿ` self-diffeomorphisms of `M` form a group under composition, with multiplication
+/-- The $`C^n` self-diffeomorphisms of {lean}`M` form a group under composition, with multiplication
 acting as function composition. -/
 instance instGroup : Group (M ≃ₘ^n⟮I, I⟯ M) where
   mul_assoc _ _ _ := (trans_assoc _ _ _).symm
@@ -97,7 +106,8 @@ instance instGroup : Group (M ≃ₘ^n⟮I, I⟯ M) where
 /-- The unit of the self-diffeomorphism group is the identity diffeomorphism. -/
 theorem one_def : (1 : M ≃ₘ^n⟮I, I⟯ M) = Diffeomorph.refl I M n := rfl
 
-/-- Multiplication in the self-diffeomorphism group is `Diffeomorph.trans` in composition order. -/
+/-- Multiplication in the self-diffeomorphism group is {name}`Diffeomorph.trans` in composition
+order. -/
 theorem mul_def (f g : M ≃ₘ^n⟮I, I⟯ M) : f * g = g.trans f := rfl
 
 /-- Inversion in the self-diffeomorphism group is the inverse diffeomorphism. -/
@@ -157,7 +167,7 @@ theorem toEquiv_mul (f g : M ≃ₘ^n⟮I, I⟯ M) : (f * g).toEquiv = f.toEquiv
 @[simp]
 theorem toEquiv_inv (f : M ≃ₘ^n⟮I, I⟯ M) : (f⁻¹).toEquiv = f.toEquiv⁻¹ := rfl
 
-/-- **The factor swap is an involution** in the diffeomorphism group of `M × M`. -/
+/-- *The factor swap is an involution* in the diffeomorphism group of $`M \times M`. -/
 @[simp]
 theorem prodComm_mul_prodComm : prodComm I I M M n * prodComm I I M M n = 1 :=
   Diffeomorph.ext fun _ ↦ rfl
@@ -201,8 +211,8 @@ theorem toHomeomorph_zpow (f : M ≃ₘ^n⟮I, I⟯ M) (k : ℤ) :
     (f ^ k).toHomeomorph = f.toHomeomorph ^ k :=
   map_zpow toHomeomorphHom f k
 
-/-- The integer powers of the inverse of the homeomorphism underlying a self-diffeomorphism `f`
-act as the corresponding powers of `f⁻¹`. -/
+/-- The integer powers of the inverse of the homeomorphism underlying a self-diffeomorphism
+{lean}`f` act as the corresponding powers of $`f^{-1}`. -/
 theorem toHomeomorph_symm_zpow_apply (f : M ≃ₘ^n⟮I, I⟯ M) (k : ℤ) (x : M) :
     (f.toHomeomorph.symm ^ k) x = (f ^ (-k)) x := by
   calc
@@ -217,16 +227,16 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
   [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {P : Type*} [TopologicalSpace P]
   [ChartedSpace H' P] {m : ℕ∞ω}
 
-/-- The pointwise product of two jointly `C^m` families of self-diffeomorphisms is jointly
-`C^m`. -/
+/-- The pointwise product of two jointly $`C^m` families of self-diffeomorphisms is jointly
+$`C^m`. -/
 theorem contMDiff_mul_apply {f g : P → M ≃ₘ^n⟮I, I⟯ M}
     (hf : ContMDiff (I'.prod I) I m fun q : P × M ↦ f q.1 q.2)
     (hg : ContMDiff (I'.prod I) I m fun q : P × M ↦ g q.1 q.2) :
     ContMDiff (I'.prod I) I m fun q : P × M ↦ (f q.1 * g q.1) q.2 :=
   hf.comp (contMDiff_fst.prodMk hg)
 
-/-- The pointwise product of a finite list of jointly `C^m` families of self-diffeomorphisms is
-jointly `C^m`. -/
+/-- The pointwise product of a finite list of jointly $`C^m` families of self-diffeomorphisms is
+jointly $`C^m`. -/
 theorem contMDiff_list_prod_apply (l : List (P → M ≃ₘ^n⟮I, I⟯ M))
     (hl : ∀ f ∈ l, ContMDiff (I'.prod I) I m fun q : P × M ↦ f q.1 q.2) :
     ContMDiff (I'.prod I) I m fun q : P × M ↦ (l.map (· q.1)).prod q.2 := by
@@ -237,8 +247,8 @@ theorem contMDiff_list_prod_apply (l : List (P → M ≃ₘ^n⟮I, I⟯ M))
     exact contMDiff_mul_apply (g := fun p ↦ (l.map (· p)).prod) (hl f List.mem_cons_self)
       (ih fun g hg ↦ hl g (List.mem_cons_of_mem f hg))
 
-/-- The integer powers of a jointly `C^m` family of self-diffeomorphisms whose inverses are also
-jointly `C^m` are jointly `C^m`. -/
+/-- The integer powers of a jointly $`C^m` family of self-diffeomorphisms whose inverses are also
+jointly $`C^m` are jointly $`C^m`. -/
 theorem contMDiff_zpow_apply {f : P → M ≃ₘ^n⟮I, I⟯ M}
     (hf : ContMDiff (I'.prod I) I m fun q : P × M ↦ f q.1 q.2)
     (hf' : ContMDiff (I'.prod I) I m fun q : P × M ↦ (f q.1).symm q.2) (k : ℤ) :
@@ -270,12 +280,13 @@ theorem Function.Semiconj.diffeomorph_zpow_right {𝕜' : Type*} [NontriviallyNo
 
 namespace TauCeti
 
-/-- `Diff I M n` is the group of `Cⁿ` self-diffeomorphisms of the manifold `M` modelled on `I`,
-under composition. With `n = ∞` this is the group underlying the diffeomorphism group `Diff(M)`. -/
+/-- {lean}`Diff I M n` is the group of $`C^n` self-diffeomorphisms of the manifold {lean}`M`
+modelled on {lean}`I`, under composition. With $`n = \infty` this is the group underlying the
+diffeomorphism group $`\operatorname{Diff}(M)`. -/
 abbrev Diff (I : ModelWithCorners 𝕜 E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     (n : ℕ∞ω) : Type _ := M ≃ₘ^n⟮I, I⟯ M
 
-/-- The forgetful group homomorphism from `Cⁿ` to `Cᵐ` self-diffeomorphisms, for `m ≤ n`. -/
+/-- The forgetful group homomorphism from $`C^n` to $`C^m` self-diffeomorphisms, for $`m \le n`. -/
 def Diff.ofLE {m : ℕ∞ω} (hmn : m ≤ n) : Diff I M n →* Diff I M m where
   toFun f := ⟨f.toEquiv, f.contMDiff.of_le hmn, f.symm.contMDiff.of_le hmn⟩
   map_one' := rfl

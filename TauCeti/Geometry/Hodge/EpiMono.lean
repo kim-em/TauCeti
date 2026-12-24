@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Hodge.Mixed.Limits
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
+set_option doc.verso true
+
 /-!
 # Detecting monomorphisms and epimorphisms of polarizable Hodge structures
 
@@ -24,8 +26,8 @@ and the rational realization preserves monomorphisms and epimorphisms and reflec
 
 ## References
 
-Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.1.2;
-Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+Voisin, _Hodge Theory and Complex Algebraic Geometry I_, §7.1.2;
+Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section

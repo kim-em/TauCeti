@@ -9,60 +9,64 @@ public import TauCeti.Basic.Complex.IZPow
 public import TauCeti.Geometry.Hodge.WeilOperator
 public import TauCeti.Geometry.Symplectic.Complex.Projection
 public import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Hodge structures of weight one
 
 An effective pure Hodge structure of weight one has only the two Hodge components
-`H^{1,0}` and `H^{0,1}`. Its Weil operator acts on them by `i` and `-i`, respectively, and
+$`H^{1,0}` and $`H^{0,1}`. Its Weil operator acts on them by $`i` and $`-i`, respectively, and
 therefore descends to an almost complex structure on the real form fixed by conjugation.
 
-This file identifies the `i`- and `-i`-eigenspaces of the Weil operator with `H^{1,0}` and
-`H^{0,1}`. It then transfers those identifications to the scalar extension of the real almost
-complex structure constructed in `TauCeti.Geometry.Hodge.WeilOperator`. In weight one without
-effectivity, the two eigenspaces aggregate all Hodge components according to their first index
-modulo two, so the identifications with `H^{1,0}` and `H^{0,1}` characterize effectivity.
+This file identifies the $`i`- and $`-i`-eigenspaces of the Weil operator with $`H^{1,0}` and
+$`H^{0,1}`. It then transfers those identifications to the scalar extension of the real almost
+complex structure constructed in {module}`TauCeti.Geometry.Hodge.WeilOperator`. In weight one
+without effectivity, the two eigenspaces aggregate all Hodge components according to their first
+index modulo two, so the identifications with $`H^{1,0}` and $`H^{0,1}` characterize effectivity.
 
 Conversely, an almost complex structure on a real vector space determines an effective pure Hodge
-structure of weight one on its complexification. Its Hodge components are the `i`- and
-`-i`-eigenspaces of the complex-linear extension, and its Weil operator is that extension.
+structure of weight one on its complexification. Its Hodge components are the $`i`- and
+$`-i`-eigenspaces of the complex-linear extension, and its Weil operator is that extension.
 
-The two constructions are mutually inverse. An effective weight-one Hodge structure is determined
-by its Weil operator, and on the complexification `ℂ ⊗[ℝ] U` of a real vector space the Weil
-operator of a Hodge structure of odd weight is real, so it is the scalar extension of an almost
-complex structure on `U`. Hence the almost complex structures on `U` are exactly the effective
-weight-one Hodge structures on `ℂ ⊗[ℝ] U`.
+The two constructions are mutually inverse. An effective weight-one Hodge structure is determined by
+its Weil operator, and on the complexification $`\mathbb{C} \otimes_{\mathbb{R}} U` of a real vector
+space the Weil operator of a Hodge structure of odd weight is real, so it is the scalar extension of
+an almost complex structure on $`U`. Hence the almost complex structures on $`U` are exactly the
+effective weight-one Hodge structures on $`\mathbb{C} \otimes_{\mathbb{R}} U`.
 
-The real form and its structure map are the generic constructions `TauCeti.realPoints` and
-`TauCeti.realPointsLift`; `TauCeti.realPointsEquiv` identifies its complexification with the
-original complex vector space. The almost-complex structure reuses
-`TauCeti.AlmostComplexStructure`, rather than introducing a Hodge-specific copy of that notion.
+The real form and its structure map are the generic constructions {name}`TauCeti.realPoints` and
+{name}`TauCeti.realPointsLift`; {name}`TauCeti.realPointsEquiv` identifies its complexification with
+the original complex vector space. The almost-complex structure reuses
+{name}`TauCeti.AlmostComplexStructure`, rather than introducing a Hodge-specific copy of that
+notion.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_I` and
-  `TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_neg_I`: for an effective structure, the
-  two eigenspaces of the Weil operator are the two Hodge components.
-* `TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_I_eq_iSup` and
-  `TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_neg_I_eq_iSup`: in general, the two
-  eigenspaces are spanned by the Hodge components `H^{p,1-p}` with `p` odd, respectively even.
-* `TauCeti.Hodge.HodgeStructureOn.isEffective_iff_eigenspace_weilOperator_I` and
-  `TauCeti.Hodge.HodgeStructureOn.isEffective_iff_eigenspace_weilOperator_neg_I`: either
+* {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_I` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_neg_I`: for an effective
+  structure, the two eigenspaces of the Weil operator are the two Hodge components.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_I_eq_iSup` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_weilOperator_neg_I_eq_iSup`: in general, the
+  two eigenspaces are spanned by the Hodge components $`H^{p,1-p}` with $`p` odd, respectively even.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isEffective_iff_eigenspace_weilOperator_I` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.isEffective_iff_eigenspace_weilOperator_neg_I`: either
   eigenspace comparison holds exactly for effective structures.
-* `TauCeti.Hodge.HodgeStructureOn.eigenspace_baseChange_realAlmostComplexStructure_I` and
-  `TauCeti.Hodge.HodgeStructureOn.eigenspace_baseChange_realAlmostComplexStructure_neg_I`: the same
-  comparison on the literal complexification of the real form.
-* `TauCeti.AlmostComplexStructure.hodgeStructure`: the effective weight-one Hodge structure
+* {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_baseChange_realAlmostComplexStructure_I` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.eigenspace_baseChange_realAlmostComplexStructure_neg_I`:
+  the same comparison on the literal complexification of the real form.
+* {forward}`TauCeti.AlmostComplexStructure.hodgeStructure`: the effective weight-one Hodge structure
   associated with an almost complex structure.
-* `TauCeti.AlmostComplexStructure.hodgeStructure_weilOperator`: its Weil operator is the
+* {forward}`TauCeti.AlmostComplexStructure.hodgeStructure_weilOperator`: its Weil operator is the
   complexification of the original almost complex structure.
-* `TauCeti.Hodge.HodgeStructureOn.eq_of_weilOperator_eq`: an effective weight-one Hodge structure
-  is determined by its Weil operator.
-* `TauCeti.AlmostComplexStructure.hodgeStructureEquiv`: almost complex structures on `U` are
-  equivalent to effective weight-one Hodge structures on `ℂ ⊗[ℝ] U`.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.eq_of_weilOperator_eq`: an effective weight-one Hodge
+  structure is determined by its Weil operator.
+* {forward}`TauCeti.AlmostComplexStructure.hodgeStructureEquiv`: almost complex structures on $`U`
+  are equivalent to effective weight-one Hodge structures on $`\mathbb{C} \otimes_{\mathbb{R}} U`.
 
-The construction and conventions follow Voisin, *Hodge Theory and Complex Algebraic Geometry I*,
-§6, and Peters--Steenbrink, *Mixed Hodge Structures*, §2.
+The construction and conventions follow Voisin, _Hodge Theory and Complex Algebraic Geometry I_,
+§6, and Peters--Steenbrink, _Mixed Hodge Structures_, §2.
 -/
 
 public section
@@ -103,7 +107,7 @@ private theorem eigenspace_eq_of_isCompl {f : W →ₗ[ℂ] W} {A B : Submodule 
     rw [Module.End.mem_eigenspace_iff]
     exact hA x hx
 
-/-- In an effective weight-one Hodge structure, `H^{1,0}` and `H^{0,1}` are complementary. -/
+/-- In an effective weight-one Hodge structure, $`H^{1,0}` and $`H^{0,1}` are complementary. -/
 private theorem isCompl_piece_one_piece_zero (hs : HodgeStructureOn W ω 1)
     (heff : hs.IsEffective) : IsCompl (hs.piece 1) (hs.piece 0) := by
   have hFzero : hs.F 0 = ⊤ := heff.F_eq_top_of_nonpos (by norm_num)
@@ -116,12 +120,12 @@ private theorem isCompl_piece_one_piece_zero (hs : HodgeStructureOn W ω 1)
   norm_num at hcompl
   exact hcompl
 
-/-- For an effective weight-one Hodge structure, the `i`-eigenspace of the Weil operator is
-exactly the Hodge component `H^{1,0}`.
+/-- For an effective weight-one Hodge structure, the $`i`-eigenspace of the Weil operator is
+exactly the Hodge component $`H^{1,0}`.
 
 This and the other effective weight-one eigenspace equalities are intentionally not simp lemmas:
-`isEffective_iff` simplifies their `IsEffective` hypothesis, so `simpNF` rejects the attributes.
-Use them as explicit rewrite rules. -/
+{name}`isEffective_iff` simplifies their {name}`IsEffective` hypothesis, so the simp-normal-form
+linter rejects the attributes. Use them as explicit rewrite rules. -/
 theorem eigenspace_weilOperator_I (hs : HodgeStructureOn W ω 1) (heff : hs.IsEffective) :
     Module.End.eigenspace hs.weilOperator Complex.I = hs.piece 1 := by
   refine eigenspace_eq_of_isCompl (μ := Complex.I) (ν := -Complex.I)
@@ -130,8 +134,8 @@ theorem eigenspace_weilOperator_I (hs : HodgeStructureOn W ω 1) (heff : hs.IsEf
     (fun x hx ↦ by simpa only [neg_smul] using hs.weilOperator_apply_of_mem_piece_zero hx) ?_
   exact neg_ne_self.mpr Complex.I_ne_zero
 
-/-- For an effective weight-one Hodge structure, the `-i`-eigenspace of the Weil operator is
-exactly the conjugate Hodge component `H^{0,1}`. -/
+/-- For an effective weight-one Hodge structure, the $`-i`-eigenspace of the Weil operator is
+exactly the conjugate Hodge component $`H^{0,1}`. -/
 theorem eigenspace_weilOperator_neg_I (hs : HodgeStructureOn W ω 1) (heff : hs.IsEffective) :
     Module.End.eigenspace hs.weilOperator (-Complex.I) = hs.piece 0 := by
   refine eigenspace_eq_of_isCompl (μ := -Complex.I) (ν := Complex.I)
@@ -140,30 +144,30 @@ theorem eigenspace_weilOperator_neg_I (hs : HodgeStructureOn W ω 1) (heff : hs.
     (fun x hx ↦ hs.weilOperator_apply_of_mem_piece_one hx) ?_
   exact (neg_ne_self.mpr Complex.I_ne_zero).symm
 
-/-- In weight one, without assuming effectivity, the `i`-eigenspace of the Weil operator is
-spanned by the Hodge components `H^{p,1-p}` with `p` odd. -/
+/-- In weight one, without assuming effectivity, the $`i`-eigenspace of the Weil operator is
+spanned by the Hodge components $`H^{p,1-p}` with $`p` odd. -/
 theorem eigenspace_weilOperator_I_eq_iSup (hs : HodgeStructureOn W ω 1) :
     Module.End.eigenspace hs.weilOperator Complex.I = ⨆ p, ⨆ (_ : Odd p), hs.piece p := by
   have h (p : ℤ) : (2 * p - 1) % 4 = 1 ↔ Odd p := by rw [Int.odd_iff]; omega
   simp only [eigenspace_weilOperator, Complex.I_zpow_eq_I_iff, h]
 
-/-- In weight one, without assuming effectivity, the `-i`-eigenspace of the Weil operator is
-spanned by the Hodge components `H^{p,1-p}` with `p` even. -/
+/-- In weight one, without assuming effectivity, the $`-i`-eigenspace of the Weil operator is
+spanned by the Hodge components $`H^{p,1-p}` with $`p` even. -/
 theorem eigenspace_weilOperator_neg_I_eq_iSup (hs : HodgeStructureOn W ω 1) :
     Module.End.eigenspace hs.weilOperator (-Complex.I) = ⨆ p, ⨆ (_ : Even p), hs.piece p := by
   have h (p : ℤ) : (2 * p - 1) % 4 = 3 ↔ Even p := by rw [Int.even_iff]; omega
   simp only [eigenspace_weilOperator, Complex.I_zpow_eq_neg_I_iff, h]
 
-/-- A weight-one Hodge structure is effective as soon as, in each negative degree `p`, the
-component `H^{p,1-p}` or its conjugate `H^{1-p,p}` vanishes. -/
+/-- A weight-one Hodge structure is effective as soon as, in each negative degree $`p`, the
+component $`H^{p,1-p}` or its conjugate $`H^{1-p,p}` vanishes. -/
 private theorem isEffective_of_forall_neg (hs : HodgeStructureOn W ω 1)
     (h : ∀ p < 0, hs.piece p = ⊥ ∨ hs.piece (1 - p) = ⊥) : hs.IsEffective := by
   refine hs.isEffective_iff_piece_eq_bot.2 fun p hp ↦ (h p hp).elim id fun h1 ↦ ?_
   rw [← sub_sub_cancel 1 p, ← hs.conj_piece, h1, Submodule.map_bot]
 
-/-- **The eigenspace comparison characterizes effectivity.** A weight-one Hodge structure is
-effective exactly when the `i`-eigenspace of its Weil operator is `H^{1,0}`; otherwise that
-eigenspace also contains a nonzero component `H^{p,1-p}` with `p ≠ 1` odd. -/
+/-- *The eigenspace comparison characterizes effectivity.* A weight-one Hodge structure is
+effective exactly when the $`i`-eigenspace of its Weil operator is $`H^{1,0}`; otherwise that
+eigenspace also contains a nonzero component $`H^{p,1-p}` with $`p \ne 1` odd. -/
 theorem isEffective_iff_eigenspace_weilOperator_I (hs : HodgeStructureOn W ω 1) :
     hs.IsEffective ↔ Module.End.eigenspace hs.weilOperator Complex.I = hs.piece 1 := by
   refine ⟨hs.eigenspace_weilOperator_I, fun h ↦ ?_⟩
@@ -177,9 +181,9 @@ theorem isEffective_iff_eigenspace_weilOperator_I (hs : HodgeStructureOn W ω 1)
   · exact Or.inr (hodd _ (odd_one.sub_even hpe) (by omega))
   · exact Or.inl (hodd p hpo (by omega))
 
-/-- A weight-one Hodge structure is effective exactly when the `-i`-eigenspace of its Weil
-operator is `H^{0,1}`; otherwise that eigenspace also contains a nonzero component `H^{p,1-p}`
-with `p ≠ 0` even. -/
+/-- A weight-one Hodge structure is effective exactly when the $`-i`-eigenspace of its Weil
+operator is $`H^{0,1}`; otherwise that eigenspace also contains a nonzero component $`H^{p,1-p}`
+with $`p \ne 0` even. -/
 theorem isEffective_iff_eigenspace_weilOperator_neg_I (hs : HodgeStructureOn W ω 1) :
     hs.IsEffective ↔ Module.End.eigenspace hs.weilOperator (-Complex.I) = hs.piece 0 := by
   refine ⟨hs.eigenspace_weilOperator_neg_I, fun h ↦ ?_⟩
@@ -193,9 +197,9 @@ theorem isEffective_iff_eigenspace_weilOperator_neg_I (hs : HodgeStructureOn W �
   · exact Or.inl (heven p hpe (by omega))
   · exact Or.inr (heven _ (odd_one.sub_odd hpo) (by omega))
 
-/-- **An effective weight-one Hodge structure is determined by its Weil operator.** Its filtration
-is `⊤` in nonpositive degrees and `⊥` above degree one, while `F¹ = H^{1,0}` is the
-`i`-eigenspace of the Weil operator. -/
+/-- *An effective weight-one Hodge structure is determined by its Weil operator.* Its filtration
+is $`\top` in nonpositive degrees and $`\bot` above degree one, while $`F^1 = H^{1,0}` is the
+$`i`-eigenspace of the Weil operator. -/
 theorem eq_of_weilOperator_eq {hs hs' : HodgeStructureOn W ω 1} (h : hs.IsEffective)
     (h' : hs'.IsEffective) (hC : hs.weilOperator = hs'.weilOperator) : hs = hs' := by
   ext1
@@ -208,8 +212,9 @@ theorem eq_of_weilOperator_eq {hs hs' : HodgeStructureOn W ω 1} (h : hs.IsEffec
       ← hs'.eigenspace_weilOperator_I h', hC]
   · rw [h.F_eq_bot_of_weight_lt hp, h'.F_eq_bot_of_weight_lt hp]
 
-/-- On the literal complexification `ℂ ⊗[ℝ] V_ℝ`, the `i`-eigenspace of the scalar extension of
-the real almost complex structure corresponds to `H^{1,0}` under `realPointsEquiv`. -/
+/-- On the literal complexification $`\mathbb{C} \otimes_{\mathbb{R}} V_{\mathbb{R}}`, the
+$`i`-eigenspace of the scalar extension of the real almost complex structure corresponds to
+$`H^{1,0}` under {name}`realPointsEquiv`. -/
 theorem eigenspace_baseChange_realAlmostComplexStructure_I
     (hs : HodgeStructureOn W ω 1) (heff : hs.IsEffective) :
     Module.End.eigenspace
@@ -220,8 +225,9 @@ theorem eigenspace_baseChange_realAlmostComplexStructure_I
     (hs.realPointsEquiv_baseChange_realAlmostComplexStructure_apply (by norm_num)) Complex.I,
     hs.eigenspace_weilOperator_I heff]
 
-/-- On the literal complexification `ℂ ⊗[ℝ] V_ℝ`, the `-i`-eigenspace of the scalar extension of
-the real almost complex structure corresponds to `H^{0,1}` under `realPointsEquiv`. -/
+/-- On the literal complexification $`\mathbb{C} \otimes_{\mathbb{R}} V_{\mathbb{R}}`, the
+$`-i`-eigenspace of the scalar extension of the real almost complex structure corresponds to
+$`H^{0,1}` under {name}`realPointsEquiv`. -/
 theorem eigenspace_baseChange_realAlmostComplexStructure_neg_I
     (hs : HodgeStructureOn W ω 1) (heff : hs.IsEffective) :
     Module.End.eigenspace
@@ -245,7 +251,7 @@ universe u
 variable {V : Type u} [AddCommGroup V] [Module ℝ V]
 
 /-- The effective pure Hodge structure of weight one associated with a real almost complex
-structure. Its `F¹` is the `i`-eigenspace of the complexified endomorphism. -/
+structure. Its $`F^1` is the $`i`-eigenspace of the complexified endomorphism. -/
 noncomputable def hodgeStructure (J : AlmostComplexStructure V) :
     Hodge.HodgeStructureOn (ℂ ⊗[ℝ] V) (Hodge.complexificationConjugation V) 1 where
   F p := if p ≤ 0 then ⊤ else if p = 1 then
@@ -289,8 +295,8 @@ noncomputable def hodgeStructure (J : AlmostComplexStructure V) :
         rw [ite_eq_right hp, ite_eq_right hpone, ite_eq_left hother, hmaptop]
         exact isCompl_bot_top
 
-/-- The filtration of the Hodge structure associated with `J` is top in nonpositive degrees,
-the `i`-eigenspace in degree one, and bottom above degree one. -/
+/-- The filtration of the Hodge structure associated with {lean}`J` is top in nonpositive degrees,
+the $`i`-eigenspace in degree one, and bottom above degree one. -/
 @[simp]
 theorem hodgeStructure_F (J : AlmostComplexStructure V) (p : ℤ) :
     J.hodgeStructure.F p =
@@ -303,7 +309,8 @@ theorem isEffective_hodgeStructure (J : AlmostComplexStructure V) :
     J.hodgeStructure.IsEffective := by
   simp [Hodge.HodgeStructureOn.isEffective_iff]
 
-/-- The `H^{1,0}` component associated with `J` is the `i`-eigenspace of its complexification. -/
+/-- The $`H^{1,0}` component associated with {lean}`J` is the $`i`-eigenspace of its
+complexification. -/
 @[simp]
 theorem hodgeStructure_piece_one (J : AlmostComplexStructure V) :
     J.hodgeStructure.piece 1 =
@@ -311,7 +318,8 @@ theorem hodgeStructure_piece_one (J : AlmostComplexStructure V) :
   rw [Hodge.HodgeStructureOn.piece_def, Hodge.HodgeStructureOn.conjF_def]
   norm_num [hodgeStructure_F]
 
-/-- The `H^{0,1}` component associated with `J` is the `-i`-eigenspace of its complexification. -/
+/-- The $`H^{0,1}` component associated with {lean}`J` is the $`-i`-eigenspace of its
+complexification. -/
 @[simp]
 theorem hodgeStructure_piece_zero (J : AlmostComplexStructure V) :
     J.hodgeStructure.piece 0 =
@@ -319,15 +327,15 @@ theorem hodgeStructure_piece_zero (J : AlmostComplexStructure V) :
   rw [Hodge.HodgeStructureOn.piece_def, Hodge.HodgeStructureOn.conjF_def]
   norm_num [hodgeStructure_F]
 
-/-- Every Hodge component of the structure associated with `J` other than `H^{1,0}` and
-`H^{0,1}` vanishes. -/
+/-- Every Hodge component of the structure associated with {lean}`J` other than $`H^{1,0}` and
+$`H^{0,1}` vanishes. -/
 theorem hodgeStructure_piece_eq_bot (J : AlmostComplexStructure V) {p : ℤ}
     (hpzero : p ≠ 0) (hpone : p ≠ 1) : J.hodgeStructure.piece p = ⊥ := by
   by_cases hp : p < 0
   · exact J.isEffective_hodgeStructure.piece_eq_bot_of_neg hp
   · exact J.isEffective_hodgeStructure.piece_eq_bot_of_weight_lt (by omega)
 
-/-- The degree-one Hodge projection of `J` is its holomorphic type projection. -/
+/-- The degree-one Hodge projection of {lean}`J` is its holomorphic type projection. -/
 @[simp]
 theorem hodgeStructure_proj_one (J : AlmostComplexStructure V) :
     J.hodgeStructure.proj 1 = J.holomorphicProjection := by
@@ -348,7 +356,7 @@ theorem hodgeStructure_proj_one (J : AlmostComplexStructure V) :
   subst x
   simp
 
-/-- The degree-zero Hodge projection of `J` is its antiholomorphic type projection. -/
+/-- The degree-zero Hodge projection of {lean}`J` is its antiholomorphic type projection. -/
 @[simp]
 theorem hodgeStructure_proj_zero (J : AlmostComplexStructure V) :
     J.hodgeStructure.proj 0 = J.antiholomorphicProjection := by
@@ -362,8 +370,8 @@ theorem hodgeStructure_proj_zero (J : AlmostComplexStructure V) :
     simpa only [J.hodgeStructure_piece_eq_bot hp'.1 hp'.2, Submodule.mem_bot] using hmem
   simpa using hsum
 
-/-- The Weil operator of the Hodge structure associated with `J` is the complex-linear scalar
-extension of `J`. Thus the construction recovers the original almost complex structure after
+/-- The Weil operator of the Hodge structure associated with {lean}`J` is the complex-linear scalar
+extension of {lean}`J`. Thus the construction recovers the original almost complex structure after
 complexification. -/
 @[simp]
 theorem hodgeStructure_weilOperator (J : AlmostComplexStructure V) :
@@ -395,8 +403,8 @@ open scoped TensorProduct
 
 variable {U : Type*} [AddCommGroup U] [Module ℝ U] {n : ℤ}
 
-/-- An effective weight-one Hodge structure on `ℂ ⊗[ℝ] U` is the Hodge structure of its induced
-almost complex structure. -/
+/-- An effective weight-one Hodge structure on $`\mathbb{C} \otimes_{\mathbb{R}} U` is the Hodge
+structure of its induced almost complex structure. -/
 @[simp]
 theorem hodgeStructure_almostComplexStructure
     (hs : HodgeStructureOn (ℂ ⊗[ℝ] U) (complexificationConjugation U) 1)
@@ -421,16 +429,17 @@ theorem baseChange_injective :
   apply Module.Flat.tensorProduct_mk_injective ℝ U ℂ
   simpa using LinearMap.congr_fun h (1 ⊗ₜ[ℝ] u)
 
-/-- The almost complex structure induced by the weight-one Hodge structure of `J` is `J`. -/
+/-- The almost complex structure induced by the weight-one Hodge structure of {lean}`J` is
+{lean}`J`. -/
 @[simp]
 theorem almostComplexStructure_hodgeStructure (J : AlmostComplexStructure U) :
     J.hodgeStructure.almostComplexStructure odd_one = J :=
   baseChange_injective (by simp)
 
-/-- **Almost complex structures on a real vector space `U` are the effective weight-one Hodge
-structures on its complexification.** The forward map is
-`TauCeti.AlmostComplexStructure.hodgeStructure`, and the inverse restricts the Weil operator to
-the real vectors. -/
+/-- *Almost complex structures on a real vector space {lean}`U` are the effective weight-one Hodge
+structures on its complexification.* The forward map is
+{name}`TauCeti.AlmostComplexStructure.hodgeStructure`, and the inverse restricts the Weil operator
+to the real vectors. -/
 noncomputable def hodgeStructureEquiv :
     AlmostComplexStructure U ≃
       {hs : Hodge.HodgeStructureOn (ℂ ⊗[ℝ] U) (Hodge.complexificationConjugation U) 1 //
@@ -441,7 +450,7 @@ noncomputable def hodgeStructureEquiv :
   right_inv hs := Subtype.ext
     (hs.val.hodgeStructure_almostComplexStructure (hs.val.isEffective_iff.mp hs.property))
 
-/-- The equivalence sends `J` to its weight-one Hodge structure. -/
+/-- The equivalence sends {lean}`J` to its weight-one Hodge structure. -/
 @[simp]
 theorem coe_hodgeStructureEquiv_apply (J : AlmostComplexStructure U) :
     (hodgeStructureEquiv J : Hodge.HodgeStructureOn (ℂ ⊗[ℝ] U)

@@ -9,69 +9,77 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shear diffeotopies of a cylinder
 
-For a positive period `p`, the cylinder `ℝ × AddCircle p` has coordinates `(r, θ)`, a real
-coordinate `r` and an angle `θ`, and its tangent spaces are `ℝ × ℝ`. A smooth function
-`g : ℝ → ℝ`, given as a bundled smooth map, turns each circle `{r} × AddCircle p` by the angle
-`[g r]`. Doing this gradually gives the **shear diffeotopy**
+For a positive period $`p`, the cylinder $`\mathbb{R} \times \operatorname{AddCircle}(p)` has
+coordinates $`(r, \theta)`, a real coordinate $`r` and an angle $`\theta`, and its tangent spaces
+are $`\mathbb{R} \times \mathbb{R}`. A smooth function $`g : \mathbb{R} \to \mathbb{R}`, given as a
+bundled smooth map, turns each circle $`\{r\} \times \operatorname{AddCircle}(p)` by the angle
+$`[g(r)]`. Doing this gradually gives the *shear diffeotopy*
 
-`φ_t (r, θ) = (r, θ + [t g(r)])`,  `t ∈ [0, 1]`
+$`\varphi_t (r, \theta) = (r, \theta + [t g(r)])`,  $`t \in [0, 1]`
 
-(`TauCeti.cylinderShearDiffeotopy p g`), which starts at the identity. Every map `φ_t` is the
-identity on the circles over the zeros of `g`; so when `g` has compact support, the whole motion
-is the identity outside the compact band `tsupport g × AddCircle p`
-(`TauCeti.cylinderShearDiffeotopy_eqOn_compl`,
-`TauCeti.cylinderShearDiffeotopy_eqOn_compl_tsupport`).
+({forward}`TauCeti.cylinderShearDiffeotopy` applied to $`p` and $`g`), which starts at the identity.
+Every map $`\varphi_t` is the identity on the circles over the zeros of $`g`; so when $`g` has
+compact support, the whole motion is the identity outside the compact band
+$`\operatorname{tsupport}(g) \times \operatorname{AddCircle}(p)`
+({forward}`TauCeti.cylinderShearDiffeotopy_eqOn_compl`,
+{forward}`TauCeti.cylinderShearDiffeotopy_eqOn_compl_tsupport`).
 
-The motion `((r, θ), t) ↦ φ_t (r, θ)` has derivative
+The motion $`((r, \theta), t) \mapsto \varphi_t (r, \theta)` has derivative
 
-`(w, τ) ↦ (w₁, w₂ + t g'(r) w₁ + τ' g(r))`,
+$`(w, \tau) \mapsto (w_1, w_2 + t g'(r) w_1 + \tau' g(r))`,
 
-where `τ'` is the image of the time vector `τ` under the derivative of the inclusion
-`[0, 1] → ℝ`: its derivative is the sum of the derivative of the time `t` map, the shear by
-`t g` (`TauCeti.mfderiv_cylinderShear_apply`), and the velocity of the time slice. So the
-velocity of the shear is the vertical vector `(0, g r)` at every time
-(`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one`), and its spatial derivative
-`w ↦ (w₁, w₂ + t g'(r) w₁)` (`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_space`) is
-a unipotent shear matrix, which preserves the area form `dr ∧ dθ`. These are the inputs for
-computing the flux of the shear. The derivative computation follows the torus translation
-diffeotopy `TauCeti.torusTranslationDiffeotopy`.
+where $`\tau'` is the image of the time vector $`\tau` under the derivative of the inclusion
+$`[0, 1] \to \mathbb{R}`: its derivative is the sum of the derivative of the time $`t` map, the
+shear by $`t g` ({forward}`TauCeti.mfderiv_cylinderShear_apply`), and the velocity of the time
+slice. So the velocity of the shear is the vertical vector $`(0, g(r))` at every time
+({forward}`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one`), and its spatial
+derivative $`w \mapsto (w_1, w_2 + t g'(r) w_1)`
+({forward}`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_space`) is a unipotent shear matrix,
+which preserves the area form $`dr \wedge d\theta`. These are the inputs for computing the flux of
+the shear. The derivative computation follows the torus translation diffeotopy
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Torus")}`TauCeti.torusTranslationDiffeotopy`.
 
-Shears supported far out converge to the identity. If the functions `G i` eventually vanish on
-each bounded subset of `ℝ`, then over each compact subset of the cylinder the shears along `G i`
-are eventually the identity on a neighbourhood, so they converge to the identity in the weak
-Whitney `C^∞` topology (`TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`). This applies to the
-translates `r ↦ g (r - R)` of a compactly supported `g` as `R → ∞`
-(`TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`), although each of them turns the
-circles over the band `R + tsupport g` by the same angles. On the cylinder the weak topology
-therefore cannot see the flux of these shears, which does not depend on `R`
-(`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
+Shears supported far out converge to the identity. If the functions $`G(i)` eventually vanish on
+each bounded subset of $`\mathbb{R}`, then over each compact subset of the cylinder the shears along
+$`G(i)` are eventually the identity on a neighbourhood, so they converge to the identity in the weak
+Whitney $`C^{\infty}` topology ({forward}`TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`). This
+applies to the translates $`r \mapsto g (r - R)` of a compactly supported $`g` as $`R \to \infty`
+({forward}`TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`), although each of them
+turns the circles over the band $`R + \operatorname{tsupport}(g)` by the same angles. On the
+cylinder the weak topology therefore cannot see the flux of these shears, which does not depend on
+$`R` ({module -checked}`TauCeti.Geometry.Symplectic.Flux.Cylinder`).
 
 ## Main definitions
 
-* `TauCeti.cylinderShearDiffeotopy p g`: the diffeotopy `t ↦ ((r, θ) ↦ (r, θ + [t g(r)]))`.
+* {forward}`TauCeti.cylinderShearDiffeotopy` applied to $`p` and $`g`: the diffeotopy
+  $`t \mapsto ((r, \theta) \mapsto (r, \theta + [t g(r)]))`.
 
 ## Main results
 
-* `TauCeti.cylinderShearDiffeotopy_eqOn_compl`: if `g` vanishes outside a set `A`, the motion
-  is the identity outside `A × AddCircle p`; `TauCeti.cylinderShearDiffeotopy_eqOn_compl_tsupport`
-  is the case `A = tsupport g`.
-* `TauCeti.hasMFDerivAt_cylinderShear`, `TauCeti.mfderiv_cylinderShear_apply`: the derivative of
-  the shear `(r, θ) ↦ (r, θ + [h r])`.
-* `TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one`,
-  `TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_space`: the velocity and the spatial
+* {forward}`TauCeti.cylinderShearDiffeotopy_eqOn_compl`: if $`g` vanishes outside a set $`A`, the
+  motion is the identity outside $`A \times \operatorname{AddCircle}(p)`;
+  {forward}`TauCeti.cylinderShearDiffeotopy_eqOn_compl_tsupport` is the case
+  $`A = \operatorname{tsupport}(g)`.
+* {forward}`TauCeti.hasMFDerivAt_cylinderShear`, {forward}`TauCeti.mfderiv_cylinderShear_apply`: the
+  derivative of the shear $`(r, \theta) \mapsto (r, \theta + [h r])`.
+* {forward}`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one`,
+  {forward}`TauCeti.mfderiv_cylinderMap_cylinderShearDiffeotopy_space`: the velocity and the spatial
   derivative of the motion of the shear diffeotopy.
-* `TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`,
-  `TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`: shears along functions escaping
-  to infinity, such as translates of a compactly supported function, converge to the identity in
-  the weak Whitney `C^∞` topology.
+* {forward}`TauCeti.tendsto_timeSlice_cylinderShearDiffeotopy`,
+  {forward}`TauCeti.tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub`: shears along functions
+  escaping to infinity, such as translates of a compactly supported function, converge to the
+  identity in the weak Whitney $`C^{\infty}` topology.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the flux homomorphism on open manifolds).
 -/
 
@@ -88,16 +96,17 @@ variable (p : ℝ) [Fact (0 < p)]
 
 /-! ### The shear of the cylinder by a function -/
 
-/-- The shear `(r, θ) ↦ (r, θ + [h r])` of the cylinder by a `C^n` function `h` is `C^n`. -/
+/-- The shear $`(r, \theta) \mapsto (r, \theta + [h r])` of the cylinder by a $`C^n` function
+{lean}`h` is $`C^n`. -/
 theorem contMDiff_cylinderShear {n : ℕ∞} {h : ℝ → ℝ} (hh : ContDiff ℝ n h) :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) n
       fun y : ℝ × AddCircle p ↦ (y.1, y.2 + (h y.1 : AddCircle p)) :=
   contMDiff_fst.prodMk (contMDiff_snd.add
     ((AddCircle.contMDiff_coe p n).comp (hh.contMDiff.comp contMDiff_fst)))
 
-/-- **The derivative of a shear of the cylinder.** For a function `h` differentiable at `r`, the
-shear `(r, θ) ↦ (r, θ + [h r])` of `ℝ × AddCircle p` has derivative
-`(w₁, w₂) ↦ (w₁, w₂ + h'(r) w₁)` at `(r, θ)`. -/
+/-- *The derivative of a shear of the cylinder.* For a function {lean}`h` differentiable at $`r`,
+the shear $`(r, \theta) \mapsto (r, \theta + [h r])` of {lean}`ℝ × AddCircle p` has derivative
+$`(w_1, w_2) \mapsto (w_1, w_2 + h'(r) w_1)` at $`(r, \theta)`. -/
 theorem hasMFDerivAt_cylinderShear {h : ℝ → ℝ} (y : ℝ × AddCircle p)
     (hh : DifferentiableAt ℝ h y.1) :
     HasMFDerivAt (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ))
@@ -122,9 +131,9 @@ theorem hasMFDerivAt_cylinderShear {h : ℝ → ℝ} (y : ℝ × AddCircle p)
   change w.1 * deriv h y.1 + w.2 = w.2 + deriv h y.1 * w.1
   ring
 
-/-- **The derivative of a shear of the cylinder**, evaluated: for a function `h` differentiable
-at `r`, the shear `(r, θ) ↦ (r, θ + [h r])` sends the tangent vector `(w₁, w₂)` at `(r, θ)` to
-`(w₁, w₂ + h'(r) w₁)`. -/
+/-- *The derivative of a shear of the cylinder*, evaluated: for a function {lean}`h` differentiable
+at $`r`, the shear $`(r, \theta) \mapsto (r, \theta + [h r])` sends the tangent vector $`(w_1, w_2)`
+at $`(r, \theta)` to $`(w_1, w_2 + h'(r) w_1)`. -/
 theorem mfderiv_cylinderShear_apply {h : ℝ → ℝ} (y : ℝ × AddCircle p)
     (hh : DifferentiableAt ℝ h y.1) (w : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) y) :
     mfderiv (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ))
@@ -139,7 +148,8 @@ theorem mfderiv_cylinderShear_apply {h : ℝ → ℝ} (y : ℝ × AddCircle p)
 
 variable (g : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯)
 
-/-- The motion `(t, (r, θ)) ↦ (r, θ + [t g(r)])` of `[0, 1] × (ℝ × AddCircle p)` is smooth. -/
+/-- The motion $`(t, (r, \theta)) \mapsto (r, \theta + [t g(r)])` of
+$`[0, 1] \times (\mathbb{R} \times \operatorname{AddCircle}(p))` is smooth. -/
 private theorem contMDiff_shearMotion {g : ℝ → ℝ} (hg : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ g) :
     ContMDiff ((𝓡∂ 1).prod (𝓘(ℝ).prod 𝓘(ℝ))) (𝓘(ℝ).prod 𝓘(ℝ)) ∞
       fun q : unitInterval × (ℝ × AddCircle p) ↦
@@ -148,9 +158,9 @@ private theorem contMDiff_shearMotion {g : ℝ → ℝ} (hg : ContMDiff 𝓘(ℝ
     ((AddCircle.contMDiff_coe p ∞).comp ((contMDiff_subtypeVal_Icc.comp contMDiff_fst).smul
       (hg.comp (contMDiff_fst.comp contMDiff_snd)))))
 
-/-- The **shear diffeotopy** of the cylinder `ℝ × AddCircle p` along a smooth function
-`g : ℝ → ℝ`: at time `t ∈ [0, 1]` it turns the circle over `r` by the angle `[t g(r)]`,
-`(r, θ) ↦ (r, θ + [t g(r)])`. -/
+/-- The *shear diffeotopy* of the cylinder {lean}`ℝ × AddCircle p` along a smooth function
+$`g : \mathbb{R} \to \mathbb{R}`: at time $`t \in [0, 1]` it turns the circle over $`r` by the angle
+$`[t g(r)]`, $`(r, \theta) \mapsto (r, \theta + [t g(r)])`. -/
 def cylinderShearDiffeotopy :
     Diffeotopy (𝓘(ℝ).prod 𝓘(ℝ)) ∞ (ℝ × AddCircle p) where
   toDiffeomorph :=
@@ -168,46 +178,48 @@ def cylinderShearDiffeotopy :
   snd_apply_zero' x := Prod.ext rfl ((congrArg (x.2 + ·)
     (by simp : ((((0 : unitInterval) : ℝ) * g x.1 : ℝ) : AddCircle p) = 0)).trans (add_zero _))
 
-/-- At time `t`, the shear diffeotopy turns the circle over `r` by the angle `[t g(r)]`. -/
+/-- At time $`t`, the shear diffeotopy turns the circle over $`r` by the angle $`[t g(r)]`. -/
 @[simp]
 theorem cylinderShearDiffeotopy_apply (q : unitInterval × (ℝ × AddCircle p)) :
     cylinderShearDiffeotopy p g q =
       (q.2.1, q.2.2 + (((q.1 : ℝ) * g q.2.1 : ℝ) : AddCircle p)) :=
   (rfl)
 
-/-- The shear diffeotopy fixes every point over a zero of `g` throughout the motion. -/
+/-- The shear diffeotopy fixes every point over a zero of {lean}`g` throughout the motion. -/
 theorem cylinderShearDiffeotopy_apply_of_eq_zero {y : ℝ × AddCircle p} (hy : g y.1 = 0)
     (t : unitInterval) : cylinderShearDiffeotopy p g (t, y) = y :=
   Prod.ext rfl (by simp [hy])
 
-/-- **Support of the shear diffeotopy.** If `g` vanishes outside a set `A`, every map of the shear
-diffeotopy is the identity outside the band `A × AddCircle p`. -/
+/-- *Support of the shear diffeotopy.* If {lean}`g` vanishes outside a set {lean}`A`, every map of
+the shear diffeotopy is the identity outside the band {lean}`A × AddCircle p`. -/
 theorem cylinderShearDiffeotopy_eqOn_compl {A : Set ℝ} (hA : ∀ r ∉ A, g r = 0)
     (t : unitInterval) :
     EqOn (fun y ↦ cylinderShearDiffeotopy p g (t, y)) id (A ×ˢ (univ : Set (AddCircle p)))ᶜ :=
   fun y hy ↦ cylinderShearDiffeotopy_apply_of_eq_zero p g
     (hA y.1 fun h ↦ hy ⟨h, mem_univ _⟩) t
 
-/-- The shear by a compactly supported `g` is the identity outside the compact band
-`tsupport g × AddCircle p`. -/
+/-- The shear by a compactly supported {lean}`g` is the identity outside the compact band
+{lean}`tsupport g × AddCircle p`. -/
 theorem cylinderShearDiffeotopy_eqOn_compl_tsupport (t : unitInterval) :
     EqOn (fun y ↦ cylinderShearDiffeotopy p g (t, y)) id
       (tsupport g ×ˢ (univ : Set (AddCircle p)))ᶜ :=
   cylinderShearDiffeotopy_eqOn_compl p g (fun _ hr ↦ image_eq_zero_of_notMem_tsupport hr) t
 
-/-- The final diffeomorphism of the shear diffeotopy turns the circle over `r` by `[g(r)]`. -/
+/-- The final diffeomorphism of the shear diffeotopy turns the circle over $`r` by $`[g(r)]`. -/
 theorem final_cylinderShearDiffeotopy_apply (y : ℝ × AddCircle p) :
     (cylinderShearDiffeotopy p g).final y = (y.1, y.2 + (g y.1 : AddCircle p)) := by
   simp
 
-/-- The final diffeomorphism of the shear diffeotopy is the shear `(r, θ) ↦ (r, θ + [g(r)])`. -/
+/-- The final diffeomorphism of the shear diffeotopy is the shear
+$`(r, \theta) \mapsto (r, \theta + [g(r)])`. -/
 theorem coe_final_cylinderShearDiffeotopy :
     ⇑(cylinderShearDiffeotopy p g).final =
       fun y : ℝ × AddCircle p ↦ (y.1, y.2 + (g y.1 : AddCircle p)) :=
   funext (final_cylinderShearDiffeotopy_apply p g)
 
-/-- Through a fixed point `(r, θ)`, the motion `s ↦ (r, θ + [s g(r)])` has velocity `(0, g r)` at
-every time, read through the derivative of the inclusion `[0, 1] → ℝ`. -/
+/-- Through a fixed point $`(r, \theta)`, the motion $`s \mapsto (r, \theta + [s g(r)])` has
+velocity $`(0, g(r))` at every time, read through the derivative of the inclusion
+$`[0, 1] \to \mathbb{R}`. -/
 private theorem hasMFDerivAt_shearMotion_time (y : ℝ × AddCircle p) (t : unitInterval) :
     HasMFDerivAt (𝓡∂ 1) (𝓘(ℝ).prod 𝓘(ℝ))
       (fun s : unitInterval ↦ (y.1, y.2 + (((s : ℝ) * g y.1 : ℝ) : AddCircle p))) t
@@ -221,7 +233,8 @@ private theorem hasMFDerivAt_shearMotion_time (y : ℝ × AddCircle p) (t : unit
     ((AddCircle.hasMFDerivAt_add_coe_comp (hasDerivAt_mul_const (g y.1)) y.2).comp t hval)
 
 /-- The derivative of the motion of a shear diffeotopy is the sum of the derivative of its time
-`t` slice, the shear by `t g`, and of the velocity of the time slice through `(r, θ)`. -/
+{lean}`t` slice, the shear by $`t g`, and of the velocity of the time slice through $`(r, \theta)`.
+-/
 private theorem mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_eq_add (y : ℝ × AddCircle p)
     (t : unitInterval) (w : ℝ × ℝ) (τ : TangentSpace (𝓡∂ 1) t) :
     mfderiv ((𝓘(ℝ).prod 𝓘(ℝ)).prod (𝓡∂ 1)) (𝓘(ℝ).prod 𝓘(ℝ))
@@ -242,8 +255,9 @@ private theorem mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_eq_add (y : �
   rw [hcyl]
   exact mfderiv_prod_eq_add_apply hd
 
-/-- **The velocity of a shear diffeotopy.** On the unit time vector of `[0, 1]`, the derivative of
-the motion `((r, θ), t) ↦ (r, θ + [t g(r)])` is the vertical vector `(0, g r)`, at every time. -/
+/-- *The velocity of a shear diffeotopy.* On the unit time vector of $`[0, 1]`, the derivative of
+the motion $`((r, \theta), t) \mapsto (r, \theta + [t g(r)])` is the vertical vector $`(0, g(r))`,
+at every time. -/
 @[simp]
 theorem mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one (y : ℝ × AddCircle p)
     (t : unitInterval) :
@@ -260,8 +274,9 @@ theorem mfderiv_cylinderMap_cylinderShearDiffeotopy_apply_one (y : ℝ × AddCir
   refine (zero_add _).trans (Prod.ext rfl ?_)
   exact (congrArg (fun a : ℝ ↦ a * g y.1) (mfderiv_subtypeVal_Icc_one t)).trans (one_mul _)
 
-/-- **The spatial derivative of a shear diffeotopy.** On spatial tangent vectors, the derivative of
-the motion of the shear diffeotopy at time `t` is the shear `w ↦ (w₁, w₂ + t g'(r) w₁)`. -/
+/-- *The spatial derivative of a shear diffeotopy.* On spatial tangent vectors, the derivative of
+the motion of the shear diffeotopy at time {lean}`t` is the shear
+$`w \mapsto (w_1, w_2 + t g'(r) w_1)`. -/
 @[simp]
 theorem mfderiv_cylinderMap_cylinderShearDiffeotopy_space (y : ℝ × AddCircle p)
     (t : unitInterval) (w : ℝ × ℝ) :
@@ -284,11 +299,11 @@ section Escaping
 open Filter Topology
 open scoped TauCeti.ManifoldWeakWhitney
 
-/-- **Shears escaping to infinity converge to the identity.** If the smooth functions `G i`
-eventually vanish on each bounded subset of `ℝ`, then at every time `t` the maps
-`(r, θ) ↦ (r, θ + [t G i (r)])` of the shear diffeotopies converge to the identity of the cylinder
-in the weak Whitney `C^∞` topology: over each compact set they are eventually the identity on a
-neighbourhood. -/
+/-- *Shears escaping to infinity converge to the identity.* If the smooth functions $`G(i)`
+eventually vanish on each bounded subset of $`\mathbb{R}`, then at every time {lean}`t` the maps
+$`(r, \theta) \mapsto (r, \theta + [t G i (r)])` of the shear diffeotopies converge to the identity
+of the cylinder in the weak Whitney $`C^{\infty}` topology: over each compact set they are
+eventually the identity on a neighbourhood. -/
 theorem tendsto_timeSlice_cylinderShearDiffeotopy {ι : Type*} {l : Filter ι}
     {G : ι → C^∞⟮𝓘(ℝ), ℝ; ℝ⟯}
     (hG : ∀ A : Set ℝ, Bornology.IsBounded A → ∀ᶠ i in l, ∀ r ∈ A, G i r = 0)
@@ -307,11 +322,11 @@ theorem tendsto_timeSlice_cylinderShearDiffeotopy {ι : Type*} {l : Filter ι}
     (Diffeotopy.timeSlice_apply _ t y).trans
       (cylinderShearDiffeotopy_apply_of_eq_zero p (G i) (hi y.1 hy.1) t)
 
-/-- **Translated shears converge to the identity.** Let `g` be a smooth compactly supported
-function and `G R` its translate `r ↦ g (r - R)`. As `R → ∞`, the final maps
-`(r, θ) ↦ (r, θ + [g (r - R)])` of the shear diffeotopies along `G R` converge to the identity of
-the cylinder in the weak Whitney `C^∞` topology, although each of them moves the circles over the
-band `R + tsupport g`. -/
+/-- *Translated shears converge to the identity.* Let {lean}`g` be a smooth compactly supported
+function and $`G(R)` its translate $`r \mapsto g (r - R)`. As $`R \to \infty`, the final maps
+$`(r, \theta) \mapsto (r, \theta + [g (r - R)])` of the shear diffeotopies along $`G(R)` converge to
+the identity of the cylinder in the weak Whitney $`C^{\infty}` topology, although each of them moves
+the circles over the band $`R + \operatorname{tsupport}(g)`. -/
 theorem tendsto_final_cylinderShearDiffeotopy_of_apply_eq_sub {g : C^∞⟮𝓘(ℝ), ℝ; ℝ⟯}
     (hgc : HasCompactSupport g) {G : ℝ → C^∞⟮𝓘(ℝ), ℝ; ℝ⟯} (hG : ∀ R r, G R r = g (r - R)) :
     Tendsto (fun R ↦ (cylinderShearDiffeotopy p (G R)).final.toContMDiffMap) atTop

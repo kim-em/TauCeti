@@ -14,22 +14,25 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.Normed.Module.Ball
 public import TauCeti.Geometry.Euclidean.MinimalGraph.Equation.Scaling
 
+set_option doc.verso true
+
 /-!
 # The upper half-catenoid as a minimal graph
 
-For the height `arcosh ρ` on `ρ > 1`, the planar flux through radius `ρ` per unit angle is one.
-The graph flux is `x/‖x‖²` in every dimension, with divergence `(finrank ℝ E - 2)/‖x‖²`.
-On the graph domain this divergence vanishes exactly in dimension two.
+For the height $`\operatorname{arcosh}(\rho)` on $`\rho > 1`, the planar flux through radius $`\rho`
+per unit angle is one. The graph flux is $`x/\|x\|^2` in every dimension, with divergence
+$`(\operatorname{finrank}_{\mathbb{R}} E - 2)/\|x\|^2`. On the graph domain this divergence vanishes
+exactly in dimension two.
 
-The scaled height `a arcosh (‖x‖ / a)` is smooth on `a < ‖x‖` for `a > 0` and solves
-both forms of the minimal-surface equation in dimension two.
+The scaled height $`a \operatorname{arcosh}(\|x\| / a)` is smooth on $`a < \|x\|` for $`a > 0` and
+solves both forms of the minimal-surface equation in dimension two.
 
 ## References
 
 The scaled-height API is adapted from Giada Franz's ColdingMinicozziTheory formalization
-at revision `1df23886`.
+at revision 1df23886.
 
-* T. H. Colding and W. Minicozzi II, *A course in minimal surfaces*, Section 1.1.
+* T. H. Colding and W. Minicozzi II, _A course in minimal surfaces_, Section 1.1.
 -/
 
 public noncomputable section
@@ -43,8 +46,8 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E]
 
-/-- Radius `ρ` times the radial component of `areaFlux` for the profile `arcosh` on `ρ > 1`:
-the planar flux through radius `ρ` per unit angle. -/
+/-- Radius {lean}`ρ` times the radial component of {name}`areaFlux` for the profile
+{name}`Real.arcosh` on $`\rho > 1`: the planar flux through radius {lean}`ρ` per unit angle. -/
 def catenoidRadialFlux (ρ : ℝ) : ℝ :=
   ρ * (Real.sqrt (ρ ^ 2 - 1))⁻¹ /
     Real.sqrt (1 + ((Real.sqrt (ρ ^ 2 - 1))⁻¹) ^ 2)
@@ -53,7 +56,8 @@ theorem catenoidRadialFlux_apply (ρ : ℝ) :
     catenoidRadialFlux ρ = ρ * (Real.sqrt (ρ ^ 2 - 1))⁻¹ /
       Real.sqrt (1 + ((Real.sqrt (ρ ^ 2 - 1))⁻¹) ^ 2) := (rfl)
 
-/-- On `ρ > 1`, the radial flux agrees with the expression using the derivative of `arcosh`. -/
+/-- On $`\rho > 1`, the radial flux agrees with the expression using the derivative of
+{name}`Real.arcosh`. -/
 theorem catenoidRadialFlux_eq_deriv {ρ : ℝ} (hρ : 1 < ρ) :
     catenoidRadialFlux ρ = ρ * deriv Real.arcosh ρ /
       Real.sqrt (1 + (deriv Real.arcosh ρ) ^ 2) := by
@@ -107,7 +111,7 @@ theorem hasGradientAt_upperCatenoidHeight {x : E} (hx : 1 < ‖x‖) :
     simpa using (TauCeti.hasFDerivAt_norm_of_ne hx0).hasGradientAt
   exact (Real.hasDerivAt_arcosh hx).comp_hasGradientAt hn
 
-/-- The normalized gradient of the upper half-catenoid is the radial field `x / ‖x‖²`. -/
+/-- The normalized gradient of the upper half-catenoid is the radial field $`x / \|x\|^2`. -/
 theorem areaFlux_upperCatenoidHeight {x : E} (hx : 1 < ‖x‖) :
     areaFlux upperCatenoidHeight x = (‖x‖ ^ 2)⁻¹ • x := by
   rw [areaFlux_apply]
@@ -171,7 +175,7 @@ end
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The upper half-catenoid height of waist radius `a`, on the region `a ≤ ‖x‖`. -/
+/-- The upper half-catenoid height of waist radius {lean}`a`, on the region $`a \le \|x\|`. -/
 def scaledUpperCatenoidHeight (a : ℝ) (x : E) : ℝ := a * Real.arcosh (‖x‖ / a)
 
 /-- The scaled upper half-catenoid height evaluated at a point. -/

@@ -18,58 +18,62 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Densities for the Euclidean Hausdorff measure under bi-Lipschitz maps and in `k`-planes
+# Densities for the Euclidean Hausdorff measure under bi-Lipschitz maps and in $`k`-planes
 
-The `k`-dimensional density of a set `S` in a metric space at a point `x` compares
-`μHE[k] (S ∩ closedBall x r)` with `ω_k r ^ k`, the volume of a ball of radius `r` in
-`EuclideanSpace ℝ (Fin k)`. This file proves general facts about these densities, none of which
-involves rectifiability:
+The $`k`-dimensional density of a set $`S` in a metric space at a point $`x` compares
+$`\mu\mathrm{HE}[k](S \cap \operatorname{closedBall}(x, r))` with $`\omega_k r^k`, the volume of a
+ball of radius $`r` in {forward_lean}`EuclideanSpace ℝ (Fin k)`. This file proves general facts
+about these densities, none of which involves rectifiability:
 
-* a map that is `b`-Lipschitz on `G` with `a`-Lipschitz inverse moves a point of density one of `G`
-  to a point of `ψ '' G` whose upper and lower densities lie between `(a b) ^ (-k)` and
-  `(a b) ^ k`;
-* **Lebesgue's density theorem in a `k`-plane**: every subset of an isometric copy of
-  `EuclideanSpace ℝ (Fin k)` has density one at almost every one of its points. This is
-  transported from Mathlib's `Besicovitch.ae_tendsto_measure_inter_div`;
-* combining the two, every subset of a bi-Lipschitz image of a subset of a `k`-plane has its
-  densities between `(a b) ^ (-k)` and `(a b) ^ k` almost everywhere;
+* a map that is $`b`-Lipschitz on $`G` with $`a`-Lipschitz inverse moves a point of density one of
+  $`G` to a point of $`\psi '' G` whose upper and lower densities lie between $`(a b)^{-k}` and
+  $`(a b)^k`;
+* *Lebesgue's density theorem in a $`k`-plane*: every subset of an isometric copy of
+  {forward_lean}`EuclideanSpace ℝ (Fin k)` has density one at almost every one of its points. This
+  is transported from Mathlib's {name}`Besicovitch.ae_tendsto_measure_inter_div`;
+* combining the two, every subset of a bi-Lipschitz image of a subset of a $`k`-plane has its
+  densities between $`(a b)^{-k}` and $`(a b)^k` almost everywhere;
 * removing a part of density zero from a set does not lower its upper density;
 * along an antilipschitz map out of a finite-dimensional real inner product space, source volume is
-  controlled by target `μHE[dim U]` measure, transferring vanishing density quotients back to the
-  source, while at a Lebesgue density-one point shifted sub-balls cannot have density tending to
-  zero (yielding directional derivative bounds under `LipschitzOnWith`), and a set of positive upper
-  ambient density cannot have density zero outside every cone around a proper subspace.
+  controlled by target $`\mu\mathrm{HE}[\dim U]` measure, transferring vanishing density quotients
+  back to the source, while at a Lebesgue density-one point shifted sub-balls cannot have density
+  tending to zero (yielding directional derivative bounds under {name}`LipschitzOnWith`), and a set
+  of positive upper ambient density cannot have density zero outside every cone around a proper
+  subspace.
 
 Together with the zero-density theorem
-`TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`, these are the ingredients of
-the density theorem for rectifiable sets.
+{name}`TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`, these are the ingredients
+of the density theorem for rectifiable sets.
 
 ## Main results
 
-* `LipschitzOnWith.limsup_euclideanHausdorffMeasure_image_inter_closedBall_div_le` and
-  `LipschitzOnWith.le_liminf_euclideanHausdorffMeasure_image_inter_closedBall_div`: densities under
-  bi-Lipschitz maps.
-* `Isometry.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`: Lebesgue's density theorem
-  for subsets of an isometric copy of `k`-dimensional Euclidean space.
-* `Isometry.ae_limsup_le_and_le_liminf_euclideanHausdorffMeasure_inter_closedBall_div`: density
-  bounds almost everywhere on a bi-Lipschitz image of a subset of a `k`-plane.
-* `TauCeti.limsup_measure_inter_div_le_of_tendsto_diff`: a part of a set with density zero does not
-  contribute to the upper density.
-* `TauCeti.volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzWith`,
-  `TauCeti.tendsto_volume_inter_closedBall_div_of_mem_nhds`,
-  `TauCeti.tendsto_volume_div_zero_of_antilipschitzWith`,
-  `TauCeti.not_tendsto_volume_inter_shifted_closedBall_div_zero`,
-  `TauCeti.not_tendsto_outside_cone_top_of_lt_top`, and
-  `HasFDerivWithinAt.norm_comp_le_of_lipschitzOnWith`: antilipschitz volume comparison,
+* {forward}`LipschitzOnWith.limsup_euclideanHausdorffMeasure_image_inter_closedBall_div_le` and
+  {forward}`LipschitzOnWith.le_liminf_euclideanHausdorffMeasure_image_inter_closedBall_div`:
+  densities under bi-Lipschitz maps.
+* {forward}`Isometry.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`: Lebesgue's density
+  theorem for subsets of an isometric copy of $`k`-dimensional Euclidean space.
+* {forward}`Isometry.ae_limsup_le_and_le_liminf_euclideanHausdorffMeasure_inter_closedBall_div`:
+  density bounds almost everywhere on a bi-Lipschitz image of a subset of a $`k`-plane.
+* {forward}`TauCeti.limsup_measure_inter_div_le_of_tendsto_diff`: a part of a set with density zero
+  does not contribute to the upper density.
+* {forward}`TauCeti.volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzWith`,
+  {forward}`TauCeti.tendsto_volume_inter_closedBall_div_of_mem_nhds`,
+  {forward}`TauCeti.tendsto_volume_div_zero_of_antilipschitzWith`,
+  {forward}`TauCeti.not_tendsto_volume_inter_shifted_closedBall_div_zero`,
+  {forward}`TauCeti.not_tendsto_outside_cone_top_of_lt_top`, and
+  {forward}`HasFDerivWithinAt.norm_comp_le_of_lipschitzOnWith`: antilipschitz volume comparison,
   neighborhood density one, density-zero pullback, non-vanishing shifted-ball density,
   proper-subspace cone obstruction, and the resulting density-one directional derivative bound.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11.
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 16.2.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 16.2.
 -/
 
 public section
@@ -79,14 +83,14 @@ open scoped ENNReal NNReal Pointwise Topology
 
 namespace TauCeti
 
-/-- Scaling the radius of a closed ball in `EuclideanSpace ℝ (Fin k)` by `c ≥ 0` scales its volume
-by `c ^ k`. -/
+/-- Scaling the radius of a closed ball in {lean}`EuclideanSpace ℝ (Fin k)` by $`c \ge 0` scales its
+volume by $`c^k`. -/
 private lemma volume_closedBall_mul (k : ℕ) {c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r) :
     volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) (c * r)) =
       ENNReal.ofReal c ^ k * volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) r) := by
   rw [addHaar_closedBall_mul volume 0 hc hr, finrank_euclideanSpace_fin, ENNReal.ofReal_pow hc]
 
-/-- Rescaling the radius in a `k`-dimensional density quotient. -/
+/-- Rescaling the radius in a {lean}`k`-dimensional density quotient. -/
 theorem div_volume_closedBall_eq_mul (k : ℕ) (m : ℝ≥0∞) {c : ℝ≥0} (hc : 0 < c) {r : ℝ}
     (hr : 0 ≤ r) :
     m / volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) r) =
@@ -95,9 +99,9 @@ theorem div_volume_closedBall_eq_mul (k : ℕ) (m : ℝ≥0∞) {c : ℝ≥0} (h
     ENNReal.mul_div_mul_left _ _ (pow_ne_zero _ (ENNReal.coe_ne_zero.2 hc.ne'))
       (ENNReal.pow_ne_top ENNReal.coe_ne_top)]
 
-/-- Discarding a part of `E` whose density quotients tend to zero does not lower the upper
-density: if `μ (E \ S ∩ t r) / d r → 0`, then the limsup of `μ (E ∩ t r) / d r` is at most that of
-`μ (E ∩ S ∩ t r) / d r`. -/
+/-- Discarding a part of {lean}`E` whose density quotients tend to zero does not lower the upper
+density: if {lean}`Tendsto (fun r => μ (E \ S ∩ t r) / d r) l (𝓝 0)`, then the limsup of
+{lean}`fun r => μ (E ∩ t r) / d r` is at most that of {lean}`fun r => μ (E ∩ S ∩ t r) / d r`. -/
 theorem limsup_measure_inter_div_le_of_tendsto_diff {α X : Type*} [MeasurableSpace X]
     {μ : Measure X} {E S : Set X} {t : α → Set X} {d : α → ℝ≥0∞} {l : Filter α}
     (h : Tendsto (fun r => μ (E \ S ∩ t r) / d r) l (𝓝 0)) :
@@ -112,8 +116,9 @@ theorem limsup_measure_inter_div_le_of_tendsto_diff {α X : Type*} [MeasurableSp
         exacts [Or.inl ⟨⟨hz.1, hzS⟩, hz.2⟩, Or.inr ⟨⟨hz.1, hzS⟩, hz.2⟩]
     _ = _ := ENNReal.limsup_add_of_right_tendsto_zero h _
 
-/-- Along an `L`-antilipschitz restriction `s.domRestrict f`,
-`volume t ≤ L ^ dim U * μHE[dim U] (f '' t)` for any `t ⊆ s`. -/
+/-- Along an {lean}`L`-antilipschitz restriction {lean}`s.domRestrict f`,
+$`\operatorname{volume}(t) \le L^{\dim U} \cdot \mu\mathrm{HE}[\dim U](f '' t)` for any
+$`t \subseteq s`. -/
 theorem volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzWith {U V : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] [MeasurableSpace U]
     [BorelSpace U] [MetricSpace V] [MeasurableSpace V] [BorelSpace V] {f : U → V} {s t : Set U}
@@ -125,8 +130,8 @@ theorem volume_le_mul_euclideanHausdorffMeasure_image_of_antilipschitzWith {U V 
       hi.le_mul_dist ⟨x, hts x.property⟩ ⟨y, hts y.property⟩ :
     AntilipschitzWith L (t.domRestrict f)).le_euclideanHausdorffMeasure_image_of_domRestrict _
 
-/-- Every neighborhood `s ∈ 𝓝 x` has density one at `x` with respect to a locally finite additive
-Haar volume measure. -/
+/-- Every neighborhood {lean}`s ∈ 𝓝 x` has density one at {lean}`x` with respect to a locally finite
+additive Haar volume measure. -/
 theorem tendsto_volume_inter_closedBall_div_of_mem_nhds {E : Type*} [NormedAddCommGroup E]
     [MeasureSpace E] [BorelSpace E] [IsAddHaarMeasure (volume : Measure E)]
     [IsLocallyFiniteMeasure (volume : Measure E)] {s : Set E} {x : E} (hs : s ∈ 𝓝 x) :
@@ -136,8 +141,9 @@ theorem tendsto_volume_inter_closedBall_div_of_mem_nhds {E : Type*} [NormedAddCo
     (interior_subset_essentialInterior (μ := volume) (mem_interior_iff_mem_nhds.mpr hs)))).congr
     fun _ => by rw [addHaar_closedBall_center]
 
-/-- At a Lebesgue density-one point `x₀` of `s`, shifted sub-balls
-`closedBall (x₀ + (ρ / 2) • u) ((η / 4) * ρ)` cannot have density in `s` tending to zero. -/
+/-- At a Lebesgue density-one point {lean}`x₀` of {lean}`s`, shifted sub-balls
+$`\operatorname{closedBall}(x_0 + (\rho / 2) \cdot u, (\eta / 4) \cdot \rho)` cannot have density in
+{lean}`s` tending to zero. -/
 theorem not_tendsto_volume_inter_shifted_closedBall_div_zero {U : Type*} [NormedAddCommGroup U]
     [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] [MeasurableSpace U] [BorelSpace U] {s : Set U}
     {x₀ u : U} {η : ℝ}
@@ -173,9 +179,11 @@ theorem not_tendsto_volume_inter_shifted_closedBall_div_zero {U : Type*} [Normed
     simpa only [zero_add, add_zero] using le_of_tendsto_of_tendsto (hdens.add tendsto_const_nhds)
       (hD0.add tendsto_const_nhds) hineq
 
-/-- Along an `L`-antilipschitz restriction `s.domRestrict f`, if `f '' (s ∩ A ρ) ⊆ T (C * ρ)`
-eventually and `T` has zero `(finrank ℝ U)`-dimensional density at `0`, then
-`volume (s ∩ A ρ) / volume (closedBall (0 : U) ρ) → 0`. -/
+/-- Along an {lean}`L`-antilipschitz restriction {lean}`s.domRestrict f`, if
+$`f '' (s \cap A(\rho)) \subseteq T(C \cdot \rho)` eventually and {lean}`T` has zero
+$`(\operatorname{finrank}(\mathbb{R}, U))`-dimensional density at $`0`, then
+$`\operatorname{volume}(s \cap A(\rho)) / \operatorname{volume}(\operatorname{closedBall}(0 : U, \rho)) \to 0`.
+-/
 theorem tendsto_volume_div_zero_of_antilipschitzWith {U V : Type*} [NormedAddCommGroup U]
     [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] [MeasurableSpace U] [BorelSpace U]
     [MetricSpace V] [MeasurableSpace V] [BorelSpace V] {f : U → V} {s : Set U} {L C : ℝ≥0}
@@ -225,8 +233,8 @@ private lemma euclideanHausdorffMeasure_closedBall_slab_div_le {V : Type*} [Norm
           volume (closedBall (0 : V) 1)), ENNReal.mul_div_mul_left _ _
       (ENNReal.ofReal_pos.mpr (pow_pos hr _)).ne' ENNReal.ofReal_ne_top]
 
-/-- A set `E` of positive upper `(finrank ℝ V)`-dimensional density at `x` cannot have density zero
-outside every cone around a proper subspace `K₀ < ⊤`. -/
+/-- A set {lean}`E` of positive upper {lean}`(finrank ℝ V)`-dimensional density at {lean}`x` cannot
+have density zero outside every cone around a proper subspace $`K_0 < \top`. -/
 theorem not_tendsto_outside_cone_top_of_lt_top {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {E : Set V}
     {x : V} {K₀ : Submodule ℝ V} (hK₀ : K₀ < ⊤)
@@ -269,8 +277,8 @@ theorem not_tendsto_outside_cone_top_of_lt_top {V : Type*} [NormedAddCommGroup V
 
 end TauCeti
 
-/-- Directional bound `‖B v‖ ≤ K * ‖A v‖` at a Lebesgue density-one point under
-`LipschitzOnWith`. -/
+/-- Directional bound {lean}`‖B v‖ ≤ K * ‖A v‖` at a Lebesgue density-one point under
+{name}`LipschitzOnWith`. -/
 theorem HasFDerivWithinAt.norm_comp_le_of_lipschitzOnWith {U V W : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [FiniteDimensional ℝ U]
     [MeasurableSpace U] [BorelSpace U] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -326,9 +334,9 @@ variable {X Y : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
   {ψ : X → Y} {G : Set X} {a b : ℝ≥0} {k : ℕ} {x : X}
 
-/-- **Upper density under a bi-Lipschitz map.** Let `ψ` be `b`-Lipschitz on `G` with
-`a`-Lipschitz inverse. If `G` has `k`-dimensional density one at `x ∈ G`, then the upper
-`k`-dimensional density of `ψ '' G` at `ψ x` is at most `(a b) ^ k`. -/
+/-- *Upper density under a bi-Lipschitz map.* Let {lean}`ψ` be {lean}`b`-Lipschitz on {lean}`G` with
+{lean}`a`-Lipschitz inverse. If {lean}`G` has {lean}`k`-dimensional density one at $`x \in G`, then
+the upper {lean}`k`-dimensional density of $`\psi '' G` at {lean}`ψ x` is at most $`(a b)^k`. -/
 theorem limsup_euclideanHausdorffMeasure_image_inter_closedBall_div_le
     (hψ : LipschitzOnWith b ψ G) (hψ' : AntilipschitzWith a (G.domRestrict ψ)) (ha : 0 < a)
     (hx : x ∈ G)
@@ -367,9 +375,9 @@ theorem limsup_euclideanHausdorffMeasure_image_inter_closedBall_div_le
         push_cast
         ring
 
-/-- **Lower density under a bi-Lipschitz map.** Let `ψ` be `b`-Lipschitz on `G` with
-`a`-Lipschitz inverse. If `G` has `k`-dimensional density one at `x ∈ G`, then the lower
-`k`-dimensional density of `ψ '' G` at `ψ x` is at least `(a b) ^ (-k)`. -/
+/-- *Lower density under a bi-Lipschitz map.* Let {lean}`ψ` be {lean}`b`-Lipschitz on {lean}`G` with
+{lean}`a`-Lipschitz inverse. If {lean}`G` has {lean}`k`-dimensional density one at $`x \in G`, then
+the lower {lean}`k`-dimensional density of $`\psi '' G` at {lean}`ψ x` is at least $`(a b)^{-k}`. -/
 theorem le_liminf_euclideanHausdorffMeasure_image_inter_closedBall_div
     (hψ : LipschitzOnWith b ψ G) (hψ' : AntilipschitzWith a (G.domRestrict ψ)) (ha : 0 < a)
     (hb : 0 < b) (hx : x ∈ G)
@@ -424,9 +432,10 @@ namespace Isometry
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {k : ℕ}
 
-/-- **Lebesgue's density theorem in a `k`-plane.** Let `ι` be an isometry from `k`-dimensional
-Euclidean space into `X`. Every subset `S` of its range has `k`-dimensional density one at
-`μHE[k]`-almost every point of `S`. No measurability of `S` is needed. -/
+/-- *Lebesgue's density theorem in a {lean}`k`-plane.* Let {lean}`ι` be an isometry from
+{lean}`k`-dimensional Euclidean space into {lean}`X`. Every subset {lean}`S` of its range has
+{lean}`k`-dimensional density one at $`\mu\mathrm{HE}[k]`-almost every point of {lean}`S`. No
+measurability of {lean}`S` is needed. -/
 theorem ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div
     {ι : EuclideanSpace ℝ (Fin k) → X} (hι : Isometry ι) {S : Set X} (hS : S ⊆ range ι) :
     ∀ᵐ x ∂μHE[k], x ∈ S → Tendsto (fun r => μHE[k] (S ∩ closedBall x r) /
@@ -459,10 +468,11 @@ theorem ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div
 
 variable {Y : Type*} [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
 
-/-- **Densities of a bi-Lipschitz image of a subset of a `k`-plane.** Let `ι` be an isometry from
-`k`-dimensional Euclidean space into `X`, and let `ψ` be `b`-Lipschitz on a subset `G` of its range
-with `a`-Lipschitz inverse. Then every subset `T` of `ψ '' G` has upper density at most `(a b) ^ k`
-and lower density at least `(a b) ^ (-k)` at `μHE[k]`-almost every point of `T`. -/
+/-- *Densities of a bi-Lipschitz image of a subset of a {lean}`k`-plane.* Let {lean}`ι` be an
+isometry from {lean}`k`-dimensional Euclidean space into {lean}`X`, and let {lean}`ψ` be
+{lean}`b`-Lipschitz on a subset {lean}`G` of its range with {lean}`a`-Lipschitz inverse. Then every
+subset {lean}`T` of $`\psi '' G` has upper density at most $`(a b)^k` and lower density at least
+$`(a b)^{-k}` at $`\mu\mathrm{HE}[k]`-almost every point of {lean}`T`. -/
 theorem ae_limsup_le_and_le_liminf_euclideanHausdorffMeasure_inter_closedBall_div
     {ι : EuclideanSpace ℝ (Fin k) → X} (hι : Isometry ι) {G : Set X} (hGι : G ⊆ range ι)
     {ψ : X → Y} {a b : ℝ≥0} (hψ : LipschitzOnWith b ψ G)

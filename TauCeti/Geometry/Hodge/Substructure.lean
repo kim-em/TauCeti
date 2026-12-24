@@ -8,12 +8,15 @@ module
 public import TauCeti.Geometry.Hodge.Decomposition
 public import TauCeti.Geometry.Hodge.Morphism
 public import TauCeti.LinearAlgebra.Submodule.Compl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sub-Hodge structures and the strictness of Hodge morphisms
 
-A subspace of the ambient complex vector space of a pure Hodge structure is a **sub-Hodge
-structure** when it is stable under the conjugation and is spanned by its intersections with the
+A subspace of the ambient complex vector space of a pure Hodge structure is a *sub-Hodge
+structure* when it is stable under the conjugation and is spanned by its intersections with the
 Hodge components. Such a subspace inherits a pure Hodge structure of the same weight, namely the
 ambient filtration intersected with it: opposedness survives because the two complementary
 ambient steps already cover the subspace componentwise.
@@ -23,55 +26,59 @@ Hodge projections, and that reformulation is what makes the subobjects of the th
 recognise. It is used here to identify the kernel and the image of a morphism of pure Hodge
 structures as sub-Hodge structures — and, dually, the quotient by a sub-Hodge structure as a pure
 Hodge structure again, so that the cokernel of a morphism is one — and then to prove that a
-morphism of pure Hodge structures is **strict**: its image meets every step of the target
+morphism of pure Hodge structures is *strict*: its image meets every step of the target
 filtration exactly in the image of that step,
 
-`range f ⊓ F'^p = f (F^p)`,
+$`\operatorname{range} f \sqcap F'^p = f(F^p)`,
 
-and likewise componentwise, `range f ⊓ H'^{p,n-p} = f (H^{p,n-p})`. The mechanism is that a
-morphism intertwines the Hodge projections of source and target, so it is a graded map for the
-two Hodge decompositions; strictness is then bookkeeping on degrees.
+and likewise componentwise, $`\operatorname{range} f \sqcap H'^{p,n-p} = f(H^{p,n-p})`. The
+mechanism is that a morphism intertwines the Hodge projections of source and target, so it is a
+graded map for the two Hodge decompositions; strictness is then bookkeeping on degrees.
 
 Dually, a sub-Hodge structure that admits a complementary sub-Hodge structure is cut out by an
 endomorphism of the Hodge structure itself: an idempotent endomorphism of the ambient complex
 vector space whose range and kernel are sub-Hodge structures is automatically a morphism, and the
 Hodge components split along the resulting decomposition.
 
-Statements are given for the conjugation-parametric object `HodgeStructureOn` and for the
-unbundled morphism predicate `TauCeti.Hodge.HodgeStructureOn.IsMorphism`. The bundled integral
-morphisms of `TauCeti.Hodge.HodgeStructure.Hom` satisfy that predicate, so every result
-specialises to them.
+Statements are given for the conjugation-parametric object
+{forward_lean (ns := TauCeti.Hodge.HodgeStructure.Hom)}`HodgeStructureOn` and for the unbundled
+morphism predicate {name}`TauCeti.Hodge.HodgeStructureOn.IsMorphism`. The bundled integral morphisms
+of {name}`TauCeti.Hodge.HodgeStructure.Hom` satisfy that predicate, so every result specialises to
+them.
 
 The kernel and image of a Hodge morphism are the subobjects a categorical reading of the
 semisimplicity of polarizable rational Hodge structures quantifies over, and strictness for a pure
 structure is the graded shadow of Deligne's strictness theorem for mixed Hodge structures. The
-treatment follows Peters–Steenbrink, *Mixed Hodge Structures*, §2.1, and Voisin, *Hodge Theory and
+treatment follows Peters–Steenbrink, _Mixed Hodge Structures_, §2.1, and Voisin, *Hodge Theory and
 Complex Algebraic Geometry I*, §7.1.2.
 
 ## Main declarations
 
-* `TauCeti.Hodge.HodgeStructureOn.IsSubstructure`: a conjugation-stable subspace spanned by its
-  intersections with the Hodge components.
-* `TauCeti.Hodge.HodgeStructureOn.isSubstructure_iff_proj_mem`: equivalently, a conjugation-stable
-  subspace stable under the Hodge projections.
-* `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`: the pure Hodge structure induced
-  on a sub-Hodge structure, with components the intersections with the ambient components.
-* `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.quotient`: the pure Hodge structure induced on the
-  quotient by a sub-Hodge structure, with components the images of the ambient components; applied
-  to the image of a morphism it is the cokernel.
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism.proj_comp`: a morphism of pure Hodge structures
-  intertwines the Hodge projections.
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_ker` and
-  `…isSubstructure_range`: the kernel and the image of a morphism are sub-Hodge structures.
-* `TauCeti.Hodge.HodgeStructureOn.IsMorphism.range_inf_F`: **strictness**, `range f ⊓ F'^p`
-  is the image of `F^p`; `…range_inf_piece` and `…range_inf_conjF` are the componentwise and
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure`: a conjugation-stable subspace spanned by
+  its intersections with the Hodge components.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isSubstructure_iff_proj_mem`: equivalently, a
+  conjugation-stable subspace stable under the Hodge projections.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`: the pure Hodge structure
+  induced on a sub-Hodge structure, with components the intersections with the ambient components.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.quotient`: the pure Hodge structure
+  induced on the quotient by a sub-Hodge structure, with components the images of the ambient
+  components; applied to the image of a morphism it is the cokernel.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.proj_comp`: a morphism of pure Hodge
+  structures intertwines the Hodge projections.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_ker` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_range`: the kernel and the
+  image of a morphism are sub-Hodge structures.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.range_inf_F`: *strictness*,
+  $`\operatorname{range} f \sqcap F'^p` is the image of $`F^p`;
+  {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.range_inf_piece` and
+  {forward}`TauCeti.Hodge.HodgeStructureOn.IsMorphism.range_inf_conjF` are the componentwise and
   conjugate forms.
-* `TauCeti.Hodge.HodgeStructureOn.isMorphism_of_isIdempotentElem`: an idempotent endomorphism whose
-  range and kernel are sub-Hodge structures is a morphism of pure Hodge structures;
-  `…IsSubstructure.isMorphism_projection` is the projection onto a sub-Hodge structure along a
-  complementary one.
-* `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.piece_eq_sup`: each Hodge component is the sum of
-  its intersections with two complementary sub-Hodge structures.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.isMorphism_of_isIdempotentElem`: an idempotent
+  endomorphism whose range and kernel are sub-Hodge structures is a morphism of pure Hodge
+  structures; {forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.isMorphism_projection` is the
+  projection onto a sub-Hodge structure along a complementary one.
+* {forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.piece_eq_sup`: each Hodge component is the
+  sum of its intersections with two complementary sub-Hodge structures.
 -/
 
 public section
@@ -87,12 +94,12 @@ variable {ω : Conjugation W} {n : ℤ}
 
 /-! ### Sub-Hodge structures -/
 
-/-- A **sub-Hodge structure** of a pure Hodge structure: a complex subspace stable under the
+/-- A *sub-Hodge structure* of a pure Hodge structure: a complex subspace stable under the
 conjugation and spanned by its intersections with the Hodge components.
 
-The reverse inequality `⨆ p, U ⊓ hs.piece p ≤ U` holds for any subspace, so the second field is
-the whole of the spanning condition; see
-`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.eq_iSup_inf_piece`. -/
+The reverse inequality {lean}`⨆ p, U ⊓ hs.piece p ≤ U` holds for any subspace, so the second field
+is the whole of the spanning condition; see
+{forward}`TauCeti.Hodge.HodgeStructureOn.IsSubstructure.eq_iSup_inf_piece`. -/
 structure IsSubstructure (hs : HodgeStructureOn W ω n) (U : Submodule ℂ W) : Prop where
   /-- The subspace is stable under the conjugation. -/
   conj_mem : ∀ x ∈ U, ω.toEquiv x ∈ U
@@ -325,7 +332,7 @@ variable {ω' : Conjugation W'} {hs' : HodgeStructureOn W' ω' n} {g : W →ₗ[
 
 namespace IsMorphism
 
-/-- **A morphism of pure Hodge structures is graded**: it intertwines the Hodge projections of the
+/-- *A morphism of pure Hodge structures is graded*: it intertwines the Hodge projections of the
 source and of the target. -/
 theorem proj_comp (h : IsMorphism hs hs' g) (p : ℤ) : hs'.proj p ∘ₗ g = g ∘ₗ hs.proj p := by
   refine hs.addHom_ext_of_piece fun q x hx ↦ ?_
@@ -336,20 +343,20 @@ theorem proj_comp (h : IsMorphism hs hs' g) (p : ℤ) : hs'.proj p ∘ₗ g = g 
   · rw [hs.proj_apply_eq_zero_of_mem_of_ne hx hqp, hs'.proj_apply_eq_zero_of_mem_of_ne hgx hqp,
       map_zero]
 
-/-- Elementwise form of gradedness: the `p`-th projection of an image is the image of the `p`-th
-projection. -/
+/-- Elementwise form of gradedness: the {lean}`p`-th projection of an image is the image of the
+{lean}`p`-th projection. -/
 theorem proj_apply (h : IsMorphism hs hs' g) (p : ℤ) (x : W) :
     hs'.proj p (g x) = g (hs.proj p x) :=
   congrFun (congrArg DFunLike.coe (h.proj_comp p)) x
 
-/-- **The kernel of a morphism of pure Hodge structures is a sub-Hodge structure.** -/
+/-- *The kernel of a morphism of pure Hodge structures is a sub-Hodge structure.* -/
 theorem isSubstructure_ker (h : IsMorphism hs hs' g) : hs.IsSubstructure (LinearMap.ker g) := by
   refine isSubstructure_of_proj_mem (fun x hx ↦ ?_) (fun p x hx ↦ ?_) <;>
     rw [LinearMap.mem_ker] at hx ⊢
   · rw [h.commutes_conj, hx, map_zero]
   · rw [← h.proj_apply, hx, map_zero]
 
-/-- **The image of a morphism of pure Hodge structures is a sub-Hodge structure.** -/
+/-- *The image of a morphism of pure Hodge structures is a sub-Hodge structure.* -/
 theorem isSubstructure_range (h : IsMorphism hs hs' g) :
     hs'.IsSubstructure (LinearMap.range g) := by
   refine ⟨?_, ?_⟩
@@ -360,7 +367,7 @@ theorem isSubstructure_range (h : IsMorphism hs hs' g) :
     rw [h.proj_apply]
     exact ⟨⟨hs.proj p x, rfl⟩, h.map_piece_le p ⟨_, hs.proj_mem p x, rfl⟩⟩
 
-/-- **Componentwise strictness.** The image of a morphism meets a Hodge component of the target
+/-- *Componentwise strictness.* The image of a morphism meets a Hodge component of the target
 exactly in the image of the corresponding component of the source. -/
 theorem range_inf_piece (h : IsMorphism hs hs' g) (p : ℤ) :
     LinearMap.range g ⊓ hs'.piece p = (hs.piece p).map g := by
@@ -371,7 +378,7 @@ theorem range_inf_piece (h : IsMorphism hs hs' g) (p : ℤ) :
   · rintro _ ⟨x, _, rfl⟩
     exact ⟨x, rfl⟩
 
-/-- **Strictness of a morphism of pure Hodge structures.** The image meets a step of the target
+/-- *Strictness of a morphism of pure Hodge structures.* The image meets a step of the target
 Hodge filtration exactly in the image of that step of the source filtration. -/
 theorem range_inf_F (h : IsMorphism hs hs' g) (p : ℤ) :
     LinearMap.range g ⊓ hs'.F p = (hs.F p).map g := by
@@ -387,7 +394,7 @@ theorem range_inf_F (h : IsMorphism hs hs' g) (p : ℤ) :
   · rintro _ ⟨x, _, rfl⟩
     exact ⟨x, rfl⟩
 
-/-- **Conjugate strictness.** The image meets a step of the conjugate target filtration exactly in
+/-- *Conjugate strictness.* The image meets a step of the conjugate target filtration exactly in
 the image of the corresponding step of the source. -/
 theorem range_inf_conjF (h : IsMorphism hs hs' g) (p : ℤ) :
     LinearMap.range g ⊓ hs'.conjF p = (hs.conjF p).map g := by
@@ -464,8 +471,8 @@ theorem map_piece_le_of_isIdempotentElem (he : IsIdempotentElem e)
   rw [hinf]
   exact hs.proj_mem q (e x)
 
-/-- **An idempotent endomorphism whose range and kernel are sub-Hodge structures is a morphism of
-pure Hodge structures.** -/
+/-- *An idempotent endomorphism whose range and kernel are sub-Hodge structures is a morphism of
+pure Hodge structures.* -/
 theorem isMorphism_of_isIdempotentElem (he : IsIdempotentElem e)
     (hrange : hs.IsSubstructure (LinearMap.range e))
     (hker : hs.IsSubstructure (LinearMap.ker e)) : IsMorphism hs hs e where
@@ -493,15 +500,15 @@ namespace IsSubstructure
 
 variable {U U' : Submodule ℂ W}
 
-/-- **The projection onto a sub-Hodge structure along a complementary sub-Hodge structure is a
-morphism of pure Hodge structures**, so a split sub-Hodge structure is the image of an idempotent
+/-- *The projection onto a sub-Hodge structure along a complementary sub-Hodge structure is a
+morphism of pure Hodge structures*, so a split sub-Hodge structure is the image of an idempotent
 endomorphism of the Hodge structure. -/
 theorem isMorphism_projection (hU : hs.IsSubstructure U) (hU' : hs.IsSubstructure U')
     (h : IsCompl U U') : IsMorphism hs hs (U.projection U' h) :=
   isMorphism_of_isIdempotentElem (Submodule.isIdempotentElem_projection h)
     (by rwa [Submodule.range_projection]) (by rwa [Submodule.ker_projection])
 
-/-- **The Hodge decomposition is compatible with a splitting into sub-Hodge structures**: each
+/-- *The Hodge decomposition is compatible with a splitting into sub-Hodge structures*: each
 Hodge component is the sum of its intersections with two complementary sub-Hodge structures. -/
 theorem piece_eq_sup (hU : hs.IsSubstructure U) (hU' : hs.IsSubstructure U') (h : IsCompl U U')
     (q : ℤ) : hs.piece q = U ⊓ hs.piece q ⊔ U' ⊓ hs.piece q := by
@@ -540,7 +547,7 @@ theorem isSubstructure_range (f : Hom source target) :
     target.IsSubstructure (LinearMap.range f.toLinearMap) :=
   f.isMorphism.isSubstructure_range
 
-/-- **Strictness of an integral Hodge morphism.** -/
+/-- *Strictness of an integral Hodge morphism.* -/
 theorem range_inf_F (f : Hom source target) (p : ℤ) :
     LinearMap.range f.toLinearMap ⊓ target.F p = (source.F p).map f.toLinearMap :=
   f.isMorphism.range_inf_F p

@@ -6,71 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Hodge.DolbeaultComplex.Deligne.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the product on the Deligne complexes up to homotopy
 
-Burgos's product `x • y` on the Deligne complexes `D(A, p)` of a real Dolbeault algebra `A`
-(`TauCeti.Hodge.DolbeaultAlgebra.deligneMul`) is graded commutative and satisfies the Leibniz rule,
-but it is not associative on the nose. This file constructs an explicit trilinear homotopy `h` of
-degree `-1` between its two bracketings: for `x ∈ Dⁿ(A, p)`, `y ∈ Dᵐ(A, q)` and `z ∈ Dᵏ(A, r)`,
+Burgos's product $`x \cdot y` on the Deligne complexes $`D(A, p)` of a real Dolbeault algebra $`A`
+({name}`TauCeti.Hodge.DolbeaultAlgebra.deligneMul`) is graded commutative and satisfies the Leibniz
+rule, but it is not associative on the nose. This file constructs an explicit trilinear homotopy
+$`h` of degree $`-1` between its two bracketings: for $`x \in D^n(A, p)`, $`y \in D^m(A, q)` and
+$`z \in D^k(A, r)`,
 
-`d_D h(x, y, z) + h(d_D x, y, z) + (-1) ^ n h(x, d_D y, z) + (-1) ^ (n + m) h(x, y, d_D z) =`
-`(x • y) • z - x • (y • z)`,
+$`d_D h(x, y, z) + h(d_D x, y, z) + (-1)^n h(x, d_D y, z) + (-1)^{n + m} h(x, y, d_D z) =`
+$`(x \cdot y) \cdot z - x \cdot (y \cdot z)`,
 
-where the left side is the differential of `h` for the Koszul sign convention on the triple
+where the left side is the differential of $`h` for the Koszul sign convention on the triple
 tensor product. Thus the product becomes associative on the cohomology of the Deligne complexes,
 which for the logarithmic Dolbeault algebra of a smooth complex variety is real
 Deligne–Beilinson cohomology. The homotopy is natural for multiplicative morphisms and vanishes
-on triples of vectors lying at or above their critical degrees `2p`, `2q` and `2r`, where the
-product is the product of `A`.
+on triples of vectors lying at or above their critical degrees $`2p`, $`2q` and $`2r`, where the
+product is the product of $`A`.
 
 The construction has two steps.
 
-* On the Deligne cones, the product `∪` (`TauCeti.Hodge.deligneConeMul`), the average of
-  Beilinson's products `∪₀` and `∪₁`, is not associative either. For `a = (r, f, ω)`,
-  `b = (r', f', ω')` and `c = (r'', f'', ω'')` of degrees `n`, `m` and `k`, the first two
-  coordinates of `(a ∪ b) ∪ c - a ∪ (b ∪ c)` vanish and its third is
-  `(-ω (r' - f') (r'' - f'') + (-1) ^ (n + m) (r - f) (r' - f') ω'') / 4`.
-  Since the third coordinate of the cone differential is `f - r - d ω`, this associator is
-  `D H + H D` for the trilinear map `H(a, b, c) = (0, 0, (-1) ^ (n + m) ω (r' - f') ω'' / 4)`
-  of degree `-1` (`TauCeti.Hodge.deligneConeMulAssocHomotopy`).
-* The product of the Deligne complexes is `x • y = π(i x ∪ i y)`, where `i` and `π` are the
-  inclusion of `D(A, p)` into the cone and the projection back, and `i π = 1 + d s + s d` for the
-  contraction `s` of the cone. Expanding `i π` in both bracketings and moving the differentials
-  across `∪` by the Leibniz rule shows that
-  `h(x, y, z) = π(H(i x, i y, i z) + s(i x ∪ i y) ∪ i z - (-1) ^ n i x ∪ s(i y ∪ i z))`
-  is a homotopy between them (`TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy`).
+* On the Deligne cones, the product $`\cup` ({name}`TauCeti.Hodge.deligneConeMul`), the average of
+  Beilinson's products $`\cup_0` and $`\cup_1`, is not associative either. For
+  $`a = (r, f, \omega)`, $`b = (r', f', \omega')` and $`c = (r'', f'', \omega'')` of degrees $`n`,
+  $`m` and $`k`, the first two coordinates of $`(a \cup b) \cup c - a \cup (b \cup c)` vanish and
+  its third is $`(-\omega (r' - f') (r'' - f'') + (-1)^{n + m} (r - f) (r' - f') \omega'') / 4`.
+  Since the third coordinate of the cone differential is $`f - r - d \omega`, this associator is
+  $`D H + H D` for the trilinear map
+  $`H(a, b, c) = (0, 0, (-1)^{n + m} \omega (r' - f') \omega'' / 4)` of degree $`-1`
+  ({forward}`TauCeti.Hodge.deligneConeMulAssocHomotopy`).
+* The product of the Deligne complexes is $`x \cdot y = \pi(i x \cup i y)`, where $`i` and $`\pi`
+  are the inclusion of $`D(A, p)` into the cone and the projection back, and
+  $`i \pi = 1 + d s + s d` for the contraction $`s` of the cone. Expanding $`i \pi` in both
+  bracketings and moving the differentials across $`\cup` by the Leibniz rule shows that
+  $`h(x, y, z) = \pi(H(i x, i y, i z) + s(i x \cup i y) \cup i z - (-1)^n i x \cup s(i y \cup i z))`
+  is a homotopy between them ({forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy`).
 
 As for the product, the homotopies are restrictions of real-trilinear maps on the ambient spaces.
 
 ## Main definitions
 
-* `TauCeti.Hodge.deligneConeMulAssocHomotopy`: the homotopy between the two bracketings of the
-  product of the Deligne cones, on the ambient spaces.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy`: the homotopy between the two
+* {forward}`TauCeti.Hodge.deligneConeMulAssocHomotopy`: the homotopy between the two bracketings of
+  the product of the Deligne cones, on the ambient spaces.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy`: the homotopy between the two
   bracketings of the product of the Deligne complexes, on the ambient spaces.
 
 ## Main results
 
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMulAssocHomotopy_add`: the homotopy
-  identity on the Deligne cones.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy_mem`: the homotopy carries
-  `Dⁿ(A, p) × Dᵐ(A, q) × Dᵏ(A, r)` into `D^{n+m+k-1}(A, p + q + r)`.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMulAssocHomotopy_add`: the homotopy identity
-  `d_D h + h d = (x • y) • z - x • (y • z)` on the Deligne complexes.
-* `TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy_eq_zero_of_le`: the homotopy vanishes
-  from the critical degrees on.
-* `TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneMulAssocHomotopy`: the homotopy is natural for
-  multiplicative morphisms.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMulAssocHomotopy_add`: the
+  homotopy identity on the Deligne cones.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy_mem`: the homotopy carries
+  $`D^n(A, p) \times D^m(A, q) \times D^k(A, r)` into $`D^{n+m+k-1}(A, p + q + r)`.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMulAssocHomotopy_add`: the homotopy
+  identity $`d_D h + h d = (x \cdot y) \cdot z - x \cdot (y \cdot z)` on the Deligne complexes.
+* {forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneMulAssocHomotopy_eq_zero_of_le`: the homotopy
+  vanishes from the critical degrees on.
+* {forward}`TauCeti.Hodge.DolbeaultComplex.Hom.map_deligneMulAssocHomotopy`: the homotopy is natural
+  for multiplicative morphisms.
 
 ## References
 
-* A. A. Beilinson, *Higher regulators and values of L-functions*, J. Soviet Math. 30 (1985),
-  for the products `∪₀` and `∪₁` on the cones.
-* J. I. Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, J. Algebraic Geom.
+* A. A. Beilinson, _Higher regulators and values of L-functions_, J. Soviet Math. 30 (1985),
+  for the products $`\cup_0` and $`\cup_1` on the cones.
+* J. I. Burgos Gil, _Arithmetic Chow rings and Deligne–Beilinson cohomology_, J. Algebraic Geom.
   6 (1997), 335–377.
-* J. I. Burgos Gil, J. Kramer, U. Kühn, *Cohomological arithmetic Chow rings*, J. Inst. Math.
+* J. I. Burgos Gil, J. Kramer, U. Kühn, _Cohomological arithmetic Chow rings_, J. Inst. Math.
   Jussieu 6 (2007), Proposition 5.15.
 -/
 
@@ -83,10 +88,10 @@ universe u
 variable {A : Type u} [NonUnitalRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
 
 /-- The homotopy between the two bracketings of the product of the Deligne cones, on the ambient
-spaces: for `x = (r, f, ω)` of degree `n`, `y = (r', f', ω')` of degree `m` and
-`z = (r'', f'', ω'')`, `H(x, y, z) = (0, 0, (-1) ^ (n + m) ω (r' - f') ω'' / 4)`. It is
-real-trilinear; the homotopy identity is
-`TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMulAssocHomotopy_add`. -/
+spaces: for $`x = (r, f, \omega)` of degree {lean}`n`, $`y = (r', f', \omega')` of degree {lean}`m`
+and $`z = (r'', f'', \omega'')`, $`H(x, y, z) = (0, 0, (-1)^{n + m} \omega (r' - f') \omega'' / 4)`.
+It is real-trilinear; the homotopy identity is
+{forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneConeDiff_deligneConeMulAssocHomotopy_add`. -/
 noncomputable def deligneConeMulAssocHomotopy (n m : ℤ) :
     A × A × A →ₗ[ℝ] A × A × A →ₗ[ℝ] A × A × A →ₗ[ℝ] A × A × A :=
   (n + m).negOnePow • (4⁻¹ : ℝ) • ((LinearMap.mul ℝ A).compl₁₂
@@ -96,7 +101,8 @@ noncomputable def deligneConeMulAssocHomotopy (n m : ℤ) :
       (LinearMap.snd ℝ A A ∘ₗ LinearMap.snd ℝ A (A × A)))
 
 /-- The homotopy between the two bracketings of the product of the Deligne cones is
-`H((r, f, ω), (r', f', ω'), (r'', f'', ω'')) = (0, 0, (-1) ^ (n + m) ω (r' - f') ω'' / 4)`. -/
+$`H((r, f, \omega), (r', f', \omega'), (r'', f'', \omega'')) = (0, 0, (-1)^{n + m} \omega (r' - f') \omega'' / 4)`.
+-/
 @[simp]
 theorem deligneConeMulAssocHomotopy_apply (n m : ℤ) (x y z : A × A × A) :
     deligneConeMulAssocHomotopy n m x y z =
@@ -113,9 +119,9 @@ section Cone
 
 variable {X : DolbeaultAlgebra 𝒜}
 
-/-- The homotopy identity on the Deligne cones: for `x` of degree `n` and `y` of degree `m`,
-`D H(x, y, z) + H(D x, y, z) + (-1) ^ n H(x, D y, z) + (-1) ^ (n + m) H(x, y, D z)` is
-`(x ∪ y) ∪ z - x ∪ (y ∪ z)`. -/
+/-- The homotopy identity on the Deligne cones: for {lean}`x` of degree {lean}`n` and {lean}`y` of
+degree {lean}`m`, $`D H(x, y, z) + H(D x, y, z) + (-1)^n H(x, D y, z) + (-1)^{n + m} H(x, y, D z)`
+is $`(x \cup y) \cup z - x \cup (y \cup z)`. -/
 theorem deligneConeDiff_deligneConeMulAssocHomotopy_add {p q n m : ℤ} {x y : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) (hy : y ∈ X.deligneConePiece q m) (z : A × A × A) :
     X.deligneConeDiff (deligneConeMulAssocHomotopy n m x y z) +
@@ -140,8 +146,8 @@ theorem deligneConeDiff_deligneConeMulAssocHomotopy_add {p q n m : ℤ} {x y : A
       mul_neg, neg_mul, mul_add, add_mul, mul_sub, sub_mul, mul_assoc, smul_mul_assoc,
       mul_smul_comm] <;> module
 
-/-- The homotopy of the Deligne cones carries `Kⁿ(p) × Kᵐ(q) × Kᵏ(r)` into
-`K^{n+m+k-1}(p + q + r)`. -/
+/-- The homotopy of the Deligne cones carries $`K^n(p) \times K^m(q) \times K^k(r)` into
+$`K^{n+m+k-1}(p + q + r)`. -/
 theorem deligneConeMulAssocHomotopy_mem [SetLike.GradedMul 𝒜] {p q r n m k : ℤ}
     {x y z : A × A × A} (hx : x ∈ X.deligneConePiece p n) (hy : y ∈ X.deligneConePiece q m)
     (hz : z ∈ X.deligneConePiece r k) :
@@ -163,14 +169,14 @@ section Deligne
 
 variable [DirectSum.Decomposition 𝒜] (X : DolbeaultAlgebra 𝒜)
 
-/-- The homotopy between the two bracketings of Burgos's product of the Deligne complexes of a
-real Dolbeault algebra, on the ambient space: for `x`, `y` and `z` of degrees `n`, `m` and `k`
-in the Deligne complexes of twists `p`, `q` and `r`,
-`h(x, y, z) = π(H(i x, i y, i z) + s(i x ∪ i y) ∪ i z - (-1) ^ n i x ∪ s(i y ∪ i z))`, where `i`
-and `π` are the inclusions into the Deligne cones and the projections back, `s` the contractions
-of the cones, `∪` their product and `H` its homotopy
-`TauCeti.Hodge.deligneConeMulAssocHomotopy`. The homotopy identity is
-`TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMulAssocHomotopy_add`. -/
+/-- The homotopy between the two bracketings of Burgos's product of the Deligne complexes of a real
+Dolbeault algebra, on the ambient space: for $`x`, $`y` and $`z` of degrees {lean}`n`, {lean}`m` and
+{lean}`k` in the Deligne complexes of twists {lean}`p`, {lean}`q` and {lean}`r`,
+$`h(x, y, z) = \pi(H(i x, i y, i z) + s(i x \cup i y) \cup i z - (-1)^n i x \cup s(i y \cup i z))`,
+where $`i` and $`\pi` are the inclusions into the Deligne cones and the projections back, $`s` the
+contractions of the cones, $`\cup` their product and $`H` its homotopy
+{name}`TauCeti.Hodge.deligneConeMulAssocHomotopy`. The homotopy identity is
+{forward}`TauCeti.Hodge.DolbeaultAlgebra.deligneDiff_deligneMulAssocHomotopy_add`. -/
 noncomputable def deligneMulAssocHomotopy (p q r n m k : ℤ) : A →ₗ[ℝ] A →ₗ[ℝ] A →ₗ[ℝ] A :=
   LinearMap.compr₂
     (((deligneConeMulAssocHomotopy n m).compl₁₂ ((X.deligneToConeMap p n).restrictScalars ℝ)
@@ -190,7 +196,8 @@ noncomputable def deligneMulAssocHomotopy (p q r n m k : ℤ) : A →ₗ[ℝ] A 
     (LinearMap.llcomp ℝ A (A × A × A) A (X.coneToDeligneMap (p + q + r) (n + m + k - 1)))
 
 /-- The homotopy of the Deligne complexes is
-`h(x, y, z) = π(H(i x, i y, i z) + s(i x ∪ i y) ∪ i z - (-1) ^ n i x ∪ s(i y ∪ i z))`. -/
+$`h(x, y, z) = \pi(H(i x, i y, i z) + s(i x \cup i y) \cup i z - (-1)^n i x \cup s(i y \cup i z))`.
+-/
 theorem deligneMulAssocHomotopy_apply (p q r n m k : ℤ) (x y z : A) :
     X.deligneMulAssocHomotopy p q r n m k x y z =
       X.coneToDeligneMap (p + q + r) (n + m + k - 1)
@@ -208,8 +215,9 @@ theorem deligneMulAssocHomotopy_apply (p q r n m k : ℤ) (x y z : A) :
     LinearMap.coe_restrictScalars]
   rw [Int.negOnePow_succ, Units.neg_smul, ← sub_eq_add_neg]
 
-/-- The vector of the cone `s(x ∪ y) ∪ z - (-1) ^ n x ∪ s(y ∪ z) + H(x, y, z)` whose projection
-is the homotopy of the Deligne complexes, for `x`, `y` and `z` in the cones. -/
+/-- The vector of the cone $`s(x \cup y) \cup z - (-1)^n x \cup s(y \cup z) + H(x, y, z)` whose
+projection is the homotopy of the Deligne complexes, for {lean}`x`, {lean}`y` and {lean}`z` in the
+cones. -/
 private noncomputable def coneAssocHomotopy (p q r n m : ℤ) (x y z : A × A × A) : A × A × A :=
   deligneConeMulAssocHomotopy n m x y z +
     deligneConeMul (n + m - 1) (X.deligneConeContraction (p + q) (deligneConeMul n x y)) z -
@@ -224,7 +232,7 @@ private theorem deligneMulAssocHomotopy_eq (p q r n m k : ℤ) (x y z : A) :
   deligneMulAssocHomotopy_apply X p q r n m k x y z
 
 /-- The homotopy of the Deligne complexes vanishes on vectors at or above their critical degrees,
-where the product is the product of `A` and is associative. -/
+where the product is the product of {lean}`A` and is associative. -/
 theorem deligneMulAssocHomotopy_eq_zero_of_le {p q r n m k : ℤ} (hn : 2 * p ≤ n)
     (hm : 2 * q ≤ m) (hk : 2 * r ≤ k) (x y z : A) :
     X.deligneMulAssocHomotopy p q r n m k x y z = 0 := by
@@ -250,8 +258,8 @@ private theorem coneAssocHomotopy_mem {p q r n m k : ℤ} {x y z : A × A × A}
     (Submodule.smul_of_tower_mem _ _ h₂)
 
 /-- The homotopy identity on the cones behind the one on the Deligne complexes: the vectors
-`coneAssocHomotopy` form a homotopy between the two bracketings of the product
-`(x, y) ↦ i π (x ∪ y)` transferred to the cones. -/
+{name}`coneAssocHomotopy` form a homotopy between the two bracketings of the product
+$`(x, y) \mapsto i \pi (x \cup y)` transferred to the cones. -/
 private theorem coneAssocHomotopy_spec {p q r n m k : ℤ} {x y z : A × A × A}
     (hx : x ∈ X.deligneConePiece p n) (hy : y ∈ X.deligneConePiece q m)
     (hz : z ∈ X.deligneConePiece r k) :
@@ -284,8 +292,8 @@ private theorem coneAssocHomotopy_spec {p q r n m k : ℤ} {x y z : A × A × A}
     simp only [h, h', one_smul, Units.neg_smul, neg_neg, smul_add, smul_neg, smul_sub, mul_one,
       mul_neg] <;> abel
 
-/-- The homotopy of the Deligne complexes carries `Dⁿ(A, p) × Dᵐ(A, q) × Dᵏ(A, r)` into
-`D^{n+m+k-1}(A, p + q + r)`. -/
+/-- The homotopy of the Deligne complexes carries $`D^n(A, p) \times D^m(A, q) \times D^k(A, r)`
+into $`D^{n+m+k-1}(A, p + q + r)`. -/
 theorem deligneMulAssocHomotopy_mem {p q r n m k : ℤ} {x y z : A}
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) (hz : z ∈ X.delignePiece r k) :
     X.deligneMulAssocHomotopy p q r n m k x y z ∈
@@ -295,10 +303,10 @@ theorem deligneMulAssocHomotopy_mem {p q r n m k : ℤ} {x y z : A}
     (DolbeaultComplex.deligneToConeMap_mem hx) (DolbeaultComplex.deligneToConeMap_mem hy)
     (DolbeaultComplex.deligneToConeMap_mem hz))
 
-/-- Associativity of the product of the Deligne complexes up to homotopy: for `x ∈ Dⁿ(A, p)`,
-`y ∈ Dᵐ(A, q)` and `z ∈ Dᵏ(A, r)`,
-`d_D h(x, y, z) + h(d_D x, y, z) + (-1) ^ n h(x, d_D y, z) + (-1) ^ (n + m) h(x, y, d_D z)` is
-`(x • y) • z - x • (y • z)`. -/
+/-- Associativity of the product of the Deligne complexes up to homotopy: for $`x \in D^n(A, p)`,
+$`y \in D^m(A, q)` and $`z \in D^k(A, r)`,
+$`d_D h(x, y, z) + h(d_D x, y, z) + (-1)^n h(x, d_D y, z) + (-1)^{n + m} h(x, y, d_D z)` is
+$`(x \cdot y) \cdot z - x \cdot (y \cdot z)`. -/
 theorem deligneDiff_deligneMulAssocHomotopy_add {p q r n m k : ℤ} {x y z : A}
     (hx : x ∈ X.delignePiece p n) (hy : y ∈ X.delignePiece q m) (hz : z ∈ X.delignePiece r k) :
     X.deligneDiff (p + q + r) (n + m + k - 1) (X.deligneMulAssocHomotopy p q r n m k x y z) +

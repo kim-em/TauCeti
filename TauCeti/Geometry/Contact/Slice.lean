@@ -11,68 +11,77 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow
 public import TauCeti.Geometry.Manifold.Flow.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Reeb flow out of a transverse slice
 
-Let `α` be a one-form on a manifold `M` and `Z` a smooth vector field with `α(Z) = 1` and
-`ι_Z dα = 0`; for a contact form, `Z` is the Reeb vector field `R_α`. Let `ι : S → M` be a smooth
-map, typically the inclusion of a hypersurface. No completeness of `Z` is assumed. The **local
-Reeb flow map** is `Φ(s, t) = φₜ(ι s)`, where `φ` is the maximal flow of `Z` (`TauCeti.flowOf`). It
-is defined on the open set `D = {(s, t) | φₜ(ι s) is defined}` of `S × ℝ`, which contains `S × {0}`.
-On this domain:
+Let $`\alpha` be a one-form on a manifold $`M` and $`Z` a smooth vector field with $`\alpha(Z) = 1`
+and $`\iota_Z d\alpha = 0`; for a contact form, $`Z` is the Reeb vector field $`R_{\alpha}`. Let
+$`\iota : S \to M` be a smooth map, typically the inclusion of a hypersurface. No completeness of
+$`Z` is assumed. The *local Reeb flow map* is $`\Phi(s, t) = \varphi_t(\iota s)`, where $`\varphi`
+is the maximal flow of $`Z` ({name}`TauCeti.flowOf`). It is defined on the open set
+$`D = \{(s, t) \mid \varphi_t(\iota s) \text{ is defined}\}` of $`S \times \mathbb{R}`, which
+contains $`S \times \{0\}`. On this domain:
 
-* `Φ` pulls `α` back to the form `dt + ι^* α` of `S × ℝ`
-  (`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`), which is the contactization form
-  `TauCeti.SmoothForm.contactization` of `-ι^* α`, and `dα` back to its exterior derivative, the
-  pullback of `d(ι^* α)` along the projection to `S`
-  (`TauCeti.mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization`). Indeed the flow
-  of `Z` preserves `α`, by Cartan's formula `L_Z α = ι_Z dα + d(α(Z)) = 0`
-  (`TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`), and `Φ` carries `∂_t` to `Z`.
-  The statement for `dα` needs only `ι_Z dα = 0`: the flow preserves the closed form `dα`, and `Z`
-  lies in its kernel.
-* At a point `(s, t)` of `D` where `d(ι^* α)` is nondegenerate on `T_s S`, the differential of
-  `Φ` is injective (`TauCeti.injective_mfderiv_flowOf_comp_of_nondegenerate`). When `S` has one
-  dimension less than `M`, `Φ` is then a local diffeomorphism at `(s, t)`
-  (`TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_nondegenerate`). Near such a point, `α` therefore
-  takes the normal form `dt + β` in coordinates `(s, t)`, with `β = ι^* α` a one-form on `S` whose
-  exterior derivative is nondegenerate.
-* For a contact form, the nondegeneracy of `d(ι^* α)` at `s` is transversality: if `ι` has
-  injective differential at `s` and the Reeb vector at `ι s` is not tangent to the image, then
-  `d(ι^* α)` is nondegenerate on `T_s S`
-  (`TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`). So the local
-  Reeb flow map out of a hypersurface transverse to `R_α` is a local diffeomorphism at every point
-  of `D` (`TauCeti.SmoothForm.IsContactForm.isLocalDiffeomorphAt_flowOf_reebVectorField_comp`).
+* $`\Phi` pulls $`\alpha` back to the form $`dt + \iota^* \alpha` of $`S \times \mathbb{R}`
+  ({forward}`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`), which is the contactization
+  form {name}`TauCeti.SmoothForm.contactization` of $`-\iota^* \alpha`, and $`d\alpha` back to its
+  exterior derivative, the pullback of $`d(\iota^* \alpha)` along the projection to $`S`
+  ({forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization`). Indeed the
+  flow of $`Z` preserves $`\alpha`, by Cartan's formula
+  $`L_Z \alpha = \iota_Z d\alpha + d(\alpha(Z)) = 0`
+  ({name}`TauCeti.mpullback_flowOf_apply_of_interior_mextDeriv_eq_zero`), and $`\Phi` carries
+  $`\partial_t` to $`Z`. The statement for $`d\alpha` needs only $`\iota_Z d\alpha = 0`: the flow
+  preserves the closed form $`d\alpha`, and $`Z` lies in its kernel.
+* At a point $`(s, t)` of $`D` where $`d(\iota^* \alpha)` is nondegenerate on $`T_s S`, the
+  differential of $`\Phi` is injective
+  ({forward}`TauCeti.injective_mfderiv_flowOf_comp_of_nondegenerate`). When $`S` has one dimension
+  less than $`M`, $`\Phi` is then a local diffeomorphism at $`(s, t)`
+  ({forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_nondegenerate`). Near such a point,
+  $`\alpha` therefore takes the normal form $`dt + \beta` in coordinates $`(s, t)`, with
+  $`\beta = \iota^* \alpha` a one-form on $`S` whose exterior derivative is nondegenerate.
+* For a contact form, the nondegeneracy of $`d(\iota^* \alpha)` at $`s` is transversality: if
+  $`\iota` has injective differential at $`s` and the Reeb vector at $`\iota s` is not tangent to
+  the image, then $`d(\iota^* \alpha)` is nondegenerate on $`T_s S`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`). So
+  the local Reeb flow map out of a hypersurface transverse to $`R_{\alpha}` is a local
+  diffeomorphism at every point of $`D`
+  ({forward}`TauCeti.SmoothForm.IsContactForm.isLocalDiffeomorphAt_flowOf_reebVectorField_comp`).
 
-This Reeb normal form `α = dt + β` reduces Darboux's theorem for a contact form to Darboux's
-theorem for the symplectic form `dβ` on the slice: once `dβ` is standard, `β` differs from a
-standard primitive by an exact form on a ball, which is absorbed into `t`.
+This Reeb normal form $`\alpha = dt + \beta` reduces Darboux's theorem for a contact form to
+Darboux's theorem for the symplectic form $`d\beta` on the slice: once $`d\beta` is standard,
+$`\beta` differs from a standard primitive by an exact form on a ball, which is absorbed into $`t`.
 
 ## Main results
 
-* `TauCeti.mpullback_flowOf_comp_apply_eq_contactization`: `Φ^* α = dt + ι^* α` on `D`.
-* `TauCeti.mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization`:
-  `Φ^* dα = d(dt + ι^* α)`.
-* `TauCeti.injective_mfderiv_flowOf_comp_of_nondegenerate`,
-  `TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_nondegenerate`: `Φ` is an immersion, and for a
-  hypersurface a local diffeomorphism, wherever `d(ι^* α)` is nondegenerate.
-* `TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`: on a
-  hypersurface transverse to the Reeb vector field, `d(ι^* α)` is nondegenerate.
-* `TauCeti.SmoothForm.IsContactForm.isLocalDiffeomorphAt_flowOf_reebVectorField_comp`: the local
-  Reeb flow map out of a transverse hypersurface is a local diffeomorphism.
+* {forward}`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`:
+  $`\Phi^* \alpha = dt + \iota^* \alpha` on $`D`.
+* {forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization`:
+  $`\Phi^* d\alpha = d(dt + \iota^* \alpha)`.
+* {forward}`TauCeti.injective_mfderiv_flowOf_comp_of_nondegenerate`,
+  {forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_nondegenerate`: $`\Phi` is an immersion, and
+  for a hypersurface a local diffeomorphism, wherever $`d(\iota^* \alpha)` is nondegenerate.
+* {forward}`TauCeti.SmoothForm.IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback`: on a
+  hypersurface transverse to the Reeb vector field, $`d(\iota^* \alpha)` is nondegenerate.
+* {forward}`TauCeti.SmoothForm.IsContactForm.isLocalDiffeomorphAt_flowOf_reebVectorField_comp`: the
+  local Reeb flow map out of a transverse hypersurface is a local diffeomorphism.
 
 ## Acknowledgements
 
 The flow-map arguments adapt those for the local Liouville flow out of a hypersurface in
-`TauCeti/Geometry/Symplectic/Liouville/Collar/Basic.lean`
-(`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`,
-`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`, `TauCeti.injective_mfderiv_flowOf_comp`,
-`TauCeti.isLocalDiffeomorphAt_flowOf_comp`), with the time coordinate placed last as in the
-contactization.
+{module -checked}`TauCeti.Geometry.Symplectic.Liouville.Collar.Basic`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Basic")}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`,
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Basic")}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`,
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Basic")}`TauCeti.injective_mfderiv_flowOf_comp`,
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Basic")}`TauCeti.isLocalDiffeomorphAt_flowOf_comp`),
+with the time coordinate placed last as in the contactization.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008,
   Section 1.1 (the Reeb vector field) and Section 2.5 (Darboux's theorem).
 -/
 
@@ -91,9 +100,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hZ : ContMDiff I I.tangent ∞ (T% Z)) {ι : S → M} (hι : ContMDiff J I ∞ ι)
 include hZ hι
 
-/-- The differential of the local flow map `(s, t) ↦ φₜ(ι s)` sends a tangent vector `(w, r)` to
-`r Z + dφₜ(dι w)`. This is `TauCeti.mfderiv_flowOf_comp_prodMk_apply` in the coordinates of
-`S × ℝ`. -/
+/-- The differential of the local flow map $`(s, t) \mapsto \varphi_t(\iota s)` sends a tangent
+vector $`(w, r)` to $`r Z + d\varphi_t(d\iota(w))`. This is
+{name}`TauCeti.mfderiv_flowOf_comp_prodMk_apply` in the coordinates of $`S \times \mathbb{R}`. -/
 private theorem mfderiv_flowOf_comp_fst_apply {p : S × ℝ} (hp : (p.2, ι p.1) ∈ flowDomain Z)
     (v : TangentSpace (J.prod 𝓘(ℝ)) p) :
     mfderiv (J.prod 𝓘(ℝ)) I (fun q : S × ℝ ↦ flowOf Z q.2 (ι q.1)) p v =
@@ -111,10 +120,11 @@ private theorem mfderiv_flowOf_comp_fst_apply {p : S × ℝ} (hp : (p.2, ι p.1)
 
 variable [IsManifold J ∞ S] {α : SmoothForm I M ℝ 1}
 
-/-- **The local Reeb flow map pulls the form back to the contactization form.** Let the smooth
-vector field `Z` satisfy `α(Z) = 1` and `ι_Z dα = 0`, as the Reeb vector field of a contact form
-does, and let `ι : S → M` be smooth. At every point of its domain, the local flow map
-`(s, t) ↦ φₜ(ι s)` pulls `α` back to `dt + ι^* α`, the contactization form of `-ι^* α`. -/
+/-- *The local Reeb flow map pulls the form back to the contactization form.* Let the smooth vector
+field {lean}`Z` satisfy $`\alpha(Z) = 1` and $`\iota_Z d\alpha = 0`, as the Reeb vector field of a
+contact form does, and let $`\iota : S \to M` be smooth. At every point of its domain, the local
+flow map $`(s, t) \mapsto \varphi_t(\iota s)` pulls {lean}`α` back to $`dt + \iota^* \alpha`, the
+contactization form of $`-\iota^* \alpha`. -/
 theorem mpullback_flowOf_comp_apply_eq_contactization (hαZ : ∀ x, α.val x ![Z x] = 1)
     (hZα : (mextDeriv α.val).interior Z = 0) {p : S × ℝ} (hp : (p.2, ι p.1) ∈ flowDomain Z) :
     mpullback (J.prod 𝓘(ℝ)) I (fun q : S × ℝ ↦ flowOf Z q.2 (ι q.1)) α.val p =
@@ -134,12 +144,13 @@ theorem mpullback_flowOf_comp_apply_eq_contactization (hαZ : ∀ x, α.val x ![
     _root_.neg_apply, SmoothForm.mpullback_apply, smul_eq_mul, mul_one]
   ring
 
-/-- **The local Reeb flow map pulls `dα` back to the derivative of the contactization form.** Let
-the smooth vector field `Z` satisfy `ι_Z dα = 0`, and let `ι : S → M` be smooth. At every point of
-its domain, the local flow map `(s, t) ↦ φₜ(ι s)` pulls `dα` back to the exterior derivative of
-`dt + ι^* α`, which is `d(ι^* α)` on the components in `S`
-(`TauCeti.SmoothForm.mextDeriv_contactization_apply`). No normalization of `α(Z)` is needed: the
-flow preserves `dα`, and `Z` lies in its kernel. -/
+/-- *The local Reeb flow map pulls $`d\alpha` back to the derivative of the contactization form.*
+Let the smooth vector field {lean}`Z` satisfy $`\iota_Z d\alpha = 0`, and let $`\iota : S \to M` be
+smooth. At every point of its domain, the local flow map $`(s, t) \mapsto \varphi_t(\iota s)` pulls
+$`d\alpha` back to the exterior derivative of $`dt + \iota^* \alpha`, which is $`d(\iota^* \alpha)`
+on the components in {lean}`S` ({name}`TauCeti.SmoothForm.mextDeriv_contactization_apply`). No
+normalization of $`\alpha(Z)` is needed: the flow preserves $`d\alpha`, and {lean}`Z` lies in its
+kernel. -/
 theorem mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization
     (hZα : (mextDeriv α.val).interior Z = 0) {p : S × ℝ} (hp : (p.2, ι p.1) ∈ flowDomain Z) :
     mpullback (J.prod 𝓘(ℝ)) I (fun q : S × ℝ ↦ flowOf Z q.2 (ι q.1)) (mextDeriv α.val) p =
@@ -179,10 +190,10 @@ theorem mpullback_flowOf_comp_mextDeriv_apply_eq_mextDeriv_contactization
     add_zero, zero_add, Manifold.tangentSpaceProdEquiv_apply]
   exact hs.trans (hpull _ _).symm
 
-/-- **The local Reeb flow map is an immersion over a symplectic slice.** Let the smooth vector
-field `Z` satisfy `α(Z) = 1` and `ι_Z dα = 0`, and let `ι : S → M` be smooth. At a point `(s, t)` of
-its domain at which `d(ι^* α)` is nondegenerate on `T_s S`, the local flow map
-`(s, t) ↦ φₜ(ι s)` has injective differential. -/
+/-- *The local Reeb flow map is an immersion over a symplectic slice.* Let the smooth vector field
+{lean}`Z` satisfy $`\alpha(Z) = 1` and $`\iota_Z d\alpha = 0`, and let $`\iota : S \to M` be smooth.
+At a point $`(s, t)` of its domain at which $`d(\iota^* \alpha)` is nondegenerate on $`T_s S`, the
+local flow map $`(s, t) \mapsto \varphi_t(\iota s)` has injective differential. -/
 theorem injective_mfderiv_flowOf_comp_of_nondegenerate (hαZ : ∀ x, α.val x ![Z x] = 1)
     (hZα : (mextDeriv α.val).interior Z = 0) {p : S × ℝ}
     (hβ : ((mextDerivₗ J 1 (SmoothForm.mpullback ι hι α)).bilinFormAt p.1).Nondegenerate)
@@ -212,10 +223,11 @@ theorem injective_mfderiv_flowOf_comp_of_nondegenerate (hαZ : ∀ x, α.val x !
     exact (NormedSpace.fromTangentSpace p.2).map_eq_zero_iff.1 hα0
   exact e.injective (by rw [map_zero]; exact Prod.ext h₁ h₂)
 
-/-- **The local Reeb flow map is a local diffeomorphism over a symplectic slice.** Let the smooth
-vector field `Z` satisfy `α(Z) = 1` and `ι_Z dα = 0`, and let `ι : S → M` be smooth from a
-boundaryless manifold of one dimension less. At a point `(s, t)` of its domain at which `d(ι^* α)`
-is nondegenerate on `T_s S`, the local flow map `(s, t) ↦ φₜ(ι s)` is a local diffeomorphism. -/
+/-- *The local Reeb flow map is a local diffeomorphism over a symplectic slice.* Let the smooth
+vector field {lean}`Z` satisfy $`\alpha(Z) = 1` and $`\iota_Z d\alpha = 0`, and let
+$`\iota : S \to M` be smooth from a boundaryless manifold of one dimension less. At a point
+$`(s, t)` of its domain at which $`d(\iota^* \alpha)` is nondegenerate on $`T_s S`, the local flow
+map $`(s, t) \mapsto \varphi_t(\iota s)` is a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_flowOf_comp_of_nondegenerate [FiniteDimensional ℝ E']
     [J.Boundaryless] (hdim : finrank ℝ E' + 1 = finrank ℝ E) (hαZ : ∀ x, α.val x ![Z x] = 1)
     (hZα : (mextDeriv α.val).interior Z = 0) {p : S × ℝ}
@@ -237,10 +249,10 @@ namespace SmoothForm
 omit hZ
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **A hypersurface transverse to the Reeb vector field is a symplectic slice.** Let `α` be a
-contact form and let `ι : S → M` be smooth from a manifold of one dimension less, with injective
-differential at `s` whose image does not contain the Reeb vector `R_α(ι s)`. Then `d(ι^* α)` is
-nondegenerate on `T_s S`. -/
+/-- *A hypersurface transverse to the Reeb vector field is a symplectic slice.* Let {lean}`α` be a
+contact form and let $`\iota : S \to M` be smooth from a manifold of one dimension less, with
+injective differential at {lean}`s` whose image does not contain the Reeb vector
+$`R_{\alpha}(\iota s)`. Then $`d(\iota^* \alpha)` is nondegenerate on $`T_s S`. -/
 theorem IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback (hα : α.IsContactForm)
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) {s : S} (hιs : Function.Injective (mfderiv J I ι s))
     (hR : α.reebVectorField (ι s) ∉ (mfderiv J I ι s).range) :
@@ -272,12 +284,12 @@ theorem IsContactForm.nondegenerate_bilinFormAt_mextDerivₗ_mpullback (hα : α
     rfl
   exact hιs (by rw [map_zero]; exact congrArg Subtype.val hLw)
 
-/-- **The local Reeb flow out of a transverse hypersurface is a local diffeomorphism.** Let `α`
-be a contact form and let `ι : S → M` be smooth from a boundaryless manifold of one dimension less.
-At a point `(s, t)` of its domain such that `ι` has injective differential at `s` and the Reeb
-vector `R_α(ι s)` is not tangent to the image, the local Reeb flow map `(s, t) ↦ φₜ(ι s)` is a
-local diffeomorphism. It pulls `α` back to `dt + ι^* α`
-(`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`). -/
+/-- *The local Reeb flow out of a transverse hypersurface is a local diffeomorphism.* Let {lean}`α`
+be a contact form and let $`\iota : S \to M` be smooth from a boundaryless manifold of one dimension
+less. At a point $`(s, t)` of its domain such that {lean}`ι` has injective differential at $`s` and
+the Reeb vector $`R_{\alpha}(\iota s)` is not tangent to the image, the local Reeb flow map
+$`(s, t) \mapsto \varphi_t(\iota s)` is a local diffeomorphism. It pulls {lean}`α` back to
+$`dt + \iota^* \alpha` ({name}`TauCeti.mpullback_flowOf_comp_apply_eq_contactization`). -/
 theorem IsContactForm.isLocalDiffeomorphAt_flowOf_reebVectorField_comp [FiniteDimensional ℝ E']
     [J.Boundaryless] (hα : α.IsContactForm) (hdim : finrank ℝ E' + 1 = finrank ℝ E) {p : S × ℝ}
     (hιs : Function.Injective (mfderiv J I ι p.1))

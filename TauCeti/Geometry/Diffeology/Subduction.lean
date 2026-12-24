@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Diffeology.PlotOn
 
+set_option doc.verso true
+
 /-!
 # Subductions
 
@@ -17,7 +19,7 @@ diffeologically smooth exactly when its composite with the subduction is smooth.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Articles 1.46--1.51.
 -/
 

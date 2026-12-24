@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Diffeology.Subduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced and subspace diffeologies
 
-This file constructs the diffeology induced by an arbitrary map `f : Y → X` into a diffeological
-space: a map from a Cartesian space to `Y` is a plot precisely when its composite with `f` is a
-plot of `X`. This is the coarsest diffeology making `f` smooth, that is, the one with the most
-plots, and a map into `Y` is smooth exactly when its composite with `f` is smooth. Inducing
+This file constructs the diffeology induced by an arbitrary map $`f : Y \to X` into a diffeological
+space: a map from a Cartesian space to $`Y` is a plot precisely when its composite with $`f` is a
+plot of $`X`. This is the coarsest diffeology making $`f` smooth, that is, the one with the most
+plots, and a map into $`Y` is smooth exactly when its composite with $`f` is smooth. Inducing
 along a composite is inducing twice.
 
-Inducing along `Subtype.val` gives the subspace diffeology on a subtype, the diffeological
-counterpart of Mathlib's subspace topology `instTopologicalSpaceSubtype`. In particular, a map from
-a Cartesian space is a local plot on a subset `u` precisely when its restriction `u.domRestrict p`
-is smooth (`TauCeti.Diffeology.isPlotOn_iff_dSmooth_domRestrict`). Subspace diffeologies are used
-to restrict smooth spaces, such as the coarse spaces of finite quotient charts, to open subsets:
+Inducing along {name}`Subtype.val` gives the subspace diffeology on a subtype, the diffeological
+counterpart of Mathlib's subspace topology {name}`instTopologicalSpaceSubtype`. In particular, a map
+from a Cartesian space is a local plot on a subset $`u` precisely when its restriction
+{name}`Set.domRestrict` of $`p` to $`u` is smooth
+({forward}`TauCeti.Diffeology.isPlotOn_iff_dSmooth_domRestrict`). Subspace diffeologies are used to
+restrict smooth spaces, such as the coarse spaces of finite quotient charts, to open subsets:
 
 * On a subset that is open for the D-topology, the D-topology of the subspace diffeology is the
-  subspace topology of the D-topology (`TauCeti.Diffeology.dTopology_subtype_of_isOpen`). Hence
-  the subspace diffeology on an open subset of a space whose topology is its D-topology is
-  compatible with the subspace topology (`TauCeti.Diffeology.isDTopologyCompatible_subtype`).
-  This fails for general subsets: the plots of `ℚ ⊆ ℝ` are constant, so its D-topology is
-  discrete.
-* Restricting a subduction `q : X → Q` over any subset `t` of `Q` gives a subduction
-  `q ⁻¹' t → t` (`TauCeti.Diffeology.IsSubduction.restrictPreimage`). For the projection onto a
-  quotient, for instance the orbit space of a group action, this says that the subspace
-  diffeology on a subset of the quotient is the quotient diffeology of its preimage.
+  subspace topology of the D-topology ({forward}`TauCeti.Diffeology.dTopology_subtype_of_isOpen`).
+  Hence the subspace diffeology on an open subset of a space whose topology is its D-topology is
+  compatible with the subspace topology
+  ({forward}`TauCeti.Diffeology.isDTopologyCompatible_subtype`). This fails for general subsets: the
+  plots of $`\mathbb{Q} \subseteq \mathbb{R}` are constant, so its D-topology is discrete.
+* Restricting a subduction $`q : X \to Q` over any subset $`t` of $`Q` gives a subduction
+  {forward_lean}`q ⁻¹' t → t` ({forward}`TauCeti.Diffeology.IsSubduction.restrictPreimage`). For the
+  projection onto a quotient, for instance the orbit space of a group action, this says that the
+  subspace diffeology on a subset of the quotient is the quotient diffeology of its preimage.
 
 An injective map whose source carries the induced diffeology is an induction
-(`TauCeti.Diffeology.IsInduction`), the diffeological counterpart of an embedding: it is a
+({forward}`TauCeti.Diffeology.IsInduction`), the diffeological counterpart of an embedding: it is a
 diffeomorphism onto its image with the subspace diffeology.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 1 for pullbacks of diffeologies, subspace diffeologies and
   inductions, and Chapter 2 for the D-topology.
 -/
@@ -60,7 +64,7 @@ variable {X Y Z Q : Type*} [DiffeologicalSpace X]
 
 /-- The diffeology induced by a map into a diffeological space. Its plots are the maps whose
 composite with the given map is a plot. This is the pullback diffeology of Iglesias-Zemmour,
-*Diffeology*, Chapter 1. -/
+_Diffeology_, Chapter 1. -/
 @[instance_reducible]
 def inducedDiffeology (f : Y → X) : DiffeologicalSpace Y where
   plots _ := {p | _root_.Diffeology.IsPlot (f ∘ p)}
@@ -133,8 +137,8 @@ theorem _root_.Diffeology.DSmooth.subtype_mk [DiffeologicalSpace Y] {f : Y → X
     _root_.Diffeology.DSmooth fun y ↦ (⟨f y, hP y⟩ : Subtype P) :=
   (dSmooth_inducedDiffeology_rng Subtype.val _).mpr hf
 
-/-- A map from a Cartesian space is a local plot on a subset `u` if and only if its restriction to
-`u` is smooth for the subspace diffeology. -/
+/-- A map from a Cartesian space is a local plot on a subset {lean}`u` if and only if its
+restriction to {lean}`u` is smooth for the subspace diffeology. -/
 theorem isPlotOn_iff_dSmooth_domRestrict {n : ℕ} {u : Set (𝔼ⁿ)} {p : 𝔼ⁿ → X} :
     IsPlotOn u p ↔ _root_.Diffeology.DSmooth (u.domRestrict p) :=
   ⟨fun hp _ q hq ↦ hp.isPlot_comp (fun z _ ↦ (q z).property) (isPlot_subtype_iff.mp hq).contDiff,
@@ -188,15 +192,16 @@ instance instIsDTopologyCompatibleOpens [TopologicalSpace X]
 
 /-! ### Maps smooth on a subset -/
 
-/-- If `f` is smooth on `V`, in the sense that its restriction to `V` with the subspace diffeology
-is smooth, then `f ∘ p` is a plot on the part of the domain of a plot `p` where `p` lands in `V`. -/
+/-- If {lean}`f` is smooth on {lean}`V`, in the sense that its restriction to {lean}`V` with the
+subspace diffeology is smooth, then $`f \circ p` is a plot on the part of the domain of a plot
+{lean}`p` where {lean}`p` lands in {lean}`V`. -/
 theorem IsPlotOn.comp_inter_preimage [DiffeologicalSpace Y] {n : ℕ} {u : Set (𝔼ⁿ)}
     {p : 𝔼ⁿ → X} {V : Set X} {f : X → Y} (hp : IsPlotOn u p)
     (hf : _root_.Diffeology.DSmooth (V.domRestrict f)) : IsPlotOn (u ∩ p ⁻¹' V) (f ∘ p) :=
   isPlotOn_iff.mpr fun g hg hgd ↦ hf _ (fun y ↦ ⟨p (g y), (hg (mem_univ y)).2⟩)
     ((hp.mono inter_subset_left).isPlot_comp hg hgd)
 
-/-- A map whose restriction to a D-open set `V` is smooth is continuous on `V` for the
+/-- A map whose restriction to a D-open set {lean}`V` is smooth is continuous on {lean}`V` for the
 D-topologies. -/
 theorem continuousOn_dTopology_of_dSmooth_domRestrict [DiffeologicalSpace Y] {V : Set X}
     {f : X → Y}
@@ -243,8 +248,9 @@ variable [DiffeologicalSpace Y] [DiffeologicalSpace Z]
 /-- A map of diffeological spaces is an induction if it is injective and its source carries the
 diffeology induced by it: a map into the source is a plot exactly when its composite with the
 induction is a plot. Inductions are the embeddings of diffeological spaces: an induction is a
-diffeomorphism onto its image with the subspace diffeology (`IsInduction.dSmooth_ofInjective` and
-`IsInduction.dSmooth_ofInjective_symm`). See Iglesias-Zemmour, *Diffeology*, Chapter 1. -/
+diffeomorphism onto its image with the subspace diffeology
+({forward}`IsInduction.dSmooth_ofInjective` and {forward}`IsInduction.dSmooth_ofInjective_symm`).
+See Iglesias-Zemmour, _Diffeology_, Chapter 1. -/
 structure IsInduction (f : Y → X) : Prop where
   /-- An induction is injective. -/
   injective : Injective f

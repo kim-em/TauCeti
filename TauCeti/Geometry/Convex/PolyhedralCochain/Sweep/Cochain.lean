@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Basic
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Transverse.Basic
 import TauCeti.Analysis.Convex.Sweep.Topology
 
+set_option doc.verso true
+
 /-!
 # Sweeping transverse polyhedral cochains
 
@@ -19,13 +21,19 @@ by strictly outgoing cells, as needed to turn joint obstructions into wall corre
 
 ## Attribution
 
-Adapted from `Geometry/Convex/PolyhedralCochain/Subdivision.lean` and
-`Geometry/Convex/PolyhedralCochain/Sweep/{Map,Filling}.lean` in
+Adapted from [Geometry/Convex/PolyhedralCochain/Subdivision.lean][Subdivision],
+[Geometry/Convex/PolyhedralCochain/Sweep/Map.lean][SweepMap] and
+[Geometry/Convex/PolyhedralCochain/Sweep/Filling.lean][SweepFilling] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright: Mei contributors. Original author: Codex.
 See [Mandel, Theorem 2.6 and Lemma 2.9](https://arxiv.org/abs/1503.06183v5)
 for the use of negative-ray sweeps in consistent completion.
+
+[Subdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Subdivision.lean
+[SweepMap]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Map.lean
+[SweepFilling]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Sweep/Filling.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -121,7 +129,7 @@ private theorem sweepExtension_mk (n : N) (σ : OrientedCell h (k + 1))
   simp only [sweepExtension, lift_mk, dite_eq_left hn]
 
 /-- The negative-ray sweep on transverse cochains. It sweeps each support in
-direction `-i n` and contracts each conormal orientation by `i n`. -/
+direction {lean}`-i n` and contracts each conormal orientation by {lean}`i n`. -/
 def sweep (n : N) :
     transverseSubmodule (R := R) (h := h) (E := E) (k := k + 1) (i n) →ₗ[R]
       PolyhedralCochain R h E k :=

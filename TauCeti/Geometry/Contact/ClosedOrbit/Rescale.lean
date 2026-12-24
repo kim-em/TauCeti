@@ -30,11 +30,11 @@ speed $`c(\gamma 0)`, is an integral curve of $`R_{\alpha}`, even when $`c` vani
 
 On a compact manifold, a rescaling of this kind turns any form with the kernel of a
 nowhere-vanishing form $`\alpha` into $`f \alpha` with $`f` above any given bound
-(`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`). This is how Barraud, Damian, Humilière
-and Oancea, in their proof of Corollary E, reduce the existence of closed Reeb orbits for every
-contact form defining the contact structure of the boundary of a Liouville domain to the contact
-forms $`f \alpha` with $`f > 1`, which a graph in the symplectization realizes as the restriction of
-the ambient Liouville form.
+({name (scope := "TauCeti.Geometry.Contact.Transition")}`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`).
+This is how Barraud, Damian, Humilière and Oancea, in their proof of Corollary E, reduce the
+existence of closed Reeb orbits for every contact form defining the contact structure of the
+boundary of a Liouville domain to the contact forms $`f \alpha` with $`f > 1`, which a graph in the
+symplectization realizes as the restriction of the ambient Liouville form.
 
 ## Main results
 
@@ -86,8 +86,8 @@ theorem IsContactForm.isMIntegralCurve_comp_mul_reebVectorField_of_eq_smul
 /-- *Reeb orbits of a locally constant rescaling.* Let {lean}`α` be a contact form and
 $`\beta = c \alpha` for a locally constant function {lean}`c`. Along an integral curve {lean}`γ` of
 $`R_{\beta}`, {lean}`c` takes the constant value $`c_0 = c (\gamma 0)`, and
-$`R_{\beta} = R_{\alpha} / c_0` there, so if $`c_0 \ne 0`, then `t ↦ γ (t c₀)` is an integral curve
-of $`R_{\alpha}`. Unlike
+$`R_{\beta} = R_{\alpha} / c_0` there, so if $`c_0 \ne 0`, then $`t \mapsto \gamma(t c_0)` is an
+integral curve of $`R_{\alpha}`. Unlike
 {name (full := TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_mul_reebVectorField_of_eq_smul)}`isMIntegralCurve_comp_mul_reebVectorField_of_eq_smul`
 applied to {lean}`β`, this does not need {lean}`β` to be a contact form, so {lean}`c` may vanish
 away from {lean}`γ`. -/

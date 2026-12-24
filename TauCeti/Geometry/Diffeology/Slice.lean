@@ -11,51 +11,55 @@ public import TauCeti.Geometry.Diffeology.Manifold
 public import TauCeti.Geometry.Diffeology.Quotient
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
 public import TauCeti.Topology.Algebra.ProperAction.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice charts of orbit-space diffeologies
 
-Let a group `G` act on a diffeological space `X` by smooth maps, and give the orbit space `X / G`
-its quotient diffeology. Let `H` be a subgroup of `G` and `S` an `H`-invariant subset of `X` that
-is open for the D-topology and is a slice for `H`: every element of `G` carrying a point of `S`
-into `S` lies in `H`. This file proves that the map `S / H → X / G` sending the `H`-orbit of a
-point to its `G`-orbit (`SubMulAction.orbitRelQuotientMap`) is an induction with open image
-(`TauCeti.Diffeology.isInduction_orbitRelQuotientMap`,
-`TauCeti.Diffeology.isOpen_range_orbitRelQuotientMap`). So near the orbits meeting `S`, the
-quotient diffeology of `X / G` is the quotient diffeology of `S / H`. When `S` is also open for a
-topology on `X` for which `G` acts continuously, the same map is an open embedding of orbit spaces
-with their quotient topologies (`SubMulAction.isOpenEmbedding_orbitRelQuotientMap`).
+Let a group $`G` act on a diffeological space $`X` by smooth maps, and give the orbit space $`X / G`
+its quotient diffeology. Let $`H` be a subgroup of $`G` and $`S` an $`H`-invariant subset of $`X`
+that is open for the D-topology and is a slice for $`H`: every element of $`G` carrying a point of
+$`S` into $`S` lies in $`H`. This file proves that the map $`S / H \to X / G` sending the $`H`-orbit
+of a point to its $`G`-orbit ({name}`SubMulAction.orbitRelQuotientMap`) is an induction with open
+image ({forward}`TauCeti.Diffeology.isInduction_orbitRelQuotientMap`,
+{forward}`TauCeti.Diffeology.isOpen_range_orbitRelQuotientMap`). So near the orbits meeting $`S`,
+the quotient diffeology of $`X / G` is the quotient diffeology of $`S / H`. When $`S` is also open
+for a topology on $`X` for which $`G` acts continuously, the same map is an open embedding of orbit
+spaces with their quotient topologies ({name}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap`).
 
-The point is the converse of smoothness: a plot of `X / G` landing in the image of `S / H`
-locally lifts to a plot `ℓ` of `X`. Near a parameter `z`, the point `ℓ z` is a translate `g • s`
-of a point `s ∈ S`, so `g⁻¹ • ℓ` is a plot of `X` taking values in the open set `S` near `z`. It
-is a local lift of the original plot through `S → S / H`, because points of `S` in the same
-`G`-orbit lie in the same `H`-orbit.
+The point is the converse of smoothness: a plot of $`X / G` landing in the image of $`S / H` locally
+lifts to a plot $`\mathcal{l}` of $`X`. Near a parameter $`z`, the point $`\mathcal{l} z` is a
+translate $`g \cdot s` of a point $`s \in S`, so $`g^{-1} \cdot \mathcal{l}` is a plot of $`X`
+taking values in the open set $`S` near $`z`. It is a local lift of the original plot through
+$`S \to S / H`, because points of $`S` in the same $`G`-orbit lie in the same $`H`-orbit.
 
-For a proper action of a discrete group by smooth maps, `ProperSMul.exists_slice` supplies such
-slices `S` for the finite stabilizer `G_x` inside every neighbourhood of every point `x`
-(`TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap`). Hence the quotient
-diffeology of the coarse space `M / G` of the action presentation `G ⋉ M` of a smooth manifold `M`
-is glued from the finite-chart quotient diffeologies `S / G_x`
-(`TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap_of_contMDiff`). Every element
-of `G_x` is retained, including those acting trivially on `S`; the coarse diffeology does not see
-this ineffective part of the isotropy.
+For a proper action of a discrete group by smooth maps, {name}`ProperSMul.exists_slice` supplies
+such slices $`S` for the finite stabilizer $`G_x` inside every neighbourhood of every point $`x`
+({forward}`TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap`). Hence the quotient
+diffeology of the coarse space $`M / G` of the action presentation $`G \ltimes M` of a smooth
+manifold $`M` is glued from the finite-chart quotient diffeologies $`S / G_x`
+({forward}`TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap_of_contMDiff`). Every
+element of $`G_x` is retained, including those acting trivially on $`S`; the coarse diffeology does
+not see this ineffective part of the isotropy.
 
 ## Main results
 
-* `TauCeti.Diffeology.dSmooth_orbitRelQuotientMap`: the orbit map of an invariant subset is
+* {forward}`TauCeti.Diffeology.dSmooth_orbitRelQuotientMap`: the orbit map of an invariant subset is
   smooth.
-* `TauCeti.Diffeology.isInduction_orbitRelQuotientMap`: the orbit map of an open slice is an
-  induction.
-* `TauCeti.Diffeology.isOpen_range_orbitRelQuotientMap`: its image is open for the D-topology.
-* `TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap`: local finite-quotient charts
-  of the orbit space of a proper action of a discrete group by smooth maps.
+* {forward}`TauCeti.Diffeology.isInduction_orbitRelQuotientMap`: the orbit map of an open slice is
+  an induction.
+* {forward}`TauCeti.Diffeology.isOpen_range_orbitRelQuotientMap`: its image is open for the
+  D-topology.
+* {forward}`TauCeti.Diffeology.exists_slice_isInduction_orbitRelQuotientMap`: local finite-quotient
+  charts of the orbit space of a proper action of a discrete group by smooth maps.
 
 ## References
 
-* P. Iglesias-Zemmour, *Diffeology*, Mathematical Surveys and Monographs **185**, American
+* P. Iglesias-Zemmour, _Diffeology_, Mathematical Surveys and Monographs *185*, American
   Mathematical Society (2013), Chapter 1, for inductions and quotient diffeologies.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2, for the local isotropy charts
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2, for the local isotropy charts
   of a proper étale groupoid.
 -/
 
@@ -72,7 +76,7 @@ local macro:max "𝔼" noWs n:superscript(term) : term =>
 variable {G X : Type*} [Group G] [MulAction G X] [DiffeologicalSpace X] {H : Subgroup G}
   {S : SubMulAction H X}
 
-/-- The orbit map `S / H → X / G` of an invariant subset is smooth for the quotient
+/-- The orbit map $`S / H \to X / G` of an invariant subset is smooth for the quotient
 diffeologies. -/
 theorem dSmooth_orbitRelQuotientMap :
     _root_.Diffeology.DSmooth S.orbitRelQuotientMap := by
@@ -80,10 +84,11 @@ theorem dSmooth_orbitRelQuotientMap :
     SubMulAction.orbitRelQuotientMap_comp_mk]
   exact (dSmooth_quotient_mk _).comp dSmooth_subtype_val
 
-/-- **Slice charts of orbit spaces.** Let `G` act on `X` by smooth maps, and let `S` be an
-`H`-invariant subset of `X`, open for the D-topology, such that every element of `G` carrying a
-point of `S` into `S` lies in `H`. Then the orbit map `S / H → X / G` is an induction: a map into
-`S / H` is a plot exactly when its image in `X / G` is a plot. -/
+/-- *Slice charts of orbit spaces.* Let {lean}`G` act on {lean}`X` by smooth maps, and let {lean}`S`
+be an {lean}`H`-invariant subset of {lean}`X`, open for the D-topology, such that every element of
+{lean}`G` carrying a point of {lean}`S` into {lean}`S` lies in {lean}`H`. Then the orbit map
+$`S / H \to X / G` is an induction: a map into $`S / H` is a plot exactly when its image in $`X / G`
+is a plot. -/
 theorem isInduction_orbitRelQuotientMap
     (hsmooth : ∀ g : G, _root_.Diffeology.DSmooth fun x : X ↦ g • x)
     (hS : IsOpen[_root_.Diffeology.dTopology] (S : Set X))
@@ -120,8 +125,9 @@ theorem isInduction_orbitRelQuotientMap
       (f := S.orbitRelQuotientMap), ← hℓp hy.1]
     exact orbitRel.Quotient.quotient_smul_eq
 
-/-- If `G` acts on `X` by smooth maps and `S` is open for the D-topology, then the image of the
-orbit map `S / H → X / G`, the set of orbits meeting `S`, is open for the D-topology. -/
+/-- If {lean}`G` acts on {lean}`X` by smooth maps and {lean}`S` is open for the D-topology, then the
+image of the orbit map $`S / H \to X / G`, the set of orbits meeting {lean}`S`, is open for the
+D-topology. -/
 theorem isOpen_range_orbitRelQuotientMap
     (hsmooth : ∀ g : G, _root_.Diffeology.DSmooth fun x : X ↦ g • x)
     (hS : IsOpen[_root_.Diffeology.dTopology] (S : Set X)) :
@@ -136,12 +142,12 @@ theorem isOpen_range_orbitRelQuotientMap
   exact @isOpenMap_quotient_mk'_mul G _ X _root_.Diffeology.dTopology _
     (@ContinuousConstSMul.mk G X _root_.Diffeology.dTopology _ fun g ↦ (hsmooth g).continuous) _ hS
 
-/-- **Local finite-quotient charts of orbit spaces.** Let a discrete group `G` act properly on
-`X` by smooth maps, where the topology of `X` is its D-topology. Every neighbourhood of a point
-`x` contains an open neighbourhood `S` of `x`, invariant under the stabilizer `G_x`, whose orbit
-map `S / G_x → X / G` is an induction and an open embedding. The stabilizer is finite, since a
-proper action of a discrete group is properly discontinuous
-(`ProperSMul.properlyDiscontinuousSMul`). -/
+/-- *Local finite-quotient charts of orbit spaces.* Let a discrete group {lean}`G` act properly on
+{lean}`X` by smooth maps, where the topology of {lean}`X` is its D-topology. Every neighbourhood of
+a point {lean}`x` contains an open neighbourhood $`S` of {lean}`x`, invariant under the stabilizer
+$`G_x`, whose orbit map $`S / G_x \to X / G` is an induction and an open embedding. The stabilizer
+is finite, since a proper action of a discrete group is properly discontinuous
+({name}`ProperSMul.properlyDiscontinuousSMul`). -/
 theorem exists_slice_isInduction_orbitRelQuotientMap [TopologicalSpace G] [DiscreteTopology G]
     [TopologicalSpace X] [_root_.Diffeology.IsDTopologyCompatible X] [ProperSMul G X]
     (hsmooth : ∀ g : G, _root_.Diffeology.DSmooth fun x : X ↦ g • x) (x : X) {W : Set X}
@@ -153,12 +159,12 @@ theorem exists_slice_isInduction_orbitRelQuotientMap [TopologicalSpace G] [Discr
     ((_root_.Diffeology.IsDTopologyCompatible.dTop_eq X).symm ▸ hSo) hslice,
     S.isOpenEmbedding_orbitRelQuotientMap hSo hslice⟩
 
-/-- **Local finite-quotient charts of the coarse diffeology of a manifold action.** Let a
-discrete group `G` act properly by smooth maps on a finite-dimensional smooth manifold `M`, whose
-diffeology is its manifold diffeology. Every neighbourhood of a point `x` contains an open
-neighbourhood `S` of `x`, invariant under the finite stabilizer `G_x`, whose orbit map
-`S / G_x → M / G` is an induction and an open embedding. So the quotient diffeology of `M / G` is
-glued from the quotient diffeologies of the finite quotient charts `S / G_x`. -/
+/-- *Local finite-quotient charts of the coarse diffeology of a manifold action.* Let a discrete
+group {lean}`G` act properly by smooth maps on a finite-dimensional smooth manifold {lean}`M`, whose
+diffeology is its manifold diffeology. Every neighbourhood of a point {lean}`x` contains an open
+neighbourhood $`S` of {lean}`x`, invariant under the finite stabilizer $`G_x`, whose orbit map
+$`S / G_x \to M / G` is an induction and an open embedding. So the quotient diffeology of $`M / G`
+is glued from the quotient diffeologies of the finite quotient charts $`S / G_x`. -/
 theorem exists_slice_isInduction_orbitRelQuotientMap_of_contMDiff {E M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [DiffeologicalSpace M] [IsContMDiffCompatible E M]

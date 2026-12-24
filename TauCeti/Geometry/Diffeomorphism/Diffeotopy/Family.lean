@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeotopies along paths in smooth families of diffeomorphisms
 
-Let `f p : M ≃ₘ^n⟮J, J⟯ M`, `p ∈ P`, be a family of `C^n` diffeomorphisms, `1 ≤ n`, of a
-boundaryless manifold `M`, which is jointly `C^n` in `(p, x)`, over a boundaryless parameter
-manifold `P` (both modelled on complete spaces), and let `γ : [0, 1] → P` be
-a `C^n` path starting at a parameter where `f` is the identity. Then the motion
-`(t, x) ↦ f (γ t) x` is a diffeotopy of `M` (`TauCeti.Diffeotopy.exists_apply_eq_of_contMDiff`).
+Let $`f(p)`, a $`C^n` diffeomorphism from $`M` to $`M` with model $`J` on both sides,, $`p \in P`,
+be a family of $`C^n` diffeomorphisms, $`1 \le n`, of a boundaryless manifold $`M`, which is jointly
+$`C^n` in $`(p, x)`, over a boundaryless parameter manifold $`P` (both modelled on complete spaces),
+and let $`\gamma : [0, 1] \to P` be a $`C^n` path starting at a parameter where $`f` is the
+identity. Then the motion $`(t, x) \mapsto f(\gamma(t))(x)` is a diffeotopy of $`M`
+({forward}`TauCeti.Diffeotopy.exists_apply_eq_of_contMDiff`).
 
-The point is the inverse: a diffeotopy is a level-preserving diffeomorphism of `[0, 1] × M`, and
-its inverse `(t, y) ↦ (f (γ t))⁻¹ y` is jointly smooth because the inverses of a jointly smooth
-family of diffeomorphisms form a jointly smooth family (`Diffeomorph.contMDiff_symm_family`).
-Smoothness of each slice `(f (γ t))⁻¹` separately would not be enough. Paths in a family of
-diffeomorphisms produced by the inverse function theorem, for instance by
-`TauCeti.eventually_exists_diffeomorph_coe_eq` over an open set of parameters, thereby become
-diffeotopies.
+The point is the inverse: a diffeotopy is a level-preserving diffeomorphism of $`[0, 1] \times M`,
+and its inverse $`(t, y) \mapsto (f(\gamma(t)))^{-1}(y)` is jointly smooth because the inverses of a
+jointly smooth family of diffeomorphisms form a jointly smooth family
+({name}`Diffeomorph.contMDiff_symm_family`). Smoothness of each slice $`(f (\gamma t))^{-1}`
+separately would not be enough. Paths in a family of diffeomorphisms produced by the inverse
+function theorem, for instance by {name}`TauCeti.eventually_exists_diffeomorph_coe_eq` over an open
+set of parameters, thereby become diffeotopies.
 
 ## Main results
 
-* `TauCeti.Diffeotopy.exists_apply_eq_of_contMDiff`: a path in a jointly smooth family of
+* {forward}`TauCeti.Diffeotopy.exists_apply_eq_of_contMDiff`: a path in a jointly smooth family of
   diffeomorphisms, starting at the identity, is a diffeotopy.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8, §8.1 (isotopies and diffeotopies).
 -/
 
@@ -50,11 +54,11 @@ variable {E H M E' H' P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Com
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace P] [ChartedSpace H' P] {n : ℕ∞ω}
   [IsManifold I' n P] [IsManifold J n M] [BoundarylessManifold I' P] [BoundarylessManifold J M]
 
-/-- **A path in a smooth family of diffeomorphisms is a diffeotopy.** Let `M` and the parameter
-manifold `P` be boundaryless, modelled on complete spaces, and let `f p`, `p ∈ P`, be
-diffeomorphisms of `M` such that `(p, x) ↦ f p x` is `C^n`, `1 ≤ n`, and let `γ : [0, 1] → P` be a
-`C^n` path with `f (γ 0)` the identity. Then there is a `C^n` diffeotopy of `M` whose motion is
-`(t, x) ↦ f (γ t) x`. -/
+/-- *A path in a smooth family of diffeomorphisms is a diffeotopy.* Let {lean}`M` and the parameter
+manifold {lean}`P` be boundaryless, modelled on complete spaces, and let $`f(p)`, $`p \in P`, be
+diffeomorphisms of {lean}`M` such that $`(p, x) \mapsto f p x` is $`C^n`, $`1 \le n`, and let
+$`\gamma : [0, 1] \to P` be a $`C^n` path with {lean}`f (γ 0)` the identity. Then there is a $`C^n`
+diffeotopy of {lean}`M` whose motion is $`(t, x) \mapsto f(\gamma(t))(x)`. -/
 theorem exists_apply_eq_of_contMDiff (f : P → M ≃ₘ^n⟮J, J⟯ M)
     (hf : ContMDiff (I'.prod J) J n fun z : P × M ↦ f z.1 z.2) (hn : 1 ≤ n)
     {γ : unitInterval → P} (hγ : ContMDiff (𝓡∂ 1) I' n γ) (hγ₀ : ∀ x, f (γ 0) x = x) :
