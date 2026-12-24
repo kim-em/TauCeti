@@ -14,51 +14,56 @@ import Mathlib.FieldTheory.Perfect
 import TauCeti.FieldTheory.IsAlgClosed.PolynomialFixedPoint
 import TauCeti.LinearAlgebra.LinearIndependent.Iterate
 import TauCeti.LinearAlgebra.LinearMap.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of Frobenius-semilinear maps over algebraically closed fields
 
-Let `k` be an algebraically closed field of characteristic `p > 0`, let `q = p ^ f` with `f > 0`,
-and let `σ : k → k` be the `q`-power Frobenius `x ↦ x ^ q`. Let `V` be a finite-dimensional
-`k`-vector space and `F : V → V` an injective `σ`-semilinear map. This file proves *Lang's lemma*:
-`V` has a basis of `F`-fixed vectors. In matrix form, every invertible `A` over `k` can be
-written as `B σ(B)⁻¹` for an invertible `B`, where `σ` acts entrywise; this is Lang's theorem for
-the general linear group.
+Let $`k` be an algebraically closed field of characteristic $`p > 0`, let $`q = p^f` with $`f > 0`,
+and let $`\sigma : k \to k` be the $`q`-power Frobenius $`x \mapsto x^q`. Let $`V` be a
+finite-dimensional $`k`-vector space and $`F : V \to V` an injective $`\sigma`-semilinear map. This
+file proves _Lang's lemma_: $`V` has a basis of $`F`-fixed vectors. In matrix form, every invertible
+$`A` over $`k` can be written as $`B \sigma(B)^{-1}` for an invertible $`B`, where $`\sigma` acts
+entrywise; this is Lang's theorem for the general linear group.
 
-The fixed vectors are not a `k`-subspace, only an `𝔽_q`-subspace, so the result is genuinely
-nonlinear. The proof has two steps.
+The fixed vectors are not a $`k`-subspace, only an $`\mathbb{F}_q`-subspace, so the result is
+genuinely nonlinear. The proof has two steps.
 
-* A nonzero `F`-fixed vector exists. Choose `v ≠ 0` and let `v, F v, …, Fⁿ v` be linearly
-  independent with `Fⁿ⁺¹ v = ∑ aᵢ Fⁱ v`. The vector `∑ dⱼ Fʲ v` is fixed exactly when its
-  coordinates `dⱼ` satisfy `d₀ = a₀ σ(dₙ)` and `dⱼ₊₁ = σ(dⱼ) + aⱼ₊₁ σ(dₙ)`. Writing `t = dₙ`, all
-  coordinates are additive polynomials in `t`, and the remaining condition is one polynomial
-  equation `∑ σⁿ⁻ⁱ(aᵢ) t ^ (qⁿ⁻ⁱ⁺¹) = t` in `t`, which has a nonzero root in `k`.
-* The fixed vectors span. Otherwise `F` induces an injective semilinear map on the quotient by
-  their span, which has a nonzero fixed vector by the first step. A lift `w` of it satisfies
-  `F w = w + ∑ cᵢ vᵢ` with `vᵢ` fixed, and solving the Artin–Schreier equations
-  `sᵢ ^ q - sᵢ = -cᵢ` makes `w + ∑ sᵢ vᵢ` fixed, a contradiction.
+* A nonzero $`F`-fixed vector exists. Choose $`v \ne 0` and let $`v, F v, \ldots, F^n v` be linearly
+  independent with $`F^{n+1} v = \sum_i a_i F^i v`. The vector $`\sum_j d_j F^j v` is fixed exactly
+  when its coordinates $`d_j` satisfy $`d_0 = a_0 \sigma(d_n)` and
+  $`d_{j+1} = \sigma(d_j) + a_{j+1} \sigma(d_n)`. Writing $`t = d_n`, all coordinates are additive
+  polynomials in $`t`, and the remaining condition is one polynomial equation
+  $`\sum_i \sigma^{n-i}(a_i) t^{q^{n-i+1}} = t` in $`t`, which has a nonzero root in $`k`.
+* The fixed vectors span. Otherwise $`F` induces an injective semilinear map on the quotient by
+  their span, which has a nonzero fixed vector by the first step. A lift $`w` of it satisfies
+  $`F w = w + \sum_i c_i v_i` with $`v_i` fixed, and solving the Artin–Schreier equations
+  $`s_i^q - s_i = -c_i` makes $`w + \sum_i s_i v_i` fixed, a contradiction.
 
-This is the residue-field step of the Dieudonné–Manin classification: over `k⟦π⟧` with the
-coefficientwise Frobenius, an invertible matrix `A` is likewise `B σ(B)⁻¹`, by lifting the
-solution modulo `π` through successive approximation, so that unit-root Frobenius modules are
+This is the residue-field step of the Dieudonné–Manin classification: over $`k[\![\pi]\!]` with the
+coefficientwise Frobenius, an invertible matrix $`A` is likewise $`B \sigma(B)^{-1}`, by lifting the
+solution modulo $`\pi` through successive approximation, so that unit-root Frobenius modules are
 trivial.
 
 ## Main results
 
-* `LinearMap.exists_ne_zero_isFixedPt_of_injective_iterateFrobenius`: an injective
+* {forward}`LinearMap.exists_ne_zero_isFixedPt_of_injective_iterateFrobenius`: an injective
   Frobenius-semilinear map on a nonzero finite-dimensional space has a nonzero fixed vector.
-* `LinearMap.span_fixedPoints_eq_top_of_injective_iterateFrobenius`: its fixed vectors span the
-  space.
-* `LinearMap.exists_basis_isFixedPt_of_injective_iterateFrobenius`: the space has a basis of fixed
-  vectors.
-* `Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`: Lang's theorem for `GLₙ(k)`, every
-  invertible `A` has an invertible `B` with `A σ(B) = B`.
+* {forward}`LinearMap.span_fixedPoints_eq_top_of_injective_iterateFrobenius`: its fixed vectors span
+  the space.
+* {forward}`LinearMap.exists_basis_isFixedPt_of_injective_iterateFrobenius`: the space has a basis
+  of fixed vectors.
+* {forward}`Matrix.exists_isUnit_mul_map_iterateFrobenius_eq`: Lang's theorem for
+  $`\operatorname{GL}_n(k)`, every invertible $`A` has an invertible $`B` with $`A \sigma(B) = B`.
 
 ## References
 
-* S. Lang, *Algebraic groups over finite fields*, Amer. J. Math. 78 (1956), 555–563, for Lang's
-  theorem for connected algebraic groups, of which the matrix form here is the case `GLₙ`.
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* S. Lang, _Algebraic groups over finite fields_, Amer. J. Math. 78 (1956), 555–563, for Lang's
+  theorem for connected algebraic groups, of which the matrix form here is the case
+  $`\operatorname{GL}_n`.
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer, 1973, §4.1, for fixed vectors of
   unit-root Frobenius modules.
 -/
@@ -71,8 +76,8 @@ namespace IsAlgClosed
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
 
-/-- Over an algebraically closed field, for `q > 1` and coefficients `a₀, …, aₙ` not all zero, the
-equation `∑ aᵢ ^ (q ^ (n - i)) t ^ (q ^ (n - i + 1)) = t` has a nonzero solution `t`. -/
+/-- Over an algebraically closed field, for $`q > 1` and coefficients $`a_0, \ldots, a_n` not all
+zero, the equation $`\sum_i a_i^{q^{n - i}} t^{q^{n - i + 1}} = t` has a nonzero solution $`t`. -/
 private theorem exists_ne_zero_sum_pow_eq_self {q : ℕ} (hq : 1 < q) (a : ℕ → k) (n : ℕ)
     (ha : ∃ i ≤ n, a i ≠ 0) :
     ∃ t : k, t ≠ 0 ∧ ∑ i ∈ range (n + 1), a i ^ q ^ (n - i) * t ^ q ^ (n - i + 1) = t := by
@@ -113,9 +118,9 @@ namespace LinearMap
 variable {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
 variable {p f : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed k]
 
-/-- **A nonzero fixed vector.** Over an algebraically closed field `k` of characteristic `p`, an
-injective `σ`-semilinear map `F` on a nonzero finite-dimensional space, for the Frobenius
-`σ x = x ^ p ^ f` with `f ≠ 0`, has a nonzero fixed vector. -/
+/-- *A nonzero fixed vector.* Over an algebraically closed field {lean}`k` of characteristic
+{lean}`p`, an injective $`\sigma`-semilinear map {lean}`F` on a nonzero finite-dimensional space,
+for the Frobenius $`\sigma x = x^{p^f}` with $`f \ne 0`, has a nonzero fixed vector. -/
 theorem exists_ne_zero_isFixedPt_of_injective_iterateFrobenius [FiniteDimensional k V]
     [Nontrivial V] (hf : f ≠ 0) {F : V →ₛₗ[_root_.iterateFrobenius k p f] V} (hF : Injective F) :
     ∃ x, x ≠ 0 ∧ IsFixedPt F x := by
@@ -166,9 +171,9 @@ theorem exists_ne_zero_isFixedPt_of_injective_iterateFrobenius [FiniteDimensiona
       iterate_zero, id_eq, smul_comm (t ^ q), Nat.succ_eq_add_one]
     abel
 
-/-- **The fixed vectors span.** Over an algebraically closed field `k` of characteristic `p`, the
-fixed vectors of an injective `σ`-semilinear map on a finite-dimensional space, for the Frobenius
-`σ x = x ^ p ^ f` with `f ≠ 0`, span the space. -/
+/-- *The fixed vectors span.* Over an algebraically closed field {lean}`k` of characteristic
+{lean}`p`, the fixed vectors of an injective $`\sigma`-semilinear map on a finite-dimensional space,
+for the Frobenius $`\sigma x = x^{p^f}` with $`f \ne 0`, span the space. -/
 theorem span_fixedPoints_eq_top_of_injective_iterateFrobenius [FiniteDimensional k V]
     (hf : f ≠ 0) {F : V →ₛₗ[_root_.iterateFrobenius k p f] V} (hF : Injective F) :
     span k (fixedPoints F) = ⊤ := by
@@ -199,9 +204,9 @@ theorem span_fixedPoints_eq_top_of_injective_iterateFrobenius [FiniteDimensional
     sum_mem fun i _ ↦ smul_mem _ _ (subset_span (g i).property)
   simpa using sub_mem (subset_span hfix) hsum
 
-/-- **Lang's lemma.** Over an algebraically closed field `k` of characteristic `p`, a
-finite-dimensional space with an injective `σ`-semilinear map `F`, for the Frobenius
-`σ x = x ^ p ^ f` with `f ≠ 0`, has a basis of `F`-fixed vectors. -/
+/-- *Lang's lemma.* Over an algebraically closed field {lean}`k` of characteristic {lean}`p`, a
+finite-dimensional space with an injective $`\sigma`-semilinear map {lean}`F`, for the Frobenius
+$`\sigma x = x^{p^f}` with $`f \ne 0`, has a basis of {lean}`F`-fixed vectors. -/
 theorem exists_basis_isFixedPt_of_injective_iterateFrobenius [FiniteDimensional k V]
     (hf : f ≠ 0) {F : V →ₛₗ[_root_.iterateFrobenius k p f] V} (hF : Injective F) :
     ∃ b : Basis (Fin (finrank k V)) k V, ∀ i, IsFixedPt F (b i) := by
@@ -219,9 +224,10 @@ namespace Matrix
 variable {k n : Type*} [Field k] [Fintype n] [DecidableEq n] {p f : ℕ} [Fact p.Prime] [CharP k p]
   [IsAlgClosed k]
 
-/-- **Lang's theorem for `GLₙ`.** Over an algebraically closed field `k` of characteristic `p`,
-for the Frobenius `σ x = x ^ p ^ f` with `f ≠ 0` acting entrywise, every invertible matrix `A`
-is `B σ(B)⁻¹` for an invertible matrix `B`: `A σ(B) = B`. -/
+/-- *Lang's theorem for $`\operatorname{GL}_n`.* Over an algebraically closed field {lean}`k` of
+characteristic {lean}`p`, for the Frobenius $`\sigma x = x^{p^f}` with $`f \ne 0` acting entrywise,
+every invertible matrix {lean}`A` is $`B \sigma(B)^{-1}` for an invertible matrix $`B`:
+$`A \sigma(B) = B`. -/
 theorem exists_isUnit_mul_map_iterateFrobenius_eq (hf : f ≠ 0) {A : Matrix n n k}
     (hA : IsUnit A) : ∃ B : Matrix n n k, IsUnit B ∧ A * B.map (iterateFrobenius k p f) = B := by
   set σ := iterateFrobenius k p f

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import TauCeti.Algebra.Polynomial.Degree.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials in torsion-free algebras
 
-Over an integrally closed domain `R`, the minimal polynomial of an integral element of a
-torsion-free `R`-algebra divides a polynomial if and only if that polynomial annihilates the
+Over an integrally closed domain $`R`, the minimal polynomial of an integral element of a
+torsion-free $`R`-algebra divides a polynomial if and only if that polynomial annihilates the
 element. The algebra need not be commutative and may have zero divisors or nilpotents. This permits
 minimal equations to be used for finite torsion-free algebras without passing to their domain
 quotients.
 
 The argument extends the fraction-field comparison in
-`minpoly.isIntegrallyClosed_eq_field_fractions`: Gauss's lemma descends the monic minimal
-polynomial from a fraction-field algebra, and torsion-freeness makes the localization injective.
-In particular, scaling an integral element by a nonzero scalar in `R` scales the roots of its
-minimal polynomial (`TauCeti.minpoly.isIntegrallyClosed_smul_of_isTorsionFree`). No irreducibility
+{name}`minpoly.isIntegrallyClosed_eq_field_fractions`: Gauss's lemma descends the monic minimal
+polynomial from a fraction-field algebra, and torsion-freeness makes the localization injective. In
+particular, scaling an integral element by a nonzero scalar in $`R` scales the roots of its minimal
+polynomial ({forward}`TauCeti.minpoly.isIntegrallyClosed_smul_of_isTorsionFree`). No irreducibility
 of the minimal polynomial is asserted.
 -/
 
@@ -74,9 +77,9 @@ theorem isIntegrallyClosed_dvd_iff_of_isTorsionFree [IsDomain R] [Module.IsTorsi
     ← isIntegrallyClosed_eq_field_fractions_of_injective K φ hφ hs,
     minpoly.dvd_iff, aeval_map_algebraMap, aeval_algHom_apply, map_eq_zero_iff φ hφ]
 
-/-- In a torsion-free algebra over an integrally closed domain, if the powers `s ^ j` for `j < m`
-of an element `s` are linearly dependent, then the minimal polynomial of `s` has degree less than
-`m`. -/
+/-- In a torsion-free algebra over an integrally closed domain, if the powers $`s^j` for $`j < m` of
+an element {lean}`s` are linearly dependent, then the minimal polynomial of {lean}`s` has degree
+less than {lean}`m`. -/
 theorem isIntegrallyClosed_natDegree_lt_of_not_linearIndependent [IsDomain R]
     [Module.IsTorsionFree R S] {s : S} {m : ℕ}
     (h : ¬LinearIndependent R fun j : Fin m ↦ s ^ (j : ℕ)) : (minpoly R s).natDegree < m := by
@@ -97,8 +100,8 @@ theorem isIntegrallyClosed_natDegree_lt_of_not_linearIndependent [IsDomain R]
     hq0).trans_lt hqm
 
 /-- In a torsion-free algebra over an integrally closed domain, scaling an integral element by a
-nonzero scalar `r` scales the roots of its minimal polynomial by `r`. The target algebra need not
-be commutative and may have zero divisors or nilpotents. -/
+nonzero scalar {lean}`r` scales the roots of its minimal polynomial by {lean}`r`. The target algebra
+need not be commutative and may have zero divisors or nilpotents. -/
 theorem isIntegrallyClosed_smul_of_isTorsionFree [IsDomain R] [Module.IsTorsionFree R S]
     {r : R} (hr : r ≠ 0) {s : S} (hs : IsIntegral R s) :
     minpoly R (r • s) = (minpoly R s).scaleRoots r := by

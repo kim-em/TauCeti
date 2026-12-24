@@ -21,8 +21,8 @@ $`[L : K]` ({name}`TauCeti.injective_maximalProPQuotient_map_absoluteGaloisGroup
 with the naturality of the cyclotomic orientation
 ({name}`TauCeti.cyclotomicOrientation_maximalProPQuotient_map_absoluteGaloisGroupExtend`), this
 gives the compatibility of presentations of maximal pro-$`p` Galois groups with such finite
-extensions: for any isomorphisms `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` onto topological
-groups, $`Q` is identified with an open subgroup $`U` of index $`[L : K]` of $`P`,
+extensions: for any isomorphisms $`m_K : G_K(p) \simeq_{t*} P` and $`m_L : G_L(p) \simeq_{t*} Q`
+onto topological groups, $`Q` is identified with an open subgroup $`U` of index $`[L : K]` of $`P`,
 
 ```
 Q ≃ₜ* U ≤ P,   [P : U] = [L : K],
@@ -69,13 +69,14 @@ variable (p : ℕ) (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimens
 
 /-- *Presentations of $`G_L(p)` as open subgroups of presentations of $`G_K(p)`.* Let $`L/K` be a
 finite extension embedded by {lean}`σ` in the maximal pro-{lean}`p` extension of {lean}`K`, where
-{lean}`K` contains a primitive {lean}`p`th root of unity, and let `m_K : G_K(p) ≃ₜ* P` and
-`m_L : G_L(p) ≃ₜ* Q` be presentations of the maximal pro-{lean}`p` Galois groups. Then {lean}`Q` is
-isomorphic to an open subgroup $`U` of index $`[L : K]` of {lean}`P`, by the isomorphism $`e` that
-$`m_K` and $`m_L` read off from the map $`G_L(p) \to G_K(p)` induced by {lean}`σ`, and $`e` carries
-the cyclotomic orientation of $`G_L(p)`, read on {lean}`Q` through $`m_L`, to that of $`G_K(p)`,
-read on {lean}`P` through $`m_K`. No generators or orientation values are transported, so this
-applies to the marked presentations of every branch of the marked classification. -/
+{lean}`K` contains a primitive {lean}`p`th root of unity, and let $`m_K : G_K(p) \simeq_{t*} P` and
+$`m_L : G_L(p) \simeq_{t*} Q` be presentations of the maximal pro-{lean}`p` Galois groups. Then
+{lean}`Q` is isomorphic to an open subgroup $`U` of index $`[L : K]` of {lean}`P`, by the
+isomorphism $`e` that $`m_K` and $`m_L` read off from the map $`G_L(p) \to G_K(p)` induced by
+{lean}`σ`, and $`e` carries the cyclotomic orientation of $`G_L(p)`, read on {lean}`Q` through
+$`m_L`, to that of $`G_K(p)`, read on {lean}`P` through $`m_K`. No generators or orientation values
+are transported, so this applies to the marked presentations of every branch of the marked
+classification. -/
 theorem exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p)
     (hle : proPKernel p (Field.absoluteGaloisGroup K) ≤ (absoluteGaloisGroupExtend K L σ).range)
@@ -122,11 +123,12 @@ theorem exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend
 
 /-- *Presentations of maximal pro-{lean}`p` Galois groups along an arbitrary finite extension.* Let
 $`L/K` be a finite extension embedded in $`K^s` by {lean}`σ`, where {lean}`K` contains a primitive
-{lean}`p`th root of unity, and let `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` be presentations of
-the maximal pro-{lean}`p` Galois groups. Then the map $`G_L(p) \to G_K(p)` induced by {lean}`σ` is
-read off through $`m_K` and $`m_L` as a continuous homomorphism `φ : Q →ₜ* P`, whose image is open
-of index dividing $`[L : K]`, and the cyclotomic orientation of $`G_K(p)`, read on {lean}`P` through
-$`m_K`, restricts along $`\varphi` to that of $`G_L(p)`, read on {lean}`Q` through $`m_L`. Unlike
+{lean}`p`th root of unity, and let $`m_K : G_K(p) \simeq_{t*} P` and $`m_L : G_L(p) \simeq_{t*} Q`
+be presentations of the maximal pro-{lean}`p` Galois groups. Then the map $`G_L(p) \to G_K(p)`
+induced by {lean}`σ` is read off through $`m_K` and $`m_L` as a continuous homomorphism $`\varphi`
+from $`Q` to $`P`, whose image is open of index dividing $`[L : K]`, and the cyclotomic orientation
+of $`G_K(p)`, read on {lean}`P` through $`m_K`, restricts along $`\varphi` to that of $`G_L(p)`,
+read on {lean}`Q` through $`m_L`. Unlike
 {name}`TauCeti.exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend`, no containment of
 $`\sigma(L)` in the maximal pro-{lean}`p` extension of {lean}`K` is assumed, and $`\varphi` need not
 be injective. -/

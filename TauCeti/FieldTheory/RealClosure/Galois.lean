@@ -9,11 +9,13 @@ public import TauCeti.FieldTheory.RealClosure.FiniteExtension
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.GroupTheory.Nilpotent
 
+set_option doc.verso true
+
 /-! # The Galois-theoretic reduction for real closed fields
 
-A finite Galois extension of a real closed field has a 2-group of automorphisms.
-Over a square-closed intermediate extension it is trivial. These degree reductions
-are used to prove algebraic closedness in `AlgebraicClosed.lean`.
+A finite Galois extension of a real closed field has a 2-group of automorphisms. Over a
+square-closed intermediate extension it is trivial. These degree reductions are used to prove
+algebraic closedness in {module -checked}`TauCeti.FieldTheory.RealClosure.AlgebraicClosed`.
 
 ## References
 

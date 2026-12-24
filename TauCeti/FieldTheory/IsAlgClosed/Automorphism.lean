@@ -10,59 +10,64 @@ public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.FieldTheory.IsAlgClosed.Classification
 public import TauCeti.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending automorphisms to an algebraically closed field
 
-An algebraically closed field `Ω` is an algebraic closure of the polynomial ring on any
-transcendence basis of `Ω` over a base ring. So a ring isomorphism between the polynomial rings
-on transcendence bases of two algebraically closed fields `Ω` and `Ω'` extends to a ring
-isomorphism `Ω ≃+* Ω'`. The construction follows Mathlib's
-`IsAlgClosed.equivOfTranscendenceBasis`, which treats the isomorphism of polynomial rings induced
-by a bijection of the bases over a fixed base ring, and records how the extension acts.
+An algebraically closed field $`\Omega` is an algebraic closure of the polynomial ring on any
+transcendence basis of $`\Omega` over a base ring. So a ring isomorphism between the polynomial
+rings on transcendence bases of two algebraically closed fields $`\Omega` and $`\Omega'` extends to
+a ring isomorphism $`\Omega \simeq_{+*} \Omega'`. The construction follows Mathlib's
+{name}`IsAlgClosed.equivOfTranscendenceBasis`, which treats the isomorphism of polynomial rings
+induced by a bijection of the bases over a fixed base ring, and records how the extension acts.
 
-Two consequences describe the automorphism group of an algebraically closed field `Ω`, for
-instance `ℂ`, relative to a subring `R`:
+Two consequences describe the automorphism group of an algebraically closed field $`\Omega`, for
+instance $`\mathbb{C}`, relative to a subring $`R`:
 
-* every ring automorphism of `R` extends to a ring automorphism of `Ω`;
-* the elements of `Ω` fixed by every automorphism of `Ω` over a perfect field `K` are exactly
-  the elements of `K`. An element algebraic over `K` but not in `K` is moved by an automorphism
-  of the algebraic closure of `K` in `Ω`, which is Galois over `K`, extended to `Ω`; an element
-  `x` transcendental over `K` is sent to `x + 1` by an automorphism over `K`.
+* every ring automorphism of $`R` extends to a ring automorphism of $`\Omega`;
+* the elements of $`\Omega` fixed by every automorphism of $`\Omega` over a perfect field $`K` are
+  exactly the elements of $`K`. An element algebraic over $`K` but not in $`K` is moved by an
+  automorphism of the algebraic closure of $`K` in $`\Omega`, which is Galois over $`K`, extended to
+  $`\Omega`; an element $`x` transcendental over $`K` is sent to $`x + 1` by an automorphism over
+  $`K`.
 
-For `Ω = ℂ` and a subfield `K` these are the statements that every automorphism of `K` extends to
-`ℂ` and that the fixed field of `Aut(ℂ / K)` is `K`. They are the starting point for fields of
-moduli of algebraic curves over `ℂ`, such as the relative field of moduli of a Belyi pair.
+For $`\Omega = \mathbb{C}` and a subfield $`K` these are the statements that every automorphism of
+$`K` extends to $`\mathbb{C}` and that the fixed field of $`\operatorname{Aut}(\mathbb{C} / K)` is
+$`K`. They are the starting point for fields of moduli of algebraic curves over $`\mathbb{C}`, such
+as the relative field of moduli of a Belyi pair.
 
-Perfectness is needed: if `K` has characteristic `p` and `a ∈ K` is not a `p`-th power, then the
-unique `p`-th root of `a` in `Ω` is fixed by every automorphism of `Ω` over `K`.
+Perfectness is needed: if $`K` has characteristic $`p` and $`a \in K` is not a $`p`-th power, then
+the unique $`p`-th root of $`a` in $`\Omega` is fixed by every automorphism of $`\Omega` over $`K`.
 
 ## Main results
 
-* `IsTranscendenceBasis.exists_ringEquiv_apply_aeval`: an isomorphism of the polynomial rings on
-  transcendence bases extends to the algebraically closed fields.
-* `IsTranscendenceBasis.exists_ringEquiv_comp_algebraMap`: an isomorphism of base rings, together
-  with a bijection of transcendence bases, extends.
-* `RingEquiv.exists_ringEquiv_apply_algebraMap`: every automorphism of a subring
-  extends to an automorphism of `Ω`.
-* `AlgEquiv.exists_algEquiv_apply_algebraMap`: every automorphism of a subring over a base ring
-  extends to an automorphism of `Ω` over that base.
-* `Transcendental.exists_algEquiv_apply_eq_add_one`: an element transcendental over the
-  base is sent to itself plus one by some automorphism of `Ω` over the base.
-* `TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed`,
-  `TauCeti.IsAlgClosed.fixedField_top_eq_bot`: the fixed field of all automorphisms of `Ω` over
-  a perfect field `K` is `K`.
-* `TauCeti.IsAlgClosed.isGaloisGroup`: hence the automorphism group of `Ω` over a perfect field
-  `K` is a Galois group of `Ω / K` in the sense of `IsGaloisGroup`, also when `Ω` is
-  transcendental over `K`.
-* `TauCeti.IsAlgClosed.finsum_apply_mem_range_algebraMap`: in characteristic zero, the sum of the
-  values at a point of all ring maps into `Ω` is rational.
+* {forward}`IsTranscendenceBasis.exists_ringEquiv_apply_aeval`: an isomorphism of the polynomial
+  rings on transcendence bases extends to the algebraically closed fields.
+* {forward}`IsTranscendenceBasis.exists_ringEquiv_comp_algebraMap`: an isomorphism of base rings,
+  together with a bijection of transcendence bases, extends.
+* {forward}`RingEquiv.exists_ringEquiv_apply_algebraMap`: every automorphism of a subring
+  extends to an automorphism of $`\Omega`.
+* {forward}`AlgEquiv.exists_algEquiv_apply_algebraMap`: every automorphism of a subring over a base
+  ring extends to an automorphism of $`\Omega` over that base.
+* {forward}`Transcendental.exists_algEquiv_apply_eq_add_one`: an element transcendental over the
+  base is sent to itself plus one by some automorphism of $`\Omega` over the base.
+* {forward}`TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed`,
+  {forward}`TauCeti.IsAlgClosed.fixedField_top_eq_bot`: the fixed field of all automorphisms of
+  $`\Omega` over a perfect field $`K` is $`K`.
+* {forward}`TauCeti.IsAlgClosed.isGaloisGroup`: hence the automorphism group of $`\Omega` over a
+  perfect field $`K` is a Galois group of $`\Omega / K` in the sense of {name}`IsGaloisGroup`, also
+  when $`\Omega` is transcendental over $`K`.
+* {forward}`TauCeti.IsAlgClosed.finsum_apply_mem_range_algebraMap`: in characteristic zero, the sum
+  of the values at a point of all ring maps into $`\Omega` is rational.
 
 ## References
 
-* Bernhard Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004),
+* Bernhard Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004),
   253–265, §1.
-* Serge Lang, *Algebra*, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002,
+* Serge Lang, _Algebra_, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002,
   Chapter VIII, §1 (transcendence bases).
 -/
 
@@ -75,9 +80,10 @@ variable {R R' Ω Ω' : Type*} [CommRing R] [CommRing R'] [Field Ω] [Field Ω']
 
 namespace IsTranscendenceBasis
 
-/-- A ring isomorphism between the polynomial rings on transcendence bases `v` of `Ω` over `R`
-and `w` of `Ω'` over `R'` extends to a ring isomorphism of the algebraically closed fields `Ω`
-and `Ω'`, compatibly with evaluation at `v` and at `w`. -/
+/-- A ring isomorphism between the polynomial rings on transcendence bases {lean}`v` of {lean}`Ω`
+over {lean}`R` and {lean}`w` of {lean}`Ω'` over {lean}`R'` extends to a ring isomorphism of the
+algebraically closed fields {lean}`Ω` and {lean}`Ω'`, compatibly with evaluation at {lean}`v` and at
+{lean}`w`. -/
 theorem exists_ringEquiv_apply_aeval {ι κ : Type*} {v : ι → Ω} {w : κ → Ω'}
     (hv : IsTranscendenceBasis R v) (hw : IsTranscendenceBasis R' w)
     (φ : MvPolynomial ι R ≃+* MvPolynomial κ R') :
@@ -91,9 +97,10 @@ theorem exists_ringEquiv_apply_aeval {ι κ : Type*} {v : ι → Ω} {w : κ →
   have h := IsAlgClosure.equivOfEquiv_algebraMap Ω Ω' e (hv.1.aevalEquiv p)
   simpa [e] using h
 
-/-- A ring isomorphism `σ : R ≃+* R'`, together with a bijection `e` between transcendence bases
-`v` of `Ω` over `R` and `w` of `Ω'` over `R'`, extends to a ring isomorphism of the
-algebraically closed fields `Ω` and `Ω'` sending `v i` to `w (e i)`. -/
+/-- A ring isomorphism {lean}`σ : R ≃+* R'`, together with a bijection {lean}`e` between
+transcendence bases {lean}`v` of {lean}`Ω` over {lean}`R` and {lean}`w` of {lean}`Ω'` over
+{lean}`R'`, extends to a ring isomorphism of the algebraically closed fields {lean}`Ω` and
+{lean}`Ω'` sending $`v(i)` to $`w(e(i))`. -/
 theorem exists_ringEquiv_comp_algebraMap {ι κ : Type*} {v : ι → Ω} {w : κ → Ω'}
     (hv : IsTranscendenceBasis R v) (hw : IsTranscendenceBasis R' w) (σ : R ≃+* R')
     (e : ι ≃ κ) :
@@ -109,9 +116,9 @@ end IsTranscendenceBasis
 
 namespace RingEquiv
 
-/-- Every ring automorphism `σ` of `R` extends to a ring automorphism of an algebraically closed
-field `Ω` containing `R`. For `Ω = ℂ`, every automorphism of a subfield of `ℂ` extends to an
-automorphism of `ℂ`. -/
+/-- Every ring automorphism {lean}`σ` of {lean}`R` extends to a ring automorphism of an
+algebraically closed field {lean}`Ω` containing {lean}`R`. For $`\Omega = \mathbb{C}`, every
+automorphism of a subfield of $`\mathbb{C}` extends to an automorphism of $`\mathbb{C}`. -/
 theorem exists_ringEquiv_apply_algebraMap [FaithfulSMul R Ω] (σ : R ≃+* R) :
     ∃ τ : Ω ≃+* Ω, ∀ r, τ (algebraMap R Ω r) = algebraMap R Ω (σ r) := by
   obtain ⟨ι, v, hv⟩ := exists_isTranscendenceBasis' R Ω
@@ -122,8 +129,8 @@ end RingEquiv
 
 namespace AlgEquiv
 
-/-- Every `K`-algebra automorphism `σ` of `R` extends to a `K`-algebra automorphism of an
-algebraically closed field `Ω` containing `R`. -/
+/-- Every {lean}`K`-algebra automorphism {lean}`σ` of {lean}`R` extends to a {lean}`K`-algebra
+automorphism of an algebraically closed field {lean}`Ω` containing {lean}`R`. -/
 theorem exists_algEquiv_apply_algebraMap {K : Type*} [CommRing K] [Algebra K R] [Algebra K Ω]
     [IsScalarTower K R Ω] [FaithfulSMul R Ω] (σ : R ≃ₐ[K] R) :
     ∃ τ : Ω ≃ₐ[K] Ω, ∀ r, τ (algebraMap R Ω r) = algebraMap R Ω (σ r) := by
@@ -147,9 +154,9 @@ end AlgEquiv
 
 namespace Transcendental
 
-/-- An element `x` of an algebraically closed field `Ω` that is transcendental over `R` is sent
-to `x + 1` by some automorphism of `Ω` over `R`. In particular `x` is not fixed by all
-automorphisms of `Ω` over `R`. -/
+/-- An element {lean}`x` of an algebraically closed field {lean}`Ω` that is transcendental over
+{lean}`R` is sent to $`x + 1` by some automorphism of {lean}`Ω` over {lean}`R`. In particular
+{lean}`x` is not fixed by all automorphisms of {lean}`Ω` over {lean}`R`. -/
 theorem exists_algEquiv_apply_eq_add_one {x : Ω} (hx : Transcendental R x) :
     ∃ τ : Ω ≃ₐ[R] Ω, τ x = x + 1 := by
   classical
@@ -173,9 +180,10 @@ namespace TauCeti.IsAlgClosed
 
 variable {K : Type*} [Field K] [PerfectField K] [Algebra K Ω]
 
-/-- An element of an algebraically closed field `Ω` is fixed by every automorphism of `Ω` over a
-perfect field `K` if and only if it lies in `K`. For `Ω = ℂ`, the fixed field of `Aut(ℂ / K)` is
-`K` for every subfield `K` of `ℂ`. -/
+/-- An element of an algebraically closed field {lean}`Ω` is fixed by every automorphism of
+{lean}`Ω` over a perfect field {lean}`K` if and only if it lies in {lean}`K`. For
+$`\Omega = \mathbb{C}`, the fixed field of $`\operatorname{Aut}(\mathbb{C} / K)` is {lean}`K` for
+every subfield {lean}`K` of $`\mathbb{C}`. -/
 theorem mem_range_algebraMap_iff_fixed (x : Ω) :
     x ∈ Set.range (algebraMap K Ω) ↔ ∀ τ : Ω ≃ₐ[K] Ω, τ x = x := by
   refine ⟨by rintro ⟨k, rfl⟩ τ; exact τ.commutes k, fun hx ↦ ?_⟩
@@ -191,8 +199,8 @@ theorem mem_range_algebraMap_iff_fixed (x : Ω) :
   · obtain ⟨τ, hτ⟩ := Transcendental.exists_algEquiv_apply_eq_add_one (R := K) halg
     simp [hx τ] at hτ
 
-/-- The fixed field of all automorphisms of an algebraically closed field `Ω` over a perfect
-field `K` is `K`. -/
+/-- The fixed field of all automorphisms of an algebraically closed field {lean}`Ω` over a perfect
+field {lean}`K` is {lean}`K`. -/
 @[simp]
 theorem fixedField_top_eq_bot :
     IntermediateField.fixedField (⊤ : Subgroup (Ω ≃ₐ[K] Ω)) = ⊥ := by
@@ -200,21 +208,21 @@ theorem fixedField_top_eq_bot :
   simpa [IntermediateField.mem_fixedField_iff, IntermediateField.mem_bot] using
     (mem_range_algebraMap_iff_fixed (K := K) x).symm
 
-/-- The automorphism group of an algebraically closed field `Ω` over a perfect field `K` is a
-Galois group of `Ω / K`: it acts faithfully with fixed field `K`. The extension `Ω / K` need not
-be algebraic, so this covers for instance `ℂ` over a subfield, and an algebraically closed field
-over an algebraically closed subfield. Statements about an extension whose automorphism group has
-fixed field the base, such as descent of subspaces of a scalar extension, therefore apply to
-`Ω / K`. -/
+/-- The automorphism group of an algebraically closed field {lean}`Ω` over a perfect field {lean}`K`
+is a Galois group of $`\Omega / K`: it acts faithfully with fixed field {lean}`K`. The extension
+$`\Omega / K` need not be algebraic, so this covers for instance $`\mathbb{C}` over a subfield, and
+an algebraically closed field over an algebraically closed subfield. Statements about an extension
+whose automorphism group has fixed field the base, such as descent of subspaces of a scalar
+extension, therefore apply to $`\Omega / K`. -/
 instance isGaloisGroup : IsGaloisGroup (Ω ≃ₐ[K] Ω) K Ω where
   faithful := inferInstance
   commutes := inferInstance
   isInvariant := ⟨fun x hx ↦ (mem_range_algebraMap_iff_fixed x).mpr hx⟩
 
-/-- For a commutative ring `E` and an algebraically closed field `Ω` of characteristic zero, the
-sum `∑ᶠ φ : E →+* Ω, φ a` of the values at `a` of all ring maps `E → Ω` is rational: every
-automorphism of `Ω` permutes these maps, so fixes the sum. For a number field `E` and `Ω = ℂ`
-this is the rationality of the trace. -/
+/-- For a commutative ring {lean}`E` and an algebraically closed field {lean}`Ω` of characteristic
+zero, the sum {lean}`∑ᶠ φ : E →+* Ω, φ a` of the values at {lean}`a` of all ring maps
+$`E \to \Omega` is rational: every automorphism of {lean}`Ω` permutes these maps, so fixes the sum.
+For a number field {lean}`E` and $`\Omega = \mathbb{C}` this is the rationality of the trace. -/
 theorem finsum_apply_mem_range_algebraMap [CharZero Ω] {E : Type*} [CommRing E] (a : E) :
     ∑ᶠ φ : E →+* Ω, φ a ∈ Set.range (algebraMap ℚ Ω) := by
   refine (mem_range_algebraMap_iff_fixed _).mpr fun τ ↦ ?_

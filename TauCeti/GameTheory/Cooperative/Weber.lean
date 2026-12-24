@@ -13,6 +13,8 @@ public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # The core lies in the Weber set
 
@@ -24,9 +26,9 @@ The key inequality compares a core payoff with the marginal vector in an order o
 linear weights. Summation by parts turns this comparison into the coalition inequalities for
 prefixes of that order. Separation from the finite convex hull then gives Weber's inclusion.
 
-The inclusion is due to R. J. Weber, *Probabilistic values for games*, in *The Shapley Value*
+The inclusion is due to R. J. Weber, _Probabilistic values for games_, in _The Shapley Value_
 (1988), Chapter 7. The proof by separation follows J. J. M. Derks,
-*A short proof of the inclusion of the core in the Weber set*, *International Journal of
+_A short proof of the inclusion of the core in the Weber set_, *International Journal of
 Game Theory* 21 (1992), 149–150, https://doi.org/10.1007/BF01245457.
 -/
 
@@ -71,7 +73,7 @@ theorem sum_mul_marginalVector_le_of_mem_core {v : Finset ι → ℝ} (hv : v �
   · have hlast : Fintype.card ι ≤ k.val + 1 := by omega
     rw [hprefix, hprefix, orderPrefix_eq_univ σ hlast, hfull]
 
-/-- **Weber's inclusion.** Every core payoff of a normalized game is a convex combination of
+/-- *Weber's inclusion.* Every core payoff of a normalized game is a convex combination of
 its marginal vectors. No convexity assumption on the game is required. -/
 theorem core_subset_convexHull_range_marginalVector {v : Finset ι → ℝ} (hv : v ∅ = 0) :
     core v ⊆ convexHull ℝ (Set.range (marginalVector v)) := by

@@ -9,21 +9,23 @@ public import TauCeti.FieldTheory.AlgebraicClosure
 public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.FieldTheory.LinearDisjoint
 
+set_option doc.verso true
+
 /-!
 # The unique prime of an algebraic extension of constants
 
-If `k` is relatively algebraically closed in `F` and `K / k` is algebraic, then
-`K ⊗[k] F` has exactly one prime ideal. The tensor product can have nonzero nilpotents:
+If $`k` is relatively algebraically closed in $`F` and $`K / k` is algebraic, then
+$`K \otimes_{k} F` has exactly one prime ideal. The tensor product can have nonzero nilpotents:
 relative algebraic closedness does not imply geometric reducedness. Nevertheless every
 map from this tensor product to a field has kernel equal to the nilradical.
 
-Over the separable closure of `k` in `K`, the tensor product is a field. Purely
+Over the separable closure of $`k` in $`K`, the tensor product is a field. Purely
 inseparable base change preserves its prime spectrum. This gives the quotient on which
 automorphisms act when extending constants, even without separable generation.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   1–11, §3.
 -/
 

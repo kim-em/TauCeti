@@ -10,54 +10,63 @@ public import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a separable minimal polynomial
 
-Let `K` be a field, `L` a commutative `K`-algebra (for instance a field extension of `K`), and
-`x ∈ L` separable over `K`. Then `x` is a simple root of `minpoly K x`, so the multiplicity of `x`
-as a root of a polynomial `p ∈ K[X]` is the multiplicity of `minpoly K x` as a factor of `p`:
-`minpoly K x ^ m` divides `p` if and only if `(X - x) ^ m` divides `p` in `L[X]`.
-For `m = 1` this reduces to `minpoly.dvd_iff`.
+Let $`K` be a field, $`L` a commutative $`K`-algebra (for instance a field extension of $`K`), and
+$`x \in L` separable over $`K`. Then $`x` is a simple root of $`\operatorname{minpoly}(K, x)`, so
+the multiplicity of $`x` as a root of a polynomial $`p \in K[X]` is the multiplicity of
+$`\operatorname{minpoly}(K, x)` as a factor of $`p`: $`\operatorname{minpoly}(K, x)^m` divides $`p`
+if and only if $`(X - x)^m` divides $`p` in $`L[X]`. For $`m = 1` this reduces to
+{name}`minpoly.dvd_iff`.
 
-Comparing degrees, the multiplicity of `x` as a root of a nonzero `p` times the degree of
-`minpoly K x` is at most the degree of `p`. Over a perfect field every algebraic element is
-separable, so a root of `p` whose multiplicity exceeds half the degree of `p` has a minimal
-polynomial of degree one, and lies in `K`. This is how a rational matrix with an eigenspace of
-dimension more than half its size is seen to have a rational eigenvalue.
+Comparing degrees, the multiplicity of $`x` as a root of a nonzero $`p` times the degree of
+$`\operatorname{minpoly}(K, x)` is at most the degree of $`p`. Over a perfect field every algebraic
+element is separable, so a root of $`p` whose multiplicity exceeds half the degree of $`p` has a
+minimal polynomial of degree one, and lies in $`K`. This is how a rational matrix with an eigenspace
+of dimension more than half its size is seen to have a rational eigenvalue.
 
 In Thue's method of Diophantine approximation this turns high-order vanishing of a polynomial with
-rational coefficients at an algebraic number `α` into divisibility by a power of the minimal
-polynomial of `α`, and hence into a lower bound for its degree.
+rational coefficients at an algebraic number $`\alpha` into divisibility by a power of the minimal
+polynomial of $`\alpha`, and hence into a lower bound for its degree.
 
-Separability is needed: over a field `K` of characteristic `p` containing an element `a` which is
-not a `p`-th power, a `p`-th root `x` of `a` has `minpoly K x = X ^ p - a = (X - x) ^ p`, so
-`(X - x) ^ p` divides `minpoly K x` while `minpoly K x ^ p` does not.
+Separability is needed: over a field $`K` of characteristic $`p` containing an element $`a` which is
+not a $`p`-th power, a $`p`-th root $`x` of $`a` has
+$`\operatorname{minpoly}(K, x) = X^p - a = (X - x)^p`, so $`(X - x)^p` divides
+$`\operatorname{minpoly}(K, x)` while $`\operatorname{minpoly}(K, x)^p` does not.
 
-The equivalence descends to a commutative ring `R` contained in a field `F`. Let `f` be a monic
-polynomial over `R`, irreducible and separable over `F`, and let `ζ` be a root of `f` in an
-`R`-algebra `B` containing `R`. Then `f ^ m` divides `g ∈ R[X]` if and only if `(X - ζ) ^ m`
-divides `g` in `B[X]` (`Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`). Divisibility by the
-monic `(X - ζ) ^ m` can be tested in the commutative subalgebra `R[ζ]`. The ring `R` is a domain,
-`f` is irreducible and separable over its fraction field `K`, which embeds in `F`, and after
-inverting the nonzero elements of `R` in `R[ζ]`, `f` is the minimal polynomial over `K` of the
-image of `ζ`. As `f` is monic, divisibility by its powers descends from `K` to `R`.
+The equivalence descends to a commutative ring $`R` contained in a field $`F`. Let $`f` be a monic
+polynomial over $`R`, irreducible and separable over $`F`, and let $`\zeta` be a root of $`f` in an
+$`R`-algebra $`B` containing $`R`. Then $`f^m` divides $`g \in R[X]` if and only if $`(X - \zeta)^m`
+divides $`g` in $`B[X]` ({forward}`Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`). Divisibility
+by the monic $`(X - \zeta)^m` can be tested in the commutative subalgebra $`R[\zeta]`. The ring $`R`
+is a domain, $`f` is irreducible and separable over its fraction field $`K`, which embeds in $`F`,
+and after inverting the nonzero elements of $`R` in $`R[\zeta]`, $`f` is the minimal polynomial over
+$`K` of the image of $`\zeta`. As $`f` is monic, divisibility by its powers descends from $`K` to
+$`R`.
 
 ## Main results
 
-* `minpoly.pow_dvd_iff`: for `x` separable over `K`, a polynomial `p ∈ K[X]` is divisible by
-  `minpoly K x ^ m` if and only if `(X - x) ^ m` divides `p` in `L[X]`.
-* `minpoly.rootMultiplicity_mul_natDegree_le`: for `x` separable over `K` and `p ≠ 0`, the
-  multiplicity of `x` as a root of `p` times the degree of `minpoly K x` is at most `p.natDegree`.
-* `TauCeti.mem_range_algebraMap_of_natDegree_lt_two_mul_rootMultiplicity`: over a perfect field
-  `K`, a root of a nonzero `p ∈ K[X]` of multiplicity more than half the degree of `p` lies in `K`.
-* `Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`: for `f` monic over `R`, irreducible and
-  separable over a field containing `R`, and a root `ζ` of `f` in an algebra containing `R`,
-  `f ^ m` divides `g ∈ R[X]` if and only if `(X - ζ) ^ m` divides the image of `g`.
+* {forward}`minpoly.pow_dvd_iff`: for $`x` separable over $`K`, a polynomial $`p \in K[X]` is
+  divisible by $`\operatorname{minpoly}(K, x)^m` if and only if $`(X - x)^m` divides $`p` in
+  $`L[X]`.
+* {forward}`minpoly.rootMultiplicity_mul_natDegree_le`: for $`x` separable over $`K` and $`p \ne 0`,
+  the multiplicity of $`x` as a root of $`p` times the degree of $`\operatorname{minpoly}(K, x)` is
+  at most {name}`Polynomial.natDegree` of $`p`.
+* {forward}`TauCeti.mem_range_algebraMap_of_natDegree_lt_two_mul_rootMultiplicity`: over a perfect
+  field $`K`, a root of a nonzero $`p \in K[X]` of multiplicity more than half the degree of $`p`
+  lies in $`K`.
+* {forward}`Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`: for $`f` monic over $`R`, irreducible
+  and separable over a field containing $`R`, and a root $`\zeta` of $`f` in an algebra containing
+  $`R`, $`f^m` divides $`g \in R[X]` if and only if $`(X - \zeta)^m` divides the image of $`g`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Lemma 6.11.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Lemma 6.11.
 -/
 
 public section
@@ -68,8 +77,8 @@ namespace minpoly
 
 variable {K L : Type*} [Field K] [CommRing L] [Algebra K L] {x : L}
 
-/-- For `x` separable over `K`, a polynomial `p ∈ K[X]` is divisible by `minpoly K x ^ m` if and
-only if `(X - x) ^ m` divides `p` in `L[X]`. -/
+/-- For {lean}`x` separable over {lean}`K`, a polynomial $`p \in K[X]` is divisible by
+{lean}`minpoly K x ^ m` if and only if $`(X - x)^m` divides {lean}`p` in $`L[X]`. -/
 theorem pow_dvd_iff (hx : IsSeparable K x) {p : K[X]} {m : ℕ} :
     minpoly K x ^ m ∣ p ↔ (X - C x) ^ m ∣ p.map (algebraMap K L) := by
   obtain ⟨q, hq⟩ : X - C x ∣ (minpoly K x).map (algebraMap K L) := by
@@ -92,8 +101,9 @@ theorem pow_dvd_iff (hx : IsSeparable K x) {p : K[X]} {m : ℕ} :
     rw [pow_succ']
     exact mul_dvd_mul_left _ (ih (hcop.pow_left.dvd_of_dvd_mul_left h'))
 
-/-- For `x` separable over `K` and a nonzero `p ∈ K[X]`, the multiplicity of `x` as a root of `p`
-times the degree of `minpoly K x` is at most the degree of `p`. -/
+/-- For {lean}`x` separable over {lean}`K` and a nonzero $`p \in K[X]`, the multiplicity of
+{lean}`x` as a root of {lean}`p` times the degree of {lean}`minpoly K x` is at most the degree of
+{lean}`p`. -/
 theorem rootMultiplicity_mul_natDegree_le (hx : IsSeparable K x) {p : K[X]} (hp : p ≠ 0) :
     (p.map (algebraMap K L)).rootMultiplicity x * (minpoly K x).natDegree ≤ p.natDegree := by
   have h : minpoly K x ^ (p.map (algebraMap K L)).rootMultiplicity x ∣ p :=
@@ -106,8 +116,8 @@ namespace TauCeti
 
 variable {K L : Type*} [Field K] [CommRing L] [IsDomain L] [Algebra K L] {x : L}
 
-/-- Over a perfect field `K`, a root `x` of a nonzero polynomial `p ∈ K[X]` whose multiplicity is
-more than half the degree of `p` lies in `K`. -/
+/-- Over a perfect field {lean}`K`, a root {lean}`x` of a nonzero polynomial $`p \in K[X]` whose
+multiplicity is more than half the degree of {lean}`p` lies in {lean}`K`. -/
 theorem mem_range_algebraMap_of_natDegree_lt_two_mul_rootMultiplicity [PerfectField K]
     {p : K[X]} (hp : p ≠ 0) (h : p.natDegree < 2 * (p.map (algebraMap K L)).rootMultiplicity x) :
     x ∈ (algebraMap K L).range := by
@@ -129,10 +139,11 @@ end TauCeti
 namespace Polynomial.Monic
 
 open scoped IsMulCommutative in
-/-- Let `f` be a monic polynomial over `R`, irreducible and separable over a field `F` containing
-`R`, and let `ζ` be a root of `f` in an `R`-algebra `B` containing `R`. Then `f ^ m` divides a
-polynomial `g` over `R` if and only if `(X - ζ) ^ m` divides `g` in `B[X]`: the multiplicity of
-`ζ` as a root of `g` is that of `f` as a factor of `g`. -/
+/-- Let {lean}`f` be a monic polynomial over {lean}`R`, irreducible and separable over a field
+{lean}`F` containing {lean}`R`, and let {lean}`ζ` be a root of {lean}`f` in an {lean}`R`-algebra
+{lean}`B` containing {lean}`R`. Then $`f^m` divides a polynomial {lean}`g` over {lean}`R` if and
+only if $`(X - \zeta)^m` divides {lean}`g` in $`B[X]`: the multiplicity of {lean}`ζ` as a root of
+{lean}`g` is that of {lean}`f` as a factor of {lean}`g`. -/
 theorem pow_dvd_iff_X_sub_C_pow_dvd_map {R F B : Type*} [CommRing R] [Field F] [Algebra R F]
     [FaithfulSMul R F] [Ring B] [Algebra R B] [FaithfulSMul R B] {f : R[X]} (hf : f.Monic)
     (hirr : Irreducible (f.map (algebraMap R F))) (hsep : (f.map (algebraMap R F)).Separable)

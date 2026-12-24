@@ -14,54 +14,62 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 import TauCeti.RepresentationTheory.Homological.ContCohomology.TraceHomotopy
 import TauCeti.RingTheory.Invariant.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive Hilbert 90
 
-For a Galois extension `L/K`, finite or infinite, the first continuous cohomology of `Gal(L/K)`
-with coefficients in the additive group of `L`, carrying the discrete topology, vanishes:
+For a Galois extension $`L/K`, finite or infinite, the first continuous cohomology of
+$`\operatorname{Gal}(L/K)` with coefficients in the additive group of $`L`, carrying the discrete
+topology, vanishes:
 
-```text
+```
 H¹(Gal(L/K), L) = 0.
 ```
 
-For a separable closure this is `H¹(G_K, Kˢ) = 0`. It is the additive companion of Hilbert 90,
-`H¹(G_K, (Kˢ)ˣ) = 0` (`TauCeti/FieldTheory/GaloisCohomology/Hilbert90.lean`). The two vanishing
-theorems, in their form for explicit locally constant cocycles, are the inputs to the vanishing of
-the first Galois cohomology of the admissible changes of variables `(u, r, s, t)` of Weierstrass
-equations: the scaling `u` is a unit, and the changes with `u = 1` are built from three copies of
-the additive group, one for each of `r`, `s` and `t`. That vanishing, which lets a Galois cocycle of
-changes of variables descend a Weierstrass equation, is
-`WeierstrassCurve.VariableChange.exists_eq_mul_map_inv`.
+For a separable closure this is $`H^1(G_K, K^s) = 0`. It is the additive companion of Hilbert 90,
+$`H^1(G_K, (K^s)^x) = 0` ({module -checked}`TauCeti.FieldTheory.GaloisCohomology.Hilbert90`). The
+two vanishing theorems, in their form for explicit locally constant cocycles, are the inputs to the
+vanishing of the first Galois cohomology of the admissible changes of variables $`(u, r, s, t)` of
+Weierstrass equations: the scaling $`u` is a unit, and the changes with $`u = 1` are built from
+three copies of the additive group, one for each of $`r`, $`s` and $`t`. That vanishing, which lets
+a Galois cocycle of changes of variables descend a Weierstrass equation, is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Descent")}`WeierstrassCurve.VariableChange.exists_eq_mul_map_inv`.
 
-The finite case holds for every semilinear representation `V` of a finite group `G` that acts
-faithfully on a field `L`. Such an action on `L` is free, so some `α : L` has `∑_τ τ • α = 1`. For a
-`1`-cocycle `f : G → V`, the trace homotopy `x = -∑_τ (τ • α) • f τ`
-(`TauCeti.ContCohomology.traceHomotopy`) satisfies `σ • x - x = f σ`. The infinite case for `V = L`
-passes to finite layers, exactly as for Hilbert 90: every continuous class is inflated from a
-finite quotient `Gal(L/K) ⧸ U`, which is the Galois group of the finite Galois subextension fixed
-by `U`.
+The finite case holds for every semilinear representation $`V` of a finite group $`G` that acts
+faithfully on a field $`L`. Such an action on $`L` is free, so some $`\alpha : L` has
+$`\sum_{\tau} \tau \cdot \alpha = 1`. For a $`1`-cocycle $`f : G \to V`, the trace homotopy
+$`x = -\sum_{\tau} (\tau \cdot \alpha) \cdot f \tau` ({name}`TauCeti.ContCohomology.traceHomotopy`)
+satisfies $`\sigma \cdot x - x = f \sigma`. The infinite case for $`V = L` passes to finite layers,
+exactly as for Hilbert 90: every continuous class is inflated from a finite quotient
+$`\operatorname{Gal}(L/K) / U`, which is the Galois group of the finite Galois subextension fixed by
+$`U`.
 
 ## Main results
 
-* `TauCeti.isCoboundary₁_of_isCocycle₁_of_faithfulSMul`: for a finite group acting faithfully on a
-  field `L`, every `1`-cocycle with values in a semilinear representation is a coboundary.
-* `TauCeti.isCoboundary₁_of_isCocycle₁_of_aut`: for a finite extension `L/K`, every `1`-cocycle
-  `Gal(L/K) → L` is a coboundary.
-* `TauCeti.H1ofAutUnique`: for a finite extension `L/K`, `H¹(Gal(L/K), L) = 0` in Mathlib's group
-  cohomology.
-* `TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete`: the additive
-  Hilbert 90 at a finite layer `Gal(L/K) ⧸ U`, with coefficients in `L^U`.
-* `TauCeti.subsingleton_H1_forcedDiscrete`: `H¹(Gal(L/K), L) = 0` for any Galois `L/K`.
-* `TauCeti.isCoboundary₁_of_isCocycle₁_of_isLocallyConstant`: the same for an explicit locally
-  constant cocycle `Gal(L/K) → L`.
-* `TauCeti.subsingleton_H1_forcedDiscrete_separableClosure` and `TauCeti.additiveHilbert90`:
-  `H¹(G_K, Kˢ) = 0`, for the explicit and for Mathlib's canonical continuous cohomology.
+* {forward}`TauCeti.isCoboundary₁_of_isCocycle₁_of_faithfulSMul`: for a finite group acting
+  faithfully on a field $`L`, every $`1`-cocycle with values in a semilinear representation is a
+  coboundary.
+* {forward}`TauCeti.isCoboundary₁_of_isCocycle₁_of_aut`: for a finite extension $`L/K`, every
+  $`1`-cocycle $`\operatorname{Gal}(L/K) \to L` is a coboundary.
+* {forward}`TauCeti.H1ofAutUnique`: for a finite extension $`L/K`,
+  $`H^1(\operatorname{Gal}(L/K), L) = 0` in Mathlib's group cohomology.
+* {forward}`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete`: the
+  additive Hilbert 90 at a finite layer $`\operatorname{Gal}(L/K) / U`, with coefficients in $`L^U`.
+* {forward}`TauCeti.subsingleton_H1_forcedDiscrete`: $`H^1(\operatorname{Gal}(L/K), L) = 0` for any
+  Galois $`L/K`.
+* {forward}`TauCeti.isCoboundary₁_of_isCocycle₁_of_isLocallyConstant`: the same for an explicit
+  locally constant cocycle $`\operatorname{Gal}(L/K) \to L`.
+* {forward}`TauCeti.subsingleton_H1_forcedDiscrete_separableClosure` and
+  {forward}`TauCeti.additiveHilbert90`: $`H^1(G_K, K^s) = 0`, for the explicit and for Mathlib's
+  canonical continuous cohomology.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, X, §1, Proposition 1.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter VI, §1.
+* J.-P. Serre, _Local Fields_, X, §1, Proposition 1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter VI, §1.
 -/
 
 public section
@@ -73,10 +81,11 @@ open CategoryTheory
 
 section FiniteExtension
 
-/-- **The additive Hilbert 90 for semilinear representations.** Let a finite group `G` act
-faithfully on a field `L`, and semilinearly on an `L`-vector space `V` of any dimension. Every
-function `f : G → V` satisfying the `1`-cocycle condition `f (σ τ) = σ • f τ + f σ` is a
-coboundary: there is `x : V` with `σ • x - x = f σ` for every `σ`. -/
+/-- *The additive Hilbert 90 for semilinear representations.* Let a finite group {lean}`G` act
+faithfully on a field {lean}`L`, and semilinearly on an {lean}`L`-vector space {lean}`V` of any
+dimension. Every function $`f : G \to V` satisfying the $`1`-cocycle condition
+{lean}`∀ σ τ : G, f (σ * τ) = σ • f τ + f σ` is a coboundary: there is $`x : V` with
+$`\sigma \cdot x - x = f \sigma` for every $`\sigma`. -/
 theorem isCoboundary₁_of_isCocycle₁_of_faithfulSMul {G : Type*} (L : Type*) {V : Type*} [Group G]
     [Finite G] [Field L] [MulSemiringAction G L] [FaithfulSMul G L] [AddCommGroup V] [Module L V]
     [DistribMulAction G V] [SMulDistribClass G L V] {f : G → V} (hf : IsCocycle₁ f) :
@@ -88,10 +97,11 @@ theorem isCoboundary₁_of_isCocycle₁_of_faithfulSMul {G : Type*} (L : Type*) 
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **The additive Hilbert 90 for a finite extension.** For a finite extension `L/K`, every
-function `f : Gal(L/K) → L` satisfying the `1`-cocycle condition `f (σ τ) = σ (f τ) + f σ` is a
-coboundary: there is `x : L` with `σ x - x = f σ` for every `σ`. No separability is assumed: the
-group is the group of all automorphisms of `L/K`. -/
+/-- *The additive Hilbert 90 for a finite extension.* For a finite extension $`L/K`, every function
+$`f : \operatorname{Gal}(L/K) \to L` satisfying the $`1`-cocycle condition
+{lean}`∀ σ τ : Gal(L/K), f (σ * τ) = σ (f τ) + f σ` is a coboundary: there is $`x : L` with
+$`\sigma x - x = f \sigma` for every $`\sigma`. No separability is assumed: the group is the group
+of all automorphisms of $`L/K`. -/
 theorem isCoboundary₁_of_isCocycle₁_of_aut (f : Gal(L/K) → L) (hf : IsCocycle₁ f) :
     IsCoboundary₁ f :=
   have : SMulDistribClass Gal(L/K) L L := ⟨fun g r m ↦ smul_mul' g r m⟩
@@ -99,9 +109,9 @@ theorem isCoboundary₁_of_isCocycle₁_of_aut (f : Gal(L/K) → L) (hf : IsCocy
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **The additive Hilbert 90 for a finite extension**, in Mathlib's group cohomology: the first
-group cohomology `H¹(Gal(L/K), L)` of the automorphism group of a finite extension `L/K`, acting on
-the additive group of `L`, is trivial. -/
+/-- *The additive Hilbert 90 for a finite extension*, in Mathlib's group cohomology: the first group
+cohomology $`H^1(\operatorname{Gal}(L/K), L)` of the automorphism group of a finite extension
+$`L/K`, acting on the additive group of {lean}`L`, is trivial. -/
 noncomputable instance H1ofAutUnique : Unique (H1 (Rep.ofAlgebraAut K L)) where
   default := 0
   uniq := fun a => H1_induction_on a fun x => (H1π_eq_zero_iff _).2 <| by
@@ -116,10 +126,11 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
 variable [IsGalois K L]
 
-/-- **The additive Hilbert 90 at a finite layer of a Galois extension.** For an open normal
-subgroup `U` of `Gal(L/K)`, every `1`-cocycle of the finite group `Gal(L/K) ⧸ U` with values in the
-invariants `L^U` is a coboundary. No continuity is assumed: the quotient is finite, and this is the
-finite-level vanishing of `H¹(Gal(L/K) ⧸ U, L^U)`. -/
+/-- *The additive Hilbert 90 at a finite layer of a Galois extension.* For an open normal subgroup
+{lean}`U` of $`\operatorname{Gal}(L/K)`, every $`1`-cocycle of the finite group
+$`\operatorname{Gal}(L/K) / U` with values in the invariants $`L^U` is a coboundary. No continuity
+is assumed: the quotient is finite, and this is the finite-level vanishing of
+$`H^1(\operatorname{Gal}(L/K) / U, L^U)`. -/
 theorem isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete
     (U : OpenNormalSubgroup Gal(L/K))
     {f : Gal(L/K) ⧸ U.toSubgroup → FixedPoints.addSubgroup U.toSubgroup (ForcedDiscrete L)}
@@ -168,10 +179,10 @@ theorem isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscret
     rw [← (ForcedDiscrete.addEquiv L).apply_symm_apply (f _), ← hψ, ← hg_apply, ← hβ]
     simp [AlgEquiv.smul_def, he]
 
-/-- **The additive Hilbert 90 for a Galois extension** `L/K`, finite or not: the continuous
-`H¹(Gal(L/K), L)` vanishes, the additive group of `L` carrying the discrete topology. Every class
-is inflated from a finite layer, where it vanishes by
-`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete`. -/
+/-- *The additive Hilbert 90 for a Galois extension* $`L/K`, finite or not: the continuous
+$`H^1(\operatorname{Gal}(L/K), L)` vanishes, the additive group of {lean}`L` carrying the discrete
+topology. Every class is inflated from a finite layer, where it vanishes by
+{name}`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete`. -/
 theorem subsingleton_H1_forcedDiscrete : Subsingleton (H1 Gal(L/K) (ForcedDiscrete L)) :=
   subsingleton_H1_of_forall_openNormalSubgroup fun U => subsingleton_of_forall_eq 0 fun x => by
     induction x using QuotientAddGroup.induction_on with
@@ -180,9 +191,10 @@ theorem subsingleton_H1_forcedDiscrete : Subsingleton (H1 Gal(L/K) (ForcedDiscre
         (isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints_forcedDiscrete U
           (mem_Z1_iff.1 z.property).2))
 
-/-- **The additive Hilbert 90 for explicit cocycles.** For a Galois extension `L/K`, finite or
-not, every locally constant `1`-cocycle `f : Gal(L/K) → L`, that is
-`f (σ * τ) = σ (f τ) + f σ`, is a coboundary: `f σ = σ x - x` for some `x : L`. -/
+/-- *The additive Hilbert 90 for explicit cocycles.* For a Galois extension $`L/K`, finite or not,
+every locally constant $`1`-cocycle $`f : \operatorname{Gal}(L/K) \to L`, that is
+$`f(\sigma \cdot \tau) = \sigma(f(\tau)) + f(\sigma)`, is a coboundary: $`f \sigma = \sigma x - x`
+for some $`x : L`. -/
 theorem isCoboundary₁_of_isCocycle₁_of_isLocallyConstant {f : Gal(L/K) → L}
     (hf : IsCocycle₁ f) (hc : IsLocallyConstant f) : IsCoboundary₁ f := by
   have := subsingleton_H1_forcedDiscrete (K := K) (L := L)
@@ -199,13 +211,13 @@ end Galois
 
 variable (K : Type*) [Field K]
 
-/-- **The additive Hilbert 90 for the absolute Galois group**: `H¹(G_K, Kˢ) = 0`. -/
+/-- *The additive Hilbert 90 for the absolute Galois group*: $`H^1(G_K, K^s) = 0`. -/
 instance subsingleton_H1_forcedDiscrete_separableClosure :
     Subsingleton (H1 (AbsoluteGaloisGroup K) (ForcedDiscrete (SeparableClosure K))) :=
   subsingleton_H1_forcedDiscrete
 
-/-- **The additive Hilbert 90 for the absolute Galois group**, stated for Mathlib's canonical
-continuous cohomology: `H¹(G_K, Kˢ) = 0`. -/
+/-- *The additive Hilbert 90 for the absolute Galois group*, stated for Mathlib's canonical
+continuous cohomology: $`H^1(G_K, K^s) = 0`. -/
 theorem additiveHilbert90 :
     Limits.IsZero (continuousCohomology 1
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (ForcedDiscrete (SeparableClosure K)))) :=

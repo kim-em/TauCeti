@@ -9,59 +9,73 @@ public import TauCeti.FieldTheory.GaloisCohomology.Character
 public import TauCeti.FieldTheory.GaloisCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Identities
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens norm of a quadratic field extension
 
-A quadratic extension `L/K` and an embedding `σ : L →ₐ[K] Kˢ` identify `G_L` with the open
-subgroup `galoisSubgroup K L σ` of `G_K`, which has index two. This file defines the index-two
-Evens norm `H¹(G_L, 𝔽₂) → H²(G_K, 𝔽₂)` along `L/K`, with trivial `𝔽₂` coefficients, as the
-transport along `galoisF2Iso K L σ` followed by the norm
-`TauCeti.ContCohomology.evensNormIndexTwo` of that index-two subgroup. It is the companion of
-`TauCeti.galoisRes` and `TauCeti.galoisCor`, and like them it is a reading of the subgroup
-operation, not a second construction of it.
+A quadratic extension $`L/K` and a $`K`-algebra embedding $`\sigma : L \to K^s` identify $`G_L`
+with the open subgroup $`\operatorname{galoisSubgroup}(K, L, \sigma)` of $`G_K`, which has index
+two. This file defines the index-two Evens norm
+$`H^1(G_L, \mathbb{F}_2) \to H^2(G_K, \mathbb{F}_2)` along $`L/K`, with trivial $`\mathbb{F}_2`
+coefficients, as the transport along
+$`\operatorname{galoisF2Iso}(K, L, \sigma)` followed by the norm
+{name}`TauCeti.ContCohomology.evensNormIndexTwo` of that index-two subgroup. It is the companion of
+{name}`TauCeti.galoisRes` and {name}`TauCeti.galoisCor`, and like them it is a reading of the
+subgroup operation, not a second construction of it.
 
 The norm multiplies the degree by the index, so the signature is the index-two case only: for a
-cubic extension the target would be `H³`. Like the subgroup norm, `galoisEvens` is a function and
-not an additive map.
+cubic extension the target would be $`H^3`. Like the subgroup norm,
+{forward (full := TauCeti.galoisEvens)}`galoisEvens` is a function and not an additive map.
 
-The index-two Evens identities are then read on the `L/K` side, with restriction `galoisRes`,
-corestriction `galoisCor`, the conjugate class `galoisConj` and the quadratic character
-`χ_{L/K} = galoisCharacter`:
+The index-two Evens identities are then read on the $`L/K` side, with restriction
+{forward_lean (ns := TauCeti)}`galoisRes`, corestriction {forward_lean (ns := TauCeti)}`galoisCor`,
+the conjugate class {forward_lean (ns := TauCeti)}`galoisConj` and the quadratic character
+$`\chi_{L/K}` = {name}`TauCeti.galoisCharacter`:
 
-```text
+```
 res N^{Ev}(x)       = x ⌣ galoisConj x,
 N^{Ev}(x + y)       = N^{Ev}(x) + N^{Ev}(y) + cor (x ⌣ galoisConj y),
 N^{Ev}(res y)       = y ⌣ y + χ_{L/K} ⌣ y.
 ```
 
-Each is the transport through `galoisF2Iso` of the corresponding identity for
-`evensNormIndexTwo`, using that `galoisConj` is the transport of `OpenSubgroup.evensConj`
-(`TauCeti.galoisConj_evensConj`). Finally, `galoisEvens` does not depend on the embedding `σ`:
-two embeddings identify `G_L` with the fixing subgroup by maps differing by an inner automorphism
-of `G_K`, under which the index-two norm is invariant.
+Each is the transport through {forward_lean (ns := TauCeti)}`galoisF2Iso` of the corresponding
+identity for {name}`TauCeti.ContCohomology.evensNormIndexTwo`, using that
+{forward_lean (ns := TauCeti)}`galoisConj` is the transport of {name}`OpenSubgroup.evensConj`
+({name}`TauCeti.galoisConj_evensConj`). Finally,
+{forward (full := TauCeti.galoisEvens)}`galoisEvens` does not depend on the embedding $`\sigma`: two
+embeddings identify $`G_L` with the fixing subgroup by maps differing by an inner automorphism of
+$`G_K`, under which the index-two norm is invariant.
 
 ## Main definitions
 
-* `TauCeti.galoisEvens`: the Evens norm from `G_L` to `G_K` on `𝔽₂`-cohomology, for a quadratic
-  extension.
+* {forward}`TauCeti.galoisEvens`: the Evens norm from $`G_L` to $`G_K` on
+  $`\mathbb{F}_2`-cohomology, for a quadratic extension.
 
 ## Main results
 
-* `TauCeti.galoisEvens_galoisF2Iso_hom`: read on the open subgroup, `galoisEvens` is the
-  index-two norm `evensNormIndexTwo` of `galoisSubgroup K L σ`.
-* `TauCeti.galoisRes_galoisEvens`: `res N^{Ev}(x) = x ⌣ galoisConj x`.
-* `TauCeti.galoisEvens_add`: `N^{Ev}(x + y) = N^{Ev}(x) + N^{Ev}(y) + cor (x ⌣ galoisConj y)`.
-* `TauCeti.galoisEvens_galoisRes`: `N^{Ev}(res y) = y ⌣ y + χ_{L/K} ⌣ y`.
-* `TauCeti.galoisEvens_embedding_independent`: `galoisEvens` does not depend on the embedding.
+* {forward}`TauCeti.galoisEvens_galoisF2Iso_hom`: read on the open subgroup,
+  {forward (full := TauCeti.galoisEvens)}`galoisEvens` is the index-two norm
+  {name}`TauCeti.ContCohomology.evensNormIndexTwo` of
+  $`\operatorname{galoisSubgroup}(K, L, \sigma)`.
+* {forward}`TauCeti.galoisRes_galoisEvens`:
+  $`\operatorname{res} N^{Ev}(x) = x \smile \operatorname{galoisConj}(x)`.
+* {forward}`TauCeti.galoisEvens_add`:
+  $`N^{Ev}(x + y) = N^{Ev}(x) + N^{Ev}(y) + \operatorname{cor}(x \smile \operatorname{galoisConj}(y))`.
+* {forward}`TauCeti.galoisEvens_galoisRes`:
+  $`N^{Ev}(\operatorname{res}(y)) = y \smile y + \chi_{L/K} \smile y`.
+* {forward}`TauCeti.galoisEvens_embedding_independent`:
+  {forward (full := TauCeti.galoisEvens)}`galoisEvens` does not depend on the embedding.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4, for the index-two identities.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4, for the index-two identities.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Chapter I, §5, for the open subgroup associated to a finite extension.
 -/
 
@@ -78,9 +92,9 @@ universe u
 variable (K : Type u) [Field K] (L : Type u) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K) [FiniteDimensional K L]
 
-/-- The Evens norm `H¹(G_L, 𝔽₂) → H²(G_K, 𝔽₂)` of the quadratic extension `L/K`, relative to `σ`.
-It is the canonical identification of `G_L` with the index-two open subgroup
-`galoisSubgroup K L σ`, followed by the index-two Evens norm of that subgroup. -/
+/-- The Evens norm $`H^1(G_L, \mathbb{F}_2) \to H^2(G_K, \mathbb{F}_2)` of the quadratic extension
+$`L/K`, relative to {lean}`σ`. It is the canonical identification of $`G_L` with the index-two open
+subgroup {lean}`galoisSubgroup K L σ`, followed by the index-two Evens norm of that subgroup. -/
 def galoisEvens (hL : Module.finrank K L = 2)
     (x : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup L))) :
     continuousCohomology 2 (trivialF2 (AbsoluteGaloisGroup K)) :=
@@ -97,8 +111,9 @@ theorem galoisEvens_def (hL : Module.finrank K L = 2)
   (rfl)
 
 /-- Read on the open subgroup, the field-extension Evens norm is the index-two Evens norm of
-`galoisSubgroup K L σ`: the norm of the transport of a class `y ∈ H¹(galoisSubgroup K L σ, 𝔽₂)` to
-`G_L` is `evensNormIndexTwo y`. -/
+{lean}`galoisSubgroup K L σ`: the norm of the transport of a class
+$`y \in H^1(\operatorname{galoisSubgroup}(K, L, \sigma), \mathbb{F}_2)` to $`G_L` is
+$`\operatorname{evensNormIndexTwo}(y)`. -/
 theorem galoisEvens_galoisF2Iso_hom (hL : Module.finrank K L = 2)
     (y : continuousCohomology 1 (trivialF2 ↥(galoisSubgroup K L σ).toSubgroup)) :
     galoisEvens K L σ hL ((galoisF2Iso K L σ 1).hom y) =
@@ -107,8 +122,9 @@ theorem galoisEvens_galoisF2Iso_hom (hL : Module.finrank K L = 2)
 
 /-! ### The index-two identities -/
 
-/-- **Restriction of the Evens norm of a quadratic extension**:
-`res N^{Ev}(x) = x ⌣ galoisConj x` in `H²(G_L, 𝔽₂)`, for `x ∈ H¹(G_L, 𝔽₂)`. -/
+/-- *Restriction of the Evens norm of a quadratic extension*:
+$`\operatorname{res} N^{Ev}(x) = x \smile \operatorname{galoisConj}(x)` in
+$`H^2(G_L, \mathbb{F}_2)`, for $`x \in H^1(G_L, \mathbb{F}_2)`. -/
 theorem galoisRes_galoisEvens (hL : Module.finrank K L = 2)
     (x : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup L))) :
     galoisRes K L σ 2 (galoisEvens K L σ hL x) =
@@ -118,9 +134,10 @@ theorem galoisRes_galoisEvens (hL : Module.finrank K L = 2)
     ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
   exact (galoisF2Iso_hom_cup K L σ 1 1 _ _).trans (by rw [Iso.inv_hom_id_apply])
 
-/-- **Polarization of the Evens norm of a quadratic extension**:
-`N^{Ev}(x + y) = N^{Ev}(x) + N^{Ev}(y) + cor (x ⌣ galoisConj y)` in `H²(G_K, 𝔽₂)`, for
-`x, y ∈ H¹(G_L, 𝔽₂)`. The cross term involves the **conjugate** of `y`. -/
+/-- *Polarization of the Evens norm of a quadratic extension*:
+$`N^{Ev}(x + y) = N^{Ev}(x) + N^{Ev}(y) + \operatorname{cor}(x \smile \operatorname{galoisConj}(y))`
+in $`H^2(G_K, \mathbb{F}_2)`, for $`x, y \in H^1(G_L, \mathbb{F}_2)`. The cross term involves the
+*conjugate* of {lean}`y`. -/
 theorem galoisEvens_add (hL : Module.finrank K L = 2)
     (x y : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup L))) :
     galoisEvens K L σ hL (x + y) =
@@ -137,9 +154,10 @@ theorem galoisEvens_add (hL : Module.finrank K L = 2)
   congr 2
   exact ((galoisF2Iso_inv_cup K L σ 1 1 _ _).trans (by rw [Iso.hom_inv_id_apply])).symm
 
-/-- **The Evens norm of a restricted class**: for a quadratic extension `L/K` and
-`y ∈ H¹(G_K, 𝔽₂)`, `N^{Ev}(res y) = y ⌣ y + χ_{L/K} ⌣ y` in `H²(G_K, 𝔽₂)`, where `χ_{L/K}` is the
-quadratic character `galoisCharacter`. -/
+/-- *The Evens norm of a restricted class*: for a quadratic extension $`L/K` and
+$`y \in H^1(G_K, \mathbb{F}_2)`, $`N^{Ev}(\operatorname{res}(y)) = y \smile y + \chi_{L/K} \smile y`
+in $`H^2(G_K, \mathbb{F}_2)`, where $`\chi_{L/K}` is the quadratic character
+{name}`galoisCharacter`. -/
 theorem galoisEvens_galoisRes (hL : Module.finrank K L = 2)
     (y : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K))) :
     galoisEvens K L σ hL (galoisRes K L σ 1 y) =
@@ -150,10 +168,11 @@ theorem galoisEvens_galoisRes (hL : Module.finrank K L = 2)
 
 /-! ### Independence of the embedding -/
 
-/-- **The Evens norm of a quadratic extension does not depend on the embedding**: two
-`K`-embeddings `σ τ : L →ₐ[K] Kˢ` induce the same norm `H¹(G_L, 𝔽₂) → H²(G_K, 𝔽₂)`. The two
-identifications of `G_L` with its fixing subgroup differ by an inner automorphism of `G_K`, and
-the index-two norm is invariant under conjugation. -/
+/-- *The Evens norm of a quadratic extension does not depend on the embedding*: two
+{lean}`K`-embeddings $`\sigma, \tau` of $`L` into $`K^s` induce the same norm
+$`H^1(G_L, \mathbb{F}_2) \to H^2(G_K, \mathbb{F}_2)`. The two identifications of $`G_L` with its
+fixing subgroup differ by an inner automorphism of $`G_K`, and the index-two norm is invariant under
+conjugation. -/
 theorem galoisEvens_embedding_independent (τ : L →ₐ[K] SeparableClosure K)
     (hL : Module.finrank K L = 2) :
     galoisEvens K L σ hL = galoisEvens K L τ hL := by

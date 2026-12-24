@@ -9,21 +9,24 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.TensorProduct.Basic
 import TauCeti.FieldTheory.Separable.Adjoin
 import TauCeti.FieldTheory.Separable.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of quotients of base-changed separable algebras
 
-If `L` is a separable algebra over a field `K₀` and `K / K₀` is a field extension, then every
-commutative domain `E` receiving a surjective `K`-algebra homomorphism from `K ⊗[K₀] L` is
-separable over `K`. Every generator `φ (1 ⊗ l)` is annihilated by `minpoly K₀ l` and is therefore
-separable over `K₀`, hence over `K`, and these generators generate `E` as a `K`-algebra. No
-finiteness hypothesis on `L / K₀` is needed.
+If $`L` is a separable algebra over a field $`K_0` and $`K / K_0` is a field extension, then every
+commutative domain $`E` receiving a surjective $`K`-algebra homomorphism from $`K \otimes_{K_0} L`
+is separable over $`K`. Every generator $`\varphi (1 \otimes l)` is annihilated by
+$`\operatorname{minpoly}(K_0, l)` and is therefore separable over $`K_0`, hence over $`K`, and these
+generators generate $`E` as a $`K`-algebra. No finiteness hypothesis on $`L / K_0` is needed.
 
 ## Main results
 
-* `AlgHom.isSeparable_of_surjective_of_isSeparable`: a commutative domain receiving a surjective
-  `K`-algebra homomorphism from `K ⊗[K₀] L`, where `L` is a separable `K₀`-algebra, is separable
-  over `K`.
+* {forward}`AlgHom.isSeparable_of_surjective_of_isSeparable`: a commutative domain receiving a
+  surjective $`K`-algebra homomorphism from $`K \otimes_{K_0} L`, where $`L` is a separable
+  $`K_0`-algebra, is separable over $`K`.
 -/
 
 public section
@@ -32,9 +35,10 @@ open scoped TensorProduct
 
 namespace AlgHom
 
-/-- If `L` is a separable algebra over a field `K₀` and `K` is a field extension of `K₀`, then
-every commutative domain `E` receiving a surjective `K`-algebra homomorphism from `K ⊗[K₀] L` is
-separable over `K`. No finiteness hypothesis on `L / K₀` is needed. -/
+/-- If {lean}`L` is a separable algebra over a field {lean}`K₀` and {lean}`K` is a field extension
+of {lean}`K₀`, then every commutative domain {lean}`E` receiving a surjective {lean}`K`-algebra
+homomorphism from $`K \otimes_{K_0} L` is separable over {lean}`K`. No finiteness hypothesis on
+$`L / K_0` is needed. -/
 theorem isSeparable_of_surjective_of_isSeparable {K₀ L K E : Type*}
     [Field K₀] [Ring L] [Algebra K₀ L] [Algebra.IsSeparable K₀ L]
     [Field K] [Algebra K₀ K] [CommRing E] [IsDomain E] [Algebra K E]

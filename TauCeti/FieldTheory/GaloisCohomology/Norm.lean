@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 public import TauCeti.RingTheory.Norm.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation norm on units of a Galois extension
 
-For a finite Galois extension `L/K`, the norm of the representation of `Gal(L/K)` on `Lˣ`
-agrees with the field norm. This file records the resulting identification between the range of
-the representation norm on elements from `Kˣ` and the field-theoretic norm group
-`N_{L/K}(Lˣ)`.
+For a finite Galois extension $`L/K`, the norm of the representation of $`\operatorname{Gal}(L/K)`
+on $`L^x` agrees with the field norm. This file records the resulting identification between the
+range of the representation norm on elements from $`K^x` and the field-theoretic norm group
+$`N_{L/K}(L^x)`.
 
 ## Main results
 
-* `TauCeti.mem_range_rep_norm_iff_mem_normGroup`: the representation norm on `Lˣ` has the same
-  range on elements of `Kˣ` as the field norm.
+* {forward}`TauCeti.mem_range_rep_norm_iff_mem_normGroup`: the representation norm on $`L^x` has the
+  same range on elements of $`K^x` as the field norm.
 -/
 
 public section
@@ -30,8 +33,8 @@ open groupCohomology
 
 variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The image of `a ∈ Kˣ` in `Lˣ` lies in the range of the representation norm for
-`Gal(L/K)` exactly when `a` lies in the field norm group `N_{L/K}(Lˣ)`. -/
+/-- The image of $`a \in K^x` in $`L^x` lies in the range of the representation norm for
+$`\operatorname{Gal}(L/K)` exactly when {lean}`a` lies in the field norm group $`N_{L/K}(L^x)`. -/
 theorem mem_range_rep_norm_iff_mem_normGroup (a : Kˣ) :
     (Rep.toAdditive.symm (Additive.ofMul (Units.map (algebraMap K L : K →* L) a)) :
         Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) ∈

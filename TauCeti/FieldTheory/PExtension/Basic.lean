@@ -12,40 +12,45 @@ public import TauCeti.FieldTheory.IntermediateField.ScalarTower
 public import TauCeti.NumberTheory.PNumber
 import Mathlib.Order.Zorn
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `P`-extensions
+# $`P`-extensions
 
-For a set `P` of natural numbers, an algebraic field extension `L / K` is a `P`-extension when
-every finite subextension of `L / K` has a `P`-number as its degree (Temkin, *Tame distillation
-and desingularization by `p`-alterations*, Annals of Mathematics 186 (2017), §2.1.1). The
-extension need be neither normal nor separable, and the condition is not tested on a normal
-closure: `ℚ(2^{1/3}) / ℚ` is a `{3}`-extension whose normal closure has degree `6`. Purely
-inseparable extensions are allowed.
+For a set $`P` of natural numbers, an algebraic field extension $`L / K` is a $`P`-extension when
+every finite subextension of $`L / K` has a $`P`-number as its degree (Temkin, *Tame distillation
+and desingularization by $`p`-alterations*, Annals of Mathematics 186 (2017), §2.1.1). The extension
+need be neither normal nor separable, and the condition is not tested on a normal closure:
+$`\mathbb{Q}(2^{1/3}) / \mathbb{Q}` is a $`\{3\}`-extension whose normal closure has degree $`6`.
+Purely inseparable extensions are allowed.
 
-A field without nontrivial `P`-extensions is called `P`-closed; Temkin's tameness theorem for
+A field without nontrivial $`P`-extensions is called $`P`-closed; Temkin's tameness theorem for
 valued fields is stated for such fields.
 
 ## Main definitions and results
 
-* `TauCeti.IsPExtension P K L`: `L / K` is algebraic and every finite subextension of `L / K` has
-  `P`-number degree;
-* `TauCeti.isPExtension_iff_isPNumber_finrank`: a finite extension is a `P`-extension exactly when
-  its degree is a `P`-number;
-* `TauCeti.IsPExtension.mono`: enlarging `P` preserves `P`-extensions;
-* `TauCeti.IsPExtension.of_algHom`, `TauCeti.isPExtension_congr`: subextensions of `P`-extensions
-  are `P`-extensions, and the notion is invariant under `K`-algebra isomorphism;
-* `TauCeti.isPExtension_tower_iff`: for a tower `M / L / K`, `M / K` is a `P`-extension exactly
-  when `M / L` and `L / K` are;
-* `TauCeti.isPExtension_iSup`: a directed union of `P`-subextensions is a `P`-extension;
-* `TauCeti.exists_le_maximal_isPExtension`, `TauCeti.exists_maximal_isPExtension`: by Zorn's
-  lemma, every `P`-subextension lies in a maximal one, so maximal `P`-subextensions exist;
-* `TauCeti.eq_bot_of_maximal_isPExtension`: a maximal `P`-subextension `E` of `M / K` has no
-  proper `P`-extension inside `M`.
+* {forward}`TauCeti.IsPExtension` applied to $`P`, $`K` and $`L`: $`L / K` is algebraic and every
+  finite subextension of $`L / K` has $`P`-number degree;
+* {forward}`TauCeti.isPExtension_iff_isPNumber_finrank`: a finite extension is a $`P`-extension
+  exactly when its degree is a $`P`-number;
+* {forward}`TauCeti.IsPExtension.mono`: enlarging $`P` preserves $`P`-extensions;
+* {forward}`TauCeti.IsPExtension.of_algHom`, {forward}`TauCeti.isPExtension_congr`: subextensions of
+  $`P`-extensions are $`P`-extensions, and the notion is invariant under $`K`-algebra isomorphism;
+* {forward}`TauCeti.isPExtension_tower_iff`: for a tower $`M / L / K`, $`M / K` is a $`P`-extension
+  exactly when $`M / L` and $`L / K` are;
+* {forward}`TauCeti.isPExtension_iSup`: a directed union of $`P`-subextensions is a $`P`-extension;
+* {forward}`TauCeti.exists_le_maximal_isPExtension`, {forward}`TauCeti.exists_maximal_isPExtension`:
+  by Zorn's lemma, every $`P`-subextension lies in a maximal one, so maximal $`P`-subextensions
+  exist;
+* {forward}`TauCeti.eq_bot_of_maximal_isPExtension`: a maximal $`P`-subextension $`E` of $`M / K`
+  has no proper $`P`-extension inside $`M`.
 
 The tower law rests on the descent of degrees of composita,
-`IntermediateField.exists_finiteDimensional_finrank_adjoin_eq`: a finite subextension `L(F)` of
-`M / L` has the same degree over `L` as `L₀(F)` over some finite subextension `L₀` of `L / K`.
+{name}`IntermediateField.exists_finiteDimensional_finrank_adjoin_eq`: a finite subextension $`L(F)`
+of $`M / L` has the same degree over $`L` as $`L_0(F)` over some finite subextension $`L_0` of
+$`L / K`.
 -/
 
 public section
@@ -56,31 +61,32 @@ namespace TauCeti
 
 variable (P : Set ℕ) (K L : Type*) [Field K] [Field L] [Algebra K L]
 
-/-- An extension `L / K` is a `P`-extension, for a set `P` of natural numbers, when it is algebraic
-and every finite subextension of `L / K` has a `P`-number as its degree. The extension `L / K` need
-be neither normal nor separable. -/
+/-- An extension $`L / K` is a {lean}`P`-extension, for a set {lean}`P` of natural numbers, when it
+is algebraic and every finite subextension of $`L / K` has a {lean}`P`-number as its degree. The
+extension $`L / K` need be neither normal nor separable. -/
 structure IsPExtension : Prop where
-  /-- A `P`-extension is algebraic. -/
+  /-- A {lean}`P`-extension is algebraic. -/
   isAlgebraic : Algebra.IsAlgebraic K L
-  /-- Every finite subextension of a `P`-extension has a `P`-number as its degree. -/
+  /-- Every finite subextension of a {lean}`P`-extension has a {lean}`P`-number as its degree. -/
   isPNumber_finrank (E : IntermediateField K L) [FiniteDimensional K E] :
     IsPNumber P (finrank K E)
 
 variable {P K L} {M : Type*} [Field M]
 
-/-- Enlarging `P` preserves `P`-extensions. -/
+/-- Enlarging {lean}`P` preserves {lean}`P`-extensions. -/
 theorem IsPExtension.mono {Q : Set ℕ} (hPQ : P ⊆ Q) (h : IsPExtension P K L) :
     IsPExtension Q K L :=
   ⟨h.isAlgebraic, fun E _ ↦ (h.isPNumber_finrank E).mono hPQ⟩
 
-/-- A finite extension is a `P`-extension exactly when its degree is a `P`-number. -/
+/-- A finite extension is a {lean}`P`-extension exactly when its degree is a {lean}`P`-number. -/
 theorem isPExtension_iff_isPNumber_finrank [FiniteDimensional K L] :
     IsPExtension P K L ↔ IsPNumber P (finrank K L) := by
   refine ⟨fun h ↦ finrank_top' (F := K) (E := L) ▸ h.isPNumber_finrank ⊤, fun h ↦
     ⟨inferInstance, fun E _ ↦ h.of_dvd (Dvd.intro _ (finrank_mul_finrank K E L))⟩⟩
 
 variable (P K) in
-/-- The trivial extension `K / K` is a `P`-extension for every `P`, even `P = ∅`. -/
+/-- The trivial extension $`K / K` is a {lean}`P`-extension for every {lean}`P`, even
+$`P = \emptyset`. -/
 @[simp]
 theorem isPExtension_self : IsPExtension P K K :=
   isPExtension_iff_isPNumber_finrank.2 (by simp)
@@ -89,8 +95,8 @@ section AlgHom
 
 variable [Algebra K M]
 
-/-- A finite extension `E / K` has `P`-number degree if it is `K`-isomorphic to an extension `E'`
-whose degree is a `P`-number once `E' / K` is known to be finite. -/
+/-- A finite extension $`E / K` has {lean}`P`-number degree if it is {lean}`K`-isomorphic to an
+extension {lean}`E'` whose degree is a {lean}`P`-number once $`E' / K` is known to be finite. -/
 private theorem isPNumber_finrank_of_algEquiv {E E' : Type*} [Field E] [Field E'] [Algebra K E]
     [Algebra K E'] (e : E ≃ₐ[K] E') [FiniteDimensional K E]
     (h : ∀ [FiniteDimensional K E'], IsPNumber P (finrank K E')) : IsPNumber P (finrank K E) := by
@@ -98,23 +104,24 @@ private theorem isPNumber_finrank_of_algEquiv {E E' : Type*} [Field E] [Field E'
   rw [e.toLinearEquiv.finrank_eq]
   exact h
 
-/-- If `L` embeds into a `P`-extension `M` of `K`, then `L / K` is a `P`-extension. In particular,
-every subextension of a `P`-extension is a `P`-extension. -/
+/-- If {lean}`L` embeds into a {lean}`P`-extension {lean}`M` of {lean}`K`, then $`L / K` is a
+{lean}`P`-extension. In particular, every subextension of a {lean}`P`-extension is a
+{lean}`P`-extension. -/
 theorem IsPExtension.of_algHom (h : IsPExtension P K M) (f : L →ₐ[K] M) : IsPExtension P K L where
   isAlgebraic := have := h.isAlgebraic; .of_injective f f.injective
   isPNumber_finrank E _ := isPNumber_finrank_of_algEquiv (E.equivMap f) (h.isPNumber_finrank _)
 
-/-- Being a `P`-extension is invariant under `K`-algebra isomorphism. -/
+/-- Being a {lean}`P`-extension is invariant under {lean}`K`-algebra isomorphism. -/
 theorem isPExtension_congr (e : L ≃ₐ[K] M) : IsPExtension P K L ↔ IsPExtension P K M :=
   ⟨fun h ↦ h.of_algHom e.symm.toAlgHom, fun h ↦ h.of_algHom e.toAlgHom⟩
 
-/-- An intermediate field below a `P`-subextension is a `P`-extension. -/
+/-- An intermediate field below a {lean}`P`-subextension is a {lean}`P`-extension. -/
 theorem IsPExtension.of_le {E E' : IntermediateField K M} (h : IsPExtension P K E') (hle : E ≤ E') :
     IsPExtension P K E :=
   h.of_algHom (inclusion hle)
 
-/-- An intermediate field `E` of `M / K` is a `P`-extension exactly when it is algebraic and every
-finite subextension `F ≤ E` of `M / K` has `P`-number degree. -/
+/-- An intermediate field {lean}`E` of $`M / K` is a {lean}`P`-extension exactly when it is
+algebraic and every finite subextension $`F \le E` of $`M / K` has {lean}`P`-number degree. -/
 theorem isPExtension_intermediateField_iff {E : IntermediateField K M} :
     IsPExtension P K E ↔ Algebra.IsAlgebraic K E ∧
       ∀ F : IntermediateField K M, F ≤ E → FiniteDimensional K F → IsPNumber P (finrank K F) := by
@@ -128,11 +135,13 @@ section Tower
 
 variable [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
-/-- If `M / K` is a `P`-extension, then so is `L / K` for every intermediate field `L`. -/
+/-- If $`M / K` is a {lean}`P`-extension, then so is $`L / K` for every intermediate field
+{lean}`L`. -/
 theorem IsPExtension.tower_bot (h : IsPExtension P K M) : IsPExtension P K L :=
   h.of_algHom (IsScalarTower.toAlgHom K L M)
 
-/-- If `M / K` is a `P`-extension, then so is `M / L` for every intermediate field `L`. -/
+/-- If $`M / K` is a {lean}`P`-extension, then so is $`M / L` for every intermediate field
+{lean}`L`. -/
 theorem IsPExtension.tower_top (h : IsPExtension P K M) : IsPExtension P L M := by
   have := h.isAlgebraic
   have := h.tower_bot (L := L).isAlgebraic
@@ -152,7 +161,7 @@ theorem IsPExtension.tower_top (h : IsPExtension P K M) : IsPExtension P L M := 
     isPNumber_finrank_of_algEquiv (restrictScalarsAlgEquiv K G).symm (h.isPNumber_finrank _)
   exact heq ▸ hG.of_dvd (Dvd.intro_left _ (finrank_mul_finrank K L₀ G))
 
-/-- If `L / K` and `M / L` are `P`-extensions, then so is `M / K`. -/
+/-- If $`L / K` and $`M / L` are {lean}`P`-extensions, then so is $`M / K`. -/
 theorem IsPExtension.trans (h₁ : IsPExtension P K L) (h₂ : IsPExtension P L M) :
     IsPExtension P K M := by
   have := h₁.isAlgebraic
@@ -172,16 +181,16 @@ theorem IsPExtension.trans (h₁ : IsPExtension P K L) (h₂ : IsPExtension P L 
   exact hG.of_dvd (Dvd.intro _ ((finrank_bot_mul_relfinrank hle).trans
     (restrictScalarsAlgEquiv K G).toLinearEquiv.finrank_eq))
 
-/-- **Tower law for `P`-extensions.** For a tower `M / L / K`, `M / K` is a `P`-extension exactly
-when `M / L` and `L / K` are. -/
+/-- *Tower law for {lean}`P`-extensions.* For a tower $`M / L / K`, $`M / K` is a
+{lean}`P`-extension exactly when $`M / L` and $`L / K` are. -/
 theorem isPExtension_tower_iff :
     IsPExtension P K M ↔ IsPExtension P L M ∧ IsPExtension P K L :=
   ⟨fun h ↦ ⟨h.tower_top, h.tower_bot⟩, fun h ↦ h.2.trans h.1⟩
 
 end Tower
 
-/-- A directed union of `P`-subextensions of `M / K` is a `P`-extension: a finite subextension of
-the union lies in one member. -/
+/-- A directed union of {lean}`P`-subextensions of $`M / K` is a {lean}`P`-extension: a finite
+subextension of the union lies in one member. -/
 theorem isPExtension_iSup [Algebra K M] {ι : Type*} {E : ι → IntermediateField K M}
     (hE : Directed (· ≤ ·) E) (h : ∀ i, IsPExtension P K (E i)) :
     IsPExtension P K ↥(⨆ i, E i) := by
@@ -199,7 +208,7 @@ section Maximal
 
 variable [Algebra K M] {E : IntermediateField K M}
 
-/-- Every `P`-subextension of `M / K` is contained in a maximal one. -/
+/-- Every {lean}`P`-subextension of $`M / K` is contained in a maximal one. -/
 theorem exists_le_maximal_isPExtension (hE : IsPExtension P K E) :
     ∃ E' : IntermediateField K M, E ≤ E' ∧
       Maximal (fun E' : IntermediateField K M ↦ IsPExtension P K E') E' := by
@@ -209,13 +218,14 @@ theorem exists_le_maximal_isPExtension (hE : IsPExtension P K E) :
     fun E' hE' ↦ le_iSup_of_le ⟨E', hE'⟩ le_rfl⟩
 
 variable (P K M) in
-/-- Every field extension `M / K` contains a maximal `P`-subextension. -/
+/-- Every field extension $`M / K` contains a maximal {lean}`P`-subextension. -/
 theorem exists_maximal_isPExtension :
     ∃ E : IntermediateField K M, Maximal (fun E : IntermediateField K M ↦ IsPExtension P K E) E :=
   (exists_le_maximal_isPExtension ((isPExtension_congr (botEquiv K M)).2
     (isPExtension_self P K))).imp fun _ h ↦ h.2
 
-/-- A maximal `P`-subextension `E` of `M / K` has no proper `P`-extension inside `M`. -/
+/-- A maximal {lean}`P`-subextension {lean}`E` of $`M / K` has no proper {lean}`P`-extension inside
+{lean}`M`. -/
 theorem eq_bot_of_maximal_isPExtension
     (hE : Maximal (fun E : IntermediateField K M ↦ IsPExtension P K E) E)
     {N : IntermediateField E M} (hN : IsPExtension P E N) : N = ⊥ := by

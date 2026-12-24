@@ -16,44 +16,56 @@ import TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.Input
 import TauCeti.NumberTheory.Cyclotomic.ModularCharacter
 import TauCeti.NumberTheory.Cyclotomic.PlaceFrobenius
 import TauCeti.RingTheory.Invariant.Profinite.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius elements, inertia and unramified characters of henselian local field data
 
-Let `Γ` act on `Ω` as the Galois group of `Ω / K` for a henselian local field datum
-(`TauCeti.IsLocalGaloisGroup Γ K A`), and let `q = residueCard K A` be the order of the residue
-field of `A ∩ K`. Then `Γ` acts on `A` by ring automorphisms with ring of invariants `A ∩ K`, and
-the profinite Frobenius results of `TauCeti/RingTheory/Invariant/Profinite/Frobenius.lean`, read at
-the maximal ideal of `A`, give the existence of arithmetic Frobenius elements and the generation of
-`Γ` by a Frobenius element and inertia. The unramified characters are built from the mod `N`
-cyclotomic character for `N = q ^ m - 1`, on which a Frobenius element acts by `q`
-(`TauCeti/NumberTheory/Cyclotomic/PlaceFrobenius.lean`), followed by a character of `(ℤ ⧸ N)ˣ`
-taking `q` to `1 / m`.
+Let $`\Gamma` act on $`\Omega` as the Galois group of $`\Omega / K` for a henselian local field
+datum ({name}`TauCeti.IsLocalGaloisGroup` for $`\Gamma`, $`K` and $`A`), and let
+$`q = \operatorname{residueCard}(K, A)` be the order of the residue field of $`A \cap K`.
+Then $`\Gamma` acts on $`A` by ring automorphisms with ring of invariants $`A \cap K`, and the
+profinite Frobenius results of {module}`TauCeti.RingTheory.Invariant.Profinite.Frobenius`, read
+at the maximal ideal of $`A`, give the existence of arithmetic Frobenius elements and the
+generation of $`\Gamma` by a Frobenius element and inertia. The unramified characters are built
+from the mod $`N` cyclotomic character for $`N = q^m - 1`, on which a Frobenius element acts by $`q`
+({module}`TauCeti.NumberTheory.Cyclotomic.PlaceFrobenius`), followed by a character of
+$`(\mathbb{Z} / N)^x` taking $`q` to $`1 / m`.
 
-Characters `Γ → ℚ ⧸ ℤ` are additive homomorphisms `Additive Γ →+ AddCircle (1 : ℚ)` with open
-kernel, that is continuous for the discrete topology on `ℚ ⧸ ℤ`.
+Characters $`\Gamma \to \mathbb{Q} / \mathbb{Z}` are additive homomorphisms from {name}`Additive`
+$`\Gamma` to {name}`AddCircle` $`1` (over $`\mathbb{Q}`) with open kernel, that is continuous for
+the discrete topology on $`\mathbb{Q} / \mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.IsLocalGaloisGroup.isArithFrobAt_iff_isFrob`: arithmetic Frobenius elements at the
-  maximal ideal of `A` over `A ∩ K` are the Frobenius elements of `A` for `q`.
-* `TauCeti.IsLocalGaloisGroup.exists_isFrob`: an arithmetic Frobenius element exists.
-* `TauCeti.IsLocalGaloisGroup.denseRange_pow_mul_inertiaGroup`: for an arithmetic Frobenius
-  element `φ`, the products `φ ^ n * i` (`n : ℕ`, `i` in the inertia group) are dense in `Γ`.
-* `TauCeti.IsLocalGaloisGroup.isIntegral_comap`: `A` is integral over `A ∩ K`.
-* `TauCeti.IsLocalGaloisGroup.existsUnique_unramifiedChar`: for every `r ∈ ℚ ⧸ ℤ` there is exactly
-  one character of `Γ` trivial on inertia with value `r` at an arithmetic Frobenius element.
+* {forward}`TauCeti.IsLocalGaloisGroup.isArithFrobAt_iff_isFrob`: arithmetic Frobenius elements at
+  the maximal ideal of $`A` over $`A \cap K` are the Frobenius elements of $`A` for $`q`.
+* {forward}`TauCeti.IsLocalGaloisGroup.exists_isFrob`: an arithmetic Frobenius element exists.
+* {forward}`TauCeti.IsLocalGaloisGroup.denseRange_pow_mul_inertiaGroup`: for an arithmetic Frobenius
+  element $`\varphi`, the products $`\varphi^n \cdot i` ($`n : \mathbb{N}`, $`i` in the inertia
+  group) are dense in $`\Gamma`.
+* {forward}`TauCeti.IsLocalGaloisGroup.isIntegral_comap`: $`A` is integral over $`A \cap K`.
+* {forward}`TauCeti.IsLocalGaloisGroup.existsUnique_unramifiedChar`: for every
+  $`r \in \mathbb{Q} / \mathbb{Z}` there is exactly one character of $`\Gamma` trivial on inertia
+  with value $`r` at an arithmetic Frobenius element.
 
 ## Provenance
 
-Adapted from `New.IsLocalGalois.frobenius_spec`, `New.IsLocalGalois.exists_isFrob`,
-`New.IsLocalGalois.denseRange_frob_pow_mul_inertia`, `New.IsLocalGalois.isIntegral_valRingBelow`,
-`New.valuation_residueCard_lt_one` and `New.existsUnique_unramified_char` in
-`grh/src/Lib/ClassField/Places/LocalFields.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), here proved from the prime-level profinite Frobenius
-results of `TauCeti/RingTheory/Invariant/Profinite/Frobenius.lean` and Tau Ceti's mod `N`
-cyclotomic character at a place.
+Adapted from the source's Frobenius specification lemma, the source's version of
+{forward}`TauCeti.IsLocalGaloisGroup.exists_isFrob`, the source's density lemma for Frobenius powers
+times inertia, the source's integrality lemma over the valuation ring below, the source's lemma that
+the residue cardinality has valuation less than one and the source's unique existence lemma for
+unramified characters in [grh/src/Lib/ClassField/Places/LocalFields.lean][LocalFields] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), here proved from the prime-level profinite Frobenius results of
+{module}`TauCeti.RingTheory.Invariant.Profinite.Frobenius` and Tau Ceti's mod $`N` cyclotomic
+character at a place.
+
+[LocalFields]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Places/LocalFields.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,7 +80,7 @@ variable {Γ K Ω : Type*} [Group Γ] [TopologicalSpace Γ] [Field K] [Field Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L : IsLocalGaloisGroup Γ K A]
 
 include L in
-/-- The order `q` of the residue field of `A ∩ K` is a nonunit of `A`. -/
+/-- The order $`q` of the residue field of $`A \cap K` is a nonunit of {lean}`A`. -/
 private theorem natCast_residueCard_mem_nonunits : (residueCard K A : Ω) ∈ A.nonunits := by
   have : Fintype (ResidueField (A.comap (algebraMap K Ω))) := .ofFinite _
   rw [← map_natCast (algebraMap K Ω), ← ValuationSubring.mem_nonunits_comap]
@@ -80,15 +92,17 @@ private theorem natCast_residueCard_mem_nonunits : (residueCard K A : Ω) ∈ A.
 
 variable (Γ K) in
 include L in
-/-- Every element of `Γ` maps `A` to itself, so `A` is a `Γ`-invariant subring of `Ω`. Not an
-instance, as `K` cannot be inferred; the action of `Γ` on `A` is the induced one. -/
+/-- Every element of {lean}`Γ` maps {lean}`A` to itself, so {lean}`A` is a {lean}`Γ`-invariant
+subring of {lean}`Ω`. Not an instance, as {lean}`K` cannot be inferred; the action of {lean}`Γ` on
+{lean}`A` is the induced one. -/
 theorem isInvariantSubring : IsInvariantSubring Γ A.toSubring :=
   ⟨fun g _ hx ↦ A.smul_mem_of_mem_decompositionGroup Γ (L.mem_decompositionGroup g) hx⟩
 
 variable (K) in
 include L in
-/-- An element of `Γ` is an arithmetic Frobenius element at the maximal ideal of `A` over `A ∩ K`
-exactly when it is a Frobenius element of `A` for the order `q` of the residue field of `A ∩ K`. -/
+/-- An element of {lean}`Γ` is an arithmetic Frobenius element at the maximal ideal of {lean}`A`
+over $`A \cap K` exactly when it is a Frobenius element of {lean}`A` for the order $`q` of the
+residue field of $`A \cap K`. -/
 theorem isArithFrobAt_iff_isFrob [IsInvariantSubring Γ A.toSubring] {σ : Γ} :
     IsArithFrobAt (A.comap (algebraMap K Ω)) σ (maximalIdeal A) ↔
       A.IsFrob Γ (residueCard K A) σ := by
@@ -99,7 +113,7 @@ theorem isArithFrobAt_iff_isFrob [IsInvariantSubring Γ A.toSubring] {σ : Γ} :
     fun h x ↦ ValuationSubring.coe_mem_nonunits_iff.1 (h x x.property)⟩
 
 include L in
-/-- Existence half of `existsUnique_unramifiedChar`. -/
+/-- Existence half of {forward}`existsUnique_unramifiedChar`. -/
 private theorem exists_unramifiedChar {φ : Γ} (hφ : A.IsFrob Γ (residueCard K A) φ)
     (r : AddCircle (1 : ℚ)) :
     ∃ χ : Additive Γ →+ AddCircle (1 : ℚ), IsOpen (χ.ker : Set (Additive Γ)) ∧
@@ -151,9 +165,9 @@ private theorem exists_unramifiedChar {φ : Γ} (hφ : A.IsFrob Γ (residueCard 
     rw [hφ', he, ← AddCircle.coe_zsmul, zsmul_eq_mul, mul_one_div, Rat.num_div_den]
 
 variable (K) in
-/-- **Arithmetic Frobenius elements exist.** For a henselian local field datum, some `φ : Γ` is a
-Frobenius element for the order `q` of the residue field of `A ∩ K`: `φ • x - x ^ q` lies in the
-maximal ideal of `A` for every `x ∈ A`. -/
+/-- *Arithmetic Frobenius elements exist.* For a henselian local field datum, some
+$`\varphi : \Gamma` is a Frobenius element for the order $`q` of the residue field of $`A \cap K`:
+$`\varphi \cdot x - x^q` lies in the maximal ideal of {lean}`A` for every $`x \in A`. -/
 theorem exists_isFrob : ∃ φ : Γ, A.IsFrob Γ (residueCard K A) φ := by
   have := isInvariantSubring Γ K (A := A)
   let : TopologicalSpace A := ⊥
@@ -163,8 +177,9 @@ theorem exists_isFrob : ∃ φ : Γ, A.IsFrob Γ (residueCard K A) φ := by
     (maximalIdeal A)
   exact ⟨σ, (isArithFrobAt_iff_isFrob K).1 hσ⟩
 
-/-- **A Frobenius element and inertia are dense.** For an arithmetic Frobenius element `φ`, the
-products `φ ^ n * i` with `n : ℕ` and `i` in the inertia group of `A` are dense in `Γ`. -/
+/-- *A Frobenius element and inertia are dense.* For an arithmetic Frobenius element {lean}`φ`, the
+products $`\varphi^n \cdot i` with $`n : \mathbb{N}` and $`i` in the inertia group of {lean}`A` are
+dense in {lean}`Γ`. -/
 theorem denseRange_pow_mul_inertiaGroup {φ : Γ} (hφ : A.IsFrob Γ (residueCard K A) φ) :
     DenseRange fun p : ℕ × A.inertiaGroup Γ ↦ φ ^ p.1 * (p.2 : Γ) := by
   have := isInvariantSubring Γ K (A := A)
@@ -192,8 +207,9 @@ theorem denseRange_pow_mul_inertiaGroup {φ : Γ} (hφ : A.IsFrob Γ (residueCar
 
 variable (Γ) in
 include L in
-/-- **`A` is integral over `A ∩ K`.** For a henselian local field datum, every element of `A` is
-integral over the valuation subring `A ∩ K = A.comap (algebraMap K Ω)` of `K`. -/
+/-- *{lean}`A` is integral over $`A \cap K`.* For a henselian local field datum, every element of
+{lean}`A` is integral over the valuation subring $`A \cap K` = {lean}`A.comap (algebraMap K Ω)` of
+{lean}`K`. -/
 theorem isIntegral_comap {x : Ω} (hx : x ∈ A) : IsIntegral (A.comap (algebraMap K Ω)) x := by
   have := isInvariantSubring Γ K (A := A)
   let : TopologicalSpace A := ⊥
@@ -206,9 +222,11 @@ theorem isIntegral_comap {x : Ω} (hx : x ∈ A) : IsIntegral (A.comap (algebraM
       algebraMap (A.comap (algebraMap K Ω)) Ω := RingHom.ext coe_algebraMap_comap
   simpa [Polynomial.hom_eval₂, he] using congrArg A.subtype hpx
 
-/-- **Unramified characters.** For an arithmetic Frobenius element `φ` and `r ∈ ℚ ⧸ ℤ`, there is
-exactly one character `χ : Γ → ℚ ⧸ ℤ` with open kernel (a continuous character for the discrete
-topology on `ℚ ⧸ ℤ`) that vanishes on the inertia group of `A` and takes the value `r` at `φ`. -/
+/-- *Unramified characters.* For an arithmetic Frobenius element {lean}`φ` and
+$`r \in \mathbb{Q} / \mathbb{Z}`, there is exactly one character
+$`\chi : \Gamma \to \mathbb{Q} / \mathbb{Z}` with open kernel (a continuous character for the
+discrete topology on $`\mathbb{Q} / \mathbb{Z}`) that vanishes on the inertia group of {lean}`A` and
+takes the value {lean}`r` at {lean}`φ`. -/
 theorem existsUnique_unramifiedChar {φ : Γ} (hφ : A.IsFrob Γ (residueCard K A) φ)
     (r : AddCircle (1 : ℚ)) :
     ∃! χ : Additive Γ →+ AddCircle (1 : ℚ), IsOpen (χ.ker : Set (Additive Γ)) ∧

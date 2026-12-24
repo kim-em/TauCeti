@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.FieldTheory.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect fraction fields and imperfect fields
 
-The fraction field of a perfect ring is perfect: `a / b = (a ^ (1 / p) / b ^ (1 / p)) ^ p`.
+The fraction field of a perfect ring is perfect: $`a / b = (a^{1 / p} / b^{1 / p})^p`.
 
-A field `k` of exponential characteristic `p` that is not perfect has prime characteristic `p`
-and an element `t` that is not a `p`-th power. Such a witness supplies irreducible, purely
-inseparable polynomials over imperfect fields: `T ^ p - t` is irreducible over `k`
-(Mathlib's `irreducible_X_pow_sub_C_of_prime`), but it is the `p`-th power `(T - θ) ^ p` over a
-field containing a `p`-th root `θ` of `t`. This is how counterexamples that need imperfectness are
-built.
+A field $`k` of exponential characteristic $`p` that is not perfect has prime characteristic $`p`
+and an element $`t` that is not a $`p`-th power. Such a witness supplies irreducible, purely
+inseparable polynomials over imperfect fields: $`T^p - t` is irreducible over $`k` (Mathlib's
+{name}`irreducible_X_pow_sub_C_of_prime`), but it is the $`p`-th power $`(T - \theta)^p` over a
+field containing a $`p`-th root $`\theta` of $`t`. This is how counterexamples that need
+imperfectness are built.
 
-* `IsFractionRing.perfectRing`: the fraction field of a perfect ring is perfect.
-* `TauCeti.prime_and_exists_forall_pow_ne_of_not_perfectField`: `p` is prime and some `t : k` is
-  not a `p`-th power.
+* {forward}`IsFractionRing.perfectRing`: the fraction field of a perfect ring is perfect.
+* {forward}`TauCeti.prime_and_exists_forall_pow_ne_of_not_perfectField`: $`p` is prime and some
+  $`t : k` is not a $`p`-th power.
 -/
 
 public section
 
-/-- **The fraction field of a perfect ring is perfect**: every `a / b` is the `p`-th power of
-`a ^ (1 / p) / b ^ (1 / p)`. -/
+/-- *The fraction field of a perfect ring is perfect*: every $`a / b` is the {lean}`p`-th power of
+$`a^{1 / p} / b^{1 / p}`. -/
 theorem IsFractionRing.perfectRing (R : Type*) {K : Type*} [CommRing R] [Field K] [Algebra R K]
     [IsFractionRing R K] (p : ℕ) [ExpChar R p] [PerfectRing R p] : PerfectRing K p :=
   have := expChar_of_injective_algebraMap (IsFractionRing.injective R K) p
@@ -40,8 +43,8 @@ theorem IsFractionRing.perfectRing (R : Type*) {K : Type*} [CommRing R] [Field K
 
 namespace TauCeti
 
-/-- An imperfect field `k` of exponential characteristic `p` has prime characteristic `p` and an
-element `t` that is not a `p`-th power. -/
+/-- An imperfect field {lean}`k` of exponential characteristic {lean}`p` has prime characteristic
+{lean}`p` and an element $`t` that is not a {lean}`p`-th power. -/
 theorem prime_and_exists_forall_pow_ne_of_not_perfectField {k : Type*} [Field k] (p : ℕ)
     [ExpChar k p] (hk : ¬PerfectField k) : p.Prime ∧ ∃ t : k, ∀ b : k, b ^ p ≠ t := by
   -- Since `k` is not perfect, its Frobenius map is not surjective.

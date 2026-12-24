@@ -18,40 +18,42 @@ set_option doc.verso true
 /-!
 # Naturality of the cyclotomic character and of the cyclotomic orientation
 
-For a field extension $`L/K`, Mathlib's map `Field.absoluteGaloisGroup.mapOfAlgebra K L : G_L → G_K`
-restricts automorphisms along an embedding $`K^{alg} \to L^{alg}` of algebraic closures. The
-embedding identifies the $`p`-power roots of unity of $`K^{alg}` with those of $`L^{alg}`, so the
-cyclotomic character is natural:
+For a field extension $`L/K`, Mathlib's map {name}`Field.absoluteGaloisGroup.mapOfAlgebra`
+$`(K, L) : G_L \to G_K` restricts automorphisms along an embedding $`K^{alg} \to L^{alg}` of
+algebraic closures. The embedding identifies the $`p`-power roots of unity of $`K^{alg}` with those
+of $`L^{alg}`, so the cyclotomic character is natural:
 
-```
-χ_K (mapOfAlgebra K L g) = χ_L g.
-```
+$$`\chi_K(\operatorname{mapOfAlgebra}(K, L, g)) = \chi_L(g).`
 
 If $`K` contains a primitive $`p`th root of unity, so does $`L`, and both maximal pro-$`p` Galois
 groups carry the cyclotomic orientation {forward_lean (ns := TauCeti)}`cyclotomicOrientation`. A
 continuous homomorphism $`f : G_L \to G_K` compatible with the two cyclotomic characters induces
-`maximalProPQuotient.map f : G_L(p) → G_K(p)`, and the orientation of $`G_K(p)` pulls back to that
-of $`G_L(p)` along it. This applies to $`\operatorname{mapOfAlgebra}(K, L)` for an arbitrary
-extension, and to the embedding
+{name}`TauCeti.maximalProPQuotient.map` $`f : G_L(p) \to G_K(p)`, and the orientation of $`G_K(p)`
+pulls back to that of $`G_L(p)` along it. This applies to $`\operatorname{mapOfAlgebra}(K, L)` for
+an arbitrary extension, and to the embedding
 $`\operatorname{absoluteGaloisGroupExtend}(K, L, \sigma) : G_L \to G_K` of a finite extension.
 
-For an isomorphism of fields `e : K ≃+* L`, the map of absolute Galois groups is an isomorphism
-`absoluteGaloisGroupMapEquiv e : G_L ≃ₜ* G_K`, hence so is the induced map
-`maximalProPQuotient.congr (absoluteGaloisGroupMapEquiv e) : G_L(p) ≃ₜ* G_K(p)`, and it carries the
-cyclotomic orientation of $`G_L(p)` to that of $`G_K(p)`. A marked presentation of $`G_K(p)`, that
-is, an isomorphism `m : G_K(p) ≃ₜ* P` onto a presented group together with the values
-`cyclotomicOrientation p K hmu (m.symm x)` on its generators, therefore transports to the marked
-presentation `(maximalProPQuotient.congr (absoluteGaloisGroupMapEquiv e)).trans m` of $`G_L(p)` with
-the same values
+For an isomorphism of fields $`e : K \simeq_{+*} L`, the map of absolute Galois groups is an
+isomorphism $`\operatorname{absoluteGaloisGroupMapEquiv}(e) : G_L \simeq_{\mathrm{t}*} G_K`, hence
+so is the induced map {name}`TauCeti.maximalProPQuotient.congr`
+$`(\operatorname{absoluteGaloisGroupMapEquiv}(e)) : G_L(p) \simeq_{\mathrm{t}*} G_K(p)`, and it
+carries the cyclotomic orientation of $`G_L(p)` to that of $`G_K(p)`. A marked presentation of
+$`G_K(p)`, that is, an isomorphism $`m : G_K(p) \simeq_{\mathrm{t}*} P` onto a presented group
+together with the values $`\operatorname{cyclotomicOrientation}(p, K, \mathit{hmu}, m^{-1}(x))` on
+its generators, therefore transports to the marked presentation
+$`m \circ \operatorname{maximalProPQuotient.congr}(\operatorname{absoluteGaloisGroupMapEquiv}(e))`
+of $`G_L(p)` with the same values
 ({forward (full := TauCeti.cyclotomicOrientation_maximalProPQuotient_congr_symm)}`cyclotomicOrientation_maximalProPQuotient_congr_symm`).
 When $`e` is an isomorphism of finite extensions of $`\mathbb{Q}_p`, the degree and the number of
 $`p`-power roots of unity, which determine the relator, are also preserved
-({name}`LinearEquiv.finrank_eq`, `localRootOfUnityOrder_eq_of_ringEquiv`).
+({name}`LinearEquiv.finrank_eq`,
+{name (scope := "TauCeti.NumberTheory.LocalField.RootsOfUnity.Tower")}`TauCeti.localRootOfUnityOrder_eq_of_ringEquiv`).
 
-The cyclotomic character is also preserved by the model `AlgEquiv.restrictScalarsAutCongr K ι` of
-$`\operatorname{Gal}(\Omega/K)` inside $`\operatorname{Gal}(\Omega'/F)` given by an isomorphism
-`ι : Ω ≃ₐ[F] Ω'`; for `Ω = AlgebraicClosure K` the character of $`\sigma` is
-$`\operatorname{localCyclotomicCharacter}(p, K, \sigma)`.
+The cyclotomic character is also preserved by the model
+{name}`AlgEquiv.restrictScalarsAutCongr` $`(K, \iota)` of $`\operatorname{Gal}(\Omega/K)` inside
+$`\operatorname{Gal}(\Omega'/F)` given by an isomorphism
+$`\iota : \Omega \simeq_{F\text{-alg}} \Omega'`; for $`\Omega = \operatorname{AlgebraicClosure}(K)`
+the character of $`\sigma` is $`\operatorname{localCyclotomicCharacter}(p, K, \sigma)`.
 
 ## Main results
 
@@ -83,7 +85,7 @@ section Map
 variable {K L : Type*} [Field K] [Field L]
 
 /-- *The cyclotomic character along a map of absolute Galois groups.* For a {lean}`K`-embedding
-`τ : Kˢ →ₐ[K] Lˢ` of separable closures, the cyclotomic character of
+$`\tau` from $`K^s` to $`L^s` of separable closures, the cyclotomic character of
 $`g \in \operatorname{Gal}(L^s/L)` is that of its image {lean}`absoluteGaloisGroupMap τ g` in
 $`\operatorname{Gal}(K^s/K)`. -/
 theorem cyclotomicCharacter_absoluteGaloisGroupMap [Algebra K L]
@@ -110,8 +112,8 @@ theorem cyclotomicOrientation_maximalProPQuotient_map (hmuK : ∃ ζ : K, IsPrim
   | H g => simp [hχ]
 
 /-- *The cyclotomic orientation is preserved by an isomorphism of fields* {lean}`e : K ≃+* L`: the
-induced isomorphism `G_L(p) ≃ₜ* G_K(p)` carries the cyclotomic orientation of $`G_L(p)` to that of
-$`G_K(p)`. -/
+induced isomorphism $`G_L(p) \simeq_{\mathrm{t}*} G_K(p)` carries the cyclotomic orientation of
+$`G_L(p)` to that of $`G_K(p)`. -/
 @[simp]
 theorem cyclotomicOrientation_maximalProPQuotient_congr (e : K ≃+* L)
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p) (x : absoluteGaloisGroupProP p L) :
@@ -123,9 +125,10 @@ theorem cyclotomicOrientation_maximalProPQuotient_congr (e : K ≃+* L)
     rw [maximalProPQuotient.congr_mk, maximalProPQuotient.mk_apply, cyclotomicOrientation_mk,
       cyclotomicOrientation_mk, absoluteGaloisGroupMapEquiv_apply, localCyclotomicCharacter_map]
 
-/-- *The cyclotomic orientation is preserved by an isomorphism of fields*, read through the
-inverse of the induced isomorphism `G_L(p) ≃ₜ* G_K(p)`. This is the form in which the values of the
-orientation on the generators of a marked presentation of $`G_K(p)` transport to $`G_L(p)`. -/
+/-- *The cyclotomic orientation is preserved by an isomorphism of fields*, read through the inverse
+of the induced isomorphism $`G_L(p) \simeq_{\mathrm{t}*} G_K(p)`. This is the form in which the
+values of the orientation on the generators of a marked presentation of $`G_K(p)` transport to
+$`G_L(p)`. -/
 @[simp]
 theorem cyclotomicOrientation_maximalProPQuotient_congr_symm (e : K ≃+* L)
     (hmu : ∃ ζ : L, IsPrimitiveRoot ζ p) (x : absoluteGaloisGroupProP p K) :

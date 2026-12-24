@@ -9,21 +9,24 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 import Mathlib.Algebra.Polynomial.Eval.Subring
 import Mathlib.Algebra.Polynomial.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials over purely inseparable extensions
 
-Over a purely inseparable extension `L / K` in exponential characteristic `p`, taking a common
-`p`-power exponent across the coefficients of any `Q : L[X]` shows that some `Q ^ p ^ n` is mapped
-from `K[X]` (`Polynomial.exists_map_eq_pow_expChar_pow_of_isPurelyInseparable`).
+Over a purely inseparable extension $`L / K` in exponential characteristic $`p`, taking a common
+$`p`-power exponent across the coefficients of any $`Q : L[X]` shows that some $`Q^{p^n}` is mapped
+from $`K[X]` ({forward}`Polynomial.exists_map_eq_pow_expChar_pow_of_isPurelyInseparable`).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Over a purely inseparable extension `L / K` in exponential characteristic `p`, some `p ^ n`-th
-power of any polynomial `Q : L[X]` is mapped from a polynomial over `K`. -/
+/-- Over a purely inseparable extension $`L / K` in exponential characteristic {lean}`p`, some
+$`p^n`-th power of any polynomial $`Q : L[X]` is mapped from a polynomial over {lean}`K`. -/
 theorem exists_map_eq_pow_expChar_pow_of_isPurelyInseparable {L : Type*} [CommRing L] [IsDomain L]
     (Q : L[X]) (K : Type*) [Field K] [Algebra K L] [IsPurelyInseparable K L]
     (p : ℕ) [ExpChar K p] :

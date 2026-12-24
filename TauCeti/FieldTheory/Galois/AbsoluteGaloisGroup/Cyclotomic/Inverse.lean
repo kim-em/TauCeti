@@ -14,33 +14,36 @@ set_option doc.verso true
 # The inverse cyclotomic character on subgroups of an absolute Galois group
 
 Restrict the inverse $`\mathcal{l}`-adic cyclotomic character of a field $`F` to a subgroup $`H` of
-`Gal(AlgebraicClosure F/F)` (in particular, the fixing subgroup `E.fixingSubgroup` of an
-intermediate field $`E`), and extend its coefficients along a ring homomorphism `ℚ_[ℓ] →+* K`. The
-resulting character is invariant under the normalizer of $`H`, is continuous when the coefficient
-map is continuous, and has infinite range in every nontrivial coefficient semiring whenever $`H` has
-infinite image under $`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)`.
+$`\operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)` (in particular, the fixing subgroup
+{name}`IntermediateField.fixingSubgroup` of an intermediate field $`E`), and extend its
+coefficients along a ring homomorphism $`\mathbb{Q}_{\ell} \to K`. The resulting character is
+invariant under the normalizer of $`H`, is continuous when the coefficient map is continuous, and
+has infinite range in every nontrivial coefficient semiring whenever $`H` has infinite image under
+$`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)`.
 
-Unlike `TauCeti.cyclotomicPow` (a continuous character of the full absolute Galois group with values
-in the units $`A^x` of a topological `ℤ_[ℓ]`-algebra $`A`),
-{forward}`TauCeti.inverseCyclotomicCharacter` is defined on an arbitrary subgroup
-`H ≤ Gal(AlgebraicClosure F/F)` with arbitrary coefficients `ℚ_[ℓ] →+* K` so that conjugation by
+Unlike
+{name (scope := "TauCeti.NumberTheory.GaloisRepresentation.TateTwist")}`TauCeti.cyclotomicPow` (a
+continuous character of the full absolute Galois group with values in the units $`A^x` of a
+topological $`\mathbb{Z}_{\ell}`-algebra $`A`), {forward}`TauCeti.inverseCyclotomicCharacter` is
+defined on an arbitrary subgroup $`H \le \operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)`
+with arbitrary coefficients $`\mathbb{Q}_{\ell} \to K` (a ring homomorphism) so that conjugation by
 normalizer elements (such as a lift of complex conjugation preserving an intermediate field) acts on
 its domain.
 
 ## Main definitions
 
 * {forward}`TauCeti.inverseCyclotomicCharacter`: the inverse $`\mathcal{l}`-adic cyclotomic
-  character on a subgroup `H ≤ Gal(AlgebraicClosure F/F)`, with coefficients mapped along
-  `ι : ℚ_[ℓ] →+* K`.
+  character on a subgroup $`H \le \operatorname{Gal}(\operatorname{AlgebraicClosure}(F)/F)`, with
+  coefficients mapped along $`\iota : \mathbb{Q}_{\ell} \to K` (a ring homomorphism).
 
 ## Main results
 
 * {forward}`TauCeti.inverseCyclotomicCharacter_apply`: pointwise evaluation of the inverse
   cyclotomic character.
 * {forward}`TauCeti.inverseCyclotomicCharacter_eq_comp`: factorization through $`\iota` and the
-  `ℚ_[ℓ]`-valued character.
+  $`\mathbb{Q}_{\ell}`-valued character.
 * {forward}`TauCeti.continuous_inverseCyclotomicCharacter`: continuity for any continuous
-  `ι : ℚ_[ℓ] →+* K`.
+  $`\iota : \mathbb{Q}_{\ell} \to K` (a ring homomorphism).
 * {forward}`TauCeti.inverseCyclotomicCharacter_normalizerMonoidHom`: invariance under conjugation by
   elements normalizing $`H`.
 * {forward}`TauCeti.infinite_range_inverseCyclotomicCharacter`: infinite image in any nontrivial
@@ -49,11 +52,11 @@ its domain.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207:
-  [src/Lib/GaloisRep/Main/SelmerModules.lean][SelmerModules] (`cyclotomicInv`) and
-  [src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses]
-  (`continuous_cyclotomicInv`), generalized here to an arbitrary base field, subgroup and
+  [src/Lib/GaloisRep/Main/SelmerModules.lean][SelmerModules] (the source's inverse cyclotomic
+  character) and [src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses]
+  (the source's continuity lemma for it), generalized here to an arbitrary base field, subgroup and
   coefficient ring homomorphism.
 
 [SelmerModules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SelmerModules.lean

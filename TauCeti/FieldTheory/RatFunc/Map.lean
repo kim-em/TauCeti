@@ -7,26 +7,32 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import TauCeti.FieldTheory.RatFunc.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps of rational function fields
 
-For integral domains `K` and `L`, a ring isomorphism `σ : K ≃+* L` induces the isomorphism
-`TauCeti.RatFunc.mapRingEquiv σ : RatFunc K ≃+* RatFunc L`. It applies `σ` to the coefficients
-and fixes `X`. In particular, automorphisms of the constant field act on its rational function
-field. For an injective algebra map, `TauCeti.ratFuncMapRingHom K L` gives the corresponding
+For integral domains $`K` and $`L`, a ring isomorphism $`\sigma : K \simeq_{+*} L` induces the
+ring isomorphism {forward}`TauCeti.RatFunc.mapRingEquiv` applied to $`\sigma`, of type
+$`K(X) \simeq_{+*} L(X)`. It applies $`\sigma` to the coefficients and fixes $`X`. In particular,
+automorphisms of the constant field act on its rational function field. For an injective
+algebra map, {forward}`TauCeti.ratFuncMapRingHom` applied to $`K` and $`L` gives the corresponding
 homomorphism.
 
-Both constructions agree with Mathlib's `RatFunc.mapRingHom` on the induced polynomial maps.
+Both constructions agree with Mathlib's {name}`RatFunc.mapRingHom` on the induced polynomial maps.
 The tower lemmas compare the resulting maps into a common algebra by checking the images of
 the coefficients and the indeterminate.
 
-For example, let `F(X) → K(X)` be an `F`-algebra map sending `X` to `X`. If an automorphism of
-`K` fixes the image of `F` pointwise, its coefficient automorphism of `K(X)` fixes the image
-of `F(X)` pointwise (`RatFunc.mapRingEquiv_algebraMap_ratFunc`).
+For example, let $`F(X) \to K(X)` be an $`F`-algebra map sending $`X` to $`X`. If an automorphism of
+$`K` fixes the image of $`F` pointwise, its coefficient automorphism of $`K(X)` fixes the image
+of $`F(X)` pointwise ({forward}`RatFunc.mapRingEquiv_algebraMap_ratFunc`).
 
-`TauCeti.ratFuncMapAlgebra K L` packages `TauCeti.ratFuncMapRingHom K L` as an algebra structure
-`Algebra K(X) L(X)`, compatible with the constants by `TauCeti.isScalarTower_ratFuncMapAlgebra`.
+{forward}`TauCeti.ratFuncMapAlgebra` applied to $`K` and $`L` packages
+{forward}`TauCeti.ratFuncMapRingHom` applied to $`K` and $`L` as an algebra structure
+$`\operatorname{Algebra}(K(X), L(X))`, compatible with the constants by
+{forward}`TauCeti.isScalarTower_ratFuncMapAlgebra`.
 -/
 
 public section
@@ -51,20 +57,21 @@ theorem mapRingHom_algebraMap {G : Type*} [FunLike G K[X] L[X]] [RingHomClass G 
 
 /-! ## Coefficient isomorphisms -/
 
-/-- The isomorphism `K(X) ≃+* L(X)` induced by a ring isomorphism `σ : K ≃+* L`, applying `σ` to
-the coefficients and fixing `X`. -/
+/-- The isomorphism $`K(X) \simeq_{+*} L(X)` induced by a ring isomorphism {lean}`σ : K ≃+* L`,
+applying {lean}`σ` to the coefficients and fixing {name}`X`. -/
 noncomputable def mapRingEquiv (σ : K ≃+* L) : RatFunc K ≃+* RatFunc L :=
   IsFractionRing.ringEquivOfRingEquiv (Polynomial.mapEquiv σ)
 
 variable (σ : K ≃+* L)
 
-/-- On polynomials, the coefficient map of `σ` is `Polynomial.map σ`. -/
+/-- On polynomials, the coefficient map of {lean}`σ` is {lean}`Polynomial.map (σ : K →+* L)`. -/
 @[simp]
 theorem mapRingEquiv_algebraMap (p : K[X]) :
     mapRingEquiv σ (algebraMap K[X] (RatFunc K) p) = algebraMap L[X] (RatFunc L) (p.map σ) :=
   IsFractionRing.ringEquivOfRingEquiv_algebraMap _ p
 
-/-- The coefficient map of `σ` is Mathlib's `RatFunc.mapRingHom` of `Polynomial.mapRingHom σ`. -/
+/-- The coefficient map of {lean}`σ` is Mathlib's {name}`RatFunc.mapRingHom` of
+{lean}`Polynomial.mapRingHom (σ : K →+* L)`. -/
 theorem coe_mapRingEquiv : ⇑(mapRingEquiv σ) = mapRingHom (Polynomial.mapRingHom (σ : K →+* L))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _
       (Polynomial.map_injective _ σ.injective)) := by
@@ -77,12 +84,13 @@ theorem coe_mapRingEquiv : ⇑(mapRingEquiv σ) = mapRingHom (Polynomial.mapRing
 theorem mapRingEquiv_X : mapRingEquiv σ X = X := by
   rw [← algebraMap_X, mapRingEquiv_algebraMap, Polynomial.map_X, algebraMap_X]
 
-/-- The coefficient map acts on the constants by `σ`. -/
+/-- The coefficient map acts on the constants by {lean}`σ`. -/
 @[simp]
 theorem mapRingEquiv_C (c : K) : mapRingEquiv σ (C c) = C (σ c) := by
   rw [← algebraMap_C, mapRingEquiv_algebraMap, Polynomial.map_C, RingHom.coe_coe, algebraMap_C]
 
-/-- The coefficient map carries the image of `K` in `K(X)` onto the image of `L` along `σ`. -/
+/-- The coefficient map carries the image of {lean}`K` in $`K(X)` onto the image of {lean}`L` along
+{lean}`σ`. -/
 theorem mapRingEquiv_algebraMap_const (c : K) :
     mapRingEquiv σ (algebraMap K (RatFunc K) c) = algebraMap L (RatFunc L) (σ c) := by
   rw [algebraMap_eq_C, algebraMap_eq_C, mapRingEquiv_C]
@@ -93,7 +101,7 @@ theorem mapRingEquiv_refl : mapRingEquiv (RingEquiv.refl K) = RingEquiv.refl (Ra
   apply RingEquiv.toRingHom_injective
   exact IsFractionRing.ringHom_ext (A := K[X]) fun p ↦ by simp
 
-/-- The inverse of the coefficient map of `σ` is the coefficient map of `σ⁻¹`. -/
+/-- The inverse of the coefficient map of {lean}`σ` is the coefficient map of $`\sigma^{-1}`. -/
 @[simp]
 theorem mapRingEquiv_symm : (mapRingEquiv σ).symm = mapRingEquiv σ.symm := by
   have h : (Polynomial.mapEquiv σ).symm = Polynomial.mapEquiv σ.symm :=
@@ -137,8 +145,8 @@ section Hom
 variable (K L : Type*) [CommRing K] [CommRing L] [NoZeroDivisors L] [Algebra K L]
   [FaithfulSMul K L]
 
-/-- The coefficient map induced by an injective algebra map from `K` to a commutative ring
-`L` without zero divisors. -/
+/-- The coefficient map induced by an injective algebra map from {lean}`K` to a commutative ring
+{lean}`L` without zero divisors. -/
 noncomputable def ratFuncMapRingHom : RatFunc K →+* RatFunc L :=
   mapRingHom (Polynomial.mapRingHom (algebraMap K L))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _
@@ -151,12 +159,12 @@ theorem ratFuncMapRingHom_eq_mapRingHom :
         (Polynomial.map_injective _ (FaithfulSMul.algebraMap_injective K L))) := by
   rw [ratFuncMapRingHom]
 
-/-- The algebra structure induced by `TauCeti.ratFuncMapRingHom K L`. Choose it locally since
-`RatFunc L` can carry other `RatFunc K`-algebra structures. -/
+/-- The algebra structure induced by {lean}`TauCeti.ratFuncMapRingHom K L`. Choose it locally since
+{lean}`RatFunc L` can carry other {lean}`RatFunc K`-algebra structures. -/
 noncomputable abbrev ratFuncMapAlgebra : Algebra (RatFunc K) (RatFunc L) :=
   (ratFuncMapRingHom K L).toAlgebra
 
-/-- The algebra map of `TauCeti.ratFuncMapAlgebra` is `TauCeti.ratFuncMapRingHom`. -/
+/-- The algebra map of {name}`TauCeti.ratFuncMapAlgebra` is {name}`TauCeti.ratFuncMapRingHom`. -/
 @[simp]
 theorem algebraMap_ratFuncMapAlgebra :
     letI := ratFuncMapAlgebra K L
@@ -170,26 +178,27 @@ section Evaluation
 variable (K L : Type*) [CommRing K] [IsDomain K] [CommRing L] [IsDomain L] [Algebra K L]
   [FaithfulSMul K L]
 
-/-- On polynomials, `TauCeti.ratFuncMapRingHom` applies `Polynomial.map (algebraMap K L)`. -/
+/-- On polynomials, {name}`TauCeti.ratFuncMapRingHom` applies
+{lean}`Polynomial.map (algebraMap K L)`. -/
 @[simp]
 theorem ratFuncMapRingHom_algebraMap (p : K[X]) :
     ratFuncMapRingHom K L (algebraMap K[X] (RatFunc K) p) =
       algebraMap L[X] (RatFunc L) (p.map (algebraMap K L)) := by
   rw [ratFuncMapRingHom_eq_mapRingHom, RatFunc.mapRingHom_algebraMap, Polynomial.coe_mapRingHom]
 
-/-- `TauCeti.ratFuncMapRingHom` fixes the indeterminate `X`. -/
+/-- {name}`TauCeti.ratFuncMapRingHom` fixes the indeterminate {name}`X`. -/
 @[simp]
 theorem ratFuncMapRingHom_X : ratFuncMapRingHom K L X = X := by
   rw [← algebraMap_X, ratFuncMapRingHom_algebraMap, Polynomial.map_X, algebraMap_X]
 
-/-- `TauCeti.ratFuncMapRingHom` acts on constants via `algebraMap K L`. -/
+/-- {name}`TauCeti.ratFuncMapRingHom` acts on constants via {lean}`algebraMap K L`. -/
 @[simp]
 theorem ratFuncMapRingHom_C (c : K) :
     ratFuncMapRingHom K L (C c) = C (algebraMap K L c) := by
   rw [← algebraMap_C, ratFuncMapRingHom_algebraMap, Polynomial.map_C, algebraMap_C]
 
-/-- The coefficient-map algebra structure `TauCeti.ratFuncMapAlgebra` is compatible with the
-constants: `K → K(X) → L(X)` is `K → L → L(X)`. -/
+/-- The coefficient-map algebra structure {name}`TauCeti.ratFuncMapAlgebra` is compatible with the
+constants: $`K \to K(X) \to L(X)` is $`K \to L \to L(X)`. -/
 theorem isScalarTower_ratFuncMapAlgebra :
     letI := ratFuncMapAlgebra K L
     IsScalarTower K (RatFunc K) (RatFunc L) :=
@@ -211,8 +220,9 @@ variable {F Q : Type*} [CommSemiring F] [Semiring Q]
   [Algebra (RatFunc L) Q] [IsScalarTower L (RatFunc L) Q]
 
 variable [Algebra (RatFunc K) (RatFunc L)] [IsScalarTower K (RatFunc K) (RatFunc L)] in
-/-- Suppose the `K`-algebra map `K(X) → L(X)` sends `X` to `X`. If the route `K(X) → F → Q`
-sends `X` to the image of `X` from `L(X)`, the two routes agree on all of `K(X)`. -/
+/-- Suppose the {lean}`K`-algebra map $`K(X) \to L(X)` sends {name}`X` to {name}`X`. If the route
+$`K(X) \to F \to Q` sends {name}`X` to the image of {name}`X` from $`L(X)`, the two routes agree on
+all of $`K(X)`. -/
 theorem algebraMap_ratFunc_apply_eq
     (hX : algebraMap (RatFunc K) (RatFunc L) X = X)
     (hX' : algebraMap F Q (algebraMap (RatFunc K) F X) = algebraMap (RatFunc L) Q X)
@@ -230,16 +240,16 @@ variable (hX : algebraMap F Q (algebraMap (RatFunc K) F X) = algebraMap (RatFunc
 
 include hX
 
-/-- A polynomial over `K` has the same image in `Q` through `F` as through `L(X)` when both
-routes agree on `X`. -/
+/-- A polynomial over {lean}`K` has the same image in {lean}`Q` through {lean}`F` as through $`L(X)`
+when both routes agree on {name}`X`. -/
 theorem algebraMap_algebraMap_polynomial (p : K[X]) :
     algebraMap F Q (algebraMap (RatFunc K) F (algebraMap K[X] (RatFunc K) p)) =
       algebraMap (RatFunc L) Q (algebraMap L[X] (RatFunc L) (p.map (algebraMap K L))) := by
   simp only [← aeval_X_left_eq_algebraMap, ← Polynomial.aeval_algebraMap_apply, hX]
   rw [Polynomial.aeval_map_algebraMap]
 
-/-- If the two routes into `Q` agree on `X`, the coefficient homomorphism commutes with
-the algebra maps into `Q`. -/
+/-- If the two routes into {lean}`Q` agree on {name}`X`, the coefficient homomorphism commutes with
+the algebra maps into {lean}`Q`. -/
 theorem algebraMap_ratFuncMapRingHom [FaithfulSMul K L] (r : RatFunc K) :
     algebraMap (RatFunc L) Q (ratFuncMapRingHom K L r) =
       algebraMap F Q (algebraMap (RatFunc K) F r) := by
@@ -251,8 +261,8 @@ end Towers
 
 variable [Algebra (RatFunc K) (RatFunc L)] [IsScalarTower K (RatFunc K) (RatFunc L)]
 
-/-- A `K`-algebra map `K(X) → L(X)` sending `X` to `X` maps a polynomial over `K` to the same
-polynomial with its coefficients read in `L`. -/
+/-- A {lean}`K`-algebra map $`K(X) \to L(X)` sending {name}`X` to {name}`X` maps a polynomial over
+{lean}`K` to the same polynomial with its coefficients read in {lean}`L`. -/
 theorem algebraMap_ratFunc_algebraMap_polynomial
     (hX : algebraMap (RatFunc K) (RatFunc L) X = X)
     (f : K[X]) :
@@ -270,8 +280,9 @@ open TauCeti.RatFunc
 variable {F K : Type*} [CommRing F] [IsDomain F] [CommRing K] [IsDomain K] [Algebra F K]
   [Algebra (RatFunc F) (RatFunc K)] [IsScalarTower F (RatFunc F) (RatFunc K)]
 
-/-- A coefficient automorphism of `K(X)` whose automorphism `σ` of `K` fixes the image of `F`
-fixes the image of `F(X)`, for any `F`-algebra map `F(X) → K(X)` sending `X` to `X`. -/
+/-- A coefficient automorphism of $`K(X)` whose automorphism {lean}`σ` of {lean}`K` fixes the image
+of {lean}`F` fixes the image of $`F(X)`, for any {lean}`F`-algebra map $`F(X) \to K(X)` sending
+{name}`X` to {name}`X`. -/
 theorem mapRingEquiv_algebraMap_ratFunc
     (hX : algebraMap (RatFunc F) (RatFunc K) X = X)
     {σ : K ≃+* K} (hσ : ∀ c : F, σ (algebraMap F K c) = algebraMap F K c) (w : RatFunc F) :

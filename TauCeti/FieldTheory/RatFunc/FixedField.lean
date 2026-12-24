@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.Polynomial.Lifts
 public import TauCeti.FieldTheory.RatFunc.Map
 public import TauCeti.FieldTheory.RatFunc.NumDenom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of rational functions under coefficient endomorphisms
 
-`RatFunc.mem_range_mapRingHom_of_forall_fixed` descends a fixed rational function when every
-common fixed constant comes from the ground field. It lifts the normalized numerator and monic
-denominator via `Polynomial.mem_lifts_of_forall_map_eq`. The same criterion for an algebra map
-preserving the indeterminate is
-`TauCeti.RatFunc.mem_range_of_forall_mapRingHom_eq`.
+{forward}`RatFunc.mem_range_mapRingHom_of_forall_fixed` descends a fixed rational function when
+every common fixed constant comes from the ground field. It lifts the normalized numerator and monic
+denominator via {name}`Polynomial.mem_lifts_of_forall_map_eq`. The same criterion for an algebra map
+preserving the indeterminate is {forward}`TauCeti.RatFunc.mem_range_of_forall_mapRingHom_eq`.
 -/
 
 public section

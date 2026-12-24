@@ -12,20 +12,22 @@ import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Pure
 import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Trinomial
 import Mathlib.Tactic.ReduceModChar
 
+set_option doc.verso true
+
 /-!
 # Good and bad reductions of quintic resolvents
 
-The prime `3` is good for both `X⁵ - 2` and its sextic resolvent. In contrast, it is good for
-`X⁵ - 5X - 12` but bad for that polynomial's sextic resolvent: the latter reduces to
-`(X - 1)⁴ (X² + 1)`. The sextic is separable over `ℚ`, so the collision is introduced by
-reduction, rather than being inherited from characteristic zero.
+The prime $`3` is good for both $`X^5 - 2` and its sextic resolvent. In contrast, it is good for
+$`X^5 - 5X - 12` but bad for that polynomial's sextic resolvent: the latter reduces to
+$`(X - 1)^4 (X^2 + 1)`. The sextic is separable over $`\mathbb{Q}`, so the collision is introduced
+by reduction, rather than being inherited from characteristic zero.
 
 These examples show why avoiding the discriminant of the original polynomial does not
 suffice to apply a resolvent subgroup test over the residue field.
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991),
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991),
   equations (2) and (2′), for the sextics used here.
 -/
 
@@ -35,7 +37,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The prime `3` preserves separability of the pure quintic `X⁵ - 2` and its sextic resolvent. -/
+/-- The prime $`3` preserves separability of the pure quintic $`X^5 - 2` and its sextic resolvent.
+-/
 theorem isGoodPrime_quinticF20Spec_X_pow_five_sub_two_three :
     quinticF20Spec.IsGoodPrime (X ^ 5 - 2) 3 := by
   have hf : (X ^ 5 - 2 : ℤ[X]).Monic := by monicity!
@@ -61,7 +64,7 @@ theorem isGoodPrime_quinticF20Spec_X_pow_five_sub_two_three :
     rw [hder]
     exact isCoprime_one_right
 
-/-- Modulo `3`, the sextic of `X⁵ - 5X - 12` develops a quadruple root at `1`. -/
+/-- Modulo $`3`, the sextic of $`X^5 - 5X - 12` develops a quadruple root at $`1`. -/
 theorem map_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve_three :
     (resolventSextic (X ^ 5 - 5 * X - 12)).map (Int.castRingHom (ZMod 3)) =
       (X - 1) ^ 4 * (X ^ 2 + 1) := by
@@ -71,8 +74,8 @@ theorem map_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve_three :
   ring_nf
   reduce_mod_char
 
-/-- Although `3` avoids the quintic discriminant, it does not avoid the sextic discriminant.
-The resolvent over `ℚ` is separable, but its reduction is not. -/
+/-- Although $`3` avoids the quintic discriminant, it does not avoid the sextic discriminant.
+The resolvent over $`\mathbb{Q}` is separable, but its reduction is not. -/
 theorem isGoodPrime_and_not_isGoodPrime_quinticF20Spec_X_pow_five_sub_five_mul_X_sub_twelve :
     IsGoodPrime (X ^ 5 - 5 * X - 12) 3 ∧
       ¬ quinticF20Spec.IsGoodPrime (X ^ 5 - 5 * X - 12) 3 := by

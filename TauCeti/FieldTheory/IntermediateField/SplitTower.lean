@@ -7,18 +7,20 @@ module
 
 public import Mathlib.FieldTheory.LinearDisjoint
 
+set_option doc.verso true
+
 /-!
 # Split towers of fields
 
-An intermediate field `E` splits a tower `L / M / K` if it is linearly disjoint from `M`
-over `K` and their compositum is `L`. For algebraic towers this gives a multiplication
-isomorphism `E ⊗[K] M ≃ₐ[M] L`. Conversely, such an isomorphism gives a splitting when
-it extends the inclusion of `E` in `L`. The inclusion of `M` is built into the
-`M`-algebra structure via the right tensor factor.
+An intermediate field $`E` splits a tower $`L / M / K` if it is linearly disjoint from $`M` over
+$`K` and their compositum is $`L`. For algebraic towers this gives a multiplication isomorphism
+$`E \otimes_K M \simeq_{M\text{-alg}} L`. Conversely, such an isomorphism gives a splitting when it
+extends the inclusion of $`E` in $`L`. The inclusion of $`M` is built into the $`M`-algebra
+structure via the right tensor factor.
 
-This is the split tower of Temkin, *Tame distillation and desingularization by p-alterations*,
+This is the split tower of Temkin, _Tame distillation and desingularization by p-alterations_,
 Annals of Mathematics 186 (2017), §2.1.2. The multiplication isomorphism uses Mathlib's
-`Subalgebra.LinearDisjoint.mulMapLeftOfSupEqTop`.
+{name}`Subalgebra.LinearDisjoint.mulMapLeftOfSupEqTop`.
 -/
 
 public section
@@ -30,16 +32,17 @@ namespace IntermediateField
 variable {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
 variable {E M : IntermediateField K L}
 
-/-- An intermediate field `E` splits `L / M / K` if it is linearly disjoint from `M`
-over `K` and the two generate `L` as a field. -/
+/-- An intermediate field {lean}`E` splits $`L / M / K` if it is linearly disjoint from {lean}`M`
+over {lean}`K` and the two generate {lean}`L` as a field. -/
 @[mk_iff]
 structure IsTowerSplitting (E M : IntermediateField K L) : Prop where
-  /-- The complement `E` and the middle field `M` are linearly disjoint over `K`. -/
+  /-- The complement {lean}`E` and the middle field {lean}`M` are linearly disjoint over {lean}`K`.
+-/
   linearDisjoint : E.LinearDisjoint M
   /-- The compositum of the complement and the middle field is the ambient field. -/
   sup_eq_top : E ⊔ M = ⊤
 
-/-- The tower `L / M / K` is split if it has a splitting inside `L`. -/
+/-- The tower $`L / M / K` is split if it has a splitting inside {lean}`L`. -/
 def IsSplitTower (M : IntermediateField K L) : Prop :=
   ∃ E : IntermediateField K L, E.IsTowerSplitting M
 
@@ -54,7 +57,7 @@ theorem isSplitTower_iff :
 theorem isSplitTower_top : (⊤ : IntermediateField K L).IsSplitTower :=
   ⟨⊥, .mk (LinearDisjoint.bot_left K L _) (bot_sup_eq _)⟩
 
-/-- A `K`-algebra isomorphism of ambient fields transports a splitting to the image tower. -/
+/-- A {lean}`K`-algebra isomorphism of ambient fields transports a splitting to the image tower. -/
 theorem IsTowerSplitting.map (h : E.IsTowerSplitting M) (f : L ≃ₐ[K] L') :
     (E.map f.toAlgHom).IsTowerSplitting (M.map f.toAlgHom) where
   linearDisjoint := h.linearDisjoint.map f.toAlgHom

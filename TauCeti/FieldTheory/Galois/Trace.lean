@@ -13,34 +13,43 @@ import Mathlib.FieldTheory.Normal.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums and products of Galois automorphisms: the trace and the norm
 
-Mathlib's `trace_eq_sum_automorphisms` writes the trace of a finite Galois extension as the sum of
-its automorphisms, and `Algebra.norm_eq_prod_automorphisms` writes the norm as their product. This
-file states the first for an abstract finite Galois group and records consequences for a tower
-`K ⊆ L ⊆ M`.
+Mathlib's {name}`trace_eq_sum_automorphisms` writes the trace of a finite Galois extension as the
+sum of its automorphisms, and {name}`Algebra.norm_eq_prod_automorphisms` writes the norm as their
+product. This file states the first for an abstract finite Galois group and records consequences for
+a tower $`K \subseteq L \subseteq M`.
 
 ## Main results
 
-* `IsGaloisGroup.algebraMap_trace_eq_sum`: for a finite Galois group `G` of `L/K`, the trace of
-  `x` is the sum of the `g • x` over `g : G`.
-* `AlgEquiv.algebraMap_trace_eq_sum_pow_of_orderOf_eq_finrank`: the trace of an element in a finite
-  cyclic Galois extension is the sum of the powers of a generator.
-* `Algebra.trace_eq_zero_of_apply_eq_neg`: an element negated by an automorphism of order two has
-  trace zero.
-* `MonoidHom.prod_fiber_eq_prod_liftNormal_mul` (and `MonoidHom.sum_fiber_eq_sum_liftNormal_mul`):
-  for `f : Gal(M/K) → Gal(L/K)` compatible with the inclusion `L ⊆ M`, the fibre of `f` over `σ`
-  is the coset `σ.liftNormal M · Gal(M/L)`, so a product over it is a product over `Gal(M/L)`.
-* `MonoidHom.sum_fiber_apply_eq_algebraMap_trace`: for `f : Gal(M/K) → Gal(L/K)` compatible with the
-  inclusion `L ⊆ M`, the automorphisms in the fibre of `f` over `σ` sum to `σ ∘ Tr_{M/L}`, because
-  that fibre is a coset of `Gal(M/L)`.
-* `MonoidHom.prod_fiber_apply_eq_algebraMap_norm`: in the same situation, the product of the
-  conjugates `g z` over that fibre is `σ ∘ N_{M/L}`.
-* `Module.Basis.sum_traceDual_mul_apply`: for an `L`-basis `m` of a finite Galois extension `M/L`
-  with trace-dual basis `m*`, `∑ᵢ m*ᵢ · g(mᵢ)` is `1` if `g = 1` and `0` for every other
-  `g ∈ Gal(M/L)`, by Dedekind's independence of characters.
+* {forward}`IsGaloisGroup.algebraMap_trace_eq_sum`: for a finite Galois group $`G` of $`L/K`, the
+  trace of $`x` is the sum of the $`g \cdot x` over $`g : G`.
+* {forward}`AlgEquiv.algebraMap_trace_eq_sum_pow_of_orderOf_eq_finrank`: the trace of an element in
+  a finite cyclic Galois extension is the sum of the powers of a generator.
+* {forward}`Algebra.trace_eq_zero_of_apply_eq_neg`: an element negated by an automorphism of order
+  two has trace zero.
+* {forward}`MonoidHom.prod_fiber_eq_prod_liftNormal_mul` (and
+  {forward}`MonoidHom.sum_fiber_eq_sum_liftNormal_mul`): for
+  $`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+  $`L \subseteq M`, the fibre of $`f` over $`\sigma` is the coset
+  $`\operatorname{liftNormal}(\sigma, M) \cdot \operatorname{Gal}(M/L)`, so a product over it is a
+  product over $`\operatorname{Gal}(M/L)`.
+* {forward}`MonoidHom.sum_fiber_apply_eq_algebraMap_trace`: for
+  $`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+  $`L \subseteq M`, the automorphisms in the fibre of $`f` over $`\sigma` sum to
+  $`\sigma \circ \operatorname{Tr}_{M/L}`, because that fibre is a coset of
+  $`\operatorname{Gal}(M/L)`.
+* {forward}`MonoidHom.prod_fiber_apply_eq_algebraMap_norm`: in the same situation, the product of
+  the conjugates $`g(z)` over that fibre is $`\sigma \circ N_{M/L}`.
+* {forward}`Module.Basis.sum_traceDual_mul_apply`: for an $`L`-basis $`m` of a finite Galois
+  extension $`M/L` with trace-dual basis $`m^*`, $`\sum_i m^*_i \cdot g(m_i)` is $`1` if $`g = 1`
+  and $`0` for every other $`g \in \operatorname{Gal}(M/L)`, by Dedekind's independence of
+  characters.
 -/
 
 public section
@@ -52,8 +61,9 @@ namespace IsGaloisGroup
 variable (G K : Type*) {L : Type*} [Group G] [Field K] [Field L] [Algebra K L]
   [MulSemiringAction G L] [IsGaloisGroup G K L] [Fintype G]
 
-/-- For a finite Galois group `G` of `L/K`, the trace of `x` is the sum of the `g • x` over
-`g : G`. This is `trace_eq_sum_automorphisms` for an abstract Galois group. -/
+/-- For a finite Galois group {lean}`G` of $`L/K`, the trace of {lean}`x` is the sum of the
+$`g \cdot x` over $`g : G`. This is {name}`trace_eq_sum_automorphisms` for an abstract Galois group.
+-/
 theorem algebraMap_trace_eq_sum (x : L) :
     algebraMap K L (Algebra.trace K L x) = ∑ g : G, g • x := by
   have := finiteDimensional G K L
@@ -67,11 +77,11 @@ namespace Algebra
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- In a Galois extension `L/K`, the trace of an `x` negated by an automorphism `τ` of
-order two vanishes: the automorphisms `g` and `g τ` pair off and `g x + (g τ) x = 0`. In
-characteristic two this says that `τ`-fixed elements have trace zero. Both hypotheses on `τ` are
-needed in characteristic two, for `τ = 1` on `L = K = 𝔽₂` and for the Frobenius of `𝔽₈/𝔽₂`, of
-order three, each with `x = 1`. -/
+/-- In a Galois extension $`L/K`, the trace of an {lean}`x` negated by an automorphism {lean}`τ` of
+order two vanishes: the automorphisms $`g` and $`g \tau` pair off and $`g x + (g \tau) x = 0`. In
+characteristic two this says that {lean}`τ`-fixed elements have trace zero. Both hypotheses on
+{lean}`τ` are needed in characteristic two, for $`\tau = 1` on $`L = K = \mathbb{F}_2` and for the
+Frobenius of $`\mathbb{F}_8/\mathbb{F}_2`, of order three, each with $`x = 1`. -/
 theorem trace_eq_zero_of_apply_eq_neg [IsGalois K L] {τ : Gal(L/K)} (hτ : τ ≠ 1)
     (hττ : τ * τ = 1) {x : L} (hx : τ x = -x) : trace K L x = 0 := by
   by_cases hfin : FiniteDimensional K L
@@ -110,9 +120,11 @@ namespace MonoidHom
 variable {K L M : Type*} [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M] [Algebra L M]
   [IsScalarTower K L M]
 
-/-- **The fibre of restriction is a coset of `Gal(M/L)`**, in product form: for
-`f : Gal(M/K) → Gal(L/K)` compatible with the inclusion `L ⊆ M`, the product of `φ` over the
-fibre of `f` above `σ` is the product of `φ (σ.liftNormal M * τ)` over `τ ∈ Gal(M/L)`. -/
+/-- *The fibre of restriction is a coset of $`\operatorname{Gal}(M/L)`*, in product form: for
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+$`L \subseteq M`, the product of {lean}`φ` over the fibre of {lean}`f` above {lean}`σ` is the
+product of $`\varphi(\operatorname{liftNormal}(\sigma, M) \cdot \tau)` over
+$`\tau \in \operatorname{Gal}(M/L)`. -/
 theorem prod_fiber_eq_prod_liftNormal_mul {R : Type*} [CommMonoid R] [FiniteDimensional K M]
     [FiniteDimensional L M] [Normal K M] [DecidableEq Gal(L/K)] (f : Gal(M/K) →* Gal(L/K))
     (hf : ∀ g x, algebraMap L M (f g x) = g (algebraMap L M x)) (σ : Gal(L/K))
@@ -137,9 +149,11 @@ theorem prod_fiber_eq_prod_liftNormal_mul {R : Type*} [CommMonoid R] [FiniteDime
     f.prod_fiber_eq_prod_ker_mul_left hg₀]
   exact Fintype.prod_equiv e _ _ fun _ ↦ rfl
 
-/-- **The fibre of restriction is a coset of `Gal(M/L)`**, in sum form: for
-`f : Gal(M/K) → Gal(L/K)` compatible with the inclusion `L ⊆ M`, the sum of `φ` over the fibre
-of `f` above `σ` is the sum of `φ (σ.liftNormal M * τ)` over `τ ∈ Gal(M/L)`. -/
+/-- *The fibre of restriction is a coset of $`\operatorname{Gal}(M/L)`*, in sum form: for
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+$`L \subseteq M`, the sum of {lean}`φ` over the fibre of {lean}`f` above {lean}`σ` is the sum of
+$`\varphi(\operatorname{liftNormal}(\sigma, M) \cdot \tau)` over
+$`\tau \in \operatorname{Gal}(M/L)`. -/
 theorem sum_fiber_eq_sum_liftNormal_mul {R : Type*} [AddCommMonoid R] [FiniteDimensional K M]
     [FiniteDimensional L M] [Normal K M] [DecidableEq Gal(L/K)] (f : Gal(M/K) →* Gal(L/K))
     (hf : ∀ g x, algebraMap L M (f g x) = g (algebraMap L M x)) (σ : Gal(L/K))
@@ -150,9 +164,10 @@ theorem sum_fiber_eq_sum_liftNormal_mul {R : Type*} [AddCommMonoid R] [FiniteDim
     congrArg Multiplicative.toAdd
       (prod_fiber_eq_prod_liftNormal_mul f hf σ (Multiplicative.ofAdd ∘ φ))
 
-/-- For a finite Galois extension `M/K`, an intermediate field `L` and a homomorphism
-`f : Gal(M/K) → Gal(L/K)` compatible with the inclusion `L ⊆ M`, the automorphisms in the fibre of
-`f` over `σ` sum to `σ` composed with the trace of `M/L`. -/
+/-- For a finite Galois extension $`M/K`, an intermediate field {lean}`L` and a homomorphism
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+$`L \subseteq M`, the automorphisms in the fibre of {lean}`f` over {lean}`σ` sum to {lean}`σ`
+composed with the trace of $`M/L`. -/
 theorem sum_fiber_apply_eq_algebraMap_trace [FiniteDimensional K M] [IsGalois K M]
     [DecidableEq Gal(L/K)] (f : Gal(M/K) →* Gal(L/K))
     (hf : ∀ g x, algebraMap L M (f g x) = g (algebraMap L M x)) (σ : Gal(L/K)) (z : M) :
@@ -164,10 +179,11 @@ theorem sum_fiber_apply_eq_algebraMap_trace [FiniteDimensional K M] [IsGalois K 
     trace_eq_sum_automorphisms, map_sum]
   simp
 
-/-- For a finite Galois extension `M/K`, an intermediate field `L` and a homomorphism
-`f : Gal(M/K) → Gal(L/K)` compatible with the inclusion `L ⊆ M`, the product of the conjugates
-`g z` over the automorphisms `g` in the fibre of `f` over `σ` is `σ` applied to the norm of
-`M/L`. For `σ = 1` this is `Algebra.norm_eq_prod_automorphisms`. -/
+/-- For a finite Galois extension $`M/K`, an intermediate field {lean}`L` and a homomorphism
+$`f : \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` compatible with the inclusion
+$`L \subseteq M`, the product of the conjugates $`g(z)` over the automorphisms $`g` in the fibre of
+{lean}`f` over {lean}`σ` is {lean}`σ` applied to the norm of $`M/L`. For $`\sigma = 1` this is
+{name}`Algebra.norm_eq_prod_automorphisms`. -/
 theorem prod_fiber_apply_eq_algebraMap_norm [FiniteDimensional K M] [IsGalois K M]
     [DecidableEq Gal(L/K)] (f : Gal(M/K) →* Gal(L/K))
     (hf : ∀ g x, algebraMap L M (f g x) = g (algebraMap L M x)) (σ : Gal(L/K)) (z : M) :
@@ -182,10 +198,11 @@ theorem prod_fiber_apply_eq_algebraMap_norm [FiniteDimensional K M] [IsGalois K 
 end MonoidHom
 
 open Classical in
-/-- For an `L`-basis `m` of a finite Galois extension `M/L` and `g ∈ Gal(M/L)`, the sum
-`∑ᵢ m*ᵢ · g(mᵢ)` against the trace-dual basis is `1` if `g = 1` and `0` otherwise. This is
-Dedekind's independence of characters applied to
-`x = ∑ᵢ m*ᵢ · Tr(mᵢ x) = ∑_g (∑ᵢ m*ᵢ · g(mᵢ)) · g(x)`. -/
+/-- For an {lean}`L`-basis {lean}`m` of a finite Galois extension $`M/L` and
+$`g \in \operatorname{Gal}(M/L)`, the sum $`\sum_i m^*_i \cdot g(m_i)` against the trace-dual basis
+is $`1` if $`g = 1` and $`0` otherwise. This is Dedekind's independence of characters applied to
+$`x = \sum_i m^*_i \cdot \operatorname{Tr}(m_i x) = \sum_g \left(\sum_i m^*_i \cdot g(m_i)\right) \cdot g(x)`.
+-/
 theorem Module.Basis.sum_traceDual_mul_apply {L M : Type*} [Field L] [Field M] [Algebra L M]
     [FiniteDimensional L M] [IsGalois L M] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (m : Basis ι L M) (g : Gal(M/L)) :

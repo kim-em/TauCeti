@@ -18,27 +18,31 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Fintype.Card
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic roots in degree-two field extensions
 
-Over a finite field `F`, every quadratic `X² - t X + d` has a root in every quadratic field
-extension `E/F` (`TauCeti.exists_mul_self_eq_of_finite`). A root already in `F` maps into `E`.
-Otherwise the quadratic is irreducible, so `AdjoinRoot` is a degree-two extension and embeds
-into `E` by `FiniteField.nonempty_algHom_of_finrank_dvd`.
+Over a finite field $`F`, every quadratic $`X^2 - t X + d` has a root in every quadratic field
+extension $`E/F` ({forward}`TauCeti.exists_mul_self_eq_of_finite`). A root already in $`F` maps into
+$`E`. Otherwise the quadratic is irreducible, so {name}`AdjoinRoot` is a degree-two extension and
+embeds into $`E` by {name}`FiniteField.nonempty_algHom_of_finrank_dvd`.
 
-These roots supply the elliptic conjugacy normal forms of `GL₂(F)`. Their trace and norm are
-computed in `TauCeti.RingTheory.Norm.Quadratic`, where the formulas apply to arbitrary quadratic
-algebras over a field.
+These roots supply the elliptic conjugacy normal forms of $`\operatorname{GL}_2(F)`. Their trace and
+norm are computed in {module -checked}`TauCeti.RingTheory.Norm.Quadratic`, where the formulas apply
+to arbitrary quadratic algebras over a field.
 
-In a field `K` of degree at most two over `ℚ`, every element is a root of a quadratic polynomial
-with integer coefficients and nonzero leading coefficient (`TauCeti.exists_int_quadratic_eq_zero`):
-the three elements `1, x, x²` are linearly dependent. This makes the Hirzebruch–Jung streams of
-reduced elements of degree-two fields purely periodic.
+In a field $`K` of degree at most two over $`\mathbb{Q}`, every element is a root of a quadratic
+polynomial with integer coefficients and nonzero leading coefficient
+({forward}`TauCeti.exists_int_quadratic_eq_zero`): the three elements $`1, x, x^2` are linearly
+dependent. This makes the Hirzebruch–Jung streams of reduced elements of degree-two fields purely
+periodic.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 1.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 1.
 -/
 
 public section
@@ -82,8 +86,8 @@ theorem exists_mul_self_eq_of_finite [Finite F] (E : Type*) [Field E] [Algebra F
   simp only [map_add, map_sub, map_pow, map_mul, aeval_C, aeval_X] at hy
   exact ⟨y, by linear_combination hy⟩
 
-/-- In a field of degree at most two over `ℚ`, every element `x` is a root of an integral quadratic
-polynomial with nonzero leading coefficient. -/
+/-- In a field of degree at most two over $`\mathbb{Q}`, every element {lean}`x` is a root of an
+integral quadratic polynomial with nonzero leading coefficient. -/
 theorem exists_int_quadratic_eq_zero {K : Type*} [Field K] [CharZero K] [FiniteDimensional ℚ K]
     (hK : Module.finrank ℚ K ≤ 2) (x : K) :
     ∃ A B C : ℤ, A ≠ 0 ∧ (A : K) * x ^ 2 + B * x + C = 0 := by

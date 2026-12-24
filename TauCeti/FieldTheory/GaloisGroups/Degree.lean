@@ -9,16 +9,19 @@ public import Mathlib.FieldTheory.PolynomialGaloisGroup
 import Mathlib.Data.Finite.Perm
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of the root permutation representation
 
-This file records the degree bookkeeping for the faithful permutation representation of the
-Galois group of a polynomial. A separable polynomial has `natDegree` distinct roots in every
-extension over which it splits, so its intrinsic root set there admits a numbering by
-`Fin p.natDegree`. No numbering is chosen globally: the result is stated as a `Nonempty`
-equivalence, leaving later comparisons with reference permutation groups to carry their chosen
-numbering explicitly.
+This file records the degree bookkeeping for the faithful permutation representation of the Galois
+group of a polynomial. A separable polynomial has {name}`Polynomial.natDegree` distinct roots in
+every extension over which it splits, so its intrinsic root set there admits a numbering by
+$`\operatorname{Fin}(\operatorname{natDegree}(p))`. No numbering is chosen globally: the result is
+stated as a {name}`Nonempty` equivalence, leaving later comparisons with reference permutation
+groups to carry their chosen numbering explicitly.
 
 The Galois action is faithful over every splitting extension. Consequently its image has the same
 cardinality as the polynomial Galois group, and the Galois-group order divides the factorial of the
@@ -28,16 +31,16 @@ therefore solvable.
 
 ## Main results
 
-* `Polynomial.nonempty_rootSet_equiv_fin`: a separable polynomial's roots in an extension over which
-  it splits can be numbered by `Fin p.natDegree`.
-* `Polynomial.natCard_galActionHom_range`: the faithful Galois image has the order of the polynomial
-  Galois group.
-* `Polynomial.natCard_gal_dvd_factorial_card_rootSet`: the Galois-group order divides the factorial
-  of the number of distinct roots in any splitting extension.
-* `Polynomial.natCard_gal_dvd_factorial_natDegree`: the order of a polynomial's Galois group divides
-  the factorial of its degree.
-* `Polynomial.isSolvable_gal_of_natDegree_le_four`: a polynomial of degree at most four has a
-  solvable Galois group.
+* {forward}`Polynomial.nonempty_rootSet_equiv_fin`: a separable polynomial's roots in an extension
+  over which it splits can be numbered by $`\operatorname{Fin}(\operatorname{natDegree}(p))`.
+* {forward}`Polynomial.natCard_galActionHom_range`: the faithful Galois image has the order of the
+  polynomial Galois group.
+* {forward}`Polynomial.natCard_gal_dvd_factorial_card_rootSet`: the Galois-group order divides the
+  factorial of the number of distinct roots in any splitting extension.
+* {forward}`Polynomial.natCard_gal_dvd_factorial_natDegree`: the order of a polynomial's Galois
+  group divides the factorial of its degree.
+* {forward}`Polynomial.isSolvable_gal_of_natDegree_le_four`: a polynomial of degree at most four has
+  a solvable Galois group.
 -/
 public section
 
@@ -50,7 +53,7 @@ variable {F : Type u} [Field F]
 /-! ## Numbering the roots -/
 
 /-- A separable polynomial's roots in an extension over which it splits admit a numbering by
-`Fin p.natDegree`.
+{lean}`Fin p.natDegree`.
 
 Only existence is recorded: later statements choose a numbering locally, so the intrinsic root
 set is not equipped with a global order. -/
@@ -87,8 +90,9 @@ theorem natCard_gal_dvd_factorial_natDegree (p : F[X]) :
 
 /-! ## Solvability in degree at most four -/
 
-/-- **A polynomial of degree at most four has a solvable Galois group.** Neither separability nor
-irreducibility is needed. This is a statement about the group, not about `solvableByRad`. -/
+/-- *A polynomial of degree at most four has a solvable Galois group.* Neither separability nor
+irreducibility is needed. This is a statement about the group, not about
+{name (scope := "Mathlib.FieldTheory.AbelRuffini")}`solvableByRad`. -/
 theorem isSolvable_gal_of_natDegree_le_four {p : F[X]} (hp : p.natDegree ≤ 4) :
     Group.IsSolvable p.Gal := by
   have : Fact ((p.map (algebraMap F p.SplittingField)).Splits) := ⟨SplittingField.splits p⟩

@@ -14,32 +14,42 @@ import TauCeti.FieldTheory.Galois.SquareRoot.Basic
 import TauCeti.FieldTheory.Galois.SquareRoot.Character
 import TauCeti.RingTheory.DedekindDomain.Prufer
 import TauCeti.RingTheory.Valuation.Ramification.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local splitting criteria for square roots in decomposition groups
 
-Let `L/K` be a field extension, `A` a valuation subring of `L`, and `c ∈ L` with `c ^ 2 = x ∈ K`.
-If `g ∈ A.decompositionSubgroup K` and `A.valuation (1 - x * u ^ 2) < A.valuation 4` for some
-`u ∈ K`, then `g c = c`: otherwise `g` swaps `1 + c u` and `1 - c u`, forcing
-`A.valuation (1 + c u) = A.valuation (1 - c u)` and `A.valuation 4 ≤ A.valuation (1 - x u ^ 2)`.
+Let $`L/K` be a field extension, $`A` a valuation subring of $`L`, and $`c \in L` with
+$`c^2 = x \in K`. If $`g` in {name}`ValuationSubring.decompositionSubgroup` of $`A` over $`K` and
+$`\operatorname{val}_A(1 - x u^2) < \operatorname{val}_A(4)` for some $`u \in K`, then $`g(c) = c`:
+otherwise $`g` swaps $`1 + c u` and $`1 - c u`, forcing
+$`\operatorname{val}_A(1 + c u) = \operatorname{val}_A(1 - c u)` and
+$`\operatorname{val}_A(4) \le \operatorname{val}_A(1 - x u^2)`.
 
 ## Main results
 
-* `TauCeti.apply_eq_self_of_valuation_sub_mul_sq_lt`: if `c ^ 2 = x` and
-  `A.valuation (1 - x * u ^ 2) < A.valuation 4`, every `g ∈ A.decompositionSubgroup K` fixes `c`.
-* `TauCeti.apply_eq_self_of_valuation_sub_sq_lt`: Hensel form
-  `A.valuation (x - u ^ 2) < A.valuation (4 * u ^ 2)`.
-* `TauCeti.decompositionSubgroup_le_fixingSubgroup_adjoin_of_valuation_lt`: the decomposition
-  subgroup fixes `K⟮c⟯`.
-* `TauCeti.eq_one_of_apply_eq_zsmul_of_valuation_lt_of_mem_decompositionSubgroup`: the sign
-  character of `c` is trivial on `A.decompositionSubgroup K` under the valuation criterion.
-* `TauCeti.apply_eq_self_of_sub_mul_sq_mem_pow`: Dedekind domain ideal-power specialization.
+* {forward}`TauCeti.apply_eq_self_of_valuation_sub_mul_sq_lt`: if $`c^2 = x` and
+  $`\operatorname{val}_A(1 - x u^2) < \operatorname{val}_A(4)`, every $`g` in
+  {name}`ValuationSubring.decompositionSubgroup` of $`A` over $`K` fixes $`c`.
+* {forward}`TauCeti.apply_eq_self_of_valuation_sub_sq_lt`: Hensel form
+  $`\operatorname{val}_A(x - u^2) < \operatorname{val}_A(4 u^2)`.
+* {forward}`TauCeti.decompositionSubgroup_le_fixingSubgroup_adjoin_of_valuation_lt`: the
+  decomposition subgroup fixes $`K(c)`.
+* {forward}`TauCeti.eq_one_of_apply_eq_zsmul_of_valuation_lt_of_mem_decompositionSubgroup`: the sign
+  character of $`c` is trivial on {name}`ValuationSubring.decompositionSubgroup` of $`A` over $`K`
+  under the valuation criterion.
+* {forward}`TauCeti.apply_eq_self_of_sub_mul_sq_mem_pow`: Dedekind domain ideal-power
+  specialization.
 
 ## Provenance
 
-Adapted from `grh-lean` (`leanprover-community/riemann-hypothesis`, Apache 2.0,
-`src/Lib/GaloisRep/Main/QuadraticStep.lean`, `New.apply_sqrt_eq_self_of_mem_pow`), generalized
-to arbitrary valued field extensions and Dedekind domains.
+Adapted from grh-lean
+([leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
+Apache 2.0, the file QuadraticStep.lean in the source's GaloisRep/Main directory, the source's lemma
+on square roots fixed modulo ideal powers), generalized to arbitrary valued field extensions and
+Dedekind domains.
 -/
 
 public section
@@ -52,8 +62,8 @@ section Valuation
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {A : ValuationSubring L}
 
-/-- If `c ^ 2 = x` and `A.valuation (1 - x * u ^ 2) < A.valuation 4`, every
-`g ∈ A.decompositionSubgroup K` fixes `c`. -/
+/-- If $`c^2 = x` and $`\operatorname{val}_A(1 - x u^2) < \operatorname{val}_A(4)`, every
+{lean}`g ∈ A.decompositionSubgroup K` fixes {lean}`c`. -/
 theorem apply_eq_self_of_valuation_sub_mul_sq_lt {g : L ≃ₐ[K] L}
     (hg : g ∈ A.decompositionSubgroup K) {c : L} {x u : K} (hc : c ^ 2 = algebraMap K L x)
     (hu : A.valuation (algebraMap K L (1 - x * u ^ 2)) < A.valuation (4 : L)) : g c = c := by
@@ -73,8 +83,8 @@ theorem apply_eq_self_of_valuation_sub_mul_sq_lt {g : L ≃ₐ[K] L}
     simp only [a, a', map_sub, map_one, map_mul, map_pow, ← hc]; ring
   rw [hsum, hprod, map_mul, map_mul, hval]; exact mul_le_mul' htwo htwo
 
-/-- Hensel form: if `c ^ 2 = x` and `A.valuation (x - u ^ 2) < A.valuation (4 * u ^ 2)`, every
-`g ∈ A.decompositionSubgroup K` fixes `c`. -/
+/-- Hensel form: if $`c^2 = x` and $`\operatorname{val}_A(x - u^2) < \operatorname{val}_A(4 u^2)`,
+every {lean}`g ∈ A.decompositionSubgroup K` fixes {lean}`c`. -/
 theorem apply_eq_self_of_valuation_sub_sq_lt {g : L ≃ₐ[K] L}
     (hg : g ∈ A.decompositionSubgroup K) {c : L} {x u : K} (hc : c ^ 2 = algebraMap K L x)
     (hu : A.valuation (algebraMap K L (x - u ^ 2)) < A.valuation (4 * algebraMap K L (u ^ 2))) :
@@ -89,7 +99,7 @@ theorem apply_eq_self_of_valuation_sub_sq_lt {g : L ≃ₐ[K] L}
       A.valuation (4 * algebraMap K L (u ^ 2)) := (map_mul _ _ _).symm
   exact lt_of_mul_lt_mul_right' (hlhs.trans_lt (hu.trans_eq hrhs.symm))
 
-/-- `A.decompositionSubgroup K` fixes `K⟮c⟯` under the valuation criterion. -/
+/-- {lean}`A.decompositionSubgroup K` fixes $`K(c)` under the valuation criterion. -/
 theorem decompositionSubgroup_le_fixingSubgroup_adjoin_of_valuation_lt {c : L} {x u : K}
     (hc : c ^ 2 = algebraMap K L x)
     (hu : A.valuation (algebraMap K L (1 - x * u ^ 2)) < A.valuation (4 : L)) :
@@ -98,8 +108,8 @@ theorem decompositionSubgroup_le_fixingSubgroup_adjoin_of_valuation_lt {c : L} {
     IntermediateField.adjoin_simple_le_iff, IntermediateField.mem_fixedField_iff]
   exact fun g hg ↦ apply_eq_self_of_valuation_sub_mul_sq_lt hg hc hu
 
-/-- The sign character of `c` is trivial on `A.decompositionSubgroup K` under the valuation
-criterion. -/
+/-- The sign character of {lean}`c` is trivial on {lean}`A.decompositionSubgroup K` under the
+valuation criterion. -/
 theorem eq_one_of_apply_eq_zsmul_of_valuation_lt_of_mem_decompositionSubgroup {c : L} (hc0 : c ≠ 0)
     {x u : K} (hc : c ^ 2 = algebraMap K L x)
     (hu : A.valuation (algebraMap K L (1 - x * u ^ 2)) < A.valuation (4 : L))
@@ -118,8 +128,9 @@ variable {R K L : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R 
   [IsFractionRing R K] [Field L] [Algebra R L] [Algebra K L] [IsScalarTower R K L]
   {v : HeightOneSpectrum R} {A : ValuationSubring L}
 
-/-- **Local splitting criterion over a Dedekind domain**: if `A` is centred at `v`, `4 ∉ v ^ k`,
-`c ^ 2 = x`, and `1 - x * u ^ 2 ∈ v ^ k`, every `g ∈ A.decompositionSubgroup K` fixes `c`. -/
+/-- *Local splitting criterion over a Dedekind domain*: if {lean}`A` is centred at {lean}`v`,
+$`4 \notin v^k`, $`c^2 = x`, and $`1 - x \cdot u^2 \in v^k`, every
+{lean}`g ∈ A.decompositionSubgroup K` fixes {lean}`c`. -/
 theorem apply_eq_self_of_sub_mul_sq_mem_pow (hA : A.IsCenteredAt v.asIdeal) {k : ℕ}
     (hk : (4 : R) ∉ v.asIdeal ^ k) {g : L ≃ₐ[K] L} (hg : g ∈ A.decompositionSubgroup K)
     {c : L} {x u : R} (hc : c ^ 2 = algebraMap R L x) (hu : 1 - x * u ^ 2 ∈ v.asIdeal ^ k) :

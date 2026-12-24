@@ -10,80 +10,87 @@ public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import TauCeti.RingTheory.Polynomial.Factors
 import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.GroupTheory.Perm.Recognition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois orbits on the roots of a polynomial
 
-Let `p` be a polynomial over a field `F` and let `E` be an extension in which `p` splits. The
-Galois group `Polynomial.Gal p` acts on `p.rootSet E`, and this file identifies the orbits of
-that action with the monic irreducible factors of `p`.
+Let $`p` be a polynomial over a field $`F` and let $`E` be an extension in which $`p` splits. The
+Galois group {name}`Polynomial.Gal` of $`p` acts on {name}`Polynomial.rootSet` of $`p` in $`E`, and
+this file identifies the orbits of that action with the monic irreducible factors of $`p`.
 
 The invariant that separates the orbits is the minimal polynomial: two roots lie in the same
-orbit exactly when they have the same minimal polynomial over `F`, so the orbit of a root is the
-whole root set of its minimal polynomial. When `p` is nonzero, passing to the orbit quotient
-turns this into a bijection with the distinct monic irreducible factors of `p`, that is, with
-the members of `Polynomial.Factors p`.
+orbit exactly when they have the same minimal polynomial over $`F`, so the orbit of a root is the
+whole root set of its minimal polynomial. When $`p` is nonzero, passing to the orbit quotient
+turns this into a bijection with the distinct monic irreducible factors of $`p`, that is, with
+the members of $`\operatorname{Factors}(p)`.
 
 The dictionary also identifies transitivity of the root action with irreducibility for a
-separable polynomial of positive degree, and in general with `p` being a unit times a power of one
+separable polynomial of positive degree, and in general with $`p` being a unit times a power of one
 irreducible polynomial, together with the relative form of the separable case: inside a normal
 extension, irreducibility over an intermediate field is transitivity of the subgroup fixing that
 field. It records the same descriptions for the action inside the splitting field itself, where an
 irreducible polynomial acts transitively.
 
-For the intrinsic action, this file also records the evaluation rule on the splitting field and
-the instances identifying `Polynomial.Gal p` as a Galois group for that field over the base.
+For the intrinsic action, this file also records the evaluation rule on the splitting field and the
+instances identifying {name}`Polynomial.Gal` of $`p` as a Galois group for that field over the base.
 
 ## Main results
 
-* `Polynomial.Gal.galActionHom_eq_permCongr`: the root permutations in two splitting extensions
-  correspond under `Polynomial.Gal.rootsEquivRoots`.
-* `Polynomial.Gal.map_range_galActionHom`: the Galois image in one splitting extension is the
-  transport of the Galois image in another.
-* `TauCeti.mem_orbit_iff_minpoly_eq`: two roots of `p` are in the same Galois orbit exactly when
-  their minimal polynomials agree.
-* `TauCeti.image_val_orbit_eq_rootSet_minpoly`: read inside `E`, the orbit of a root is the root
-  set of its minimal polynomial.
-* `TauCeti.natCard_orbit_eq_natDegree_minpoly`: when the corresponding minimal polynomial is
-  separable, an orbit has as many elements as its degree.
-* `TauCeti.isPretransitive_iff_irreducible`: for separable `p` of positive degree, transitivity
-  of the root action is equivalent to irreducibility of `p`.
-* `TauCeti.isPretransitive_range_galActionHom`: the Galois image of an irreducible polynomial,
-  as a group of permutations of the roots, is transitive.
-* `TauCeti.isPretransitive_gal_rootSet_of_isPretransitive_algEquiv`: in any splitting extension
-  `E`, if the automorphism group `Gal(E/F)` is transitive on the roots, then so is `p.Gal`.
-* `TauCeti.isPretransitive_algEquiv_rootSet_iff_gal`: in a normal splitting extension `E`, the
-  automorphism group `Gal(E/F)` is transitive on the roots exactly when `p.Gal` is.
-* `TauCeti.exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate`: in a normal splitting
-  extension, the roots of a separable irreducible polynomial of prime degree `n` can be numbered so
-  that some automorphism acts on them as the rotation `finRotate n`.
-* `TauCeti.irreducible_of_map_eq_prod_X_sub_C_of_cycle`: a polynomial whose linear factors over an
-  extension are those of distinct elements cycled by an automorphism is irreducible.
-* `TauCeti.irreducible_map_iff_isPretransitive_fixingSubgroup`: in a normal splitting extension
-  `E`, a separable `p` stays irreducible over an intermediate field `K` exactly when the
-  automorphisms fixing `K` act transitively on the roots.
-* `TauCeti.mem_orbit_iff_minpoly_eq_splittingField`,
-  `TauCeti.image_val_orbit_eq_rootSet_minpoly_splittingField`,
-  `TauCeti.natCard_orbit_eq_natDegree_minpoly_splittingField`: the same three descriptions of an
-  orbit for the intrinsic action on the roots in the splitting field.
-* `Polynomial.Gal.galActionAux_isPretransitive`: inside the splitting field, an irreducible
+* {forward}`Polynomial.Gal.galActionHom_eq_permCongr`: the root permutations in two splitting
+  extensions correspond under {name}`Polynomial.Gal.rootsEquivRoots`.
+* {forward}`Polynomial.Gal.map_range_galActionHom`: the Galois image in one splitting extension is
+  the transport of the Galois image in another.
+* {forward}`TauCeti.mem_orbit_iff_minpoly_eq`: two roots of $`p` are in the same Galois orbit
+  exactly when their minimal polynomials agree.
+* {forward}`TauCeti.image_val_orbit_eq_rootSet_minpoly`: read inside $`E`, the orbit of a root is
+  the root set of its minimal polynomial.
+* {forward}`TauCeti.natCard_orbit_eq_natDegree_minpoly`: when the corresponding minimal polynomial
+  is separable, an orbit has as many elements as its degree.
+* {forward}`TauCeti.isPretransitive_iff_irreducible`: for separable $`p` of positive degree,
+  transitivity of the root action is equivalent to irreducibility of $`p`.
+* {forward}`TauCeti.isPretransitive_range_galActionHom`: the Galois image of an irreducible
+  polynomial, as a group of permutations of the roots, is transitive.
+* {forward}`TauCeti.isPretransitive_gal_rootSet_of_isPretransitive_algEquiv`: in any splitting
+  extension $`E`, if the automorphism group $`\operatorname{Gal}(E/F)` is transitive on the roots,
+  then so is {name}`Polynomial.Gal` of $`p`.
+* {forward}`TauCeti.isPretransitive_algEquiv_rootSet_iff_gal`: in a normal splitting extension $`E`,
+  the automorphism group $`\operatorname{Gal}(E/F)` is transitive on the roots exactly when
+  {name}`Polynomial.Gal` of $`p` is.
+* {forward}`TauCeti.exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate`: in a normal
+  splitting extension, the roots of a separable irreducible polynomial of prime degree $`n` can be
+  numbered so that some automorphism acts on them as the rotation {forward_lean}`finRotate n`.
+* {forward}`TauCeti.irreducible_of_map_eq_prod_X_sub_C_of_cycle`: a polynomial whose linear factors
+  over an extension are those of distinct elements cycled by an automorphism is irreducible.
+* {forward}`TauCeti.irreducible_map_iff_isPretransitive_fixingSubgroup`: in a normal splitting
+  extension $`E`, a separable $`p` stays irreducible over an intermediate field $`K` exactly when
+  the automorphisms fixing $`K` act transitively on the roots.
+* {forward}`TauCeti.mem_orbit_iff_minpoly_eq_splittingField`,
+  {forward}`TauCeti.image_val_orbit_eq_rootSet_minpoly_splittingField`,
+  {forward}`TauCeti.natCard_orbit_eq_natDegree_minpoly_splittingField`: the same three descriptions
+  of an orbit for the intrinsic action on the roots in the splitting field.
+* {forward}`Polynomial.Gal.galActionAux_isPretransitive`: inside the splitting field, an irreducible
   polynomial has a transitive root action.
-* `Polynomial.Gal.galActionAux_isPretransitive_of_dvd_pow`: the same for every divisor of a
+* {forward}`Polynomial.Gal.galActionAux_isPretransitive_of_dvd_pow`: the same for every divisor of a
   power of an irreducible polynomial, separable or not.
-* `TauCeti.rootSetEquivOrbit`: identify the intrinsic root action of an irreducible polynomial
-  with the orbit of a chosen root in its splitting field.
-* `Polynomial.Gal.smul_eq_apply`: the action on the splitting field is evaluation.
-* `TauCeti.galIsGaloisGroup`: `Polynomial.Gal p` is a Galois group for its splitting field.
-* `TauCeti.orbitQuotientEquivFactors`: the orbit quotient is in bijection with the
-  monic irreducible factors of `p`, the orbit of a root going to its minimal polynomial.
-* `TauCeti.natCard_orbit_eq_natDegree_factor`: along that bijection, a separable
+* {forward}`TauCeti.rootSetEquivOrbit`: identify the intrinsic root action of an irreducible
+  polynomial with the orbit of a chosen root in its splitting field.
+* {forward}`Polynomial.Gal.smul_eq_apply`: the action on the splitting field is evaluation.
+* {forward}`TauCeti.galIsGaloisGroup`: {name}`Polynomial.Gal` of $`p` is a Galois group for its
+  splitting field.
+* {forward}`TauCeti.orbitQuotientEquivFactors`: the orbit quotient is in bijection with the
+  monic irreducible factors of $`p`, the orbit of a root going to its minimal polynomial.
+* {forward}`TauCeti.natCard_orbit_eq_natDegree_factor`: along that bijection, a separable
   factor has as many roots in the matching orbit as its degree.
-* `TauCeti.isPretransitive_iff_exists_associated_pow` and
-  `Polynomial.Gal.galActionAux_isPretransitive_iff_exists_associated_pow`: without separability,
-  a nonzero `p` has a transitive root action exactly when it is a unit times a power of one
-  irreducible polynomial, equivalently (`TauCeti.isPretransitive_iff_subsingleton_factors`,
-  `Polynomial.Gal.galActionAux_isPretransitive_iff_subsingleton_factors`) when it has at most one
-  monic irreducible factor.
+* {forward}`TauCeti.isPretransitive_iff_exists_associated_pow` and
+  {forward}`Polynomial.Gal.galActionAux_isPretransitive_iff_exists_associated_pow`: without
+  separability, a nonzero $`p` has a transitive root action exactly when it is a unit times a power
+  of one irreducible polynomial, equivalently
+  ({forward}`TauCeti.isPretransitive_iff_subsingleton_factors`,
+  {forward}`Polynomial.Gal.galActionAux_isPretransitive_iff_subsingleton_factors`) when it has at
+  most one monic irreducible factor.
 -/
 
 public section
@@ -116,8 +123,8 @@ private theorem minpoly_rootsEquivRootsAux_symm (x : p.rootSet E) :
   conv_rhs => rw [← Equiv.apply_symm_apply (Gal.rootsEquivRootsAux p E) x]
   exact (minpoly_rootsEquivRootsAux E _).symm
 
-/-- The minimal polynomial of a root of `p` does not depend on the splitting extension in which
-the root is read: it is preserved by the Galois-equivariant comparison of two root sets. -/
+/-- The minimal polynomial of a root of {lean}`p` does not depend on the splitting extension in
+which the root is read: it is preserved by the Galois-equivariant comparison of two root sets. -/
 @[simp]
 theorem minpoly_rootsEquivRoots (E' : Type w) [Field E'] [Algebra F E']
     [Fact ((p.map (algebraMap F E')).Splits)] (x : p.rootSet E) :
@@ -125,10 +132,10 @@ theorem minpoly_rootsEquivRoots (E' : Type w) [Field E'] [Algebra F E']
   (minpoly_rootsEquivRootsAux E' _).trans (minpoly_rootsEquivRootsAux_symm E x)
 
 variable (p) in
-/-- The permutation of the roots in one splitting extension induced by a Galois automorphism is
-the transport, along `Polynomial.Gal.rootsEquivRoots`, of the permutation it induces in another.
-So any invariant of permutations that is preserved by relabelling, such as the cycle type, does
-not depend on the splitting extension in which the roots are read. -/
+/-- The permutation of the roots in one splitting extension induced by a Galois automorphism is the
+transport, along {name}`Polynomial.Gal.rootsEquivRoots`, of the permutation it induces in another.
+So any invariant of permutations that is preserved by relabelling, such as the cycle type, does not
+depend on the splitting extension in which the roots are read. -/
 theorem _root_.Polynomial.Gal.galActionHom_eq_permCongr (E' : Type w) [Field E'] [Algebra F E']
     [Fact ((p.map (algebraMap F E')).Splits)] (g : p.Gal) :
     Gal.galActionHom p E' g = (Gal.rootsEquivRoots p E E').permCongr (Gal.galActionHom p E g) := by
@@ -138,7 +145,7 @@ theorem _root_.Polynomial.Gal.galActionHom_eq_permCongr (E' : Type w) [Field E']
 
 variable (p) in
 /-- Transporting the Galois image in one splitting extension along
-`Polynomial.Gal.rootsEquivRoots` gives the Galois image in the other. -/
+{name}`Polynomial.Gal.rootsEquivRoots` gives the Galois image in the other. -/
 theorem _root_.Polynomial.Gal.map_range_galActionHom (E' : Type w) [Field E'] [Algebra F E']
     [Fact ((p.map (algebraMap F E')).Splits)] :
     (Gal.galActionHom p E).range.map (Gal.rootsEquivRoots p E E').permCongrHom.toMonoidHom =
@@ -149,8 +156,8 @@ theorem _root_.Polynomial.Gal.map_range_galActionHom (E' : Type w) [Field E'] [A
   rw [MonoidHom.comp_apply, Gal.galActionHom_eq_permCongr p E E' g]
   simp only [MulEquiv.coe_toMonoidHom, Equiv.permCongrHom_coe]
 
-/-- Two roots of `p` lie in the same Galois orbit exactly when their minimal polynomials over the
-base field agree. -/
+/-- Two roots of {lean}`p` lie in the same Galois orbit exactly when their minimal polynomials over
+the base field agree. -/
 @[simp]
 theorem mem_orbit_iff_minpoly_eq {x y : p.rootSet E} :
     x ∈ MulAction.orbit p.Gal y ↔ minpoly F (x : E) = minpoly F (y : E) := by
@@ -202,12 +209,12 @@ private theorem image_val_orbit_eq_rootSet_minpoly_aux {L : Type w} [Field L] [A
       aeval_eq_zero_of_dvd_aeval_eq_zero hdvd (aeval_eq_zero_of_mem_rootSet hz)⟩
     exact ⟨⟨z, hzp⟩, (orbit_eq_preimage_rootSet_minpoly_aux horbit x).ge hz, rfl⟩
 
-/-- The orbit of a root of `p` consists of the roots of its minimal polynomial. -/
+/-- The orbit of a root of {lean}`p` consists of the roots of its minimal polynomial. -/
 theorem orbit_eq_preimage_rootSet_minpoly (x : p.rootSet E) :
     MulAction.orbit p.Gal x = Subtype.val ⁻¹' (minpoly F (x : E)).rootSet E :=
   orbit_eq_preimage_rootSet_minpoly_aux (fun _ _ => mem_orbit_iff_minpoly_eq E) x
 
-/-- Read inside the ambient field, the orbit of a root of `p` is exactly the root set of its
+/-- Read inside the ambient field, the orbit of a root of {lean}`p` is exactly the root set of its
 minimal polynomial. -/
 @[simp]
 theorem image_val_orbit_eq_rootSet_minpoly (x : p.rootSet E) :
@@ -232,11 +239,11 @@ theorem natCard_orbit_eq_natDegree_minpoly (x : p.rootSet E)
 /-- For a separable polynomial of positive degree, the Galois action on the roots in a splitting
 extension is transitive exactly when the polynomial is irreducible.
 
-Separability cannot be dropped: over `ℚ` the polynomial `(X ^ 2 - 2) ^ 2` is reducible, yet its
-Galois group acts transitively on its two distinct roots
-(`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`). Without separability the forward
-implication only says that `p` is a unit times a power of one irreducible polynomial
-(`TauCeti.isPretransitive_iff_exists_associated_pow`). -/
+Separability cannot be dropped: over $`\mathbb{Q}` the polynomial $`(X^2 - 2)^2` is reducible, yet
+its Galois group acts transitively on its two distinct roots
+({name (scope := "TauCeti.FieldTheory.GaloisGroups.NonExamples")}`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`).
+Without separability the forward implication only says that {lean}`p` is a unit times a power of one
+irreducible polynomial ({forward}`TauCeti.isPretransitive_iff_exists_associated_pow`). -/
 theorem isPretransitive_iff_irreducible (hsep : p.Separable) (hdeg : 0 < p.natDegree) :
     MulAction.IsPretransitive p.Gal (p.rootSet E) ↔ Irreducible p := by
   refine ⟨fun h => ?_, fun h => Gal.galAction_isPretransitive p E h⟩
@@ -261,11 +268,11 @@ theorem isPretransitive_range_galActionHom (hp : Irreducible p) :
   rw [Gal.galActionHom, MulAction.isPretransitive_range_toPermHom_iff]
   exact Gal.galAction_isPretransitive p E hp
 
-/-- If the automorphism group `Gal(E/F)` of an extension `E` in which `p` splits acts
-transitively on the roots of `p` in `E`, then so does the Galois group `p.Gal`. No normality is
-needed, since the action of `Gal(E/F)` factors through the restriction
-`Polynomial.Gal.restrict p E`. For the converse, which needs `E` normal, see
-`TauCeti.isPretransitive_algEquiv_rootSet_iff_gal`. -/
+/-- If the automorphism group $`\operatorname{Gal}(E/F)` of an extension {lean}`E` in which
+{lean}`p` splits acts transitively on the roots of {lean}`p` in {lean}`E`, then so does the Galois
+group {lean}`p.Gal`. No normality is needed, since the action of $`\operatorname{Gal}(E/F)` factors
+through the restriction {lean}`Polynomial.Gal.restrict p E`. For the converse, which needs {lean}`E`
+normal, see {forward}`TauCeti.isPretransitive_algEquiv_rootSet_iff_gal`. -/
 theorem isPretransitive_gal_rootSet_of_isPretransitive_algEquiv
     (h : MulAction.IsPretransitive Gal(E/F) (p.rootSet E)) :
     MulAction.IsPretransitive p.Gal (p.rootSet E) :=
@@ -273,15 +280,17 @@ theorem isPretransitive_gal_rootSet_of_isPretransitive_algEquiv
   h.of_surjective_map (φ := Gal.restrict p E) (f := ⟨id, fun g x ↦ Subtype.ext <| by simp⟩)
     Function.surjective_id
 
-/-- In a normal extension `E` in which `p` splits, the automorphism group `Gal(E/F)` acts
-transitively on the roots of `p` in `E` exactly when the Galois group `p.Gal` does. This lets
-transitivity criteria stated for `p.Gal`, such as `TauCeti.isPretransitive_iff_irreducible`, be
-used for `Gal(E/F)`. The forward implication holds without normality; it is
-`TauCeti.isPretransitive_gal_rootSet_of_isPretransitive_algEquiv`.
+/-- In a normal extension {lean}`E` in which {lean}`p` splits, the automorphism group
+$`\operatorname{Gal}(E/F)` acts transitively on the roots of {lean}`p` in {lean}`E` exactly when the
+Galois group {lean}`p.Gal` does. This lets transitivity criteria stated for {lean}`p.Gal`, such as
+{name}`TauCeti.isPretransitive_iff_irreducible`, be used for $`\operatorname{Gal}(E/F)`. The forward
+implication holds without normality; it is
+{name}`TauCeti.isPretransitive_gal_rootSet_of_isPretransitive_algEquiv`.
 
-Normality cannot be dropped: for `p = X ^ 2 - 2` over `ℚ` and `E = ℚ(α)` with `α` the real fourth
-root of `2`, both automorphisms of `E` fix `α ^ 2 = √2`, so `Gal(E/ℚ)` fixes each root of `p`,
-whereas `p.Gal` swaps them. -/
+Normality cannot be dropped: for $`p = X^2 - 2` over $`\mathbb{Q}` and $`E = \mathbb{Q}(\alpha)`
+with $`\alpha` the real fourth root of $`2`, both automorphisms of {lean}`E` fix
+$`\alpha^2 = \sqrt{2}`, so $`\operatorname{Gal}(E/\mathbb{Q})` fixes each root of {lean}`p`, whereas
+{lean}`p.Gal` swaps them. -/
 theorem isPretransitive_algEquiv_rootSet_iff_gal [Normal F E] :
     MulAction.IsPretransitive Gal(E/F) (p.rootSet E) ↔
       MulAction.IsPretransitive p.Gal (p.rootSet E) := by
@@ -291,11 +300,12 @@ theorem isPretransitive_algEquiv_rootSet_iff_gal [Normal F E] :
   obtain ⟨σ, rfl⟩ := Gal.restrict_surjective p E g
   exact ⟨σ, Subtype.ext <| by simp⟩
 
-/-- **A Galois automorphism rotating the roots of a prime-degree polynomial.** Let `E` be a normal
-extension of `F` in which a separable irreducible polynomial `p` of prime degree `n` splits. Then
-the roots of `p` in `E` can be numbered by `Fin n` so that some automorphism of `E` over `F` acts on
-them as the rotation `finRotate n`, that is `a ↦ a + 1`: the transitive Galois image contains a
-full cycle by Cauchy's theorem, and a full cycle is conjugate to the rotation. -/
+/-- *A Galois automorphism rotating the roots of a prime-degree polynomial.* Let {lean}`E` be a
+normal extension of {lean}`F` in which a separable irreducible polynomial {lean}`p` of prime degree
+{lean}`n` splits. Then the roots of {lean}`p` in {lean}`E` can be numbered by {lean}`Fin n` so that
+some automorphism of {lean}`E` over {lean}`F` acts on them as the rotation {lean}`finRotate n`, that
+is $`a \mapsto a + 1`: the transitive Galois image contains a full cycle by Cauchy's theorem, and a
+full cycle is conjugate to the rotation. -/
 theorem exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate [Normal F E]
     (hsep : p.Separable) (hirr : Irreducible p) {n : ℕ} (hdeg : p.natDegree = n) (hn : n.Prime) :
     ∃ (e : p.rootSet E ≃ Fin n) (g : E ≃ₐ[F] E), ∀ i, g (e.symm i) = e.symm (finRotate n i) := by
@@ -318,11 +328,11 @@ theorem exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate [Normal F
 
 variable {E} in
 open Fin.NatCast in
-/-- **Irreducibility from a cycle of roots.** Let `q` be a polynomial over `F` whose image over an
-extension `E` is the product of the linear factors `X - C (u k)` of an injective family `u` indexed
-by `Fin (n + 1)`, and let an automorphism `g` of `E` over `F` cycle that family,
-`g (u k) = u (k + 1)`. Then `q` is irreducible: its roots are distinct, and the powers of `g` act
-transitively on them. -/
+/-- *Irreducibility from a cycle of roots.* Let {lean}`q` be a polynomial over {lean}`F` whose image
+over an extension {lean}`E` is the product of the linear factors $`X - C(u(k))` of an injective
+family {lean}`u` indexed by {lean}`Fin (n + 1)`, and let an automorphism {lean}`g` of {lean}`E` over
+{lean}`F` cycle that family, {lean}`∀ k, g (u k) = u (k + 1)`. Then {lean}`q` is irreducible: its
+roots are distinct, and the powers of {lean}`g` act transitively on them. -/
 theorem irreducible_of_map_eq_prod_X_sub_C_of_cycle {q : F[X]} {n : ℕ} {u : Fin (n + 1) → E}
     (g : E ≃ₐ[F] E) (hinj : Function.Injective u) (hu : ∀ k, g (u k) = u (k + 1))
     (hq : q.map (algebraMap F E) = ∏ k, (X - C (u k))) : Irreducible q := by
@@ -349,10 +359,10 @@ theorem irreducible_of_map_eq_prod_X_sub_C_of_cycle {q : F[X]} {n : ℕ} {u : Fi
   refine ⟨g ^ (j - i).val, Subtype.ext ?_⟩
   simp [← hi, ← hj, hpow]
 
-/-- **Irreducibility over an intermediate field.** Let `E` be a normal extension of `F` in which a
-separable polynomial `p` of positive degree splits, and let `K` be an intermediate field. Then `p`
-stays irreducible over `K` exactly when the automorphisms of `E` fixing `K` act transitively on the
-roots of `p` in `E`. -/
+/-- *Irreducibility over an intermediate field.* Let {lean}`E` be a normal extension of {lean}`F` in
+which a separable polynomial {lean}`p` of positive degree splits, and let {lean}`K` be an
+intermediate field. Then {lean}`p` stays irreducible over {lean}`K` exactly when the automorphisms
+of {lean}`E` fixing {lean}`K` act transitively on the roots of {lean}`p` in {lean}`E`. -/
 theorem irreducible_map_iff_isPretransitive_fixingSubgroup [Normal F E]
     (K : IntermediateField F E) (hsep : p.Separable) (hdeg : 0 < p.natDegree) :
     Irreducible (p.map (algebraMap F K)) ↔
@@ -390,19 +400,19 @@ theorem _root_.Polynomial.Gal.smul_eq_apply (g : p.Gal) (y : p.SplittingField) :
 
 /-- The Galois action on the splitting field commutes with the scalar action of the base field.
 
-This is Mathlib's `AlgEquiv.apply_smulCommClass'` for
-`p.SplittingField ≃ₐ[F] p.SplittingField`; `Polynomial.Gal p` is a distinct type carrying the
-derived action, so the instance is transported here. -/
+This is Mathlib's {name}`AlgEquiv.apply_smulCommClass'` for
+{lean}`p.SplittingField ≃ₐ[F] p.SplittingField`; {lean}`Polynomial.Gal p` is a distinct type
+carrying the derived action, so the instance is transported here. -/
 instance galSMulCommClass : SMulCommClass p.Gal F p.SplittingField :=
   inferInstanceAs (SMulCommClass (p.SplittingField ≃ₐ[F] p.SplittingField) F p.SplittingField)
 
-/-- **`Polynomial.Gal p` is a Galois group for `L/F`**, where `L = p.SplittingField`: it acts
-faithfully on `L` with fixed field `F`.
+/-- *{lean}`Polynomial.Gal p` is a Galois group for $`L/F`*, where $`L` = {lean}`p.SplittingField`:
+it acts faithfully on $`L` with fixed field {lean}`F`.
 
-Mathlib's `IsGaloisGroup.of_isGalois` says this for `Gal(L/F)`, but `Polynomial.Gal p` is a
-distinct type with its own action, so the instance is restated here; it is what makes the
-`IsGaloisGroup` form of the Galois correspondence, and the fixed-field lemmas that come with it,
-apply to the polynomial Galois group. -/
+Mathlib's {name}`IsGaloisGroup.of_isGalois` says this for $`\operatorname{Gal}(L/F)`, but
+{lean}`Polynomial.Gal p` is a distinct type with its own action, so the instance is restated here;
+it is what makes the {name}`IsGaloisGroup` form of the Galois correspondence, and the fixed-field
+lemmas that come with it, apply to the polynomial Galois group. -/
 instance galIsGaloisGroup [IsGalois F p.SplittingField] :
     IsGaloisGroup p.Gal F p.SplittingField :=
   inferInstanceAs (IsGaloisGroup (p.SplittingField ≃ₐ[F] p.SplittingField) F p.SplittingField)
@@ -413,11 +423,11 @@ theorem _root_.Polynomial.Gal.coe_smul (g : p.Gal) (x : p.rootSet p.SplittingFie
     ((g • x : p.rootSet p.SplittingField) : p.SplittingField) = g x :=
   rfl
 
-/-- Two roots of `p` in the splitting field lie in the same Galois orbit exactly when their
+/-- Two roots of {lean}`p` in the splitting field lie in the same Galois orbit exactly when their
 minimal polynomials over the base field agree.
 
-This is `TauCeti.mem_orbit_iff_minpoly_eq` for the intrinsic action; see the note above for why
-that instance is not the one the general statement carries. -/
+This is {name}`TauCeti.mem_orbit_iff_minpoly_eq` for the intrinsic action; see the note above for
+why that instance is not the one the general statement carries. -/
 @[simp]
 theorem mem_orbit_iff_minpoly_eq_splittingField {x y : p.rootSet p.SplittingField} :
     x ∈ MulAction.orbit p.Gal y ↔
@@ -425,19 +435,19 @@ theorem mem_orbit_iff_minpoly_eq_splittingField {x y : p.rootSet p.SplittingFiel
   rw [Normal.minpoly_eq_iff_mem_orbit p.SplittingField]
   exact ⟨fun ⟨g, hg⟩ => ⟨g, congrArg Subtype.val hg⟩, fun ⟨g, hg⟩ => ⟨g, Subtype.ext hg⟩⟩
 
-/-- The orbit of a root of `p` in the splitting field consists of the roots of its minimal
+/-- The orbit of a root of {lean}`p` in the splitting field consists of the roots of its minimal
 polynomial.
 
-This is `TauCeti.orbit_eq_preimage_rootSet_minpoly` for the intrinsic action. -/
+This is {name}`TauCeti.orbit_eq_preimage_rootSet_minpoly` for the intrinsic action. -/
 theorem orbit_eq_preimage_rootSet_minpoly_splittingField (x : p.rootSet p.SplittingField) :
     MulAction.orbit p.Gal x =
       Subtype.val ⁻¹' (minpoly F (x : p.SplittingField)).rootSet p.SplittingField :=
   orbit_eq_preimage_rootSet_minpoly_aux (fun _ _ => mem_orbit_iff_minpoly_eq_splittingField) x
 
-/-- Read inside the splitting field, the orbit of a root of `p` is exactly the root set of its
+/-- Read inside the splitting field, the orbit of a root of {lean}`p` is exactly the root set of its
 minimal polynomial.
 
-This is `TauCeti.image_val_orbit_eq_rootSet_minpoly` for the intrinsic action. -/
+This is {name}`TauCeti.image_val_orbit_eq_rootSet_minpoly` for the intrinsic action. -/
 @[simp]
 theorem image_val_orbit_eq_rootSet_minpoly_splittingField (x : p.rootSet p.SplittingField) :
     Subtype.val '' MulAction.orbit p.Gal x =
@@ -447,7 +457,7 @@ theorem image_val_orbit_eq_rootSet_minpoly_splittingField (x : p.rootSet p.Split
 /-- When the minimal polynomial of a root is separable, its orbit in the splitting field has as
 many elements as the degree of that minimal polynomial.
 
-This is `TauCeti.natCard_orbit_eq_natDegree_minpoly` for the intrinsic action. -/
+This is {name}`TauCeti.natCard_orbit_eq_natDegree_minpoly` for the intrinsic action. -/
 theorem natCard_orbit_eq_natDegree_minpoly_splittingField (x : p.rootSet p.SplittingField)
     (hsep : (minpoly F (x : p.SplittingField)).Separable) :
     Nat.card (MulAction.orbit p.Gal x) = (minpoly F (x : p.SplittingField)).natDegree := by
@@ -456,12 +466,14 @@ theorem natCard_orbit_eq_natDegree_minpoly_splittingField (x : p.rootSet p.Split
     card_rootSet_eq_natDegree hsep
       (Normal.splits (SplittingField.instNormal p) (x : p.SplittingField))]
 
-/-- **The root action of a divisor of a power of an irreducible polynomial is transitive.** If
-`p ∣ q ^ n` with `q` irreducible, every root of `p` in its splitting field is a root of `q`, so all
-of them have the same minimal polynomial and lie in one Galois orbit.
+/-- *The root action of a divisor of a power of an irreducible polynomial is transitive.* If
+$`p \mid q^n` with {lean}`q` irreducible, every root of {lean}`p` in its splitting field is a root
+of {lean}`q`, so all of them have the same minimal polynomial and lie in one Galois orbit.
 
-Without separability, transitivity therefore does not force irreducibility: `(X ^ 2 - 2) ^ 2` is
-the witness over `ℚ` (`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`). -/
+Without separability, transitivity therefore does not force irreducibility: $`(X^2 - 2)^2` is the
+witness over $`\mathbb{Q}`
+({name (scope := "TauCeti.FieldTheory.GaloisGroups.NonExamples")}`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`).
+-/
 theorem _root_.Polynomial.Gal.galActionAux_isPretransitive_of_dvd_pow {q : F[X]}
     (hq : Irreducible q) {n : ℕ} (hpq : p ∣ q ^ n) :
     MulAction.IsPretransitive p.Gal (p.rootSet p.SplittingField) := by
@@ -475,10 +487,10 @@ theorem _root_.Polynomial.Gal.galActionAux_isPretransitive_of_dvd_pow {q : F[X]}
   obtain ⟨g, hg⟩ := (Normal.minpoly_eq_iff_mem_orbit p.SplittingField).mp (hy.symm.trans hx)
   exact ⟨g, Subtype.ext hg⟩
 
-/-- **The root action of an irreducible polynomial is transitive.**
+/-- *The root action of an irreducible polynomial is transitive.*
 
-This is `Polynomial.Gal.galAction_isPretransitive` for the intrinsic action on the roots in the
-splitting field; see the note above for why that instance is not the one Mathlib's statement
+This is {name}`Polynomial.Gal.galAction_isPretransitive` for the intrinsic action on the roots in
+the splitting field; see the note above for why that instance is not the one Mathlib's statement
 carries. -/
 theorem _root_.Polynomial.Gal.galActionAux_isPretransitive (hp : Irreducible p) :
     MulAction.IsPretransitive p.Gal (p.rootSet p.SplittingField) :=
@@ -539,8 +551,8 @@ theorem coe_rootSetToOrbit (hp : Irreducible p) {α : p.SplittingField}
 
 /-! ## Orbits and monic irreducible factors -/
 
-/-- Every monic irreducible factor of a nonzero `p` is the minimal polynomial of a root of `p`
-in a splitting extension. -/
+/-- Every monic irreducible factor of a nonzero {lean}`p` is the minimal polynomial of a root of
+{lean}`p` in a splitting extension. -/
 theorem exists_mem_rootSet_minpoly_eq (E : Type v) [CommRing E] [IsDomain E] [Algebra F E]
     [Fact ((p.map (algebraMap F E)).Splits)] (hp : p ≠ 0) (q : p.Factors) :
     ∃ x : p.rootSet E, minpoly F (x : E) = q := by
@@ -554,7 +566,7 @@ theorem exists_mem_rootSet_minpoly_eq (E : Type v) [CommRing E] [IsDomain E] [Al
   exact (minpoly.eq_of_irreducible_of_monic q.irreducible hzq q.monic).symm
 
 variable (p) in
-/-- The Galois orbits on the roots of a nonzero `p` in a splitting extension are in bijection
+/-- The Galois orbits on the roots of a nonzero {lean}`p` in a splitting extension are in bijection
 with its monic irreducible factors; the orbit of a root goes to its minimal polynomial. -/
 noncomputable def orbitQuotientEquivFactors (hp : p ≠ 0) :
     MulAction.orbitRel.Quotient p.Gal (p.rootSet E) ≃ p.Factors :=
@@ -573,15 +585,16 @@ noncomputable def orbitQuotientEquivFactors (hp : p ≠ 0) :
       obtain ⟨x, hx⟩ := exists_mem_rootSet_minpoly_eq E hp q
       exact ⟨Quotient.mk _ x, Subtype.ext hx⟩⟩
 
-/-- The orbit-factor equivalence sends the orbit represented by `x` to `minpoly F x`. -/
+/-- The orbit-factor equivalence sends the orbit represented by {lean}`x` to
+$`\operatorname{minpoly}(F, x)`. -/
 @[simp]
 theorem orbitQuotientEquivFactors_apply_mk (hp : p ≠ 0) (x : p.rootSet E) :
     ((orbitQuotientEquivFactors p E hp (Quotient.mk _ x) : p.Factors) : F[X])
       = minpoly F (x : E) :=
   (rfl)
 
-/-- A factor corresponds to the orbit represented by `x` exactly when its underlying polynomial
-is the minimal polynomial of `x`. -/
+/-- A factor corresponds to the orbit represented by {lean}`x` exactly when its underlying
+polynomial is the minimal polynomial of {lean}`x`. -/
 @[simp]
 theorem orbitQuotientEquivFactors_symm_apply_eq_mk_iff (hp : p ≠ 0) (q : p.Factors)
     (x : p.rootSet E) :
@@ -589,8 +602,8 @@ theorem orbitQuotientEquivFactors_symm_apply_eq_mk_iff (hp : p ≠ 0) (q : p.Fac
       (q : F[X]) = minpoly F (x : E) := by
   rw [Equiv.symm_apply_eq, Subtype.ext_iff, orbitQuotientEquivFactors_apply_mk]
 
-/-- Along `TauCeti.orbitQuotientEquivFactors`, the degree of a separable monic irreducible factor
-is the number of roots in the matching Galois orbit. -/
+/-- Along {name}`TauCeti.orbitQuotientEquivFactors`, the degree of a separable monic irreducible
+factor is the number of roots in the matching Galois orbit. -/
 theorem natCard_orbit_eq_natDegree_factor (hp : p ≠ 0)
     (ω : MulAction.orbitRel.Quotient p.Gal (p.rootSet E))
     (hsep : ((orbitQuotientEquivFactors p E hp ω : p.Factors) : F[X]).Separable) :
@@ -600,9 +613,9 @@ theorem natCard_orbit_eq_natDegree_factor (hp : p ≠ 0)
   | h x => exact natCard_orbit_eq_natDegree_minpoly E x (by simpa using hsep)
 
 variable (p) in
-/-- The number of Galois orbits on the roots of `p` is the number of its monic irreducible
-factors. For `p = 0` both sides are `0`: there are no roots, and every monic irreducible
-polynomial is a factor of `0`, of which there are infinitely many. -/
+/-- The number of Galois orbits on the roots of {lean}`p` is the number of its monic irreducible
+factors. For $`p = 0` both sides are $`0`: there are no roots, and every monic irreducible
+polynomial is a factor of $`0`, of which there are infinitely many. -/
 theorem natCard_orbitQuotient :
     Nat.card (MulAction.orbitRel.Quotient p.Gal (p.rootSet E))
       = Nat.card p.Factors := by
@@ -615,35 +628,37 @@ theorem natCard_orbitQuotient :
 /-! ## Transitivity without separability
 
 Without separability, transitivity of the root action no longer forces irreducibility; what it
-forces is that all roots have one minimal polynomial, so that `p` has a single monic irreducible
+forces is that all roots have one minimal polynomial, so that $`p` has a single monic irreducible
 factor, repeated. The statements below make this exact, for an arbitrary splitting extension and
 for the intrinsic action on the splitting field. -/
 
-/-- For nonzero `p`, the Galois action on the roots in a splitting extension is transitive exactly
-when `p` has at most one monic irreducible factor. -/
+/-- For nonzero {lean}`p`, the Galois action on the roots in a splitting extension is transitive
+exactly when {lean}`p` has at most one monic irreducible factor. -/
 theorem isPretransitive_iff_subsingleton_factors (hp : p ≠ 0) :
     MulAction.IsPretransitive p.Gal (p.rootSet E) ↔ Subsingleton p.Factors := by
   rw [MulAction.pretransitive_iff_subsingleton_quotient]
   exact (orbitQuotientEquivFactors p E hp).subsingleton_congr
 
-/-- **Transitivity without separability.** For nonzero `p`, the Galois action on the roots in a
-splitting extension is transitive exactly when `p` is a unit times a power of one irreducible
+/-- *Transitivity without separability.* For nonzero {lean}`p`, the Galois action on the roots in a
+splitting extension is transitive exactly when {lean}`p` is a unit times a power of one irreducible
 polynomial.
 
-A power higher than the first does occur: `(X ^ 2 - 2) ^ 2` over `ℚ` has a transitive root action
-(`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`). For separable `p` of positive degree only the
-first power is possible, which is `TauCeti.isPretransitive_iff_irreducible`. -/
+A power higher than the first does occur: $`(X^2 - 2)^2` over $`\mathbb{Q}` has a transitive root
+action
+({name (scope := "TauCeti.FieldTheory.GaloisGroups.NonExamples")}`TauCeti.isPretransitive_gal_X_sq_sub_two_sq`).
+For separable {lean}`p` of positive degree only the first power is possible, which is
+{name}`TauCeti.isPretransitive_iff_irreducible`. -/
 theorem isPretransitive_iff_exists_associated_pow (hp : p ≠ 0) :
     MulAction.IsPretransitive p.Gal (p.rootSet E) ↔
       ∃ q : F[X], Irreducible q ∧ ∃ n : ℕ, Associated (q ^ n) p :=
   (isPretransitive_iff_subsingleton_factors E hp).trans
     Factors.subsingleton_iff_exists_associated_pow
 
-/-- For nonzero `p`, the intrinsic Galois action on the roots in the splitting field is transitive
-exactly when `p` has at most one monic irreducible factor.
+/-- For nonzero {lean}`p`, the intrinsic Galois action on the roots in the splitting field is
+transitive exactly when {lean}`p` has at most one monic irreducible factor.
 
-This is `TauCeti.isPretransitive_iff_subsingleton_factors` for the intrinsic action; see the note
-on the action inside the splitting field for why that instance is not the one the general
+This is {name}`TauCeti.isPretransitive_iff_subsingleton_factors` for the intrinsic action; see the
+note on the action inside the splitting field for why that instance is not the one the general
 statement carries. -/
 theorem _root_.Polynomial.Gal.galActionAux_isPretransitive_iff_subsingleton_factors
     (hp : p ≠ 0) :
@@ -659,11 +674,11 @@ theorem _root_.Polynomial.Gal.galActionAux_isPretransitive_iff_subsingleton_fact
   · obtain ⟨q, hq, n, hqp⟩ := Factors.subsingleton_iff_exists_associated_pow.mp h
     exact Gal.galActionAux_isPretransitive_of_dvd_pow hq hqp.symm.dvd
 
-/-- **Transitivity without separability, inside the splitting field.** For nonzero `p`, the
-intrinsic Galois action on the roots in the splitting field is transitive exactly when `p` is a
-unit times a power of one irreducible polynomial.
+/-- *Transitivity without separability, inside the splitting field.* For nonzero {lean}`p`, the
+intrinsic Galois action on the roots in the splitting field is transitive exactly when {lean}`p` is
+a unit times a power of one irreducible polynomial.
 
-This is `TauCeti.isPretransitive_iff_exists_associated_pow` for the intrinsic action. -/
+This is {name}`TauCeti.isPretransitive_iff_exists_associated_pow` for the intrinsic action. -/
 theorem _root_.Polynomial.Gal.galActionAux_isPretransitive_iff_exists_associated_pow
     (hp : p ≠ 0) :
     MulAction.IsPretransitive p.Gal (p.rootSet p.SplittingField) ↔

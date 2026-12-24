@@ -11,15 +11,17 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLim
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.RingTheory.RootsOfUnity.PadicTateTwist.Quotient
 
+set_option doc.verso true
+
 /-!
 # Continuous cohomology of the Kummer coefficient tower
 
-For a nonzero natural number `p`, the coefficient tower `μ₁ ← μ_p ← μ_{p²} ← ⋯`
-has the power maps as transitions.
-Its degree-zero cohomology groups are finite, so their first derived limit vanishes.
-For `p` invertible in the field, the coefficient transitions are surjective and Tate's
-inverse-limit theorem identifies the first continuous cohomology of the compact limit
-representation with the inverse limit of the finite-level cohomology groups.
+For a nonzero natural number $`p`, the coefficient tower
+$`\mu_1 \leftarrow \mu_p \leftarrow \mu_{p^2} \leftarrow \cdots` has the power maps as transitions.
+Its degree-zero cohomology groups are finite, so their first derived limit vanishes. For $`p`
+invertible in the field, the coefficient transitions are surjective and Tate's inverse-limit theorem
+identifies the first continuous cohomology of the compact limit representation with the inverse
+limit of the finite-level cohomology groups.
 
 The degree-one transitions are also surjective, by finite-level Kummer theory, even when
 the groups themselves are infinite. Consequently the same comparison is bijective in
@@ -28,7 +30,7 @@ coefficient projections; no finite-generation assumption on the field's units is
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Propositions 2.3 and 2.7.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Propositions 2.3 and 2.7.
 -/
 
 public section
@@ -45,8 +47,8 @@ universe u
 
 variable (p : ℕ) (K : Type u) [Field K]
 
-/-- The power transition `μ_{p^(m+1)} → μ_{p^m}` as a morphism of continuous
-representations over `ℤ`. -/
+/-- The power transition $`\mu_{p^{m+1}} \to \mu_{p^m}` as a morphism of continuous
+representations over $`\mathbb{Z}`. -/
 def kummerCoeffTransition (m : ℕ) :
     ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K (p ^ (m + 1))) ⟶
       ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K (p ^ m)) :=
@@ -61,7 +63,7 @@ theorem kummerCoeffTransition_apply (m : ℕ) (x : KummerCoeff K (p ^ (m + 1))) 
       kummerCoeffPow K (pow_dvd_pow p m.le_succ) x := (rfl)
 
 /-- The tower of discrete Kummer coefficient representations with power transitions,
-starting with the trivial coefficient `μ₁`. -/
+starting with the trivial coefficient $`\mu_1`. -/
 abbrev kummerCoeffTower : ℕᵒᵖ ⥤ TopRep ℤ (AbsoluteGaloisGroup K) :=
   Functor.ofOpSequence
     (X := fun m ↦ ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K (p ^ m)))
@@ -91,7 +93,7 @@ variable {p K}
 
 omit [NeZero p] in
 /-- The power maps between successive roots of unity in the separable closure are
-surjective when `p` is invertible in the field. -/
+surjective when {lean}`p` is invertible in the field. -/
 theorem kummerCoeffTransition_surjective (hp : IsUnit (p : K)) (m : ℕ) :
     Function.Surjective (kummerCoeffTransition p K m).hom := by
   have : NeZero p := hp.neZero_natCast
@@ -114,7 +116,7 @@ theorem kummerCoeffTransition_surjective (hp : IsUnit (p : K)) (m : ℕ) :
         (z : Additive (SeparableClosure K)ˣ).toMul) hy
 
 omit [NeZero p] in
-/-- Successive maps of the Kummer coefficient tower are surjective when `p` is invertible. -/
+/-- Successive maps of the Kummer coefficient tower are surjective when {lean}`p` is invertible. -/
 theorem kummerCoeffTower_map_surjective (hp : IsUnit (p : K)) (m : ℕ) :
     Function.Surjective ((kummerCoeffTower p K).map (homOfLE (Nat.le_succ m)).op).hom := by
   rw [Functor.ofOpSequence_map_homOfLE_succ]
@@ -153,7 +155,7 @@ theorem isMittagLeffler_cohomologyTower_kummerCoeffTower_one (hp : IsUnit (p : K
 
 omit [NeZero p] in
 /-- First continuous cohomology commutes with the Kummer coefficient limit. The map
-is induced by the coefficient projections, and the `lim¹ H⁰` term vanishes by finiteness. -/
+is induced by the coefficient projections, and the $`\lim^1 H^0` term vanishes by finiteness. -/
 def kummerH1CohomologyLimitEquiv (hp : IsUnit (p : K)) :
     continuousCohomology 1 (limit (kummerCoeffTower p K)) ≃+
       (ContinuousCohomology.cohomologyTower (kummerCoeffTower p K) 1).lim := by
@@ -191,7 +193,7 @@ theorem coeffMap_kummerH1CohomologyLimitEquiv_symm (hp : IsUnit (p : K)) (m : �
 
 omit [NeZero p] in
 /-- Second continuous cohomology commutes with the Kummer coefficient limit. Here the
-vanishing `lim¹ H¹` follows from surjective transitions, rather than finite cohomology. -/
+vanishing $`\lim^1 H^1` follows from surjective transitions, rather than finite cohomology. -/
 def kummerH2CohomologyLimitEquiv (hp : IsUnit (p : K)) :
     continuousCohomology 2 (limit (kummerCoeffTower p K)) ≃+
       (ContinuousCohomology.cohomologyTower (kummerCoeffTower p K) 2).lim := by

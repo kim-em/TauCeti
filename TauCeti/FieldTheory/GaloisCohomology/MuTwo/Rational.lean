@@ -11,29 +11,33 @@ import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.FieldTheory.SquareClassGroup.Height.Rat
 import TauCeti.NumberTheory.Multiquadratic.Prime.Radicands
 
+set_option doc.verso true
+
 /-!
 # Rational Kummer classes
 
-The Kummer isomorphism identifies `H¹(G_ℚ, 𝔽₂)` with rational square classes. This file
-computes with that identification on the canonical continuous-cohomology carrier: two units
-give the same class exactly when their product is nonnegative and every prime valuation of
-that product is even. Every class has a squarefree integer representative, and classes of
-distinct rational primes form a linearly independent family.
+The Kummer isomorphism identifies $`H^1(G_{\mathbb{Q}}, \mathbb{F}_2)` with rational square classes.
+This file computes with that identification on the canonical continuous-cohomology carrier: two
+units give the same class exactly when their product is nonnegative and every prime valuation of
+that product is even. Every class has a squarefree integer representative, and classes of distinct
+rational primes form a linearly independent family.
 
-The class of a prime is represented by the continuous square-root character: its value at
-`g` is zero when `g` fixes a chosen square root, and one otherwise. This normalization is
-`kummerCocycleModTwo_apply`; its canonical class is identified by
-`kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq`. The computations here in particular show
-that these classes are nonzero over a genuinely infinite profinite Galois group.
+The class of a prime is represented by the continuous square-root character: its value at $`g` is
+zero when $`g` fixes a chosen square root, and one otherwise. This normalization is
+{name (full := TauCeti.kummerCocycleModTwo_apply)}`kummerCocycleModTwo_apply`; its canonical class
+is identified by
+{name (full := TauCeti.kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq)}`kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq`.
+The computations here in particular show that these classes are nonzero over a genuinely infinite
+profinite Galois group.
 
-The arithmetic inputs are Mathlib's `Rat.isSquare_iff_even_factorization`, the squarefree
-representatives `TauCeti.SquareClassGroup.exists_squarefree_squareClass_intCast_eq` of the
+The arithmetic inputs are Mathlib's {name}`Rat.isSquare_iff_even_factorization`, the squarefree
+representatives {name}`TauCeti.SquareClassGroup.exists_squarefree_squareClass_intCast_eq` of the
 rational square classes, and the distinct-prime square-class
-independence theorem `TauCeti.Multiquadratic.not_isSquare_prod_primes_of_injective`.
+independence theorem {name}`TauCeti.Multiquadratic.not_isSquare_prod_primes_of_injective`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
   (6.2.1), and the Kummer isomorphism following it.
 -/
 
@@ -49,8 +53,8 @@ theorem kummerClass_eq_kummerClass_iff_nonneg_and_even_padicValRat (a b : ℚˣ)
   rw [kummerClass_eq_kummerClass_iff_isSquare_mul, ← Units.isSquare_coe_iff,
     Units.val_mul, Rat.isSquare_iff_even_factorization]
 
-/-- Every mod-two continuous cohomology class of the absolute Galois group of `ℚ` is the
-Kummer class of a nonzero squarefree integer, including the zero class represented by `1`. -/
+/-- Every mod-two continuous cohomology class of the absolute Galois group of $`\mathbb{Q}` is the
+Kummer class of a nonzero squarefree integer, including the zero class represented by $`1`. -/
 theorem exists_squarefree_int_kummerClass
     (x : cohomF2 (AbsoluteGaloisGroup ℚ) 1) :
     ∃ (d : ℤ) (hd : (d : ℚ) ≠ 0), Squarefree d ∧
@@ -60,7 +64,7 @@ theorem exists_squarefree_int_kummerClass
   exact ⟨d, _, hd, by rw [← kummerSquareClassEquiv_squareClass, h, AddEquiv.apply_symm_apply]⟩
 
 /-- The Kummer classes of any injective family of rational primes are linearly independent
-over `𝔽₂`. The indexing type may be infinite. -/
+over $`\mathbb{F}_2`. The indexing type may be infinite. -/
 theorem linearIndependent_kummerClass_rat_primes {ι : Type*} (p : ι → ℕ)
     (hp : ∀ i, (p i).Prime) (hinj : Function.Injective p) :
     LinearIndependent (ZMod 2)
@@ -73,8 +77,9 @@ theorem linearIndependent_kummerClass_rat_primes {ι : Type*} (p : ι → ℕ)
   exact Multiquadratic.not_isSquare_prod_primes_of_injective
     p hp hinj T hT hval
 
-/-- The classes of `2` and `3` are independent; in particular the square-root characters
-of `ℚ(√2)` and `ℚ(√3)` give two independent continuous cohomology classes. -/
+/-- The classes of $`2` and $`3` are independent; in particular the square-root characters of
+$`\mathbb{Q}(\sqrt{2})` and $`\mathbb{Q}(\sqrt{3})` give two independent continuous cohomology
+classes. -/
 theorem linearIndependent_kummerClass_two_three : LinearIndependent (ZMod 2)
     (fun i : Fin 2 ↦ kummerClass
       (Units.mk0 ((![2, 3] : Fin 2 → ℕ) i : ℚ) (by fin_cases i <;> norm_num))) := by

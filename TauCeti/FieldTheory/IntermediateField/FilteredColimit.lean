@@ -7,20 +7,26 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An algebraic extension as a filtered colimit of finite subextensions
 
 The finite intermediate fields form a directed system under inclusion. For an algebraic
-extension `L / K`, their inclusion cocone exhibits `L` as a colimit in commutative rings.
+extension $`L / K`, their inclusion cocone exhibits $`L` as a colimit in commutative rings.
 This supplies the affine inverse system used to descend finitely presented schemes over an
 algebraic extension to a finite subextension.
 
 ## Main declarations
 
-* `TauCeti.IntermediateField.FiniteSubextension`: finite intermediate fields ordered by inclusion.
-* `TauCeti.IntermediateField.finiteSubextensionDiagram`: their diagram of commutative rings.
-* `TauCeti.IntermediateField.isColimitFiniteSubextensionCocone`: the extension is its colimit.
+* {forward}`TauCeti.IntermediateField.FiniteSubextension`: finite intermediate fields ordered by
+  inclusion.
+* {forward}`TauCeti.IntermediateField.finiteSubextensionDiagram`: their diagram of commutative
+  rings.
+* {forward}`TauCeti.IntermediateField.isColimitFiniteSubextensionCocone`: the extension is its
+  colimit.
 -/
 
 public section
@@ -31,7 +37,8 @@ namespace TauCeti.IntermediateField
 
 variable (K L : Type*) [Field K] [Field L] [Algebra K L]
 
-/-- Intermediate fields of `L / K` that are finite-dimensional over `K`, ordered by inclusion. -/
+/-- Intermediate fields of $`L / K` that are finite-dimensional over {lean}`K`, ordered by
+inclusion. -/
 abbrev FiniteSubextension := {E : IntermediateField K L // FiniteDimensional K E}
 
 instance : Nonempty (FiniteSubextension K L) := ⟨⟨⊥, inferInstance⟩⟩

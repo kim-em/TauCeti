@@ -10,6 +10,9 @@ public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Basic
 
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.RingTheory.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evidence for quintic Galois-group certificates
@@ -27,25 +30,25 @@ certificates, while keeping the proof of primality bundled with the factor-degre
 
 ## Main definitions
 
-* `TauCeti.IsGoodPrime`: a prime candidate does not divide the polynomial discriminant.
-* `TauCeti.HasFactorDegrees`: a good prime with specified factor degrees.
-* `TauCeti.HasSexticRoot`: an integral root of a separable quintic resolvent sextic.
-* `TauCeti.HasSecondRootInRootField`: formal modular evidence for a second root, whose root-field
-  interpretation requires the polynomial to be monic and irreducible.
+* {name}`TauCeti.IsGoodPrime`: a prime candidate does not divide the polynomial discriminant.
+* {forward}`TauCeti.HasFactorDegrees`: a good prime with specified factor degrees.
+* {forward}`TauCeti.HasSexticRoot`: an integral root of a separable quintic resolvent sextic.
+* {forward}`TauCeti.HasSecondRootInRootField`: formal modular evidence for a second root, whose
+  root-field interpretation requires the polynomial to be monic and irreducible.
 
 ## Main results
 
-* `TauCeti.HasFactorDegrees.exists_fullCycleType`: factor-degree evidence produces an element of
-  the Galois image with that full cycle type.
-* `TauCeti.HasFactorDegrees.irreducible_map_rat`: singleton evidence proves irreducibility over
-  `ℚ`.
-* `TauCeti.HasFactorDegrees.exists_orderOf_eq_two`,
-  `TauCeti.HasFactorDegrees.exists_orderOf_eq_three`, and
-  `TauCeti.HasFactorDegrees.exists_orderOf_eq_six`: the factor types used by the dihedral,
+* {forward}`TauCeti.HasFactorDegrees.exists_fullCycleType`: factor-degree evidence produces an
+  element of the Galois image with that full cycle type.
+* {forward}`TauCeti.HasFactorDegrees.irreducible_map_rat`: singleton evidence proves irreducibility
+  over $`\mathbb{Q}`.
+* {forward}`TauCeti.HasFactorDegrees.exists_orderOf_eq_two`,
+  {forward}`TauCeti.HasFactorDegrees.exists_orderOf_eq_three`, and
+  {forward}`TauCeti.HasFactorDegrees.exists_orderOf_eq_six`: the factor types used by the dihedral,
   alternating, and symmetric certificate routes produce elements of the required orders.
-* `TauCeti.HasSexticRoot.isRoot_specialize_rat` and
-  `TauCeti.HasSexticRoot.resolventSeparationEvidence_rat`: the root and separation consequences
-  of resolvent evidence in the rational specialization used by quintic labels.
+* {forward}`TauCeti.HasSexticRoot.isRoot_specialize_rat` and
+  {forward}`TauCeti.HasSexticRoot.resolventSeparationEvidence_rat`: the root and separation
+  consequences of resolvent evidence in the rational specialization used by quintic labels.
 -/
 
 public section
@@ -57,8 +60,9 @@ namespace TauCeti
 
 attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 
-/-- A good-prime factorization item: `p` is prime, does not divide the discriminant of `f`, and
-the irreducible factors of `f` modulo `p` have degrees `t`, with multiplicity. -/
+/-- A good-prime factorization item: {lean}`p` is prime, does not divide the discriminant of
+{lean}`f`, and the irreducible factors of {lean}`f` modulo {lean}`p` have degrees {lean}`t`, with
+multiplicity. -/
 def HasFactorDegrees (f : ℤ[X]) (p : ℕ) (t : Multiset ℕ) : Prop :=
   ∃ hp : p.Prime, IsGoodPrime f p ∧ @Polynomial.factorDegrees f p ⟨hp⟩ = t
 
@@ -110,7 +114,7 @@ theorem HasFactorDegrees.exists_orderOf_eq_lcm {f : ℤ[X]} {p : ℕ} {t : Multi
   refine ⟨σ, hσ, ?_⟩
   rw [← htype, Equiv.Perm.fullCycleType_def, Equiv.Perm.lcm_parts_partition]
 
-/-- Factor degrees `(1,2,2)` exhibit an element of order two in the Galois image. This is the
+/-- Factor degrees $`(1,2,2)` exhibit an element of order two in the Galois image. This is the
 lower-bound evidence that distinguishes the dihedral quintic label from the cyclic one. -/
 theorem HasFactorDegrees.exists_orderOf_eq_two {f : ℤ[X]} {p : ℕ}
     (h : HasFactorDegrees f p {1, 2, 2}) (hf : f.Monic) :
@@ -119,7 +123,7 @@ theorem HasFactorDegrees.exists_orderOf_eq_two {f : ℤ[X]} {p : ℕ}
   obtain ⟨σ, hσ, horder⟩ := h.exists_orderOf_eq_lcm hf
   exact ⟨σ, hσ, horder.trans (by decide)⟩
 
-/-- Factor degrees `(2,3)` exhibit an element of order six in the Galois image. In degree five,
+/-- Factor degrees $`(2,3)` exhibit an element of order six in the Galois image. In degree five,
 this is the lower-bound evidence for the full symmetric label. -/
 theorem HasFactorDegrees.exists_orderOf_eq_six {f : ℤ[X]} {p : ℕ}
     (h : HasFactorDegrees f p {2, 3}) (hf : f.Monic) :
@@ -128,7 +132,7 @@ theorem HasFactorDegrees.exists_orderOf_eq_six {f : ℤ[X]} {p : ℕ}
   obtain ⟨σ, hσ, horder⟩ := h.exists_orderOf_eq_lcm hf
   exact ⟨σ, hσ, horder.trans (by decide)⟩
 
-/-- Factor degrees `(1,1,3)` exhibit an element of order three in the Galois image. In degree
+/-- Factor degrees $`(1,1,3)` exhibit an element of order three in the Galois image. In degree
 five, this is the lower-bound evidence for the alternating label. -/
 theorem HasFactorDegrees.exists_orderOf_eq_three {f : ℤ[X]} {p : ℕ}
     (h : HasFactorDegrees f p {1, 1, 3}) (hf : f.Monic) :
@@ -149,7 +153,7 @@ theorem HasFactorDegrees.irreducible_map {f : ℤ[X]} {p n : ℕ}
   exact ⟨hp, Polynomial.factorDegrees_eq_singleton_iff.mp hfac⟩
 
 /-- Any singleton factor-degree evidence for a monic polynomial proves that its image over
-`ℚ` is irreducible. -/
+$`\mathbb{Q}` is irreducible. -/
 theorem HasFactorDegrees.irreducible_map_rat {f : ℤ[X]} {p n : ℕ}
     (h : HasFactorDegrees f p {n}) (hf : f.Monic) :
     Irreducible (f.map (Int.castRingHom ℚ)) := by
@@ -158,8 +162,8 @@ theorem HasFactorDegrees.irreducible_map_rat {f : ℤ[X]} {p n : ℕ}
   exact (IsPrimitive.Int.irreducible_iff_irreducible_map_cast hf.isPrimitive).mp
     (Monic.irreducible_of_irreducible_map (Int.castRingHom (ZMod p)) f hf hirr)
 
-/-- A resolvent item: `a` is an integral root of the quintic resolvent sextic and the sextic has
-nonzero discriminant. The latter condition is precisely the separation evidence needed to read
+/-- A resolvent item: {lean}`a` is an integral root of the quintic resolvent sextic and the sextic
+has nonzero discriminant. The latter condition is precisely the separation evidence needed to read
 the root as an upper bound on the Galois image. -/
 def HasSexticRoot (f : ℤ[X]) (a : ℤ) : Prop :=
   (resolventSextic f).eval a = 0 ∧ (resolventSextic f).discr ≠ 0
@@ -181,7 +185,7 @@ theorem HasSexticRoot.isRoot {f : ℤ[X]} {a : ℤ} (h : HasSexticRoot f a) :
     (resolventSextic f).IsRoot a :=
   h.1
 
-/-- The resolvent sextic in a resolvent item becomes separable over `ℚ`. -/
+/-- The resolvent sextic in a resolvent item becomes separable over $`\mathbb{Q}`. -/
 theorem HasSexticRoot.separable_map_rat {f : ℤ[X]} {a : ℤ} (h : HasSexticRoot f a) :
     ((resolventSextic f).map (Int.castRingHom ℚ)).Separable :=
   (monic_resolventSextic f).discr_ne_zero_iff_separable_map ℚ |>.mp h.2
@@ -194,13 +198,13 @@ theorem HasSexticRoot.isRoot_map {F : Type*} [CommRing F] {f : ℤ[X]} {a : ℤ}
   h.isRoot.map (Int.castRingHom F)
 
 /-- Resolvent evidence gives a root of the rational specialization of the quintic
-`F₂₀`-resolvent. -/
+$`F_{20}`-resolvent. -/
 theorem HasSexticRoot.isRoot_specialize_rat {f : ℤ[X]} {a : ℤ} (h : HasSexticRoot f a) :
     (quinticF20Spec.specialize ℚ (f.map (Int.castRingHom ℚ))).IsRoot (a : ℚ) := by
   rw [← ResolventSpec.specialize_map, ← resolventSextic_def]
   exact h.isRoot_map
 
-/-- The rational specialization of the quintic `F₂₀`-resolvent in a resolvent item is
+/-- The rational specialization of the quintic $`F_{20}`-resolvent in a resolvent item is
 separable. -/
 theorem HasSexticRoot.separable_specialize_rat {f : ℤ[X]} {a : ℤ}
     (h : HasSexticRoot f a) :
@@ -208,16 +212,16 @@ theorem HasSexticRoot.separable_specialize_rat {f : ℤ[X]} {a : ℤ}
   rw [← ResolventSpec.specialize_map, ← resolventSextic_def]
   exact h.separable_map_rat
 
-/-- A resolvent item supplies the separation evidence required by the rational `F₂₀`
+/-- A resolvent item supplies the separation evidence required by the rational $`F_{20}`
 resolvent criterion. -/
 theorem HasSexticRoot.resolventSeparationEvidence_rat {f : ℤ[X]} {a : ℤ}
     (h : HasSexticRoot f a) :
     ResolventSeparationEvidence quinticF20Spec (f.map (Int.castRingHom ℚ)) :=
   ⟨h.separable_specialize_rat⟩
 
-/-- Formal modular evidence that `b` is a root representative distinct from the class of `X`.
-When `f` is monic and irreducible, the quotient is the field generated by one root and this
-evidence represents a distinct second root there. -/
+/-- Formal modular evidence that {lean}`b` is a root representative distinct from the class of
+{name}`X`. When {lean}`f` is monic and irreducible, the quotient is the field generated by one root
+and this evidence represents a distinct second root there. -/
 def HasSecondRootInRootField (f : ℤ[X]) (b : ℚ[X]) : Prop :=
   ((f.map (Int.castRingHom ℚ)).comp b) %ₘ (f.map (Int.castRingHom ℚ)) = 0 ∧
     b %ₘ (f.map (Int.castRingHom ℚ)) ≠ X %ₘ (f.map (Int.castRingHom ℚ))
@@ -237,21 +241,22 @@ theorem HasSecondRootInRootField.mk {f : ℤ[X]} {b : ℚ[X]}
     HasSecondRootInRootField f b :=
   ⟨hroot, hne⟩
 
-/-- The polynomial represented by a second-root item vanishes after substitution, modulo `f`. -/
+/-- The polynomial represented by a second-root item vanishes after substitution, modulo {lean}`f`.
+-/
 theorem HasSecondRootInRootField.comp_modByMonic_eq_zero {f : ℤ[X]} {b : ℚ[X]}
     (h : HasSecondRootInRootField f b) :
     ((f.map (Int.castRingHom ℚ)).comp b) %ₘ (f.map (Int.castRingHom ℚ)) = 0 :=
   h.1
 
-/-- The polynomial represented by a second-root item is not the distinguished root `X` modulo
-`f`. -/
+/-- The polynomial represented by a second-root item is not the distinguished root {name}`X` modulo
+{lean}`f`. -/
 theorem HasSecondRootInRootField.modByMonic_ne_X_modByMonic {f : ℤ[X]} {b : ℚ[X]}
     (h : HasSecondRootInRootField f b) :
     b %ₘ (f.map (Int.castRingHom ℚ)) ≠ X %ₘ (f.map (Int.castRingHom ℚ)) :=
   h.2
 
 /-- For a monic polynomial, formal second-root evidence gives the represented root in
-`AdjoinRoot` and proves that it differs from the distinguished root. -/
+{name}`AdjoinRoot` and proves that it differs from the distinguished root. -/
 theorem HasSecondRootInRootField.isRoot_mk_and_ne_root {f : ℤ[X]} {b : ℚ[X]}
     (h : HasSecondRootInRootField f b) (hf : f.Monic) :
     let fℚ := f.map (Int.castRingHom ℚ)

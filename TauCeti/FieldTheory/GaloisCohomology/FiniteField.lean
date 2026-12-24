@@ -13,24 +13,26 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.FieldTheory.Finite.GaloisField
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 
+set_option doc.verso true
+
 /-!
 # Degree-two Galois cohomology over a finite field
 
-For a Galois extension `L/K` of a finite field, `H²(Gal(L/K), Lˣ)` vanishes when `Lˣ`
-is given the discrete topology. In particular, the cohomological Brauer group of a finite
+For a Galois extension $`L/K` of a finite field, $`H^2(\operatorname{Gal}(L/K), L^x)` vanishes when
+$`L^x` is given the discrete topology. In particular, the cohomological Brauer group of a finite
 field vanishes.
 
 At every open normal subgroup, the fixed field is finite and its Galois group is cyclic.
-Mathlib's `FiniteField.unitsMap_norm_surjective` kills the norm quotient in
-`TauCeti.ContCohomology.explicitH2CyclicEquiv`. The general result then follows from
-`TauCeti.ContCohomology.exists_explicitInfl2_eq`.
+Mathlib's {name}`FiniteField.unitsMap_norm_surjective` kills the norm quotient in
+{name}`TauCeti.ContCohomology.explicitH2CyclicEquiv`. The general result then follows from
+{name}`TauCeti.ContCohomology.exists_explicitInfl2_eq`.
 
 The finite-layer fixed-field transport follows
-`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`.
+{name (scope := "TauCeti.FieldTheory.GaloisCohomology.Hilbert90")}`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VIII, §4, for the norm-quotient computation of
+* J.-P. Serre, _Local Fields_, Chapter VIII, §4, for the norm-quotient computation of
   degree-two cyclic cohomology.
 -/
 
@@ -118,9 +120,9 @@ theorem subsingleton_H2_quotient_additive_units_of_finite {U : OpenNormalSubgrou
   intro m _
   exact invariants_mem_range_groupNorm (U := U) m
 
-/-- **Degree-two vanishing over a finite field.** For any Galois extension `L/K` of a finite
-field, `H²(Gal(L/K), Lˣ) = 0`, with discrete unit coefficients. Continuity of the action
-is automatic and is an instance argument because `H²` is formed under it. -/
+/-- *Degree-two vanishing over a finite field.* For any Galois extension $`L/K` of a finite field,
+$`H^2(\operatorname{Gal}(L/K), L^x) = 0`, with discrete unit coefficients. Continuity of the action
+is automatic and is an instance argument because $`H^2` is formed under it. -/
 theorem subsingleton_H2_additive_units_of_finite
     [ContinuousSMul Gal(L/K) (Additive Lˣ)] :
     Subsingleton (H2 Gal(L/K) (Additive Lˣ)) := by
@@ -131,14 +133,14 @@ theorem subsingleton_H2_additive_units_of_finite
   rw [Subsingleton.elim y 0, map_zero]
 
 variable (K) in
-/-- **The cohomological Brauer group of a finite field vanishes.** -/
+/-- *The cohomological Brauer group of a finite field vanishes.* -/
 instance subsingleton_H2_unitsCoeff_of_finite :
     Subsingleton (H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :=
   subsingleton_H2_additive_units_of_finite
 
 variable (K) in
-/-- **The cohomological Brauer group of a finite field vanishes**, stated for Mathlib's
-canonical continuous cohomology: `H²(G_K, (Kˢ)ˣ) = 0`. -/
+/-- *The cohomological Brauer group of a finite field vanishes*, stated for Mathlib's
+canonical continuous cohomology: $`H^2(G_K, (K^s)^x) = 0`. -/
 theorem isZero_continuousCohomology_two_unitsCoeff_of_finite :
     CategoryTheory.Limits.IsZero (continuousCohomology 2
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K))) := by

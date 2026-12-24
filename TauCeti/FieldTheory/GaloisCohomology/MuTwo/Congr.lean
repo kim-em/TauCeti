@@ -8,17 +8,22 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.Congr
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.BrauerTorsion
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.MapDegreeTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mod-two Galois cohomology of isomorphic fields
 
-A field isomorphism `e : K ≃+* L` identifies the absolute Galois groups,
-`RingEquiv.absoluteGaloisGroupCongr e : G_L ≃ₜ* G_K`, with the fields in independent universes.
-Along it, `TauCeti.trivialF2Map2Equiv` transports `H²(G_K, 𝔽₂)` to `H²(G_L, 𝔽₂)`, and
-`RingEquiv.unitsContinuousH2Congr e` transports `H²(G_K, (Kˢ)ˣ)` to `H²(G_L, (Lˢ)ˣ)`. This file
-proves that the map `TauCeti.h2MuToUnits` induced by `μ₂ ⊆ (Kˢ)ˣ` intertwines the two:
+A field isomorphism $`e : K \simeq_{+*} L` identifies the absolute Galois groups,
+$`\operatorname{absoluteGaloisGroupCongr}(e)`, a topological group isomorphism from $`G_L` to
+$`G_K`, with the fields in independent universes. Along it, {name}`TauCeti.trivialF2Map2Equiv`
+transports $`H^2(G_K, \mathbb{F}_2)` to $`H^2(G_L, \mathbb{F}_2)`, and
+{name}`RingEquiv.unitsContinuousH2Congr` of $`e` transports $`H^2(G_K, (K^s)^x)` to
+$`H^2(G_L, (L^s)^x)`. This file proves that the map {name}`TauCeti.h2MuToUnits` induced by
+$`\mu_2 \subseteq (K^s)^x` intertwines the two:
 
-```text
+```
 H²(G_K, 𝔽₂)  ── h2MuToUnits K ──→  H²(G_K, (Kˢ)ˣ)
     │                                     │
     │ trivialF2Map2Equiv                  │ unitsContinuousH2Congr e
@@ -26,18 +31,18 @@ H²(G_K, 𝔽₂)  ── h2MuToUnits K ──→  H²(G_K, (Kˢ)ˣ)
 H²(G_L, 𝔽₂)  ── h2MuToUnits L ──→  H²(G_L, (Lˢ)ˣ)
 ```
 
-Both composites are compatible-pair maps along `G_L ≃ G_K`
-(`TauCeti.ContCohomology.continuousCohomologyMap2_comp`), and their coefficient maps agree because
-the identification of separable closures sends `-1` to `-1`: both send the nontrivial element of
-`𝔽₂` to `-1`.
+Both composites are compatible-pair maps along $`G_L \simeq G_K`
+({name}`TauCeti.ContCohomology.continuousCohomologyMap2_comp`), and their coefficient maps agree
+because the identification of separable closures sends $`-1` to $`-1`: both send the nontrivial
+element of $`\mathbb{F}_2` to $`-1`.
 
 ## Main results
 
-* `RingEquiv.h2MuToUnits_trivialF2Map2Equiv`: the square above commutes.
+* {forward}`RingEquiv.h2MuToUnits_trivialF2Map2Equiv`: the square above commutes.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1) and
   Ch. I, §5.
 -/
 
@@ -56,7 +61,8 @@ section Field
 
 variable (K : Type u) [Field K] [Invertible (2 : K)]
 
-/-- The coefficient map `𝔽₂ ≃ μ₂ ⊆ (Kˢ)ˣ` underlying `TauCeti.h2MuToUnits K`. -/
+/-- The coefficient map $`\mathbb{F}_2 \simeq \mu_2 \subseteq (K^s)^x` underlying
+{lean}`TauCeti.h2MuToUnits K`. -/
 private def mu2ToUnits : (trivialF2 (AbsoluteGaloisGroup K)).V →+ UnitsCoeff K :=
   (kummerCoeffIncl K 2).comp (trivialF2ToMu2 K).toAddMonoidHom
 
@@ -70,8 +76,9 @@ private theorem mu2ToUnits_smul (g : AbsoluteGaloisGroup K)
   (congrArg (kummerCoeffIncl K 2) (map_smul (trivialF2ToMu2 K) g m)).trans
     (kummerCoeffIncl_equivariant K 2 g _)
 
-/-- On the discrete model of the trivial `𝔽₂` coefficients, `TauCeti.h2MuToUnits K` is the
-compatible-pair map of the identity of `G_K` and the coefficient map `𝔽₂ ≃ μ₂ ⊆ (Kˢ)ˣ`. -/
+/-- On the discrete model of the trivial $`\mathbb{F}_2` coefficients, {lean}`TauCeti.h2MuToUnits K`
+is the compatible-pair map of the identity of $`G_K` and the coefficient map
+$`\mathbb{F}_2 \simeq \mu_2 \subseteq (K^s)^x`. -/
 private theorem h2MuToUnits_eqToHom
     (y : continuousCohomology 2
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (trivialF2 (AbsoluteGaloisGroup K)).V)) :
@@ -106,10 +113,10 @@ end Field
 
 variable {K : Type u} {L : Type v} [Field K] [Field L] [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- **`TauCeti.h2MuToUnits` commutes with field transport.** For a field isomorphism
-`e : K ≃+* L`, with the fields in independent universes, transporting a class of `H²(G_K, 𝔽₂)` to
-`G_L` and then mapping it to `H²(G_L, (Lˢ)ˣ)` is mapping it to `H²(G_K, (Kˢ)ˣ)` and then
-transporting along `e`. -/
+/-- *{name}`TauCeti.h2MuToUnits` commutes with field transport.* For a field isomorphism
+{lean}`e : K ≃+* L`, with the fields in independent universes, transporting a class of
+$`H^2(G_K, \mathbb{F}_2)` to $`G_L` and then mapping it to $`H^2(G_L, (L^s)^x)` is mapping it to
+$`H^2(G_K, (K^s)^x)` and then transporting along {lean}`e`. -/
 theorem h2MuToUnits_trivialF2Map2Equiv (e : K ≃+* L)
     (x : continuousCohomology 2 (trivialF2 (AbsoluteGaloisGroup K))) :
     (h2MuToUnits L).hom (trivialF2Map2Equiv e.absoluteGaloisGroupCongr x) =

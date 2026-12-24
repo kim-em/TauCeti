@@ -11,14 +11,17 @@ public import TauCeti.GameTheory.Potential
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Group.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congestion games and Rosenthal's theorem
 
-In an atomic congestion game each player chooses a strategy, which uses a finite set of
-resources, and every user of a resource pays the cost of that resource at its load, the number of
-players using it. A player's cost is the sum of the costs of the resources it uses. Rosenthal's
-potential, the sum over the resources of the costs at the loads `1, …, load`, follows every
+In an atomic congestion game each player chooses a strategy, which uses a finite set of resources,
+and every user of a resource pays the cost of that resource at its load, the number of players using
+it. A player's cost is the sum of the costs of the resources it uses. Rosenthal's potential, the sum
+over the resources of the costs at the loads $`1, \ldots, \operatorname{load}`, follows every
 unilateral deviation exactly, with no hypothesis on the resource costs. So every congestion game
 with finitely many resources is an exact potential game, and one that also has finitely many
 profiles, at least one profile and costs in a linearly ordered additive group has a pure Nash
@@ -26,37 +29,41 @@ equilibrium.
 
 ## Main definitions
 
-* `TauCeti.CongestionGame N E A R`: a congestion game with players `N`, resources `E`, strategies
-  `A i` and resource costs in `R`.
-* `TauCeti.CongestionGame.load G a e`: the number of players whose strategy at `a` uses `e`.
-* `TauCeti.CongestionGame.playerCost G i a`: the cost of player `i` at `a`.
-* `TauCeti.CongestionGame.rosenthalPotential G a`: Rosenthal's potential
-  `Σ_e Σ_{k = 1}^{load a e} resourceCost e k`.
+* {forward_lean}`TauCeti.CongestionGame N E A R`: a congestion game with players $`N`, resources
+  $`E`, strategies $`A(i)` and resource costs in $`R`.
+* {forward}`TauCeti.CongestionGame.load` $`G`, $`a`, $`e`: the number of players whose strategy at
+  $`a` uses $`e`.
+* {forward}`TauCeti.CongestionGame.playerCost` $`G`, $`i`, $`a`: the cost of player $`i` at $`a`.
+* {forward}`TauCeti.CongestionGame.rosenthalPotential` $`G`, $`a`: Rosenthal's potential
+  $`\sum_e \sum_{k = 1}^{\operatorname{load}(a, e)} \operatorname{resourceCost}(e, k)`.
 
 ## Main statements
 
-* `TauCeti.CongestionGame.isExactPotential_rosenthalPotential`: Rosenthal's potential is an exact
-  potential of the cost game `G.playerCost` when there are finitely many resources, for
-  arbitrary resource costs and arbitrary strategy sets.
-* `TauCeti.CongestionGame.exists_isPureNashEquilibrium`: a congestion game with finitely many
-  resources, finitely many profiles, at least one profile and costs in a linearly ordered
+* {forward}`TauCeti.CongestionGame.isExactPotential_rosenthalPotential`: Rosenthal's potential is an
+  exact potential of the cost game {forward}`TauCeti.CongestionGame.playerCost` of $`G` when there
+  are finitely many resources, for arbitrary resource costs and arbitrary strategy sets.
+* {forward}`TauCeti.CongestionGame.exists_isPureNashEquilibrium`: a congestion game with finitely
+  many resources, finitely many profiles, at least one profile and costs in a linearly ordered
   additive group has a pure Nash equilibrium.
-* `TauCeti.CongestionGame.sum_playerCost`: the sum of the players' costs is
-  `Σ_e load a e • resourceCost e (load a e)`.
-* `TauCeti.CongestionGame.load_update_le`: a unilateral deviation raises each load by at most one.
+* {forward}`TauCeti.CongestionGame.sum_playerCost`: the sum of the players' costs is
+  $`\sum_e \operatorname{load}(a, e) \bullet \operatorname{resourceCost}(e, \operatorname{load}(a, e))`.
+* {forward}`TauCeti.CongestionGame.load_update_le`: a unilateral deviation raises each load by at
+  most one.
 
 ## Implementation notes
 
-Resource costs are functions `ℕ → R` of the load. Only their values at the loads `1, …, |N|`
-enter `playerCost` and `rosenthalPotential`: a resource with load `0` contributes to neither.
+Resource costs are functions $`\mathbb{N} \to R` of the load. Only their values at the loads
+$`1, \ldots, |N|` enter {forward (full := TauCeti.CongestionGame.playerCost)}`playerCost` and
+{forward (full := TauCeti.CongestionGame.rosenthalPotential)}`rosenthalPotential`: a resource with
+load $`0` contributes to neither.
 
 ## References
 
-* R. W. Rosenthal, *A class of games possessing pure-strategy Nash equilibria*, International
+* R. W. Rosenthal, _A class of games possessing pure-strategy Nash equilibria_, International
   Journal of Game Theory 2 (1973). The paper was not consulted.
-* T. Roughgarden, *Intrinsic robustness of the price of anarchy*, Journal of the ACM 62 (2015),
+* T. Roughgarden, _Intrinsic robustness of the price of anarchy_, Journal of the ACM 62 (2015),
   Example 4.11.
-* T. Roughgarden, *CS364A: Algorithmic Game Theory*, lecture notes, Stanford University, 2013,
+* T. Roughgarden, _CS364A: Algorithmic Game Theory_, lecture notes, Stanford University, 2013,
   Lecture 13, Theorem 1.1 and Section 2.
 -/
 
@@ -66,8 +73,9 @@ namespace TauCeti
 
 open Finset Function
 
-/-- A congestion game: the strategy `b : A i` of player `i` uses the finite set of resources
-`uses i b`, and each user of a resource `e` used by `k` players pays `resourceCost e k`. -/
+/-- A congestion game: the strategy $`b : A(i)` of player $`i` uses the finite set of resources
+{forward_lean (ns := TauCeti.CongestionGame)}`uses i b`, and each user of a resource $`e` used by
+$`k` players pays {forward_lean (ns := TauCeti.CongestionGame)}`resourceCost e k`. -/
 structure CongestionGame (N E : Type*) (A : N → Type*) (R : Type*) where
   /-- The resources used by each strategy of each player. -/
   uses : ∀ i, A i → Finset E
@@ -81,31 +89,31 @@ variable {N E R : Type*} {A : N → Type*} [Fintype N] [DecidableEq E]
 
 section Definitions
 
-/-- The load of the resource `e` at the profile `a`: the number of players whose strategy at `a`
-uses `e`. -/
+/-- The load of the resource {lean}`e` at the profile {lean}`a`: the number of players whose
+strategy at {lean}`a` uses {lean}`e`. -/
 def load (a : ∀ i, A i) (e : E) : ℕ :=
   #{i | e ∈ G.uses i (a i)}
 
-/-- The cost of player `i` at the profile `a`: the sum, over the resources its strategy uses, of
-their costs at their loads. -/
+/-- The cost of player {lean}`i` at the profile {lean}`a`: the sum, over the resources its strategy
+uses, of their costs at their loads. -/
 def playerCost [AddCommMonoid R] (i : N) (a : ∀ i, A i) : R :=
   ∑ e ∈ G.uses i (a i), G.resourceCost e (G.load a e)
 
-/-- Rosenthal's potential of the profile `a`: the sum over the resources `e` of the costs of `e`
-at the loads `1, …, load a e`. -/
+/-- Rosenthal's potential of the profile {lean}`a`: the sum over the resources $`e` of the costs of
+$`e` at the loads $`1, \ldots, \operatorname{load}(a, e)`. -/
 def rosenthalPotential [Fintype E] [AddCommMonoid R] (a : ∀ i, A i) : R :=
   ∑ e, ∑ k ∈ Icc 1 (G.load a e), G.resourceCost e k
 
-/-- Unfolding lemma for `load`. -/
+/-- Unfolding lemma for {name}`load`. -/
 theorem load_def (a : ∀ i, A i) (e : E) : G.load a e = #{i | e ∈ G.uses i (a i)} :=
   (rfl)
 
-/-- Unfolding lemma for `playerCost`. -/
+/-- Unfolding lemma for {name}`playerCost`. -/
 theorem playerCost_def [AddCommMonoid R] (i : N) (a : ∀ i, A i) :
     G.playerCost i a = ∑ e ∈ G.uses i (a i), G.resourceCost e (G.load a e) :=
   (rfl)
 
-/-- Unfolding lemma for `rosenthalPotential`. -/
+/-- Unfolding lemma for {name}`rosenthalPotential`. -/
 theorem rosenthalPotential_def [Fintype E] [AddCommMonoid R] (a : ∀ i, A i) :
     G.rosenthalPotential a = ∑ e, ∑ k ∈ Icc 1 (G.load a e), G.resourceCost e k :=
   (rfl)
@@ -121,14 +129,14 @@ theorem load_le_card (a : ∀ i, A i) (e : E) : G.load a e ≤ Fintype.card N :=
 
 variable [DecidableEq N]
 
-/-- The load of `e` is the number of players other than `i` using `e`, plus one if player `i`
-uses `e`. -/
+/-- The load of {lean}`e` is the number of players other than {lean}`i` using {lean}`e`, plus one if
+player {lean}`i` uses {lean}`e`. -/
 private theorem load_eq_add (a : ∀ i, A i) (i : N) (e : E) :
     G.load a e = #{j ∈ univ.erase i | e ∈ G.uses j (a j)} +
       if e ∈ G.uses i (a i) then 1 else 0 := by
   rw [load_def, card_filter, card_filter, ← add_sum_erase _ _ (mem_univ i), add_comm]
 
-/-- A deviation of player `i` does not change the number of other players using a resource. -/
+/-- A deviation of player {lean}`i` does not change the number of other players using a resource. -/
 private theorem card_filter_erase_update (a : ∀ i, A i) (i : N) (b : A i) (e : E) :
     #{j ∈ univ.erase i | e ∈ G.uses j (update a i b j)} =
       #{j ∈ univ.erase i | e ∈ G.uses j (a j)} := by
@@ -147,7 +155,7 @@ section Potential
 
 variable [DecidableEq N] [Fintype E]
 
-/-- Rosenthal's potential is the cost of player `i` plus a term that depends only on the
+/-- Rosenthal's potential is the cost of player {lean}`i` plus a term that depends only on the
 strategies of the other players. -/
 private theorem rosenthalPotential_eq_add_playerCost [AddCommMonoid R] (a : ∀ i, A i) (i : N) :
     G.rosenthalPotential a =
@@ -163,7 +171,7 @@ private theorem rosenthalPotential_eq_add_playerCost [AddCommMonoid R] (a : ∀ 
   rw [rosenthalPotential_def, sum_congr rfl fun e _ ↦ he e, sum_add_distrib, Fintype.sum_ite_mem,
     playerCost_def]
 
-/-- **Rosenthal's theorem**: Rosenthal's potential is an exact potential of a congestion game,
+/-- *Rosenthal's theorem*: Rosenthal's potential is an exact potential of a congestion game,
 for arbitrary resource costs. -/
 theorem isExactPotential_rosenthalPotential [AddCommGroup R] :
     IsExactPotential G.playerCost G.rosenthalPotential := by
@@ -173,7 +181,7 @@ theorem isExactPotential_rosenthalPotential [AddCommGroup R] :
 
 end Potential
 
-/-- **Rosenthal's theorem**: a congestion game with finitely many resources, finitely many
+/-- *Rosenthal's theorem*: a congestion game with finitely many resources, finitely many
 profiles, at least one profile and costs in a linearly ordered additive group has a pure Nash
 equilibrium. -/
 theorem exists_isPureNashEquilibrium [DecidableEq N] [Finite E] [AddCommGroup R] [LinearOrder R]

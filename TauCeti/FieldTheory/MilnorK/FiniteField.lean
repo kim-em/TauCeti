@@ -14,46 +14,57 @@ public import TauCeti.RingTheory.MilnorK.SteinbergPairing
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.RingTheory.IntegralDomain
 import TauCeti.FieldTheory.Finite.Nonsquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of Milnor K-theory and Steinberg pairings over finite fields
 
-Suppose `F` is a field whose unit group `Fˣ` is cyclic with generator `g`, and let `c : Fˣ → Fˣ → A`
-be a Steinberg pairing into an additive group `A`. Since `c(g^m, g^n) = (m * n) • c(g, g)` and
-`2 • c(g, g) = 0`, the pairing vanishes identically whenever either:
+Suppose $`F` is a field whose unit group $`F^x` is cyclic with generator $`g`, and let
+$`c : F^x \to F^x \to A` be a Steinberg pairing into an additive group $`A`. Since
+$`c(g^m, g^n) = (m \cdot n) \cdot c(g, g)` and $`2 \cdot c(g, g) = 0`, the pairing vanishes
+identically whenever either:
 
-* `CharP F 2` (since then `c(g, g) = 0` directly), or
-* there exist complementary units `g^m + g^n = 1` with `m` and `n` both odd (since then
-  `(m * n) • c(g, g) = 0` with `m * n` odd, forcing `c(g, g) = 0`).
+* $`\operatorname{char}(F) = 2` (since then $`c(g, g) = 0` directly), or
+* there exist complementary units $`g^m + g^n = 1` with $`m` and $`n` both odd (since then
+  $`(m \cdot n) \cdot c(g, g) = 0` with $`m \cdot n` odd, forcing $`c(g, g) = 0`).
 
-Every finite field `F` has cyclic unit group `Fˣ` and satisfies one of these two alternatives (in
-odd characteristic, `TauCeti.FiniteField.exists_not_isSquare_and_not_isSquare_one_sub` produces
-complementary nonsquare units whose exponents relative to a generator are odd). Consequently:
+Every finite field $`F` has cyclic unit group $`F^x` and satisfies one of these two alternatives (in
+odd characteristic, {name}`TauCeti.FiniteField.exists_not_isSquare_and_not_isSquare_one_sub`
+produces complementary nonsquare units whose exponents relative to a generator are odd).
+Consequently:
 
 * every Steinberg pairing on a finite field is identically zero
-  (`IsSteinbergPairing.eq_zero_of_finite`);
-* the degree-two symbol group `SymbolGroup F` is subsingleton
-  (`SymbolGroup.subsingleton_of_finite`);
-* all Milnor K-groups `MilnorK.degree F n` vanish for `n ≥ 2` (`MilnorK.finiteField_vanishing`).
+  ({forward (full := TauCeti.IsSteinbergPairing.eq_zero_of_finite)}`IsSteinbergPairing.eq_zero_of_finite`);
+* the degree-two symbol group {name (full := TauCeti.SymbolGroup)}`SymbolGroup` of $`F` is
+  subsingleton
+  ({forward (full := TauCeti.SymbolGroup.subsingleton_of_finite)}`SymbolGroup.subsingleton_of_finite`);
+* all Milnor K-groups {name (full := TauCeti.MilnorK.degree)}`MilnorK.degree` of $`F` and $`n`
+  vanish for $`n \ge 2`
+  ({forward (full := TauCeti.MilnorK.finiteField_vanishing)}`MilnorK.finiteField_vanishing`).
 
 ## Main results
 
-* `TauCeti.IsSteinbergPairing.eq_zero_of_isCyclic_of_charTwo`: every Steinberg pairing on a
-  characteristic-`2` field with cyclic unit group vanishes.
-* `TauCeti.IsSteinbergPairing.eq_zero_of_isCyclic_of_exists_odd_add_eq_one`: the cyclic-unit
-  symbol annihilator for Steinberg pairings.
-* `TauCeti.IsSteinbergPairing.eq_zero_of_finite`: every Steinberg pairing on a finite field is
-  identically zero.
-* `TauCeti.SymbolGroup.symbol_eq_zero_of_finite`,
-  `TauCeti.SymbolGroup.subsingleton_of_finite`: `SymbolGroup F` is trivial for every finite field.
-* `TauCeti.MilnorK.degree_eq_bot_of_finite`: `MilnorK.degree F n = ⊥` for every finite field `F`
-  and `2 ≤ n`.
-* `TauCeti.MilnorK.finiteField_vanishing`: `Subsingleton (MilnorK.degree F n)` for every finite
-  field `F` and `2 ≤ n`.
+* {forward}`TauCeti.IsSteinbergPairing.eq_zero_of_isCyclic_of_charTwo`: every Steinberg pairing on a
+  characteristic-$`2` field with cyclic unit group vanishes.
+* {forward}`TauCeti.IsSteinbergPairing.eq_zero_of_isCyclic_of_exists_odd_add_eq_one`: the
+  cyclic-unit symbol annihilator for Steinberg pairings.
+* {forward}`TauCeti.IsSteinbergPairing.eq_zero_of_finite`: every Steinberg pairing on a finite field
+  is identically zero.
+* {forward}`TauCeti.SymbolGroup.symbol_eq_zero_of_finite`,
+  {forward}`TauCeti.SymbolGroup.subsingleton_of_finite`:
+  {name (full := TauCeti.SymbolGroup)}`SymbolGroup` of $`F` is trivial for every finite field.
+* {forward}`TauCeti.MilnorK.degree_eq_bot_of_finite`:
+  {name (full := TauCeti.MilnorK.degree)}`MilnorK.degree` of $`F` and $`n` is $`\bot` for every
+  finite field $`F` and $`2 \le n`.
+* {forward}`TauCeti.MilnorK.finiteField_vanishing`:
+  {forward_lean (ns := TauCeti)}`Subsingleton (MilnorK.degree F n)` for every finite field $`F` and
+  $`2 \le n`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Ch. III, Corollary 6.1.1 and
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Ch. III, Corollary 6.1.1 and
   Example 7.2(a).
 -/
 
@@ -73,16 +84,16 @@ private theorem eq_zero_of_zpowers (hc : IsSteinbergPairing c) {g : Fˣ}
   obtain ⟨s, rfl⟩ := hg b
   rw [hc.map_zpow_left, hc.map_zpow_right, hgg, zsmul_zero, zsmul_zero]
 
-/-- Every Steinberg pairing on a field of characteristic `2` with cyclic unit group vanishes
+/-- Every Steinberg pairing on a field of characteristic $`2` with cyclic unit group vanishes
 identically. -/
 theorem eq_zero_of_isCyclic_of_charTwo [CharP F 2] [IsCyclic Fˣ] (hc : IsSteinbergPairing c)
     (a b : Fˣ) : c a b = 0 := by
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Fˣ)
   exact hc.eq_zero_of_zpowers hg (hc.map_self_of_charTwo g) a b
 
-/-- **Cyclic-unit symbol annihilator.** If `Fˣ` is generated by `g` and there exist odd integers
-`m, n` with `(g ^ m : F) + (g ^ n : F) = 1`, then every Steinberg pairing on `F` vanishes
-identically. -/
+/-- *Cyclic-unit symbol annihilator.* If $`F^x` is generated by {lean}`g` and there exist odd
+integers $`m, n` with $`(g^m : F) + (g^n : F) = 1`, then every Steinberg pairing on {lean}`F`
+vanishes identically. -/
 theorem eq_zero_of_isCyclic_of_exists_odd_add_eq_one (hc : IsSteinbergPairing c) {g : Fˣ}
     (hg : ∀ x : Fˣ, x ∈ Subgroup.zpowers g)
     (hodd : ∃ m n : ℤ, Odd m ∧ Odd n ∧ ((g ^ m : Fˣ) : F) + (g ^ n : Fˣ) = 1)
@@ -118,12 +129,12 @@ variable {F : Type u} [Field F]
 
 namespace SymbolGroup
 
-/-- Every symbol `{a, b}` in `SymbolGroup F` vanishes over a finite field `F`. -/
+/-- Every symbol $`\{a, b\}` in {lean}`SymbolGroup F` vanishes over a finite field {lean}`F`. -/
 @[simp]
 theorem symbol_eq_zero_of_finite [Finite F] (a b : Fˣ) : symbol a b = 0 :=
   isSteinbergPairing_symbol.eq_zero_of_finite a b
 
-/-- The degree-two symbol group `SymbolGroup F` of any finite field is trivial. -/
+/-- The degree-two symbol group {lean}`SymbolGroup F` of any finite field is trivial. -/
 instance subsingleton_of_finite (F : Type u) [Field F] [Finite F] :
     Subsingleton (SymbolGroup F) := by
   refine subsingleton_of_forall_eq 0 fun x ↦ ?_
@@ -135,13 +146,13 @@ end SymbolGroup
 
 namespace MilnorK
 
-/-- Over a finite field, the product of any two degree-one classes in `MilnorK F` vanishes. -/
+/-- Over a finite field, the product of any two degree-one classes in {lean}`MilnorK F` vanishes. -/
 @[simp]
 theorem ofUnit_mul_ofUnit_eq_zero_of_finite [Finite F] (a b : Fˣ) :
     ofUnit a * ofUnit b = 0 :=
   isSteinbergPairing_mul_ofUnit.eq_zero_of_finite a b
 
-/-- Over a finite field, every Milnor symbol of length at least `2` vanishes. -/
+/-- Over a finite field, every Milnor symbol of length at least $`2` vanishes. -/
 theorem symbol_eq_zero_of_finite [Finite F] {l : List Fˣ} (hl : 2 ≤ l.length) :
     symbol l = 0 := by
   match l with
@@ -150,16 +161,16 @@ theorem symbol_eq_zero_of_finite [Finite F] {l : List Fˣ} (hl : 2 ≤ l.length)
   | a :: b :: t =>
     rw [symbol_cons, symbol_cons, ← mul_assoc, ofUnit_mul_ofUnit_eq_zero_of_finite, zero_mul]
 
-/-- Over a finite field, the degree-`n` Milnor submodule `MilnorK.degree F n` is `⊥` for all
-`2 ≤ n`. -/
+/-- Over a finite field, the degree-{lean}`n` Milnor submodule {lean}`MilnorK.degree F n` is $`\bot`
+for all $`2 \le n`. -/
 theorem degree_eq_bot_of_finite (F : Type u) [Field F] [Finite F] {n : ℕ} (hn : 2 ≤ n) :
     degree F n = ⊥ := by
   rw [degree_eq_span, Submodule.span_eq_bot]
   rintro _ ⟨l, rfl, rfl⟩
   exact symbol_eq_zero_of_finite hn
 
-/-- **Milnor K-theory of finite fields.** For every finite field `F` and every `n ≥ 2`, the
-degree-`n` Milnor K-group `MilnorK.degree F n` vanishes. -/
+/-- *Milnor K-theory of finite fields.* For every finite field {lean}`F` and every $`n \ge 2`, the
+degree-{lean}`n` Milnor K-group {lean}`MilnorK.degree F n` vanishes. -/
 theorem finiteField_vanishing (F : Type u) [Field F] [Finite F] (n : ℕ) (hn : 2 ≤ n) :
     Subsingleton (degree F n) := by
   rw [degree_eq_bot_of_finite F hn]

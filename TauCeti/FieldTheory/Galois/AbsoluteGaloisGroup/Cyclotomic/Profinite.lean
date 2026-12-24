@@ -10,26 +10,31 @@ import TauCeti.NumberTheory.Cyclotomic.ModularCharacter
 import TauCeti.NumberTheory.Cyclotomic.Surjectivity
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The profinite cyclotomic character
 
-For a characteristic-zero field `K`, the actions on the roots of unity of all positive
-orders assemble into one continuous character of its absolute Galois group with values
-in `(Additive zHat)ˣ`. Reduction modulo `n` recovers Mathlib's finite cyclotomic character;
-taking the `ℓ`-adic component recovers `localCyclotomicCharacter ℓ K`.
+For a characteristic-zero field $`K`, the actions on the roots of unity of all positive orders
+assemble into one continuous character of its absolute Galois group with values in
+{forward_lean (ns := TauCeti)}`(Additive zHat)ˣ`. Reduction modulo $`n` recovers Mathlib's finite
+cyclotomic character; taking the $`\mathcal{l}`-adic component recovers
+$`\operatorname{localCyclotomicCharacter}(\mathcal{l}, K)`.
 
-The normalization is the power equation `σ ζ = ζ ^ χ_n(σ)`, with no inverse on the exponent.
-The construction uses the existing ring of profinite integers and its `zHat.unitsLift`
-universal property, not a new inverse-limit carrier.
+The normalization is the power equation $`\sigma \zeta = \zeta^{\chi}_n(\sigma)`, with no inverse on
+the exponent. The construction uses the existing ring of profinite integers and its
+{name (full := TauCeti.zHat.unitsLift)}`zHat.unitsLift` universal property, not a new inverse-limit
+carrier.
 
-When every cyclotomic polynomial is irreducible over `K`, as over `ℚ`, the character is onto
-`(Additive zHat)ˣ`: each finite level is onto by irreducibility, and compactness of the absolute
-Galois group assembles the finite-level preimages.
+When every cyclotomic polynomial is irreducible over $`K`, as over $`\mathbb{Q}`, the character is
+onto {forward_lean (ns := TauCeti)}`(Additive zHat)ˣ`: each finite level is onto by irreducibility,
+and compactness of the absolute Galois group assembles the finite-level preimages.
 
 ## References
 
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.7.4.
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.7.4.
 -/
 
 public section
@@ -38,9 +43,9 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] [CharZero K]
 
-/-- The continuous cyclotomic character of the absolute Galois group of a characteristic-zero
-field `K`, recording its action on all roots of unity in `AlgebraicClosure K` with normalization
-`σ ζ = ζ ^ χ_n(σ)` at each finite level `n`. -/
+/-- The continuous cyclotomic character of the absolute Galois group of a characteristic-zero field
+{lean}`K`, recording its action on all roots of unity in {lean}`AlgebraicClosure K` with
+normalization $`\sigma \zeta = \zeta^{\chi}_n(\sigma)` at each finite level $`n`. -/
 noncomputable def profiniteCyclotomicCharacter :
     Field.absoluteGaloisGroup K →ₜ* (Additive zHat)ˣ :=
   ⟨zHat.unitsLift
@@ -84,7 +89,8 @@ theorem profiniteCyclotomicCharacter_spec (n : ℕ+) (σ : Field.absoluteGaloisG
     (HasEnoughRootsOfUnity.natCard_rootsOfUnity _ n) σ.toRingEquiv
     (rootsOfUnity.mkOfPowEq ζ hζ).property
 
-/-- The `ℓ`-adic component of the profinite character is the usual `ℓ`-adic character. -/
+/-- The {lean}`ℓ`-adic component of the profinite character is the usual {lean}`ℓ`-adic character.
+-/
 @[simp]
 theorem map_component_profiniteCyclotomicCharacter (ℓ : ℕ) [Fact ℓ.Prime]
     (σ : Field.absoluteGaloisGroup K) :
@@ -112,9 +118,9 @@ theorem profiniteCyclotomicCharacter_unique
   zHat.unitsLift_unique _ _ χ hχ
 
 variable {K} in
-/-- **Surjectivity of the profinite cyclotomic character.** If every cyclotomic polynomial is
-irreducible over `K`, the cyclotomic character of the absolute Galois group of `K` is onto the
-profinite units `(Additive zHat)ˣ`. -/
+/-- *Surjectivity of the profinite cyclotomic character.* If every cyclotomic polynomial is
+irreducible over {lean}`K`, the cyclotomic character of the absolute Galois group of {lean}`K` is
+onto the profinite units {lean}`(Additive zHat)ˣ`. -/
 theorem profiniteCyclotomicCharacter_surjective_of_irreducible
     (hirr : ∀ n : ℕ+, Irreducible (Polynomial.cyclotomic (n : ℕ) K)) :
     Function.Surjective (profiniteCyclotomicCharacter K) :=

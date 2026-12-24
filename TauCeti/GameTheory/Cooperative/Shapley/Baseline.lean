@@ -9,38 +9,43 @@ public import TauCeti.GameTheory.Cooperative.Shapley.Basic
 public import Mathlib.Data.Finset.Piecewise
 public import Mathlib.Logic.Function.DependsOn
 import TauCeti.GameTheory.Cooperative.Shapley.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The baseline game of a function of several variables
 
-For a real function `f` of several variables, an input `x` and a baseline `x₀`, the baseline
-game assigns to a coalition `S` of coordinates the change of `f` when the coordinates in `S`
-move from the baseline to the input:
-`baselineGame f x x₀ S = f (S.piecewise x x₀) - f x₀`. Its Shapley value attributes the
-difference `f x - f x₀` to the coordinates.
+For a real function $`f` of several variables, an input $`x` and a baseline $`x_0`, the baseline
+game assigns to a coalition $`S` of coordinates the change of $`f` when the coordinates in $`S` move
+from the baseline to the input:
+$`\operatorname{baselineGame}(f, x, x_0, S) = f(\operatorname{piecewise}_S(x, x_0)) - f(x_0)`. Its
+Shapley value attributes the difference $`f x - f x_0` to the coordinates.
 
 ## Main definitions
 
-* `TauCeti.baselineGame`: the baseline game of `f` at the input `x` with the baseline `x₀`.
+* {forward}`TauCeti.baselineGame`: the baseline game of $`f` at the input $`x` with the baseline
+  $`x_0`.
 
 ## Main statements
 
-* `TauCeti.sum_shapleyValue_baselineGame`: completeness, the Shapley values sum to
-  `f x - f x₀`.
-* `TauCeti.shapleyValue_baselineGame_of_additive`: for `f z = c + ∑ j, g j (z j)`, the Shapley
-  value of the coordinate `i` is `g i (x i) - g i (x₀ i)`.
-* `TauCeti.shapleyValue_baselineGame_eq_zero_of_eq` and
-  `DependsOn.shapleyValue_baselineGame_eq_zero`: a coordinate where the input equals the
-  baseline, or on which `f` does not depend, has Shapley value zero.
-* `TauCeti.shapleyValue_baselineGame_symm`: the exchange of the input and the baseline negates
-  the Shapley values.
-* `TauCeti.shapleyValue_baselineGame_of_pair`: the Shapley value for two coordinates.
+* {forward}`TauCeti.sum_shapleyValue_baselineGame`: completeness, the Shapley values sum to
+  $`f x - f x_0`.
+* {forward}`TauCeti.shapleyValue_baselineGame_of_additive`: for $`f(z) = c + \sum_j g(j, z(j))`, the
+  Shapley value of the coordinate $`i` is $`g(i, x(i)) - g(i, x_0(i))`.
+* {forward}`TauCeti.shapleyValue_baselineGame_eq_zero_of_eq` and
+  {forward}`DependsOn.shapleyValue_baselineGame_eq_zero`: a coordinate where the input equals the
+  baseline, or on which $`f` does not depend, has Shapley value zero.
+* {forward}`TauCeti.shapleyValue_baselineGame_symm`: the exchange of the input and the baseline
+  negates the Shapley values.
+* {forward}`TauCeti.shapleyValue_baselineGame_of_pair`: the Shapley value for two coordinates.
 
 ## References
 
-* M. Sundararajan and A. Najmi, *The many Shapley values for model explanation*, ICML 2020,
+* M. Sundararajan and A. Najmi, _The many Shapley values for model explanation_, ICML 2020,
   arXiv:1908.08474, Section 2.3, equation (3). The set function there is
-  `S ↦ f (S.piecewise x x₀)`, which has the same marginal contributions as `baselineGame f x x₀`.
+  $`S \mapsto f(\operatorname{piecewise}_S(x, x_0))`, which has the same marginal contributions as
+  $`\operatorname{baselineGame}(f, x, x_0)`.
 -/
 
 public noncomputable section
@@ -55,9 +60,9 @@ section DecidableEq
 
 variable [DecidableEq ι]
 
-/-- The baseline game of a function `f` of several variables at the input `x` with the baseline
-`x₀`: the coalition `S` is worth the change of `f` when the coordinates in `S` move from the
-baseline to the input. -/
+/-- The baseline game of a function {lean}`f` of several variables at the input {lean}`x` with the
+baseline {lean}`x₀`: the coalition $`S` is worth the change of {lean}`f` when the coordinates in
+$`S` move from the baseline to the input. -/
 def baselineGame (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) : Finset ι → ℝ :=
   fun S ↦ f (S.piecewise x x₀) - f x₀
 
@@ -71,7 +76,7 @@ theorem baselineGame_empty (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) :
     baselineGame f x x₀ ∅ = 0 := by
   rw [baselineGame_apply, piecewise_empty, sub_self]
 
-/-- Adding the coordinate `i` to a coalition moves the coordinate `i` to the input. -/
+/-- Adding the coordinate {lean}`i` to a coalition moves the coordinate {lean}`i` to the input. -/
 theorem baselineGame_insert (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) (i : ι) (S : Finset ι) :
     baselineGame f x x₀ (insert i S) = f (update (S.piecewise x x₀) i (x i)) - f x₀ := by
   rw [baselineGame_apply, piecewise_insert]
@@ -94,20 +99,20 @@ end DecidableEq
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The grand coalition of the baseline game is worth `f x - f x₀`. -/
+/-- The grand coalition of the baseline game is worth {lean}`f x - f x₀`. -/
 theorem baselineGame_univ (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) :
     baselineGame f x x₀ univ = f x - f x₀ := by
   rw [baselineGame_apply, piecewise_univ]
 
-/-- The exchange of the input and the baseline: the coalition `S` of the exchanged game is
-worth the worth of `Sᶜ` minus the worth of the grand coalition in the original game. -/
+/-- The exchange of the input and the baseline: the coalition {lean}`S` of the exchanged game is
+worth the worth of $`S^c` minus the worth of the grand coalition in the original game. -/
 theorem baselineGame_symm (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) (S : Finset ι) :
     baselineGame f x₀ x S = baselineGame f x x₀ Sᶜ - baselineGame f x x₀ univ := by
   rw [baselineGame_apply, baselineGame_apply, baselineGame_univ, piecewise_compl,
     sub_sub_sub_cancel_right]
 
-/-- The baseline game of an additive function `z ↦ c + ∑ j, g j (z j)` is the additive game
-with the payoffs `g j (x j) - g j (x₀ j)`. -/
+/-- The baseline game of an additive function $`z \mapsto c + \sum_j g(j, z(j))` is the additive
+game with the payoffs {lean}`fun j ↦ g j (x j) - g j (x₀ j)`. -/
 theorem baselineGame_fun_add_sum (c : ℝ) (g : ∀ i, α i → ℝ) (x x₀ : ∀ i, α i) :
     baselineGame (fun z ↦ c + ∑ j, g j (z j)) x x₀ =
       fun S ↦ ∑ j ∈ S, (g j (x j) - g j (x₀ j)) := by
@@ -120,13 +125,13 @@ theorem baselineGame_fun_add_sum (c : ℝ) (g : ∀ i, α i → ℝ) (x x₀ : �
     _ = ∑ j ∈ S, (g j (x j) - g j (x₀ j)) :=
         sum_congr rfl fun j hj ↦ by rw [piecewise_eq_of_mem _ _ _ hj]
 
-/-- **Completeness**: the Shapley values of the baseline game sum to `f x - f x₀`. -/
+/-- *Completeness*: the Shapley values of the baseline game sum to {lean}`f x - f x₀`. -/
 theorem sum_shapleyValue_baselineGame (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) :
     ∑ i, shapleyValue (baselineGame f x x₀) i = f x - f x₀ := by
   rw [sum_shapleyValue, baselineGame_univ, baselineGame_empty, sub_zero]
 
-/-- For an additive function, the Shapley value of the baseline game at the coordinate `i` is
-the change of the `i`-th summand. -/
+/-- For an additive function, the Shapley value of the baseline game at the coordinate {lean}`i` is
+the change of the {lean}`i`-th summand. -/
 theorem shapleyValue_baselineGame_of_additive (c : ℝ) (g : ∀ i, α i → ℝ) (x x₀ : ∀ i, α i)
     (i : ι) :
     shapleyValue (baselineGame (fun z ↦ c + ∑ j, g j (z j)) x x₀) i =
@@ -141,8 +146,8 @@ theorem shapleyValue_baselineGame_eq_zero_of_eq (f : (∀ i, α i) → ℝ) {x x
   rw [baselineGame_insert, h, ← piecewise_eq_of_notMem S x x₀ hS, update_eq_self,
     baselineGame_apply]
 
-/-- If `f` depends only on the coordinates in `s`, a coordinate outside `s` has Shapley value
-zero in the baseline game. -/
+/-- If {lean}`f` depends only on the coordinates in {lean}`s`, a coordinate outside {lean}`s` has
+Shapley value zero in the baseline game. -/
 theorem _root_.DependsOn.shapleyValue_baselineGame_eq_zero {f : (∀ i, α i) → ℝ} {s : Set ι}
     (hf : DependsOn f s) (x x₀ : ∀ i, α i) {i : ι} (hi : i ∉ s) :
     shapleyValue (baselineGame f x x₀) i = 0 := by
@@ -150,7 +155,7 @@ theorem _root_.DependsOn.shapleyValue_baselineGame_eq_zero {f : (∀ i, α i) �
   rw [baselineGame_insert, baselineGame_apply,
     hf fun j hj ↦ update_of_ne (hj.ne_of_notMem hi) _ _]
 
-/-- **Exchange**: exchanging the input and the baseline negates the Shapley values of the
+/-- *Exchange*: exchanging the input and the baseline negates the Shapley values of the
 baseline game. -/
 theorem shapleyValue_baselineGame_symm (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) :
     shapleyValue (baselineGame f x₀ x) = -shapleyValue (baselineGame f x x₀) := by
@@ -160,9 +165,10 @@ theorem shapleyValue_baselineGame_symm (f : (∀ i, α i) → ℝ) (x x₀ : ∀
     rw [baselineGame_symm, Pi.neg_apply, neg_sub]
   rw [h, shapleyValue_neg, shapleyValue_fun_sub_compl]
 
-/-- For two coordinates `i ≠ j`, the Shapley value of `i` in the baseline game is the average of
-the change of `f` when the coordinate `i` moves from the baseline to the input, with the
-coordinate `j` at the baseline and with the coordinate `j` at the input. -/
+/-- For two coordinates $`i \ne j`, the Shapley value of {lean}`i` in the baseline game is the
+average of the change of {lean}`f` when the coordinate {lean}`i` moves from the baseline to the
+input, with the coordinate {lean}`j` at the baseline and with the coordinate {lean}`j` at the input.
+-/
 theorem shapleyValue_baselineGame_of_pair (f : (∀ i, α i) → ℝ) (x x₀ : ∀ i, α i) {i j : ι}
     (hij : i ≠ j) (hu : (univ : Finset ι) = {i, j}) :
     shapleyValue (baselineGame f x x₀) i =

@@ -11,64 +11,69 @@ import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.FieldTheory.PrimitiveElement
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.XPowSubCX
 import TauCeti.FieldTheory.Minpoly.DegreeBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert sets and Hilbertian fields
 
-A field `K` is *Hilbertian* if every finite family of irreducible separable polynomials
-`p(T, Y) ∈ K(T)[Y]` has a common parameter `t ∈ K` at which every coefficient is regular, the
-degree in `Y` is preserved, and every specialization `p(t, Y) ∈ K[Y]` is irreducible. This is the
-polynomial form, on the affine line, of the Hilbert property used to pass from regular Galois
-extensions of `K(T)` to Galois extensions of `K` with the same group. Hilbert's irreducibility
-theorem says that number fields are Hilbertian, and rational function fields `K(T)` are Hilbertian
-over every field `K`; neither theorem is proved here.
+A field $`K` is _Hilbertian_ if every finite family of irreducible separable polynomials
+$`p(T, Y) \in K(T)[Y]` has a common parameter $`t \in K` at which every coefficient is regular, the
+degree in $`Y` is preserved, and every specialization $`p(t, Y) \in K[Y]` is irreducible. This is
+the polynomial form, on the affine line, of the Hilbert property used to pass from regular Galois
+extensions of $`K(T)` to Galois extensions of $`K` with the same group. Hilbert's irreducibility
+theorem says that number fields are Hilbertian, and rational function fields $`K(T)` are Hilbertian
+over every field $`K`; neither theorem is proved here.
 
-This file defines the Hilbert set of a family of polynomials and the predicate `IsHilbertian`, and
-proves the elementary consequences of the definition. A nonzero polynomial `g ∈ K[T]` can be
-adjoined to any family through the linear polynomial `Y - 1/g`, whose Hilbert set is exactly the
-set where `g` does not vanish. Hence over a Hilbertian field the Hilbert set of a family meets
-the complement of the zeros of any nonzero `g` and of any finite set, so it is infinite, and a
-Hilbertian field is infinite. For `n ≠ 1`, the Hilbert set of `Y ^ n - T` is contained in the set
-of parameters that are not `n`-th powers (and equals it for prime `n`), so a separably closed field
-is not Hilbertian.
+This file defines the Hilbert set of a family of polynomials and the predicate
+{forward (full := TauCeti.IsHilbertian)}`IsHilbertian`, and proves the elementary consequences of
+the definition. A nonzero polynomial $`g \in K[T]` can be adjoined to any family through the linear
+polynomial $`Y - 1/g`, whose Hilbert set is exactly the set where $`g` does not vanish. Hence over a
+Hilbertian field the Hilbert set of a family meets the complement of the zeros of any nonzero $`g`
+and of any finite set, so it is infinite, and a Hilbertian field is infinite. For $`n \ne 1`, the
+Hilbert set of $`Y^n - T` is contained in the set of parameters that are not $`n`-th powers (and
+equals it for prime $`n`), so a separably closed field is not Hilbertian.
 
 ## Main definitions
 
-* `TauCeti.RationalSpecialization.hilbertSet s`: the parameters `t ∈ K` at which every member of
-  `s ⊆ K(T)[Y]` has regular coefficients, keeps its degree and has irreducible specialization.
-* `TauCeti.IsHilbertian K`: every finite family of irreducible separable polynomials in `K(T)[Y]`
-  has nonempty Hilbert set.
+* {forward}`TauCeti.RationalSpecialization.hilbertSet` of $`s`: the parameters $`t \in K` at which
+  every member of $`s \subseteq K(T)[Y]` has regular coefficients, keeps its degree and has
+  irreducible specialization.
+* {forward}`TauCeti.IsHilbertian` of $`K`: every finite family of irreducible separable polynomials
+  in $`K(T)[Y]` has nonempty Hilbert set.
 
 ## Main results
 
-* `TauCeti.RationalSpecialization.mem_hilbertSet_singleton_iff`: `t` lies in the Hilbert set of
-  `p` exactly when the specialization guard of `p` does not vanish at `t` and `p(t, Y)` is
-  irreducible.
-* `TauCeti.RationalSpecialization.hilbertSet_singleton_X_sub_C`: the Hilbert set of `Y - f` is
-  the set where `f` is regular.
-* `TauCeti.RationalSpecialization.mem_hilbertSet_singleton_X_pow_sub_C_algebraMap_iff`: the
-  Hilbert set of `Y ^ n - g(T)` for a polynomial `g` is where `Y ^ n - g(t)` is irreducible.
-* `TauCeti.RationalSpecialization.mem_hilbertSet_singleton_X_pow_sub_C_X_iff_of_prime`: for a
-  prime `q`, the Hilbert set of `Y ^ q - T` is the set of non-`q`-th powers.
-* `TauCeti.IsHilbertian.exists_notMem_eval_ne_zero_mem_hilbertSet`: over a Hilbertian field,
-  every admissible family has a common parameter outside a prescribed finite set at which a
+* {forward}`TauCeti.RationalSpecialization.mem_hilbertSet_singleton_iff`: $`t` lies in the Hilbert
+  set of $`p` exactly when the specialization guard of $`p` does not vanish at $`t` and $`p(t, Y)`
+  is irreducible.
+* {forward}`TauCeti.RationalSpecialization.hilbertSet_singleton_X_sub_C`: the Hilbert set of
+  $`Y - f` is the set where $`f` is regular.
+* {forward}`TauCeti.RationalSpecialization.mem_hilbertSet_singleton_X_pow_sub_C_algebraMap_iff`: the
+  Hilbert set of $`Y^n - g(T)` for a polynomial $`g` is where $`Y^n - g(t)` is irreducible.
+* {forward}`TauCeti.RationalSpecialization.mem_hilbertSet_singleton_X_pow_sub_C_X_iff_of_prime`: for
+  a prime $`q`, the Hilbert set of $`Y^q - T` is the set of non-$`q`-th powers.
+* {forward}`TauCeti.IsHilbertian.exists_notMem_eval_ne_zero_mem_hilbertSet`: over a Hilbertian
+  field, every admissible family has a common parameter outside a prescribed finite set at which a
   prescribed nonzero polynomial does not vanish.
-* `TauCeti.isHilbertian_iff_forall_infinite_hilbertSet`: a field is Hilbertian exactly when every
-  admissible family has an infinite Hilbert set; in particular a Hilbertian field is infinite
-  (`TauCeti.IsHilbertian.infinite`).
-* `TauCeti.IsHilbertian.of_finite_extension`: finite extensions of characteristic-zero
+* {forward}`TauCeti.isHilbertian_iff_forall_infinite_hilbertSet`: a field is Hilbertian exactly when
+  every admissible family has an infinite Hilbert set; in particular a Hilbertian field is infinite
+  ({forward}`TauCeti.IsHilbertian.infinite`).
+* {forward}`TauCeti.IsHilbertian.of_finite_extension`: finite extensions of characteristic-zero
   Hilbertian fields are Hilbertian.
-* `TauCeti.isHilbertian_iff_of_charZero`: in characteristic zero the separability condition is
-  automatic.
-* `TauCeti.IsHilbertian.infinite_setOf_forall_pow_ne` and
-  `TauCeti.not_isHilbertian_of_isSepClosed`: a Hilbertian field has infinitely many non-`n`-th
-  powers for every `n ≠ 1` invertible in it, and a separably closed field is not Hilbertian.
+* {forward}`TauCeti.isHilbertian_iff_of_charZero`: in characteristic zero the separability condition
+  is automatic.
+* {forward}`TauCeti.IsHilbertian.infinite_setOf_forall_pow_ne` and
+  {forward}`TauCeti.not_isHilbertian_of_isSepClosed`: a Hilbertian field has infinitely many
+  non-$`n`-th powers for every $`n \ne 1` invertible in it, and a separably closed field is not
+  Hilbertian.
 
 ## References
 
-* P. Dèbes, *Arithmétique des revêtements de la droite*, §5.2.1, Définition 5.2.2.
-* J.-P. Serre, *Topics in Galois Theory*, §3.1.
-* M. Fried, M. Jarden, *Field Arithmetic*, 3rd ed., §§12.1 and 13.4.
+* P. Dèbes, _Arithmétique des revêtements de la droite_, §5.2.1, Définition 5.2.2.
+* J.-P. Serre, _Topics in Galois Theory_, §3.1.
+* M. Fried, M. Jarden, _Field Arithmetic_, 3rd ed., §§12.1 and 13.4.
 -/
 
 public section
@@ -83,9 +88,9 @@ namespace RationalSpecialization
 
 variable {K : Type*} [Field K]
 
-/-- The **Hilbert set** of a family `s` of polynomials in `K(T)[Y]`: the parameters `t ∈ K` at
-which every member of `s` has coefficients regular at `t`, keeps its degree in `Y` under
-specialization, and has irreducible specialization `p(t, Y) ∈ K[Y]`. -/
+/-- The *Hilbert set* of a family {lean}`s` of polynomials in $`K(T)[Y]`: the parameters $`t \in K`
+at which every member of {lean}`s` has coefficients regular at $`t`, keeps its degree in $`Y` under
+specialization, and has irreducible specialization $`p(t, Y) \in K[Y]`. -/
 def hilbertSet (s : Set (RatFunc K)[X]) : Set K :=
   {t | ∀ p ∈ s, (∀ n, (p.coeff n).denom.eval t ≠ 0) ∧
     (specialize t p).natDegree = p.natDegree ∧ Irreducible (specialize t p)}
@@ -115,9 +120,9 @@ theorem hilbertSet_insert (p : (RatFunc K)[X]) (s : Set (RatFunc K)[X]) :
     hilbertSet (insert p s) = hilbertSet {p} ∩ hilbertSet s := by
   rw [Set.insert_eq, hilbertSet_union]
 
-/-- **The polynomial Hilbert set and the specialization guard.** A parameter `t` lies in the
-Hilbert set of `p` exactly when the guard `D(p) · num(lc(p))` does not vanish at `t` and the
-specialization `p(t, Y)` is irreducible. -/
+/-- *The polynomial Hilbert set and the specialization guard.* A parameter {lean}`t` lies in the
+Hilbert set of {lean}`p` exactly when the guard $`D(p) \cdot \operatorname{num}(lc(p))` does not
+vanish at {lean}`t` and the specialization $`p(t, Y)` is irreducible. -/
 theorem mem_hilbertSet_singleton_iff {p : (RatFunc K)[X]} {t : K} :
     t ∈ hilbertSet {p} ↔ (specializationGuard p).eval t ≠ 0 ∧ Irreducible (specialize t p) := by
   simp only [mem_hilbertSet, Set.mem_singleton_iff, forall_eq]
@@ -133,7 +138,7 @@ theorem mem_hilbertSet_singleton_iff {p : (RatFunc K)[X]} {t : K} :
   rw [specializationGuard_def, eval_mul]
   exact mul_ne_zero (eval_denomProduct_ne_zero_iff.mpr hden) fun h ↦ hlc (by rw [h, zero_div])
 
-/-- The Hilbert set of the linear polynomial `Y - f` is the set of parameters at which `f` is
+/-- The Hilbert set of the linear polynomial $`Y - f` is the set of parameters at which {lean}`f` is
 regular. -/
 theorem hilbertSet_singleton_X_sub_C (f : RatFunc K) :
     hilbertSet {X - C f} = {t | f.denom.eval t ≠ 0} := by
@@ -156,17 +161,17 @@ theorem hilbertSet_singleton_X_sub_C (f : RatFunc K) :
       split_ifs
       exacts [h, zero_mem _]
 
-/-- The Hilbert set of `Y - 1/h` for a nonzero polynomial `h ∈ K[T]` is the set of parameters at
-which `h` does not vanish. Adjoining this polynomial to a family imposes the condition
-`h(t) ≠ 0`. -/
+/-- The Hilbert set of $`Y - 1/h` for a nonzero polynomial $`h \in K[T]` is the set of parameters at
+which {lean}`h` does not vanish. Adjoining this polynomial to a family imposes the condition
+$`h(t) \ne 0`. -/
 theorem hilbertSet_singleton_X_sub_C_inv_algebraMap {h : K[X]} (hh : h ≠ 0) :
     hilbertSet {X - C (algebraMap K[X] (RatFunc K) h)⁻¹} = {t | h.eval t ≠ 0} := by
   ext t
   rw [hilbertSet_singleton_X_sub_C, Set.mem_ofPred_eq, Set.mem_ofPred_eq,
     ← mem_regularSubring_iff, inv_algebraMap_mem_regularSubring_iff hh]
 
-/-- The Hilbert set of `Y ^ n - g(T)`, for a polynomial `g ∈ K[T]`, is the set of parameters `t`
-for which `Y ^ n - g(t)` is irreducible. -/
+/-- The Hilbert set of $`Y^n - g(T)`, for a polynomial $`g \in K[T]`, is the set of parameters
+{lean}`t` for which $`Y^n - g(t)` is irreducible. -/
 theorem mem_hilbertSet_singleton_X_pow_sub_C_algebraMap_iff {n : ℕ} {g : K[X]} {t : K} :
     t ∈ hilbertSet {X ^ n - C (algebraMap K[X] (RatFunc K) g)} ↔
       Irreducible (X ^ n - C (g.eval t)) := by
@@ -178,14 +183,14 @@ theorem mem_hilbertSet_singleton_X_pow_sub_C_algebraMap_iff {n : ℕ} {g : K[X]}
     RatFunc.denom_algebraMap, eval_one, specialize_map_algebraMap]
   simp
 
-/-- The Hilbert set of `Y ^ n - T` is the set of parameters `t` for which `Y ^ n - t` is
+/-- The Hilbert set of $`Y^n - T` is the set of parameters {lean}`t` for which $`Y^n - t` is
 irreducible. -/
 theorem mem_hilbertSet_singleton_X_pow_sub_C_X_iff {n : ℕ} {t : K} :
     t ∈ hilbertSet {X ^ n - C (RatFunc.X : RatFunc K)} ↔ Irreducible (X ^ n - C t) := by
   rw [← RatFunc.algebraMap_X, mem_hilbertSet_singleton_X_pow_sub_C_algebraMap_iff, eval_X]
 
-/-- For a prime `q`, the Hilbert set of `Y ^ q - T` is the set of parameters that are not `q`-th
-powers in `K`. -/
+/-- For a prime {lean}`q`, the Hilbert set of $`Y^q - T` is the set of parameters that are not
+{lean}`q`-th powers in {lean}`K`. -/
 theorem mem_hilbertSet_singleton_X_pow_sub_C_X_iff_of_prime {q : ℕ} (hq : q.Prime) {t : K} :
     t ∈ hilbertSet {X ^ q - C (RatFunc.X : RatFunc K)} ↔ ∀ b : K, b ^ q ≠ t := by
   rw [mem_hilbertSet_singleton_X_pow_sub_C_X_iff, irreducible_X_pow_sub_C_iff_of_prime hq]
@@ -194,12 +199,12 @@ end RationalSpecialization
 
 open RationalSpecialization
 
-/-- A field `K` is **Hilbertian** if every finite family of irreducible separable polynomials in
-`K(T)[Y]` has a common parameter `t ∈ K` at which every coefficient of every member is regular,
-the degree in `Y` is preserved, and every specialization is irreducible in `K[Y]`. This is the
-polynomial form, on the affine line, of the Hilbert property; positivity of the degrees is
-automatic for irreducible polynomials. A finite set of excluded parameters and a nonzero guard
-`g(t) ≠ 0` can be imposed as well (`IsHilbertian.exists_notMem_eval_ne_zero_mem_hilbertSet`). -/
+/-- A field {lean}`K` is *Hilbertian* if every finite family of irreducible separable polynomials in
+$`K(T)[Y]` has a common parameter $`t \in K` at which every coefficient of every member is regular,
+the degree in $`Y` is preserved, and every specialization is irreducible in $`K[Y]`. This is the
+polynomial form, on the affine line, of the Hilbert property; positivity of the degrees is automatic
+for irreducible polynomials. A finite set of excluded parameters and a nonzero guard $`g(t) \ne 0`
+can be imposed as well ({forward}`IsHilbertian.exists_notMem_eval_ne_zero_mem_hilbertSet`). -/
 def IsHilbertian (K : Type*) [Field K] : Prop :=
   ∀ s : Finset (RatFunc K)[X], (∀ p ∈ s, Irreducible p ∧ p.Separable) →
     (hilbertSet (s : Set (RatFunc K)[X])).Nonempty
@@ -210,7 +215,7 @@ theorem isHilbertian_iff : IsHilbertian K ↔ ∀ s : Finset (RatFunc K)[X],
     (∀ p ∈ s, Irreducible p ∧ p.Separable) → (hilbertSet (s : Set (RatFunc K)[X])).Nonempty :=
   Iff.rfl
 
-/-- In characteristic zero every irreducible polynomial over `K(T)` is separable, so `K` is
+/-- In characteristic zero every irreducible polynomial over $`K(T)` is separable, so {lean}`K` is
 Hilbertian exactly when every finite family of irreducible polynomials has nonempty Hilbert
 set. -/
 theorem isHilbertian_iff_of_charZero [CharZero K] : IsHilbertian K ↔
@@ -226,9 +231,9 @@ section FiniteExtension
 
 variable {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- For irreducible `p` over `L(T)`, there are an irreducible `g` over `K(T)` of degree
-`[L : K] * p.natDegree` and polynomials `b` and `q` over `L(T)` such that
-`(g.map _).comp b = p * q`. -/
+/-- For irreducible {lean}`p` over $`L(T)`, there are an irreducible $`g` over $`K(T)` of degree
+{lean}`Module.finrank K L * p.natDegree` and polynomials $`b` and $`q` over $`L(T)` such that
+the image of $`g` over $`L(T)`, composed with $`b`, equals $`p \cdot q`. -/
 private theorem exists_irreducible_natDegree_eq_finrank_mul_dvd_map_comp [CharZero K]
     {p : (RatFunc L)[X]} (hp : Irreducible p) :
     ∃ (g : (RatFunc K)[X]) (b q : (RatFunc L)[X]), Irreducible g ∧
@@ -260,10 +265,10 @@ end FiniteExtension
 
 namespace IsHilbertian
 
-/-- **Finite avoidance and guards.** Over a Hilbertian field, every finite family of irreducible
-separable polynomials in `K(T)[Y]` has a common parameter `t`, outside any prescribed finite set
-`A`, at which a prescribed nonzero polynomial `g ∈ K[T]` does not vanish, every coefficient is
-regular, every degree is preserved and every specialization is irreducible. -/
+/-- *Finite avoidance and guards.* Over a Hilbertian field, every finite family of irreducible
+separable polynomials in $`K(T)[Y]` has a common parameter $`t`, outside any prescribed finite set
+{lean}`A`, at which a prescribed nonzero polynomial $`g \in K[T]` does not vanish, every coefficient
+is regular, every degree is preserved and every specialization is irreducible. -/
 theorem exists_notMem_eval_ne_zero_mem_hilbertSet (hK : IsHilbertian K)
     {s : Finset (RatFunc K)[X]} (hs : ∀ p ∈ s, Irreducible p ∧ p.Separable) {g : K[X]}
     (hg : g ≠ 0) {A : Set K} (hA : A.Finite) :
@@ -285,7 +290,7 @@ theorem exists_notMem_eval_ne_zero_mem_hilbertSet (hK : IsHilbertian K)
     (by simp)
 
 /-- Over a Hilbertian field the Hilbert set of every finite family of irreducible separable
-polynomials in `K(T)[Y]` is infinite. -/
+polynomials in $`K(T)[Y]` is infinite. -/
 theorem infinite_hilbertSet (hK : IsHilbertian K) {s : Finset (RatFunc K)[X]}
     (hs : ∀ p ∈ s, Irreducible p ∧ p.Separable) :
     (hilbertSet (s : Set (RatFunc K)[X])).Infinite := fun hfin ↦ by
@@ -296,8 +301,8 @@ theorem infinite_hilbertSet (hK : IsHilbertian K) {s : Finset (RatFunc K)[X]}
 theorem infinite (hK : IsHilbertian K) : Infinite K :=
   Set.infinite_univ_iff.mp (by simpa using hK.infinite_hilbertSet (s := ∅) (by simp))
 
-/-- A Hilbertian field has infinitely many elements that are not `n`-th powers, for every
-`n ≠ 1` invertible in it: they contain the Hilbert set of `Y ^ n - T`. -/
+/-- A Hilbertian field has infinitely many elements that are not {lean}`n`-th powers, for every
+$`n \ne 1` invertible in it: they contain the Hilbert set of $`Y^n - T`. -/
 theorem infinite_setOf_forall_pow_ne (hK : IsHilbertian K) {n : ℕ} (hn : n ≠ 1)
     (hnK : (n : K) ≠ 0) : {t : K | ∀ b : K, b ^ n ≠ t}.Infinite := by
   have := NeZero.mk (fun h : n = 0 ↦ hnK (by rw [h, Nat.cast_zero]))
@@ -309,8 +314,8 @@ theorem infinite_setOf_forall_pow_ne (hK : IsHilbertian K) {n : ℕ} (hn : n ≠
   rw [Finset.coe_singleton, mem_hilbertSet_singleton_X_pow_sub_C_X_iff] at ht
   exact pow_ne_of_irreducible_X_pow_sub_C ht dvd_rfl hn
 
-/-- A finite extension `L/K` of a characteristic-zero Hilbertian field is Hilbertian.
-See Serre, *Topics in Galois Theory*, §3.2.1. -/
+/-- A finite extension $`L/K` of a characteristic-zero Hilbertian field is Hilbertian.
+See Serre, _Topics in Galois Theory_, §3.2.1. -/
 theorem of_finite_extension (hK : IsHilbertian K) [CharZero K]
     (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L] : IsHilbertian L := by
   classical
@@ -364,15 +369,15 @@ theorem of_finite_extension (hK : IsHilbertian K) [CharZero K]
 end IsHilbertian
 
 /-- A field is Hilbertian exactly when the Hilbert set of every finite family of irreducible
-separable polynomials in `K(T)[Y]` is infinite. -/
+separable polynomials in $`K(T)[Y]` is infinite. -/
 theorem isHilbertian_iff_forall_infinite_hilbertSet : IsHilbertian K ↔
     ∀ s : Finset (RatFunc K)[X], (∀ p ∈ s, Irreducible p ∧ p.Separable) →
       (hilbertSet (s : Set (RatFunc K)[X])).Infinite :=
   ⟨fun hK _ hs ↦ hK.infinite_hilbertSet hs, fun h s hs ↦ (h s hs).nonempty⟩
 
 /-- A separably closed field is not Hilbertian; in particular algebraically closed fields such as
-`ℂ` are not. Every element of a separably closed field is an `n`-th power for each `n` invertible in
-it, so the Hilbert set of `Y ^ n - T` is empty for such `n ≠ 1`. -/
+$`\mathbb{C}` are not. Every element of a separably closed field is an $`n`-th power for each $`n`
+invertible in it, so the Hilbert set of $`Y^n - T` is empty for such $`n \ne 1`. -/
 theorem not_isHilbertian_of_isSepClosed [IsSepClosed K] : ¬ IsHilbertian K := by
   intro hK
   -- One of `2` and `3` is invertible in `K`, since `3 - 2 = 1`.

@@ -8,79 +8,90 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 public import TauCeti.FieldTheory.RatFunc.NumDenom
 import TauCeti.FieldTheory.RatFunc.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Specializing the parameter of polynomials over `K(T)`
+# Specializing the parameter of polynomials over $`K(T)`
 
-Hilbert's irreducibility theorem compares a polynomial `p(T, Y)` with coefficients in the rational
-function field `K(T)` with its specializations `p(t, Y) ∈ K[Y]` at parameters `t ∈ K`. This file
-sets up that specialization map over an arbitrary field `K`, keeping track of where it behaves
-like a ring map and where it preserves the degree in `Y`.
+Hilbert's irreducibility theorem compares a polynomial $`p(T, Y)` with coefficients in the rational
+function field $`K(T)` with its specializations $`p(t, Y) \in K[Y]` at parameters $`t \in K`. This
+file sets up that specialization map over an arbitrary field $`K`, keeping track of where it behaves
+like a ring map and where it preserves the degree in $`Y`.
 
-Mathlib's evaluation `RatFunc.eval (RingHom.id K) t f = num(f)(t) / denom(f)(t)` uses the reduced
-numerator and denominator and is total: at a pole it returns `0`. It is therefore not a ring map on
-`K(T)` (at `t = 0`, `T · T⁻¹ = 1` has value `1` while the product of the values is `0`). It is a
-ring map on the subring `Rₜ` of functions regular at `t`, the valuation ring of the finite place
-`T = t`, and the specialization of polynomials respects sums and products of polynomials whose
-coefficients lie in `Rₜ`.
+Mathlib's evaluation {name}`RatFunc.eval` with {name}`RingHom.id` on $`K`,
+$`\operatorname{eval}(t, f) = \operatorname{num}(f)(t) / \operatorname{denom}(f)(t)` uses the
+reduced numerator and denominator and is total: at a pole it returns $`0`. It is therefore not a
+ring map on $`K(T)` (at $`t = 0`, $`T \cdot T^{-1} = 1` has value $`1` while the product of the
+values is $`0`). It is a ring map on the subring $`R_t` of functions regular at $`t`, the valuation
+ring of the finite place $`T = t`, and the specialization of polynomials respects sums and products
+of polynomials whose coefficients lie in $`R_t`.
 
-The degree in `Y` is preserved as soon as the leading coefficient has a nonzero value at `t`. The
-*guard* `D(p) · num(lc(p))`, the product of the reduced denominators of the coefficients times the
-numerator of the leading coefficient, is a nonzero polynomial in `T` for `p ≠ 0`, and away from its
-roots every coefficient is regular and the degree is preserved. So the bad parameters of any
-polynomial form a finite set, and over an infinite field a finite family of polynomials has a
-common good parameter outside any given finite set. None of this says anything about
-irreducibility of the specializations: `Y² − T` is regular of degree two at every `t`, while
-`Y² − 4` is reducible.
+The degree in $`Y` is preserved as soon as the leading coefficient has a nonzero value at $`t`. The
+_guard_ $`D(p) \cdot \operatorname{num}(lc(p))`, the product of the reduced denominators of the
+coefficients times the numerator of the leading coefficient, is a nonzero polynomial in $`T` for
+$`p \ne 0`, and away from its roots every coefficient is regular and the degree is preserved. So the
+bad parameters of any polynomial form a finite set, and over an infinite field a finite family of
+polynomials has a common good parameter outside any given finite set. None of this says anything
+about irreducibility of the specializations: $`Y^2 - T` is regular of degree two at every $`t`,
+while $`Y^2 - 4` is reducible.
 
 ## Main definitions
 
-* `TauCeti.RationalSpecialization.regularSubring t`: the subring `Rₜ` of `K(T)` of functions
-  regular at `t`, the valuation ring of `TauCeti.Place.adicOfIrreducible` at `T - t`.
-* `TauCeti.RationalSpecialization.regularEval t`: evaluation at `t` as a ring map `Rₜ →+* K`.
-* `TauCeti.RationalSpecialization.specialize t p`: the coefficientwise specialization
-  `p(T, Y) ↦ p(t, Y)` of `p ∈ K(T)[Y]`, a total function `K(T)[Y] → K[Y]`.
-* `TauCeti.RationalSpecialization.denomProduct p`: the product `D(p)` of the reduced denominators
-  of the nonzero coefficients of `p`.
-* `TauCeti.RationalSpecialization.specializationGuard p`: the polynomial `D(p) · num(lc(p))`.
+* {forward}`TauCeti.RationalSpecialization.regularSubring` $`t`: the subring $`R_t` of $`K(T)` of
+  functions regular at $`t`, the valuation ring of {name}`TauCeti.Place.adicOfIrreducible` at
+  $`T - t`.
+* {forward}`TauCeti.RationalSpecialization.regularEval` $`t`: evaluation at $`t` as a ring map from
+  $`R_t` to $`K`.
+* {forward}`TauCeti.RationalSpecialization.specialize` $`t` $`p`: the coefficientwise specialization
+  $`p(T, Y) \mapsto p(t, Y)` of $`p \in K(T)[Y]`, a total function $`K(T)[Y] \to K[Y]`.
+* {forward}`TauCeti.RationalSpecialization.denomProduct` $`p`: the product $`D(p)` of the reduced
+  denominators of the nonzero coefficients of $`p`.
+* {forward}`TauCeti.RationalSpecialization.specializationGuard` $`p`: the polynomial
+  $`D(p) \cdot \operatorname{num}(lc(p))`.
 
 ## Main results
 
-* `TauCeti.RationalSpecialization.mem_regularSubring_iff`: `f ∈ Rₜ` exactly when the reduced
-  denominator of `f` does not vanish at `t`.
-* `TauCeti.RationalSpecialization.algebraMap_regularEval`: `regularEval t` is the residue map of
-  the place `T = t`.
-* `TauCeti.RationalSpecialization.X_sub_C_pow_dvd_of_mem_regularSubring`: if `f` is regular at
-  `t` and `f · (T - t)ⁿ` is a polynomial, then that polynomial is divisible by `(T - t)ⁿ`.
-* `TauCeti.RationalSpecialization.isUnit_iff_regularEval_ne_zero`,
-  `TauCeti.RationalSpecialization.ker_regularEval` and
-  `TauCeti.RationalSpecialization.maximalIdeal_regularSubring`: `Rₜ` is a local ring whose units
-  are the functions with nonzero value at `t` and whose maximal ideal, the kernel of evaluation
-  at `t`, is generated by `T - t`.
-* `TauCeti.RationalSpecialization.coeff_specialize`,
-  `TauCeti.RationalSpecialization.specialize_map_subtype`,
-  `TauCeti.RationalSpecialization.specialize_add` and
-  `TauCeti.RationalSpecialization.specialize_mul`: specialization is coefficientwise evaluation,
-  and it is additive and multiplicative on polynomials with coefficients regular at `t`.
-* `TauCeti.RationalSpecialization.eval_denomProduct_ne_zero_iff`: `D(p)(t) ≠ 0` exactly when
-  every coefficient of `p` is regular at `t`.
-* `TauCeti.RationalSpecialization.natDegree_specialize_of_eval_specializationGuard_ne_zero` and
-  `TauCeti.RationalSpecialization.finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne`:
+* {forward}`TauCeti.RationalSpecialization.mem_regularSubring_iff`: $`f \in R_t` exactly when the
+  reduced denominator of $`f` does not vanish at $`t`.
+* {forward}`TauCeti.RationalSpecialization.algebraMap_regularEval`:
+  {forward}`TauCeti.RationalSpecialization.regularEval` $`t` is the residue map of the place
+  $`T = t`.
+* {forward}`TauCeti.RationalSpecialization.X_sub_C_pow_dvd_of_mem_regularSubring`: if $`f` is
+  regular at $`t` and $`f \cdot (T - t)^n` is a polynomial, then that polynomial is divisible by
+  $`(T - t)^n`.
+* {forward}`TauCeti.RationalSpecialization.isUnit_iff_regularEval_ne_zero`,
+  {forward}`TauCeti.RationalSpecialization.ker_regularEval` and
+  {forward}`TauCeti.RationalSpecialization.maximalIdeal_regularSubring`: $`R_t` is a local ring
+  whose units are the functions with nonzero value at $`t` and whose maximal ideal, the kernel of
+  evaluation at $`t`, is generated by $`T - t`.
+* {forward}`TauCeti.RationalSpecialization.coeff_specialize`,
+  {forward}`TauCeti.RationalSpecialization.specialize_map_subtype`,
+  {forward}`TauCeti.RationalSpecialization.specialize_add` and
+  {forward}`TauCeti.RationalSpecialization.specialize_mul`: specialization is coefficientwise
+  evaluation, and it is additive and multiplicative on polynomials with coefficients regular at
+  $`t`.
+* {forward}`TauCeti.RationalSpecialization.eval_denomProduct_ne_zero_iff`: $`D(p)(t) \ne 0` exactly
+  when every coefficient of $`p` is regular at $`t`.
+* {forward}`TauCeti.RationalSpecialization.natDegree_specialize_of_eval_specializationGuard_ne_zero`
+  and
+  {forward}`TauCeti.RationalSpecialization.finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne`:
   away from the finitely many roots of the guard, specialization has regular coefficients and
   preserves the degree; it is then also nonzero
-  (`TauCeti.RationalSpecialization.specialize_ne_zero_of_eval_specializationGuard_ne_zero`).
-* `TauCeti.RationalSpecialization.exists_notMem_forall_eval_denom_coeff_ne_zero_and_natDegree_eq`:
-  over an infinite field, a finite family of polynomials has a common such parameter
-  outside a prescribed finite set.
+  ({forward}`TauCeti.RationalSpecialization.specialize_ne_zero_of_eval_specializationGuard_ne_zero`).
+* {forward}`TauCeti.RationalSpecialization.exists_notMem_forall_eval_denom_coeff_ne_zero_and_natDegree_eq`:
+  over an infinite field, a finite family of polynomials has a common such parameter outside a
+  prescribed finite set.
 
-* `TauCeti.RationalSpecialization.specialize_map_ratFunc`: specialization commutes with extension
-  of constants in `K(T)`.
-* `TauCeti.RationalSpecialization.specialize_comp`: specialization preserves composition
+* {forward}`TauCeti.RationalSpecialization.specialize_map_ratFunc`: specialization commutes with
+  extension of constants in $`K(T)`.
+* {forward}`TauCeti.RationalSpecialization.specialize_comp`: specialization preserves composition
   on polynomials with regular coefficients.
 
 ## References
 
-* P. Dèbes, *Arithmétique des revêtements de la droite*, §§5.2.1–5.2.2.
+* P. Dèbes, _Arithmétique des revêtements de la droite_, §§5.2.1–5.2.2.
 -/
 
 public section
@@ -95,24 +106,25 @@ variable {K : Type*} [Field K]
 
 /-! ### Rational functions regular at a point -/
 
-/-- The subring `Rₜ` of rational functions regular at `t`: the valuation ring of the finite place
-of `K(T)` at the irreducible polynomial `T - t`. By `mem_regularSubring_iff`, it consists of the
-`f` whose reduced denominator does not vanish at `t`. -/
+/-- The subring $`R_t` of rational functions regular at {lean}`t`: the valuation ring of the finite
+place of $`K(T)` at the irreducible polynomial $`T - t`. By {forward}`mem_regularSubring_iff`, it
+consists of the $`f` whose reduced denominator does not vanish at {lean}`t`. -/
 def regularSubring (t : K) : Subring (RatFunc K) :=
   (Place.adicOfIrreducible (irreducible_X_sub_C t)).integers.toSubring
 
-/-- `Rₜ` is the valuation ring of the place `T = t` of `K(T)`. -/
+/-- $`R_t` is the valuation ring of the place $`T = t` of $`K(T)`. -/
 theorem mem_regularSubring_iff_mem_integers {t : K} {f : RatFunc K} :
     f ∈ regularSubring t ↔ f ∈ (Place.adicOfIrreducible (irreducible_X_sub_C t)).integers :=
   Iff.rfl
 
-/-- `R₀` is the valuation ring of the finite place of `K(T)` at the irreducible polynomial `T`. -/
+/-- $`R_0` is the valuation ring of the finite place of $`K(T)` at the irreducible polynomial $`T`.
+-/
 theorem mem_regularSubring_zero_iff_mem_integers {f : RatFunc K} :
     f ∈ regularSubring 0 ↔ f ∈ (Place.adicOfIrreducible (irreducible_X (R := K))).integers := by
   rw [mem_regularSubring_iff_mem_integers,
     (Place.adicOfIrreducible_eq_adicOfIrreducible_iff _ irreducible_X).mpr (by simp)]
 
-/-- A power of `X` clears the pole at zero of any rational function. -/
+/-- A power of {name}`X` clears the pole at zero of any rational function. -/
 theorem _root_.RatFunc.exists_X_pow_mul_mem_regularSubring (f : RatFunc K) :
     ∃ n : ℕ, RatFunc.X ^ n * f ∈ regularSubring (0 : K) := by
   let P := Place.adicOfIrreducible (Polynomial.irreducible_X (R := K))
@@ -124,9 +136,9 @@ theorem _root_.RatFunc.exists_X_pow_mul_mem_regularSubring (f : RatFunc K) :
     Place.ord_adicOfIrreducible_X_self, mul_one]
   omega
 
-/-- **Membership by reduced denominator.** A rational function is regular at `t` exactly when its
-reduced denominator does not vanish at `t`. The test uses Mathlib's reduced denominator, so common
-factors cancel first: `(T² - 1) / (T - 1) = T + 1` is regular at `1`. -/
+/-- *Membership by reduced denominator.* A rational function is regular at {lean}`t` exactly when
+its reduced denominator does not vanish at {lean}`t`. The test uses Mathlib's reduced denominator,
+so common factors cancel first: $`(T^2 - 1) / (T - 1) = T + 1` is regular at $`1`. -/
 @[simp]
 theorem mem_regularSubring_iff {t : K} {f : RatFunc K} :
     f ∈ regularSubring t ↔ f.denom.eval t ≠ 0 := by
@@ -139,28 +151,28 @@ theorem algebraMap_mem_regularSubring (t : K) (q : K[X]) :
     algebraMap K[X] (RatFunc K) q ∈ regularSubring t := by
   simp [RatFunc.denom_algebraMap]
 
-/-- A subring of `K(T)` consists of functions regular at `t` exactly when the reduced denominator
-of each of its elements does not vanish at `t`. -/
+/-- A subring of $`K(T)` consists of functions regular at {lean}`t` exactly when the reduced
+denominator of each of its elements does not vanish at {lean}`t`. -/
 theorem le_regularSubring_iff {t : K} {A : Subring (RatFunc K)} :
     A ≤ regularSubring t ↔ ∀ f ∈ A, f.denom.eval t ≠ 0 := by
   simp [IsMemLE.le_iff_mem_imp_mem]
 
-/-- A polynomial over `K(T)` has coefficients in `Rₜ` exactly when the reduced denominator of each
-of its coefficients does not vanish at `t`. -/
+/-- A polynomial over $`K(T)` has coefficients in $`R_t` exactly when the reduced denominator of
+each of its coefficients does not vanish at {lean}`t`. -/
 theorem mem_lifts_subtype_regularSubring_iff {t : K} {p : (RatFunc K)[X]} :
     p ∈ lifts (regularSubring t).subtype ↔ ∀ n, (p.coeff n).denom.eval t ≠ 0 := by
   simp [lifts_iff_coeff_lifts]
 
-/-- A polynomial over `K(T)` whose coefficients are regular at `t` lifts to a polynomial over
-`Rₜ`. -/
+/-- A polynomial over $`K(T)` whose coefficients are regular at {lean}`t` lifts to a polynomial over
+$`R_t`. -/
 theorem exists_map_subtype_eq_of_eval_denom_coeff_ne_zero {t : K} {p : (RatFunc K)[X]}
     (hp : ∀ n, (p.coeff n).denom.eval t ≠ 0) :
     ∃ q : (regularSubring t)[X], q.map (regularSubring t).subtype = p :=
   (mem_lifts _).mp (mem_lifts_subtype_regularSubring_iff.mpr hp)
 
-/-- **Clearing a pole-free denominator.** If `f` is regular at `t` and `f · (T - t)ⁿ` is the
-polynomial `g`, then `(T - t)ⁿ` divides `g`: multiplying by `(T - t)ⁿ` cannot cancel a pole at `t`,
-because `f` has none. -/
+/-- *Clearing a pole-free denominator.* If {lean}`f` is regular at {lean}`t` and
+$`f \cdot (T - t)^n` is the polynomial {lean}`g`, then $`(T - t)^n` divides {lean}`g`: multiplying
+by $`(T - t)^n` cannot cancel a pole at {lean}`t`, because {lean}`f` has none. -/
 theorem X_sub_C_pow_dvd_of_mem_regularSubring {t : K} {f : RatFunc K}
     (hf : f ∈ regularSubring t) {n : ℕ} {g : K[X]}
     (h : f * algebraMap K[X] (RatFunc K) ((X - C t) ^ n) = algebraMap K[X] (RatFunc K) g) :
@@ -178,9 +190,9 @@ theorem X_sub_C_pow_dvd_of_mem_regularSubring {t : K} {f : RatFunc K}
 
 /-! ### Evaluation on the regular subring -/
 
-/-- Evaluation at `t` as a ring map on the functions regular at `t`. It is the restriction of
-Mathlib's total evaluation `RatFunc.eval (RingHom.id K) t`, which is not a ring map on all of
-`K(T)`. -/
+/-- Evaluation at {lean}`t` as a ring map on the functions regular at {lean}`t`. It is the
+restriction of Mathlib's total evaluation {lean}`RatFunc.eval (RingHom.id K) t`, which is not a ring
+map on all of $`K(T)`. -/
 def regularEval (t : K) : regularSubring t →+* K where
   toFun f := RatFunc.eval (RingHom.id K) t f
   map_one' := RatFunc.eval_one _ _
@@ -203,7 +215,8 @@ theorem regularEval_algebraMap (t : K) (q : K[X]) :
       q.eval t := by
   simp
 
-/-- The reciprocal of a nonzero polynomial `h` is regular at `t` exactly when `h(t) ≠ 0`. -/
+/-- The reciprocal of a nonzero polynomial {lean}`h` is regular at {lean}`t` exactly when
+$`h(t) \ne 0`. -/
 theorem inv_algebraMap_mem_regularSubring_iff {t : K} {h : K[X]} (hh : h ≠ 0) :
     (algebraMap K[X] (RatFunc K) h)⁻¹ ∈ regularSubring t ↔ h.eval t ≠ 0 := by
   -- The denominator of `h⁻¹` is associated to the numerator of `h`, which is `h` itself.
@@ -213,12 +226,13 @@ theorem inv_algebraMap_mem_regularSubring_iff {t : K} {h : K[X]} (hh : h ≠ 0) 
   rw [mem_regularSubring_iff, Ne, Ne, ← IsRoot.def, ← IsRoot.def, ← dvd_iff_isRoot,
     ← dvd_iff_isRoot, hassoc.dvd_iff_dvd_right]
 
-/-- Evaluation at `t` takes every value: the constant `a` has value `a`. -/
+/-- Evaluation at {lean}`t` takes every value: the constant $`a` has value $`a`. -/
 theorem regularEval_surjective (t : K) : Function.Surjective (regularEval t) := fun a ↦
   ⟨⟨algebraMap K[X] (RatFunc K) (C a), algebraMap_mem_regularSubring t _⟩, by simp⟩
 
-/-- **Evaluation is the residue map.** Under the identification of `K` with the residue field of
-the place `T = t` of `K(T)`, the value at `t` of a function regular at `t` is its residue. -/
+/-- *Evaluation is the residue map.* Under the identification of {lean}`K` with the residue field of
+the place $`T = t` of $`K(T)`, the value at {lean}`t` of a function regular at {lean}`t` is its
+residue. -/
 theorem algebraMap_regularEval (t : K) (f : regularSubring t) :
     algebraMap K (Place.adicOfIrreducible (irreducible_X_sub_C t)).ResidueField (regularEval t f) =
       IsLocalRing.residue (Place.adicOfIrreducible (irreducible_X_sub_C t)).integers
@@ -239,24 +253,24 @@ theorem algebraMap_regularEval (t : K) (f : regularSubring t) :
   rw [regularEval_apply, RatFunc.eval_id_eq_div, map_div₀, ← hres,
     mul_div_cancel_right₀ _ ((_root_.map_ne_zero _).mpr (mem_regularSubring_iff.mp f.property))]
 
-/-- `Rₜ` is a local ring, being the valuation ring of the place `T = t`. -/
+/-- $`R_t` is a local ring, being the valuation ring of the place $`T = t`. -/
 instance (t : K) : IsLocalRing (regularSubring t) :=
   inferInstanceAs (IsLocalRing (Place.adicOfIrreducible (irreducible_X_sub_C t)).integers)
 
-/-- `K(T)` is the fraction field of the valuation ring of functions regular at `t`. -/
+/-- $`K(T)` is the fraction field of the valuation ring of functions regular at {lean}`t`. -/
 instance (t : K) : IsFractionRing (regularSubring t) (RatFunc K) :=
   inferInstanceAs
     (IsFractionRing (Place.adicOfIrreducible (irreducible_X_sub_C t)).integers (RatFunc K))
 
-/-- The maximal ideal of the local ring `Rₜ` is the kernel of evaluation at `t`. -/
+/-- The maximal ideal of the local ring $`R_t` is the kernel of evaluation at {lean}`t`. -/
 theorem maximalIdeal_regularSubring (t : K) :
     IsLocalRing.maximalIdeal (regularSubring t) = RingHom.ker (regularEval t) :=
   (IsLocalRing.eq_maximalIdeal
     (RingHom.ker_isMaximal_of_surjective _ (regularEval_surjective t))).symm
 
-/-- **The kernel of evaluation.** The functions regular at `t` that vanish at `t` are the
-multiples of `T - t` in `Rₜ`: the maximal ideal of the discrete valuation ring `Rₜ` is generated
-by its uniformizer `T - t`. -/
+/-- *The kernel of evaluation.* The functions regular at {lean}`t` that vanish at {lean}`t` are the
+multiples of $`T - t` in $`R_t`: the maximal ideal of the discrete valuation ring $`R_t` is
+generated by its uniformizer $`T - t`. -/
 theorem ker_regularEval (t : K) :
     RingHom.ker (regularEval t) =
       Ideal.span {⟨algebraMap K[X] (RatFunc K) (X - C t), algebraMap_mem_regularSubring t _⟩} :=
@@ -269,24 +283,25 @@ theorem ker_regularEval (t : K) :
       Place.irreducible_of_isUniformizer _
         (Place.isUniformizer_adicOfIrreducible (irreducible_X_sub_C t))
 
-/-- **Units of `Rₜ`.** A function regular at `t` is a unit of `Rₜ` exactly when its value at
-`t` is nonzero. -/
+/-- *Units of $`R_t`.* A function regular at {lean}`t` is a unit of $`R_t` exactly when its value at
+{lean}`t` is nonzero. -/
 theorem isUnit_iff_regularEval_ne_zero {t : K} {f : regularSubring t} :
     IsUnit f ↔ regularEval t f ≠ 0 := by
   rw [← IsLocalRing.notMem_maximalIdeal, maximalIdeal_regularSubring, RingHom.mem_ker]
 
 /-! ### Specialization of polynomials -/
 
-/-- The **specialization** `p(T, Y) ↦ p(t, Y)` of a polynomial `p ∈ K(T)[Y]` at `t ∈ K`: each
-coefficient is evaluated at `t` by Mathlib's total evaluation `RatFunc.eval`. It is defined even
-when a coefficient has a pole at `t`, where that coefficient is sent to `0`; it is additive and
-multiplicative only on polynomials whose coefficients are regular at `t` (`specialize_add`,
-`specialize_mul`). -/
+/-- The *specialization* $`p(T, Y) \mapsto p(t, Y)` of a polynomial $`p \in K(T)[Y]` at $`t \in K`:
+each coefficient is evaluated at {lean}`t` by Mathlib's total evaluation {name}`RatFunc.eval`. It is
+defined even when a coefficient has a pole at {lean}`t`, where that coefficient is sent to $`0`; it
+is additive and multiplicative only on polynomials whose coefficients are regular at {lean}`t`
+({forward}`specialize_add`, {forward}`specialize_mul`). -/
 def specialize (t : K) (p : (RatFunc K)[X]) : K[X] :=
   p.sum fun n c ↦ monomial n (RatFunc.eval (RingHom.id K) t c)
 
-/-- **Coefficients after specialization.** The coefficient of `Yⁿ` in `p(t, Y)` is the value at
-`t` of the coefficient of `Yⁿ` in `p`, also when that coefficient has a pole at `t`. -/
+/-- *Coefficients after specialization.* The coefficient of $`Y^n` in $`p(t, Y)` is the value at
+{lean}`t` of the coefficient of $`Y^n` in {lean}`p`, also when that coefficient has a pole at
+{lean}`t`. -/
 @[simp]
 theorem coeff_specialize (t : K) (p : (RatFunc K)[X]) (n : ℕ) :
     (specialize t p).coeff n = RatFunc.eval (RingHom.id K) t (p.coeff n) := by
@@ -317,35 +332,36 @@ theorem specialize_zero (t : K) : specialize t (0 : (RatFunc K)[X]) = 0 := by
 theorem specialize_one (t : K) : specialize t (1 : (RatFunc K)[X]) = 1 := by
   simpa using specialize_C t 1
 
-/-- The outer variable `Y` is not specialized. -/
+/-- The outer variable $`Y` is not specialized. -/
 @[simp]
 theorem specialize_X (t : K) : specialize t (X : (RatFunc K)[X]) = X := by
   rw [← monomial_one_one_eq_X, specialize_monomial, RatFunc.eval_one, monomial_one_one_eq_X]
 
-/-- Specializing a polynomial with polynomial coefficients evaluates each coefficient at `t`. -/
+/-- Specializing a polynomial with polynomial coefficients evaluates each coefficient at {lean}`t`.
+-/
 @[simp]
 theorem specialize_map_algebraMap (t : K) (p : K[X][X]) :
     specialize t (p.map (algebraMap K[X] (RatFunc K))) = p.map (evalRingHom t) := by
   ext n
   simp
 
-/-- **Compatibility with polynomial coefficient maps.** On polynomials with coefficients regular
-at `t`, specialization is the coefficient map along the ring map `regularEval t`. -/
+/-- *Compatibility with polynomial coefficient maps.* On polynomials with coefficients regular
+at {lean}`t`, specialization is the coefficient map along the ring map {lean}`regularEval t`. -/
 @[simp]
 theorem specialize_map_subtype (t : K) (q : (regularSubring t)[X]) :
     specialize t (q.map (regularSubring t).subtype) = q.map (regularEval t) := by
   ext n
   simp
 
-/-- The specialization of a lift `q` over `Rₜ` of `p` is the coefficient map of `q` along
-`regularEval t`. -/
+/-- The specialization of a lift {lean}`q` over $`R_t` of {lean}`p` is the coefficient map of
+{lean}`q` along {lean}`regularEval t`. -/
 theorem specialize_eq_map_regularEval {t : K} {p : (RatFunc K)[X]} {q : (regularSubring t)[X]}
     (hq : q.map (regularSubring t).subtype = p) : specialize t p = q.map (regularEval t) := by
   rw [← hq, specialize_map_subtype]
 
-/-- **Specialization preserves addition** of polynomials whose coefficients are regular at `t`.
-The hypotheses cannot be dropped: at `t = 0`, `C T⁻¹ + C (1 - T⁻¹) = 1` specializes to `1`, while
-both summands specialize to `0`. -/
+/-- *Specialization preserves addition* of polynomials whose coefficients are regular at {lean}`t`.
+The hypotheses cannot be dropped: at $`t = 0`, $`C T^{-1} + C (1 - T^{-1}) = 1` specializes to $`1`,
+while both summands specialize to $`0`. -/
 theorem specialize_add {t : K} {p q : (RatFunc K)[X]}
     (hp : ∀ n, (p.coeff n).denom.eval t ≠ 0) (hq : ∀ n, (q.coeff n).denom.eval t ≠ 0) :
     specialize t (p + q) = specialize t p + specialize t q := by
@@ -353,9 +369,9 @@ theorem specialize_add {t : K} {p q : (RatFunc K)[X]}
   obtain ⟨q, rfl⟩ := exists_map_subtype_eq_of_eval_denom_coeff_ne_zero hq
   simp only [← Polynomial.map_add, specialize_map_subtype]
 
-/-- **Specialization preserves multiplication** of polynomials whose coefficients are regular at
-`t`. The hypotheses cannot be dropped: at `t = 0`, `C T * C T⁻¹ = 1` specializes to `1`, while
-`C T` and `C T⁻¹` both specialize to `0`. -/
+/-- *Specialization preserves multiplication* of polynomials whose coefficients are regular at
+{lean}`t`. The hypotheses cannot be dropped: at $`t = 0`, $`C(T) \cdot C(T^{-1}) = 1` specializes to
+$`1`, while $`C(T)` and $`C T^{-1}` both specialize to $`0`. -/
 theorem specialize_mul {t : K} {p q : (RatFunc K)[X]}
     (hp : ∀ n, (p.coeff n).denom.eval t ≠ 0) (hq : ∀ n, (q.coeff n).denom.eval t ≠ 0) :
     specialize t (p * q) = specialize t p * specialize t q := by
@@ -365,9 +381,9 @@ theorem specialize_mul {t : K} {p q : (RatFunc K)[X]}
 
 /-! ### Denominators and the specialization guard -/
 
-/-- The **denominator product** `D(p)` of `p ∈ K(T)[Y]`: the product of the reduced denominators of
-its nonzero coefficients. It is a product with repetitions, not a least common denominator:
-`D(T⁻¹ Y + T⁻¹) = T²`. -/
+/-- The *denominator product* $`D(p)` of $`p \in K(T)[Y]`: the product of the reduced denominators
+of its nonzero coefficients. It is a product with repetitions, not a least common denominator:
+$`D(T^{-1} Y + T^{-1}) = T^2`. -/
 def denomProduct (p : (RatFunc K)[X]) : K[X] :=
   ∏ n ∈ p.support, (p.coeff n).denom
 
@@ -385,7 +401,7 @@ theorem denomProduct_C (f : RatFunc K) : denomProduct (C f) = f.denom := by
   · simp [RatFunc.denom_zero]
   · simp [denomProduct_def, support_C hf]
 
-/-- A polynomial with polynomial coefficients has denominator product `1`. -/
+/-- A polynomial with polynomial coefficients has denominator product $`1`. -/
 @[simp]
 theorem denomProduct_map_algebraMap (p : K[X][X]) :
     denomProduct (p.map (algebraMap K[X] (RatFunc K))) = 1 :=
@@ -394,12 +410,12 @@ theorem denomProduct_map_algebraMap (p : K[X][X]) :
 theorem monic_denomProduct (p : (RatFunc K)[X]) : (denomProduct p).Monic :=
   monic_prod_of_monic _ _ fun _ _ ↦ RatFunc.monic_denom _
 
-/-- The denominator product is a nonzero polynomial, although it may vanish at some `t`. -/
+/-- The denominator product is a nonzero polynomial, although it may vanish at some $`t`. -/
 theorem denomProduct_ne_zero (p : (RatFunc K)[X]) : denomProduct p ≠ 0 :=
   (monic_denomProduct p).ne_zero
 
-/-- **The exact coefficient-regularity locus.** The denominator product of `p` does not vanish at
-`t` exactly when every coefficient of `p` is regular at `t`. -/
+/-- *The exact coefficient-regularity locus.* The denominator product of {lean}`p` does not vanish
+at {lean}`t` exactly when every coefficient of {lean}`p` is regular at {lean}`t`. -/
 theorem eval_denomProduct_ne_zero_iff {t : K} {p : (RatFunc K)[X]} :
     (denomProduct p).eval t ≠ 0 ↔ ∀ n, (p.coeff n).denom.eval t ≠ 0 := by
   rw [denomProduct_def, eval_prod, Finset.prod_ne_zero_iff]
@@ -409,9 +425,9 @@ theorem eval_denomProduct_ne_zero_iff {t : K} {p : (RatFunc K)[X]} :
   · rw [notMem_support_iff.mp hn, RatFunc.denom_zero, eval_one]
     exact one_ne_zero
 
-/-- **Degree preservation by the leading coefficient.** If the leading coefficient of `p` has a
-nonzero value at `t`, specialization at `t` preserves the degree. No hypothesis on the other
-coefficients is needed. -/
+/-- *Degree preservation by the leading coefficient.* If the leading coefficient of {lean}`p` has a
+nonzero value at {lean}`t`, specialization at {lean}`t` preserves the degree. No hypothesis on the
+other coefficients is needed. -/
 theorem natDegree_specialize_of_eval_leadingCoeff_ne_zero {t : K} {p : (RatFunc K)[X]}
     (h : RatFunc.eval (RingHom.id K) t p.leadingCoeff ≠ 0) :
     (specialize t p).natDegree = p.natDegree := by
@@ -420,10 +436,10 @@ theorem natDegree_specialize_of_eval_leadingCoeff_ne_zero {t : K} {p : (RatFunc 
   intro n hn
   rw [coeff_specialize, coeff_eq_zero_of_natDegree_lt hn, RatFunc.eval_zero]
 
-/-- The **specialization guard** `D(p) · num(lc(p))` of `p ∈ K(T)[Y]`. Away from its roots every
-coefficient of `p` is regular and specialization preserves the degree
-(`eval_denom_coeff_ne_zero_of_eval_specializationGuard_ne_zero`,
-`natDegree_specialize_of_eval_specializationGuard_ne_zero`). -/
+/-- The *specialization guard* $`D(p) \cdot \operatorname{num}(lc(p))` of $`p \in K(T)[Y]`. Away
+from its roots every coefficient of {lean}`p` is regular and specialization preserves the degree
+({forward}`eval_denom_coeff_ne_zero_of_eval_specializationGuard_ne_zero`,
+{forward}`natDegree_specialize_of_eval_specializationGuard_ne_zero`). -/
 def specializationGuard (p : (RatFunc K)[X]) : K[X] :=
   denomProduct p * p.leadingCoeff.num
 
@@ -456,7 +472,7 @@ theorem eval_leadingCoeff_ne_zero_of_eval_specializationGuard_ne_zero {t : K}
   rw [RatFunc.eval_id_eq_div]
   exact div_ne_zero (right_ne_zero_of_mul h) hden
 
-/-- **The specialization guard.** Away from the roots of the guard, specialization preserves the
+/-- *The specialization guard.* Away from the roots of the guard, specialization preserves the
 degree. -/
 theorem natDegree_specialize_of_eval_specializationGuard_ne_zero {t : K}
     {p : (RatFunc K)[X]} (h : (specializationGuard p).eval t ≠ 0) :
@@ -465,17 +481,17 @@ theorem natDegree_specialize_of_eval_specializationGuard_ne_zero {t : K}
     (eval_leadingCoeff_ne_zero_of_eval_specializationGuard_ne_zero h)
 
 /-- Away from the roots of the guard, the specialization is nonzero. Preservation of the degree
-alone does not give this: `C T` keeps degree `0` at `t = 0`, where it specializes to `0`. -/
+alone does not give this: $`C(T)` keeps degree $`0` at $`t = 0`, where it specializes to $`0`. -/
 theorem specialize_ne_zero_of_eval_specializationGuard_ne_zero {t : K}
     {p : (RatFunc K)[X]} (h : (specializationGuard p).eval t ≠ 0) : specialize t p ≠ 0 := by
   intro h0
   apply eval_leadingCoeff_ne_zero_of_eval_specializationGuard_ne_zero h
   rw [leadingCoeff, ← coeff_specialize, h0, coeff_zero]
 
-/-- **Finiteness of bad specialization parameters.** For every `p ∈ K(T)[Y]`, the parameters
-`t` at which some coefficient of `p` has a pole, or specialization changes the degree, form a
-finite set: for `p ≠ 0` they are roots of the guard, and for `p = 0` there are none. This holds over
-every field and does not assert that a good parameter exists. -/
+/-- *Finiteness of bad specialization parameters.* For every $`p \in K(T)[Y]`, the parameters $`t`
+at which some coefficient of {lean}`p` has a pole, or specialization changes the degree, form a
+finite set: for $`p \ne 0` they are roots of the guard, and for $`p = 0` there are none. This holds
+over every field and does not assert that a good parameter exists. -/
 theorem finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne (p : (RatFunc K)[X]) :
     {t : K | (∃ n, (p.coeff n).denom.eval t = 0) ∨
       (specialize t p).natDegree ≠ p.natDegree}.Finite := by
@@ -487,10 +503,10 @@ theorem finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne (p : (RatFu
   · exact eval_denom_coeff_ne_zero_of_eval_specializationGuard_ne_zero h n hn
   · exact ht (natDegree_specialize_of_eval_specializationGuard_ne_zero h)
 
-/-- **Simultaneous avoidance for a finite family.** Over an infinite field, for a finite family of
-polynomials in `K(T)[Y]` and a finite set `A ⊆ K`, some parameter `t ∉ A` makes every
-coefficient of every member regular at `t` and preserves every degree. Nothing is claimed about
-irreducibility of the specializations. -/
+/-- *Simultaneous avoidance for a finite family.* Over an infinite field, for a finite family of
+polynomials in $`K(T)[Y]` and a finite set $`A \subseteq K`, some parameter $`t \notin A` makes
+every coefficient of every member regular at $`t` and preserves every degree. Nothing is claimed
+about irreducibility of the specializations. -/
 theorem exists_notMem_forall_eval_denom_coeff_ne_zero_and_natDegree_eq [Infinite K]
     (s : Finset (RatFunc K)[X]) {A : Set K} (hA : A.Finite) :
     ∃ t ∉ A, ∀ p ∈ s, (∀ n, (p.coeff n).denom.eval t ≠ 0) ∧
@@ -523,7 +539,8 @@ theorem specialize_map_ratFunc {L : Type*} [Field L] [Algebra K L]
     ratFuncMapRingHom_eq_mapRingHom, RatFunc.num_mapRingHom, RatFunc.denom_mapRingHom,
     eval_map_apply]
 
-/-- Specialization preserves `p.comp q` when both polynomials have regular coefficients at `t`. -/
+/-- Specialization preserves {lean}`p.comp q` when both polynomials have regular coefficients at
+{lean}`t`. -/
 theorem specialize_comp {t : K} {p q : (RatFunc K)[X]}
     (hp : ∀ n, (p.coeff n).denom.eval t ≠ 0) (hq : ∀ n, (q.coeff n).denom.eval t ≠ 0) :
     specialize t (p.comp q) = (specialize t p).comp (specialize t q) := by

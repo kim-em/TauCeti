@@ -8,41 +8,50 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.Algebra.Ring.Int.Units
 import TauCeti.FieldTheory.Galois.SquareRoot.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutions and products of square-root sign characters
 
-Let `L / K` be a field extension with `2 ≠ 0` in `L`, and let `b ∈ L` be a nonzero square root of
-an element of `K`, with sign character `η : Gal(L/K) →* ℤˣ` satisfying `g b = η(g) • b`
-(`TauCeti.exists_continuousMonoidHom_apply_eq_zsmul_of_sq_eq`). When a ring endomorphism
-`c : L →+* L` with `c (c b) = b` is intertwined by `φ` via `φ g b = c (g (c b))` (as with complex
-conjugation on a CM field), `g` acts on `c b` by the same sign as `φ g` on `b`
-(`TauCeti.apply_map_eq_zsmul_of_intertwine`), so the symmetrized sign `η(g) * η(φ g)` is `1` iff
-`g` fixes `a * b * c b` for any nonzero `a ∈ K`
-(`TauCeti.mul_comp_eq_one_iff_apply_mul_map_eq_self`).
+Let $`L / K` be a field extension with $`2 \ne 0` in $`L`, and let $`b \in L` be a nonzero square
+root of an element of $`K`, with sign character $`\eta`, a monoid homomorphism from
+$`\operatorname{Gal}(L/K)` to $`\mathbb{Z}^\times`, satisfying $`g b = \eta(g) \cdot b`
+({name}`TauCeti.exists_continuousMonoidHom_apply_eq_zsmul_of_sq_eq`). When a ring endomorphism
+$`c` of $`L` with $`c(c(b)) = b` is intertwined by $`\varphi` via $`\varphi(g)(b) = c(g(c(b)))` (as
+with complex conjugation on a CM field), $`g` acts on $`c(b)` by the same sign as $`\varphi g` on
+$`b` ({forward}`TauCeti.apply_map_eq_zsmul_of_intertwine`), so the symmetrized sign
+$`\eta(g) \cdot \eta(\varphi(g))` is $`1` iff $`g` fixes $`a \cdot b \cdot c(b)` for any nonzero
+$`a \in K` ({forward}`TauCeti.mul_comp_eq_one_iff_apply_mul_map_eq_self`).
 
-Combining this with `MonoidHom.map_prod_comp_eq_top_of_apply_ne` (`(s, s ∘ φ)` maps `H` onto
-`ℤˣ × ℤˣ`) and its corollary `MonoidHom.exists_mul_mem_ker_and_comp_of_apply_ne` (every `g ∈ G`
-has `h ∈ H` with `g * h` killed by both `s` and `s ∘ φ`) yields that every `g ∈ Gal(L/K)` has a
-translate `g * h` (`h ∈ H`) fixing both `b` and `c b`
-(`TauCeti.exists_mul_apply_eq_self_of_apply_mul_map_ne`).
+Combining this with {name}`MonoidHom.map_prod_comp_eq_top_of_apply_ne` ($`(s, s \circ \varphi)` maps
+$`H` onto $`\mathbb{Z}^x \times \mathbb{Z}^x`) and its corollary
+{name}`MonoidHom.exists_mul_mem_ker_and_comp_of_apply_ne` (every $`g \in G` has $`h \in H` with
+$`g \cdot h` killed by both $`s` and $`s \circ \varphi`) yields that every
+$`g \in \operatorname{Gal}(L/K)` has a translate $`g \cdot h` ($`h \in H`) fixing both $`b` and
+$`c(b)` ({forward}`TauCeti.exists_mul_apply_eq_self_of_apply_mul_map_ne`).
 
 ## Main results
 
-* `TauCeti.apply_map_eq_zsmul_of_intertwine`, `TauCeti.mul_comp_eq_one_iff_apply_mul_map_eq_self`:
-  `g` acts on `c b` by the sign of `g'` on `b`, and `η(g) * η(φ g) = 1` iff `g` fixes `a * b * c b`.
-* `TauCeti.exists_mul_apply_eq_self_of_apply_mul_map_ne`: every `g ∈ Gal(L/K)` has `h ∈ H` with
-  `(g * h) b = b` and `(g * h) (c b) = c b`.
+* {forward}`TauCeti.apply_map_eq_zsmul_of_intertwine`,
+  {forward}`TauCeti.mul_comp_eq_one_iff_apply_mul_map_eq_self`: $`g` acts on $`c(b)` by the sign of
+  $`g'` on $`b`, and $`\eta(g) \cdot \eta(\varphi(g)) = 1` iff $`g` fixes $`a \cdot b \cdot c(b)`.
+* {forward}`TauCeti.exists_mul_apply_eq_self_of_apply_mul_map_ne`: every
+  $`g \in \operatorname{Gal}(L/K)` has $`h \in H` with $`(g \cdot h)(b) = b` and
+  $`(g \cdot h)(c(b)) = c(b)`.
 
 ## Provenance
 
-Adapted and generalized from the `KummerSign` section (`sqrtSign_conjGal`,
-`symmetrise_sqrtChar_apply_eq_zero_iff`, `exists_mul_mem_ker_symmetrise_inf_ker`) in
-`src/Lib/GaloisRep/Main/QuadraticStep.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which worked
-over an algebraic closure `Ω` of `ℚ` with complex conjugation and `ℚ/ℤ`-valued characters. Here
-the Galois sign identities hold over any field extension `L / K` (with `2 ≠ 0` in `L` where needed)
-and any `c : L →+* L` with `c (c b) = b`.
+Adapted and generalized from the KummerSign section (the source's sign lemma for complex
+conjugation, the source's lemma characterizing when the symmetrized square-root character vanishes,
+and the source's lemma giving a translate in the kernel of both the symmetrized character and the
+character) in the file Main/QuadraticStep.lean under src/Lib/GaloisRep of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which worked over
+an algebraic closure $`\Omega` of $`\mathbb{Q}` with complex conjugation and
+$`\mathbb{Q}/\mathbb{Z}`-valued characters. Here the Galois sign identities hold over any field
+extension $`L / K` (with $`2 \ne 0` in $`L` where needed) and any $`c` (a ring endomorphism of $`L`)
+with $`c(c(b)) = b`.
 -/
 
 public section
@@ -51,17 +60,18 @@ namespace TauCeti
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **Conjugation of square-root signs.** If `c : L →+* L` satisfies `c (c b) = b`,
-`g' b = c (g (c b))`, and `g' b = s • b`, then `g (c b) = s • c b`. -/
+/-- *Conjugation of square-root signs.* If {lean}`c : L →+* L` satisfies {lean}`c (c b) = b`,
+{lean}`g' b = c (g (c b))`, and {lean}`g' b = s • b`, then {lean}`g (c b) = s • c b`. -/
 theorem apply_map_eq_zsmul_of_intertwine {b : L} (c : L →+* L) (hc : c (c b) = b)
     {g g' : L ≃ₐ[K] L} (hgg' : g' b = c (g (c b))) {s : ℤˣ} (hs : g' b = (s : ℤ) • b) :
     g (c b) = (s : ℤ) • c b := by
   apply c.injective
   simpa only [map_zsmul, hc] using hgg'.symm.trans hs
 
-/-- **Symmetrized sign character and fixed product.** For `b ≠ 0`, `2 ≠ 0` in `L`, `c (c b) = b`,
-`φ g b = c (g (c b))`, and `g b = η(g) • b`, we have `η(g) * η(φ g) = 1` iff `g` fixes
-`a * b * c b` (for any nonzero `a ∈ K`). -/
+/-- *Symmetrized sign character and fixed product.* For $`b \ne 0`, $`2 \ne 0` in {lean}`L`,
+{lean}`c (c b) = b`, {lean}`φ g b = c (g (c b))`, and $`g b = \eta(g) \cdot b`, we have
+$`\eta(g) \cdot \eta(\varphi(g)) = 1` iff {lean}`g` fixes $`a \cdot b \cdot c(b)` (for any nonzero
+$`a \in K`). -/
 theorem mul_comp_eq_one_iff_apply_mul_map_eq_self (h2 : (2 : L) ≠ 0) {b : L} (hb : b ≠ 0)
     (c : L →+* L) (hc : c (c b) = b)
     (φ : (L ≃ₐ[K] L) → (L ≃ₐ[K] L)) (hφ : ∀ g : L ≃ₐ[K] L, φ g b = c (g (c b)))
@@ -73,10 +83,11 @@ theorem mul_comp_eq_one_iff_apply_mul_map_eq_self (h2 : (2 : L) ≠ 0) {b : L} (
     apply_map_eq_zsmul_of_intertwine c hc (hφ g) (hη (φ g))
   exact mul_eq_one_iff_apply_mul_eq_self h2 ha hb hcb_ne (hη g) hg_cb
 
-/-- **Simultaneous fixing of a square root and its conjugate by subgroup translates.**
-If `b ^ 2 ∈ K`, `c (c b) = b`, `φ g b = c (g (c b))`, and `H` contains `σ` and `φ σ` with
-`φ (φ σ) = σ` and `σ (b * c b) ≠ b * c b`, then every `g : L ≃ₐ[K] L` has a translate `g * h`
-(`h ∈ H`) fixing both `b` and `c b`. -/
+/-- *Simultaneous fixing of a square root and its conjugate by subgroup translates.* If
+$`b^2 \in K`, {lean}`c (c b) = b`, {lean}`φ g b = c (g (c b))`, and {lean}`H` contains {lean}`σ` and
+{lean}`φ σ` with {lean}`φ (φ σ) = σ` and {lean}`σ (b * c b) ≠ b * c b`, then every
+{lean}`g : L ≃ₐ[K] L` has a translate $`g \cdot h` ($`h \in H`) fixing both {lean}`b` and
+{lean}`c b`. -/
 theorem exists_mul_apply_eq_self_of_apply_mul_map_ne {b : L}
     {x : K} (hb_sq : b ^ 2 = algebraMap K L x) (c : L →+* L) (hc : c (c b) = b)
     (φ : (L ≃ₐ[K] L) →* (L ≃ₐ[K] L))

@@ -7,41 +7,47 @@ module
 
 public import Mathlib.FieldTheory.Galois.Infinite
 public import TauCeti.FieldTheory.RatFunc.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of rational functions under coefficient automorphisms
 
-Let `S` be a set of automorphisms of a field `K`, and `F → K` a field extension whose image is
-exactly the set of elements of `K` fixed by every member of `S`. Then a rational function in
-`K(X)` comes from `F(X)` exactly when it is fixed by the coefficient map of every member of `S`,
-and likewise a polynomial with coefficients in `K(X)` comes from one with coefficients in `F(X)`
-exactly when the coefficient maps fix it. No algebraicity of `K / F` is assumed. This matters for
-the automorphism groups of `ℂ`: for a subgroup `U` of `Aut(ℂ)` the extension `ℂ / ℂ ^ U` is in
-general transcendental, as it is for every subgroup of finite index. A minimal polynomial over
-`ℂ(X)` fixed by such a `U` thus descends to `ℂ ^ U (X)`, which is how a function field over
-`ℂ(X)` is shown to be defined over a smaller field of constants.
+Let $`S` be a set of automorphisms of a field $`K`, and $`F \to K` a field extension whose image is
+exactly the set of elements of $`K` fixed by every member of $`S`. Then a rational function in
+$`K(X)` comes from $`F(X)` exactly when it is fixed by the coefficient map of every member of $`S`,
+and likewise a polynomial with coefficients in $`K(X)` comes from one with coefficients in $`F(X)`
+exactly when the coefficient maps fix it. No algebraicity of $`K / F` is assumed. This matters for
+the automorphism groups of $`\mathbb{C}`: for a subgroup $`U` of $`\operatorname{Aut}(\mathbb{C})`
+the extension $`\mathbb{C} / \mathbb{C}^U` is in general transcendental, as it is for every subgroup
+of finite index. A minimal polynomial over $`\mathbb{C}(X)` fixed by such a $`U` thus descends to
+$`\mathbb{C}^U (X)`, which is how a function field over $`\mathbb{C}(X)` is shown to be defined over
+a smaller field of constants.
 
-For a Galois extension `K/F`, which may be infinite, `S` can be taken to be all of `Gal(K/F)`. In
-particular, the result applies to the separable closure of an arbitrary field.
+For a Galois extension $`K/F`, which may be infinite, $`S` can be taken to be all of
+$`\operatorname{Gal}(K/F)`. In particular, the result applies to the separable closure of an
+arbitrary field.
 
 The normalized numerator and monic denominator turn descent of a rational function into descent
 of their coefficients. This is the rational-function input to descent of functions on curves.
 
 ## Main results
 
-* `TauCeti.RatFunc.mem_range_of_forall_mapRingEquiv_eq` and
-  `TauCeti.RatFunc.forall_mapRingEquiv_eq_iff_mem_range`: a rational function is fixed by the
-  coefficient maps of `S` exactly when it comes from `F(X)`.
-* `TauCeti.RatFunc.mem_lifts_of_forall_map_mapRingEquiv_eq` and
-  `TauCeti.RatFunc.forall_map_mapRingEquiv_eq_iff_mem_lifts`: the same for polynomials over
-  `K(X)`.
-* `RatFunc.mem_range_mapRingHom_iff_fixed`: the case of a Galois extension `K / F`.
+* {forward}`TauCeti.RatFunc.mem_range_of_forall_mapRingEquiv_eq` and
+  {forward}`TauCeti.RatFunc.forall_mapRingEquiv_eq_iff_mem_range`: a rational function is fixed by
+  the coefficient maps of $`S` exactly when it comes from $`F(X)`.
+* {forward}`TauCeti.RatFunc.mem_lifts_of_forall_map_mapRingEquiv_eq` and
+  {forward}`TauCeti.RatFunc.forall_map_mapRingEquiv_eq_iff_mem_lifts`: the same for polynomials over
+  $`K(X)`.
+* {forward}`RatFunc.mem_range_mapRingHom_iff_fixed`: the case of a Galois extension $`K / F`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
-  proof of (2.2) Theorem, for the descent of a minimal polynomial along a subgroup of `Aut(ℂ)`.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265, proof
+  of (2.2) Theorem, for the descent of a minimal polynomial along a subgroup of
+  $`\operatorname{Aut}(\mathbb{C})`.
 -/
 
 public section
@@ -57,10 +63,11 @@ variable {F K : Type*} [Field F] [Field K] [Algebra F K]
 
 variable [Algebra (RatFunc F) (RatFunc K)] [IsScalarTower F (RatFunc F) (RatFunc K)]
 
-/-- **Descent of a rational function along a set of automorphisms.** Let `S` be a set of
-automorphisms of `K` whose common fixed points are the image of `F`. A rational function over `K`
-fixed by the coefficient map of every `σ ∈ S` comes from `F(X)`, for any `F`-algebra map
-`F(X) → K(X)` sending `X` to `X`. No algebraicity of `K / F` is needed. -/
+/-- *Descent of a rational function along a set of automorphisms.* Let {lean}`S` be a set of
+automorphisms of {lean}`K` whose common fixed points are the image of {lean}`F`. A rational function
+over {lean}`K` fixed by the coefficient map of every $`\sigma \in S` comes from $`F(X)`, for any
+{lean}`F`-algebra map $`F(X) \to K(X)` sending $`X` to $`X`. No algebraicity of $`K / F` is needed.
+-/
 theorem mem_range_of_forall_mapRingEquiv_eq
     (hX : algebraMap (RatFunc F) (RatFunc K) RatFunc.X = RatFunc.X)
     {S : Set (K ≃+* K)} (hS : ∀ c : K, (∀ σ ∈ S, σ c = c) → c ∈ Set.range (algebraMap F K))
@@ -72,10 +79,10 @@ theorem mem_range_of_forall_mapRingEquiv_eq
   · rintro _ ⟨σ, hσ, rfl⟩
     exact (congrFun (coe_mapRingEquiv σ) z).symm.trans (hz σ hσ)
 
-/-- **Rational functions fixed by a set of automorphisms.** Let `S` be a set of automorphisms of
-`K` whose common fixed points are exactly the image of `F`. A rational function over `K` is fixed
-by the coefficient map of every `σ ∈ S` exactly when it comes from `F(X)`, for any `F`-algebra map
-`F(X) → K(X)` sending `X` to `X`. -/
+/-- *Rational functions fixed by a set of automorphisms.* Let {lean}`S` be a set of automorphisms of
+{lean}`K` whose common fixed points are exactly the image of {lean}`F`. A rational function over
+{lean}`K` is fixed by the coefficient map of every $`\sigma \in S` exactly when it comes from
+$`F(X)`, for any {lean}`F`-algebra map $`F(X) \to K(X)` sending $`X` to $`X`. -/
 theorem forall_mapRingEquiv_eq_iff_mem_range
     (hX : algebraMap (RatFunc F) (RatFunc K) RatFunc.X = RatFunc.X)
     {S : Set (K ≃+* K)} (hS : ∀ c : K, (∀ σ ∈ S, σ c = c) ↔ c ∈ Set.range (algebraMap F K))
@@ -85,10 +92,11 @@ theorem forall_mapRingEquiv_eq_iff_mem_range
   rintro ⟨w, rfl⟩ σ hσ
   exact mapRingEquiv_algebraMap_ratFunc hX (fun c ↦ (hS _).mpr ⟨c, rfl⟩ σ hσ) w
 
-/-- **Descent of a polynomial over `K(X)` along a set of automorphisms.** Let `S` be a set of
-automorphisms of `K` whose common fixed points are the image of `F`. A polynomial with
-coefficients in `K(X)` fixed by the coefficient map of every `σ ∈ S` comes from a polynomial with
-coefficients in `F(X)`, for any `F`-algebra map `F(X) → K(X)` sending `X` to `X`. -/
+/-- *Descent of a polynomial over $`K(X)` along a set of automorphisms.* Let {lean}`S` be a set of
+automorphisms of {lean}`K` whose common fixed points are the image of {lean}`F`. A polynomial with
+coefficients in $`K(X)` fixed by the coefficient map of every $`\sigma \in S` comes from a
+polynomial with coefficients in $`F(X)`, for any {lean}`F`-algebra map $`F(X) \to K(X)` sending $`X`
+to $`X`. -/
 theorem mem_lifts_of_forall_map_mapRingEquiv_eq
     (hX : algebraMap (RatFunc F) (RatFunc K) RatFunc.X = RatFunc.X)
     {S : Set (K ≃+* K)} (hS : ∀ c : K, (∀ σ ∈ S, σ c = c) → c ∈ Set.range (algebraMap F K))
@@ -97,10 +105,11 @@ theorem mem_lifts_of_forall_map_mapRingEquiv_eq
   (Polynomial.lifts_iff_coeff_lifts μ).mpr fun n ↦ mem_range_of_forall_mapRingEquiv_eq hX hS
     fun σ hσ ↦ by simpa using congr($(hμ σ hσ).coeff n)
 
-/-- **Polynomials over `K(X)` fixed by a set of automorphisms.** Let `S` be a set of automorphisms
-of `K` whose common fixed points are exactly the image of `F`. A polynomial with coefficients in
-`K(X)` is fixed by the coefficient map of every `σ ∈ S` exactly when it comes from a polynomial
-with coefficients in `F(X)`, for any `F`-algebra map `F(X) → K(X)` sending `X` to `X`. -/
+/-- *Polynomials over $`K(X)` fixed by a set of automorphisms.* Let {lean}`S` be a set of
+automorphisms of {lean}`K` whose common fixed points are exactly the image of {lean}`F`. A
+polynomial with coefficients in $`K(X)` is fixed by the coefficient map of every $`\sigma \in S`
+exactly when it comes from a polynomial with coefficients in $`F(X)`, for any {lean}`F`-algebra map
+$`F(X) \to K(X)` sending $`X` to $`X`. -/
 theorem forall_map_mapRingEquiv_eq_iff_mem_lifts
     (hX : algebraMap (RatFunc F) (RatFunc K) RatFunc.X = RatFunc.X)
     {S : Set (K ≃+* K)} (hS : ∀ c : K, (∀ σ ∈ S, σ c = c) ↔ c ∈ Set.range (algebraMap F K))

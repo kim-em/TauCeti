@@ -11,41 +11,50 @@ public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.FieldTheory.SeparableClosure
 public import TauCeti.GroupTheory.Perm.Partition
 public import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois group of a product of polynomials
 
 Mathlib embeds the Galois group of a product into the product of the Galois groups,
-`Polynomial.Gal.restrictProd : (p * q).Gal →* p.Gal × q.Gal`
-(`Polynomial.Gal.restrictProd_injective`), and when `p * q ≠ 0` both components are surjective
-(`Polynomial.Gal.restrictDvd_surjective`). This file describes the image when `p` and `q` are
-separable. Inside the splitting field `L` of `p * q`, the splitting fields `L_p` and `L_q` of the
-two factors embed, and a pair `(σ, τ)` lies in the image exactly when `σ` and `τ` agree on the
-common part `L_p ∩ L_q`. So `(p * q).Gal` is the fibre product of `p.Gal` and `q.Gal` over the
-Galois group of that intersection, and `restrictProd` is an isomorphism exactly when
-`L_p ∩ L_q = F`.
+{name}`Polynomial.Gal.restrictProd`, a group homomorphism from $`\operatorname{Gal}(p \cdot q)` to
+$`\operatorname{Gal}(p) \times \operatorname{Gal}(q)`
+({name}`Polynomial.Gal.restrictProd_injective`), and when $`p \cdot q \ne 0` both components are
+surjective ({name}`Polynomial.Gal.restrictDvd_surjective`). This file describes the image when $`p`
+and $`q` are separable. Inside the splitting field $`L` of $`p \cdot q`, the splitting fields $`L_p`
+and $`L_q` of the two factors embed, and a pair $`(\sigma, \tau)` lies in the image exactly when
+$`\sigma` and $`\tau` agree on the common part $`L_p \cap L_q`. So $`\operatorname{Gal}(p \cdot q)`
+is the fibre product of $`\operatorname{Gal}(p)` and $`\operatorname{Gal}(q)` over the Galois group
+of that intersection, and {name (full := Polynomial.Gal.restrictProd)}`restrictProd` is an
+isomorphism exactly when $`L_p \cap L_q = F`.
 
-Separability is what makes `L/F` Galois, which the description of the image uses.
+Separability is what makes $`L/F` Galois, which the description of the image uses.
 
 ## Main results
 
-* `Polynomial.Separable.isGalois_splittingField_mul`: the splitting field of a product of two
-  separable polynomials is Galois.
-* `Polynomial.Gal.mem_range_restrictProd_iff`: the image of `restrictProd` consists of the pairs
-  agreeing on `L_p ∩ L_q`.
-* `Polynomial.Gal.restrictInfLeft` and `Polynomial.Gal.restrictInfRight`: the two restriction
-  maps to the Galois group of `L_p ∩ L_q`.
-* `Polynomial.Gal.mem_range_restrictProd_iff_restrictInfLeft_eq_restrictInfRight`: the same image
-  is the fibre product of the restriction maps `p.Gal →* Gal((L_p ∩ L_q)/F)` and
-  `q.Gal →* Gal((L_p ∩ L_q)/F)`.
-* `Polynomial.Gal.restrictProd_surjective_iff`: `restrictProd` is surjective iff `L_p ∩ L_q = F`.
-* `Polynomial.Gal.restrictProd_surjective_iff_linearDisjoint`: for splitting fields, this is
-  equivalent to linear disjointness.
-* `Polynomial.Gal.restrictProdMulEquiv`: linearly disjoint splitting fields give an isomorphism
-  from the Galois group of the product to the product of the two Galois groups.
-* `Polynomial.Gal.fullCycleType_galActionHom_restrict_prod`: an automorphism of a field in which
-  a separable product of polynomials splits permutes the roots of each factor, and the full cycle
-  type of its action on the roots of the product is the sum of those on the roots of the factors.
+* {forward}`Polynomial.Separable.isGalois_splittingField_mul`: the splitting field of a product of
+  two separable polynomials is Galois.
+* {forward}`Polynomial.Gal.mem_range_restrictProd_iff`: the image of
+  {name (full := Polynomial.Gal.restrictProd)}`restrictProd` consists of the pairs agreeing on
+  $`L_p \cap L_q`.
+* {forward}`Polynomial.Gal.restrictInfLeft` and {forward}`Polynomial.Gal.restrictInfRight`: the two
+  restriction maps to the Galois group of $`L_p \cap L_q`.
+* {forward}`Polynomial.Gal.mem_range_restrictProd_iff_restrictInfLeft_eq_restrictInfRight`: the same
+  image is the fibre product of the restriction maps from $`\operatorname{Gal}(p)` to
+  $`\operatorname{Gal}((L_p \cap L_q)/F)` and from $`\operatorname{Gal}(q)` to
+  $`\operatorname{Gal}((L_p \cap L_q)/F)`.
+* {forward}`Polynomial.Gal.restrictProd_surjective_iff`:
+  {name (full := Polynomial.Gal.restrictProd)}`restrictProd` is surjective iff $`L_p \cap L_q = F`.
+* {forward}`Polynomial.Gal.restrictProd_surjective_iff_linearDisjoint`: for splitting fields, this
+  is equivalent to linear disjointness.
+* {forward}`Polynomial.Gal.restrictProdMulEquiv`: linearly disjoint splitting fields give an
+  isomorphism from the Galois group of the product to the product of the two Galois groups.
+* {forward}`Polynomial.Gal.fullCycleType_galActionHom_restrict_prod`: an automorphism of a field in
+  which a separable product of polynomials splits permutes the roots of each factor, and the full
+  cycle type of its action on the roots of the product is the sum of those on the roots of the
+  factors.
 -/
 
 public section
@@ -72,8 +81,8 @@ theorem Separable.isGalois_splittingField_mul (hp : p.Separable)
   exact ⟨⟩
 
 variable (p q) in
-/-- For nonzero `p * q`, `Polynomial.Gal.restrictProd` is the joint restriction from the splitting
-field of `p * q` to the splitting fields of `p` and `q`. -/
+/-- For nonzero $`p \cdot q`, {name}`Polynomial.Gal.restrictProd` is the joint restriction from the
+splitting field of $`p \cdot q` to the splitting fields of {lean}`p` and {lean}`q`. -/
 theorem Gal.restrictProd_eq_restrict_prod_restrict (hpq : p * q ≠ 0)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
     [Fact ((q.map (algebraMap F (p * q).SplittingField)).Splits)] :
@@ -84,10 +93,10 @@ theorem Gal.restrictProd_eq_restrict_prod_restrict (hpq : p * q ≠ 0)
   -- The remaining difference is between two proofs of the same `Fact`.
   rfl
 
-/-- **The Galois group of a product is a fibre product.** For separable `p` and `q`, a pair
-`(σ, τ) : p.Gal × q.Gal` lies in the image of `Polynomial.Gal.restrictProd` if and only if `σ` and
-`τ` agree on the elements that the splitting fields of `p` and `q` have in common inside the
-splitting field of `p * q`. -/
+/-- *The Galois group of a product is a fibre product.* For separable {lean}`p` and {lean}`q`, a
+pair {lean}`(σ, τ) : p.Gal × q.Gal` lies in the image of {name}`Polynomial.Gal.restrictProd` if and
+only if {lean}`σ` and {lean}`τ` agree on the elements that the splitting fields of {lean}`p` and
+{lean}`q` have in common inside the splitting field of $`p \cdot q`. -/
 theorem Gal.mem_range_restrictProd_iff (hp : p.Separable) (hq : q.Separable)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
     [Fact ((q.map (algebraMap F (p * q).SplittingField)).Splits)] (σ : p.Gal) (τ : q.Gal) :
@@ -107,16 +116,16 @@ variable (p q)
   [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
   [Fact ((q.map (algebraMap F (p * q).SplittingField)).Splits)]
 
-/-- Restriction from `p.Gal` to the Galois group of the intersection of the images of the
-splitting fields of `p` and `q` inside the splitting field of `p * q`. -/
+/-- Restriction from {lean}`p.Gal` to the Galois group of the intersection of the images of the
+splitting fields of {lean}`p` and {lean}`q` inside the splitting field of $`p \cdot q`. -/
 noncomputable def Gal.restrictInfLeft :
     p.Gal →* Gal(↥((IsScalarTower.toAlgHom F p.SplittingField (p * q).SplittingField).fieldRange ⊓
       (IsScalarTower.toAlgHom F q.SplittingField (p * q).SplittingField).fieldRange)/F) :=
   (IsScalarTower.toAlgHom F p.SplittingField (p * q).SplittingField).restrictNormalHomOfLE
     inf_le_left
 
-/-- Restriction from `q.Gal` to the Galois group of the intersection of the images of the
-splitting fields of `p` and `q` inside the splitting field of `p * q`. -/
+/-- Restriction from {lean}`q.Gal` to the Galois group of the intersection of the images of the
+splitting fields of {lean}`p` and {lean}`q` inside the splitting field of $`p \cdot q`. -/
 noncomputable def Gal.restrictInfRight :
     q.Gal →* Gal(↥((IsScalarTower.toAlgHom F p.SplittingField (p * q).SplittingField).fieldRange ⊓
       (IsScalarTower.toAlgHom F q.SplittingField (p * q).SplittingField).fieldRange)/F) :=
@@ -124,7 +133,7 @@ noncomputable def Gal.restrictInfRight :
     inf_le_right
 
 /-- The left restriction is the general restriction along the splitting-field embedding.
-This allows the characteristic API of `AlgHom.restrictNormalHomOfLE` to be used for it. -/
+This allows the characteristic API of {name}`AlgHom.restrictNormalHomOfLE` to be used for it. -/
 theorem Gal.restrictInfLeft_def :
     Gal.restrictInfLeft p q =
       (IsScalarTower.toAlgHom F p.SplittingField (p * q).SplittingField).restrictNormalHomOfLE
@@ -133,7 +142,7 @@ theorem Gal.restrictInfLeft_def :
   (rfl)
 
 /-- The right restriction is the general restriction along the splitting-field embedding.
-This allows the characteristic API of `AlgHom.restrictNormalHomOfLE` to be used for it. -/
+This allows the characteristic API of {name}`AlgHom.restrictNormalHomOfLE` to be used for it. -/
 theorem Gal.restrictInfRight_def :
     Gal.restrictInfRight p q =
       (IsScalarTower.toAlgHom F q.SplittingField (p * q).SplittingField).restrictNormalHomOfLE
@@ -143,12 +152,14 @@ theorem Gal.restrictInfRight_def :
 
 end RestrictInf
 
-/-- **The Galois group of a product is the fibre product over the common part.** For separable
-`p` and `q`, write `L_p` and `L_q` for the images of their splitting fields in the splitting field
-of `p * q`. A pair `(σ, τ) : p.Gal × q.Gal` lies in the image of `Polynomial.Gal.restrictProd` if
-and only if `σ` and `τ` have the same restriction to `L_p ∩ L_q`, the two restriction maps
-`p.Gal →* Gal((L_p ∩ L_q)/F)` and `q.Gal →* Gal((L_p ∩ L_q)/F)` being
-`Polynomial.Gal.restrictInfLeft` and `Polynomial.Gal.restrictInfRight`. -/
+/-- *The Galois group of a product is the fibre product over the common part.* For separable
+{lean}`p` and {lean}`q`, write $`L_p` and $`L_q` for the images of their splitting fields in the
+splitting field of $`p \cdot q`. A pair {lean}`(σ, τ) : p.Gal × q.Gal` lies in the image of
+{name}`Polynomial.Gal.restrictProd` if and only if {lean}`σ` and {lean}`τ` have the same restriction
+to $`L_p \cap L_q`, the two restriction maps from $`\operatorname{Gal}(p)` to
+$`\operatorname{Gal}((L_p \cap L_q)/F)` and from $`\operatorname{Gal}(q)` to
+$`\operatorname{Gal}((L_p \cap L_q)/F)` being {name}`Polynomial.Gal.restrictInfLeft` and
+{name}`Polynomial.Gal.restrictInfRight`. -/
 theorem Gal.mem_range_restrictProd_iff_restrictInfLeft_eq_restrictInfRight
     (hp : p.Separable) (hq : q.Separable)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
@@ -160,8 +171,9 @@ theorem Gal.mem_range_restrictProd_iff_restrictInfLeft_eq_restrictInfRight
   rw [Gal.restrictInfLeft_def, Gal.restrictInfRight_def]
   exact AlgEquiv.mem_range_restrictNormalHom_prod_iff_restrictNormalHomOfLE_eq σ τ
 
-/-- For separable `p` and `q`, `Polynomial.Gal.restrictProd` is surjective if and only if the
-splitting fields of `p` and `q` meet only in `F` inside the splitting field of `p * q`. -/
+/-- For separable {lean}`p` and {lean}`q`, {name}`Polynomial.Gal.restrictProd` is surjective if and
+only if the splitting fields of {lean}`p` and {lean}`q` meet only in {lean}`F` inside the splitting
+field of $`p \cdot q`. -/
 theorem Gal.restrictProd_surjective_iff (hp : p.Separable) (hq : q.Separable)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
     [Fact ((q.map (algebraMap F (p * q).SplittingField)).Splits)] :
@@ -172,9 +184,9 @@ theorem Gal.restrictProd_surjective_iff (hp : p.Separable) (hq : q.Separable)
   rw [Gal.restrictProd_eq_restrict_prod_restrict p q (mul_ne_zero hp.ne_zero hq.ne_zero)]
   exact AlgEquiv.restrictNormalHom_prod_restrictNormalHom_surjective_iff
 
-/-- For separable `p` and `q`, `Polynomial.Gal.restrictProd` is surjective exactly when the
-images of their splitting fields in the splitting field of `p * q` are linearly disjoint over
-the base field. -/
+/-- For separable {lean}`p` and {lean}`q`, {name}`Polynomial.Gal.restrictProd` is surjective exactly
+when the images of their splitting fields in the splitting field of $`p \cdot q` are linearly
+disjoint over the base field. -/
 theorem Gal.restrictProd_surjective_iff_linearDisjoint
     (hp : p.Separable) (hq : q.Separable)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
@@ -192,10 +204,9 @@ theorem Gal.restrictProd_surjective_iff_linearDisjoint
   rw [Gal.restrictProd_surjective_iff hp hq,
     IntermediateField.LinearDisjoint.iff_inf_eq_bot]
 
-/-- **The Galois group of a product with linearly disjoint splitting fields.** For separable
-`p` and `q` whose splitting fields are linearly disjoint inside the splitting field of `p * q`,
-joint restriction is an isomorphism
-`(p * q).Gal ≃* p.Gal × q.Gal`. -/
+/-- *The Galois group of a product with linearly disjoint splitting fields.* For separable {lean}`p`
+and {lean}`q` whose splitting fields are linearly disjoint inside the splitting field of
+$`p \cdot q`, joint restriction is an isomorphism {lean}`(p * q).Gal ≃* p.Gal × q.Gal`. -/
 noncomputable def Gal.restrictProdMulEquiv
     (hp : p.Separable) (hq : q.Separable)
     [Fact ((p.map (algebraMap F (p * q).SplittingField)).Splits)]
@@ -208,7 +219,7 @@ noncomputable def Gal.restrictProdMulEquiv
     ⟨Gal.restrictProd_injective p q,
       (Gal.restrictProd_surjective_iff_linearDisjoint hp hq).2 h⟩
 
-/-- The forward map of `Polynomial.Gal.restrictProdMulEquiv` is joint restriction. -/
+/-- The forward map of {name}`Polynomial.Gal.restrictProdMulEquiv` is joint restriction. -/
 @[simp]
 theorem Gal.restrictProdMulEquiv_apply
     (hp : p.Separable) (hq : q.Separable)
@@ -230,11 +241,11 @@ variable {E : Type*} [Field E] [Algebra F E] {ι : Type*}
 variable [Fintype ι]
 
 open scoped Classical in
-/-- **The full cycle type is additive along the factors of a separable product.** Let
-`f = ∏ i, g i` be separable, and let `ϕ` be an automorphism of a field `E` in which `f`
-splits (hence each `g i` splits). The root set of `f` in `E` is the disjoint union of those of the
-`g i`, `ϕ` permutes each of them, and the full cycle type of `ϕ` on the roots of `f` is the sum
-of its full cycle types on the roots of the `g i`. -/
+/-- *The full cycle type is additive along the factors of a separable product.* Let $`f` =
+{lean}`∏ i, g i` be separable, and let {lean}`ϕ` be an automorphism of a field {lean}`E` in which
+$`f` splits (hence each $`g(i)` splits). The root set of $`f` in {lean}`E` is the disjoint union of
+those of the $`g(i)`, {lean}`ϕ` permutes each of them, and the full cycle type of {lean}`ϕ` on the
+roots of $`f` is the sum of its full cycle types on the roots of the $`g(i)`. -/
 theorem Gal.fullCycleType_galActionHom_restrict_prod (g : ι → F[X])
     (hsep : (∏ i, g i).Separable) [Fact (((∏ i, g i).map (algebraMap F E)).Splits)]
     (ϕ : Gal(E/F)) :

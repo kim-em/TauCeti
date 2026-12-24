@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Set.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure Nash equilibria
 
-`TauCeti.IsPureNashEquilibrium` combines feasibility in the product of the strategy sets
-(`Set.univ.pi`) with a payoff bound for each unilateral deviation (`Function.update`).
-The lemmas `TauCeti.IsPureNashEquilibrium.strategy_mem` and
-`TauCeti.IsPureNashEquilibrium.deviation_le` give the two conditions player by player.
-Use `TauCeti.isPureNashEquilibrium_iff` to establish equilibrium from these conditions, and
-`TauCeti.isPureNashEquilibrium_univ_iff` when every strategy is feasible.
+{forward}`TauCeti.IsPureNashEquilibrium` combines feasibility in the product of the strategy sets
+({lean}`Set.univ.pi`) with a payoff bound for each unilateral deviation ({name}`Function.update`).
+The lemmas {forward}`TauCeti.IsPureNashEquilibrium.strategy_mem` and
+{forward}`TauCeti.IsPureNashEquilibrium.deviation_le` give the two conditions player by player.
+Use {forward}`TauCeti.isPureNashEquilibrium_iff` to establish equilibrium from these conditions, and
+{forward}`TauCeti.isPureNashEquilibrium_univ_iff` when every strategy is feasible.
 -/
 
 public section
@@ -24,9 +27,9 @@ namespace TauCeti
 
 variable {ι R : Type*} {E : ι → Type*} [DecidableEq ι] [LE R]
 
-/-- A profile `s` is a pure Nash equilibrium for strategy sets `S` and payoffs `u` if it is
-feasible and every unilateral feasible deviation gives the deviating player a payoff at most
-their payoff at `s`. -/
+/-- A profile {lean}`s` is a pure Nash equilibrium for strategy sets {lean}`S` and payoffs {lean}`u`
+if it is feasible and every unilateral feasible deviation gives the deviating player a payoff at
+most their payoff at {lean}`s`. -/
 def IsPureNashEquilibrium (S : ∀ i, Set (E i)) (u : ι → (∀ i, E i) → R) (s : ∀ i, E i) : Prop :=
   s ∈ Set.univ.pi S ∧ ∀ i, ∀ t ∈ S i, u i (Function.update s i t) ≤ u i s
 
@@ -34,13 +37,13 @@ namespace IsPureNashEquilibrium
 
 variable {S : ∀ i, Set (E i)} {u : ι → (∀ i, E i) → R} {s : ∀ i, E i}
 
-/-- Each strategy `s i` of a pure Nash equilibrium belongs to the strategy set `S i`. -/
+/-- Each strategy {lean}`s i` of a pure Nash equilibrium belongs to the strategy set {lean}`S i`. -/
 theorem strategy_mem (hs : IsPureNashEquilibrium S u s) (i : ι) : s i ∈ S i := by
   have hfeasible : s ∈ Set.univ.pi S := hs.1
   exact Set.mem_univ_pi.mp hfeasible i
 
-/-- At a pure Nash equilibrium, deviating to a feasible strategy `t` gives player `i` a payoff
-at most `u i s`. -/
+/-- At a pure Nash equilibrium, deviating to a feasible strategy {lean}`t` gives player {lean}`i` a
+payoff at most {lean}`u i s`. -/
 theorem deviation_le (hs : IsPureNashEquilibrium S u s) {i : ι} {t : E i} (ht : t ∈ S i) :
     u i (Function.update s i t) ≤ u i s :=
   hs.2 i t ht
@@ -50,8 +53,9 @@ end IsPureNashEquilibrium
 /-- A profile is a pure Nash equilibrium exactly when each strategy is feasible and each
 feasible unilateral deviation gives the deviating player at most their current payoff.
 
-This lemma is not tagged `@[simp]`: keeping `IsPureNashEquilibrium` folded lets callers
-use `IsPureNashEquilibrium.strategy_mem` and `IsPureNashEquilibrium.deviation_le` directly. -/
+This lemma is not tagged {attr}`@[simp]`: keeping {name}`IsPureNashEquilibrium` folded lets callers
+use {name}`IsPureNashEquilibrium.strategy_mem` and {name}`IsPureNashEquilibrium.deviation_le`
+directly. -/
 theorem isPureNashEquilibrium_iff {S : ∀ i, Set (E i)}
     {u : ι → (∀ i, E i) → R} {s : ∀ i, E i} :
     IsPureNashEquilibrium S u s ↔

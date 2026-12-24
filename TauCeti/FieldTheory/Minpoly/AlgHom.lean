@@ -10,23 +10,26 @@ import Mathlib.FieldTheory.Minpoly.Finite
 import TauCeti.FieldTheory.Minpoly.Dvd
 import TauCeti.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.RingTheory.Ideal.Quotient.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal-polynomial roots as values of algebra homomorphisms
 
-For a commutative integral algebra `B` over an algebraically closed field `K`, the roots of
-`minpoly K y` are precisely the values `χ y` for `K`-algebra homomorphisms `χ : B →ₐ[K] K`.
-This permits testing conditions on the roots without choosing a presentation of `B`.
-No reducedness or finite-dimensionality assumption on `B` is needed.
+For a commutative integral algebra $`B` over an algebraically closed field $`K`, the roots of
+$`\operatorname{minpoly}(K, y)` are precisely the values $`\chi y` for $`K`-algebra homomorphisms
+$`\chi` from $`B` to $`K`. This permits testing conditions on the roots without choosing a
+presentation of $`B`. No reducedness or finite-dimensionality assumption on $`B` is needed.
 
-A root `r` makes `y - r` a nonunit, since `X - r` is a factor of positive degree of the minimal
-polynomial (`minpoly.not_isUnit_aeval_of_dvd`), so some homomorphism takes the same value at `y`
-and at `r` (`TauCeti.exists_algHom_apply_eq_of_sub_mem_nonunits`).
+A root $`r` makes $`y - r` a nonunit, since $`X - r` is a factor of positive degree of the minimal
+polynomial ({name}`minpoly.not_isUnit_aeval_of_dvd`), so some homomorphism takes the same value at
+$`y` and at $`r` ({name}`TauCeti.exists_algHom_apply_eq_of_sub_mem_nonunits`).
 
 Conversely, values of algebra homomorphisms count roots of the minimal polynomial. If an element
-`x` of a finite-dimensional algebra `A` over a field `k` takes pairwise distinct values under at
-least `dim A` algebra homomorphisms to a domain, its minimal polynomial has degree at least
-`dim A`, so `x` generates `A` (`TauCeti.aeval_surjective_of_injective_algHom_apply`).
+$`x` of a finite-dimensional algebra $`A` over a field $`k` takes pairwise distinct values under at
+least $`\dim A` algebra homomorphisms to a domain, its minimal polynomial has degree at least
+$`\dim A`, so $`x` generates $`A` ({forward}`TauCeti.aeval_surjective_of_injective_algHom_apply`).
 
 ## References
 
@@ -66,12 +69,14 @@ section Generator
 variable {k A L ι : Type*} [Field k] [Ring A] [Algebra k A] [Module.Finite k A] [CommRing L]
   [IsDomain L] [Algebra k L]
 
-/-- **A generator from separating algebra homomorphisms.** Let `A` be a finite-dimensional
-algebra over a field `k`, and `φ` a family of `k`-algebra homomorphisms from `A` to a domain `L`
-with at least `dim A` members. If the values `φ i x` are pairwise distinct, then `x` generates
-`A` as a `k`-algebra: these values are distinct roots of the minimal polynomial of `x`, so its
-degree is at least `dim A`. For a finite separable field extension, this is the reverse
-implication of Mathlib's `Field.primitive_element_iff_algHom_eq_of_eval'`. -/
+/-- *A generator from separating algebra homomorphisms.* Let {lean}`A` be a finite-dimensional
+algebra over a field {lean}`k`, and {lean}`φ` a family of {lean}`k`-algebra homomorphisms from
+{lean}`A` to a domain {lean}`L` with at least $`\dim A` members. If the values $`\varphi i x` are
+pairwise distinct, then {lean}`x` generates {lean}`A` as a {lean}`k`-algebra: these values are
+distinct roots of the minimal polynomial of {lean}`x`, so its degree is at least $`\dim A`. For a
+finite separable field extension, this is the reverse implication of Mathlib's
+{name (scope := "Mathlib.FieldTheory.PrimitiveElement")}`Field.primitive_element_iff_algHom_eq_of_eval'`.
+-/
 theorem aeval_surjective_of_injective_algHom_apply {x : A} (φ : ι → A →ₐ[k] L)
     (hcard : Module.finrank k A ≤ Nat.card ι) (hinj : Function.Injective fun i ↦ φ i x) :
     Function.Surjective (aeval (R := k) x) := by

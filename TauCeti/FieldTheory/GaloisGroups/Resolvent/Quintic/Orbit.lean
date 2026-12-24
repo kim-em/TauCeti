@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The six conjugates of the quintic Frobenius invariant
@@ -17,15 +20,15 @@ checking specializations.
 
 ## Main results
 
-* `TauCeti.prod_quinticF20OrbitRepresentatives_eq_mul_prod`: a product over the representatives
-  splits off the identity from the five nontrivial representatives, listed in the order in which
-  the rotation cycles their conjugates.
-* `TauCeti.renameOrbit_quinticF20Invariant`: the six representatives give the entire orbit.
-* `TauCeti.universalResolvent_quinticF20Invariant`: the resulting six-factor product.
+* {forward}`TauCeti.prod_quinticF20OrbitRepresentatives_eq_mul_prod`: a product over the
+  representatives splits off the identity from the five nontrivial representatives, listed in the
+  order in which the rotation cycles their conjugates.
+* {forward}`TauCeti.renameOrbit_quinticF20Invariant`: the six representatives give the entire orbit.
+* {forward}`TauCeti.universalResolvent_quinticF20Invariant`: the resulting six-factor product.
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991), §2.
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991), §2.
 -/
 
 public section
@@ -36,13 +39,13 @@ namespace TauCeti
 
 /-- The five nontrivial permutations of the last three indices, representing the five conjugates
 of Dummit's quintic invariant other than itself. They are listed in the order in which the rotation
-`a ↦ a + 1` cycles these conjugates. -/
+$`a \mapsto a + 1` cycles these conjugates. -/
 @[expose] def quinticF20NontrivialRepresentatives : Fin 5 → Perm (Fin 5) :=
   ![swap 2 3, swap 3 4, swap 2 3 * swap 3 4, swap 2 4, swap 3 4 * swap 2 3]
 
-/-- Representatives of the six cosets of the stabilizer of Dummit's quintic invariant: the
-identity and the five entries of `TauCeti.quinticF20NontrivialRepresentatives`. They permute the
-last three indices and fix the first two. -/
+/-- Representatives of the six cosets of the stabilizer of Dummit's quintic invariant: the identity
+and the five entries of {name}`TauCeti.quinticF20NontrivialRepresentatives`. They permute the last
+three indices and fix the first two. -/
 def quinticF20OrbitRepresentatives : Finset (Perm (Fin 5)) :=
   insert 1 (Finset.univ.image quinticF20NontrivialRepresentatives)
 
@@ -77,7 +80,7 @@ theorem prod_quinticF20OrbitRepresentatives {M : Type*} [CommMonoid M] (f : Perm
   simp only [mul_assoc]
 
 /-- A product over the orbit representatives is the factor of the identity times the factors of
-the five entries of `TauCeti.quinticF20NontrivialRepresentatives`. -/
+the five entries of {name}`TauCeti.quinticF20NontrivialRepresentatives`. -/
 theorem prod_quinticF20OrbitRepresentatives_eq_mul_prod {M : Type*} [CommMonoid M]
     (f : Perm (Fin 5) → M) :
     ∏ σ ∈ quinticF20OrbitRepresentatives, f σ =

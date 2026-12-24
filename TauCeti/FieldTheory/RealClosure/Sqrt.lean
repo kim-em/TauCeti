@@ -9,17 +9,23 @@ public import Mathlib.FieldTheory.IsRealClosed.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Algebra.Order.Ring.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Nonnegative square roots in real closed fields
 
 Every nonnegative element of an ordered real closed field has a unique nonnegative square root.
-`nonnegSqrt` chooses this root, and on `ℝ` it agrees with `Real.sqrt`.
+{forward (full := TauCeti.RealClosure.nonnegSqrt)}`nonnegSqrt` chooses this root, and on
+$`\mathbb{R}` it agrees with {name}`Real.sqrt`.
 
 ## Main results
 
-* `nonnegSqrt` chooses the root using real closedness; `nonnegSqrt_nonneg`
-  and `sq_nonnegSqrt` characterize it.
-* `nonnegSqrt_real_eq_sqrt` identifies the chosen root on `ℝ` with `Real.sqrt`.
+* {forward (full := TauCeti.RealClosure.nonnegSqrt)}`nonnegSqrt` chooses the root using real
+  closedness; {forward (full := TauCeti.RealClosure.nonnegSqrt_nonneg)}`nonnegSqrt_nonneg` and
+  {forward (full := TauCeti.RealClosure.sq_nonnegSqrt)}`sq_nonnegSqrt` characterize it.
+* {forward (full := TauCeti.RealClosure.nonnegSqrt_real_eq_sqrt)}`nonnegSqrt_real_eq_sqrt`
+  identifies the chosen root on $`\mathbb{R}` with {name}`Real.sqrt`.
 -/
 
 public section
@@ -48,7 +54,7 @@ theorem sq_nonnegSqrt
     (nonnegSqrt ha) ^ 2 = a :=
   (Classical.choose_spec ((IsSquare.of_nonneg ha).exists_nonneg_sq)).2
 
-/-- The chosen nonnegative square root on `ℝ` agrees with `Real.sqrt`. -/
+/-- The chosen nonnegative square root on $`\mathbb{R}` agrees with {name}`Real.sqrt`. -/
 theorem nonnegSqrt_real_eq_sqrt
     {a : ℝ} (ha : 0 ≤ a) : nonnegSqrt ha = Real.sqrt a := by
   apply (sq_eq_sq₀ (nonnegSqrt_nonneg ha) (Real.sqrt_nonneg a)).mp

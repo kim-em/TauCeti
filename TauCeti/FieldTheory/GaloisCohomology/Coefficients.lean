@@ -22,83 +22,88 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Algebra.Algebra.NatCast
 -- Non-public: lifting a unit of `Kˢ` lying in `K` to a unit of `K` is used only inside a proof.
 import TauCeti.Algebra.Group.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative coefficient modules of Galois cohomology
 
-Galois cohomology takes its coefficients in discrete modules over `G_K = AbsoluteGaloisGroup K`,
-the automorphism group of a separable closure `Kˢ`. This file fixes the two multiplicative
-coefficient modules once and for all, written additively through `Additive` as Mathlib's
-`Representation.ofMulDistribMulAction` does:
+Galois cohomology takes its coefficients in discrete modules over
+$`G_K = \operatorname{AbsoluteGaloisGroup}(K)`, the automorphism group of a separable closure
+$`K^s`. This file fixes the two multiplicative coefficient modules once and for all, written
+additively through {name}`Additive` as Mathlib's {name}`Representation.ofMulDistribMulAction` does:
 
-```text
+```
 UnitsCoeff K = Additive (Kˢ)ˣ,      KummerCoeff K n = Additive μₙ,
 ```
 
-with `μₙ = rootsOfUnity n Kˢ`. Both are **discrete** `G_K`-modules: their point stabilizers are
-open because every element of `Kˢ` is separable over `K`, hence lies in a finite subextension
-(`Units.stabilizer_isOpen_of_isIntegral`). The action on `μₙ` is in general nontrivial, and the
-Kummer isomorphism is false for the trivial action, so it is the module and not the abstract group
-that is named here.
+with $`\mu_n = \operatorname{rootsOfUnity}(n, K^s)`. Both are *discrete* $`G_K`-modules: their point
+stabilizers are open because every element of $`K^s` is separable over $`K`, hence lies in a finite
+subextension ({name}`Units.stabilizer_isOpen_of_isIntegral`). The action on $`\mu_n` is in general
+nontrivial, and the Kummer isomorphism is false for the trivial action, so it is the module and not
+the abstract group that is named here.
 
-The two maps between them assemble the **Kummer sequence**
+The two maps between them assemble the *Kummer sequence*
 
-```text
+```
 1 ⟶ μₙ ⟶ (Kˢ)ˣ ⟶ (Kˢ)ˣ ⟶ 1
 ```
 
-as a `TauCeti.ContCohomology.DiscreteShortExact`, so that the long exact sequence of continuous
-cohomology applies to it verbatim. Exactness in the middle holds over any field and for any `n`;
-surjectivity on the right is where `IsUnit (n : K)` enters, through the separability of `Xⁿ - a`
-and the separable closedness of `Kˢ`.
+as a {name}`TauCeti.ContCohomology.DiscreteShortExact`, so that the long exact sequence of
+continuous cohomology applies to it verbatim. Exactness in the middle holds over any field and for
+any $`n`; surjectivity on the right is where {name}`IsUnit` of $`(n : K)` enters, through the
+separability of $`X^n - a` and the separable closedness of $`K^s`.
 
-Finally `TauCeti.baseUnitsEquivInvariants` identifies `H⁰(G_K, (Kˢ)ˣ)` with `Kˣ`. These are not
-the same Lean type — the invariants are an additive subgroup of `Additive (Kˢ)ˣ` — so what is
-supplied is the canonical isomorphism and not an equality. Using the **separable** closure is
-essential: for imperfect `K` the fixed field of the automorphism group of an algebraic closure is
-the purely inseparable closure of `K` and not `K` itself
-(`TauCeti.mem_perfectClosure_iff_fixed`), so the invariants of the units of an algebraic closure
-are strictly larger than `Kˣ`.
+Finally {forward}`TauCeti.baseUnitsEquivInvariants` identifies $`H^0(G_K, (K^s)^x)` with $`K^x`.
+These are not the same Lean type — the invariants are an additive subgroup of
+$`\operatorname{Additive}((K^s)^x)` — so what is supplied is the canonical isomorphism and not an
+equality. Using the *separable* closure is essential: for imperfect $`K` the fixed field of the
+automorphism group of an algebraic closure is the purely inseparable closure of $`K` and not $`K`
+itself ({name}`TauCeti.mem_perfectClosure_iff_fixed`), so the invariants of the units of an
+algebraic closure are strictly larger than $`K^x`.
 
 ## Main definitions
 
-* `TauCeti.UnitsCoeff`, `TauCeti.KummerCoeff`: the two coefficient modules, with their discrete
-  topologies.
-* `TauCeti.kummerCoeffAddEquivZMod`: an additive isomorphism `μₙ ≃ ℤ/nℤ`, for `n` invertible in
-  `K`.
-* `TauCeti.kummerCoeffIncl`, `TauCeti.unitsCoeffPow`: the inclusion `μₙ ↪ (Kˢ)ˣ` and the `n`-th
-  power map, the two maps of the Kummer sequence.
-* `TauCeti.kummerShortExact`: the Kummer sequence as a short exact sequence of discrete
-  `G_K`-modules.
-* `TauCeti.baseUnitsEquivInvariants`: the isomorphism `Kˣ ≅ H⁰(G_K, (Kˢ)ˣ)`.
-* `TauCeti.embeddedUnitsInvariants`: for a `K`-embedding `σ : L →ₐ[K] Kˢ`, a unit `b` of `L` as
-  the invariant `σ b` of `(Kˢ)ˣ` under the subgroup of `G_K` fixing `σ(L)`. On the image of a
-  unit of `K` it is `TauCeti.baseUnitsEquivInvariants`
-  (`TauCeti.coe_embeddedUnitsInvariants_map_algebraMap`).
-* `TauCeti.embeddedUnitsEquivInvariants`: the isomorphism `Lˣ ≅ H⁰(Gal(Kˢ/σ(L)), (Kˢ)ˣ)`.
-  For normal `L/K` it intertwines the action of `σ.restrictNormalHom g` with that of `g`
-  (`TauCeti.embeddedUnitsEquivInvariants_restrictNormalHom_smul`, with the `simp` form
-  `TauCeti.coe_embeddedUnitsInvariants_map_restrictNormalHom`).
+* {forward}`TauCeti.UnitsCoeff`, {forward}`TauCeti.KummerCoeff`: the two coefficient modules, with
+  their discrete topologies.
+* {forward}`TauCeti.kummerCoeffAddEquivZMod`: an additive isomorphism
+  $`\mu_n \simeq \mathbb{Z}/n\mathbb{Z}`, for $`n` invertible in $`K`.
+* {forward}`TauCeti.kummerCoeffIncl`, {forward}`TauCeti.unitsCoeffPow`: the inclusion
+  $`\mu_n \hookrightarrow (K^s)^x` and the $`n`-th power map, the two maps of the Kummer sequence.
+* {forward}`TauCeti.kummerShortExact`: the Kummer sequence as a short exact sequence of discrete
+  $`G_K`-modules.
+* {forward}`TauCeti.baseUnitsEquivInvariants`: the isomorphism $`K^x \cong H^0(G_K, (K^s)^x)`.
+* {forward}`TauCeti.embeddedUnitsInvariants`: for a $`K`-embedding $`\sigma \colon L \to K^s`, a
+  unit $`b` of $`L` as the invariant $`\sigma b` of $`(K^s)^x` under the subgroup of $`G_K` fixing
+  $`\sigma(L)`. On the image of a unit of $`K` it is {forward}`TauCeti.baseUnitsEquivInvariants`
+  ({forward}`TauCeti.coe_embeddedUnitsInvariants_map_algebraMap`).
+* {forward}`TauCeti.embeddedUnitsEquivInvariants`: the isomorphism
+  $`L^x \cong H^0(\operatorname{Gal}(K^s/\sigma(L)), (K^s)^x)`. For normal $`L/K` it intertwines the
+  action of $`\operatorname{restrictNormalHom}_\sigma(g)` with that of $`g`
+  ({forward}`TauCeti.embeddedUnitsEquivInvariants_restrictNormalHom_smul`, with the {tactic}`simp`
+  form {forward}`TauCeti.coe_embeddedUnitsInvariants_map_restrictNormalHom`).
 
 ## Main results
 
-* `TauCeti.unitsCoeff_continuousSMul`, `TauCeti.kummerCoeff_continuousSMul`: the coefficients are
-  discrete modules, that is, the action is continuous.
-* `TauCeti.natCard_kummerCoeff`: `μₙ` has `n` elements, for `n` invertible in `K`.
-* `TauCeti.finrank_kummerCoeff`: `μ_ℓ` is a line over `ℤ/ℓℤ` for `ℓ` invertible in `K`, so over
-  `𝔽_ℓ` for a prime `ℓ`.
-* `TauCeti.smul_kummerCoeff_eq_self`: the action on `μₙ` is trivial when `K` contains a primitive
-  `n`th root of unity.
-* `TauCeti.mem_H0_unitsCoeff_iff`: a unit of `Kˢ` fixed by `G_K` comes from `Kˣ`.
-* `TauCeti.baseRootsOfUnityEquivInvariants`: the roots of unity of `K` identify with the
-  Galois invariants of the roots of unity of `Kˢ`.
-* `TauCeti.mem_H0_fixingSubgroup_unitsCoeff_iff`: a unit of `Kˢ` fixed by the subgroup fixing
-  `σ(L)` comes from `Lˣ`.
+* {forward}`TauCeti.unitsCoeff_continuousSMul`, {forward}`TauCeti.kummerCoeff_continuousSMul`: the
+  coefficients are discrete modules, that is, the action is continuous.
+* {forward}`TauCeti.natCard_kummerCoeff`: $`\mu_n` has $`n` elements, for $`n` invertible in $`K`.
+* {forward}`TauCeti.finrank_kummerCoeff`: $`\mu_{\mathcal{l}}` is a line over
+  $`\mathbb{Z}/\mathcal{l}\mathbb{Z}` for $`\mathcal{l}` invertible in $`K`, so over
+  $`\mathbb{F}_{\mathcal{l}}` for a prime $`\mathcal{l}`.
+* {forward}`TauCeti.smul_kummerCoeff_eq_self`: the action on $`\mu_n` is trivial when $`K` contains
+  a primitive $`n`th root of unity.
+* {forward}`TauCeti.mem_H0_unitsCoeff_iff`: a unit of $`K^s` fixed by $`G_K` comes from $`K^x`.
+* {forward}`TauCeti.baseRootsOfUnityEquivInvariants`: the roots of unity of $`K` identify with the
+  Galois invariants of the roots of unity of $`K^s`.
+* {forward}`TauCeti.mem_H0_fixingSubgroup_unitsCoeff_iff`: a unit of $`K^s` fixed by the subgroup
+  fixing $`\sigma(L)` comes from $`L^x`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1) and the
-  display following it, for the Kummer sequence and the invariants of `(Kˢ)ˣ`.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1) and the
+  display following it, for the Kummer sequence and the invariants of $`(K^s)^x`.
 -/
 
 public section
@@ -113,27 +118,27 @@ variable (K : Type*) [Field K]
 
 /-! ### The units of the separable closure -/
 
-/-- The multiplicative coefficient module of Galois cohomology: the units of a separable closure
-of `K`, written additively. This is the module Hilbert 90 and the cohomological Brauer group are
-stated at, and `KummerCoeff K n` is its `n`-torsion submodule. -/
+/-- The multiplicative coefficient module of Galois cohomology: the units of a separable closure of
+{lean}`K`, written additively. This is the module Hilbert 90 and the cohomological Brauer group are
+stated at, and {forward}`TauCeti.KummerCoeff` {lean}`K` $`n` is its $`n`-torsion submodule. -/
 abbrev UnitsCoeff : Type _ := Additive (SeparableClosure K)ˣ
 
 instance : TopologicalSpace (UnitsCoeff K) := ⊥
 
 instance : DiscreteTopology (UnitsCoeff K) := ⟨rfl⟩
 
-/-- **`(Kˢ)ˣ` is a discrete `G_K`-module**: every unit of `Kˢ` is separable over `K`, so it lies
-in a finite subextension and its stabilizer is open. -/
+/-- *$`(K^s)^x` is a discrete $`G_K`-module*: every unit of $`K^s` is separable over {lean}`K`, so
+it lies in a finite subextension and its stabilizer is open. -/
 instance unitsCoeff_continuousSMul : ContinuousSMul (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   continuousSMul_iff_stabilizer_isOpen.2 fun x =>
     x.toMul.stabilizer_isOpen_of_isIntegral (Algebra.IsIntegral.isIntegral _)
 
 /-! ### The roots of unity -/
 
-/-- The Kummer coefficient module: the `n`-th roots of unity in a separable closure of `K`,
-written additively. The `G_K`-action on `μₙ` is in general nontrivial and the Kummer isomorphism
-depends on it, so the coefficients are fixed as this module rather than as an abstract cyclic
-group. -/
+/-- The Kummer coefficient module: the {lean}`n`-th roots of unity in a separable closure of
+{lean}`K`, written additively. The $`G_K`-action on $`\mu_n` is in general nontrivial and the Kummer
+isomorphism depends on it, so the coefficients are fixed as this module rather than as an abstract
+cyclic group. -/
 abbrev KummerCoeff (n : ℕ) : Type _ := Additive (rootsOfUnity n (SeparableClosure K))
 
 variable (n : ℕ)
@@ -151,8 +156,8 @@ theorem KummerCoeff.ext {x y : KummerCoeff K n}
       ((y.toMul : (SeparableClosure K)ˣ) : SeparableClosure K)) : x = y :=
   Additive.toMul.injective <| rootsOfUnity.coe_injective h
 
-/-- **`μₙ` is a discrete `G_K`-module**: the stabilizer of a root of unity is the stabilizer of
-the underlying unit of `Kˢ`, which is open. -/
+/-- *$`\mu_n` is a discrete $`G_K`-module*: the stabilizer of a root of unity is the stabilizer of
+the underlying unit of $`K^s`, which is open. -/
 instance kummerCoeff_continuousSMul :
     ContinuousSMul (AbsoluteGaloisGroup K) (KummerCoeff K n) :=
   continuousSMul_iff_stabilizer_isOpen.2 fun x => by
@@ -164,8 +169,9 @@ instance kummerCoeff_continuousSMul :
       congrArg (fun v : KummerCoeff K n => (v.toMul : (SeparableClosure K)ˣ)) h
 
 variable {K n} in
-/-- **`G_K` acts trivially on `μₙ` when `K` contains a primitive `n`th root of unity `ζ`**: every
-`n`th root of unity of `Kˢ` is then a power of `ζ`, which `G_K` fixes. -/
+/-- *$`G_K` acts trivially on $`\mu_n` when {lean}`K` contains a primitive {lean}`n`th root of unity
+{lean}`ζ`*: every {lean}`n`th root of unity of $`K^s` is then a power of {lean}`ζ`, which $`G_K`
+fixes. -/
 theorem smul_kummerCoeff_eq_self [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
     (g : AbsoluteGaloisGroup K) (x : KummerCoeff K n) : g • x = x := by
   have hζs := (hζ.map_of_injective (algebraMap K (SeparableClosure K)).injective).isUnit_unit
@@ -180,7 +186,7 @@ theorem smul_kummerCoeff_eq_self [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n
   rw [hx, map_pow, AlgEquiv.commutes]
 
 variable {K n} in
-/-- **`μₙ` has `n` elements** for `n` invertible in `K`. -/
+/-- *$`\mu_n` has {lean}`n` elements* for {lean}`n` invertible in {lean}`K`. -/
 theorem natCard_kummerCoeff (hn : IsUnit (n : K)) : Nat.card (KummerCoeff K n) = n := by
   have : NeZero (n : K) := ⟨hn.ne_zero⟩
   have : NeZero n := NeZero.of_neZero_natCast K
@@ -188,17 +194,17 @@ theorem natCard_kummerCoeff (hn : IsUnit (n : K)) : Nat.card (KummerCoeff K n) =
     (HasEnoughRootsOfUnity.natCard_rootsOfUnity (SeparableClosure K) n)
 
 variable {K n} in
-/-- **`μₙ` is cyclic of order `n`** for `n` invertible in `K`: the `n`th roots of unity of `Kˢ`
-are additively isomorphic to `ℤ/nℤ`. The isomorphism is not canonical; it amounts to a choice of
-primitive `n`th root of unity in `Kˢ`. -/
+/-- *$`\mu_n` is cyclic of order {lean}`n`* for {lean}`n` invertible in {lean}`K`: the {lean}`n`th
+roots of unity of $`K^s` are additively isomorphic to $`\mathbb{Z}/n\mathbb{Z}`. The isomorphism is
+not canonical; it amounts to a choice of primitive {lean}`n`th root of unity in $`K^s`. -/
 def kummerCoeffAddEquivZMod (hn : IsUnit (n : K)) : KummerCoeff K n ≃+ ZMod n :=
   have : NeZero (n : K) := ⟨hn.ne_zero⟩
   have : NeZero n := NeZero.of_neZero_natCast K
   addEquivOfAddCyclicCardEq <| by rw [Nat.card_zmod, natCard_kummerCoeff hn]
 
 variable {K n} in
-/-- **In characteristic `n` there are no nontrivial `n`-th roots of unity**: the Kummer coefficient
-module `μₙ(Kˢ)` is trivial for a prime `n` with `CharP K n`. -/
+/-- *In characteristic {lean}`n` there are no nontrivial {lean}`n`-th roots of unity*: the Kummer
+coefficient module $`\mu_n(K^s)` is trivial for a prime {lean}`n` with {lean}`CharP K n`. -/
 theorem subsingleton_kummerCoeff_of_charP [Fact n.Prime] [CharP K n] :
     Subsingleton (KummerCoeff K n) := by
   have : CharP (SeparableClosure K) n :=
@@ -214,8 +220,9 @@ theorem subsingleton_kummerCoeff_of_charP [Fact n.Prime] [CharP K n] :
   rw [h1 x, h1 y]
 
 variable {K} in
-/-- **`μ_ℓ` is a line over `ℤ/ℓℤ`** for `ℓ` invertible in `K`, in particular a line over `𝔽_ℓ` for
-a prime `ℓ`. -/
+/-- *$`\mu_{\mathcal{l}}` is a line over $`\mathbb{Z}/\mathcal{l}\mathbb{Z}`* for {lean}`ℓ`
+invertible in {lean}`K`, in particular a line over $`\mathbb{F}_{\mathcal{l}}` for a prime
+{lean}`ℓ`. -/
 theorem finrank_kummerCoeff {ℓ : ℕ} (hℓ : IsUnit (ℓ : K)) :
     Module.finrank (ZMod ℓ) (KummerCoeff K ℓ) = 1 := by
   rw [((kummerCoeffAddEquivZMod hℓ).toLinearEquiv (ZMod.map_smul _)).finrank_eq]
@@ -223,7 +230,7 @@ theorem finrank_kummerCoeff {ℓ : ℕ} (hℓ : IsUnit (ℓ : K)) :
 
 /-! ### The two maps of the Kummer sequence -/
 
-/-- The inclusion `μₙ ↪ (Kˢ)ˣ`, the left-hand map of the Kummer sequence. -/
+/-- The inclusion $`\mu_n \hookrightarrow (K^s)^x`, the left-hand map of the Kummer sequence. -/
 def kummerCoeffIncl : KummerCoeff K n →+ UnitsCoeff K :=
   MonoidHom.toAdditive (rootsOfUnity n (SeparableClosure K)).subtype
 
@@ -237,11 +244,12 @@ theorem kummerCoeffIncl_equivariant (g : AbsoluteGaloisGroup K) (x : KummerCoeff
     kummerCoeffIncl K n (g • x) = g • kummerCoeffIncl K n x :=
   Additive.toMul.injective (by simp)
 
-/-- The inclusion `μₙ ↪ (Kˢ)ˣ` as an equivariant additive homomorphism over `G_K`. -/
+/-- The inclusion $`\mu_n \hookrightarrow (K^s)^x` as an equivariant additive homomorphism over
+$`G_K`. -/
 def kummerCoeffInclHom : KummerCoeff K n →+[AbsoluteGaloisGroup K] UnitsCoeff K :=
   { kummerCoeffIncl K n with map_smul' := kummerCoeffIncl_equivariant K n }
 
-/-- The additive homomorphism underlying `kummerCoeffInclHom` is `kummerCoeffIncl`. -/
+/-- The additive homomorphism underlying {name}`kummerCoeffInclHom` is {name}`kummerCoeffIncl`. -/
 @[simp]
 theorem kummerCoeffInclHom_toAddMonoidHom :
     (kummerCoeffInclHom K n).toAddMonoidHom = kummerCoeffIncl K n :=
@@ -257,8 +265,8 @@ theorem kummerCoeffIncl_injective : Function.Injective (kummerCoeffIncl K n) := 
   Additive.toMul.injective <| Subtype.ext <| by
     simpa only [toMul_kummerCoeffIncl] using congrArg Additive.toMul h
 
-/-- The `n`-th power map on `(Kˢ)ˣ`, the right-hand map of the Kummer sequence. In additive
-notation it is multiplication by `n`, which is `TauCeti.unitsCoeffPow_eq_nsmul`. -/
+/-- The {lean}`n`-th power map on $`(K^s)^x`, the right-hand map of the Kummer sequence. In additive
+notation it is multiplication by {lean}`n`, which is {forward}`TauCeti.unitsCoeffPow_eq_nsmul`. -/
 def unitsCoeffPow : UnitsCoeff K →+ UnitsCoeff K :=
   MonoidHom.toAdditive (powMonoidHom n)
 
@@ -275,8 +283,9 @@ theorem unitsCoeffPow_equivariant (g : AbsoluteGaloisGroup K) (x : UnitsCoeff K)
     unitsCoeffPow K n (g • x) = g • unitsCoeffPow K n x :=
   Additive.toMul.injective <| by simp [smul_pow']
 
-/-- **Exactness of the Kummer sequence in the middle**: a unit of `Kˢ` has trivial `n`-th power
-exactly when it is an `n`-th root of unity. This holds over any field and for every `n`. -/
+/-- *Exactness of the Kummer sequence in the middle*: a unit of $`K^s` has trivial {lean}`n`-th
+power exactly when it is an {lean}`n`-th root of unity. This holds over any field and for every
+{lean}`n`. -/
 theorem kummerSequence_exact : Function.Exact (kummerCoeffIncl K n) (unitsCoeffPow K n) := by
   intro x
   refine ⟨fun hx => ⟨Additive.ofMul ⟨x.toMul, ?_⟩, Additive.toMul.injective (by simp)⟩, ?_⟩
@@ -287,8 +296,8 @@ theorem kummerSequence_exact : Function.Exact (kummerCoeffIncl K n) (unitsCoeffP
       simpa only [toMul_unitsCoeffPow, toMul_kummerCoeffIncl, toMul_zero] using
         (mem_rootsOfUnity n _).1 y.toMul.property
 
-/-- **The `n`-th power map on the units of a separable closure is surjective** when `n` is
-invertible in `K`: `Xⁿ - a` is then separable, and `Kˢ` is separably closed. -/
+/-- *The {lean}`n`-th power map on the units of a separable closure is surjective* when {lean}`n` is
+invertible in {lean}`K`: $`X^n - a` is then separable, and $`K^s` is separably closed. -/
 theorem unitsCoeffPow_surjective (hn : IsUnit (n : K)) :
     Function.Surjective (unitsCoeffPow K n) := by
   have hn0 : (n : SeparableClosure K) ≠ 0 := hn.natCast_ne_zero_of_algebra
@@ -301,9 +310,9 @@ theorem unitsCoeffPow_surjective (hn : IsUnit (n : K)) :
   refine ⟨Additive.ofMul (Units.mk0 z hz0), Additive.toMul.injective (Units.ext ?_)⟩
   simpa using hz
 
-/-- **The Kummer sequence** `1 → μₙ → (Kˢ)ˣ → (Kˢ)ˣ → 1` of discrete `G_K`-modules, for `n`
-invertible in `K` (NSW (6.2.1)). It is the datum the long exact sequence of continuous cohomology
-is applied to, and its degree-zero connecting map is the Kummer map. -/
+/-- *The Kummer sequence* $`1 \to \mu_n \to (K^s)^x \to (K^s)^x \to 1` of discrete $`G_K`-modules,
+for {lean}`n` invertible in {lean}`K` (NSW (6.2.1)). It is the datum the long exact sequence of
+continuous cohomology is applied to, and its degree-zero connecting map is the Kummer map. -/
 def kummerShortExact (hn : IsUnit (n : K)) :
     DiscreteShortExact (AbsoluteGaloisGroup K) (KummerCoeff K n) (UnitsCoeff K)
       (UnitsCoeff K) where
@@ -344,10 +353,10 @@ theorem smul_units_map_algebraMap (g : AbsoluteGaloisGroup K) (a : Kˣ) :
       Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a :=
   Units.ext (AlgEquiv.commutes g (a : K))
 
-/-- **A unit of `Kˢ` fixed by the whole Galois group comes from `Kˣ`.** This is the fixed-field
-theorem for the separable closure read on units: `InfiniteGalois.mem_range_algebraMap_iff_fixed`
-supplies a base-field preimage of the unit, and `TauCeti.mem_range_iff_exists_units_map_eq`
-promotes it to a unit of `K`. -/
+/-- *A unit of $`K^s` fixed by the whole Galois group comes from $`K^x`.* This is the fixed-field
+theorem for the separable closure read on units:
+{name}`InfiniteGalois.mem_range_algebraMap_iff_fixed` supplies a base-field preimage of the unit,
+and {name}`TauCeti.mem_range_iff_exists_units_map_eq` promotes it to a unit of {lean}`K`. -/
 theorem mem_H0_unitsCoeff_iff {u : UnitsCoeff K} :
     u ∈ H0 (AbsoluteGaloisGroup K) (UnitsCoeff K) ↔
       ∃ a : Kˣ, Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a = u.toMul := by
@@ -371,9 +380,10 @@ theorem mem_H0_unitsCoeff_iff {u : UnitsCoeff K} :
 
 variable (K)
 
-/-- **The invariants of `(Kˢ)ˣ` are the units of `K`**, that is `H⁰(G_K, (Kˢ)ˣ) ≅ Kˣ`. The two
-sides are different Lean types, so this canonical isomorphism — and not an equality — is what a
-cohomological construction starting from `Kˣ` goes through, the Kummer map among them. -/
+/-- *The invariants of $`(K^s)^x` are the units of {lean}`K`*, that is
+$`H^0(G_K, (K^s)^x) \cong K^x`. The two sides are different Lean types, so this canonical
+isomorphism — and not an equality — is what a cohomological construction starting from $`K^x` goes
+through, the Kummer map among them. -/
 def baseUnitsEquivInvariants :
     Additive Kˣ ≃+ H0 (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   AddEquiv.ofBijective
@@ -398,8 +408,8 @@ theorem toMul_coe_baseUnitsEquivInvariants (a : Additive Kˣ) :
 
 variable {K} (n : ℕ)
 
-/-- A root of unity of the separable closure is fixed by `G_K` exactly when it comes from
-an `n`-th root of unity of the base field. No invertibility hypothesis on `n` is needed. -/
+/-- A root of unity of the separable closure is fixed by $`G_K` exactly when it comes from an
+{lean}`n`-th root of unity of the base field. No invertibility hypothesis on {lean}`n` is needed. -/
 theorem mem_H0_kummerCoeff_iff {x : KummerCoeff K n} :
     x ∈ H0 (AbsoluteGaloisGroup K) (KummerCoeff K n) ↔
       ∃ a : rootsOfUnity n K,
@@ -425,7 +435,7 @@ theorem mem_H0_kummerCoeff_iff {x : KummerCoeff K n} :
 
 variable (K)
 
-/-- The roots of unity of `K` are canonically the Galois invariants of those of `Kˢ`. -/
+/-- The roots of unity of {lean}`K` are canonically the Galois invariants of those of $`K^s`. -/
 def baseRootsOfUnityEquivInvariants :
     Additive (rootsOfUnity n K) ≃+ H0 (AbsoluteGaloisGroup K) (KummerCoeff K n) :=
   AddEquiv.ofBijective
@@ -439,7 +449,7 @@ def baseRootsOfUnityEquivInvariants :
         obtain ⟨a, ha⟩ := (mem_H0_kummerCoeff_iff n).mp x.property
         exact ⟨Additive.ofMul a, Subtype.ext (Additive.toMul.injective ha)⟩⟩
 
-/-- The invariant associated to a base-field root of unity is its usual image in `Kˢ`. -/
+/-- The invariant associated to a base-field root of unity is its usual image in $`K^s`. -/
 @[simp]
 theorem coe_baseRootsOfUnityEquivInvariants (a : Additive (rootsOfUnity n K)) :
     (baseRootsOfUnityEquivInvariants K n a : KummerCoeff K n) =
@@ -450,9 +460,9 @@ section Embedded
 
 variable (L : Type*) [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **A unit of `L` as an invariant of `(Kˢ)ˣ` under `Gal(Kˢ/σ(L))`**: every automorphism of `Kˢ`
-fixing `σ(L)` fixes `σ b`. For the subgroup cut out by `σ` this is what
-`TauCeti.baseUnitsEquivInvariants` is for the whole of `G_K`. -/
+/-- *A unit of {lean}`L` as an invariant of $`(K^s)^x` under $`\operatorname{Gal}(K^s/\sigma(L))`*:
+every automorphism of $`K^s` fixing $`\sigma(L)` fixes {lean}`σ b`. For the subgroup cut out by
+{lean}`σ` this is what {name}`TauCeti.baseUnitsEquivInvariants` is for the whole of $`G_K`. -/
 def embeddedUnitsInvariants (b : Lˣ) : H0 ↥σ.fieldRange.fixingSubgroup (UnitsCoeff K) :=
   ⟨Additive.ofMul (Units.map σ.toRingHom.toMonoidHom b), by
     refine (FixedPoints.mem_addSubgroup _ _ _).2 fun h => ?_
@@ -460,28 +470,28 @@ def embeddedUnitsInvariants (b : Lˣ) : H0 ↥σ.fieldRange.fixingSubgroup (Unit
     exact congrArg Additive.ofMul (Units.ext
       ((IntermediateField.mem_fixingSubgroup_iff _ _).1 h.property (σ b) ⟨b, rfl⟩))⟩
 
-/-- The invariant attached to a unit of `L` is the image of that unit in `(Kˢ)ˣ`. -/
+/-- The invariant attached to a unit of {lean}`L` is the image of that unit in $`(K^s)^x`. -/
 @[simp]
 theorem toMul_coe_embeddedUnitsInvariants (b : Lˣ) :
     ((embeddedUnitsInvariants K L σ b : UnitsCoeff K).toMul : (SeparableClosure K)ˣ) =
       Units.map σ.toRingHom.toMonoidHom b :=
   (rfl)
 
-/-- The unit `1` of `L` is the zero invariant. -/
+/-- The unit $`1` of {lean}`L` is the zero invariant. -/
 @[simp]
 theorem embeddedUnitsInvariants_one : embeddedUnitsInvariants K L σ 1 = 0 :=
   Subtype.ext <| Additive.toMul.injective <| map_one (Units.map σ.toRingHom.toMonoidHom)
 
-/-- Multiplication of units of `L` becomes addition of invariants. -/
+/-- Multiplication of units of {lean}`L` becomes addition of invariants. -/
 @[simp]
 theorem embeddedUnitsInvariants_mul (a b : Lˣ) :
     embeddedUnitsInvariants K L σ (a * b) =
       embeddedUnitsInvariants K L σ a + embeddedUnitsInvariants K L σ b :=
   Subtype.ext <| Additive.toMul.injective <| map_mul (Units.map σ.toRingHom.toMonoidHom) a b
 
-/-- **On a unit of `K`, the invariant attached through `σ` is the base invariant**: `σ` is a
-`K`-embedding, so the image of `a ∈ Kˣ` in `Lˣ` gives the invariant that
-`TauCeti.baseUnitsEquivInvariants` attaches to `a`, read in `(Kˢ)ˣ`. -/
+/-- *On a unit of {lean}`K`, the invariant attached through {lean}`σ` is the base invariant*:
+{lean}`σ` is a {lean}`K`-embedding, so the image of $`a \in K^x` in $`L^x` gives the invariant that
+{name}`TauCeti.baseUnitsEquivInvariants` attaches to {lean}`a`, read in $`(K^s)^x`. -/
 @[simp]
 theorem coe_embeddedUnitsInvariants_map_algebraMap (a : Kˣ) :
     (embeddedUnitsInvariants K L σ (Units.map (algebraMap K L : K →* L) a) : UnitsCoeff K) =
@@ -489,8 +499,9 @@ theorem coe_embeddedUnitsInvariants_map_algebraMap (a : Kˣ) :
   Additive.toMul.injective <| Units.ext <| by simp
 
 variable {K L σ} in
-/-- **A unit of `Kˢ` fixed by `Gal(Kˢ/σ(L))` comes from `Lˣ`.** This is the fixed-field theorem
-`InfiniteGalois.fixedField_fixingSubgroup` for the intermediate field `σ(L)`, read on units. -/
+/-- *A unit of $`K^s` fixed by $`\operatorname{Gal}(K^s/\sigma(L))` comes from $`L^x`.* This is the
+fixed-field theorem {name}`InfiniteGalois.fixedField_fixingSubgroup` for the intermediate field
+$`\sigma(L)`, read on units. -/
 theorem mem_H0_fixingSubgroup_unitsCoeff_iff {u : UnitsCoeff K} :
     u ∈ H0 ↥σ.fieldRange.fixingSubgroup (UnitsCoeff K) ↔
       ∃ b : Lˣ, Units.map σ.toRingHom.toMonoidHom b = u.toMul := by
@@ -516,9 +527,10 @@ theorem mem_H0_fixingSubgroup_unitsCoeff_iff {u : UnitsCoeff K} :
     rw [hu]
     exact (embeddedUnitsInvariants K L σ b).property
 
-/-- **The invariants of `(Kˢ)ˣ` under `Gal(Kˢ/σ(L))` are the units of `L`**, that is
-`H⁰(Gal(Kˢ/σ(L)), (Kˢ)ˣ) ≅ Lˣ`: the additive equivalence whose forward map is
-`embeddedUnitsInvariants`. For `σ(L) = K` this is `TauCeti.baseUnitsEquivInvariants`. -/
+/-- *The invariants of $`(K^s)^x` under $`\operatorname{Gal}(K^s/\sigma(L))` are the units of
+{lean}`L`*, that is $`H^0(\operatorname{Gal}(K^s/\sigma(L)), (K^s)^x) \cong L^x`: the additive
+equivalence whose forward map is {name}`embeddedUnitsInvariants`. For $`\sigma(L) = K` this is
+{name}`TauCeti.baseUnitsEquivInvariants`. -/
 def embeddedUnitsEquivInvariants :
     Additive Lˣ ≃+ H0 ↥σ.fieldRange.fixingSubgroup (UnitsCoeff K) :=
   AddEquiv.ofBijective
@@ -534,16 +546,17 @@ def embeddedUnitsEquivInvariants :
         exact ⟨Additive.ofMul b, Subtype.ext (Additive.toMul.injective
           ((toMul_coe_embeddedUnitsInvariants K L σ b).trans hb))⟩⟩
 
-/-- `embeddedUnitsEquivInvariants` sends a unit of `L` to its invariant `embeddedUnitsInvariants`.
+/-- {name}`embeddedUnitsEquivInvariants` sends a unit of {lean}`L` to its invariant
+{name}`embeddedUnitsInvariants`.
 -/
 @[simp]
 theorem embeddedUnitsEquivInvariants_apply (b : Additive Lˣ) :
     embeddedUnitsEquivInvariants K L σ b = embeddedUnitsInvariants K L σ b.toMul :=
   (rfl)
 
-/-- **`embeddedUnitsInvariants` is Galois-equivariant**, in `simp`-normal form: for normal `L/K`,
-embedding by `σ` turns the restriction `σ.restrictNormalHom g` acting on `Lˣ` into the action of
-`g` on `(Kˢ)ˣ`. -/
+/-- *{name}`embeddedUnitsInvariants` is Galois-equivariant*, in {tactic}`simp`-normal form: for
+normal $`L/K`, embedding by {lean}`σ` turns the restriction {lean}`σ.restrictNormalHom g` acting on
+$`L^x` into the action of {lean}`g` on $`(K^s)^x`. -/
 @[simp]
 theorem coe_embeddedUnitsInvariants_map_restrictNormalHom [Normal K L]
     (g : AbsoluteGaloisGroup K) (b : Lˣ) :
@@ -556,9 +569,9 @@ theorem coe_embeddedUnitsInvariants_map_restrictNormalHom [Normal K L]
   simp only [Units.coe_map]
   exact σ.restrictNormalHom_commutes g b
 
-/-- **`embeddedUnitsEquivInvariants` is Galois-equivariant**: for normal `L/K`, embedding by `σ`
-turns the action of the restriction `σ.restrictNormalHom g` on `Lˣ` into the action of `g` on
-`(Kˢ)ˣ`. -/
+/-- *{name}`embeddedUnitsEquivInvariants` is Galois-equivariant*: for normal $`L/K`, embedding by
+{lean}`σ` turns the action of the restriction {lean}`σ.restrictNormalHom g` on $`L^x` into the
+action of {lean}`g` on $`(K^s)^x`. -/
 theorem embeddedUnitsEquivInvariants_restrictNormalHom_smul [Normal K L]
     (g : AbsoluteGaloisGroup K) (b : Additive Lˣ) :
     (embeddedUnitsEquivInvariants K L σ (Additive.ofMul (σ.restrictNormalHom g • b.toMul)) :

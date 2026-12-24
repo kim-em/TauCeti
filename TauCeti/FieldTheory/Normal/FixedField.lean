@@ -8,26 +8,31 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Minpoly.IsConjRoot
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed field of the automorphism group of a normal extension
 
-For a normal extension `E / F`, the fixed field `E ^ Aut(E/F)` sits between `F` and `E` with
-`F ⊆ E ^ Aut(E/F)` purely inseparable and `E ^ Aut(E/F) ⊆ E` Galois. This is the splitting of
-Stacks, Fields, Lemma 9.27.3(2), whose proof reads "We set `E_insep = E^{Aut(E/F)}`. Details
-omitted." Mathlib has the Galois half as `IsGalois.of_fixed_field`; the purely inseparable half
-is new here. The two are stated separately, one conclusion each.
+For a normal extension $`E / F`, the fixed field $`E^{\operatorname{Aut}(E/F)}` sits between $`F`
+and $`E` with $`F \subseteq E^{\operatorname{Aut}(E/F)}` purely inseparable and
+$`E^{\operatorname{Aut}(E/F)} \subseteq E` Galois. This is the splitting of Stacks, Fields, Lemma
+9.27.3(2), whose proof reads "We set $`E_{\mathrm{insep}} = E^{\operatorname{Aut}(E/F)}`. Details
+omitted." Mathlib has the Galois half as {name}`IsGalois.of_fixed_field`; the purely inseparable
+half is new here. The two are stated separately, one conclusion each.
 
-Order matters for the consumer (`TauCeti.Ring.IsJapanese.of_isPurelyInseparable`):
-the purely inseparable step has to sit *below* the separable one, because the integral closure
-of a polynomial ring in a separable extension is no longer a polynomial ring.
+Order matters for the consumer
+({name (scope := "TauCeti.RingTheory.Japanese")}`TauCeti.Ring.IsJapanese.of_isPurelyInseparable`):
+the purely inseparable step has to sit _below_ the separable one, because the integral closure of a
+polynomial ring in a separable extension is no longer a polynomial ring.
 
 ## Main results
 
-* `TauCeti.mem_range_algebraMap_of_isSeparable_of_fixed`: for `E / F` normal, a separable element
-  of `E` fixed by `Gal(E/F)` lies in `F`.
-* `TauCeti.IntermediateField.isPurelyInseparable_fixedField_top`: for `E / F` normal, the fixed
-  field of `Gal(E/F)` is purely inseparable over `F`.
+* {forward}`TauCeti.mem_range_algebraMap_of_isSeparable_of_fixed`: for $`E / F` normal, a separable
+  element of $`E` fixed by $`\operatorname{Gal}(E/F)` lies in $`F`.
+* {forward}`TauCeti.IntermediateField.isPurelyInseparable_fixedField_top`: for $`E / F` normal, the
+  fixed field of $`\operatorname{Gal}(E/F)` is purely inseparable over $`F`.
 
 ## Provenance
 
@@ -39,10 +44,11 @@ public section
 
 namespace TauCeti
 
-/-- In a normal extension `E / F`, an element of `E` that is separable over `F` and fixed by every
-automorphism of `E` over `F` lies in `F`: each of its conjugates is its image under some
-automorphism. Without separability the fixed field can be a nontrivial purely inseparable
-extension of `F`; `TauCeti.IntermediateField.isPurelyInseparable_fixedField_top` bounds it. -/
+/-- In a normal extension $`E / F`, an element of {lean}`E` that is separable over {lean}`F` and
+fixed by every automorphism of {lean}`E` over {lean}`F` lies in {lean}`F`: each of its conjugates is
+its image under some automorphism. Without separability the fixed field can be a nontrivial purely
+inseparable extension of {lean}`F`;
+{forward}`TauCeti.IntermediateField.isPurelyInseparable_fixedField_top` bounds it. -/
 theorem mem_range_algebraMap_of_isSeparable_of_fixed {F E : Type*} [Field F] [Field E]
     [Algebra F E] [Normal F E] {x : E} (hsep : IsSeparable F x) (hx : ∀ σ : Gal(E/F), σ x = x) :
     x ∈ Set.range (algebraMap F E) := by
@@ -52,9 +58,10 @@ theorem mem_range_algebraMap_of_isSeparable_of_fixed {F E : Type*} [Field F] [Fi
   obtain ⟨σ, rfl⟩ := hy.symm.exists_algEquiv
   exact hne (hx σ).symm
 
-/-- Source: Stacks, Fields, Lemma 9.27.3(2): "`F ⊂ E_insep` is purely inseparable", with
-`E_insep = E^{Aut(E/F)}` (proof: "Details omitted"). For a normal extension `E / F`, the fixed
-field of the full automorphism group is purely inseparable over `F`. -/
+/-- Source: Stacks, Fields, Lemma 9.27.3(2): "$`F \subset E_{\mathrm{insep}}` is purely
+inseparable", with $`E_{\mathrm{insep}} = E^{\operatorname{Aut}(E/F)}` (proof: "Details omitted").
+For a normal extension $`E / F`, the fixed field of the full automorphism group is purely
+inseparable over {lean}`F`. -/
 theorem IntermediateField.isPurelyInseparable_fixedField_top (F E : Type*) [Field F] [Field E]
     [Algebra F E] [Normal F E] :
     IsPurelyInseparable F (IntermediateField.fixedField (⊤ : Subgroup Gal(E/F))) := by

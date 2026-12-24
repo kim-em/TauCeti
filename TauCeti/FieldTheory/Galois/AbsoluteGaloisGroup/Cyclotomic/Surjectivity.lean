@@ -15,30 +15,34 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of a local cyclotomic character
 
-This file gives a criterion for the local `p`-adic cyclotomic character to be surjective: every
-`p`-power cyclotomic polynomial must be irreducible over the base field. Since the cyclotomic
-polynomials `Φ_{p^n}` are irreducible over `ℚ_p`, the cyclotomic character of `G_{ℚ_p}` is onto
-`ℤ_pˣ`, and so is each of its reductions onto `(ℤ/p^n)ˣ`. This is the ambient image against which
-the cyclotomic image of a finite extension of `ℚ_p` is measured. Over a proper extension of `ℚ_p`
-the character need not be surjective: over `ℚ₂(i)` its image is `1 + 4ℤ₂`.
+This file gives a criterion for the local $`p`-adic cyclotomic character to be surjective: every
+$`p`-power cyclotomic polynomial must be irreducible over the base field. Since the cyclotomic
+polynomials $`\Phi_{p^n}` are irreducible over $`\mathbb{Q}_p`, the cyclotomic character of
+$`G_{\mathbb{Q}_p}` is onto $`\mathbb{Z}_p^x`, and so is each of its reductions onto
+$`(\mathbb{Z}/p^n)^x`. This is the ambient image against which the cyclotomic image of a finite
+extension of $`\mathbb{Q}_p` is measured. Over a proper extension of $`\mathbb{Q}_p` the character
+need not be surjective: over $`\mathbb{Q}_2(i)` its image is $`1 + 4\mathbb{Z}_2`.
 
 ## Main results
 
-* `TauCeti.localCyclotomicCharacter_surjective_of_irreducible`: the cyclotomic character is
-  surjective when every `Φ_{p^n}` is irreducible over the base field.
-* `TauCeti.surjective_localCyclotomicCharacter_ratPadic`,
-  `TauCeti.range_localCyclotomicCharacter_ratPadic`: the cyclotomic character of `G_{ℚ_p}` is
-  surjective.
-* `TauCeti.surjective_toZModPow_localCyclotomicCharacter_ratPadic`: its reduction modulo `p^n` is
-  onto `(ℤ/p^n)ˣ`.
+* {forward}`TauCeti.localCyclotomicCharacter_surjective_of_irreducible`: the cyclotomic character is
+  surjective when every $`\Phi_{p^n}` is irreducible over the base field.
+* {forward}`TauCeti.surjective_localCyclotomicCharacter_ratPadic`,
+  {forward}`TauCeti.range_localCyclotomicCharacter_ratPadic`: the cyclotomic character of
+  $`G_{\mathbb{Q}_p}` is surjective.
+* {forward}`TauCeti.surjective_toZModPow_localCyclotomicCharacter_ratPadic`: its reduction modulo
+  $`p^n` is onto $`(\mathbb{Z}/p^n)^x`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §4.
+* J.-P. Serre, _Local Fields_, Chapter IV, §4.
 -/
 
 public section
@@ -49,9 +53,9 @@ namespace TauCeti
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K]
 
-/-- The local `p`-adic cyclotomic character is surjective if all `p`-power cyclotomic
-polynomials are irreducible over the base field. In characteristic `p` the hypothesis fails, since
-`Φ_{p²} = (X - 1) ^ (p² - p)` there. -/
+/-- The local {lean}`p`-adic cyclotomic character is surjective if all {lean}`p`-power cyclotomic
+polynomials are irreducible over the base field. In characteristic {lean}`p` the hypothesis fails,
+since $`\Phi_{p^2} = (X - 1)^{p^2 - p}` there. -/
 theorem localCyclotomicCharacter_surjective_of_irreducible
     (hirr : ∀ n : ℕ, Irreducible (cyclotomic (p ^ n) K)) :
     Function.Surjective (localCyclotomicCharacter p K) := by
@@ -98,20 +102,20 @@ section RatPadic
 
 variable (p)
 
-/-- **The cyclotomic character of `G_{ℚ_p}` is surjective**, because every cyclotomic polynomial
-`Φ_{p^n}` is irreducible over `ℚ_p`. -/
+/-- *The cyclotomic character of $`G_{\mathbb{Q}_p}` is surjective*, because every cyclotomic
+polynomial $`\Phi_{p^n}` is irreducible over $`\mathbb{Q}_p`. -/
 theorem surjective_localCyclotomicCharacter_ratPadic :
     Function.Surjective (localCyclotomicCharacter p ℚ_[p]) :=
   localCyclotomicCharacter_surjective_of_irreducible (irreducible_cyclotomic_prime_pow_ratPadic p)
 
-/-- The image of the cyclotomic character of `G_{ℚ_p}` is all of `ℤ_pˣ`. -/
+/-- The image of the cyclotomic character of $`G_{\mathbb{Q}_p}` is all of $`\mathbb{Z}_p^x`. -/
 @[simp]
 theorem range_localCyclotomicCharacter_ratPadic : (localCyclotomicCharacter p ℚ_[p]).range = ⊤ :=
   MonoidHom.range_eq_top.mpr (surjective_localCyclotomicCharacter_ratPadic p)
 
-/-- **The cyclotomic character of `G_{ℚ_p}` modulo `p^n` is onto `(ℤ/p^n)ˣ`.** That is, every
-automorphism of the `p^n`-th roots of unity, `ζ ↦ ζ^a` with `a` prime to `p`, is induced by an
-element of `G_{ℚ_p}`. -/
+/-- *The cyclotomic character of $`G_{\mathbb{Q}_p}` modulo $`p^n` is onto $`(\mathbb{Z}/p^n)^x`.*
+That is, every automorphism of the $`p^n`-th roots of unity, $`\zeta \mapsto \zeta^a` with $`a`
+prime to {lean}`p`, is induced by an element of $`G_{\mathbb{Q}_p}`. -/
 theorem surjective_toZModPow_localCyclotomicCharacter_ratPadic (n : ℕ) :
     Function.Surjective (PadicInt.unitsToZModPow n ∘ localCyclotomicCharacter p ℚ_[p]) :=
   (PadicInt.unitsToZModPow_surjective n).comp (surjective_localCyclotomicCharacter_ratPadic p)

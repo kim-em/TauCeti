@@ -9,27 +9,33 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.IntermediateField.Algebraic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of irreducible polynomials along coprime-degree field extensions
 
-For an arbitrary field extension `k ⊆ k'` and an irreducible polynomial `P ∈ k[X]` whose degree is
-coprime to `[k' : k]`, the tower law (in the finite case) or degree-one irreducibility (in the
-infinite case, where `[k' : k] = 0` forces `deg P = 1`) implies:
-* `P.map (algebraMap k k') = minpoly k' x` when `P` is monic
-  (`Irreducible.map_eq_minpoly_of_coprime_finrank`);
-* `P.map (algebraMap k k')` remains irreducible (`Irreducible.map_of_coprime_finrank`).
+For an arbitrary field extension $`k \subseteq k'` and an irreducible polynomial $`P \in k[X]` whose
+degree is coprime to $`[k' : k]`, the tower law (in the finite case) or degree-one irreducibility
+(in the infinite case, where $`[k' : k] = 0` forces $`\deg P = 1`) implies:
+* $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P) = \operatorname{minpoly}(k', x)` when
+  $`P` is monic ({forward}`Irreducible.map_eq_minpoly_of_coprime_finrank`);
+* $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P)` remains irreducible
+  ({forward}`Irreducible.map_of_coprime_finrank`).
 
 ## Main results
 
-* `Polynomial.isIntegral_tower_top_of_aeval_eq_zero`: a root in `K` of a nonzero polynomial over
-  `k` is integral over any intermediate field `k'`.
-* `Polynomial.irreducible_minpoly_of_aeval_eq_zero`: the minimal polynomial over `k'` of a root in
-  `K` of a nonzero polynomial over `k` is irreducible.
-* `Irreducible.map_eq_minpoly_of_coprime_finrank`: for monic irreducible `P ∈ k[X]` with
-  `Nat.Coprime P.natDegree (Module.finrank k k')`, `P.map (algebraMap k k') = minpoly k' x`.
-* `Irreducible.map_of_coprime_finrank`: `P.map (algebraMap k k')` remains irreducible when
-  `Nat.Coprime P.natDegree (Module.finrank k k')`.
+* {forward}`Polynomial.isIntegral_tower_top_of_aeval_eq_zero`: a root in $`K` of a nonzero
+  polynomial over $`k` is integral over any intermediate field $`k'`.
+* {forward}`Polynomial.irreducible_minpoly_of_aeval_eq_zero`: the minimal polynomial over $`k'` of a
+  root in $`K` of a nonzero polynomial over $`k` is irreducible.
+* {forward}`Irreducible.map_eq_minpoly_of_coprime_finrank`: for monic irreducible $`P \in k[X]` with
+  $`\gcd(\operatorname{natDegree}(P), \operatorname{finrank}(k, k')) = 1`,
+  $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P) = \operatorname{minpoly}(k', x)`.
+* {forward}`Irreducible.map_of_coprime_finrank`:
+  $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P)` remains irreducible when
+  $`\gcd(\operatorname{natDegree}(P), \operatorname{finrank}(k, k')) = 1`.
 -/
 
 public section
@@ -38,16 +44,16 @@ open Polynomial
 
 namespace Polynomial
 
-/-- A root in `K` of a nonzero polynomial over `k` is integral over any intermediate field `k'`
-in a scalar tower `k ⊆ k' ⊆ K`. -/
+/-- A root in {lean}`K` of a nonzero polynomial over {lean}`k` is integral over any intermediate
+field {lean}`k'` in a scalar tower $`k \subseteq k' \subseteq K`. -/
 theorem isIntegral_tower_top_of_aeval_eq_zero {k k' K : Type*} [Field k] [Field k'] [Ring K]
     [Algebra k k'] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
     {P : k[X]} (hP : P ≠ 0) {x : K} (hx : aeval x P = 0) :
     IsIntegral k' x :=
   (IsAlgebraic.tower_top k' ⟨P, hP, hx⟩).isIntegral
 
-/-- The minimal polynomial over `k'` of a root in a domain `K` of a nonzero polynomial over `k`
-is irreducible. -/
+/-- The minimal polynomial over {lean}`k'` of a root in a domain {lean}`K` of a nonzero polynomial
+over {lean}`k` is irreducible. -/
 theorem irreducible_minpoly_of_aeval_eq_zero {k k' K : Type*} [Field k] [Field k'] [Ring K]
     [IsDomain K] [Algebra k k'] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
     {P : k[X]} (hP : P ≠ 0) {x : K} (hx : aeval x P = 0) :
@@ -61,8 +67,9 @@ namespace Irreducible
 variable {k k' K : Type*} [Field k] [Field k'] [Algebra k k']
   [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
 
-/-- Over an arbitrary field extension `k'/k`, if `deg P` is coprime to `[k' : k]`, then a monic
-irreducible `P ∈ k[X]` with root `x ∈ K` remains the `k'`-minimal polynomial of `x`. -/
+/-- Over an arbitrary field extension $`k'/k`, if $`\deg P` is coprime to $`[k' : k]`, then a monic
+irreducible $`P \in k[X]` with root $`x \in K` remains the {lean}`k'`-minimal polynomial of
+{lean}`x`. -/
 theorem map_eq_minpoly_of_coprime_finrank {P : k[X]} (hP : Irreducible P)
     (hPm : P.Monic) (hcop : Nat.Coprime P.natDegree (Module.finrank k k')) {x : K}
     (hx : aeval x P = 0) :
@@ -94,8 +101,8 @@ theorem map_eq_minpoly_of_coprime_finrank {P : k[X]} (hP : Irreducible P)
       exact minpoly.natDegree_pos hx_k'
   exact eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hx_k') (hPm.map _) hdvd_poly hdeg_ge
 
-/-- An irreducible polynomial `P ∈ k[X]` remains irreducible over an arbitrary field extension
-`k'/k` whenever `Nat.Coprime P.natDegree (Module.finrank k k')`. -/
+/-- An irreducible polynomial $`P \in k[X]` remains irreducible over an arbitrary field extension
+$`k'/k` whenever {lean}`Nat.Coprime P.natDegree (Module.finrank k k')`. -/
 theorem map_of_coprime_finrank {P : k[X]} (hP : Irreducible P)
     (hcop : Nat.Coprime P.natDegree (Module.finrank k k')) :
     Irreducible (P.map (algebraMap k k')) := by

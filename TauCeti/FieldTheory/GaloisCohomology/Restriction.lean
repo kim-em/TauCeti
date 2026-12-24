@@ -7,39 +7,45 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction across a finite extension of fields
 
-A finite extension `L/K` and an embedding `σ : L →ₐ[K] Kˢ` identify `G_L` with the open
-subgroup of `G_K` fixing `σ(L)`. This file transports continuous cohomology with trivial
-`𝔽₂` coefficients across that identification and defines restriction from `G_K` to `G_L`.
+A finite extension $`L/K` and an embedding $`\sigma : L \to K^s` (a $`K`-algebra map) identify
+$`G_L` with the open subgroup of $`G_K` fixing $`\sigma(L)`. This file transports continuous
+cohomology with trivial $`\mathbb{F}_2` coefficients across that identification and defines
+restriction from $`G_K` to $`G_L`.
 
-The formula for `galoisRes` is restriction to `galoisSubgroup K L σ`, followed by transport
-along `galoisSubgroupEquiv K L σ`. Its direct compatible-pair form pulls back along the
-composite `G_L → G_K`. The chosen embedding is part of both formulas, but not of the resulting
-map: another embedding, or another extension of `σ` to the separable closures, changes the
-composite `G_L → G_K` by an inner automorphism of `G_K`, and inner automorphisms act trivially on
-cohomology. So `galoisRes` is a map attached to `L/K` alone, and it is functorial in towers.
+The formula for {forward (full := TauCeti.galoisRes)}`galoisRes` is restriction to
+$`\operatorname{galoisSubgroup}(K, L, \sigma)`, followed by transport along
+$`\operatorname{galoisSubgroupEquiv}(K, L, \sigma)`. Its direct compatible-pair form pulls back
+along the composite $`G_L \to G_K`. The chosen embedding is part of both formulas, but not of the
+resulting map: another embedding, or another extension of $`\sigma` to the separable closures,
+changes the composite $`G_L \to G_K` by an inner automorphism of $`G_K`, and inner automorphisms act
+trivially on cohomology. So {forward (full := TauCeti.galoisRes)}`galoisRes` is a map attached to
+$`L/K` alone, and it is functorial in towers.
 
 ## Main definitions
 
-* `TauCeti.galoisF2Iso`: transport of trivial-coefficient cohomology from the fixing subgroup
-  to `G_L`.
-* `TauCeti.galoisRes`: restriction from `G_K` to `G_L`.
+* {forward}`TauCeti.galoisF2Iso`: transport of trivial-coefficient cohomology from the fixing
+  subgroup to $`G_L`.
+* {forward}`TauCeti.galoisRes`: restriction from $`G_K` to $`G_L`.
 
 ## Main results
 
-* `TauCeti.galoisF2Iso_hom_cup`, `TauCeti.galoisF2Iso_inv_cup`: the transport preserves the
-  `𝔽₂`-valued cup product.
-* `TauCeti.galoisRes_cup`: restriction preserves the `𝔽₂`-valued cup product.
-* `TauCeti.galoisRes_embedding_independent`: restriction does not depend on the embedding.
-* `TauCeti.galoisRes_comp`, `TauCeti.galoisRes_galoisRes`: restriction is functorial in a tower
-  `K ⊆ L ⊆ M`.
+* {forward}`TauCeti.galoisF2Iso_hom_cup`, {forward}`TauCeti.galoisF2Iso_inv_cup`: the transport
+  preserves the $`\mathbb{F}_2`-valued cup product.
+* {forward}`TauCeti.galoisRes_cup`: restriction preserves the $`\mathbb{F}_2`-valued cup product.
+* {forward}`TauCeti.galoisRes_embedding_independent`: restriction does not depend on the embedding.
+* {forward}`TauCeti.galoisRes_comp`, {forward}`TauCeti.galoisRes_galoisRes`: restriction is
+  functorial in a tower $`K \subseteq L \subseteq M`.
 
 ## Reference
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Chapter I, §5, for restriction through the open subgroup associated to a finite extension,
   and (1.5.3)(i) for its compatibility with cup products.
 -/
@@ -57,14 +63,15 @@ universe u
 variable (K : Type u) [Field K] (L : Type u) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K) [FiniteDimensional K L]
 
-/-- Cohomology of the fixing subgroup of `σ(L)` identified with cohomology of `G_L`,
-with trivial `𝔽₂` coefficients, in every degree. -/
+/-- Cohomology of the fixing subgroup of $`\sigma(L)` identified with cohomology of $`G_L`,
+with trivial $`\mathbb{F}_2` coefficients, in every degree. -/
 def galoisF2Iso (n : ℕ) :
     continuousCohomology n (trivialF2 ↥(galoisSubgroup K L σ).toSubgroup) ≅
       continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L)) :=
   trivialF2Iso (galoisSubgroupEquiv K L σ).symm n
 
-/-- The forward transport is cohomological pullback along `G_L ≃ galoisSubgroup K L σ`. -/
+/-- The forward transport is cohomological pullback along
+$`G_L \simeq \operatorname{galoisSubgroup}(K, L, \sigma)`. -/
 @[simp]
 theorem galoisF2Iso_hom (n : ℕ) :
     (galoisF2Iso K L σ n).hom =
@@ -81,7 +88,8 @@ theorem galoisF2Iso_inv (n : ℕ) :
         (galoisSubgroupEquiv K L σ).symm) n := by
   rw [galoisF2Iso, trivialF2Iso_inv]
 
-/-- The forward transport `galoisF2Iso` preserves the cup product on `𝔽₂`-cohomology. -/
+/-- The forward transport {name}`galoisF2Iso` preserves the cup product on
+$`\mathbb{F}_2`-cohomology. -/
 theorem galoisF2Iso_hom_cup (m n : ℕ)
     (x : continuousCohomology m (trivialF2 ↥(galoisSubgroup K L σ).toSubgroup))
     (y : continuousCohomology n (trivialF2 ↥(galoisSubgroup K L σ).toSubgroup)) :
@@ -91,7 +99,8 @@ theorem galoisF2Iso_hom_cup (m n : ℕ)
         ((galoisF2Iso K L σ m).hom x) ((galoisF2Iso K L σ n).hom y) := by
   simp only [galoisF2Iso_hom, trivialF2Map_cup]
 
-/-- The inverse transport `galoisF2Iso` preserves the cup product on `𝔽₂`-cohomology. -/
+/-- The inverse transport {name}`galoisF2Iso` preserves the cup product on
+$`\mathbb{F}_2`-cohomology. -/
 theorem galoisF2Iso_inv_cup (m n : ℕ)
     (x : continuousCohomology m (trivialF2 (AbsoluteGaloisGroup L)))
     (y : continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L))) :
@@ -100,8 +109,8 @@ theorem galoisF2Iso_inv_cup (m n : ℕ)
         ((galoisF2Iso K L σ m).inv x) ((galoisF2Iso K L σ n).inv y) := by
   simp only [galoisF2Iso_inv, trivialF2Map_cup]
 
-/-- Restriction on `𝔽₂`-cohomology for the finite extension `L/K`, relative to `σ`.
-It is subgroup restriction followed by the canonical identification with `G_L`. -/
+/-- Restriction on $`\mathbb{F}_2`-cohomology for the finite extension $`L/K`, relative to
+{lean}`σ`. It is subgroup restriction followed by the canonical identification with $`G_L`. -/
 def galoisRes (n : ℕ) :
     continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K)) ⟶
       continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L)) :=
@@ -109,7 +118,7 @@ def galoisRes (n : ℕ) :
     (galoisF2Iso K L σ n).hom
 
 /-- The definition of field-extension restriction as subgroup restriction followed by
-transport to the absolute Galois group of `L`. -/
+transport to the absolute Galois group of {lean}`L`. -/
 theorem galoisRes_def (n : ℕ) :
     galoisRes K L σ n =
       trivialF2ResMap (AbsoluteGaloisGroup K) (galoisSubgroup K L σ).toSubgroup n ≫
@@ -117,7 +126,7 @@ theorem galoisRes_def (n : ℕ) :
   (rfl)
 
 /-- Field-extension restriction is the compatible-pair map along the composite
-`G_L → galoisSubgroup K L σ → G_K`. -/
+$`G_L \to \operatorname{galoisSubgroup}(K, L, \sigma) \to G_K`. -/
 theorem galoisRes_eq_map (n : ℕ) :
     galoisRes K L σ n =
       trivialF2Map
@@ -126,8 +135,8 @@ theorem galoisRes_eq_map (n : ℕ) :
   rw [galoisRes_def, ← trivialF2Map_subgroupSubtype, galoisF2Iso_hom,
     ← trivialF2Map_comp]
 
-/-- **Restriction preserves the cup product** on `𝔽₂`-cohomology, in every bidegree:
-`res (x ⌣ y) = res x ⌣ res y`. -/
+/-- *Restriction preserves the cup product* on $`\mathbb{F}_2`-cohomology, in every bidegree:
+$`\operatorname{res}(x \smile y) = \operatorname{res}(x) \smile \operatorname{res}(y)`. -/
 @[simp]
 theorem galoisRes_cup (m n : ℕ)
     (x : continuousCohomology m (trivialF2 (AbsoluteGaloisGroup K)))
@@ -139,10 +148,10 @@ theorem galoisRes_cup (m n : ℕ)
 
 /-! ### Independence of the embedding and towers -/
 
-/-- Field-extension restriction is pullback along conjugation `x ↦ E ∘ x ∘ E⁻¹` by any ring
-isomorphism `E : Lˢ ≃+* Kˢ` fixing `K`: such an `E` differs from the one underlying
-`galoisSubgroupEquiv K L σ` by an element `γ` of `G_K`, so the two homomorphisms `G_L → G_K`
-differ by conjugation by `γ`. -/
+/-- Field-extension restriction is pullback along conjugation $`x \mapsto E \circ x \circ E^{-1}` by
+any ring isomorphism $`E : L^s \simeq_{+*} K^s` fixing {lean}`K`: such an {lean}`E` differs from the
+one underlying {lean}`galoisSubgroupEquiv K L σ` by an element $`\gamma` of $`G_K`, so the two
+homomorphisms $`G_L \to G_K` differ by conjugation by $`\gamma`. -/
 private theorem galoisRes_eq_trivialF2Map_of_ringEquiv
     (E : SeparableClosure L ≃+* SeparableClosure K)
     (hE : ∀ c : K, E (algebraMap K (SeparableClosure L) c) = algebraMap K (SeparableClosure K) c)
@@ -163,9 +172,10 @@ private theorem galoisRes_eq_trivialF2Map_of_ringEquiv
   obtain ⟨w, rfl⟩ := E.surjective y
   simp [hφ, AlgEquiv.mul_apply, hγ', galoisSubgroupEquiv_apply, e, hγ]
 
-/-- **Field-extension restriction does not depend on the embedding**: two `K`-embeddings
-`σ τ : L →ₐ[K] Kˢ` induce the same restriction `Hⁿ(G_K, 𝔽₂) ⟶ Hⁿ(G_L, 𝔽₂)`, in every degree.
-The two homomorphisms `G_L → G_K` differ by an inner automorphism of `G_K`. -/
+/-- *Field-extension restriction does not depend on the embedding*: two {lean}`K`-embeddings
+$`\sigma, \tau`, $`K`-algebra maps from $`L` to $`K^s`, induce the same restriction
+$`H^n(G_K, \mathbb{F}_2) \longrightarrow H^n(G_L, \mathbb{F}_2)`, in every degree. The two
+homomorphisms $`G_L \to G_K` differ by an inner automorphism of $`G_K`. -/
 theorem galoisRes_embedding_independent (τ : L →ₐ[K] SeparableClosure K) (n : ℕ) :
     galoisRes K L σ n = galoisRes K L τ n := by
   rw [galoisRes_eq_trivialF2Map_of_ringEquiv K L σ (separableClosureRingEquiv K L τ)
@@ -178,9 +188,9 @@ variable (M : Type u) [Field M] [Algebra L M] [Algebra K M] [IsScalarTower K L M
   [FiniteDimensional L M] [FiniteDimensional K M]
   (τ : M →ₐ[L] SeparableClosure L) (ρ : M →ₐ[K] SeparableClosure K)
 
-/-- **Restriction is functorial in a tower** `K ⊆ L ⊆ M`: restricting from `G_K` to `G_L` and
-then to `G_M` is restriction from `G_K` to `G_M`. The three embeddings `σ`, `τ` and `ρ` are
-arbitrary and need not be compatible with one another. -/
+/-- *Restriction is functorial in a tower* $`K \subseteq L \subseteq M`: restricting from $`G_K` to
+$`G_L` and then to $`G_M` is restriction from $`G_K` to $`G_M`. The three embeddings {lean}`σ`,
+{lean}`τ` and {lean}`ρ` are arbitrary and need not be compatible with one another. -/
 theorem galoisRes_comp (n : ℕ) :
     galoisRes K L σ n ≫ galoisRes L M τ n = galoisRes K M ρ n := by
   rw [galoisRes_eq_map K L, galoisRes_eq_map L M, ← trivialF2Map_comp]
@@ -194,8 +204,9 @@ theorem galoisRes_comp (n : ℕ) :
       separableClosureRingEquiv_algebraMap_base]
   · simp [galoisSubgroupEquiv_apply]
 
-/-- **`res (res x) = res x`** along a tower `K ⊆ L ⊆ M`, for every class `x ∈ Hⁿ(G_K, 𝔽₂)` and
-arbitrary embeddings. -/
+/-- *$`\operatorname{res}(\operatorname{res}(x)) = \operatorname{res}(x)`* along a tower
+$`K \subseteq L \subseteq M`, for every class $`x \in H^n(G_K, \mathbb{F}_2)` and arbitrary
+embeddings. -/
 theorem galoisRes_galoisRes (n : ℕ)
     (x : continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K))) :
     galoisRes L M τ n (galoisRes K L σ n x) = galoisRes K M ρ n x := by

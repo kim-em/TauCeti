@@ -7,50 +7,56 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms out of the rational function field are its generators
 
-A `k`-algebra homomorphism out of `k(X)` is determined by the image of `X`, because `k(X)` is the
-fraction field of `k[X]`. For an isomorphism `k(X) ≃ L` that image generates `L` over `k`, and
-conversely, when `L / k` is transcendental, every generator of `L` over `k` is the image of `X`
-under an isomorphism; such a generator is automatically transcendental. So the isomorphisms
-`k(X) ≃ L` over `k` correspond to the generators of `L` over `k`, and in particular the
-automorphisms of `k(X)` over `k` correspond to the generators of `k(X)` over `k`.
+A $`k`-algebra homomorphism out of $`k(X)` is determined by the image of $`X`, because $`k(X)` is
+the fraction field of $`k[X]`. For an isomorphism $`k(X) \simeq L` that image generates $`L` over
+$`k`, and conversely, when $`L / k` is transcendental, every generator of $`L` over $`k` is the
+image of $`X` under an isomorphism; such a generator is automatically transcendental. So the
+isomorphisms $`k(X) \simeq L` over $`k` correspond to the generators of $`L` over $`k`, and in
+particular the automorphisms of $`k(X)` over $`k` correspond to the generators of $`k(X)` over $`k`.
 
-This is the computational form of `Aut(k(x)/k)`, and the starting point for identifying it with
-the group of linear fractional transformations: a generator is a quotient of polynomials of degree
-at most one with nonzero determinant.
+This is the computational form of $`\operatorname{Aut}(k(x)/k)`, and the starting point for
+identifying it with the group of linear fractional transformations: a generator is a quotient of
+polynomials of degree at most one with nonzero determinant.
 
 ## Main definitions
 
-* `TauCeti.RatFunc.algEquivOfAdjoinEqTop`: the isomorphism `k(X) ≃ L` sending `X` to a given
-  generator.
-* `TauCeti.RatFunc.algEquivEquivGenerator`: the resulting bijection between the isomorphisms
-  `k(X) ≃ L` over `k` and the generators of `L` over `k`.
+* {forward}`TauCeti.RatFunc.algEquivOfAdjoinEqTop`: the isomorphism $`k(X) \simeq L` sending $`X` to
+  a given generator.
+* {forward}`TauCeti.RatFunc.algEquivEquivGenerator`: the resulting bijection between the
+  isomorphisms $`k(X) \simeq L` over $`k` and the generators of $`L` over $`k`.
 
 ## Main results
 
-* `TauCeti.RatFunc.algHom_ext` and `TauCeti.RatFunc.algEquiv_ext`: a `k`-algebra homomorphism, or
-  isomorphism, out of `k(X)` is determined by the image of `X`.
-* `TauCeti.RatFunc.adjoin_apply_X_eq_top`: the image of `X` under an isomorphism generates the
-  target.
-* `TauCeti.RatFunc.transcendental_apply_X`: the image of `X` under an injective homomorphism is
-  transcendental.
+* {forward}`TauCeti.RatFunc.algHom_ext` and {forward}`TauCeti.RatFunc.algEquiv_ext`: a $`k`-algebra
+  homomorphism, or isomorphism, out of $`k(X)` is determined by the image of $`X`.
+* {forward}`TauCeti.RatFunc.adjoin_apply_X_eq_top`: the image of $`X` under an isomorphism generates
+  the target.
+* {forward}`TauCeti.RatFunc.transcendental_apply_X`: the image of $`X` under an injective
+  homomorphism is transcendental.
 
 ## Provenance
 
-`algEquivOfAdjoinEqTop` composes Mathlib's `RatFunc.algEquivOfTranscendental`, which identifies
-`k(X)` with `k⟮f⟯` for a transcendental `f`, with the identification of `k⟮f⟯ = ⊤` with `L`.
-Mathlib's `RatFunc.Luroth.algEquiv` composes those same two steps for an arbitrary nontrivial
-intermediate field `E`, and `RatFunc.Luroth.algEquiv_X` evaluates it: it sends `X` to the generator
-of `E` that Lüroth's theorem produces. What is specific here is that the generator is an arbitrary
-given generator of all of `L`, so the result is an isomorphism onto `L`, and that the
-correspondence is packaged as the bijection `algEquivEquivGenerator`.
+{forward (full := TauCeti.RatFunc.algEquivOfAdjoinEqTop)}`algEquivOfAdjoinEqTop` composes Mathlib's
+{name}`RatFunc.algEquivOfTranscendental`, which identifies $`k(X)` with $`k(f)` for a transcendental
+$`f`, with the identification of $`k(f) = \top` with $`L`. Mathlib's
+{name (scope := "Mathlib.FieldTheory.RatFunc.Luroth")}`RatFunc.Luroth.algEquiv` composes those same
+two steps for an arbitrary nontrivial intermediate field $`E`, and
+{name (scope := "Mathlib.FieldTheory.RatFunc.Luroth")}`RatFunc.Luroth.algEquiv_X` evaluates it: it
+sends $`X` to the generator of $`E` that Lüroth's theorem produces. What is specific here is that
+the generator is an arbitrary given generator of all of $`L`, so the result is an isomorphism onto
+$`L`, and that the correspondence is packaged as the bijection
+{forward (full := TauCeti.RatFunc.algEquivEquivGenerator)}`algEquivEquivGenerator`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Exercise 1.2.
 -/
 
@@ -66,14 +72,14 @@ section AlgHom
 
 variable {K : Type*} [CommRing K] [IsDomain K] {L : Type*} [Semiring L] [Algebra K L]
 
-/-- **A homomorphism out of `k(X)` is determined by the image of `X`**: the polynomials `k[X]` are
-generated by `X`, and `k(X)` is their fraction field. -/
+/-- *A homomorphism out of $`k(X)` is determined by the image of {name}`X`*: the polynomials $`k[X]`
+are generated by {name}`X`, and $`k(X)` is their fraction field. -/
 @[ext]
 theorem algHom_ext {σ τ : RatFunc K →ₐ[K] L} (h : σ X = τ X) : σ = τ :=
   IsLocalization.algHom_ext (nonZeroDivisors (Polynomial K)) (Polynomial.algHom_ext (by simpa))
 
-/-- **An isomorphism out of `k(X)` is determined by the image of `X`**, the `AlgEquiv` form of
-`TauCeti.RatFunc.algHom_ext`. -/
+/-- *An isomorphism out of $`k(X)` is determined by the image of {name}`X`*, the {name}`AlgEquiv`
+form of {name}`TauCeti.RatFunc.algHom_ext`. -/
 @[ext]
 theorem algEquiv_ext {σ τ : RatFunc K ≃ₐ[K] L} (h : σ X = τ X) : σ = τ :=
   AlgEquiv.coe_toAlgHom_injective (algHom_ext h)
@@ -82,7 +88,7 @@ section Ring
 
 variable {M : Type*} [Ring M] [Algebra K M]
 
-/-- The image of `X` under an injective homomorphism is transcendental. -/
+/-- The image of {name}`X` under an injective homomorphism is transcendental. -/
 theorem transcendental_apply_X (σ : RatFunc K →ₐ[K] M) (hσ : Function.Injective σ) :
     Transcendental K (σ X) := fun h ↦ transcendental_X ((isAlgebraic_algHom_iff σ hσ).mp h)
 
@@ -92,29 +98,29 @@ end AlgHom
 
 variable {K : Type*} [Field K] {L : Type*} [Field L] [Algebra K L]
 
-/-- **The image of `X` under an isomorphism generates the target**: the image of `k⟮X⟯ = ⊤` under
-a surjective map is everything. -/
+/-- *The image of {name}`X` under an isomorphism generates the target*: the image of $`k(X) = \top`
+under a surjective map is everything. -/
 theorem adjoin_apply_X_eq_top (σ : RatFunc K ≃ₐ[K] L) : K⟮σ X⟯ = ⊤ := by
   rw [← Set.image_singleton, ← AlgEquiv.coe_toAlgHom, ← IntermediateField.adjoin_map, adjoin_X,
     ← AlgHom.fieldRange_eq_map, AlgEquiv.fieldRange_eq_top]
 
 variable [Algebra.Transcendental K L]
 
-/-- **The isomorphism `k(X) ≃ L` sending `X` to a generator `f` of `L`**: the identification of
-`k(X)` with `k⟮f⟯ = ⊤`, which transcendence of `f` provides. -/
+/-- *The isomorphism $`k(X) \simeq L` sending {name}`X` to a generator {lean}`f` of {lean}`L`*: the
+identification of $`k(X)` with $`k(f) = \top`, which transcendence of {lean}`f` provides. -/
 noncomputable def algEquivOfAdjoinEqTop {f : L} (htop : K⟮f⟯ = ⊤) : RatFunc K ≃ₐ[K] L :=
   (algEquivOfTranscendental f (TauCeti.transcendental_of_adjoin_simple_eq_top htop)).trans
     ((IntermediateField.equivOfEq htop).trans IntermediateField.topEquiv)
 
-/-- **The isomorphism of a generator sends `X` to it**, which is what identifies the
+/-- *The isomorphism of a generator sends {name}`X` to it*, which is what identifies the
 isomorphisms with the generators. -/
 @[simp]
 theorem algEquivOfAdjoinEqTop_X {f : L} (htop : K⟮f⟯ = ⊤) : algEquivOfAdjoinEqTop htop X = f := by
   simp [algEquivOfAdjoinEqTop, IntermediateField.equivOfEq_apply]
 
 variable (K L) in
-/-- **The isomorphisms `k(X) ≃ L` over `k` are the generators of `L`**: an isomorphism is
-determined by, and determines, the image of `X`. -/
+/-- *The isomorphisms $`k(X) \simeq L` over $`k` are the generators of {lean}`L`*: an isomorphism is
+determined by, and determines, the image of {name}`X`. -/
 noncomputable def algEquivEquivGenerator : (RatFunc K ≃ₐ[K] L) ≃ {f : L // K⟮f⟯ = ⊤} where
   toFun σ := ⟨σ X, adjoin_apply_X_eq_top σ⟩
   invFun f := algEquivOfAdjoinEqTop f.property

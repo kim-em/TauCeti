@@ -8,22 +8,27 @@ module
 public import TauCeti.FieldTheory.GaloisGroups.Discriminant.Field
 import TauCeti.Algebra.Field.Subfield.Basic
 import TauCeti.Algebra.Polynomial.XPow.SubC
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminant fields under base-field isomorphisms
 
-Compatible ring isomorphisms `e : F ≃+* F'` and `τ : E ≃+* E'` carry the discriminant field of
-`f : F[X]` in `E` onto that of `f.map e` in `E'`. This compares extensions with different base
-fields, whereas `TauCeti.discrField_map` compares extensions over the same base field.
+Compatible ring isomorphisms $`e : F \simeq_{+*} F'` and $`\tau : E \simeq_{+*} E'` carry the
+discriminant field of $`f : F[X]` in $`E` onto that of {name}`Polynomial.map` $`e` applied to $`f`
+in $`E'`. This compares extensions with different base fields, whereas
+{name}`TauCeti.discrField_map` compares extensions over the same base field.
 
-The image equality `TauCeti.discrField_map_ringEquiv` is stated using subfields: the two
-intermediate fields have different base types, so `IntermediateField.map` does not apply.
-`TauCeti.discrFieldRingEquiv` restricts the ambient isomorphism to these fields and commutes with
-the base isomorphism. No square root needs to be chosen, and the result includes the cases of a
-zero or square discriminant, characteristic two, and ambient fields containing no square root.
+The image equality {forward}`TauCeti.discrField_map_ringEquiv` is stated using subfields: the two
+intermediate fields have different base types, so {name}`IntermediateField.map` does not apply.
+{forward}`TauCeti.discrFieldRingEquiv` restricts the ambient isomorphism to these fields and
+commutes with the base isomorphism. No square root needs to be chosen, and the result includes the
+cases of a zero or square discriminant, characteristic two, and ambient fields containing no square
+root.
 
 The construction uses the discriminant base-change identity and Mathlib's
-`Subring.equivMapOfInjective` to restrict the ambient isomorphism.
+{name}`Subring.equivMapOfInjective` to restrict the ambient isomorphism.
 -/
 
 public section
@@ -72,7 +77,7 @@ theorem discrField_map_ringEquiv
 
 /-- The restriction of a compatible ambient isomorphism to the discriminant fields.
 It lies over the given base-field isomorphism, as expressed by
-`TauCeti.discrFieldRingEquiv_algebraMap`. -/
+{forward}`TauCeti.discrFieldRingEquiv_algebraMap`. -/
 noncomputable def discrFieldRingEquiv
     (hcomm : (τ : E →+* E').comp (algebraMap F E) =
       (algebraMap F' E').comp (e : F →+* F')) :

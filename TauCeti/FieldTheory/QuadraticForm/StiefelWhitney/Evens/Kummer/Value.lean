@@ -8,44 +8,53 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.CupNorm
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.TwistedBoundary
 public import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The value of the Evens norm on a Kummer class
 
-Let `L = K(x)` be a separable quadratic extension of a field `K` in which `2` is invertible, with
-`x² = d ∈ Kˣ`, and let `σ : L → Kˢ` be a `K`-embedding. For `a ∈ Lˣ`, the Evens norm
-`N^{Ev}((a)) ∈ H²(G_K, 𝔽₂)` of the Kummer class `(a) ∈ H¹(G_L, 𝔽₂)` is (Kahn, Lemme II.2.1)
+Let $`L = K(x)` be a separable quadratic extension of a field $`K` in which $`2` is invertible, with
+$`x^2 = d \in K^x`, and let $`\sigma : L \to K^s` be a $`K`-embedding. For $`a \in L^x`, the Evens
+norm $`N^{Ev}((a)) \in H^2(G_K, \mathbb{F}_2)` of the Kummer class $`(a) \in H^1(G_L, \mathbb{F}_2)`
+is (Kahn, Lemme II.2.1)
 
-```text
+```
 N^{Ev}((a)) = (Tr a) ∪ (−d · N a) + (2) ∪ (d)       if Tr a ≠ 0,
 N^{Ev}((a)) = (2) ∪ (d)                             if Tr a = 0
 ```
 
-(`TauCeti.galoisEvens2_kummerClass`, `TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`).
-Both are specializations of Serre's formula `N^{Ev}((a)) = (w₁) ∪ (w₀) + (2) ∪ (d)` for the
-values `w₀, w₁` of any orthogonal basis of the twisted trace form `Tr_*⟨a⟩ : y ↦ Tr (a y²)`
-(`TauCeti.galoisEvens2_kummerClass_eq_cup_add_cup`), that is
-`w₂(Tr_*⟨a⟩) = N^{Ev}((a)) + (2) ∪ (d)`.
+({forward}`TauCeti.galoisEvens2_kummerClass`,
+{forward}`TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`). Both are specializations of Serre's
+formula $`N^{Ev}((a)) = (w_1) \cup (w_0) + (2) \cup (d)` for the values $`w_0, w_1` of any
+orthogonal basis of the twisted trace form
+$`\operatorname{Tr}_*\langle a\rangle : y \mapsto \operatorname{Tr}(a y^2)`
+({forward}`TauCeti.galoisEvens2_kummerClass_eq_cup_add_cup`), that is
+$`w_2(\operatorname{Tr}_*\langle a\rangle) = N^{Ev}((a)) + (2) \cup (d)`.
 
-The results hold for `K` and `L` in any universe.
+The results hold for $`K` and $`L` in any universe.
 
 ## Main results
 
-* `TauCeti.galoisEvens2_kummerClass_eq_cup_add_cup`: `N^{Ev}((a)) = (w₁) ∪ (w₀) + (2) ∪ (d)` for the
-  values `w₀, w₁` of any orthogonal basis of `Tr_*⟨a⟩`.
-* `TauCeti.galoisEvens2_kummerClass`: `N^{Ev}((a)) = (Tr a) ∪ (−d · N a) + (2) ∪ (d)` if
-  `Tr a ≠ 0`.
-* `TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`: `N^{Ev}((a)) = (2) ∪ (d)` if `Tr a = 0`.
-* `TauCeti.galoisEvens2_kummerClass_algebraMap_mul`: for `c ∈ Kˣ`,
-  `N^{Ev}((c a)) = N^{Ev}((a)) + (c) ∪ (−d · N a)`.
-* `TauCeti.galoisEvens2_kummerClass_one_add`: `N^{Ev}((1 + t x)) = (2) ∪ (1 − t² d)`.
-* `TauCeti.galoisEvens2_kummerClass_sqrt`: `N^{Ev}((x)) = (2) ∪ (d)`.
+* {forward}`TauCeti.galoisEvens2_kummerClass_eq_cup_add_cup`:
+  $`N^{Ev}((a)) = (w_1) \cup (w_0) + (2) \cup (d)` for the values $`w_0, w_1` of any orthogonal
+  basis of $`\operatorname{Tr}_*\langle a\rangle`.
+* {forward}`TauCeti.galoisEvens2_kummerClass`:
+  $`N^{Ev}((a)) = (\operatorname{Tr} a) \cup (-d \cdot N a) + (2) \cup (d)` if
+  $`\operatorname{Tr} a \ne 0`.
+* {forward}`TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`: $`N^{Ev}((a)) = (2) \cup (d)` if
+  $`\operatorname{Tr} a = 0`.
+* {forward}`TauCeti.galoisEvens2_kummerClass_algebraMap_mul`: for $`c \in K^x`,
+  $`N^{Ev}((c a)) = N^{Ev}((a)) + (c) \cup (-d \cdot N a)`.
+* {forward}`TauCeti.galoisEvens2_kummerClass_one_add`: $`N^{Ev}((1 + t x)) = (2) \cup (1 - t^2 d)`.
+* {forward}`TauCeti.galoisEvens2_kummerClass_sqrt`: $`N^{Ev}((x)) = (2) \cup (d)`.
 
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, Théorème 1′ and its second proof.
 -/
 
@@ -64,16 +73,19 @@ section Universe
 variable {K : Type u} [Field K] [Invertible (2 : K)] {L : Type u} [Field L] [Algebra K L]
   [FiniteDimensional K L] [Invertible (2 : L)]
 
-/-- **Serre's formula for the Evens norm of a Kummer class** (Serre, Théorème 1′ at `n = 2`):
-for an orthogonal basis `y` of the twisted trace form `Tr_*⟨a⟩ : z ↦ Tr (a z²)` whose values
-`w_j = Tr (a y_j²)` are units,
+/-- *Serre's formula for the Evens norm of a Kummer class* (Serre, Théorème 1′ at $`n = 2`): for an
+orthogonal basis {lean}`y` of the twisted trace form
+$`\operatorname{Tr}_*\langle a\rangle : z \mapsto \operatorname{Tr}(a z^2)` whose values
+$`w_j = \operatorname{Tr}(a(y_j^2))` are units,
 
-```text
+```
 N^{Ev}((a)) = (w₁) ∪ (w₀) + (2) ∪ (d),
 ```
 
-where `d` is the square of a generator `x` of `L = K(x)`. Since `(w₀) ∪ (w₁)` is the second
-Stiefel–Whitney class of `⟨w₀, w₁⟩ ≅ Tr_*⟨a⟩`, this is `w₂(Tr_*⟨a⟩) = N^{Ev}((a)) + (2) ∪ (d)`. -/
+where {lean}`d` is the square of a generator {lean}`x` of $`L = K(x)`. Since $`(w_0) \cup (w_1)` is
+the second Stiefel–Whitney class of
+$`\langle w_0, w_1\rangle \cong \operatorname{Tr}_*\langle a\rangle`, this is
+$`w_2(\operatorname{Tr}_*\langle a\rangle) = N^{Ev}((a)) + (2) \cup (d)`. -/
 theorem galoisEvens2_kummerClass_eq_cup_add_cup (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (a : Lˣ) (y : Fin 2 → L)
@@ -127,8 +139,8 @@ theorem galoisEvens2_kummerClass_eq_cup_add_cup (σ : L →ₐ[K] SeparableClosu
   have h2 : (2 : ZMod 2) = 0 := by decide
   linear_combination -hδgh - rootSign r2 g * rootSign (σ x) h * h2
 
-/-- **The Evens norm at a square root of an element of `K`.** If `b ∉ K` and `b² = e ∈ K`, then
-`N^{Ev}((b)) = (−t) ∪ (t) + (2) ∪ (d)` for every `t ∈ Kˣ`. -/
+/-- *The Evens norm at a square root of an element of {lean}`K`.* If $`b \notin K` and
+$`b^2 = e \in K`, then $`N^{Ev}((b)) = (-t) \cup (t) + (2) \cup (d)` for every $`t \in K^x`. -/
 private theorem galoisEvens_kummerClass_eq_of_sq_eq (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (b : Lˣ) (e : Kˣ)
@@ -177,8 +189,8 @@ private theorem galoisEvens_kummerClass_eq_of_sq_eq (σ : L →ₐ[K] SeparableC
       field_simp
       ring
 
-/-- **The value of the Evens norm on a Kummer class at trace zero** (Kahn, Lemme II.2.1):
-if `Tr a = 0`, then `N^{Ev}((a)) = (2) ∪ (d)`. -/
+/-- *The value of the Evens norm on a Kummer class at trace zero* (Kahn, Lemme II.2.1):
+if $`\operatorname{Tr} a = 0`, then $`N^{Ev}((a)) = (2) \cup (d)`. -/
 theorem galoisEvens2_kummerClass_of_trace_eq_zero (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (a : Lˣ) (ht : Algebra.trace K L (a : L) = 0) :
@@ -199,8 +211,8 @@ theorem galoisEvens2_kummerClass_of_trace_eq_zero (σ : L →ₐ[K] SeparableClo
   rw [galoisEvens_kummerClass_eq_of_sq_eq σ hdeg d hx hx2 a _ ha ha2 1]
   simp
 
-/-- **The Evens norm of the square root `x` of `d`:** `N^{Ev}((x)) = (2) ∪ (d)`, the trace-zero
-case of `TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero` at `a = x`. -/
+/-- *The Evens norm of the square root {lean}`x` of {lean}`d`:* $`N^{Ev}((x)) = (2) \cup (d)`, the
+trace-zero case of {name}`TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero` at $`a = x`. -/
 theorem galoisEvens2_kummerClass_sqrt (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (b : Lˣ) (hb : (b : L) = x) :
@@ -211,10 +223,10 @@ theorem galoisEvens2_kummerClass_sqrt (σ : L →ₐ[K] SeparableClosure K)
   galoisEvens2_kummerClass_of_trace_eq_zero σ hdeg d hx hx2 b
     (hb ▸ Algebra.IsQuadraticExtension.trace_eq_zero_of_sq_eq hx hx2)
 
-/-- **The value of the Evens norm on a Kummer class** (Kahn, Lemme II.2.1): if `Tr a = t ≠ 0`,
-then
+/-- *The value of the Evens norm on a Kummer class* (Kahn, Lemme II.2.1): if
+$`\operatorname{Tr} a = t \ne 0`, then
 
-```text
+```
 N^{Ev}((a)) = (Tr a) ∪ (−d · N a) + (2) ∪ (d).
 ``` -/
 theorem galoisEvens2_kummerClass (σ : L →ₐ[K] SeparableClosure K)
@@ -267,13 +279,13 @@ theorem galoisEvens2_kummerClass (σ : L →ₐ[K] SeparableClosure K)
         Units.val_inv_eq_inv_val, hN, Units.coe_map]
       ring
 
-/-- **The Evens norm of a Kummer class scaled by a base unit**: for `c ∈ Kˣ` and `a ∈ Lˣ`,
+/-- *The Evens norm of a Kummer class scaled by a base unit*: for $`c \in K^x` and $`a \in L^x`,
 
-```text
+```
 N^{Ev}((c a)) = N^{Ev}((a)) + (c) ∪ (−d · N a).
 ```
 
-If `Tr a = 0`, then `−d · N a` is a square and the correction term vanishes. -/
+If $`\operatorname{Tr} a = 0`, then $`-d \cdot N a` is a square and the correction term vanishes. -/
 theorem galoisEvens2_kummerClass_algebraMap_mul (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (c : Kˣ) (a : Lˣ) :
@@ -323,9 +335,9 @@ theorem galoisEvens2_kummerClass_algebraMap_mul (σ : L →ₐ[K] SeparableClosu
       map_add, LinearMap.add_apply]
     abel
 
-/-! ### The norm of `1 + t √d` -/
+/-! ### The norm of $`1 + t \sqrt{d}` -/
 
-/-- **The Evens norm of `1 + t √d`:** `N^{Ev}((1 + t x)) = (2) ∪ (1 − t² d)`. -/
+/-- *The Evens norm of $`1 + t \sqrt{d}`:* $`N^{Ev}((1 + t x)) = (2) \cup (1 - t^2 d)`. -/
 theorem galoisEvens2_kummerClass_one_add (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (d : Kˣ) {x : L} (hx : x ∉ Set.range (algebraMap K L))
     (hx2 : x ^ 2 = algebraMap K L (d : K)) (t : K) (ht : 1 - t ^ 2 * (d : K) ≠ 0) (b : Lˣ)

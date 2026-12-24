@@ -11,37 +11,40 @@ public import TauCeti.FieldTheory.SquareClassGroup.Basic
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.XPowSubCX
 import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent square classes of Hilbertian fields
 
-Let `F` be a Hilbertian field in which `2 ≠ 0`. For every unit `b` of `F` the polynomial
-`Y ^ 2 - b T` is irreducible and separable over `F(T)`, and its specialization `Y ^ 2 - b t` is
-irreducible exactly when `b t` is not a square. Specializing the finitely many polynomials
-`Y ^ 2 - b T`, one for each `b` in a finite set of units, at a common parameter `t` produces a unit
-`t` whose square class differs from the class of every such `b`. Hence the square-class group
-`Fˣ ⧸ (Fˣ)²` is infinite, and as an `𝔽₂`-vector space it contains `r` linearly independent classes
-for every `r`: no nonempty subproduct of the corresponding units is a square.
+Let $`F` be a Hilbertian field in which $`2 \ne 0`. For every unit $`b` of $`F` the polynomial
+$`Y^2 - b T` is irreducible and separable over $`F(T)`, and its specialization $`Y^2 - b t` is
+irreducible exactly when $`b t` is not a square. Specializing the finitely many polynomials
+$`Y^2 - b T`, one for each $`b` in a finite set of units, at a common parameter $`t` produces a unit
+$`t` whose square class differs from the class of every such $`b`. Hence the square-class group
+$`F^x / (F^x)^2` is infinite, and as an $`\mathbb{F}_2`-vector space it contains $`r` linearly
+independent classes for every $`r`: no nonempty subproduct of the corresponding units is a square.
 
-By Kummer theory the square-class group is `H¹(Γ_F, 𝔽₂)`, the group of continuous homomorphisms
-`Γ_F → 𝔽₂`. A topologically finitely generated group has only finitely many of these, since a
-continuous homomorphism is determined by its values on a finite topological generating set. So the
-absolute Galois group of `F` is not topologically finitely generated. This is the input on the
-absolute Galois group of a Hilbertian field used to show that its topologically finitely generated
-closed normal subgroups are trivial.
+By Kummer theory the square-class group is $`H^1(\Gamma_F, \mathbb{F}_2)`, the group of continuous
+homomorphisms $`\Gamma_F \to \mathbb{F}_2`. A topologically finitely generated group has only
+finitely many of these, since a continuous homomorphism is determined by its values on a finite
+topological generating set. So the absolute Galois group of $`F` is not topologically finitely
+generated. This is the input on the absolute Galois group of a Hilbertian field used to show that
+its topologically finitely generated closed normal subgroups are trivial.
 
 ## Main results
 
-* `TauCeti.IsHilbertian.infinite_squareClassGroup`: a Hilbertian field with `2 ≠ 0` has
+* {forward}`TauCeti.IsHilbertian.infinite_squareClassGroup`: a Hilbertian field with $`2 \ne 0` has
   infinitely many square classes.
-* `TauCeti.IsHilbertian.exists_linearIndependent_squareClass`: it has `r` independent square
-  classes for every `r`.
-* `TauCeti.IsHilbertian.not_isTopologicallyFinitelyGenerated`: its absolute Galois group is not
-  topologically finitely generated.
+* {forward}`TauCeti.IsHilbertian.exists_linearIndependent_squareClass`: it has $`r` independent
+  square classes for every $`r`.
+* {forward}`TauCeti.IsHilbertian.not_isTopologicallyFinitelyGenerated`: its absolute Galois group is
+  not topologically finitely generated.
 
 ## References
 
-* M. Fried, M. Jarden, *Field Arithmetic*, 3rd ed., Chapter 13 and Proposition 16.11.6.
+* M. Fried, M. Jarden, _Field Arithmetic_, 3rd ed., Chapter 13 and Proposition 16.11.6.
 -/
 
 public section
@@ -56,10 +59,10 @@ open RationalSpecialization
 
 variable {F : Type*} [Field F]
 
-/-- **A Hilbertian field has infinitely many square classes.** If `2 ≠ 0` in a Hilbertian field
-`F`, then the square-class group `Fˣ ⧸ (Fˣ)²` is infinite: a common parameter `t` at which every
-`Y ^ 2 - b T` specializes irreducibly, for `b` running over representatives of finitely many
-classes, has a class different from all of them. -/
+/-- *A Hilbertian field has infinitely many square classes.* If $`2 \ne 0` in a Hilbertian field
+{lean}`F`, then the square-class group $`F^x / (F^x)^2` is infinite: a common parameter $`t` at
+which every $`Y^2 - b T` specializes irreducibly, for $`b` running over representatives of finitely
+many classes, has a class different from all of them. -/
 theorem infinite_squareClassGroup (hF : IsHilbertian F) (h2 : (2 : F) ≠ 0) :
     Infinite (SquareClassGroup F) := by
   classical
@@ -102,19 +105,19 @@ theorem infinite_squareClassGroup (hF : IsHilbertian F) (h2 : (2 : F) ≠ 0) :
     rw [sq, ← Units.val_mul, ← hr]
     simp [rep])
 
-/-- **A Hilbertian field has `r` independent square classes for every `r`.** If `2 ≠ 0` in a
-Hilbertian field `F`, then for every `r` there are units `a₀, …, a_{r-1}` whose square classes are
-linearly independent over `𝔽₂`, that is, no nonempty subproduct of them is a square
-(`TauCeti.linearIndependent_squareClass_iff`). -/
+/-- *A Hilbertian field has {lean}`r` independent square classes for every {lean}`r`.* If $`2 \ne 0`
+in a Hilbertian field {lean}`F`, then for every {lean}`r` there are units $`a_0, \ldots, a_{r-1}`
+whose square classes are linearly independent over $`\mathbb{F}_2`, that is, no nonempty subproduct
+of them is a square ({name}`TauCeti.linearIndependent_squareClass_iff`). -/
 theorem exists_linearIndependent_squareClass (hF : IsHilbertian F) (h2 : (2 : F) ≠ 0) (r : ℕ) :
     ∃ a : Fin r → Fˣ, LinearIndependent (ZMod 2) fun i ↦ squareClass (a i) :=
   have := hF.infinite_squareClassGroup h2
   TauCeti.exists_linearIndependent_squareClass r
 
-/-- **The absolute Galois group of a Hilbertian field is not topologically finitely generated**,
-provided `2 ≠ 0` in the field. By Kummer theory its continuous homomorphisms to `𝔽₂` are the
-square classes of the field, of which there are infinitely many, whereas a topologically finitely
-generated group has only finitely many. -/
+/-- *The absolute Galois group of a Hilbertian field is not topologically finitely generated*,
+provided $`2 \ne 0` in the field. By Kummer theory its continuous homomorphisms to $`\mathbb{F}_2`
+are the square classes of the field, of which there are infinitely many, whereas a topologically
+finitely generated group has only finitely many. -/
 theorem not_isTopologicallyFinitelyGenerated (hF : IsHilbertian F) (h2 : (2 : F) ≠ 0) :
     ¬ IsTopologicallyFinitelyGenerated (Field.absoluteGaloisGroup F) := fun hfg ↦
   not_finite_iff_infinite.mpr (hF.infinite_squareClassGroup h2)

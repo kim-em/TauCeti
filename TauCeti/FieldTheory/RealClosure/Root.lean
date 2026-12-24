@@ -7,17 +7,20 @@ module
 
 public import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive roots in real closed fields
 
-In a real closed field every positive element has a positive `n`-th root for every `n ≠ 0`.
-This refines Mathlib's `IsRealClosed.exists_eq_pow_of_nonneg`, which provides some root.
+In a real closed field every positive element has a positive $`n`-th root for every $`n \ne 0`.
+This refines Mathlib's {name}`IsRealClosed.exists_eq_pow_of_nonneg`, which provides some root.
 
 ## Main results
 
-* `IsRealClosed.exists_pos_pow_eq_of_pos`: a positive element is the `n`-th power of a positive
-  element.
+* {forward}`IsRealClosed.exists_pos_pow_eq_of_pos`: a positive element is the $`n`-th power of a
+  positive element.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace IsRealClosed
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- In a real closed field, a positive element is the `n`-th power of a positive element, for every
-`n ≠ 0`. -/
+/-- In a real closed field, a positive element is the {lean}`n`-th power of a positive element, for
+every $`n \ne 0`. -/
 theorem exists_pos_pow_eq_of_pos {x : R} (hx : 0 < x) {n : ℕ} (hn : n ≠ 0) :
     ∃ r, 0 < r ∧ r ^ n = x := by
   obtain ⟨r, rfl⟩ := exists_eq_pow_of_nonneg hx.le hn

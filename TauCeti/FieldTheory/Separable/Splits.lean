@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split polynomials: separable is squarefree
 
-A separable polynomial is always squarefree (`Polynomial.Separable.squarefree`), and over a perfect
-field the converse holds (`PerfectField.separable_iff_squarefree`). Over an arbitrary field the
-converse holds for split polynomials: a squarefree polynomial has no repeated root, and a split
-polynomial without repeated roots is separable. This is the form needed to diagonalize a semisimple
-endomorphism whose minimal polynomial splits, without assuming the field perfect.
+A separable polynomial is always squarefree ({name}`Polynomial.Separable.squarefree`), and over a
+perfect field the converse holds
+({name (scope := "Mathlib.FieldTheory.Perfect")}`PerfectField.separable_iff_squarefree`). Over an
+arbitrary field the converse holds for split polynomials: a squarefree polynomial has no repeated
+root, and a split polynomial without repeated roots is separable. This is the form needed to
+diagonalize a semisimple endomorphism whose minimal polynomial splits, without assuming the field
+perfect.
 
 ## Main results
 
-* `Polynomial.Splits.separable_iff_squarefree`: a split polynomial is separable if and only if it
-  is squarefree.
+* {forward}`Polynomial.Splits.separable_iff_squarefree`: a split polynomial is separable if and only
+  if it is squarefree.
 -/
 
 public section

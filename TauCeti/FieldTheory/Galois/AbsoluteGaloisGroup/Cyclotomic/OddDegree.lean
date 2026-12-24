@@ -9,17 +9,20 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Surjecti
 public import TauCeti.NumberTheory.LocalField.RootsOfUnity.Basic
 
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic cyclotomic character in odd degree
 
-This file shows that the local cyclotomic character of an odd-degree extension of `ℚ₂` has
-full image in `ℤ₂ˣ`. The base case `Φ₁` is linear, while for positive exponents the translated
-`2`-power cyclotomic polynomial over `ℤ₂` is Eisenstein.
+This file shows that the local cyclotomic character of an odd-degree extension of $`\mathbb{Q}_2`
+has full image in $`\mathbb{Z}_2^x`. The base case $`\Phi_1` is linear, while for positive exponents
+the translated $`2`-power cyclotomic polynomial over $`\mathbb{Z}_2` is Eisenstein.
 
-The predicate `IsDyadicOddCase` packages the two numerical invariants used by the odd dyadic case
-of the local Galois-group classification. See Serre, *Local Fields*, Chapter IV, §4, for the
-cyclotomic extensions of local fields.
+The predicate {forward (full := TauCeti.IsDyadicOddCase)}`IsDyadicOddCase` packages the two
+numerical invariants used by the odd dyadic case of the local Galois-group classification. See
+Serre, _Local Fields_, Chapter IV, §4, for the cyclotomic extensions of local fields.
 -/
 
 public section
@@ -30,7 +33,8 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] [Algebra ℚ_[2] K]
 
-/-- The local dyadic cyclotomic character of an odd-degree extension of `ℚ₂` has full image. -/
+/-- The local dyadic cyclotomic character of an odd-degree extension of $`\mathbb{Q}_2` has full
+image. -/
 theorem range_localCyclotomicCharacter_of_odd_finrank
     (hodd : Odd (Module.finrank ℚ_[2] K)) :
     (localCyclotomicCharacter 2 K).range = ⊤ := by
@@ -47,8 +51,8 @@ theorem range_localCyclotomicCharacter_of_odd_finrank
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- The numerical conditions defining the odd dyadic case: exactly two `2`-power roots of unity,
-and odd degree over `ℚ₂`. -/
+/-- The numerical conditions defining the odd dyadic case: exactly two $`2`-power roots of unity,
+and odd degree over $`\mathbb{Q}_2`. -/
 def IsDyadicOddCase : Prop :=
   let _ : CharZero K :=
     charZero_of_injective_algebraMap (algebraMap ℚ_[2] K).injective
@@ -56,7 +60,7 @@ def IsDyadicOddCase : Prop :=
     (finite_pPowerRootsOfUnity (p := 2) (K := K) (by norm_num)) = 2 ∧
       Odd (Module.finrank ℚ_[2] K)
 
-/-- Characterization of the numerical conditions in `IsDyadicOddCase`. -/
+/-- Characterization of the numerical conditions in {name}`IsDyadicOddCase`. -/
 theorem isDyadicOddCase_iff : IsDyadicOddCase K ↔
     let _ : CharZero K :=
       charZero_of_injective_algebraMap (algebraMap ℚ_[2] K).injective
@@ -74,7 +78,7 @@ theorem IsDyadicOddCase.mk
     (hodd : Odd (Module.finrank ℚ_[2] K)) : IsDyadicOddCase K :=
   (isDyadicOddCase_iff (K := K)).mpr ⟨hroots, hodd⟩
 
-/-- The odd dyadic case has exactly two `2`-power roots of unity. -/
+/-- The odd dyadic case has exactly two $`2`-power roots of unity. -/
 theorem IsDyadicOddCase.localRootOfUnityOrder_eq_two (hcase : IsDyadicOddCase K) :
     let _ : CharZero K :=
       charZero_of_injective_algebraMap (algebraMap ℚ_[2] K).injective
@@ -82,12 +86,13 @@ theorem IsDyadicOddCase.localRootOfUnityOrder_eq_two (hcase : IsDyadicOddCase K)
       (finite_pPowerRootsOfUnity (p := 2) (K := K) (by norm_num)) = 2 :=
   ((isDyadicOddCase_iff (K := K)).mp hcase).1
 
-/-- The degree over `ℚ₂` in the odd dyadic case is odd. -/
+/-- The degree over $`\mathbb{Q}_2` in the odd dyadic case is odd. -/
 theorem IsDyadicOddCase.odd_finrank (hcase : IsDyadicOddCase K) :
     Odd (Module.finrank ℚ_[2] K) :=
   ((isDyadicOddCase_iff (K := K)).mp hcase).2
 
-/-- In the odd dyadic case, the image of the local cyclotomic character is all of `ℤ₂ˣ`. -/
+/-- In the odd dyadic case, the image of the local cyclotomic character is all of $`\mathbb{Z}_2^x`.
+-/
 theorem range_localCyclotomicCharacter_of_degree_odd (hcase : IsDyadicOddCase K) :
     (localCyclotomicCharacter 2 K).range = ⊤ :=
   range_localCyclotomicCharacter_of_odd_finrank K hcase.odd_finrank

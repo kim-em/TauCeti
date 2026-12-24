@@ -17,16 +17,19 @@ import TauCeti.FieldTheory.GaloisGroups.Orbits
 import TauCeti.GroupTheory.Perm.MultipleTransitivity
 import TauCeti.GroupTheory.Perm.Recognition
 import TauCeti.RingTheory.Polynomial.Resultant.Trinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Galois groups over `ℚ` from factorizations modulo primes
+# Galois groups over $`\mathbb{Q}` from factorizations modulo primes
 
-Let `f` be a monic integral polynomial and `p` a prime not dividing `disc f`. Dedekind's theorem,
-`TauCeti.NumberField.exists_gal_fullCycleType_eq_factorizationType`, says that the degrees of the
-irreducible factors of `f mod p` are the cycle lengths, fixed points included, of some element of
-the Galois group of `f` over `ℚ` acting on the complex roots of `f`. This file reads that theorem
-as membership of the factorization type in the set of full cycle types of the Galois image, and
-draws the consequences for the Galois group.
+Let $`f` be a monic integral polynomial and $`p` a prime not dividing $`\operatorname{disc}(f)`.
+Dedekind's theorem, {name}`TauCeti.NumberField.exists_gal_fullCycleType_eq_factorizationType`, says
+that the degrees of the irreducible factors of $`f \bmod p` are the cycle lengths, fixed points
+included, of some element of the Galois group of $`f` over $`\mathbb{Q}` acting on the complex roots
+of $`f`. This file reads that theorem as membership of the factorization type in the set of full
+cycle types of the Galois image, and draws the consequences for the Galois group.
 
 A factorization type exhibits an element of the Galois image, so it only ever bounds the image
 from below. The shapes read off here are:
@@ -34,49 +37,51 @@ from below. The shapes read off here are:
 * an irreducible reduction exhibits a cycle through all the roots;
 * a reduction with exactly one quadratic factor, all its other factors being of odd degree,
   exhibits a transposition, as an odd power of the element it produces;
-* a reduction whose only factor of degree at least two is a cubic exhibits a `3`-cycle.
+* a reduction whose only factor of degree at least two is a cubic exhibits a $`3`-cycle.
 
-Combined with the recognition theorems for permutation groups, these give the classical
-criteria for a large Galois group. In prime degree, irreducibility over `ℚ` and a transposition
-force the full symmetric group. In any degree, irreducibility over `ℚ`, a reduction of type
-`(1, n - 1)` and a reduction with a single quadratic factor and odd other factors force the full
+Combined with the recognition theorems for permutation groups, these give the classical criteria for
+a large Galois group. In prime degree, irreducibility over $`\mathbb{Q}` and a transposition force
+the full symmetric group. In any degree, irreducibility over $`\mathbb{Q}`, a reduction of type
+$`(1, n - 1)` and a reduction with a single quadratic factor and odd other factors force the full
 symmetric group: the first two make the Galois image doubly transitive, hence primitive, and a
 primitive group containing a transposition is everything. This is the criterion behind van der
-Waerden's construction of integral polynomials of every degree with Galois group `Sₙ`, where the
-three reductions are prescribed modulo `2`, `3` and `5`.
+Waerden's construction of integral polynomials of every degree with Galois group $`S_n`, where the
+three reductions are prescribed modulo $`2`, $`3` and $`5`.
 
 ## Main results
 
-* `TauCeti.natCard_rootSet_complex_eq_natDegree`: an integral polynomial with nonzero
+* {forward}`TauCeti.natCard_rootSet_complex_eq_natDegree`: an integral polynomial with nonzero
   discriminant has as many distinct complex roots as its degree.
-* `TauCeti.exists_mem_range_galActionHom_fullCycleType_eq_factorDegrees`: the factor degrees of
-  `f` modulo a prime not dividing `disc f` are the full cycle type of an element of the Galois
-  image.
-* `TauCeti.factorDegrees_mem_cycleTypes`: those factor degrees belong to the intrinsic set of
-  Galois cycle types, independently of a splitting extension or root numbering.
-* `TauCeti.lcm_factorDegrees_dvd_natCard_gal`: the least common multiple of the factor degrees
-  of `f` modulo a prime not dividing `disc f` divides the order of the Galois group.
-* `TauCeti.exists_isCycle_mem_range_galActionHom_of_irreducible_map`: an irreducible reduction
-  exhibits a cycle moving every root.
-* `TauCeti.not_irreducible_map_of_even_natDegree_of_range_le_alternatingGroup`: an even-degree
-  polynomial whose Galois image consists of even permutations has no irreducible reduction.
-* `TauCeti.exists_isSwap_mem_range_galActionHom`: a reduction with one quadratic factor and odd
-  other factors exhibits a transposition.
-* `TauCeti.exists_isThreeCycle_mem_range_galActionHom`: a reduction whose only nonlinear factor
-  is cubic exhibits a `3`-cycle.
-* `TauCeti.alternatingGroup_le_range_galActionHom`: a primitive Galois image with a reduction
-  whose only nonlinear factor is a cubic contains the alternating group.
-* `TauCeti.surjective_galActionHom_of_prime_natDegree`: in prime degree, irreducibility and a
-  reduction exhibiting a transposition give the full symmetric group.
-* `TauCeti.surjective_galActionHom_of_factorDegrees`: irreducibility, a reduction of type
-  `(1, n - 1)` and a reduction exhibiting a transposition give the full symmetric group.
-* `TauCeti.surjective_galActionHom_X_pow_five_sub_X_sub_one`: the Galois group of
-  `X ^ 5 - X - 1` over `ℚ` is the full symmetric group on its five roots.
+* {forward}`TauCeti.exists_mem_range_galActionHom_fullCycleType_eq_factorDegrees`: the factor
+  degrees of $`f` modulo a prime not dividing $`\operatorname{disc}(f)` are the full cycle type of
+  an element of the Galois image.
+* {forward}`TauCeti.factorDegrees_mem_cycleTypes`: those factor degrees belong to the intrinsic set
+  of Galois cycle types, independently of a splitting extension or root numbering.
+* {forward}`TauCeti.lcm_factorDegrees_dvd_natCard_gal`: the least common multiple of the factor
+  degrees of $`f` modulo a prime not dividing $`\operatorname{disc}(f)` divides the order of the
+  Galois group.
+* {forward}`TauCeti.exists_isCycle_mem_range_galActionHom_of_irreducible_map`: an irreducible
+  reduction exhibits a cycle moving every root.
+* {forward}`TauCeti.not_irreducible_map_of_even_natDegree_of_range_le_alternatingGroup`: an
+  even-degree polynomial whose Galois image consists of even permutations has no irreducible
+  reduction.
+* {forward}`TauCeti.exists_isSwap_mem_range_galActionHom`: a reduction with one quadratic factor and
+  odd other factors exhibits a transposition.
+* {forward}`TauCeti.exists_isThreeCycle_mem_range_galActionHom`: a reduction whose only nonlinear
+  factor is cubic exhibits a $`3`-cycle.
+* {forward}`TauCeti.alternatingGroup_le_range_galActionHom`: a primitive Galois image with a
+  reduction whose only nonlinear factor is a cubic contains the alternating group.
+* {forward}`TauCeti.surjective_galActionHom_of_prime_natDegree`: in prime degree, irreducibility and
+  a reduction exhibiting a transposition give the full symmetric group.
+* {forward}`TauCeti.surjective_galActionHom_of_factorDegrees`: irreducibility, a reduction of type
+  $`(1, n - 1)` and a reduction exhibiting a transposition give the full symmetric group.
+* {forward}`TauCeti.surjective_galActionHom_X_pow_five_sub_X_sub_one`: the Galois group of
+  $`X^5 - X - 1` over $`\mathbb{Q}` is the full symmetric group on its five roots.
 
 ## References
 
-* B. L. van der Waerden, *Algebra* I, Springer, §61.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Springer 1993, §6.3.
+* B. L. van der Waerden, _Algebra_ I, Springer, §61.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Springer 1993, §6.3.
 -/
 
 public section
@@ -114,12 +119,13 @@ theorem natCard_rootSet_complex_eq_natDegree (hd : f.discr ≠ 0) :
   rw [Nat.card_eq_fintype_card, card_rootSet_eq_natDegree hsep Fact.out, hdeg]
 
 open scoped Classical in
-/-- **Factor degrees are a full cycle type of the Galois image.** Let `f` be a monic integral
-polynomial and `p` a prime not dividing `disc f`. Some permutation of the complex roots of `f`
-induced by the Galois group of `f` over `ℚ` has as its cycle lengths, one part for each fixed
-root, the degrees of the irreducible factors of `f` modulo `p`.
+/-- *Factor degrees are a full cycle type of the Galois image.* Let {lean}`f` be a monic integral
+polynomial and {lean}`p` a prime not dividing $`\operatorname{disc}(f)`. Some permutation of the
+complex roots of {lean}`f` induced by the Galois group of {lean}`f` over $`\mathbb{Q}` has as its
+cycle lengths, one part for each fixed root, the degrees of the irreducible factors of {lean}`f`
+modulo {lean}`p`.
 
-The polynomial `f` need not be irreducible. -/
+The polynomial {lean}`f` need not be irreducible. -/
 theorem exists_mem_range_galActionHom_fullCycleType_eq_factorDegrees (hf : f.Monic) (p : ℕ)
     [Fact p.Prime] (hp : ¬ (p : ℤ) ∣ f.discr) :
     ∃ σ ∈ (Gal.galActionHom (f.map (Int.castRingHom ℚ)) ℂ).range,
@@ -128,7 +134,7 @@ theorem exists_mem_range_galActionHom_fullCycleType_eq_factorDegrees (hf : f.Mon
   exact ⟨_, ⟨σ, rfl⟩, hσ⟩
 
 /-- At a good prime, the factor degrees belong to the intrinsic set of Galois cycle types of
-the polynomial over `ℚ`. This covers reducible monic polynomials as well. -/
+the polynomial over $`\mathbb{Q}`. This covers reducible monic polynomials as well. -/
 theorem factorDegrees_mem_cycleTypes (hf : f.Monic) (p : ℕ) [Fact p.Prime]
     (hp : ¬ (p : ℤ) ∣ f.discr) :
     f.factorDegrees p ∈ Gal.cycleTypes (f.map (Int.castRingHom ℚ)) := by
@@ -136,10 +142,11 @@ theorem factorDegrees_mem_cycleTypes (hf : f.Monic) (p : ℕ) [Fact p.Prime]
   exact exists_mem_range_galActionHom_fullCycleType_eq_factorDegrees hf p hp
 
 open scoped Classical in
-/-- **Factorization types bound the order of the Galois group from below.** Let `f` be a monic
-integral polynomial and `p` a prime not dividing `disc f`. The least common multiple of the
-degrees of the irreducible factors of `f` modulo `p` divides the order of the Galois group of `f`
-over `ℚ`: it is the order of the element of the Galois image that the factorization exhibits.
+/-- *Factorization types bound the order of the Galois group from below.* Let {lean}`f` be a monic
+integral polynomial and {lean}`p` a prime not dividing $`\operatorname{disc}(f)`. The least common
+multiple of the degrees of the irreducible factors of {lean}`f` modulo {lean}`p` divides the order
+of the Galois group of {lean}`f` over $`\mathbb{Q}`: it is the order of the element of the Galois
+image that the factorization exhibits.
 
 A factorization type bounds the Galois image only from below: it exhibits an element of the
 image, which every larger permutation group also contains, so it cannot confine the image to a
@@ -150,12 +157,12 @@ theorem lcm_factorDegrees_dvd_natCard_gal (hf : f.Monic) (p : ℕ) [Fact p.Prime
   exact Gal.lcm_dvd_natCard_of_mem_cycleTypes _ (factorDegrees_mem_cycleTypes hf p hp)
 
 open scoped Classical in
-/-- **An irreducible reduction exhibits a full cycle.** If a monic integral polynomial `f` of
-degree at least two is irreducible modulo a prime `p`, then the Galois image of `f` over `ℚ`
-contains a cycle moving every complex root of `f`.
+/-- *An irreducible reduction exhibits a full cycle.* If a monic integral polynomial {lean}`f` of
+degree at least two is irreducible modulo a prime {lean}`p`, then the Galois image of {lean}`f` over
+$`\mathbb{Q}` contains a cycle moving every complex root of {lean}`f`.
 
 No hypothesis on the discriminant is needed: an irreducible polynomial over the perfect field
-`ZMod p` is separable, so `p` does not divide `disc f`. -/
+{lean}`ZMod p` is separable, so {lean}`p` does not divide $`\operatorname{disc}(f)`. -/
 theorem exists_isCycle_mem_range_galActionHom_of_irreducible_map (hf : f.Monic)
     (hdeg : 2 ≤ f.natDegree) (p : ℕ) [Fact p.Prime]
     (hirr : Irreducible (f.map (Int.castRingHom (ZMod p)))) :
@@ -199,10 +206,11 @@ theorem not_irreducible_map_of_even_natDegree_of_range_le_alternatingGroup (hf :
   exact (show (-1 : ℤˣ) ≠ 1 by decide) (hsign.symm.trans hsign')
 
 open scoped Classical in
-/-- **A single quadratic factor exhibits a transposition.** Let `f` be a monic integral
-polynomial and `p` a prime not dividing `disc f`. If exactly one irreducible factor of `f`
-modulo `p` is quadratic and all the others have odd degree, then the Galois image of `f` over
-`ℚ` contains a transposition of the complex roots of `f`. -/
+/-- *A single quadratic factor exhibits a transposition.* Let {lean}`f` be a monic integral
+polynomial and {lean}`p` a prime not dividing $`\operatorname{disc}(f)`. If exactly one irreducible
+factor of {lean}`f` modulo {lean}`p` is quadratic and all the others have odd degree, then the
+Galois image of {lean}`f` over $`\mathbb{Q}` contains a transposition of the complex roots of
+{lean}`f`. -/
 theorem exists_isSwap_mem_range_galActionHom (hf : f.Monic) (p : ℕ) [Fact p.Prime]
     (hp : ¬ (p : ℤ) ∣ f.discr) (htwo : (f.factorDegrees p).count 2 = 1)
     (hodd : ∀ k ∈ f.factorDegrees p, k ≠ 2 → Odd k) :
@@ -216,9 +224,10 @@ theorem exists_isSwap_mem_range_galActionHom (hf : f.Monic) (p : ℕ) [Fact p.Pr
   exact ⟨σ ^ k, pow_mem hσG k, hk⟩
 
 open scoped Classical in
-/-- **A single cubic factor exhibits a `3`-cycle.** Let `f` be a monic integral polynomial and
-let `p` be a prime not dividing `disc f`. If the only irreducible factor of `f` modulo `p` of
-degree at least two is a cubic, then the Galois image contains a `3`-cycle. -/
+/-- *A single cubic factor exhibits a $`3`-cycle.* Let {lean}`f` be a monic integral polynomial and
+let {lean}`p` be a prime not dividing $`\operatorname{disc}(f)`. If the only irreducible factor of
+{lean}`f` modulo {lean}`p` of degree at least two is a cubic, then the Galois image contains a
+$`3`-cycle. -/
 theorem exists_isThreeCycle_mem_range_galActionHom (hf : f.Monic)
     (p : ℕ) [Fact p.Prime] (hp : ¬ (p : ℤ) ∣ f.discr)
     (hthree : (f.factorDegrees p).filter (2 ≤ ·) = {3}) :
@@ -228,10 +237,11 @@ theorem exists_isThreeCycle_mem_range_galActionHom (hf : f.Monic)
   rw [IsThreeCycle, ← filter_fullCycleType_eq_cycleType, hσ, hthree]
 
 open scoped Classical in
-/-- **A cubic factor forces the alternating group.** Let `f` be a monic integral polynomial whose
-Galois image over `ℚ` acts primitively on the complex roots of `f`, and let `p` be a prime not
-dividing `disc f`. If the only irreducible factor of `f` modulo `p` of degree at least two is a
-cubic, then the Galois image contains the alternating group of the roots. -/
+/-- *A cubic factor forces the alternating group.* Let {lean}`f` be a monic integral polynomial
+whose Galois image over $`\mathbb{Q}` acts primitively on the complex roots of {lean}`f`, and let
+{lean}`p` be a prime not dividing $`\operatorname{disc}(f)`. If the only irreducible factor of
+{lean}`f` modulo {lean}`p` of degree at least two is a cubic, then the Galois image contains the
+alternating group of the roots. -/
 theorem alternatingGroup_le_range_galActionHom (hf : f.Monic)
     (hprim : IsPreprimitive (Gal.galActionHom (f.map (Int.castRingHom ℚ)) ℂ).range
       ((f.map (Int.castRingHom ℚ)).rootSet ℂ))
@@ -243,10 +253,11 @@ theorem alternatingGroup_le_range_galActionHom (hf : f.Monic)
   exact alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem hprim hσ hσG
 
 open scoped Classical in
-/-- **The full symmetric group in prime degree.** Let `f` be a monic integral polynomial of
-prime degree, irreducible over `ℚ`, and let `p` be a prime not dividing `disc f`. If exactly one
-irreducible factor of `f` modulo `p` is quadratic and all the others have odd degree, then the
-Galois group of `f` over `ℚ` induces every permutation of the complex roots of `f`. -/
+/-- *The full symmetric group in prime degree.* Let {lean}`f` be a monic integral polynomial of
+prime degree, irreducible over $`\mathbb{Q}`, and let {lean}`p` be a prime not dividing
+$`\operatorname{disc}(f)`. If exactly one irreducible factor of {lean}`f` modulo {lean}`p` is
+quadratic and all the others have odd degree, then the Galois group of {lean}`f` over $`\mathbb{Q}`
+induces every permutation of the complex roots of {lean}`f`. -/
 theorem surjective_galActionHom_of_prime_natDegree (hf : f.Monic)
     (hirr : Irreducible (f.map (Int.castRingHom ℚ))) (hprime : f.natDegree.Prime)
     (p : ℕ) [Fact p.Prime] (hp : ¬ (p : ℤ) ∣ f.discr) (htwo : (f.factorDegrees p).count 2 = 1)
@@ -259,14 +270,15 @@ theorem surjective_galActionHom_of_prime_natDegree (hf : f.Monic)
   rwa [natCard_rootSet_complex_eq_natDegree fun h => hp (h ▸ dvd_zero _)]
 
 open scoped Classical in
-/-- **The full symmetric group from two reductions.** Let `f` be a monic integral polynomial of
-degree `n`, irreducible over `ℚ`, and let `q` and `r` be primes. Suppose that `f` modulo `q` is the
-product of an irreducible factor of degree `n - 1` and a linear factor, and that `r` does not
-divide `disc f`, with exactly one irreducible factor of `f` modulo `r` quadratic and all the
-others of odd degree. Then the Galois group of `f` over `ℚ` induces every permutation of the
-complex roots of `f`.
+/-- *The full symmetric group from two reductions.* Let {lean}`f` be a monic integral polynomial of
+degree $`n`, irreducible over $`\mathbb{Q}`, and let {lean}`q` and {lean}`r` be primes. Suppose that
+{lean}`f` modulo {lean}`q` is the product of an irreducible factor of degree $`n - 1` and a linear
+factor, and that {lean}`r` does not divide $`\operatorname{disc}(f)`, with exactly one irreducible
+factor of {lean}`f` modulo {lean}`r` quadratic and all the others of odd degree. Then the Galois
+group of {lean}`f` over $`\mathbb{Q}` induces every permutation of the complex roots of {lean}`f`.
 
-Irreducibility over `ℚ` may itself come from a third prime, modulo which `f` is irreducible. -/
+Irreducibility over $`\mathbb{Q}` may itself come from a third prime, modulo which {lean}`f` is
+irreducible. -/
 theorem surjective_galActionHom_of_factorDegrees (hf : f.Monic)
     (hirr : Irreducible (f.map (Int.castRingHom ℚ)))
     (q : ℕ) [Fact q.Prime] (hqdeg : f.factorDegrees q = {1, f.natDegree - 1})
@@ -301,15 +313,15 @@ theorem surjective_galActionHom_of_factorDegrees (hf : f.Monic)
   rw [← MonoidHom.range_eq_top]
   exact subgroup_eq_top_of_isPreprimitive_of_isSwap_mem hprim τ hτ hτG
 
-/-! ### The quintic `X ^ 5 - X - 1` -/
+/-! ### The quintic $`X^5 - X - 1` -/
 
-/-- The polynomial `X ^ 5 - X - 1` is monic. -/
+/-- The polynomial $`X^5 - X - 1` is monic. -/
 theorem monic_X_pow_five_sub_X_sub_one : (X ^ 5 - X - 1 : ℤ[X]).Monic := by
   rw [sub_sub]
   exact monic_X_pow_sub (by compute_degree!)
 
-/-- Modulo `2`, the irreducible factors of `X ^ 5 - X - 1` have the distinct degrees `3` and `2`,
-so the reduction is squarefree, hence separable, and `2` does not divide the discriminant. -/
+/-- Modulo $`2`, the irreducible factors of $`X^5 - X - 1` have the distinct degrees $`3` and $`2`,
+so the reduction is squarefree, hence separable, and $`2` does not divide the discriminant. -/
 theorem not_two_dvd_discr_X_pow_five_sub_X_sub_one :
     ¬ ((2 : ℕ) : ℤ) ∣ (X ^ 5 - X - 1 : ℤ[X]).discr := by
   have hf := monic_X_pow_five_sub_X_sub_one
@@ -317,11 +329,11 @@ theorem not_two_dvd_discr_X_pow_five_sub_X_sub_one :
   exact squarefree_map_of_nodup_factorDegrees (hf.map _).ne_zero
     (by rw [factorDegrees_X_pow_five_sub_X_sub_one_two]; decide)
 
-/-- The discriminant of `X ^ 5 - X - 1` is `2869 = 19 · 151`. -/
+/-- The discriminant of $`X^5 - X - 1` is $`2869 = 19 \cdot 151`. -/
 theorem discr_X_pow_five_sub_X_sub_one : (X ^ 5 - X - 1 : ℤ[X]).discr = 2869 := by
   simpa [sub_eq_add_neg] using discr_X_pow_five_add_C_mul_X_add_C (-1 : ℤ) (-1)
 
-/-- **The Galois group of `X ^ 5 - X - 1` over `ℚ` is `S₅`.** -/
+/-- *The Galois group of $`X^5 - X - 1` over $`\mathbb{Q}` is $`S_5`.* -/
 theorem surjective_galActionHom_X_pow_five_sub_X_sub_one :
     Function.Surjective
       (Gal.galActionHom ((X ^ 5 - X - 1 : ℤ[X]).map (Int.castRingHom ℚ)) ℂ) := by

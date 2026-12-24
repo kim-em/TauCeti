@@ -9,36 +9,42 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.FieldTheory.Galois.IsProfiniteGaloisGroup
 import TauCeti.FieldTheory.GaloisCohomology.Hilbert90
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert 90 for a profinite Galois group
 
-Let `Γ` act on a field `Ω` as the Galois group of `Ω / K`, with open point stabilizers
-(`TauCeti.IsProfiniteGaloisGroup Γ K Ω`). Then `Γ` acts on the units `Ωˣ`, through Mathlib's
-`Units.mulDistribMulActionRight`, which is not a global instance; it is a local instance here, of
-low priority so that `Gal(Ω/K)` keeps Mathlib's action on `Ωˣ`. Every locally constant
-multiplicative `1`-cocycle `f : Γ → Ωˣ`, that is `f (g * h) = g (f h) * f g`, is a coboundary:
-`f g = g x / x` for some `x : Ωˣ`. A cocycle is locally constant exactly when it is continuous for
-the discrete topology on `Ωˣ`, so this is the vanishing of the continuous `H¹(Γ, Ωˣ)`.
+Let $`\Gamma` act on a field $`\Omega` as the Galois group of $`\Omega / K`, with open point
+stabilizers ({name}`TauCeti.IsProfiniteGaloisGroup` for $`\Gamma`, $`K` and $`\Omega`). Then
+$`\Gamma` acts on the units $`\Omega^x`, through Mathlib's {name}`Units.mulDistribMulActionRight`,
+which is not a global instance; it is a local instance here, of low priority so that
+$`\operatorname{Gal}(\Omega/K)` keeps Mathlib's action on $`\Omega^x`. Every locally constant
+multiplicative $`1`-cocycle $`f : \Gamma \to \Omega^x`, that is
+$`f(g \cdot h) = g(f(h)) \cdot f(g)`, is a coboundary: $`f(g) = g(x) / x` for some
+$`x : \Omega^x`. A cocycle is locally constant exactly when it is continuous for the discrete
+topology on $`\Omega^x`, so this is the vanishing of the continuous $`H^1(\Gamma, \Omega^x)`.
 
-For `Γ = Gal(Ω/K)` with its Krull topology this is
-`TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`. The general case is carried to
-that one along the isomorphism of topological groups `Γ ≃ₜ* Gal(Ω/K)`
-(`TauCeti.IsProfiniteGaloisGroup.continuousMulEquivAlgEquiv`), which is compatible with the two
-actions on `Ωˣ` (`TauCeti.IsProfiniteGaloisGroup.continuousMulEquivAlgEquiv_smul_units`).
+For $`\Gamma = \operatorname{Gal}(\Omega/K)` with its Krull topology this is
+{name}`TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`. The general case is carried
+to that one along the isomorphism of topological groups
+$`\Gamma \simeq_{t*} \operatorname{Gal}(\Omega/K)`
+({name}`TauCeti.IsProfiniteGaloisGroup.continuousMulEquivAlgEquiv`), which is compatible with the
+two actions on $`\Omega^x`
+({name}`TauCeti.IsProfiniteGaloisGroup.continuousMulEquivAlgEquiv_smul_units`).
 
 ## Main results
 
-* `TauCeti.IsProfiniteGaloisGroup.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`:
-  Hilbert 90 for `Γ`, for explicit locally constant cocycles.
+* {forward}`TauCeti.IsProfiniteGaloisGroup.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`:
+  Hilbert 90 for $`\Gamma`, for explicit locally constant cocycles.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1).
-* The statement follows `New.hilbert90_unitsRep` in the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`Lib/ClassField/GaloisCohomology/KummerCyclicClasses`, Apache 2.0, Copyright 2026 Anthropic,
-  PBC).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1).
+* The statement follows the source's Hilbert 90 lemma for the units representation in the folder grh
+  of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
+  (Lib/ClassField/GaloisCohomology/KummerCyclicClasses, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -54,10 +60,10 @@ variable {Γ K Ω : Type*} [Group Γ] [TopologicalSpace Γ] [Field K] [Field Ω]
 
 variable (K) in
 include K in
-/-- **Hilbert 90 for a profinite Galois group.** Let `Γ` act on `Ω` as the Galois group of
-`Ω / K`, with open point stabilizers. Every locally constant multiplicative `1`-cocycle
-`f : Γ → Ωˣ`, that is `f (g * h) = g (f h) * f g`, is a coboundary: `f g = g x / x` for some
-`x : Ωˣ`. -/
+/-- *Hilbert 90 for a profinite Galois group.* Let {lean}`Γ` act on {lean}`Ω` as the Galois group of
+$`\Omega / K`, with open point stabilizers. Every locally constant multiplicative $`1`-cocycle
+$`f : \Gamma \to \Omega^x`, that is $`f(g \cdot h) = g(f(h)) \cdot f(g)`, is a coboundary:
+$`f(g) = g(x) / x` for some $`x : \Omega^x`. -/
 theorem isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant {f : Γ → Ωˣ}
     (hf : IsMulCocycle₁ f) (hc : IsLocallyConstant f) : IsMulCoboundary₁ f := by
   let e := continuousMulEquivAlgEquiv Γ K Ω

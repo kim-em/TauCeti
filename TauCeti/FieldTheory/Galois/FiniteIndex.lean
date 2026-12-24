@@ -8,65 +8,69 @@ module
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.FieldTheory.Relrank
 public import TauCeti.FieldTheory.Galois.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed fields of subgroups of finite index
 
-Let `U` be a group of automorphisms of a field extension `M / K`, of any cardinality, and let
-`x : M`. Over the fixed field `M^U`, the element `x` is integral exactly when its `U`-orbit is
-finite. Its minimal polynomial is then the product of `X - y` over that orbit, so it is
-separable, its roots are the orbit, and its degree is the index of the stabilizer of `x` in `U`.
-In particular, whenever `M` is algebraic over `M^U`, the extension `M / M^U` is Galois
-(`IntermediateField.isGalois_fixedField_of_isAlgebraic`). This is Artin's description of the
-minimal polynomial over the fixed field of a finite group, with finiteness of the group replaced by
-finiteness of a single orbit.
+Let $`U` be a group of automorphisms of a field extension $`M / K`, of any cardinality, and let
+$`x : M`. Over the fixed field $`M^U`, the element $`x` is integral exactly when its $`U`-orbit is
+finite. Its minimal polynomial is then the product of $`X - y` over that orbit, so it is separable,
+its roots are the orbit, and its degree is the index of the stabilizer of $`x` in $`U`. In
+particular, whenever $`M` is algebraic over $`M^U`, the extension $`M / M^U` is Galois
+({forward}`IntermediateField.isGalois_fixedField_of_isAlgebraic`). This is Artin's description of
+the minimal polynomial over the fixed field of a finite group, with finiteness of the group replaced
+by finiteness of a single orbit.
 
-For subgroups `V ≤ U` with `[U : V]` finite, every element of `M^V` has stabilizer containing
-`V`, so its degree over `M^U` divides `[U : V]`. By the primitive element theorem `M^V / M^U` is
-then a finite separable extension whose degree divides `[U : V]`. The degree equals `[U : V]`
-when `V` is closed, meaning that `V` is the full group of automorphisms fixing `M^V`; this case
+For subgroups $`V \le U` with $`[U : V]` finite, every element of $`M^V` has stabilizer containing
+$`V`, so its degree over $`M^U` divides $`[U : V]`. By the primitive element theorem $`M^V / M^U` is
+then a finite separable extension whose degree divides $`[U : V]`. The degree equals $`[U : V]`
+when $`V` is closed, meaning that $`V` is the full group of automorphisms fixing $`M^V`; this case
 needs no finiteness hypothesis, an infinite index giving an infinite extension.
 
-No normality of `V` and no topology on `U` is assumed. The results therefore apply to subgroups of
-the abstract group `Aut(ℂ)`, whose finite-index subgroups need not be closed. This is how fields
-of moduli are shown to be finite over `ℚ`: the stabilizer of an object in a finite orbit of
-`Aut(ℂ)` has finite index, and its fixed field is then a finite extension of `ℚ`.
+No normality of $`V` and no topology on $`U` is assumed. The results therefore apply to subgroups of
+the abstract group $`\operatorname{Aut}(\mathbb{C})`, whose finite-index subgroups need not be
+closed. This is how fields of moduli are shown to be finite over $`\mathbb{Q}`: the stabilizer of an
+object in a finite orbit of $`\operatorname{Aut}(\mathbb{C})` has finite index, and its fixed field
+is then a finite extension of $`\mathbb{Q}`.
 
 ## Main results
 
-* `IntermediateField.isIntegral_fixedField_iff_finite_orbit`: `x` is integral over `M^U` exactly
-  when its `U`-orbit is finite.
-* `IntermediateField.map_minpoly_fixedField_eq_prod_orbit`: the minimal polynomial of `x` over
-  `M^U` is the product of `X - y` over the orbit of `x`.
-* `IntermediateField.orbit_eq_rootSet_minpoly_fixedField`: the orbit is the root set of the
+* {forward}`IntermediateField.isIntegral_fixedField_iff_finite_orbit`: $`x` is integral over $`M^U`
+  exactly when its $`U`-orbit is finite.
+* {forward}`IntermediateField.map_minpoly_fixedField_eq_prod_orbit`: the minimal polynomial of $`x`
+  over $`M^U` is the product of $`X - y` over the orbit of $`x`.
+* {forward}`IntermediateField.orbit_eq_rootSet_minpoly_fixedField`: the orbit is the root set of the
   minimal polynomial.
-* `IntermediateField.natDegree_minpoly_fixedField_eq_index_stabilizer`: the degree of `x` over
-  `M^U` is the index of its stabilizer in `U`.
-* `IntermediateField.isSeparable_fixedField_of_isIntegral`: every element integral over `M^U` is
-  separable over it.
-* `IntermediateField.isGalois_fixedField_of_isAlgebraic`: if `M` is algebraic over `M^U` (in
-  particular whenever `M / K` is algebraic), then `M / M^U` is Galois.
-* `IntermediateField.isSeparable_extendScalars_fixedField`: for `V ≤ U`, an integral
-  `M^V / M^U` is separable.
-* `IntermediateField.finiteDimensional_fixedField_of_relIndex_ne_zero` and
-  `IntermediateField.isSeparable_fixedField_of_relIndex_ne_zero`: for `V ≤ U` of finite index,
-  `M^V / M^U` is finite and separable.
-* `IntermediateField.relfinrank_fixedField_dvd_relIndex` and
-  `IntermediateField.relfinrank_fixedField_le_relIndex`: its degree divides, and is at most,
-  `[U : V]`.
-* `IntermediateField.relfinrank_fixedField_eq_relIndex`: for closed `V ≤ U`, the degree is
-  `[U : V]`.
+* {forward}`IntermediateField.natDegree_minpoly_fixedField_eq_index_stabilizer`: the degree of $`x`
+  over $`M^U` is the index of its stabilizer in $`U`.
+* {forward}`IntermediateField.isSeparable_fixedField_of_isIntegral`: every element integral over
+  $`M^U` is separable over it.
+* {forward}`IntermediateField.isGalois_fixedField_of_isAlgebraic`: if $`M` is algebraic over $`M^U`
+  (in particular whenever $`M / K` is algebraic), then $`M / M^U` is Galois.
+* {forward}`IntermediateField.isSeparable_extendScalars_fixedField`: for $`V \le U`, an integral
+  $`M^V / M^U` is separable.
+* {forward}`IntermediateField.finiteDimensional_fixedField_of_relIndex_ne_zero` and
+  {forward}`IntermediateField.isSeparable_fixedField_of_relIndex_ne_zero`: for $`V \le U` of finite
+  index, $`M^V / M^U` is finite and separable.
+* {forward}`IntermediateField.relfinrank_fixedField_dvd_relIndex` and
+  {forward}`IntermediateField.relfinrank_fixedField_le_relIndex`: its degree divides, and is at
+  most, $`[U : V]`.
+* {forward}`IntermediateField.relfinrank_fixedField_eq_relIndex`: for closed $`V \le U`, the degree
+  is $`[U : V]`.
 
 ## References
 
-* [S. Lang, *Algebra*][serge_lang_algebra], Chapter VI, §1, Theorem 1.8 (Artin's theorem), whose
-  proof bounds degrees by orbit polynomials and concludes with a primitive element.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), (1.6) Lemma,
-  for subgroups of finite index in `Aut(ℂ)`.
+* {cite "serge_lang_algebra"}[S. Lang, _Algebra_], Chapter VI, §1, Theorem 1.8 (Artin's theorem),
+  whose proof bounds degrees by orbit polynomials and concludes with a primitive element.
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), (1.6) Lemma,
+  for subgroups of finite index in $`\operatorname{Aut}(\mathbb{C})`.
 * The minimal-polynomial argument follows the shape of
-  `TauCeti.FiniteField.map_minpoly_eq_prod_orbit` in
-  `TauCeti/FieldTheory/Finite/Minpoly/Orbit.lean`, which treats the Frobenius orbit over a finite
-  base field.
+  {name (scope := "TauCeti.FieldTheory.Finite.Minpoly.Orbit")}`TauCeti.FiniteField.map_minpoly_eq_prod_orbit`
+  in {module -checked}`TauCeti.FieldTheory.Finite.Minpoly.Orbit`, which treats the Frobenius orbit
+  over a finite base field.
 -/
 
 public section
@@ -124,8 +128,8 @@ private theorem exists_monic_map_eq_prod_orbit (hx : (orbit U x).Finite) :
     (monic_prod_of_monic _ _ fun y _ ↦ monic_X_sub_C y)
   exact ⟨q, hq, hmonic⟩
 
-/-- **An element with a finite orbit is integral over the fixed field**: it is a root of the
-product of `X - y` over its orbit, whose coefficients are fixed by `U`. -/
+/-- *An element with a finite orbit is integral over the fixed field*: it is a root of the
+product of $`X - y` over its orbit, whose coefficients are fixed by {lean}`U`. -/
 theorem isIntegral_fixedField_of_finite_orbit (hx : (orbit U x).Finite) :
     IsIntegral (fixedField U) x := by
   classical
@@ -134,21 +138,21 @@ theorem isIntegral_fixedField_of_finite_orbit (hx : (orbit U x).Finite) :
   rw [← eval_map, hq, eval_prod]
   exact Finset.prod_eq_zero (hx.mem_toFinset.mpr (mem_orbit_self x)) (by simp)
 
-/-- An element integral over the fixed field of `U` has a finite `U`-orbit, contained in the roots
-of its minimal polynomial. -/
+/-- An element integral over the fixed field of {lean}`U` has a finite {lean}`U`-orbit, contained in
+the roots of its minimal polynomial. -/
 theorem finite_orbit_of_isIntegral_fixedField (hx : IsIntegral (fixedField U) x) :
     (orbit U x).Finite :=
   ((minpoly (fixedField U) x).rootSet M).toFinite.subset (orbit_subset_rootSet_minpoly hx)
 
-/-- **An element is integral over the fixed field of a group of automorphisms exactly when its
-orbit is finite.** -/
+/-- *An element is integral over the fixed field of a group of automorphisms exactly when its
+orbit is finite.* -/
 theorem isIntegral_fixedField_iff_finite_orbit :
     IsIntegral (fixedField U) x ↔ (orbit U x).Finite :=
   ⟨finite_orbit_of_isIntegral_fixedField, isIntegral_fixedField_of_finite_orbit⟩
 
-/-- **Artin's minimal polynomial for a finite orbit**: over the fixed field of a group `U` of
-automorphisms, the minimal polynomial of an element with finite `U`-orbit is, read in `M[X]`,
-the product of `X - y` over that orbit. -/
+/-- *Artin's minimal polynomial for a finite orbit*: over the fixed field of a group {lean}`U` of
+automorphisms, the minimal polynomial of an element with finite {lean}`U`-orbit is, read in $`M[X]`,
+the product of $`X - y` over that orbit. -/
 theorem map_minpoly_fixedField_eq_prod_orbit (hx : (orbit U x).Finite) :
     (minpoly (fixedField U) x).map (algebraMap (fixedField U) M) =
       ∏ y ∈ hx.toFinset, (X - C y) := by
@@ -175,7 +179,7 @@ theorem map_minpoly_fixedField_eq_prod_orbit (hx : (orbit U x).Finite) :
   exact eq_of_monic_of_associated hmonic (monic_prod_of_monic _ _ fun y _ ↦ monic_X_sub_C y)
     (associated_of_dvd_dvd h₁ h₂)
 
-/-- **The orbit of an integral element is the root set of its minimal polynomial** over the fixed
+/-- *The orbit of an integral element is the root set of its minimal polynomial* over the fixed
 field. -/
 theorem orbit_eq_rootSet_minpoly_fixedField (hx : IsIntegral (fixedField U) x) :
     orbit U x = (minpoly (fixedField U) x).rootSet M := by
@@ -190,8 +194,8 @@ theorem orbit_eq_rootSet_minpoly_fixedField (hx : IsIntegral (fixedField U) x) :
   exact hyz ▸ hfin.mem_toFinset.mp hz
 
 variable (U x) in
-/-- **The degree over the fixed field is the index of the stabilizer.** When the orbit is
-infinite both sides are `0`: the element is then not integral over the fixed field. -/
+/-- *The degree over the fixed field is the index of the stabilizer.* When the orbit is
+infinite both sides are $`0`: the element is then not integral over the fixed field. -/
 theorem natDegree_minpoly_fixedField_eq_index_stabilizer :
     (minpoly (fixedField U) x).natDegree = (stabilizer U x).index := by
   classical
@@ -203,7 +207,7 @@ theorem natDegree_minpoly_fixedField_eq_index_stabilizer :
   · rw [minpoly.eq_zero (mt finite_orbit_of_isIntegral_fixedField hx), natDegree_zero,
       Set.Infinite.ncard hx]
 
-/-- **Elements integral over a fixed field are separable over it**, whatever the
+/-- *Elements integral over a fixed field are separable over it*, whatever the
 characteristic: the minimal polynomial is a product of distinct linear factors. -/
 theorem isSeparable_fixedField_of_isIntegral (hx : IsIntegral (fixedField U) x) :
     IsSeparable (fixedField U) x := by
@@ -214,10 +218,11 @@ theorem isSeparable_fixedField_of_isIntegral (hx : IsIntegral (fixedField U) x) 
   exact separable_prod_X_sub_C_iff'.mpr fun _ _ _ _ h ↦ h
 
 variable (U) in
-/-- **Infinite Artin's theorem**: if `M` is algebraic over the fixed field `M^U` of a subgroup `U`
-of `Aut_K(M)` (in particular whenever `M / K` is algebraic), then `M / M^U` is Galois. Every
-element of `M` is integral over `M^U`, so its `U`-orbit is finite and its minimal polynomial over
-`M^U` splits as the separable product of `X - y` over that orbit. -/
+/-- *Infinite Artin's theorem*: if {lean}`M` is algebraic over the fixed field $`M^U` of a subgroup
+{lean}`U` of $`\operatorname{Aut}_K(M)` (in particular whenever $`M / K` is algebraic), then
+$`M / M^U` is Galois. Every element of {lean}`M` is integral over $`M^U`, so its {lean}`U`-orbit is
+finite and its minimal polynomial over $`M^U` splits as the separable product of $`X - y` over that
+orbit. -/
 instance (priority := low) isGalois_fixedField_of_isAlgebraic
     [Algebra.IsAlgebraic (fixedField U) M] : IsGalois (fixedField U) M where
   to_normal :=
@@ -243,23 +248,23 @@ private theorem subgroupOf_le_stabilizer {y : M} (hy : y ∈ fixedField V) :
   rw [mem_stabilizer_iff, Subgroup.smul_def, AlgEquiv.smul_def]
   exact (mem_fixedField_iff V y).mp hy u (Subgroup.mem_subgroupOf.mp hu)
 
-/-- **The degree of an element of `M^V` over `M^U` divides `[U : V]`**, since its stabilizer in
-`U` contains `V ∩ U`. -/
+/-- *The degree of an element of $`M^V` over $`M^U` divides $`[U : V]`*, since its stabilizer in
+{lean}`U` contains $`V \cap U`. -/
 theorem natDegree_minpoly_fixedField_dvd_relIndex {y : M} (hy : y ∈ fixedField V) :
     (minpoly (fixedField U) y).natDegree ∣ V.relIndex U := by
   rw [natDegree_minpoly_fixedField_eq_index_stabilizer]
   exact Subgroup.index_dvd_of_le (subgroupOf_le_stabilizer hy)
 
-/-- If `V ∩ U` has finite index in `U`, every element of `M^V` has a finite `U`-orbit, and so is
-integral over `M^U`. -/
+/-- If $`V \cap U` has finite index in {lean}`U`, every element of $`M^V` has a finite
+{lean}`U`-orbit, and so is integral over $`M^U`. -/
 theorem finite_orbit_of_mem_fixedField {y : M} (hy : y ∈ fixedField V) (h : V.relIndex U ≠ 0) :
     (orbit U y).Finite := by
   refine Set.finite_of_ncard_ne_zero ?_
   rw [← index_stabilizer]
   exact ne_zero_of_dvd_ne_zero h (Subgroup.index_dvd_of_le (subgroupOf_le_stabilizer hy))
 
-/-- **Fixed fields form separable extensions**: for `V ≤ U`, if `M^V` is integral over `M^U`, then
-it is separable over `M^U`, whatever the characteristic. -/
+/-- *Fixed fields form separable extensions*: for $`V \le U`, if $`M^V` is integral over $`M^U`,
+then it is separable over $`M^U`, whatever the characteristic. -/
 theorem isSeparable_extendScalars_fixedField (hVU : V ≤ U)
     [Algebra.IsIntegral (fixedField U) (extendScalars (fixedField_le hVU))] :
     Algebra.IsSeparable (fixedField U) (extendScalars (fixedField_le hVU)) :=
@@ -275,8 +280,8 @@ private theorem isIntegral_extendScalars_fixedField (hVU : V ≤ U) (h : V.relIn
     rw [← isIntegral_algHom_iff (val _) (val _).injective]
     exact isIntegral_fixedField_of_finite_orbit (finite_orbit_of_mem_fixedField y.property h)⟩
 
-/-- **A subgroup of finite index has a finite fixed field**: if `V ≤ U` has finite index, then
-`M^V` is a finite extension of `M^U`. -/
+/-- *A subgroup of finite index has a finite fixed field*: if $`V \le U` has finite index, then
+$`M^V` is a finite extension of $`M^U`. -/
 theorem finiteDimensional_fixedField_of_relIndex_ne_zero (hVU : V ≤ U) (h : V.relIndex U ≠ 0) :
     FiniteDimensional (fixedField U) (extendScalars (fixedField_le hVU)) := by
   set E := extendScalars (fixedField_le hVU)
@@ -293,16 +298,16 @@ theorem finiteDimensional_fixedField_of_relIndex_ne_zero (hVU : V ≤ U) (h : V.
   exact hn.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero h)
     (natDegree_minpoly_fixedField_dvd_relIndex (α : E).property))
 
-/-- **A subgroup of finite index has a separable fixed field**: if `V ≤ U` has finite index, then
-`M^V` is a separable extension of `M^U`. -/
+/-- *A subgroup of finite index has a separable fixed field*: if $`V \le U` has finite index, then
+$`M^V` is a separable extension of $`M^U`. -/
 theorem isSeparable_fixedField_of_relIndex_ne_zero (hVU : V ≤ U) (h : V.relIndex U ≠ 0) :
     Algebra.IsSeparable (fixedField U) (extendScalars (fixedField_le hVU)) :=
   have := finiteDimensional_fixedField_of_relIndex_ne_zero hVU h
   isSeparable_extendScalars_fixedField hVU
 
-/-- **The degree of the fixed field of a subgroup of finite index divides the index**: for
-`V ≤ U`, the degree `[M^V : M^U]` divides `[U : V]`. If `[U : V]` is infinite the statement says
-nothing, since `relIndex` is then `0`. -/
+/-- *The degree of the fixed field of a subgroup of finite index divides the index*: for $`V \le U`,
+the degree $`[M^V : M^U]` divides $`[U : V]`. If $`[U : V]` is infinite the statement says nothing,
+since {lean}`V.relIndex U` is then $`0`. -/
 theorem relfinrank_fixedField_dvd_relIndex (hVU : V ≤ U) :
     (fixedField U).relfinrank (fixedField V) ∣ V.relIndex U := by
   rcases eq_or_ne (V.relIndex U) 0 with h | h
@@ -316,8 +321,8 @@ theorem relfinrank_fixedField_dvd_relIndex (hVU : V ≤ U) :
     ← (Field.primitive_element_iff_minpoly_natDegree_eq _ α).mp hα, minpoly_eq]
   exact natDegree_minpoly_fixedField_dvd_relIndex α.property
 
-/-- **The degree of the fixed field of a subgroup of finite index is at most the index**: for
-`V ≤ U` with `[U : V]` finite, `[M^V : M^U] ≤ [U : V]`. -/
+/-- *The degree of the fixed field of a subgroup of finite index is at most the index*: for
+$`V \le U` with $`[U : V]` finite, $`[M^V : M^U] \le [U : V]`. -/
 theorem relfinrank_fixedField_le_relIndex (hVU : V ≤ U) (h : V.relIndex U ≠ 0) :
     (fixedField U).relfinrank (fixedField V) ≤ V.relIndex U :=
   Nat.le_of_dvd (Nat.pos_of_ne_zero h) (relfinrank_fixedField_dvd_relIndex hVU)
@@ -350,9 +355,9 @@ private theorem relIndex_eq_finrank_of_fixingSubgroup_eq (hVU : V ≤ U)
   rw [Subgroup.relIndex, ← hstab, ← natDegree_minpoly_fixedField_eq_index_stabilizer,
     ← minpoly_eq, (Field.primitive_element_iff_minpoly_natDegree_eq _ α).mp hα]
 
-/-- **The degree of the fixed field of a closed subgroup is its index**: if `V ≤ U` and `V` is
-the full group of automorphisms fixing `M^V`, then `[M^V : M^U] = [U : V]`. Here `V` may have
-infinite index, and then `M^V / M^U` is an infinite extension, so that both sides are `0`. -/
+/-- *The degree of the fixed field of a closed subgroup is its index*: if $`V \le U` and {lean}`V`
+is the full group of automorphisms fixing $`M^V`, then $`[M^V : M^U] = [U : V]`. Here {lean}`V` may
+have infinite index, and then $`M^V / M^U` is an infinite extension, so that both sides are $`0`. -/
 theorem relfinrank_fixedField_eq_relIndex (hVU : V ≤ U) (hV : (fixedField V).fixingSubgroup = V) :
     (fixedField U).relfinrank (fixedField V) = V.relIndex U := by
   rw [relfinrank_eq_finrank_of_le (fixedField_le hVU)]

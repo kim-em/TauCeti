@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Polynomial.Roots
 public import TauCeti.FieldTheory.RatFunc.NumDenom
 
+set_option doc.verso true
+
 /-!
 # Counting zeros and poles of rational functions
 

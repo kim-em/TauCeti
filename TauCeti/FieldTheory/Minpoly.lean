@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials of pure elements, nilpotent translates, quadratics and non-zero-divisors
@@ -18,22 +21,23 @@ field.
 
 ## Main results
 
-* `TauCeti.Algebra.pow_eq_algebraMap_of_minpoly_eq_X_pow_sub_C` gives the relation `x ^ n = r`
-  in an algebra over a commutative ring when the minimal polynomial of `x` is `X ^ n - C r`.
-* `TauCeti.Algebra.minpoly_eq_X_pow_sub_C_of_pow_eq_of_natDegree_eq`: the minimal polynomial
-  of an element `x` of an `F`-algebra with `x ^ n = r ∈ F` and minimal polynomial of degree `n`
-  is `X ^ n - r`.
-* `TauCeti.Algebra.exists_quadratic_relation_of_natDegree_minpoly_eq_two`: an element whose
+* {forward}`TauCeti.Algebra.pow_eq_algebraMap_of_minpoly_eq_X_pow_sub_C` gives the relation
+  $`x^n = r` in an algebra over a commutative ring when the minimal polynomial of $`x` is
+  $`X^n - C r`.
+* {forward}`TauCeti.Algebra.minpoly_eq_X_pow_sub_C_of_pow_eq_of_natDegree_eq`: the minimal
+  polynomial of an element $`x` of an $`F`-algebra with $`x^n = r \in F` and minimal polynomial of
+  degree $`n` is $`X^n - r`.
+* {forward}`TauCeti.Algebra.exists_quadratic_relation_of_natDegree_minpoly_eq_two`: an element whose
   minimal polynomial has degree two satisfies a monic quadratic relation over the commutative
   base ring.
-* `minpoly.coeff_zero_ne_zero_of_mem_nonZeroDivisors`: the minimal polynomial of an integral
-  non-zero-divisor, in particular of an integral unit, has nonzero constant coefficient.
-* `minpoly.ne_zero_of_mem_rootSet`: a root, in a domain that is a faithful algebra over the
+* {forward}`minpoly.coeff_zero_ne_zero_of_mem_nonZeroDivisors`: the minimal polynomial of an
+  integral non-zero-divisor, in particular of an integral unit, has nonzero constant coefficient.
+* {forward}`minpoly.ne_zero_of_mem_rootSet`: a root, in a domain that is a faithful algebra over the
   commutative base ring, of the minimal polynomial of a non-zero-divisor is nonzero.
-* `minpoly.eq_X_sub_C_pow`: if `(x - a) ^ n = 0` but `(x - a) ^ (n - 1) ≠ 0` for some `a` in the
-  base field, then the minimal polynomial of `x` is `(X - a) ^ n`.
-* `minpoly.exists_eval_ne_zero`: the minimal polynomial of an integral element of a domain over a
-  field does not vanish at every point of the field.
+* {forward}`minpoly.eq_X_sub_C_pow`: if $`(x - a)^n = 0` but $`(x - a)^{n - 1} \ne 0` for some $`a`
+  in the base field, then the minimal polynomial of $`x` is $`(X - a)^n`.
+* {forward}`minpoly.exists_eval_ne_zero`: the minimal polynomial of an integral element of a domain
+  over a field does not vanish at every point of the field.
 -/
 
 public section
@@ -42,19 +46,19 @@ open Polynomial nonZeroDivisors
 
 namespace TauCeti.Algebra
 
-/-- An element with minimal polynomial `X ^ n - C r` has `n`th power equal to the image of `r`
-in the algebra. -/
+/-- An element with minimal polynomial {lean}`X ^ n - C r` has {lean}`n`th power equal to the image
+of {lean}`r` in the algebra. -/
 theorem pow_eq_algebraMap_of_minpoly_eq_X_pow_sub_C {R A : Type*} [CommRing R] [Ring A]
     [Algebra R A] {x : A} {n : ℕ} {r : R} (hmin : minpoly R x = X ^ n - C r) :
     x ^ n = algebraMap R A r := by
   apply sub_eq_zero.mp
   simpa only [hmin, map_sub, map_pow, aeval_X, aeval_C] using minpoly.aeval R x
 
-/-- If `x ^ n = r` for some `r` in the base field and the minimal polynomial of `x` has degree
-`n ≠ 0`, then this minimal polynomial is `X ^ n - r`.
+/-- If $`x^n = r` for some {lean}`r` in the base field and the minimal polynomial of {lean}`x` has
+degree $`n \ne 0`, then this minimal polynomial is $`X^n - r`.
 
-Only the base `F` need be a field; `L` is an arbitrary `F`-algebra ring, so this also covers
-elements of noncommutative algebras, such as `i` in a quaternion algebra. -/
+Only the base {lean}`F` need be a field; {lean}`L` is an arbitrary {lean}`F`-algebra ring, so this
+also covers elements of noncommutative algebras, such as $`i` in a quaternion algebra. -/
 theorem minpoly_eq_X_pow_sub_C_of_pow_eq_of_natDegree_eq {F L : Type*} [Field F] [Ring L]
     [Algebra F L] {x : L} {n : ℕ} {r : F} (hn : n ≠ 0)
     (hxn : x ^ n = algebraMap F L r) (hdegree : (minpoly F x).natDegree = n) :
@@ -82,8 +86,8 @@ theorem exists_quadratic_relation_of_natDegree_minpoly_eq_two {K L : Type*} [Com
 end TauCeti.Algebra
 
 /-- The minimal polynomial of an integral non-zero-divisor over a nontrivial commutative ring has
-nonzero constant coefficient. Unlike `minpoly.coeff_zero_ne_zero`, neither the base ring nor the
-algebra need be a domain; integral units are the main example. -/
+nonzero constant coefficient. Unlike {name}`minpoly.coeff_zero_ne_zero`, neither the base ring nor
+the algebra need be a domain; integral units are the main example. -/
 theorem minpoly.coeff_zero_ne_zero_of_mem_nonZeroDivisors {A B : Type*} [CommRing A]
     [Nontrivial A] [Ring B] [Algebra A B] {x : B} (hx : IsIntegral A x) (hx₀ : x ∈ B⁰) :
     (minpoly A x).coeff 0 ≠ 0 := by
@@ -98,9 +102,9 @@ theorem minpoly.coeff_zero_ne_zero_of_mem_nonZeroDivisors {A B : Type*} [CommRin
       rwa [← h, map_mul, aeval_X] at hmx
   exact (degree_divX_lt hm.ne_zero).not_ge (minpoly.min A x hq hX)
 
-/-- A root, in a domain `L` that is a faithful `k`-algebra, of the minimal polynomial over a
-commutative ring `k` of a non-zero-divisor `x` of a ring `A` is nonzero: the constant coefficient
-of `minpoly k x` is nonzero. -/
+/-- A root, in a domain {lean}`L` that is a faithful {lean}`k`-algebra, of the minimal polynomial
+over a commutative ring {lean}`k` of a non-zero-divisor {lean}`x` of a ring {lean}`A` is nonzero:
+the constant coefficient of {lean}`minpoly k x` is nonzero. -/
 theorem minpoly.ne_zero_of_mem_rootSet {k A L : Type*} [CommRing k] [Ring A] [Algebra k A]
     [CommRing L] [IsDomain L] [Algebra k L] [FaithfulSMul k L] {x : A}
     (hx0 : x ∈ nonZeroDivisors A) {w : L} (hw : w ∈ (minpoly k x).rootSet L) : w ≠ 0 := by
@@ -112,9 +116,9 @@ theorem minpoly.ne_zero_of_mem_rootSet {k A L : Type*} [CommRing k] [Ring A] [Al
   exact minpoly.coeff_zero_ne_zero_of_mem_nonZeroDivisors hx hx0
     ((FaithfulSMul.algebraMap_eq_zero_iff k L).1 h)
 
-/-- If `(x - a) ^ n = 0` but `(x - a) ^ (n - 1) ≠ 0` for some `a` in the base field `K`, then the
-minimal polynomial of `x` over `K` is `(X - a) ^ n`. For `a = 0` this is the minimal polynomial
-`X ^ n` of a nilpotent element of nilpotency index `n`. -/
+/-- If $`(x - a)^n = 0` but $`(x - a)^{n - 1} \ne 0` for some {lean}`a` in the base field {lean}`K`,
+then the minimal polynomial of {lean}`x` over {lean}`K` is $`(X - a)^n`. For $`a = 0` this is the
+minimal polynomial $`X^n` of a nilpotent element of nilpotency index {lean}`n`. -/
 theorem minpoly.eq_X_sub_C_pow {K B : Type*} [Field K] [Ring B] [Algebra K B] {x : B} {a : K}
     {n : ℕ} (hn : (x - algebraMap K B a) ^ n = 0) (hn' : (x - algebraMap K B a) ^ (n - 1) ≠ 0) :
     minpoly K x = (X - C a) ^ n := by
@@ -129,8 +133,9 @@ theorem minpoly.eq_X_sub_C_pow {K B : Type*} [Field K] [Ring B] [Algebra K B] {x
   · refine absurd (pow_eq_zero_of_le (Nat.le_sub_one_of_lt hlt) ?_) hn'
     simpa [heq] using minpoly.aeval K x
 
-/-- The minimal polynomial of an integral element `x` of a domain over a field `K` does not vanish
-at every point of `K`: it has at most one root in `K`, namely `x` if `x` lies in `K`. -/
+/-- The minimal polynomial of an integral element {lean}`x` of a domain over a field {lean}`K` does
+not vanish at every point of {lean}`K`: it has at most one root in {lean}`K`, namely {lean}`x` if
+{lean}`x` lies in {lean}`K`. -/
 theorem minpoly.exists_eval_ne_zero {K B : Type*} [Field K] [Ring B] [IsDomain B] [Algebra K B]
     {x : B} (hx : IsIntegral K x) : ∃ c : K, (minpoly K x).eval c ≠ 0 := by
   by_contra! h

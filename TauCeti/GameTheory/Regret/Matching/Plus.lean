@@ -7,23 +7,27 @@ module
 
 public import TauCeti.GameTheory.Regret.Matching.Basic
 import TauCeti.Data.Fin.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regret matching+
 
 Regret matching+ replaces each negative action score by zero after every update.
 This state bounds the ordinary cumulative regret from above. Its squared norm grows by at most
-the sum of squared instantaneous regrets, giving the external regret bound `Δ √(n T)` for
-payoffs of range `Δ` over `n` actions and `T` rounds.
+the sum of squared instantaneous regrets, giving the external regret bound $`\Delta \sqrt{n T}` for
+payoffs of range $`\Delta` over $`n` actions and $`T` rounds.
 
-The state after `t` rounds depends only on the payoffs before `t`
-(`TauCeti.regretMatchingPlusState_congr`), so regret matching+ is an online algorithm,
-`TauCeti.regretMatchingPlus`, and `TauCeti.regret_regretMatchingPlus_play_le` gives its bound.
+The state after $`t` rounds depends only on the payoffs before $`t`
+({forward}`TauCeti.regretMatchingPlusState_congr`), so regret matching+ is an online algorithm,
+{forward}`TauCeti.regretMatchingPlus`, and {forward}`TauCeti.regret_regretMatchingPlus_play_le`
+gives its bound.
 
 ## References
 
-* O. Tammelin, *Solving large imperfect information games using CFR+*, 2014, Section 2.
-* O. Tammelin, N. Burch, M. Johanson and M. Bowling, *Solving heads-up limit Texas hold'em*,
+* O. Tammelin, _Solving large imperfect information games using CFR+_, 2014, Section 2.
+* O. Tammelin, N. Burch, M. Johanson and M. Bowling, _Solving heads-up limit Texas hold'em_,
   IJCAI 2015, Theorem 1.
 -/
 
@@ -59,7 +63,7 @@ theorem regretMatchingPlusState_succ (u : ℕ → ι → ℝ) (t : ℕ) (a : ι)
   | zero => simp
   | succ t => exact regretMatchingPlusState_succ u t a ▸ le_max_right _ _
 
-/-- The state after `t` rounds depends only on the payoffs before `t`. -/
+/-- The state after {lean}`t` rounds depends only on the payoffs before {lean}`t`. -/
 theorem regretMatchingPlusState_congr {u v : ℕ → ι → ℝ} {t : ℕ} (h : ∀ s < t, u s = v s) :
     regretMatchingPlusState u t = regretMatchingPlusState v t := by
   induction t with
@@ -69,13 +73,13 @@ theorem regretMatchingPlusState_congr {u v : ℕ → ι → ℝ} {t : ℕ} (h : 
     funext a
     rw [regretMatchingPlusState_succ, regretMatchingPlusState_succ, hQ, h t (Nat.lt_succ_self t)]
 
-/-- Regret matching+ as an online algorithm: at time `t` it plays the regret-matching strategy of
-the clipped state of the payoffs of the rounds `s < t`. -/
+/-- Regret matching+ as an online algorithm: at time {lean}`t` it plays the regret-matching strategy
+of the clipped state of the payoffs of the rounds $`s < t`. -/
 noncomputable def regretMatchingPlus : OnlineAlgorithm ι := fun t history ↦
   regretMatchingStrategy (regretMatchingPlusState (Function.extend Fin.val history 0) t)
 
-/-- Against the payoff sequence `u`, regret matching+ plays at time `t` the regret-matching
-strategy of the clipped state `regretMatchingPlusState u t`. -/
+/-- Against the payoff sequence {lean}`u`, regret matching+ plays at time {lean}`t` the
+regret-matching strategy of the clipped state {lean}`regretMatchingPlusState u t`. -/
 @[simp]
 theorem regretMatchingPlus_play (u : ℕ → ι → ℝ) (t : ℕ) :
     regretMatchingPlus.play u t = regretMatchingStrategy (regretMatchingPlusState u t) := by
@@ -111,8 +115,8 @@ theorem sum_regretMatchingPlusState_sq_le (u : ℕ → ι → ℝ) (T : ℕ) :
     simp only [max_eq_left (regretMatchingPlusState_nonneg u t _)] at h
     exact h.trans (add_le_add_left ih _)
 
-/-- If the payoffs in each round `t < T` differ by at most `Δ t`, the regret of regret
-matching+ against each action is at most `√(n ∑_{t<T} Δ t ^ 2)` for `n` actions. -/
+/-- If the payoffs in each round $`t < T` differ by at most $`\Delta t`, the regret of regret
+matching+ against each action is at most $`\sqrt{n \sum_{t<T} \Delta t^2}` for $`n` actions. -/
 theorem regret_regretMatchingStrategy_regretMatchingPlusState_le_of_ranges (u : ℕ → ι → ℝ)
     (Δ : ℕ → ℝ) {T : ℕ} (hu : ∀ t < T, ∀ a b, u t a - u t b ≤ Δ t) (a : ι) :
     regret (fun t ↦ regretMatchingStrategy (regretMatchingPlusState u t)) u T a ≤
@@ -121,8 +125,8 @@ theorem regret_regretMatchingStrategy_regretMatchingPlusState_le_of_ranges (u : 
   exact regret_le_sqrt_of_sum_sq_le (fun t _ ↦ regretMatchingStrategy_mem_simplex _) hu
     (regret_le_regretMatchingPlusState u T a) (sum_regretMatchingPlusState_sq_le u T)
 
-/-- For payoffs of range `Δ`, the regret of regret matching+ against each action after `T`
-rounds is at most `Δ √(n T)`, where `n` is the number of actions. -/
+/-- For payoffs of range {lean}`Δ`, the regret of regret matching+ against each action after
+{lean}`T` rounds is at most $`\Delta \sqrt{n T}`, where $`n` is the number of actions. -/
 theorem regret_regretMatchingStrategy_regretMatchingPlusState_le {Δ : ℝ} (u : ℕ → ι → ℝ)
     (hu : HasRange u Δ) (T : ℕ) (a : ι) :
     regret (fun t ↦ regretMatchingStrategy (regretMatchingPlusState u t)) u T a ≤
@@ -131,8 +135,9 @@ theorem regret_regretMatchingStrategy_regretMatchingPlusState_le {Δ : ℝ} (u :
   exact (regret_regretMatchingStrategy_regretMatchingPlusState_le_of_ranges u (fun _ ↦ Δ)
     (fun t _ ↦ hu.sub_le t) a).trans_eq (sqrt_mul_sum_range_const_sq hu.nonneg _ _)
 
-/-- For payoffs of range `Δ`, the online algorithm `regretMatchingPlus` has regret at most
-`Δ √(n T)` against every action after `T` rounds, where `n` is the number of actions. -/
+/-- For payoffs of range {lean}`Δ`, the online algorithm {name}`regretMatchingPlus` has regret at
+most $`\Delta \sqrt{n T}` against every action after {lean}`T` rounds, where $`n` is the number of
+actions. -/
 theorem regret_regretMatchingPlus_play_le {Δ : ℝ} (u : ℕ → ι → ℝ) (hu : HasRange u Δ) (T : ℕ)
     (a : ι) : regret (regretMatchingPlus.play u) u T a ≤ Δ * √(Fintype.card ι * T) := by
   simpa only [← regretMatchingPlus_play] using

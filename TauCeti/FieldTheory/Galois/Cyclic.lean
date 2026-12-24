@@ -10,13 +10,16 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.FieldTheory.Galois.FixedField
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic Galois extensions
 
-Let `L/F` be Galois. If one automorphism `σ` generates the whole Galois group by its
-integer powers, the extension is finite. For any intermediate field `M`, the power
-`σ ^ [M : F]` generates `Gal(L/M)`, fixes exactly `M` and has order `[L : M]`.
+Let $`L/F` be Galois. If one automorphism $`\sigma` generates the whole Galois group by its integer
+powers, the extension is finite. For any intermediate field $`M`, the power $`\sigma^{[M : F]}`
+generates $`\operatorname{Gal}(L/M)`, fixes exactly $`M` and has order $`[L : M]`.
 
 In a finite cyclic Galois extension, the degree of an intermediate field determines it.
 The Galois correspondence identifies this degree with the index of the fixing subgroup,
@@ -24,13 +27,13 @@ and a cyclic group has at most one subgroup of each index.
 
 ## Main results
 
-* `IsGalois.finiteDimensional_of_zpowers_eq_top` proves finiteness when the integer powers
+* {forward}`IsGalois.finiteDimensional_of_zpowers_eq_top` proves finiteness when the integer powers
   of a single automorphism exhaust the Galois group.
-* `IntermediateField.eq_iff_finrank_eq_of_isCyclic`: intermediate fields of a finite cyclic
+* {forward}`IntermediateField.eq_iff_finrank_eq_of_isCyclic`: intermediate fields of a finite cyclic
   Galois extension are equal if and only if they have the same degree.
-* `IntermediateField.zpowers_pow_finrank_eq_fixingSubgroup`: the degree of an intermediate field
-  gives the power of a generator fixing precisely that field.
-* `AlgEquiv.relativeGenerator`: the corresponding generator over any intermediate field,
+* {forward}`IntermediateField.zpowers_pow_finrank_eq_fixingSubgroup`: the degree of an intermediate
+  field gives the power of a generator fixing precisely that field.
+* {forward}`AlgEquiv.relativeGenerator`: the corresponding generator over any intermediate field,
   with fixed points given by the image of the intermediate field and order equal to the
   degree of the top step.
 -/
@@ -65,7 +68,7 @@ theorem zpowers_pow_finrank_eq_fixingSubgroup [IsGalois F L] (E : IntermediateFi
 
 end IntermediateField
 
-/-- A Galois extension is finite if every automorphism is an integer power of `σ`. -/
+/-- A Galois extension is finite if every automorphism is an integer power of {lean}`σ`. -/
 theorem IsGalois.finiteDimensional_of_zpowers_eq_top {F L : Type*} [Field F] [Field L]
     [Algebra F L] [IsGalois F L] (σ : Gal(L/F)) (hσ : Subgroup.zpowers σ = ⊤) :
     FiniteDimensional F L := by
@@ -116,7 +119,7 @@ noncomputable def relativeGenerator : Gal(L/M) :=
     σ.relativeGenerator M hσ x = (σ ^ finrank F M) x := by
   rw [relativeGenerator, ofCommutes_apply, coe_toRingEquiv]
 
-/-- The fixed points of the induced generator are precisely the scalars from `M`. -/
+/-- The fixed points of the induced generator are precisely the scalars from {lean}`M`. -/
 theorem relativeGenerator_apply_eq_self_iff (x : L) :
     σ.relativeGenerator M hσ x = x ↔ x ∈ (algebraMap M L).range := by
   rw [relativeGenerator_apply, pow_finrank_apply_eq_self_iff σ M hσ]

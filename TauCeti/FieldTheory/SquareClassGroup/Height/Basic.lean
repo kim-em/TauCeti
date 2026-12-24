@@ -13,57 +13,67 @@ public import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of a square class
 
-Let `R` be a Dedekind domain with fraction field `K`. The `v`-adic valuation of a unit `u` of `K`
-changes by an even number when `u` is multiplied by a square, so its parity is a function of the
-square class `[u] ∈ Kˣ ⧸ (Kˣ)²`. The **odd support** of `[u]` is the finite set of height-one
-primes `v` of `R` at which `ord_v u` is odd, and the **height** of `[u]` is the product of the
-absolute norms of these primes,
+Let $`R` be a Dedekind domain with fraction field $`K`. The $`v`-adic valuation of a unit $`u` of
+$`K` changes by an even number when $`u` is multiplied by a square, so its parity is a function of
+the square class $`[u] \in K^x / (K^x)^2`. The *odd support* of $`[u]` is the finite set of
+height-one primes $`v` of $`R` at which $`\operatorname{ord}_v u` is odd, and the *height* of $`[u]`
+is the product of the absolute norms of these primes,
 ```
 H([u]) = ∏_{v : ord_v u odd} N v.
 ```
-For `R = ℤ` the classes are represented by the squarefree integers `n`, and `H([n]) = |n|`; this is
-the height by which quadratic twists of an elliptic curve are ordered in arithmetic statistics. It
-is not the norm of a representative, nor the discriminant of `K(√u)`.
+For $`R = \mathbb{Z}` the classes are represented by the squarefree integers $`n`, and
+$`H([n]) = |n|`; this is the height by which quadratic twists of an elliptic curve are ordered in
+arithmetic statistics. It is not the norm of a representative, nor the discriminant of
+$`K(\sqrt{u})`.
 
 Since the odd support of a product is the symmetric difference of the odd supports, the classes of
-height one, those with every valuation even, are exactly the Selmer group `K(∅, 2)` of Mathlib's
-`IsDedekindDomain.selmerGroup`, and two classes have the same odd support exactly when their
-quotient lies in `K(∅, 2)`. When the residue rings of `R` are finite, a class of height at most `X`
-has its odd support among the finitely many primes of norm at most `X`, so if moreover `K(∅, 2)` is
-finite, only finitely many classes have height at most `X`: the height has the **Northcott
-property**. Over the ring of integers of a number field the residue rings are finite and `K(∅, 2)`
-is finite, by the class number theorem and Dirichlet's unit theorem.
+height one, those with every valuation even, are exactly the Selmer group $`K(\emptyset, 2)` of
+Mathlib's {name}`IsDedekindDomain.selmerGroup`, and two classes have the same odd support exactly
+when their quotient lies in $`K(\emptyset, 2)`. When the residue rings of $`R` are finite, a class
+of height at most $`X` has its odd support among the finitely many primes of norm at most $`X`, so
+if moreover $`K(\emptyset, 2)` is finite, only finitely many classes have height at most $`X`: the
+height has the *Northcott property*. Over the ring of integers of a number field the residue rings
+are finite and $`K(\emptyset, 2)` is finite, by the class number theorem and Dirichlet's unit
+theorem.
 
 ## Main definitions
 
-* `TauCeti.oddSupport R u`: the height-one primes of `R` at which the unit `u` has odd valuation.
-* `TauCeti.SquareClassGroup.oddSupport R t`: the odd support of a square class.
-* `TauCeti.SquareClassGroup.height R t`: the product of the absolute norms of the odd-support
-  primes of a square class.
+* {forward}`TauCeti.oddSupport` applied to $`R` and $`u`: the height-one primes of $`R` at which the
+  unit $`u` has odd valuation.
+* {forward}`TauCeti.SquareClassGroup.oddSupport` applied to $`R` and $`t`: the odd support of a
+  square class.
+* {forward}`TauCeti.SquareClassGroup.height` applied to $`R` and $`t`: the product of the absolute
+  norms of the odd-support primes of a square class.
 
 ## Main results
 
-* `TauCeti.oddSupport_finite`, `TauCeti.oddSupport_mul`, `TauCeti.oddSupport_mul_sq`: the odd
-  support is finite, turns products into symmetric differences and ignores square factors.
-* `TauCeti.oddSupport_subset_iff_mk_mem_selmerGroup`: a unit has odd support inside `S` iff its
-  class lies in the Selmer group `K(S, 2)`.
-* `TauCeti.oddSupport_eq_empty_iff_mk_mem_selmerGroup` and
-  `TauCeti.oddSupport_eq_oddSupport_iff_mk_div_mem_selmerGroup`: a unit has empty odd support iff
-  its class lies in `K(∅, 2)`, and the fibres of the odd support are the cosets of `K(∅, 2)`.
-* `TauCeti.SquareClassGroup.valuationOfNeZeroMod_two_squareClass`: Mathlib's
-  `valuationOfNeZeroMod v 2` of a square class `[u]` is the valuation of `u` modulo two.
-* `TauCeti.SquareClassGroup.height_eq_one_iff`: a class has height one iff its odd support is
-  empty, and `TauCeti.SquareClassGroup.height_squareClass_eq_one_iff_mk_mem_selmerGroup` reads this
-  as membership in `K(∅, 2)`.
-* `TauCeti.SquareClassGroup.height_add_le`: the height is submultiplicative.
-* `TauCeti.SquareClassGroup.northcott_height`: if `R` has finite quotients and `K(∅, 2)` is
-  finite, the height is Northcott.
-* `TauCeti.SquareClassGroup.instNorthcottHeightRingOfIntegers`: the height on the square classes
-  of a number field is Northcott.
+* {forward}`TauCeti.oddSupport_finite`, {forward}`TauCeti.oddSupport_mul`,
+  {forward}`TauCeti.oddSupport_mul_sq`: the odd support is finite, turns products into symmetric
+  differences and ignores square factors.
+* {forward}`TauCeti.oddSupport_subset_iff_mk_mem_selmerGroup`: a unit has odd support inside $`S`
+  iff its class lies in the Selmer group $`K(S, 2)`.
+* {forward}`TauCeti.oddSupport_eq_empty_iff_mk_mem_selmerGroup` and
+  {forward}`TauCeti.oddSupport_eq_oddSupport_iff_mk_div_mem_selmerGroup`: a unit has empty odd
+  support iff its class lies in $`K(\emptyset, 2)`, and the fibres of the odd support are the cosets
+  of $`K(\emptyset, 2)`.
+* {forward}`TauCeti.SquareClassGroup.valuationOfNeZeroMod_two_squareClass`: Mathlib's
+  $`\operatorname{valuationOfNeZeroMod}(v, 2)` of a square class $`[u]` is the valuation of $`u`
+  modulo two.
+* {forward}`TauCeti.SquareClassGroup.height_eq_one_iff`: a class has height one iff its odd support
+  is empty, and {forward}`TauCeti.SquareClassGroup.height_squareClass_eq_one_iff_mk_mem_selmerGroup`
+  reads this as membership in $`K(\emptyset, 2)`.
+* {forward}`TauCeti.SquareClassGroup.height_add_le`: the height is submultiplicative.
+* {forward}`TauCeti.SquareClassGroup.northcott_height`: if $`R` has finite quotients and
+  $`K(\emptyset, 2)` is finite, the height is Northcott.
+* {forward}`TauCeti.SquareClassGroup.instNorthcottHeightRingOfIntegers`: the height on the square
+  classes of a number field is Northcott.
 
 ## References
 
@@ -85,8 +95,8 @@ variable (R : Type*) [CommRing R] [IsDedekindDomain R]
 
 /-! ### The odd support of a unit -/
 
-/-- The **odd support** of a unit `u` of the fraction field of a Dedekind domain `R`: the
-height-one primes `v` of `R` at which the `v`-adic valuation of `u` is odd. -/
+/-- The *odd support* of a unit {lean}`u` of the fraction field of a Dedekind domain {lean}`R`: the
+height-one primes $`v` of {lean}`R` at which the $`v`-adic valuation of {lean}`u` is odd. -/
 def oddSupport (u : Kˣ) : Set (HeightOneSpectrum R) :=
   {v | Odd (Multiplicative.toAdd (v.valuationOfNeZero u))}
 
@@ -115,13 +125,13 @@ theorem oddSupport_mul (u w : Kˣ) :
   simp only [Set.mem_symmDiff, mem_oddSupport, map_mul, toAdd_mul, Int.odd_iff]
   omega
 
-/-- The unit `1` has empty odd support. -/
+/-- The unit $`1` has empty odd support. -/
 @[simp]
 theorem oddSupport_one : oddSupport R (1 : Kˣ) = ∅ := by
   ext v
   simp
 
-/-- The unit `-1` has empty odd support. -/
+/-- The unit $`-1` has empty odd support. -/
 @[simp]
 theorem oddSupport_neg_one : oddSupport R (-1 : Kˣ) = ∅ := by
   ext v
@@ -148,8 +158,8 @@ theorem oddSupport_sq (y : Kˣ) : oddSupport R (y ^ 2) = ∅ := by
 theorem oddSupport_mul_sq (u y : Kˣ) : oddSupport R (u * y ^ 2) = oddSupport R u := by
   rw [oddSupport_mul, oddSupport_sq, ← Set.bot_eq_empty, symmDiff_bot]
 
-/-- A unit has odd support inside `S` exactly when its class in `Kˣ ⧸ (Kˣ)²` lies in the Selmer
-group `K(S, 2)`, the classes whose valuations are even at every prime outside `S`. -/
+/-- A unit has odd support inside {lean}`S` exactly when its class in $`K^x / (K^x)^2` lies in the
+Selmer group $`K(S, 2)`, the classes whose valuations are even at every prime outside {lean}`S`. -/
 theorem oddSupport_subset_iff_mk_mem_selmerGroup {S : Set (HeightOneSpectrum R)} (u : Kˣ) :
     oddSupport R u ⊆ S ↔
       (QuotientGroup.mk u : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) ∈
@@ -159,16 +169,16 @@ theorem oddSupport_subset_iff_mk_mem_selmerGroup {S : Set (HeightOneSpectrum R)}
     Int.not_odd_iff_even, even_iff_two_dvd, Nat.cast_ofNat,
     HeightOneSpectrum.toAdd_valuationOfNeZero_eq_log]
 
-/-- A unit has empty odd support exactly when its class in `Kˣ ⧸ (Kˣ)²` lies in the Selmer group
-`K(∅, 2)`, the classes whose valuations are all even. -/
+/-- A unit has empty odd support exactly when its class in $`K^x / (K^x)^2` lies in the Selmer group
+$`K(\emptyset, 2)`, the classes whose valuations are all even. -/
 theorem oddSupport_eq_empty_iff_mk_mem_selmerGroup (u : Kˣ) :
     oddSupport R u = ∅ ↔
       (QuotientGroup.mk u : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) ∈
         selmerGroup (R := R) (K := K) (S := ∅) (n := 2) := by
   rw [← Set.subset_empty_iff, oddSupport_subset_iff_mk_mem_selmerGroup]
 
-/-- **The fibres of the odd support are the cosets of `K(∅, 2)`**: two units have the same odd
-support exactly when the class of their quotient lies in the Selmer group `K(∅, 2)`. -/
+/-- *The fibres of the odd support are the cosets of $`K(\emptyset, 2)`*: two units have the same
+odd support exactly when the class of their quotient lies in the Selmer group $`K(\emptyset, 2)`. -/
 theorem oddSupport_eq_oddSupport_iff_mk_div_mem_selmerGroup (u w : Kˣ) :
     oddSupport R u = oddSupport R w ↔
       (QuotientGroup.mk (u / w) : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) ∈
@@ -189,8 +199,8 @@ namespace SquareClassGroup
 
 variable (R)
 
-/-- The **odd support** of a square class `t ∈ Kˣ ⧸ (Kˣ)²`: the height-one primes of `R` at which
-a representative of `t` has odd valuation. -/
+/-- The *odd support* of a square class $`t \in K^x / (K^x)^2`: the height-one primes of {lean}`R`
+at which a representative of {lean}`t` has odd valuation. -/
 def oddSupport (t : SquareClassGroup K) : Set (HeightOneSpectrum R) :=
   Quotient.liftOn' t (fun u : Additive Kˣ ↦ TauCeti.oddSupport R u.toMul)
     fun a b hab ↦ oddSupport_eq_of_squareClass_eq <| by
@@ -205,8 +215,9 @@ theorem oddSupport_squareClass (u : Kˣ) :
     (squareClass u).oddSupport R = TauCeti.oddSupport R u := by
   rw [squareClass_def, oddSupport, QuotientAddGroup.mk, Quotient.liftOn'_mk'', toMul_ofMul]
 
-/-- The `v`-adic valuation modulo two of a square class, read through Mathlib's
-`valuationOfNeZeroMod v 2` on `Kˣ ⧸ (Kˣ)²`, is the valuation of a representative modulo two. -/
+/-- The {lean}`v`-adic valuation modulo two of a square class, read through Mathlib's
+$`\operatorname{valuationOfNeZeroMod}(v, 2)` on $`K^x / (K^x)^2`, is the valuation of a
+representative modulo two. -/
 theorem valuationOfNeZeroMod_two_squareClass (v : HeightOneSpectrum R) (u : Kˣ) :
     v.valuationOfNeZeroMod 2
         (quotientRangePowMonoidHomEquiv.symm (Multiplicative.ofAdd (squareClass u))) =
@@ -233,10 +244,11 @@ theorem oddSupport_add (s t : SquareClassGroup K) :
 
 variable (R)
 
-/-- The **height** of a square class `t ∈ Kˣ ⧸ (Kˣ)²`: the product of the absolute norms of the
-primes of its odd support, `H(t) = ∏_{v : ord_v t odd} N v`. It is positive when the residue rings
-of `R` are finite (`height_pos`); otherwise a prime with infinite residue ring has absolute norm
-`0`, and so do the classes with that prime in their odd support. -/
+/-- The *height* of a square class $`t \in K^x / (K^x)^2`: the product of the absolute norms of the
+primes of its odd support, $`H(t) = \prod_{v \,:\, \operatorname{ord}_v(t) \text{ odd}} N(v)`. It is
+positive when the residue rings of {lean}`R` are finite ({forward}`height_pos`); otherwise a prime
+with infinite residue ring has absolute norm $`0`, and so do the classes with that prime in their
+odd support. -/
 noncomputable def height (t : SquareClassGroup K) : ℕ :=
   ∏ᶠ v ∈ t.oddSupport R, Ideal.absNorm v.asIdeal
 
@@ -258,8 +270,8 @@ theorem height_eq_prod (t : SquareClassGroup K) :
 theorem height_zero : height R (0 : SquareClassGroup K) = 1 := by
   rw [height, oddSupport_zero, finprod_mem_empty]
 
-/-- **The height of a sum of square classes**: `H(s + t) · g² = H(s) · H(t)`, where `g` is the
-product of the absolute norms of the primes in both odd supports. -/
+/-- *The height of a sum of square classes*: $`H(s + t) \cdot g^2 = H(s) \cdot H(t)`, where $`g` is
+the product of the absolute norms of the primes in both odd supports. -/
 theorem height_add_mul_sq (s t : SquareClassGroup K) :
     height R (s + t) * (∏ᶠ v ∈ s.oddSupport R ∩ t.oddSupport R, Ideal.absNorm v.asIdeal) ^ 2 =
       height R s * height R t := by
@@ -281,14 +293,14 @@ theorem height_eq_one_iff (t : SquareClassGroup K) : height R t = 1 ↔ t.oddSup
   have := Ideal.absNorm_eq_one_iff.not.mpr v.isPrime.ne_top
   tauto
 
-/-- **The square classes of height one are the Selmer group `K(∅, 2)`.** -/
+/-- *The square classes of height one are the Selmer group $`K(\emptyset, 2)`.* -/
 theorem height_squareClass_eq_one_iff_mk_mem_selmerGroup (u : Kˣ) :
     height R (squareClass u) = 1 ↔
       (QuotientGroup.mk u : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) ∈
         selmerGroup (R := R) (K := K) (S := ∅) (n := 2) := by
   rw [height_eq_one_iff, oddSupport_squareClass, oddSupport_eq_empty_iff_mk_mem_selmerGroup]
 
-/-- If `K(∅, 2)` is finite, only finitely many square classes have empty odd support. -/
+/-- If $`K(\emptyset, 2)` is finite, only finitely many square classes have empty odd support. -/
 private theorem finite_setOf_oddSupport_eq_empty
     [Finite (selmerGroup (R := R) (K := K) (S := ∅) (n := 2))] :
     {t : SquareClassGroup K | t.oddSupport R = ∅}.Finite := by
@@ -305,7 +317,7 @@ theorem height_pos (t : SquareClassGroup K) : 0 < height R t := by
   rw [height_eq_prod]
   exact Finset.prod_pos fun v _ ↦ (NumberField.HeightOneSpectrum.one_lt_absNorm v).trans' one_pos
 
-/-- **The height is submultiplicative**: `H(s + t) ≤ H(s) · H(t)`. -/
+/-- *The height is submultiplicative*: $`H(s + t) \le H(s) \cdot H(t)`. -/
 theorem height_add_le (s t : SquareClassGroup K) : height R (s + t) ≤ height R s * height R t := by
   rw [← height_add_mul_sq s t]
   exact Nat.le_mul_of_pos_right _ (pow_pos (one_le_finprod' fun v ↦ one_le_finprod' fun _ ↦
@@ -318,9 +330,9 @@ theorem absNorm_le_height {t : SquareClassGroup K} {v : HeightOneSpectrum R}
   rw [height_eq_prod]
   exact Finset.dvd_prod_of_mem _ ((t.oddSupport_finite (R := R)).mem_toFinset.mpr hv)
 
-/-- **The height of a square class is Northcott**: if `R` has finite residue rings and the
-Selmer group `K(∅, 2)` is finite, only finitely many square classes have height at most any given
-bound. -/
+/-- *The height of a square class is Northcott*: if {lean}`R` has finite residue rings and the
+Selmer group $`K(\emptyset, 2)` is finite, only finitely many square classes have height at most any
+given bound. -/
 theorem northcott_height [Finite (selmerGroup (R := R) (K := K) (S := ∅) (n := 2))] :
     Northcott (height R : SquareClassGroup K → ℕ) := by
   -- The odd support of a class of bounded height lies among the finitely many primes of bounded
@@ -344,7 +356,7 @@ theorem northcott_height [Finite (selmerGroup (R := R) (K := K) (S := ∅) (n :=
     symmDiff_eq_bot]
   exact ht
 
-/-- **The height of a square class of a number field is Northcott**: a number field has only
+/-- *The height of a square class of a number field is Northcott*: a number field has only
 finitely many square classes of height at most any given bound. -/
 instance instNorthcottHeightRingOfIntegers (F : Type*) [Field F] [NumberField F] :
     Northcott (height (NumberField.RingOfIntegers F) : SquareClassGroup F → ℕ) :=

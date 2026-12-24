@@ -9,53 +9,60 @@ public import Mathlib.RingTheory.Polynomial.IsIntegral
 public import TauCeti.FieldTheory.IntermediateField.LinearDisjoint
 
 import Mathlib.FieldTheory.PrimitiveElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials over a relatively algebraically closed base field
 
-Let `F / k` be a field extension in which `k` is relatively algebraically closed, that is,
-`IsIntegrallyClosedIn k F` — equivalently `algebraicClosure k F = ⊥` — and let `E` be a further
-commutative `F`-algebra.  An element `x` of `E` algebraic over `k` then has the same minimal
-polynomial over `F` as over `k`: the coefficients of `minpoly F x` are integral over `k`, because
-that polynomial divides the monic polynomial `(minpoly k x).map (algebraMap k F)`, and relative
-algebraic closedness puts them back into `k`.
+Let $`F / k` be a field extension in which $`k` is relatively algebraically closed, that is,
+{name}`IsIntegrallyClosedIn` holds for $`k` in $`F` — equivalently
+$`\operatorname{algebraicClosure}(k, F) = \bot` (see {name}`algebraicClosure`) — and let $`E` be a
+further commutative $`F`-algebra.  An element $`x` of $`E` algebraic over $`k` then has the same
+minimal polynomial over $`F` as over $`k`: the coefficients of $`\operatorname{minpoly}_F(x)` are
+integral over $`k`, because that polynomial divides the monic polynomial
+$`\operatorname{map}_{k \to F}(\operatorname{minpoly}_k(x))`, the image of
+$`\operatorname{minpoly}_k(x)` under {name}`algebraMap`, and relative algebraic closedness puts
+them back into $`k`.
 
-Consequently, for `E` a field, `F⟮x⟯ / F` and `k⟮x⟯ / k` have the same degree.  This is the
-mechanism behind the degree behaviour of a constant field extension: adjoining constants to `F`
-costs exactly what adjoining them to `k` costs. More strongly, every separable extension
-of `k` inside `E` is linearly disjoint from `F`, and a linearly independent family of separable
-constants over `k` stays linearly independent over `F`.  Linear disjointness also shows that the
-compositum `F · k'` with a separable extension `k'` of `k` acquires no new separable constants: an
-element of `F · k'` separable over `k'` already lies in `k'`.
+Consequently, for $`E` a field, $`F(x) / F` and $`k(x) / k` have the same degree.  This is the
+mechanism behind the degree behaviour of a constant field extension: adjoining constants to $`F`
+costs exactly what adjoining them to $`k` costs. More strongly, every separable extension
+of $`k` inside $`E` is linearly disjoint from $`F`, and a linearly independent family of separable
+constants over $`k` stays linearly independent over $`F`.  Linear disjointness also shows that the
+compositum $`F \cdot k'` with a separable extension $`k'` of $`k` acquires no new separable
+constants: an element of $`F \cdot k'` separable over $`k'` already lies in $`k'`.
 
 ## Main results
 
-* `TauCeti.minpoly.map_algebraMap_of_isIntegrallyClosedIn`: `minpoly F x` is the image of
-  `minpoly k x`.
-* `TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn`
-  : `[F⟮x⟯ : F] = [k⟮x⟯ : k]`.
-* `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`: a separable extension of `k` inside
-  a common overfield is linearly disjoint from `F`.
-* `TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn`: a linearly independent
-  family of separable elements stays linearly independent after extending scalars from `k` to `F`.
-* `TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn_of_isSeparable`: a linearly
-  independent family in `F` stays linearly independent after extending scalars from `k` to a
-  separable extension `k'`.
-* `TauCeti.relfinrank_sup_adjoin_simple_eq_relfinrank_adjoin_simple_of_isIntegrallyClosedIn`:
-  `[F · k' : k'(x)] = [F : k(x)]` for `x ∈ F` and finite separable `k'/k`.
-* `TauCeti.IntermediateField.eq_of_le_of_adjoin_le_of_isIntegrallyClosedIn`: a finite separable
-  extension of `k` inside `E` is determined by its compositum with `F`.
-* `TauCeti.mem_range_algebraMap_of_mem_adjoin_of_isSeparable_of_isIntegrallyClosedIn`: an element
-  of the compositum `F · k'` separable over `k'` lies in `k'`.
+* {forward}`TauCeti.minpoly.map_algebraMap_of_isIntegrallyClosedIn`:
+  $`\operatorname{minpoly}_F(x)` is the image of $`\operatorname{minpoly}_k(x)`.
+* {forward}`TauCeti.IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn`:
+  $`[F(x) : F] = [k(x) : k]`.
+* {forward}`TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`: a separable extension of
+  $`k` inside a common overfield is linearly disjoint from $`F`.
+* {forward}`TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn`: a linearly
+  independent family of separable elements stays linearly independent after extending scalars
+  from $`k` to $`F`.
+* {forward}`TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn_of_isSeparable`: a
+  linearly independent family in $`F` stays linearly independent after extending scalars from $`k`
+  to a separable extension $`k'`.
+* {forward}`TauCeti.relfinrank_sup_adjoin_simple_eq_relfinrank_adjoin_simple_of_isIntegrallyClosedIn`:
+  $`[F \cdot k' : k'(x)] = [F : k(x)]` for $`x \in F` and finite separable $`k' / k`.
+* {forward}`TauCeti.IntermediateField.eq_of_le_of_adjoin_le_of_isIntegrallyClosedIn`: a finite
+  separable extension of $`k` inside $`E` is determined by its compositum with $`F`.
+* {forward}`TauCeti.mem_range_algebraMap_of_mem_adjoin_of_isSeparable_of_isIntegrallyClosedIn`: an
+  element of the compositum $`F \cdot k'` separable over $`k'` lies in $`k'`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.6.  This is the field theory behind the persistence of linear independence under a
   constant field extension (Proposition 3.6.1(b)) and behind the determination of the constant
   field of a constant field extension (Proposition 3.6.1(a)) and the degree identity
   (Proposition 3.6.1(c)); it is stated here for an arbitrary
-  extension `F / k` with `k` relatively algebraically closed, with no function field involved.
+  extension $`F / k` with $`k` relatively algebraically closed, with no function field involved.
 -/
 
 public section
@@ -72,12 +79,13 @@ section CommRing
 
 variable [CommRing E] [Algebra k E] [Algebra F E] [IsScalarTower k F E]
 
-/-- If `k` is relatively algebraically closed in `F`, then an element of an extension of `F` that
-is algebraic over `k` has the same minimal polynomial over `F` as over `k`.
+/-- If {lean}`k` is relatively algebraically closed in {lean}`F`, then an element of an extension of
+{lean}`F` that is algebraic over {lean}`k` has the same minimal polynomial over {lean}`F` as over
+{lean}`k`.
 
-Without the hypothesis only the divisibility `minpoly F x ∣ (minpoly k x).map (algebraMap k F)`
-holds; the content is that the coefficients of the left-hand factor, being integral over `k` and
-lying in `F`, are constants. -/
+Without the hypothesis only the divisibility
+{lean}`minpoly F x ∣ (minpoly k x).map (algebraMap k F)` holds; the content is that the coefficients
+of the left-hand factor, being integral over {lean}`k` and lying in {lean}`F`, are constants. -/
 theorem minpoly.map_algebraMap_of_isIntegrallyClosedIn (hex : IsIntegrallyClosedIn k F) {x : E}
     (hx : IsIntegral k x) : (minpoly k x).map (algebraMap k F) = minpoly F x := by
   -- make the exactness hypothesis available to instance search
@@ -94,8 +102,9 @@ section Field
 
 variable [Field E] [Algebra k E] [Algebra F E] [IsScalarTower k F E]
 
-/-- If `k` is relatively algebraically closed in `F`, then adjoining an element algebraic over `k`
-to `F` raises the degree by exactly as much as adjoining it to `k` does. -/
+/-- If {lean}`k` is relatively algebraically closed in {lean}`F`, then adjoining an element
+algebraic over {lean}`k` to {lean}`F` raises the degree by exactly as much as adjoining it to
+{lean}`k` does. -/
 theorem IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIntegrallyClosedIn
     (hex : IsIntegrallyClosedIn k F) {x : E} (hx : IsIntegral k x) :
     Module.finrank F F⟮x⟯ = Module.finrank k k⟮x⟯ := by
@@ -103,10 +112,11 @@ theorem IntermediateField.finrank_adjoin_simple_eq_finrank_adjoin_simple_of_isIn
     ← minpoly.map_algebraMap_of_isIntegrallyClosedIn hex hx,
     Polynomial.natDegree_map_eq_of_injective (algebraMap k F).injective]
 
-/-! ### Linear disjointness from a separable extension -/
+/-! # Linear disjointness from a separable extension -/
 
-/-- The finite-dimensional case of `TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`,
-for an intermediate field of `E / k`. -/
+/-- The finite-dimensional case of
+{forward}`TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`, for an intermediate field of
+$`E / k`. -/
 private theorem linearDisjoint_of_isIntegrallyClosedIn_of_finiteDimensional
     (hex : IsIntegrallyClosedIn k F) (K : IntermediateField k E) [FiniteDimensional k K]
     [Algebra.IsSeparable k K] : K.LinearDisjoint F := by
@@ -129,12 +139,13 @@ private theorem linearDisjoint_of_isIntegrallyClosedIn_of_finiteDimensional
 variable {k' : Type*} [Field k'] [Algebra k k'] [Algebra k' E]
 variable [IsScalarTower k k' E]
 
-/-- A separable extension `k'` of a relatively algebraically closed field `k` is linearly
-disjoint from `F` inside any common overfield `E`.
+/-- A separable extension {lean}`k'` of a relatively algebraically closed field {lean}`k` is
+linearly disjoint from {lean}`F` inside any common overfield {lean}`E`.
 
-Consequently the compositum of `F` and `k'` inside `E` behaves like `F ⊗[k] k'`: for finite
-`k' / k` it has degree `[k' : k]` over `F`. This is the field-theoretic content of Stichtenoth,
-Proposition 3.6.1(b), for separable constant field extensions. -/
+Consequently the compositum of {lean}`F` and {lean}`k'` inside {lean}`E` behaves like
+$`F \otimes_{k} k'`: for finite $`k' / k` it has degree $`[k' : k]` over {lean}`F`. This is the
+field-theoretic content of Stichtenoth, Proposition 3.6.1(b), for separable constant field
+extensions. -/
 theorem linearDisjoint_fieldRange_of_isIntegrallyClosedIn
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsSeparable k k'] :
     (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint F :=
@@ -147,8 +158,9 @@ theorem linearDisjoint_fieldRange_of_isIntegrallyClosedIn
       AlgEquiv.Algebra.isSeparable e
     exact linearDisjoint_of_isIntegrallyClosedIn_of_finiteDimensional hex _
 
-/-- A linearly independent family of separable elements over a relatively algebraically closed
-field `k` remains linearly independent after extending scalars to `F` inside a common overfield.
+/-- A linearly independent family of separable elements over a relatively algebraically closed field
+{lean}`k` remains linearly independent after extending scalars to {lean}`F` inside a common
+overfield.
 
 For an algebraic function field and a separable constant field extension, this is Stichtenoth,
 Proposition 3.6.1(b). -/
@@ -177,26 +189,26 @@ theorem linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn
     (linearDisjoint_of_isIntegrallyClosedIn_of_finiteDimensional hex K₀) hw
   exact h
 
-/-- **Linear independence over `k` persists over a separable extension `k'`** (Stichtenoth,
-Proposition 3.6.1(b)): if `k` is relatively algebraically closed in `F` and `k' / k` is separable,
-then a family of elements of `F` linearly independent over `k` stays linearly independent over
-`k'` inside a common overfield `E`.
+/-- *Linear independence over {lean}`k` persists over a separable extension {lean}`k'`*
+(Stichtenoth, Proposition 3.6.1(b)): if {lean}`k` is relatively algebraically closed in {lean}`F`
+and $`k' / k` is separable, then a family of elements of {lean}`F` linearly independent over
+{lean}`k` stays linearly independent over {lean}`k'` inside a common overfield {lean}`E`.
 
-This is the companion of `TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn`,
-which extends scalars on the other side of the linearly disjoint pair `F`, `k'`. -/
+This is the companion of {name}`TauCeti.linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn`,
+which extends scalars on the other side of the linearly disjoint pair {lean}`F`, {lean}`k'`. -/
 theorem linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn_of_isSeparable
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsSeparable k k'] {ι : Type*} {v : ι → F}
     (hv : LinearIndependent k v) : LinearIndependent k' (algebraMap F E ∘ v) :=
   (linearDisjoint_fieldRange_of_isIntegrallyClosedIn hex).linearIndependent_algebraMap_comp hv
 
-/-! ### Constants of the compositum -/
+/-! # Constants of the compositum -/
 
-/-- **A finite separable extension of a relatively algebraically closed field is determined by its
-compositum with `F`**: if `K₀ ≤ K₁` are finite separable extensions of `k` inside `E` and the
-compositum `F · K₁` is contained in `F · K₀`, then `K₀ = K₁`.
+/-- *A finite separable extension of a relatively algebraically closed field is determined by its
+compositum with {lean}`F`*: if $`K_0 \le K_1` are finite separable extensions of {lean}`k` inside
+{lean}`E` and the compositum $`F \cdot K_1` is contained in $`F \cdot K_0`, then $`K_0 = K_1`.
 
-Linear disjointness gives `[F · Kᵢ : F] = [Kᵢ : k]`, so the two composita being equal forces the two
-degrees over `k` to agree. -/
+Linear disjointness gives $`[F \cdot K_i : F] = [K_i : k]`, so the two composita being equal forces
+the two degrees over {lean}`k` to agree. -/
 theorem IntermediateField.eq_of_le_of_adjoin_le_of_isIntegrallyClosedIn
     (hex : IsIntegrallyClosedIn k F) {K₀ K₁ : IntermediateField k E} [FiniteDimensional k K₁]
     [Algebra.IsSeparable k K₁] (hle : K₀ ≤ K₁)
@@ -211,14 +223,14 @@ theorem IntermediateField.eq_of_le_of_adjoin_le_of_isIntegrallyClosedIn
   refine eq_of_le_of_finrank_eq hle (congrArg Cardinal.toNat ?_)
   rw [← h₀, ← h₁, le_antisymm (adjoin.mono F _ _ hle) h]
 
-/-- **A separable constant of the compositum `F · k'` is a constant of `k'`**: if `k` is relatively
-algebraically closed in `F` and `k' / k` is separable algebraic, then every element of the
-compositum of `F` and `k'` inside a common overfield `E` that is separable over `k'` already lies
-in `k'`.
+/-- *A separable constant of the compositum $`F \cdot k'` is a constant of {lean}`k'`*: if {lean}`k`
+is relatively algebraically closed in {lean}`F` and $`k' / k` is separable algebraic, then every
+element of the compositum of {lean}`F` and {lean}`k'` inside a common overfield {lean}`E` that is
+separable over {lean}`k'` already lies in {lean}`k'`.
 
 For an algebraic function field and a separable constant field extension, this is the content of
 Stichtenoth, Proposition 3.6.1(a), stated with separability of the constant in place of
-perfectness of `k`; over a perfect `k` every constant is separable. -/
+perfectness of {lean}`k`; over a perfect {lean}`k` every constant is separable. -/
 theorem mem_range_algebraMap_of_mem_adjoin_of_isSeparable_of_isIntegrallyClosedIn
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsSeparable k k'] {z : E}
     (hz : z ∈ adjoin F (Set.range (algebraMap k' E))) (hsep : IsSeparable k' z) :
@@ -247,14 +259,16 @@ theorem mem_range_algebraMap_of_mem_adjoin_of_isSeparable_of_isIntegrallyClosedI
     adjoin_le_iff.2 (by rwa [AlgHom.coe_fieldRange, IsScalarTower.coe_toAlgHom'])
   exact AlgHom.mem_fieldRange.1 (hle (heq ▸ subset_adjoin k _ (Set.mem_insert z _)))
 
-/-- For `k` relatively algebraically closed in `F`, `A/k` finite separable, and `E = A · F`
-(inside `E`), the degrees satisfy `[E : A(x)] = [F : k(x)]` for every `x ∈ F`.
-This is the finite separable case of Stichtenoth, *Algebraic Function Fields and Codes*, second
-edition, Proposition 3.6.1(c).
+/-- For {lean}`k` relatively algebraically closed in {lean}`F`, $`A/k` finite separable, and
+$`E = A \cdot F` (inside {lean}`E`), the degrees satisfy $`[E : A(x)] = [F : k(x)]` for every
+$`x \in F`. This is the finite separable case of Stichtenoth, _Algebraic Function Fields and Codes_,
+second edition, Proposition 3.6.1(c).
 
-For the scalar-tower formulation with `constantCompositum`, see
-`TauCeti.finrank_over_adjoin_simple_eq_of_constantCompositum_eq_top` in
-`TauCeti.FieldTheory.FunctionField.ConstantExtension.Degree`. -/
+For the scalar-tower formulation with
+{name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Degree")}`TauCeti.constantCompositum`,
+see
+{name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Degree")}`TauCeti.finrank_over_adjoin_simple_eq_of_constantCompositum_eq_top`
+in {module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.Degree`. -/
 theorem relfinrank_sup_adjoin_simple_eq_relfinrank_adjoin_simple_of_isIntegrallyClosedIn
     (hex : IsIntegrallyClosedIn k F) (A : IntermediateField k E)
     [FiniteDimensional k A] [Algebra.IsSeparable k A]

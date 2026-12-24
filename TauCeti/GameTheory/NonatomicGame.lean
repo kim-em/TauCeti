@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Calculus.DerivativeTest
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonatomic congestion games
@@ -19,47 +22,57 @@ At a Wardrop equilibrium, each commodity sends flow only along routes of least l
 The resulting variational inequality compares the equilibrium with any feasible flow while
 keeping resource prices fixed at their equilibrium values.
 
-There are finitely many commodities and each has finitely many routes, possibly none.
-The resources used by these routes form the finite set `NonatomicGame.resources`.
-The variational inequality, equilibrium existence and uniqueness of resource and route
-latencies therefore apply even when the resource type is infinite.
-The sums defining total latency and Beckmann's potential use a finite resource type.
+There are finitely many commodities and each has finitely many routes, possibly none. The resources
+used by these routes form the finite set
+{forward (full := TauCeti.NonatomicGame.resources)}`NonatomicGame.resources`. The variational
+inequality, equilibrium existence and uniqueness of resource and route latencies therefore apply
+even when the resource type is infinite. The sums defining total latency and Beckmann's potential
+use a finite resource type.
 
 ## Main results
 
-* `NonatomicGame.totalLatency_eq_sum_mul_routeLatency` equates the resource and route accounts
-  of total latency. `NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg_of_subset` gives the
-  variational inequality over any finite set containing the resources of every route, without
-  regularity assumptions. `NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg` sums over
-  all resources when the resource type is finite.
-* `NonatomicGame.hasDerivWithinAt_beckmann_of_load` computes the derivative of Beckmann's
-  potential from load derivatives. Linearity of the loads makes this apply to route transfers.
-* `NonatomicGame.isWardrop_of_isLocalMinOn` and `NonatomicGame.isWardrop_of_isMinOn` show
-  that feasible local and global minimizers of Beckmann's potential are equilibria for
-  continuous latencies. Under the same continuity assumption, `NonatomicGame.exists_isWardrop`
-  gives an equilibrium whenever there is a feasible flow.
-* `NonatomicGame.isMinOn_of_isWardrop` and `NonatomicGame.latency_load_eq_of_isWardrop`:
-  for nondecreasing latencies, even with jumps, equilibria minimize the potential and
-  agree on resource, route and total latencies. Strict increase also gives equal loads.
-* `NonatomicGame.totalLatency_le_of_affine` bounds the total latency of a Wardrop equilibrium
-  by `4/3` times that of any feasible flow for affine latencies with nonnegative coefficients.
-  `NonatomicGame.totalLatency_le_of_affine_on_loads` only requires this formula at the two
-  loads of each resource appearing on a route.
+* {forward (full := TauCeti.NonatomicGame.totalLatency_eq_sum_mul_routeLatency)}`NonatomicGame.totalLatency_eq_sum_mul_routeLatency`
+  equates the resource and route accounts of total latency.
+  {forward (full := TauCeti.NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg_of_subset)}`NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg_of_subset`
+  gives the variational inequality over any finite set containing the resources of every route,
+  without regularity assumptions.
+  {forward (full := TauCeti.NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg)}`NonatomicGame.IsWardrop.sum_latency_mul_sub_nonneg`
+  sums over all resources when the resource type is finite.
+* {forward (full := TauCeti.NonatomicGame.hasDerivWithinAt_beckmann_of_load)}`NonatomicGame.hasDerivWithinAt_beckmann_of_load`
+  computes the derivative of Beckmann's potential from load derivatives. Linearity of the loads
+  makes this apply to route transfers.
+* {forward (full := TauCeti.NonatomicGame.isWardrop_of_isLocalMinOn)}`NonatomicGame.isWardrop_of_isLocalMinOn`
+  and
+  {forward (full := TauCeti.NonatomicGame.isWardrop_of_isMinOn)}`NonatomicGame.isWardrop_of_isMinOn`
+  show that feasible local and global minimizers of Beckmann's potential are equilibria for
+  continuous latencies. Under the same continuity assumption,
+  {forward (full := TauCeti.NonatomicGame.exists_isWardrop)}`NonatomicGame.exists_isWardrop` gives
+  an equilibrium whenever there is a feasible flow.
+* {forward (full := TauCeti.NonatomicGame.isMinOn_of_isWardrop)}`NonatomicGame.isMinOn_of_isWardrop`
+  and
+  {forward (full := TauCeti.NonatomicGame.latency_load_eq_of_isWardrop)}`NonatomicGame.latency_load_eq_of_isWardrop`:
+  for nondecreasing latencies, even with jumps, equilibria minimize the potential and agree on
+  resource, route and total latencies. Strict increase also gives equal loads.
+* {forward (full := TauCeti.NonatomicGame.totalLatency_le_of_affine)}`NonatomicGame.totalLatency_le_of_affine`
+  bounds the total latency of a Wardrop equilibrium by $`4/3` times that of any feasible flow for
+  affine latencies with nonnegative coefficients.
+  {forward (full := TauCeti.NonatomicGame.totalLatency_le_of_affine_on_loads)}`NonatomicGame.totalLatency_le_of_affine_on_loads`
+  only requires this formula at the two loads of each resource appearing on a route.
 
 Regularity is needed only for resources appearing on some route and only between zero
 and aggregate demand.
 
 ## References
 
-* J. G. Wardrop, *Some theoretical aspects of road traffic research* (1952), first principle.
-* M. Beckmann, C. B. McGuire and C. B. Winsten, *Studies in the Economics of Transportation*
+* J. G. Wardrop, _Some theoretical aspects of road traffic research_ (1952), first principle.
+* M. Beckmann, C. B. McGuire and C. B. Winsten, _Studies in the Economics of Transportation_
   (1956), for the potential formulation.
-* T. Roughgarden, *Selfish Routing* (2002), Propositions 2.2.2, 2.2.4 and 2.5.1 and
+* T. Roughgarden, _Selfish Routing_ (2002), Propositions 2.2.2, 2.2.4 and 2.5.1 and
   Corollary 2.5.3. We use the least-latency condition directly, which can differ from the
   small-shift condition for discontinuous latencies.
-* T. Roughgarden, *CS364A: Algorithmic Game Theory* (2013), Lecture 11, §§4–5 and Lecture 13, §2.
-* T. Roughgarden and É. Tardos, *How Bad Is Selfish Routing?* (2002), for the affine bound.
-  See also Roughgarden, *Selfish Routing*, Theorem 3.2.6.
+* T. Roughgarden, _CS364A: Algorithmic Game Theory_ (2013), Lecture 11, §§4–5 and Lecture 13, §2.
+* T. Roughgarden and É. Tardos, _How Bad Is Selfish Routing?_ (2002), for the affine bound.
+  See also Roughgarden, _Selfish Routing_, Theorem 3.2.6.
 -/
 
 public section
@@ -68,7 +81,8 @@ noncomputable section
 
 namespace TauCeti
 
-/-- A nonatomic congestion game with commodities `K`, resources `E` and routes `P k`. -/
+/-- A nonatomic congestion game with commodities {lean}`K`, resources {lean}`E` and routes $`P(k)`.
+-/
 @[ext]
 structure NonatomicGame (K E : Type*) (P : K → Type*) where
   /-- Resources traversed by each route. -/
@@ -123,8 +137,8 @@ theorem isCompact_setOf_isFeasible : IsCompact {f | G.IsFeasible f} := by
   exact fun _ hf ↦ ⟨hf.nonneg, hf.apply_le_demand⟩
 
 variable {G f} in
-/-- Transferring any amount from zero to `f k p` from route `p` to route `q` of the same
-commodity preserves feasibility. -/
+/-- Transferring any amount from zero to {lean}`f k p` from route {lean}`p` to route {lean}`q` of
+the same commodity preserves feasibility. -/
 theorem IsFeasible.add_smul_single_sub_single [DecidableEq K] (hf : G.IsFeasible f)
     {k : K} [DecidableEq (P k)] {p : P k} (q : P k) {t : ℝ} (ht : t ∈ Set.Icc 0 (f k p)) :
     G.IsFeasible (f + t • (Pi.single k (Pi.single q 1 - Pi.single p 1) : ∀ i, P i → ℝ)) := by
@@ -143,7 +157,7 @@ theorem IsFeasible.add_smul_single_sub_single [DecidableEq K] (hf : G.IsFeasible
 
 variable [Fintype K] [DecidableEq E]
 
-/-- Total flow on routes using resource `e`. -/
+/-- Total flow on routes using resource {lean}`e`. -/
 def load (e : E) : ℝ :=
   ∑ k, ∑ p with e ∈ G.uses k p, f k p
 
@@ -366,9 +380,9 @@ theorem IsWardrop.sum_latency_mul_sub_nonneg [Fintype E] (hf : G.IsWardrop f)
 
 /-! ## Price of anarchy -/
 
-/-- A Wardrop equilibrium `f` costs at most `4/3` times as much as a feasible flow `g` if,
-for each resource appearing on a route, an affine function with nonnegative coefficients
-agrees with its latency at both the load of `f` and the load of `g`. -/
+/-- A Wardrop equilibrium {lean}`f` costs at most $`4/3` times as much as a feasible flow {lean}`g`
+if, for each resource appearing on a route, an affine function with nonnegative coefficients agrees
+with its latency at both the load of {lean}`f` and the load of {lean}`g`. -/
 theorem totalLatency_le_of_affine_on_loads [Fintype E] (α β : E → ℝ)
     (hα : ∀ e ∈ G.resources, 0 ≤ α e) (hβ : ∀ e ∈ G.resources, 0 ≤ β e)
     (hG : ∀ e ∈ G.resources, ∀ x ∈ ({G.load f e, G.load g e} : Set ℝ),
@@ -388,7 +402,7 @@ theorem totalLatency_le_of_affine_on_loads [Fintype E] (α β : E → ℝ)
   linarith only [h]
 
 /-- The Roughgarden–Tardos bound. For affine latencies with nonnegative coefficients, the
-total latency of a Wardrop equilibrium is at most `4/3` times that of any feasible flow. -/
+total latency of a Wardrop equilibrium is at most $`4/3` times that of any feasible flow. -/
 theorem totalLatency_le_of_affine {K E : Type*} {P : K → Type*} [Fintype K]
     [∀ k, Fintype (P k)] [Fintype E] [DecidableEq E] (G : NonatomicGame K E P)
     (α β : E → ℝ) (hα : ∀ e, 0 ≤ α e) (hβ : ∀ e, 0 ≤ β e)
@@ -494,10 +508,10 @@ theorem isMinOn_of_isWardrop
     (hmono hzero hx).intervalIntegrable]
   exact (hmono hx hy).mul_sub_le_intervalIntegral
 
-/-- Suppose the loads on resources used by routes stay between zero and aggregate demand
-and the corresponding latencies are continuous there. If the loads have derivatives given by
-`G.load v`, the derivative of Beckmann's potential pairs `v` with the current route latencies.
-Individual route flows need not be differentiable. -/
+/-- Suppose the loads on resources used by routes stay between zero and aggregate demand and the
+corresponding latencies are continuous there. If the loads have derivatives given by
+{lean}`G.load v`, the derivative of Beckmann's potential pairs {lean}`v` with the current route
+latencies. Individual route flows need not be differentiable. -/
 theorem hasDerivWithinAt_beckmann_of_load
     (hG : ∀ e ∈ G.resources, ContinuousOn (G.latency e) (Set.Icc 0 (∑ k, G.demand k)))
     {F : ℝ → ∀ k, P k → ℝ} {v : ∀ k, P k → ℝ} {s : Set ℝ} {t : ℝ}

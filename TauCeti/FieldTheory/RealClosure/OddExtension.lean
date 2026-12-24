@@ -10,12 +10,16 @@ public import TauCeti.Algebra.Polynomial.OddDegreeFactor
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.FieldTheory.PrimitiveElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Extending an ordering across odd-degree algebraic adjunctions
 
-An ordering extends across an irreducible odd-degree adjunction (`AdjoinRoot.exists_linearOrder`).
-The descent uses the odd-degree irreducible factor supplied by `OddDegreeFactor`.
-The primitive element theorem gives order extension for every finite odd-degree field extension.
+An ordering extends across an irreducible odd-degree adjunction
+({forward}`AdjoinRoot.exists_linearOrder`). The descent uses the odd-degree irreducible factor
+supplied by {forward}`OddDegreeFactor`. The primitive element theorem gives order extension for
+every finite odd-degree field extension.
 
 The proof descends in odd degree. A putative negative weighted-square
 certificate lifts to an even-degree polynomial; division by the defining

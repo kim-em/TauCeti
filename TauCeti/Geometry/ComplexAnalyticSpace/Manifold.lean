@@ -8,84 +8,97 @@ module
 public import TauCeti.Geometry.ComplexAnalyticSpace.OpenSubspace
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex manifolds are complex analytic spaces
 
-A finite-dimensional complex manifold `X` without boundary, with its sheaf of holomorphic
+A finite-dimensional complex manifold $`X` without boundary, with its sheaf of holomorphic
 functions, is a complex analytic space: near every point it is isomorphic, over
-`Spec (ULift ℂ)`, to the local model of the zero ideal on an open subset of `ℂⁿ`, namely to the
-open subset itself with its holomorphic functions. The isomorphism is given by a coordinate chart.
+$`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`, to the local model of the zero ideal on an
+open subset of $`\mathbb{C}^n`, namely to the open subset itself with its holomorphic functions. The
+isomorphism is given by a coordinate chart.
 
 ## Main definitions and results
 
-* `TauCeti.holomorphicStructureSheaf.toOver I X`: the holomorphic locally ringed space of `X`,
-  lifted to universe `u`, over `Spec (ULift ℂ)` through its constant functions.
-* `TauCeti.holomorphicStructureSheaf.chartImmersion I x`: the inverse chart at `x`, read in
-  linear coordinates, as an open immersion
-  (`TauCeti.holomorphicStructureSheaf.isOpenImmersion_chartImmersion`) of the local model of the
-  zero ideal on the chart target `TauCeti.holomorphicStructureSheaf.chartTargetOpens I x`
-  (`TauCeti.holomorphicStructureSheaf.mem_chartTargetOpens`) into `X`. On points it is the
-  inverse chart (`TauCeti.holomorphicStructureSheaf.chartImmersion_base_apply`), and its range is
-  the chart source (`TauCeti.holomorphicStructureSheaf.range_chartImmersion`), which contains `x`
-  (`TauCeti.holomorphicStructureSheaf.mem_range_chartImmersion`).
-* `TauCeti.holomorphicStructureSheaf.chartImmersionOver I X x`: the universe lift of
-  `chartImmersion I x` as a morphism over `Spec (ULift ℂ)`
-  (`TauCeti.holomorphicStructureSheaf.uliftMap_chartImmersion_comp_hom`).
-* `TauCeti.holomorphicStructureSheaf.isComplexAnalyticSpace_toOver`: the local-model condition.
-* `TauCeti.ComplexAnalyticSpace.ofManifold I X`: the complex manifold `X` as a complex analytic
-  space.
-* `TauCeti.ComplexAnalyticSpace.ofManifoldMap f hf`: a holomorphic map `f : X → Y` as a morphism
-  of complex analytic spaces, `f` on points and pullback along `f` on sections. It lies over
-  `Spec (ULift ℂ)` because pullback preserves the constant functions
-  (`TauCeti.holomorphicStructureSheaf.uliftMap_locallyRingedSpaceHom_comp_toOver_hom`), and it is
-  functorial (`TauCeti.ComplexAnalyticSpace.ofManifoldMap_id`,
-  `TauCeti.ComplexAnalyticSpace.ofManifoldMap_comp`). A holomorphic open embedding with
+* {forward}`TauCeti.holomorphicStructureSheaf.toOver` of $`I` and $`X`: the holomorphic locally
+  ringed space of $`X`, lifted to universe $`u`, over
+  $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` through its constant functions.
+* {forward}`TauCeti.holomorphicStructureSheaf.chartImmersion` of $`I` and $`x`: the inverse chart at
+  $`x`, read in linear coordinates, as an open immersion
+  ({forward}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_chartImmersion`) of the local model
+  of the zero ideal on the chart target
+  {forward}`TauCeti.holomorphicStructureSheaf.chartTargetOpens` of $`I` and $`x`
+  ({forward}`TauCeti.holomorphicStructureSheaf.mem_chartTargetOpens`) into $`X`. On points it is the
+  inverse chart ({forward}`TauCeti.holomorphicStructureSheaf.chartImmersion_base_apply`), and its
+  range is the chart source ({forward}`TauCeti.holomorphicStructureSheaf.range_chartImmersion`),
+  which contains $`x` ({forward}`TauCeti.holomorphicStructureSheaf.mem_range_chartImmersion`).
+* {forward}`TauCeti.holomorphicStructureSheaf.chartImmersionOver` of $`I`, $`X` and $`x`: the
+  universe lift of `chartImmersion I x` as a morphism over
+  $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`
+  ({forward}`TauCeti.holomorphicStructureSheaf.uliftMap_chartImmersion_comp_hom`).
+* {forward}`TauCeti.holomorphicStructureSheaf.isComplexAnalyticSpace_toOver`: the local-model
+  condition.
+* {forward}`TauCeti.ComplexAnalyticSpace.ofManifold` of $`I` and $`X`: the complex manifold $`X` as
+  a complex analytic space.
+* {forward}`TauCeti.ComplexAnalyticSpace.ofManifoldMap` of $`f` and the holomorphy hypothesis hf: a
+  holomorphic map $`f : X \to Y` as a morphism of complex analytic spaces, $`f` on points and
+  pullback along $`f` on sections. It lies over
+  $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` because pullback preserves the constant
+  functions
+  ({forward}`TauCeti.holomorphicStructureSheaf.uliftMap_locallyRingedSpaceHom_comp_toOver_hom`), and
+  it is functorial ({forward}`TauCeti.ComplexAnalyticSpace.ofManifoldMap_id`,
+  {forward}`TauCeti.ComplexAnalyticSpace.ofManifoldMap_comp`). A holomorphic open embedding with
   holomorphic local inverses gives an open immersion
-  (`TauCeti.ComplexAnalyticSpace.isOpenImmersion_ofManifoldMap`).
-* `TauCeti.ComplexAnalyticSpace.ofManifoldOpensIso I V`: **open submanifolds are open
-  subspaces.** For an open subset `V` of `X`, the complex analytic space of the manifold `V` is
-  isomorphic to the open subspace `(ofManifold I X).restrict (ofManifoldOpens I V)` on the
-  corresponding open subset, compatibly with the inclusions
-  (`TauCeti.ComplexAnalyticSpace.ofManifoldOpensIso_hom_comp_ofRestrict`).
-* `TauCeti.closedAnalyticSubspace.isComplexAnalyticSpace_toOver`: more generally, the closed
-  analytic subspace of `X` cut out by a finitely generated ideal `J` of holomorphic functions
-  satisfies the local-model condition, and
+  ({forward}`TauCeti.ComplexAnalyticSpace.isOpenImmersion_ofManifoldMap`).
+* {forward}`TauCeti.ComplexAnalyticSpace.ofManifoldOpensIso` of $`I` and $`V`: *open submanifolds
+  are open subspaces.* For an open subset $`V` of $`X`, the complex analytic space of the manifold
+  $`V` is isomorphic to the open subspace
+  $`\operatorname{ofManifold}(I, X)|_{\operatorname{ofManifoldOpens}(I, V)}` on the corresponding
+  open subset, compatibly with the inclusions
+  ({forward}`TauCeti.ComplexAnalyticSpace.ofManifoldOpensIso_hom_comp_ofRestrict`).
+* {forward}`TauCeti.closedAnalyticSubspace.isComplexAnalyticSpace_toOver`: more generally, the
+  closed analytic subspace of $`X` cut out by a finitely generated ideal $`J` of holomorphic
+  functions satisfies the local-model condition, and
   `TauCeti.ComplexAnalyticSpace.ofClosedAnalyticSubspace J hJ` is this complex analytic space. For
-  an open subset of `ℂⁿ` these are the local models themselves.
+  an open subset of $`\mathbb{C}^n` these are the local models themselves.
 
-For a point `x`, the inverse of the chart at `x`, read in linear coordinates `E ≃ ℂⁿ`, is a
-holomorphic open embedding of the chart target `U ⊆ ℂⁿ` into `X`, because the extended chart
-is a diffeomorphism onto its target (`TauCeti.extChartAtDiffeomorph`). Composed with the inclusion
-`TauCeti.closedAnalyticSubspace.ι` of the local model of the zero ideal on `U`, which is an open
-immersion (`TauCeti.closedAnalyticSubspace.isOpenImmersion_ι_bot`), it is an open immersion of
-locally ringed spaces: the chart is an analytic local inverse of the inverse chart, so the
-inverse chart is an open immersion by
-`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom`. Its universe lift
-(`AlgebraicGeometry.LocallyRingedSpace.uliftMap`) is then isomorphic to the restriction of the
-lifted space of `X` to its range. Pullback of functions preserves the constant functions, so these
-open immersions lie over `Spec (ULift ℂ)`. No Hausdorff or second-countability assumption is
-needed, as none is part of the definition of complex analytic spaces.
+For a point $`x`, the inverse of the chart at $`x`, read in linear coordinates
+$`E \simeq \mathbb{C}^n`, is a holomorphic open embedding of the chart target
+$`U \subseteq \mathbb{C}^n` into $`X`, because the extended chart is a diffeomorphism onto its
+target ({name}`TauCeti.extChartAtDiffeomorph`). Composed with the inclusion
+{name}`TauCeti.closedAnalyticSubspace.ι` of the local model of the zero ideal on $`U`, which is an
+open immersion ({name}`TauCeti.closedAnalyticSubspace.isOpenImmersion_ι_bot`), it is an open
+immersion of locally ringed spaces: the chart is an analytic local inverse of the inverse chart, so
+the inverse chart is an open immersion by
+{name}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom`. Its universe lift
+({name}`AlgebraicGeometry.LocallyRingedSpace.uliftMap`) is then isomorphic to the restriction of the
+lifted space of $`X` to its range. Pullback of functions preserves the constant functions, so these
+open immersions lie over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`. No Hausdorff or
+second-countability assumption is needed, as none is part of the definition of complex analytic
+spaces.
 
 The comparison of open submanifolds is the lift through the open subspace
-(`TauCeti.ComplexAnalyticSpace.restrictLift`) of the morphism attached to the inclusion `V → X`.
-That inclusion is a holomorphic open embedding which is inverted near each point of `V` by the
-identity of `X`, so its morphism is an open immersion
-(`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_subtypeVal`), with image
-the points of `V`; an open immersion with image an open subset `W` is an isomorphism onto the
-open subspace on `W` (`TauCeti.ComplexAnalyticSpace.isIso_restrictLift`).
+({name}`TauCeti.ComplexAnalyticSpace.restrictLift`) of the morphism attached to the inclusion
+$`V \to X`. That inclusion is a holomorphic open embedding which is inverted near each point of $`V`
+by the identity of $`X`, so its morphism is an open immersion
+({name}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_subtypeVal`), with
+image the points of $`V`; an open immersion with image an open subset $`W` is an isomorphism onto
+the open subspace on $`W` ({name}`TauCeti.ComplexAnalyticSpace.isIso_restrictLift`).
 
-For a closed analytic subspace `V(J)` of `X`, the inverse chart restricts to an open immersion
-from the local model cut out on the chart target by the pullback of `J`
-(`TauCeti.closedAnalyticSubspace.isOpenImmersion_map`), and the pullback of a finitely generated
-ideal is finitely generated. Nilpotents are kept: the structure sheaf is the quotient by `J`
-itself.
+For a closed analytic subspace $`V(J)` of $`X`, the inverse chart restricts to an open immersion
+from the local model cut out on the chart target by the pullback of $`J`
+({name}`TauCeti.closedAnalyticSubspace.isOpenImmersion_map`), and the pullback of a finitely
+generated ideal is finitely generated. Nilpotents are kept: the structure sheaf is the quotient by
+$`J` itself.
 
 ## References
 
-* Gerd Fischer, *Complex Analytic Geometry*, Lecture Notes in Mathematics 538, Springer, 1976,
+* Gerd Fischer, _Complex Analytic Geometry_, Lecture Notes in Mathematics 538, Springer, 1976,
   Chapter 0 (complex manifolds as complex spaces).
-* Hans Grauert and Reinhold Remmert, *Coherent Analytic Sheaves*, Grundlehren der mathematischen
+* Hans Grauert and Reinhold Remmert, _Coherent Analytic Sheaves_, Grundlehren der mathematischen
   Wissenschaften 265, Springer, 1984, Chapter 1.
 -/
 
@@ -102,25 +115,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H)
   (X : Type) [TopologicalSpace X] [ChartedSpace H X]
 
-/-- **A complex manifold over `Spec ℂ`.** The holomorphic locally ringed space of `X`, lifted to
-universe `u`, over `Spec (ULift ℂ)` through its constant functions.
+/-- *A complex manifold over $`\operatorname{Spec} \mathbb{C}`.* The holomorphic locally ringed
+space of {lean}`X`, lifted to universe $`u`, over
+$`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` through its constant functions.
 
-The body is exposed because the statement of `toOver_hom` gives the structure morphism as a
-morphism out of the universe lift, which typechecks only when the underlying space of `toOver I X`
-is definitionally that universe lift (`toOver_left`). -/
+The body is exposed because the statement of {forward}`toOver_hom` gives the structure morphism as a
+morphism out of the universe lift, which typechecks only when the underlying space of
+{lean}`toOver I X` is definitionally that universe lift ({forward}`toOver_left`). -/
 @[expose] def toOver : Over (Spec (CommRingCat.of (ULift.{u} ℂ))).toLocallyRingedSpace :=
   Over.mk ((locallyRingedSpace I X).ulift.{u}.toΓSpec ≫
     Spec.locallyRingedSpaceMap (CommRingCat.ofHom
       (algebraMap ℂ ((holomorphicStructureSheaf I X).presheaf.obj (op ⊤))).ulift ≫
         ((locallyRingedSpace I X).uliftΓIso.{u}).inv))
 
-/-- The underlying locally ringed space of `toOver I X` is the universe lift of the holomorphic
-locally ringed space of `X`. -/
+/-- The underlying locally ringed space of {lean}`toOver I X` is the universe lift of the
+holomorphic locally ringed space of {lean}`X`. -/
 @[simp]
 theorem toOver_left : (toOver.{u} I X).left = (locallyRingedSpace I X).ulift.{u} :=
   (rfl)
 
-/-- The structure morphism of `toOver I X` is induced by the constant functions. -/
+/-- The structure morphism of {lean}`toOver I X` is induced by the constant functions. -/
 theorem toOver_hom : (toOver.{u} I X).hom = (locallyRingedSpace I X).ulift.{u}.toΓSpec ≫
     Spec.locallyRingedSpaceMap (CommRingCat.ofHom
       (algebraMap ℂ ((holomorphicStructureSheaf I X).presheaf.obj (op ⊤))).ulift ≫
@@ -134,9 +148,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℂ E' H'}
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- **Holomorphic maps lie over `Spec (ULift ℂ)`.** The universe lift of the morphism attached to
-a holomorphic map `f : X → Y` commutes with the structure morphisms of `toOver I X` and
-`toOver J Y`: pullback along `f` sends constant functions to constant functions. -/
+/-- *Holomorphic maps lie over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`.* The
+universe lift of the morphism attached to a holomorphic map $`f : X \to Y` commutes with the
+structure morphisms of {lean}`toOver I X` and {lean}`toOver J Y`: pullback along {lean}`f` sends
+constant functions to constant functions. -/
 theorem uliftMap_locallyRingedSpaceHom_comp_toOver_hom (f : X → Y) (hf : ContMDiff I J ω f) :
     LocallyRingedSpace.uliftMap.{u} (locallyRingedSpaceHom f hf) ≫ (toOver.{u} J Y).hom =
       (toOver.{u} I X).hom := by
@@ -161,22 +176,22 @@ variable {X} [I.Boundaryless] [FiniteDimensional ℂ E] [IsManifold I ω X] (x :
 private abbrev coordEquiv : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
 
-/-- The target of the chart at `x`, in linear coordinates: an open subset of `ℂⁿ`, where `n` is
-the complex dimension of `X`. -/
+/-- The target of the chart at {lean}`x`, in linear coordinates: an open subset of $`\mathbb{C}^n`,
+where $`n` is the complex dimension of {lean}`X`. -/
 def chartTargetOpens : Opens (Fin (Module.finrank ℂ E) → ℂ) :=
   ⟨coordEquiv.symm ⁻¹' (extChartAt I x).target,
     (isOpen_extChartAt_target x).preimage coordEquiv.symm.continuous⟩
 
-/-- The inverse of the chart at `x`, read in linear coordinates. -/
+/-- The inverse of the chart at {lean}`x`, read in linear coordinates. -/
 private def chartInv (w : chartTargetOpens I x) : X :=
   (extChartAt I x).symm (coordEquiv.symm w.val)
 
-/-- The linear coordinates identify `chartTargetOpens I x` with the chart target. -/
+/-- The linear coordinates identify {lean}`chartTargetOpens I x` with the chart target. -/
 private def chartCoordHomeomorph : chartTargetOpens I x ≃ₜ extChartTargetOpens I x :=
   coordEquiv.symm.toHomeomorph.subtype fun _ ↦ mem_extChartTargetOpens.symm
 
 /-- The inverse chart in linear coordinates is the inverse of the chart diffeomorphism
-`extChartAtDiffeomorph`, after the linear change of coordinates. -/
+{name}`extChartAtDiffeomorph`, after the linear change of coordinates. -/
 private theorem chartInv_eq : chartInv I x =
     Subtype.val ∘ (extChartAtDiffeomorph (I := I) ω x).symm ∘ chartCoordHomeomorph I x :=
   funext fun w ↦
@@ -191,7 +206,7 @@ private theorem contMDiff_chartInv :
   rw [chartInv_eq]
   exact contMDiff_subtypeVal.comp ((extChartAtDiffeomorph ω x).symm.contMDiff.comp hcoord)
 
-/-- The point of the chart target at which the inverse chart takes the value `x`. -/
+/-- The point of the chart target at which the inverse chart takes the value {lean}`x`. -/
 private def chartPoint : chartTargetOpens I x :=
   ⟨coordEquiv (extChartAt I x x), by
     simp [chartTargetOpens]⟩
@@ -203,8 +218,8 @@ private theorem isOpenEmbedding_chartInv : IsOpenEmbedding (chartInv I x) := by
       (chartCoordHomeomorph I x).isOpenEmbedding)
 
 open scoped Classical in
-/-- The chart at `x`, read in linear coordinates, extended by `chartPoint` outside its source: an
-analytic local inverse of `chartInv`. -/
+/-- The chart at {lean}`x`, read in linear coordinates, extended by {name}`chartPoint` outside its
+source: an analytic local inverse of {name}`chartInv`. -/
 private def chartCoord (y : X) : chartTargetOpens I x :=
   if h : y ∈ (extChartAt I x).source then
     ⟨coordEquiv (extChartAt I x y), by
@@ -238,18 +253,18 @@ private theorem contMDiffAt_chartCoord {y : X} (hy : y ∈ (extChartAt I x).sour
 private abbrev chartIdeal : Ideal ((holomorphicStructureSheaf 𝓘(ℂ, Fin (Module.finrank ℂ E) → ℂ)
     (chartTargetOpens I x)).presheaf.obj (op ⊤)) := ⊥
 
-/-- **The chart at `x` as an open immersion.** The inverse chart at `x`, read in linear
+/-- *The chart at {lean}`x` as an open immersion.* The inverse chart at {lean}`x`, read in linear
 coordinates, from the local model of the zero ideal on the chart target
-`chartTargetOpens I x ⊆ ℂⁿ`. It is an open immersion of locally ringed spaces whose range contains
-`x` (`mem_range_chartImmersion`). -/
+$`\operatorname{chartTargetOpens}(I, x) \subseteq \mathbb{C}^n`. It is an open immersion of locally
+ringed spaces whose range contains {lean}`x` ({forward}`mem_range_chartImmersion`). -/
 def chartImmersion : closedAnalyticSubspace (⊥ : Ideal ((holomorphicStructureSheaf
     𝓘(ℂ, Fin (Module.finrank ℂ E) → ℂ) (chartTargetOpens I x)).presheaf.obj (op ⊤))) ⟶
       locallyRingedSpace I X :=
   closedAnalyticSubspace.ι (chartIdeal I x) ≫
     locallyRingedSpaceHom (chartInv I x) (contMDiff_chartInv I x)
 
-/-- The inverse chart is an analytic open embedding with the analytic local inverse `chartCoord`,
-so it induces an open immersion of holomorphic locally ringed spaces. -/
+/-- The inverse chart is an analytic open embedding with the analytic local inverse
+{name}`chartCoord`, so it induces an open immersion of holomorphic locally ringed spaces. -/
 private theorem isOpenImmersion_locallyRingedSpaceHom_chartInv :
     LocallyRingedSpace.IsOpenImmersion
       (locallyRingedSpaceHom (chartInv I x) (contMDiff_chartInv I x)) :=
@@ -259,9 +274,9 @@ private theorem isOpenImmersion_locallyRingedSpaceHom_chartInv :
         |>.mono fun _ ↦ contMDiffAt_chartCoord I x,
       Eventually.of_forall (chartCoord_chartInv I x)⟩
 
-/-- The inverse chart at `x` is an open immersion of the local model of the zero ideal: it is the
-inclusion of the local model, followed by the inverse chart, which is an analytic open embedding
-with the analytic local inverse `chartCoord`. -/
+/-- The inverse chart at {lean}`x` is an open immersion of the local model of the zero ideal: it is
+the inclusion of the local model, followed by the inverse chart, which is an analytic open embedding
+with the analytic local inverse {name}`chartCoord`. -/
 instance isOpenImmersion_chartImmersion :
     LocallyRingedSpace.IsOpenImmersion (chartImmersion I x) := by
   have := isOpenImmersion_locallyRingedSpaceHom_chartInv I x
@@ -269,20 +284,21 @@ instance isOpenImmersion_chartImmersion :
   infer_instance
 
 omit [IsManifold I ω X] in
-/-- The inverse chart at `x` takes the value `x`. -/
+/-- The inverse chart at {lean}`x` takes the value {lean}`x`. -/
 private theorem mem_range_chartInv : x ∈ Set.range (chartInv I x) :=
   ⟨chartCoord I x x, chartInv_chartCoord I x (mem_extChartAt_source x)⟩
 
 omit [IsManifold I ω X] in
-/-- A point of `ℂⁿ` lies in the chart target `chartTargetOpens I x` if and only if it corresponds
-to a point of the target of the extended chart at `x` under the linear coordinates `E ≃ ℂⁿ`. -/
+/-- A point of $`\mathbb{C}^n` lies in the chart target {lean}`chartTargetOpens I x` if and only if
+it corresponds to a point of the target of the extended chart at {lean}`x` under the linear
+coordinates $`E \simeq \mathbb{C}^n`. -/
 theorem mem_chartTargetOpens {w : Fin (Module.finrank ℂ E) → ℂ} :
     w ∈ chartTargetOpens I x ↔ (ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℂ).symm :
       E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ)).symm w ∈ (extChartAt I x).target :=
   Iff.rfl
 
-/-- On points, the open immersion of the chart at `x` is the inverse of the extended chart at `x`,
-read in the linear coordinates `E ≃ ℂⁿ`. -/
+/-- On points, the open immersion of the chart at {lean}`x` is the inverse of the extended chart at
+{lean}`x`, read in the linear coordinates $`E \simeq \mathbb{C}^n`. -/
 @[simp]
 theorem chartImmersion_base_apply (z : closedAnalyticSubspace.zeroLocus (⊥ : Ideal
     ((holomorphicStructureSheaf 𝓘(ℂ, Fin (Module.finrank ℂ E) → ℂ)
@@ -292,7 +308,8 @@ theorem chartImmersion_base_apply (z : closedAnalyticSubspace.zeroLocus (⊥ : I
         E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ)).symm z.val.val) :=
   (rfl)
 
-/-- The range of the open immersion of the chart at `x` is the source of the chart at `x`. -/
+/-- The range of the open immersion of the chart at {lean}`x` is the source of the chart at
+{lean}`x`. -/
 theorem range_chartImmersion : Set.range (chartImmersion I x).base = (extChartAt I x).source := by
   ext y
   constructor
@@ -302,7 +319,7 @@ theorem range_chartImmersion : Set.range (chartImmersion I x).base = (extChartAt
     exact ⟨⟨chartCoord I x y, by rw [closedAnalyticSubspace.zeroLocus_bot]; trivial⟩,
       chartInv_chartCoord I x hy⟩
 
-/-- The range of the open immersion of the chart at `x` contains `x`. -/
+/-- The range of the open immersion of the chart at {lean}`x` contains {lean}`x`. -/
 theorem mem_range_chartImmersion : x ∈ Set.range (chartImmersion I x).base :=
   (range_chartImmersion I x).symm ▸ mem_extChartAt_source x
 
@@ -324,9 +341,9 @@ end Chart
 
 variable [I.Boundaryless] [FiniteDimensional ℂ E] [IsManifold I ω X]
 
-/-- The universe lift of the open immersion of the chart at `x` is a morphism over
-`Spec (ULift ℂ)`: it pulls the constant functions on `X` back to the constant functions on the
-local model. -/
+/-- The universe lift of the open immersion of the chart at {lean}`x` is a morphism over
+$`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`: it pulls the constant functions on
+{lean}`X` back to the constant functions on the local model. -/
 theorem uliftMap_chartImmersion_comp_hom (x : X) :
     LocallyRingedSpace.uliftMap.{u} (chartImmersion I x) ≫ (toOver.{u} I X).hom =
       (closedAnalyticSubspace.toOver.{u} (⊥ : Ideal ((holomorphicStructureSheaf
@@ -339,25 +356,27 @@ theorem uliftMap_chartImmersion_comp_hom (x : X) :
     (CommRingCat.ofHom (algebraMap ℂ ((holomorphicStructureSheaf I X).presheaf.obj (op ⊤))))
     (by ext c; exact chartImmersion_c_app_top_algebraMap I x c)
 
-/-- **The chart at `x` over `Spec (ULift ℂ)`.** The universe lift of the open immersion of the chart
-at `x` (`chartImmersion`), as a morphism over `Spec (ULift ℂ)` from the local model of the zero
-ideal on the chart target `chartTargetOpens I x` to `toOver I X`. -/
+/-- *The chart at {lean}`x` over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))`.* The
+universe lift of the open immersion of the chart at {lean}`x` ({name}`chartImmersion`), as a
+morphism over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` from the local model of the
+zero ideal on the chart target {lean}`chartTargetOpens I x` to {lean}`toOver I X`. -/
 def chartImmersionOver (x : X) : closedAnalyticSubspace.toOver.{u} (⊥ : Ideal
     ((holomorphicStructureSheaf 𝓘(ℂ, Fin (Module.finrank ℂ E) → ℂ)
       (chartTargetOpens I x)).presheaf.obj (op ⊤))) ⟶ toOver.{u} I X :=
   Over.homMk (LocallyRingedSpace.uliftMap.{u} (chartImmersion I x))
     (uliftMap_chartImmersion_comp_hom I X x)
 
-/-- The underlying morphism of `chartImmersionOver I X x` is the universe lift of the open
-immersion of the chart at `x`. -/
+/-- The underlying morphism of {lean}`chartImmersionOver I X x` is the universe lift of the open
+immersion of the chart at {lean}`x`. -/
 @[simp]
 theorem chartImmersionOver_left (x : X) :
     (chartImmersionOver.{u} I X x).left = LocallyRingedSpace.uliftMap.{u} (chartImmersion I x) :=
   (rfl)
 
-/-- **Complex manifolds satisfy the local-model condition.** Near every point, a
-finite-dimensional complex manifold without boundary is isomorphic over `Spec (ULift ℂ)` to the
-local model of the zero ideal on an open subset of `ℂⁿ`, through the chart at that point. -/
+/-- *Complex manifolds satisfy the local-model condition.* Near every point, a finite-dimensional
+complex manifold without boundary is isomorphic over
+$`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` to the local model of the zero ideal on an
+open subset of $`\mathbb{C}^n`, through the chart at that point. -/
 theorem isComplexAnalyticSpace_toOver : IsComplexAnalyticSpace (toOver.{u} I X) := by
   refine (isComplexAnalyticSpace_iff_exists_isOpenImmersion _).mpr fun ⟨(x : X)⟩ ↦ ?_
   obtain ⟨z, hz⟩ := mem_range_chartImmersion I x
@@ -379,12 +398,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ω X]
   {J : Ideal ((holomorphicStructureSheaf I X).presheaf.obj (op ⊤))}
 
-/-- **Closed analytic subspaces of complex manifolds are complex analytic spaces.** On a
-finite-dimensional complex manifold `X` without boundary, the closed analytic subspace
-`(V(J), (𝒪_X ⧸ J 𝒪_X)|_{V(J)})` cut out by a finitely generated ideal `J` of holomorphic functions
-satisfies the local-model condition, in every universe. Near a point of `V(J)` it is the local
-model cut out on a chart target `U ⊆ ℂⁿ` by the pullback of `J` along the inverse chart, which is
-again finitely generated. -/
+/-- *Closed analytic subspaces of complex manifolds are complex analytic spaces.* On a
+finite-dimensional complex manifold {lean}`X` without boundary, the closed analytic subspace
+$`(V(J), (\mathcal{O}_X / J \mathcal{O}_X)|_{V(J)})` cut out by a finitely generated ideal {lean}`J`
+of holomorphic functions satisfies the local-model condition, in every universe. Near a point of
+$`V(J)` it is the local model cut out on a chart target $`U \subseteq \mathbb{C}^n` by the pullback
+of {lean}`J` along the inverse chart, which is again finitely generated. -/
 theorem isComplexAnalyticSpace_toOver (hJ : J.FG) : IsComplexAnalyticSpace (toOver.{u} J) := by
   refine (isComplexAnalyticSpace_iff_exists_isOpenImmersion _).mpr fun ⟨z⟩ ↦ ?_
   have hf := contMDiff_chartInv I z.val
@@ -411,10 +430,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℂ E H} [I.Boundaryless]
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ω X]
 
-/-- **A closed analytic subspace as a complex analytic space.** The closed analytic subspace cut
-out by a finitely generated ideal `J` of holomorphic functions on a finite-dimensional complex
-manifold without boundary, in universe `u`. For an open subset `U` of `ℂⁿ` these are the local
-models.
+/-- *A closed analytic subspace as a complex analytic space.* The closed analytic subspace cut out
+by a finitely generated ideal {lean}`J` of holomorphic functions on a finite-dimensional complex
+manifold without boundary, in universe $`u`. For an open subset $`U` of $`\mathbb{C}^n` these are
+the local models.
 
 The body is exposed so that the points and sections of this complex analytic space are
 definitionally those of the universe lift of the closed analytic subspace, as the statements about
@@ -424,8 +443,8 @@ morphisms between such spaces require. -/
     ComplexAnalyticSpace.{u} :=
   ⟨closedAnalyticSubspace.toOver.{u} J, closedAnalyticSubspace.isComplexAnalyticSpace_toOver hJ⟩
 
-/-- The underlying object over `Spec (ULift ℂ)` of a closed analytic subspace as a complex analytic
-space. -/
+/-- The underlying object over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` of a closed
+analytic subspace as a complex analytic space. -/
 @[simp]
 theorem ofClosedAnalyticSubspace_obj
     (J : Ideal ((holomorphicStructureSheaf I X).presheaf.obj (op ⊤))) (hJ : J.FG) :
@@ -438,18 +457,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H) [I.Boundaryless]
   (X : Type) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ω X]
 
-/-- **A complex manifold as a complex analytic space.** A finite-dimensional complex manifold
-without boundary, with its sheaf of holomorphic functions, in universe `u`.
+/-- *A complex manifold as a complex analytic space.* A finite-dimensional complex manifold
+without boundary, with its sheaf of holomorphic functions, in universe $`u`.
 
-The body is exposed so that the underlying locally ringed space of `ofManifold I X` is
-definitionally the universe lift of the holomorphic locally ringed space of `X`, as the types of
-the morphisms `ofManifoldMap` and of their points require. -/
+The body is exposed so that the underlying locally ringed space of {lean}`ofManifold I X` is
+definitionally the universe lift of the holomorphic locally ringed space of {lean}`X`, as the types
+of the morphisms {forward}`ofManifoldMap` and of their points require. -/
 @[expose] def ofManifold : ComplexAnalyticSpace.{u} :=
   ⟨holomorphicStructureSheaf.toOver.{u} I X,
     holomorphicStructureSheaf.isComplexAnalyticSpace_toOver I X⟩
 
-/-- The underlying object over `Spec (ULift ℂ)` of the complex analytic space of a complex
-manifold. -/
+/-- The underlying object over $`\operatorname{Spec}(\operatorname{ULift}(\mathbb{C}))` of the
+complex analytic space of a complex manifold. -/
 @[simp]
 theorem ofManifold_obj : (ofManifold.{u} I X).obj = holomorphicStructureSheaf.toOver.{u} I X :=
   (rfl)
@@ -466,25 +485,25 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimens
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℂ E'' H''} [K.Boundaryless]
   {Z : Type} [TopologicalSpace Z] [ChartedSpace H'' Z] [IsManifold K ω Z]
 
-/-- **Holomorphic maps as morphisms of complex analytic spaces.** A holomorphic map `f : X → Y` of
-complex manifolds gives the morphism `ofManifold I X ⟶ ofManifold J Y` which is `f` on points and
-pullback of functions along `f` on sections. -/
+/-- *Holomorphic maps as morphisms of complex analytic spaces.* A holomorphic map $`f : X \to Y` of
+complex manifolds gives the morphism {lean}`ofManifold I X ⟶ ofManifold J Y` which is {lean}`f` on
+points and pullback of functions along {lean}`f` on sections. -/
 def ofManifoldMap (f : X → Y) (hf : ContMDiff I J ω f) :
     ofManifold.{u} I X ⟶ ofManifold.{u} J Y :=
   ObjectProperty.homMk <| Over.homMk
     (LocallyRingedSpace.uliftMap.{u} (holomorphicStructureSheaf.locallyRingedSpaceHom f hf))
     (holomorphicStructureSheaf.uliftMap_locallyRingedSpaceHom_comp_toOver_hom f hf)
 
-/-- The underlying morphism of locally ringed spaces of `ofManifoldMap f hf` is the universe lift
-of the morphism of holomorphic locally ringed spaces attached to `f`. -/
+/-- The underlying morphism of locally ringed spaces of {lean}`ofManifoldMap f hf` is the universe
+lift of the morphism of holomorphic locally ringed spaces attached to {lean}`f`. -/
 @[simp]
 theorem ofManifoldMap_hom_left (f : X → Y) (hf : ContMDiff I J ω f) :
     (ofManifoldMap.{u} f hf).hom.left =
       LocallyRingedSpace.uliftMap.{u} (holomorphicStructureSheaf.locallyRingedSpaceHom f hf) :=
   (rfl)
 
-/-- The image of the morphism attached to a holomorphic map `f` consists of the points of the
-image of `f`. -/
+/-- The image of the morphism attached to a holomorphic map {lean}`f` consists of the points of the
+image of {lean}`f`. -/
 theorem range_ofManifoldMap_hom_left_base (f : X → Y) (hf : ContMDiff I J ω f) :
     Set.range (ofManifoldMap.{u} f hf).hom.left.base = ULift.down ⁻¹' Set.range f := by
   ext ⟨y⟩
@@ -516,9 +535,9 @@ theorem ofManifoldMap_comp (f : X → Y) (hf : ContMDiff I J ω f) (g : Y → Z)
       (holomorphicStructureSheaf.locallyRingedSpaceHom_comp f hf g hg)).trans
       (LocallyRingedSpace.uliftMap_comp _ _)
 
-/-- **Holomorphic open embeddings are open immersions.** If `f` is a holomorphic open embedding
+/-- *Holomorphic open embeddings are open immersions.* If {lean}`f` is a holomorphic open embedding
 which has, near every point, a holomorphic local inverse, then the morphism of complex analytic
-spaces attached to `f` is an open immersion. -/
+spaces attached to {lean}`f` is an open immersion. -/
 theorem isOpenImmersion_ofManifoldMap (f : X → Y) (hf : ContMDiff I J ω f)
     (hfo : IsOpenEmbedding f)
     (hinv : ∀ x, ∃ g : Y → X, (∀ᶠ y in 𝓝 (f x), ContMDiffAt J I ω g y) ∧
@@ -546,19 +565,21 @@ instance isOpenImmersion_ofManifoldMap_subtypeVal :
     (holomorphicStructureSheaf.locallyRingedSpaceHom (I := I) (J := I) (Subtype.val : V → X)
       contMDiff_subtypeVal)))
 
-/-- The open subset of the complex analytic space of `X` corresponding to an open subset `V` of
-`X`: the points `ULift.up x` with `x ∈ V` (`up_mem_ofManifoldOpens`). -/
+/-- The open subset of the complex analytic space of {lean}`X` corresponding to an open subset
+{lean}`V` of {lean}`X`: the points {forward_lean}`ULift.up x` with $`x \in V`
+({forward}`up_mem_ofManifoldOpens`). -/
 def ofManifoldOpens : Opens (ofManifold.{u} I X).obj.left :=
   (LocallyRingedSpace.uliftOpensEquiv.{u}
     (holomorphicStructureSheaf.locallyRingedSpace I X)).inverse.obj V
 
-/-- A point `ULift.up x` lies in the open subset `ofManifoldOpens I V` exactly when `x ∈ V`. -/
+/-- A point {lean}`ULift.up x` lies in the open subset {lean}`ofManifoldOpens I V` exactly when
+$`x \in V`. -/
 @[simp]
 theorem up_mem_ofManifoldOpens {x : X} : ULift.up x ∈ ofManifoldOpens.{u} I V ↔ x ∈ V :=
   LocallyRingedSpace.up_mem_uliftOpensEquiv_inverse_obj _
 
-/-- The image of the inclusion of an open submanifold `V` is the open subset of the complex
-analytic space of `X` corresponding to `V`. -/
+/-- The image of the inclusion of an open submanifold {lean}`V` is the open subset of the complex
+analytic space of {lean}`X` corresponding to {lean}`V`. -/
 theorem range_ofManifoldMap_subtypeVal_hom_left_base :
     Set.range
         (ofManifoldMap.{u} (Subtype.val : V → X) (contMDiff_subtypeVal (I := I))).hom.left.base =
@@ -567,10 +588,10 @@ theorem range_ofManifoldMap_subtypeVal_hom_left_base :
   ext ⟨x⟩
   exact (up_mem_ofManifoldOpens.{u} I V).symm
 
-/-- **Open submanifolds are open subspaces.** For an open subset `V` of a complex manifold `X`,
-the complex analytic space of the manifold `V` is isomorphic to the open subspace of the complex
-analytic space of `X` on `V`, through the inclusion `V → X`
-(`ofManifoldOpensIso_hom_comp_ofRestrict`). -/
+/-- *Open submanifolds are open subspaces.* For an open subset {lean}`V` of a complex manifold
+{lean}`X`, the complex analytic space of the manifold {lean}`V` is isomorphic to the open subspace
+of the complex analytic space of {lean}`X` on {lean}`V`, through the inclusion $`V \to X`
+({forward}`ofManifoldOpensIso_hom_comp_ofRestrict`). -/
 def ofManifoldOpensIso : ofManifold.{u} I V ≅ (ofManifold.{u} I X).restrict (ofManifoldOpens I V) :=
   have := isIso_restrictLift _ (range_ofManifoldMap_subtypeVal_hom_left_base I V)
   asIso (restrictLift _ (range_ofManifoldMap_subtypeVal_hom_left_base I V).le)

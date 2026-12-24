@@ -7,6 +7,9 @@ module
 
 public import TauCeti.FieldTheory.GaloisGroups.Reduction
 public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Root
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good primes for resolvents
@@ -16,20 +19,21 @@ Interpreting that reduction as a subgroup test requires two separability conditi
 original polynomial must retain distinct roots, and the resolvent must retain distinct orbit
 values. These are the nondivisibility of their respective discriminants.
 
-`TauCeti.ResolventSpec.IsGoodPrime` records both conditions. For a monic polynomial it is
+{forward}`TauCeti.ResolventSpec.IsGoodPrime` records both conditions. For a monic polynomial it is
 equivalent to separability of the reduction and of its specialized resolvent. The reduced
 resolvent then has a root in the prime field exactly when the Galois image of the reduced
 polynomial lies in a conjugate of the specification's subgroup. This is a statement about
 the Galois group over the prime field, with no assertion about the characteristic-zero
 Galois group.
 
-Renaming the invariant preserves the condition, just as it preserves the resolvent itself.
-The degree of the resolvent is already preserved at every prime by
-`ResolventSpec.natDegree_specialize`; goodness concerns separability alone.
+Renaming the invariant preserves the condition, just as it preserves the resolvent itself. The
+degree of the resolvent is already preserved at every prime by
+{name (full := TauCeti.ResolventSpec.natDegree_specialize)}`ResolventSpec.natDegree_specialize`;
+goodness concerns separability alone.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Springer 1993, §6.3.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Springer 1993, §6.3.
 -/
 
 public section
@@ -106,7 +110,7 @@ variable {E : Type*} [Field E] [Algebra (ZMod p) E] [Fact p.Prime]
 
 /-- At a jointly good prime, a root of the reduced integral resolvent detects containment
 of the Galois image of the reduced polynomial in a conjugate of the specification's subgroup.
-The root numbering is explicit, and `E` may be any Galois splitting extension. -/
+The root numbering is explicit, and {lean}`E` may be any Galois splitting extension. -/
 theorem IsGoodPrime.exists_isRoot_map_specialize_iff {spec : ResolventSpec n}
     (h : spec.IsGoodPrime f p) (hf : f.Monic) (hdeg : f.natDegree = n)
     (e : (f.map (Int.castRingHom (ZMod p))).rootSet E ≃ Fin n) :

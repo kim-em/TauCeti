@@ -14,6 +14,8 @@ import TauCeti.Analysis.Convex.KreinMilman
 import TauCeti.Analysis.Convex.Polyhedron.HoffmanKruskal
 import Mathlib.LinearAlgebra.Matrix.Dual
 
+set_option doc.verso true
+
 /-!
 # Minimal balanced collections and the sharp Bondareva–Shapley theorem
 
@@ -29,7 +31,7 @@ therefore suffices to decide nonemptiness of the core.
 
 ## References
 
-* L. S. Shapley, *On balanced sets and cores*, RAND RM-4601-PR (1965), Section 1,
+* L. S. Shapley, _On balanced sets and cores_, RAND RM-4601-PR (1965), Section 1,
   Lemma 2 and Theorem 2 (there only proper coalitions are considered).
 -/
 
@@ -133,7 +135,7 @@ theorem IsBalanced.mem_extremePoints_iff_linearIndepOn (hw : IsBalanced w) :
   simp [hDw, D, b, Matrix.neg_mulVec, Sum.forall, hA, funext_iff,
     ↓Design.sum_smul_incMatrix_col_apply]
 
-/-- **Shapley's extreme point criterion.** The extreme balanced weights are precisely the
+/-- *Shapley's extreme point criterion.* The extreme balanced weights are precisely the
 balanced weights supported on minimal balanced collections. In particular the empty coalition
 has weight zero. -/
 @[simp]
@@ -160,7 +162,7 @@ theorem isExtreme_setOf_isBalanced_empty_eq_zero :
     simpa [f] using hw.nonneg ∅
   simpa [f] using f.isExtreme_setOf_eq_of_le h
 
-/-- **Sharp Bondareva–Shapley theorem.** When the empty coalition has nonpositive worth, the
+/-- *Sharp Bondareva–Shapley theorem.* When the empty coalition has nonpositive worth, the
 core is nonempty exactly when the balanced inequalities hold at all extreme balanced weights. -/
 theorem core_nonempty_iff_forall_mem_extremePoints {v : Finset ι → ℝ} (hv : v ∅ ≤ 0) :
     (core v).Nonempty ↔

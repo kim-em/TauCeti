@@ -15,50 +15,57 @@ import TauCeti.RingTheory.AdicCompletion.Flat.Basic
 import TauCeti.RingTheory.Ideal.Maps
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed local rings of affine complex schemes and of their analytifications
 
-Let `I` be an ideal of `ℂ[X₀, …, Xₙ₋₁]` and let `x` be a point of the affine analytic model
-`Ideal.toComplexAnalyticSpace I`, lying over the complex point `z` of `Spec (ℂ[X] ⧸ I)`. The
-comparison morphism `Ideal.toSpecQuotient I` induces the canonical local homomorphism
-`𝒪_{X,z} → 𝒪_{X^an,x}` from the algebraic local ring to the analytic stalk. This file proves that
-it is an isomorphism modulo every power of the maximal ideals, hence an isomorphism of completed
-local rings, and that it is faithfully flat. This is the affine-chart case of the completed-stalk
-comparison of SGA 1, Exposé XII, 1.1. The stalk map need not be surjective: on the affine line
-(`n = 1`, `I = 0`) the germ of `exp` at a point is analytic but is not a rational function, so
-there the two local rings differ; only their jets always agree. No radical is taken: on the affine
-line with `I = (X²)`, both completions at the origin are the dual numbers `ℂ[ε] ⧸ (ε²)`.
+Let $`I` be an ideal of $`\mathbb{C}[X_0, \ldots, X_{n-1}]` and let $`x` be a point of the affine
+analytic model {forward_lean}`Ideal.toComplexAnalyticSpace I`, lying over the complex point $`z` of
+$`\operatorname{Spec} (\mathbb{C}[X] / I)`. The comparison morphism
+{forward_lean}`Ideal.toSpecQuotient I` induces the canonical local homomorphism
+$`\mathcal{O}_{X,z} \to \mathcal{O}_{X^{an},x}` from the algebraic local ring to the analytic stalk.
+This file proves that it is an isomorphism modulo every power of the maximal ideals, hence an
+isomorphism of completed local rings, and that it is faithfully flat. This is the affine-chart case
+of the completed-stalk comparison of SGA 1, Exposé XII, 1.1. The stalk map need not be surjective:
+on the affine line ($`n = 1`, $`I = 0`) the germ of $`\exp` at a point is analytic but is not a
+rational function, so there the two local rings differ; only their jets always agree. No radical is
+taken: on the affine line with $`I = (X^2)`, both completions at the origin are the dual numbers
+$`\mathbb{C}[\varepsilon] / (\varepsilon^2)`.
 
-On jets, the algebraic local ring modulo `𝔪 ^ k` is `ℂ[X] ⧸ (𝔪_z ^ k + I)`, because `z` is a
-closed point, and the analytic stalk modulo `𝔪 ^ k` is `𝒪_z ⧸ (𝔪 ^ k + I 𝒪_z)`, by the stalk
-description `Ideal.toComplexAnalyticSpaceStalkEquiv`. The comparison identifies polynomial classes
-with their germs (`Ideal.toComplexAnalyticSpaceStalkEquiv_stalkMap_toStalk`), so the jet statement
-is the polynomial-germ computation
-`TauCeti.ComplexAnalyticSpace.comap_holomorphicGerm_maximalIdeal_pow_sup_stalkIdeal`. The
-completion isomorphism is `AdicCompletion.mapEquivOfBijective`, and faithful flatness is the
-general criterion `Module.FaithfullyFlat.of_bijective_quotientMap_maximalIdeal_pow` for local
-homomorphisms of Noetherian local rings which are bijective on jets: the completion of the
-analytic stalk is the completion of the algebraic local ring, which is flat over it.
+On jets, the algebraic local ring modulo $`\mathfrak{m}^k` is
+$`\mathbb{C}[X] / (\mathfrak{m}_z^k + I)`, because $`z` is a closed point, and the analytic stalk
+modulo $`\mathfrak{m}^k` is $`\mathcal{O}_z / (\mathfrak{m}^k + I \mathcal{O}_z)`, by the stalk
+description {name}`Ideal.toComplexAnalyticSpaceStalkEquiv`. The comparison identifies polynomial
+classes with their germs ({name}`Ideal.toComplexAnalyticSpaceStalkEquiv_stalkMap_toStalk`), so the
+jet statement is the polynomial-germ computation
+{name}`TauCeti.ComplexAnalyticSpace.comap_holomorphicGerm_maximalIdeal_pow_sup_stalkIdeal`. The
+completion isomorphism is {name}`AdicCompletion.mapEquivOfBijective`, and faithful flatness is the
+general criterion {name}`Module.FaithfullyFlat.of_bijective_quotientMap_maximalIdeal_pow` for local
+homomorphisms of Noetherian local rings which are bijective on jets: the completion of the analytic
+stalk is the completion of the algebraic local ring, which is flat over it.
 
 ## Main results
 
-* `Ideal.comap_stalkMap_toSpecQuotient_maximalIdeal_pow`: the preimage of the `k`-th power of the
-  maximal ideal of the analytic stalk is the `k`-th power of the maximal ideal of the algebraic
-  local ring.
-* `Ideal.exists_sub_stalkMap_toSpecQuotient_toStalk_mem`: every analytic germ is congruent to a
-  polynomial class modulo the `k`-th power of the maximal ideal.
-* `Ideal.quotientMap_stalkMap_toSpecQuotient_bijective`: the comparison is bijective modulo the
-  `k`-th powers of the maximal ideals.
-* `Ideal.adicCompletionStalkMapEquiv`: the comparison induces an isomorphism of the completed
-  local rings, extending the stalk map (`Ideal.adicCompletionStalkMapEquiv_of`).
-* `Ideal.faithfullyFlat_stalkMap_toSpecQuotient`: the comparison of local rings is faithfully flat.
+* {forward}`Ideal.comap_stalkMap_toSpecQuotient_maximalIdeal_pow`: the preimage of the $`k`-th power
+  of the maximal ideal of the analytic stalk is the $`k`-th power of the maximal ideal of the
+  algebraic local ring.
+* {forward}`Ideal.exists_sub_stalkMap_toSpecQuotient_toStalk_mem`: every analytic germ is congruent
+  to a polynomial class modulo the $`k`-th power of the maximal ideal.
+* {forward}`Ideal.quotientMap_stalkMap_toSpecQuotient_bijective`: the comparison is bijective modulo
+  the $`k`-th powers of the maximal ideals.
+* {forward}`Ideal.adicCompletionStalkMapEquiv`: the comparison induces an isomorphism of the
+  completed local rings, extending the stalk map ({forward}`Ideal.adicCompletionStalkMapEquiv_of`).
+* {forward}`Ideal.faithfullyFlat_stalkMap_toSpecQuotient`: the comparison of local rings is
+  faithfully flat.
 
 ## References
 
-* A. Grothendieck et al., *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII,
+* A. Grothendieck et al., _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII,
   Théorème et définition 1.1 and its proof.
-* J.-P. Serre, *Géométrie algébrique et géométrie analytique*, Ann. Inst. Fourier 6 (1956),
+* J.-P. Serre, _Géométrie algébrique et géométrie analytique_, Ann. Inst. Fourier 6 (1956),
   Proposition 3 and its corollaries.
 -/
 
@@ -80,8 +87,8 @@ namespace Ideal
 
 variable (I : Ideal (MvPolynomial (Fin n) ℂ)) (x : (toComplexAnalyticSpace.{u} I).obj.left)
 
-/-- The analytic stalk at `x` as the quotient of the ring of holomorphic germs at the complex point
-of `x` by the extended ideal. -/
+/-- The analytic stalk at {lean}`x` as the quotient of the ring of holomorphic germs at the complex
+point of {lean}`x` by the extended ideal. -/
 private def stalkQuotientMap :
     (𝒪).stalk (I.toComplexAnalyticSpaceLeftIso.hom.base x).down.val →+*
       (toComplexAnalyticSpace.{u} I).obj.left.presheaf.stalk x :=
@@ -96,7 +103,7 @@ private theorem ker_stalkQuotientMap :
   (RingHom.ker_comp_of_injective _ (I.toComplexAnalyticSpaceStalkEquiv x).symm.injective).trans
     (Ideal.mk_ker)
 
-/-- On polynomial classes, the comparison is the germ map followed by `stalkQuotientMap`. -/
+/-- On polynomial classes, the comparison is the germ map followed by {name}`stalkQuotientMap`. -/
 private theorem stalkMap_toSpecQuotient_toStalk_mk (p : 𝒫) :
     (toSpecQuotient I).left.stalkMap x
         (StructureSheaf.toStalk _ _ (ULift.up (Ideal.Quotient.mk I p))) =
@@ -105,9 +112,9 @@ private theorem stalkMap_toSpecQuotient_toStalk_mk (p : 𝒫) :
   (I.toComplexAnalyticSpaceStalkEquiv x).eq_symm_apply.mpr
     (toComplexAnalyticSpaceStalkEquiv_stalkMap_toStalk I x p)
 
-/-- **The comparison on jets.** The preimage under the stalk map of the comparison of the `k`-th
-power of the maximal ideal of the analytic stalk is the `k`-th power of the maximal ideal of the
-algebraic local ring. -/
+/-- *The comparison on jets.* The preimage under the stalk map of the comparison of the {lean}`k`-th
+power of the maximal ideal of the analytic stalk is the {lean}`k`-th power of the maximal ideal of
+the algebraic local ring. -/
 theorem comap_stalkMap_toSpecQuotient_maximalIdeal_pow (k : ℕ) :
     (maximalIdeal ((toComplexAnalyticSpace.{u} I).obj.left.presheaf.stalk x) ^ k).comap
         ((toSpecQuotient I).left.stalkMap x).hom =
@@ -159,8 +166,8 @@ theorem comap_stalkMap_toSpecQuotient_maximalIdeal_pow (k : ℕ) :
   simp only [Ideal.under_def, Ideal.comap_comap]
   exact hB.trans hA.symm
 
-/-- **Analytic jets are algebraic.** Every analytic germ at `x` is congruent, modulo the `k`-th
-power of the maximal ideal, to the image of a polynomial class under the comparison. -/
+/-- *Analytic jets are algebraic.* Every analytic germ at {lean}`x` is congruent, modulo the
+{lean}`k`-th power of the maximal ideal, to the image of a polynomial class under the comparison. -/
 theorem exists_sub_stalkMap_toSpecQuotient_toStalk_mem (k : ℕ)
     (b : (toComplexAnalyticSpace.{u} I).obj.left.presheaf.stalk x) :
     ∃ p : 𝒫, b - (toSpecQuotient I).left.stalkMap x
@@ -175,8 +182,8 @@ theorem exists_sub_stalkMap_toSpecQuotient_toStalk_mem (k : ℕ)
     ← Ideal.map_pow]
   exact Ideal.mem_map_of_mem _ (Ideal.Quotient.eq.mp hp.symm)
 
-/-- **The comparison is an isomorphism on jets.** The stalk map of the comparison induces
-bijections between the algebraic local ring and the analytic stalk modulo the `k`-th powers of
+/-- *The comparison is an isomorphism on jets.* The stalk map of the comparison induces
+bijections between the algebraic local ring and the analytic stalk modulo the {lean}`k`-th powers of
 their maximal ideals. -/
 theorem quotientMap_stalkMap_toSpecQuotient_bijective (k : ℕ) :
     Function.Bijective (Ideal.quotientMap
@@ -198,9 +205,9 @@ private theorem maximalIdeal_le_comap_stalkMap_toSpecQuotient :
         ((toSpecQuotient I).left.stalkMap x).hom := by
   simpa using (comap_stalkMap_toSpecQuotient_maximalIdeal_pow I x 1).ge
 
-/-- **The completed-stalk comparison.** The stalk map of the comparison of the affine analytic
-model with `Spec (ℂ[X] ⧸ I)` induces an isomorphism of the maximal-ideal completions of the
-algebraic local ring and of the analytic stalk. -/
+/-- *The completed-stalk comparison.* The stalk map of the comparison of the affine analytic model
+with $`\operatorname{Spec} (\mathbb{C}[X] / I)` induces an isomorphism of the maximal-ideal
+completions of the algebraic local ring and of the analytic stalk. -/
 noncomputable def adicCompletionStalkMapEquiv :
     AdicCompletion (maximalIdeal ((Spec.locallyRingedSpaceObj
         (CommRingCat.of (ULift.{u} (𝒫 ⧸ I)))).presheaf.stalk ((toSpecQuotient I).left.base x)))
@@ -222,8 +229,9 @@ theorem adicCompletionStalkMapEquiv_of
   (AdicCompletion.mapEquivOfBijective_apply _ _ _ _).trans
     (AdicCompletion.mapₐ_of _ (maximalIdeal_le_comap_stalkMap_toSpecQuotient I x) a)
 
-/-- **Flatness of analytification on stalks.** The canonical map from the algebraic local ring of
-`Spec (ℂ[X] ⧸ I)` at a complex point to the analytic stalk is faithfully flat. -/
+/-- *Flatness of analytification on stalks.* The canonical map from the algebraic local ring of
+$`\operatorname{Spec} (\mathbb{C}[X] / I)` at a complex point to the analytic stalk is faithfully
+flat. -/
 theorem faithfullyFlat_stalkMap_toSpecQuotient :
     ((toSpecQuotient I).left.stalkMap x).hom.FaithfullyFlat := by
   let 𝔭 : PrimeSpectrum (ULift.{u} (𝒫 ⧸ I)) := (toSpecQuotient I).left.base x

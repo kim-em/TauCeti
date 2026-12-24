@@ -7,50 +7,52 @@ module
 
 public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Label
 public import TauCeti.FieldTheory.GaloisGroups.Tschirnhaus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of a Tschirnhaus transform
 
-A resolvent specialized at a monic separable polynomial `f` detects the Galois image of `f` only
-when it is separable: two values of the orbit of the invariant can collide at the roots of `f`,
+A resolvent specialized at a monic separable polynomial $`f` detects the Galois image of $`f` only
+when it is separable: two values of the orbit of the invariant can collide at the roots of $`f`,
 which makes the resolvent inseparable, and then a root of the resolvent in the base field need not
-confine the Galois image to a conjugate of the subgroup of the specification. The classical
-remedy replaces `f` by an admissible Tschirnhaus transform `Polynomial.tschirnhausPolynomial f T`,
-whose roots are the values `T(α)` at the roots `α` of `f`, and computes the resolvent of the
-transform instead.
+confine the Galois image to a conjugate of the subgroup of the specification. The classical remedy
+replaces $`f` by an admissible Tschirnhaus transform {name}`Polynomial.tschirnhausPolynomial` of
+$`f` and $`T`, whose roots are the values $`T(\alpha)` at the roots $`\alpha` of $`f`, and computes
+the resolvent of the transform instead.
 
-This file shows that the remedy is sound. An admissible transform of a monic separable `f` is
-again monic and separable of the same degree, and, when its roots are numbered through
-`α ↦ T(α)`, its Galois image is the Galois image of `f`
-(`Polynomial.TschirnhausAdmissible.map_range_galActionHom_tschirnhausPolynomial`). The resolvent
-criterion and the factorization theorem applied to the transform are therefore statements about
-`f`. Numbering all roots by the degree already forces `f` to be separable, so the statements
-need no separate separability hypothesis on `f`. In particular, if the resolvent of the transform
-is separable and has a root in the base field, then the Galois image of `f` lies in a conjugate of
-the subgroup of the specification.
-Separability of the resolvent of the transform is the only extra condition: like every
-specialization, it is monic of the full orbit degree.
+This file shows that the remedy is sound. An admissible transform of a monic separable $`f` is again
+monic and separable of the same degree, and, when its roots are numbered through
+$`\alpha \mapsto T(\alpha)`, its Galois image is the Galois image of $`f`
+({name}`Polynomial.TschirnhausAdmissible.map_range_galActionHom_tschirnhausPolynomial`). The
+resolvent criterion and the factorization theorem applied to the transform are therefore statements
+about $`f`. Numbering all roots by the degree already forces $`f` to be separable, so the statements
+need no separate separability hypothesis on $`f`. In particular, if the resolvent of the transform
+is separable and has a root in the base field, then the Galois image of $`f` lies in a conjugate of
+the subgroup of the specification. Separability of the resolvent of the transform is the only extra
+condition: like every specialization, it is monic of the full orbit degree.
 
 ## Main results
 
-* `TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize_tschirnhausPolynomial`: a root of
-  the separable resolvent of an admissible transform confines the Galois image of `f` to a
-  conjugate of `H`.
-* `TauCeti.ResolventSpec.exists_isRoot_specialize_tschirnhausPolynomial_of_le_map_conj`:
-  conversely, without any hypothesis on the resolvent, a Galois image of `f` inside a conjugate of
-  `H` gives the resolvent of every admissible transform a root.
-* `TauCeti.ResolventSpec.exists_isRoot_specialize_tschirnhausPolynomial_iff_exists_le_map_conj`:
+* {forward}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize_tschirnhausPolynomial`: a
+  root of the separable resolvent of an admissible transform confines the Galois image of $`f` to a
+  conjugate of $`H`.
+* {forward}`TauCeti.ResolventSpec.exists_isRoot_specialize_tschirnhausPolynomial_of_le_map_conj`:
+  conversely, without any hypothesis on the resolvent, a Galois image of $`f` inside a conjugate of
+  $`H` gives the resolvent of every admissible transform a root.
+* {forward}`TauCeti.ResolventSpec.exists_isRoot_specialize_tschirnhausPolynomial_iff_exists_le_map_conj`:
   the resolvent criterion, applied through an admissible transform.
-* `TauCeti.ResolventSpec.map_natDegree_normalizedFactors_specialize_tschirnhausPolynomial`: the
-  factor degrees of the separable resolvent of an admissible transform are the sizes of the orbits
-  of the Galois image of `f` on the cosets of `H`.
-* `TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_le_map_conj`
-  and `TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_iff`: the two
-  directions read on the transitive-group label of `f`.
+* {forward}`TauCeti.ResolventSpec.map_natDegree_normalizedFactors_specialize_tschirnhausPolynomial`:
+  the factor degrees of the separable resolvent of an admissible transform are the sizes of the
+  orbits of the Galois image of $`f` on the cosets of $`H`.
+* {forward}`TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_le_map_conj`
+  and {forward}`TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_iff`: the two
+  directions read on the transitive-group label of $`f`.
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], §6.3.
+* {cite "cohen1993"}[H. Cohen, _A Course in Computational Algebraic Number Theory_], §6.3.
 -/
 
 public section
@@ -66,13 +68,14 @@ namespace ResolventSpec
 variable {E : Type*} [Field E] [Algebra F E] [hfsp : Fact ((f.map (algebraMap F E)).Splits)]
   (spec : ResolventSpec n)
 
-/-- **A root of the separable resolvent of an admissible transform confines the Galois image.**
-Let `f` be monic of degree `n`, let `E` be a normal splitting extension, number the roots of `f`
-in `E` by `e`, and let `T` be admissible for `f`. If the resolvent of the Tschirnhaus
-transform of `f` by `T` is separable and has a root in `F`, then the Galois image of `f`, read
-through `e`, lies in a conjugate of the subgroup of the specification.
+/-- *A root of the separable resolvent of an admissible transform confines the Galois image.* Let
+{lean}`f` be monic of degree {lean}`n`, let {lean}`E` be a normal splitting extension, number the
+roots of {lean}`f` in {lean}`E` by {lean}`e`, and let {lean}`T` be admissible for {lean}`f`. If the
+resolvent of the Tschirnhaus transform of {lean}`f` by {lean}`T` is separable and has a root in
+{lean}`F`, then the Galois image of {lean}`f`, read through {lean}`e`, lies in a conjugate of the
+subgroup of the specification.
 
-The resolvent of `f` itself may be inseparable here; this is the case the transform is for. -/
+The resolvent of {lean}`f` itself may be inseparable here; this is the case the transform is for. -/
 theorem exists_le_map_conj_of_isRoot_specialize_tschirnhausPolynomial [Normal F E]
     (hf : f.Monic) (hdeg : f.natDegree = n)
     (hT : TschirnhausAdmissible f T) (e : f.rootSet E ≃ Fin n)
@@ -88,11 +91,12 @@ theorem exists_le_map_conj_of_isRoot_specialize_tschirnhausPolynomial [Normal F 
   exact spec.exists_le_map_conj_of_isRoot_specialize (monic_tschirnhausPolynomial hf T)
     ((natDegree_tschirnhausPolynomial hf T).trans hdeg) _ hres ha
 
-/-- **A Galois image inside a conjugate of `H` gives the resolvent of every admissible transform a
-root.** Let `f` be monic of degree `n`, let `E` be a Galois splitting extension, and number the
-roots of `f` in `E` by `e`. If the Galois image of `f`, read through `e`, lies in a
-conjugate of the subgroup of the specification, then for every admissible `T` the resolvent of the
-Tschirnhaus transform of `f` by `T` has a root in `F`. Nothing is assumed about that resolvent. -/
+/-- *A Galois image inside a conjugate of {name}`H` gives the resolvent of every admissible
+transform a root.* Let {lean}`f` be monic of degree {lean}`n`, let {lean}`E` be a Galois splitting
+extension, and number the roots of {lean}`f` in {lean}`E` by {lean}`e`. If the Galois image of
+{lean}`f`, read through {lean}`e`, lies in a conjugate of the subgroup of the specification, then
+for every admissible {lean}`T` the resolvent of the Tschirnhaus transform of {lean}`f` by {lean}`T`
+has a root in {lean}`F`. Nothing is assumed about that resolvent. -/
 theorem exists_isRoot_specialize_tschirnhausPolynomial_of_le_map_conj [IsGalois F E]
     (hf : f.Monic) (hdeg : f.natDegree = n)
     (hT : TschirnhausAdmissible f T) (e : f.rootSet E ≃ Fin n) (τ : Equiv.Perm (Fin n))
@@ -106,11 +110,12 @@ theorem exists_isRoot_specialize_tschirnhausPolynomial_of_le_map_conj [IsGalois 
   exact spec.exists_isRoot_specialize_of_le_map_conj (monic_tschirnhausPolynomial hf T)
     ((natDegree_tschirnhausPolynomial hf T).trans hdeg) _ τ hle
 
-/-- **The resolvent criterion through an admissible transform.** Let `f` be monic of degree `n`,
-let `E` be a Galois splitting extension, number the roots of `f` in `E` by `e`, and let `T` be
-admissible for `f`. If the resolvent of the Tschirnhaus transform of `f` by `T` is
-separable, it has a root in `F` exactly when the Galois image of `f`, read through `e`, lies in a
-conjugate of the subgroup of the specification. -/
+/-- *The resolvent criterion through an admissible transform.* Let {lean}`f` be monic of degree
+{lean}`n`, let {lean}`E` be a Galois splitting extension, number the roots of {lean}`f` in {lean}`E`
+by {lean}`e`, and let {lean}`T` be admissible for {lean}`f`. If the resolvent of the Tschirnhaus
+transform of {lean}`f` by {lean}`T` is separable, it has a root in {lean}`F` exactly when the Galois
+image of {lean}`f`, read through {lean}`e`, lies in a conjugate of the subgroup of the
+specification. -/
 theorem exists_isRoot_specialize_tschirnhausPolynomial_iff_exists_le_map_conj [IsGalois F E]
     (hf : f.Monic) (hdeg : f.natDegree = n)
     (hT : TschirnhausAdmissible f T) (e : f.rootSet E ≃ Fin n)
@@ -126,12 +131,12 @@ theorem exists_isRoot_specialize_tschirnhausPolynomial_iff_exists_le_map_conj [I
       hf hdeg hT e τ hτ⟩
 
 open scoped Classical in
-/-- **The factor degrees of the separable resolvent of an admissible transform are orbit sizes.**
-Let `f` be monic of degree `n`, let `E` be a normal splitting extension, number the roots of `f`
-in `E` by `e`, and let `T` be admissible for `f`. If the resolvent of the Tschirnhaus transform
-of `f` by `T` is separable, the multiset of degrees of its monic irreducible factors is the
-multiset of sizes of the orbits of the Galois image of `f`, read through `e`, on the cosets of
-`H`. -/
+/-- *The factor degrees of the separable resolvent of an admissible transform are orbit sizes.* Let
+{lean}`f` be monic of degree {lean}`n`, let {lean}`E` be a normal splitting extension, number the
+roots of {lean}`f` in {lean}`E` by {lean}`e`, and let {lean}`T` be admissible for {lean}`f`. If the
+resolvent of the Tschirnhaus transform of {lean}`f` by {lean}`T` is separable, the multiset of
+degrees of its monic irreducible factors is the multiset of sizes of the orbits of the Galois image
+of {lean}`f`, read through {lean}`e`, on the cosets of {name}`H`. -/
 theorem map_natDegree_normalizedFactors_specialize_tschirnhausPolynomial [Normal F E]
     (hf : f.Monic) (hdeg : f.natDegree = n)
     (hT : TschirnhausAdmissible f T) (e : f.rootSet E ≃ Fin n)
@@ -157,11 +162,11 @@ attribute [local instance] factSplitsSplittingField
 
 variable {j : TransitiveGroupIndex n}
 
-/-- **A label confined to the subgroup of a specification gives the resolvent of every admissible
-transform a root.** If the reference subgroup of the label of a monic `f` lies in a conjugate of
-the subgroup of a resolvent specification, then for every admissible `T` the resolvent of the
-Tschirnhaus transform of `f` by `T` has a root in the base field. Nothing is assumed about that
-resolvent. -/
+/-- *A label confined to the subgroup of a specification gives the resolvent of every admissible
+transform a root.* If the reference subgroup of the label of a monic {lean}`f` lies in a conjugate
+of the subgroup of a resolvent specification, then for every admissible {lean}`T` the resolvent of
+the Tschirnhaus transform of {lean}`f` by {lean}`T` has a root in the base field. Nothing is assumed
+about that resolvent. -/
 theorem HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_le_map_conj
     (h : HasGaloisLabel f j) (hf : f.Monic) (hT : TschirnhausAdmissible f T)
     (spec : ResolventSpec n)
@@ -175,14 +180,16 @@ theorem HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_
   exact spec.exists_isRoot_specialize_tschirnhausPolynomial_of_le_map_conj hf h.natDegree_eq
     hT _ τ hτ
 
-/-- **The resolvent criterion through an admissible transform, read on the label.** Let `f` be
-monic with a transitive-group label and let `T` be admissible for `f`. If the resolvent of the
-Tschirnhaus transform of `f` by `T` is separable, it has a root in the base field exactly when the
-reference subgroup of the label of `f` lies in a conjugate of the subgroup of the specification.
+/-- *The resolvent criterion through an admissible transform, read on the label.* Let {lean}`f` be
+monic with a transitive-group label and let {lean}`T` be admissible for {lean}`f`. If the resolvent
+of the Tschirnhaus transform of {lean}`f` by {lean}`T` is separable, it has a root in the base field
+exactly when the reference subgroup of the label of {lean}`f` lies in a conjugate of the subgroup of
+the specification.
 
 Separability of the resolvent of the transform is what the forward implication needs; the reverse
 implication is
-`TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_le_map_conj`. -/
+{name}`TauCeti.HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_of_exists_le_map_conj`.
+-/
 theorem HasGaloisLabel.exists_isRoot_specialize_tschirnhausPolynomial_iff
     (h : HasGaloisLabel f j) (hf : f.Monic) (hT : TschirnhausAdmissible f T)
     (spec : ResolventSpec n)

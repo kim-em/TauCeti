@@ -7,6 +7,8 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
 
+set_option doc.verso true
+
 /-!
 # Restriction to subextensions in identified separable closures
 
@@ -18,7 +20,7 @@ inflation of cocycles with restriction of Galois cohomology classes.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
 -/
 
 public section
@@ -29,8 +31,8 @@ variable (K : Type*) [Field K] (L : Type*) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K)
 
 /-- Restriction to normal subextensions commutes with the identification of absolute Galois
-groups along a field extension. The ring embedding `ι` identifies the subextensions inside the
-two separable closures, and `π` intertwines their finite-level automorphisms. -/
+groups along a field extension. The ring embedding {lean}`ι` identifies the subextensions inside the
+two separable closures, and {lean}`π` intertwines their finite-level automorphisms. -/
 theorem restrictNormalHom_equivFixingSubgroup
     (E : IntermediateField K (SeparableClosure K)) [Normal K E]
     (F : IntermediateField L (SeparableClosure L)) [Normal L F]

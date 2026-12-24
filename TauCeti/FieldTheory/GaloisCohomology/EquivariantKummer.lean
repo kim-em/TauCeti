@@ -19,92 +19,112 @@ public import TauCeti.RepresentationTheory.RestrictScalars
 public import TauCeti.RepresentationTheory.TorsionBy
 public import TauCeti.RingTheory.RootsOfUnity.Basic
 public import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer isomorphism on a fixing subgroup, and its Galois equivariance
 
-Let `K` be a field, `Kˢ` a separable closure, `G_K = AbsoluteGaloisGroup K`, `n` a natural number
-invertible in `K`, and `σ : L →ₐ[K] Kˢ` an embedding of an extension `L/K`. The subgroup
-`N = Gal(Kˢ/σ(L))` of `G_K` fixing `σ(L)` is a copy of `G_L`, and the Kummer isomorphism of `L`
-read on it is
+Let $`K` be a field, $`K^s` a separable closure, $`G_K = \operatorname{AbsoluteGaloisGroup}(K)`,
+$`n` a natural number invertible in $`K`, and $`\sigma`, a $`K`-algebra homomorphism from $`L` to
+$`K^s`, an embedding of an extension $`L/K`. The subgroup $`N = \operatorname{Gal}(K^s/\sigma(L))`
+of $`G_K` fixing $`\sigma(L)` is a copy of $`G_L`, and the Kummer isomorphism of $`L` read on it is
 
-```text
+```
 fixingSubgroupKummerEquiv σ hn : Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(N, μₙ),
 ```
 
-with `μₙ = μₙ(Kˢ)` the Kummer coefficient module of `K`. It sends the power class of `b ∈ Lˣ` to
-the class of the cocycle `h ↦ h α / α`, for any `n`th root `α ∈ Kˢ` of `σ b`
-(`fixingSubgroupKummerEquiv_ofMul_mk`); the cocycle is `subgroupKummerCocycle`.
+with $`\mu_n = \mu_n(K^s)` the Kummer coefficient module of $`K`. It sends the power class of
+$`b \in L^x` to the class of the cocycle $`h \mapsto h \alpha / \alpha`, for any $`n`th root
+$`\alpha \in K^s` of $`\sigma b`
+({forward (full := TauCeti.fixingSubgroupKummerEquiv_ofMul_mk)}`fixingSubgroupKummerEquiv_ofMul_mk`);
+the cocycle is {forward (full := TauCeti.subgroupKummerCocycle)}`subgroupKummerCocycle`.
 
-When `N` is normal, `G_K` acts on `H¹(N, μₙ)` by conjugation on `N` together with its action on
-`μₙ` (`TauCeti.ContCohomology.explicitConj1`), and the subgroup `N` acts trivially, so this is an
-action of `G_K ⧸ N`. It acts on `Lˣ ⧸ (Lˣ)ⁿ` through the `K`-automorphisms of `L`: `g ∈ G_K`
-acts as the automorphism `τ` with `σ ∘ τ = g ∘ σ`. The Kummer isomorphism is **equivariant** for
-these two actions (`smul_fixingSubgroupKummerEquiv`). This is the Galois-module structure on
-`H¹(L, μₙ)` that is used to compute with Kummer theory over a finite Galois extension `L/K`.
+When $`N` is normal, $`G_K` acts on $`H^1(N, \mu_n)` by conjugation on $`N` together with its action
+on $`\mu_n` ({name}`TauCeti.ContCohomology.explicitConj1`), and the subgroup $`N` acts trivially, so
+this is an action of $`G_K / N`. It acts on $`L^x / (L^x)^n` through the $`K`-automorphisms of $`L`:
+$`g \in G_K` acts as the automorphism $`\tau` with $`\sigma \circ \tau = g \circ \sigma`. The Kummer
+isomorphism is *equivariant* for these two actions
+({forward (full := TauCeti.smul_fixingSubgroupKummerEquiv)}`smul_fixingSubgroupKummerEquiv`). This
+is the Galois-module structure on $`H^1(L, \mu_n)` that is used to compute with Kummer theory over a
+finite Galois extension $`L/K`.
 
-If moreover `σ(L)` contains the `n`th roots of unity, that is, `N` acts trivially on `μₙ`, then an
-identification `e : μₙ ≃ M` with a module `M` on which `G_K` acts trivially, such as `ℤ/n`, gives
-the Kummer isomorphism with trivial coefficients
+If moreover $`\sigma(L)` contains the $`n`th roots of unity, that is, $`N` acts trivially on
+$`\mu_n`, then an identification $`e : \mu_n \simeq M` with a module $`M` on which $`G_K` acts
+trivially, such as $`\mathbb{Z}/n`, gives the Kummer isomorphism with trivial coefficients
 
-```text
+```
 Ψ = fixingSubgroupKummerEquivOfTrivial σ hn e htriv hN : Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(N, M).
 ```
 
-It is equivariant only up to a twist: `G_K` acts on `μₙ` through the cyclotomic character, and
-if `g` acts on `μₙ` as the `k`th power map then `k • (g • Ψ x) = Ψ (τ x)`
-(`nsmul_smul_fixingSubgroupKummerEquivOfTrivial`). So, as modules over `G_K ⧸ N`, which is
-`Gal(L/K)` for `L/K` Galois, `H¹(N, M) ≅ μₙ^{⊗ -1} ⊗ Lˣ ⧸ (Lˣ)ⁿ`.
+It is equivariant only up to a twist: $`G_K` acts on $`\mu_n` through the cyclotomic character, and
+if $`g` acts on $`\mu_n` as the $`k`th power map then $`k \cdot (g \cdot \Psi(x)) = \Psi(\tau(x))`
+({forward (full := TauCeti.nsmul_smul_fixingSubgroupKummerEquivOfTrivial)}`nsmul_smul_fixingSubgroupKummerEquivOfTrivial`).
+So, as modules over $`G_K / N`, which is $`\operatorname{Gal}(L/K)` for $`L/K` Galois,
+$`H^1(N, M) \cong \mu_n^{\otimes -1} \otimes L^x / (L^x)^n`.
 
-Finally, for `L/K` normal, the file packages the three actions used in equivariant Kummer theory
-at the finite Galois layer as `ZMod n`-linear representations of `Gal(L/K)`: the natural action on
-power classes, the quotient of the action on `μₙ` when `N` acts trivially, and the quotient of the
-conjugation action on `H¹(N, ℤ/n)`. These constructions do not require `L/K` to be finite. The
-latter two actions are evaluated on restrictions of absolute Galois elements by
-`kummerCoeffFiniteRepresentation_restrictNormalHom` and
-`kummerH1FiniteRepresentation_restrictNormalHom`. Removing the cyclotomic twist then gives
-**equivariant Kummer theory**: when `σ(L)` contains the `n`th roots of unity,
+Finally, for $`L/K` normal, the file packages the three actions used in equivariant Kummer theory at
+the finite Galois layer as {forward_lean}`ZMod n`-linear representations of
+$`\operatorname{Gal}(L/K)`: the natural action on power classes, the quotient of the action on
+$`\mu_n` when $`N` acts trivially, and the quotient of the conjugation action on
+$`H^1(N, \mathbb{Z}/n)`. These constructions do not require $`L/K` to be finite. The latter two
+actions are evaluated on restrictions of absolute Galois elements by
+{forward (full := TauCeti.kummerCoeffFiniteRepresentation_restrictNormalHom)}`kummerCoeffFiniteRepresentation_restrictNormalHom`
+and
+{forward (full := TauCeti.kummerH1FiniteRepresentation_restrictNormalHom)}`kummerH1FiniteRepresentation_restrictNormalHom`.
+Removing the cyclotomic twist then gives *equivariant Kummer theory*: when $`\sigma(L)` contains the
+$`n`th roots of unity,
 
-```text
+```
 kummerH1FiniteRepresentationEquiv σ n hn hN : H¹(N, ℤ/n) ≃ Hom(μₙ, ℤ/n) ⊗ Lˣ ⧸ (Lˣ)ⁿ
 ```
 
-is an isomorphism of `ZMod n`-representations of `Gal(L/K)`, so natural in the `K`-automorphisms
-of `L`.
+is an isomorphism of {forward_lean}`ZMod n`-representations of $`\operatorname{Gal}(L/K)`, so
+natural in the $`K`-automorphisms of $`L`.
 
 ## Main definitions
 
-* `TauCeti.subgroupKummerCocycle`: the cocycle `h ↦ h α / α` on a subgroup fixing `αⁿ`.
-* `TauCeti.fixingSubgroupKummerEquiv`: the Kummer isomorphism `Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(N, μₙ)`.
-* `TauCeti.fixingSubgroupKummerEquivOfTrivial`: the Kummer isomorphism `Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(N, M)`
-  with trivial coefficients `M ≃ μₙ`, when `σ(L)` contains the `n`th roots of unity.
-* `TauCeti.powerClassFiniteRep`: the natural representation of `Gal(L/K)` on `Lˣ ⧸ (Lˣ)ⁿ`.
-* `TauCeti.quotSMulTopUnitsPowerClassRepresentationEquiv`: the identification of the reduction
-  `Lˣ ⧸ nLˣ` with `Lˣ ⧸ (Lˣ)ⁿ` respects the action of `Gal(L/K)`; it sends the class of `x` to
-  its power class (`TauCeti.quotSMulTopUnitsPowerClassRepresentationEquiv_mk`).
-* `TauCeti.kummerCoeffFiniteRep`: the roots-of-unity representation of `Gal(L/K)`.
-* `TauCeti.kummerH1FiniteRep`: the conjugation representation of `Gal(L/K)` on `H¹(N, ℤ/n)`.
-* `TauCeti.kummerH1FiniteRepresentationEquiv`: equivariant Kummer theory,
-  `H¹(N, ℤ/n) ≃ Hom(μₙ, ℤ/n) ⊗ Lˣ ⧸ (Lˣ)ⁿ` as representations of `Gal(L/K)`.
-* `TauCeti.torsionByUnitsEquivKummerCoeff`: when `σ(L)` contains the `n`th roots of unity, `σ`
-  identifies the `n`-torsion `μₙ(L)` of `Lˣ` with `μₙ` as representations of `Gal(L/K)`.
+* {forward}`TauCeti.subgroupKummerCocycle`: the cocycle $`h \mapsto h \alpha / \alpha` on a subgroup
+  fixing $`\alpha^n`.
+* {forward}`TauCeti.fixingSubgroupKummerEquiv`: the Kummer isomorphism
+  $`L^x / (L^x)^n \simeq H^1(N, \mu_n)`.
+* {forward}`TauCeti.fixingSubgroupKummerEquivOfTrivial`: the Kummer isomorphism
+  $`L^x / (L^x)^n \simeq H^1(N, M)` with trivial coefficients $`M \simeq \mu_n`, when $`\sigma(L)`
+  contains the $`n`th roots of unity.
+* {forward}`TauCeti.powerClassFiniteRep`: the natural representation of $`\operatorname{Gal}(L/K)`
+  on $`L^x / (L^x)^n`.
+* {forward}`TauCeti.quotSMulTopUnitsPowerClassRepresentationEquiv`: the identification of the
+  reduction $`L^x / nL^x` with $`L^x / (L^x)^n` respects the action of $`\operatorname{Gal}(L/K)`;
+  it sends the class of $`x` to its power class
+  ({forward}`TauCeti.quotSMulTopUnitsPowerClassRepresentationEquiv_mk`).
+* {forward}`TauCeti.kummerCoeffFiniteRep`: the roots-of-unity representation of
+  $`\operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.kummerH1FiniteRep`: the conjugation representation of $`\operatorname{Gal}(L/K)`
+  on $`H^1(N, \mathbb{Z}/n)`.
+* {forward}`TauCeti.kummerH1FiniteRepresentationEquiv`: equivariant Kummer theory,
+  $`H^1(N, \mathbb{Z}/n) \simeq \operatorname{Hom}(\mu_n, \mathbb{Z}/n) \otimes L^x / (L^x)^n` as
+  representations of $`\operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.torsionByUnitsEquivKummerCoeff`: when $`\sigma(L)` contains the $`n`th roots of
+  unity, $`\sigma` identifies the $`n`-torsion $`\mu_n(L)` of $`L^x` with $`\mu_n` as
+  representations of $`\operatorname{Gal}(L/K)`.
 
 ## Main results
 
-* `TauCeti.fixingSubgroupKummerEquiv_ofMul_mk`: the Kummer class of `b` is the class of
-  `h ↦ h α / α` for every `n`th root `α` of `σ b`.
-* `TauCeti.smul_fixingSubgroupKummerEquiv`: the Kummer isomorphism intertwines conjugation by
-  `g ∈ G_K` with the action of the automorphism of `L` that `g` induces.
-* `TauCeti.nsmul_smul_fixingSubgroupKummerEquivOfTrivial`: with trivial coefficients the same
-  holds up to the cyclotomic twist.
-* `TauCeti.dualTensorHom_kummerH1FiniteRepresentationEquiv`: equivariant Kummer theory sends the
-  Kummer class of `x` to `ξ ↦ log ξ • x`.
+* {forward}`TauCeti.fixingSubgroupKummerEquiv_ofMul_mk`: the Kummer class of $`b` is the class of
+  $`h \mapsto h \alpha / \alpha` for every $`n`th root $`\alpha` of $`\sigma b`.
+* {forward}`TauCeti.smul_fixingSubgroupKummerEquiv`: the Kummer isomorphism intertwines conjugation
+  by $`g \in G_K` with the action of the automorphism of $`L` that $`g` induces.
+* {forward}`TauCeti.nsmul_smul_fixingSubgroupKummerEquivOfTrivial`: with trivial coefficients the
+  same holds up to the cyclotomic twist.
+* {forward}`TauCeti.dualTensorHom_kummerH1FiniteRepresentationEquiv`: equivariant Kummer theory
+  sends the Kummer class of $`x` to $`\xi \mapsto \log \xi \cdot x`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1), and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1), and the
   proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
 -/
 
 public section
@@ -119,25 +139,27 @@ section KummerIsomorphism
 
 variable {K : Type*} [Field K] {n : ℕ} {L : Type*} [Field L] [Algebra K L]
 
-/-! ### The Kummer cocycle on a subgroup fixing an `n`th power -/
+/-! ### The Kummer cocycle on a subgroup fixing an $`n`th power -/
 
 section Cocycle
 
 variable {N : Subgroup (AbsoluteGaloisGroup K)} {α : (SeparableClosure K)ˣ}
 
-/-- The ratio `h α / α` is an `n`th root of unity when `h` fixes `αⁿ`. -/
+/-- The ratio $`h \alpha / \alpha` is an {lean}`n`th root of unity when {lean}`h` fixes $`\alpha^n`.
+-/
 theorem smul_mul_inv_mem_rootsOfUnity_of_smul_pow_eq (hα : ∀ h ∈ N, h • α ^ n = α ^ n) (h : N) :
     (h : AbsoluteGaloisGroup K) • α * α⁻¹ ∈ rootsOfUnity n (SeparableClosure K) := by
   rw [mem_rootsOfUnity, mul_pow, ← smul_pow', inv_pow, hα _ h.property, mul_inv_cancel]
 
-/-- The function `h ↦ h α / α` on a subgroup `N` of `G_K` fixing `αⁿ`, with values in `μₙ`; the
-underlying function of `subgroupKummerCocycle`. -/
+/-- The function $`h \mapsto h \alpha / \alpha` on a subgroup {lean}`N` of $`G_K` fixing
+$`\alpha^n`, with values in $`\mu_n`; the underlying function of {forward}`subgroupKummerCocycle`.
+-/
 private def subgroupKummerRatio (hα : ∀ h ∈ N, h • α ^ n = α ^ n) : N → KummerCoeff K n :=
   fun h => Additive.ofMul ⟨(h : AbsoluteGaloisGroup K) • α * α⁻¹,
     smul_mul_inv_mem_rootsOfUnity_of_smul_pow_eq hα h⟩
 
-/-- The coefficient inclusion of `h α / α` is the coboundary ratio `h • α - α` in the units of
-`Kˢ`. -/
+/-- The coefficient inclusion of $`h \alpha / \alpha` is the coboundary ratio
+$`h \cdot \alpha - \alpha` in the units of $`K^s`. -/
 private theorem kummerCoeffIncl_subgroupKummerRatio (hα : ∀ h ∈ N, h • α ^ n = α ^ n) (h : N) :
     kummerCoeffIncl K n (subgroupKummerRatio hα h) =
       d0 N (UnitsCoeff K) (Additive.ofMul α) h :=
@@ -146,17 +168,18 @@ private theorem kummerCoeffIncl_subgroupKummerRatio (hα : ∀ h ∈ N, h • α
       toMul_ofMul, div_eq_mul_inv]
     rfl
 
-/-- **The Kummer cocycle on a subgroup** `N` of `G_K` fixing `αⁿ`: the continuous `1`-cocycle
-`h ↦ h α / α` with values in `μₙ`, the counterpart for `N` of `TauCeti.kummerCocycle`. On the
-subgroup fixing `σ(L)` and for `αⁿ = σ b`, its class is the Kummer class of `b ∈ Lˣ`
-(`fixingSubgroupKummerEquiv_ofMul_mk`). -/
+/-- *The Kummer cocycle on a subgroup* {lean}`N` of $`G_K` fixing $`\alpha^n`: the continuous
+$`1`-cocycle $`h \mapsto h \alpha / \alpha` with values in $`\mu_n`, the counterpart for {lean}`N`
+of {name}`TauCeti.kummerCocycle`. On the subgroup fixing $`\sigma(L)` and for
+$`\alpha^n = \sigma b`, its class is the Kummer class of $`b \in L^x`
+({forward}`fixingSubgroupKummerEquiv_ofMul_mk`). -/
 def subgroupKummerCocycle (hα : ∀ h ∈ N, h • α ^ n = α ^ n) : Z1 N (KummerCoeff K n) :=
   ⟨subgroupKummerRatio hα, ContCohomology.mem_Z1_of_injective_comp_eq_d0
     (kummerCoeffIncl_injective K n)
     (fun h x => by rw [Subgroup.smul_def, kummerCoeffIncl_equivariant, ← Subgroup.smul_def])
     (fun h => (kummerCoeffIncl_subgroupKummerRatio hα h).trans (d0_apply _ h))⟩
 
-/-- The value of `subgroupKummerCocycle` at `h` is the ratio `h α / α`. -/
+/-- The value of {name}`subgroupKummerCocycle` at {lean}`h` is the ratio $`h \alpha / \alpha`. -/
 @[simp]
 theorem toMul_subgroupKummerCocycle (hα : ∀ h ∈ N, h • α ^ n = α ^ n) (h : N) :
     (((subgroupKummerCocycle hα : N → KummerCoeff K n) h).toMul : (SeparableClosure K)ˣ) =
@@ -165,13 +188,14 @@ theorem toMul_subgroupKummerCocycle (hα : ∀ h ∈ N, h • α ^ n = α ^ n) (
 
 end Cocycle
 
-/-! ### The Kummer isomorphism on the subgroup fixing `σ(L)` -/
+/-! ### The Kummer isomorphism on the subgroup fixing $`\sigma(L)` -/
 
 section FixingSubgroup
 
 variable {σ : L →ₐ[K] SeparableClosure K} {b : Lˣ} {α : (SeparableClosure K)ˣ}
 
-/-- An element fixing `σ(L)` fixes every `n`th root of `σ b`, raised to the `n`th power. -/
+/-- An element fixing $`\sigma(L)` fixes every {lean}`n`th root of {lean}`σ b`, raised to the
+{lean}`n`th power. -/
 theorem smul_pow_eq_of_mem_fixingSubgroup (hα : (α : SeparableClosure K) ^ n = σ b) :
     ∀ h : AbsoluteGaloisGroup K, h ∈ σ.fieldRange.fixingSubgroup → h • α ^ n = α ^ n :=
   fun h hh => Units.ext <| by
@@ -179,8 +203,9 @@ theorem smul_pow_eq_of_mem_fixingSubgroup (hα : (α : SeparableClosure K) ^ n =
     hα]
   exact (IntermediateField.mem_fixingSubgroup_iff _ _).1 hh _ ⟨b, rfl⟩
 
-/-- The cocycle of the Kummer class of `b ∈ Lˣ`, transported from `G_L` to the subgroup fixing
-`σ(L)`, is `h ↦ h α / α` for the image `α ∈ Kˢ` of the chosen root. -/
+/-- The cocycle of the Kummer class of $`b \in L^x`, transported from $`G_L` to the subgroup fixing
+$`\sigma(L)`, is $`h \mapsto h \alpha / \alpha` for the image $`\alpha \in K^s` of the chosen root.
+-/
 private theorem cocyclesMap1_kummerCocycle (hα : (α : SeparableClosure K) ^ n = σ b) :
     cocyclesMap1 (AbsoluteGaloisGroup L) (KummerCoeff L n) ↥σ.fieldRange.fixingSubgroup
       (KummerCoeff K n)
@@ -199,12 +224,13 @@ end FixingSubgroup
 
 variable (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The Kummer isomorphism of `L` on the subgroup of `G_K` fixing `σ(L)`**,
-`Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(Gal(Kˢ/σ(L)), μₙ(Kˢ))`, for `n` invertible in `K`: the Kummer isomorphism
-`TauCeti.kummerIso` of `L`, transported along `absoluteGaloisGroupEquivFixingSubgroup K L σ` and
-the identification of roots of unity `kummerCoeffMapSymm K n L σ`. The class of `b` is
-represented by `h ↦ h α / α` for any `n`th root `α` of `σ b`
-(`fixingSubgroupKummerEquiv_ofMul_mk`). -/
+/-- *The Kummer isomorphism of {lean}`L` on the subgroup of $`G_K` fixing $`\sigma(L)`*,
+$`L^x / (L^x)^n \simeq H^1(\operatorname{Gal}(K^s/\sigma(L)), \mu_n(K^s))`, for {lean}`n` invertible
+in {lean}`K`: the Kummer isomorphism {name}`TauCeti.kummerIso` of {lean}`L`, transported along
+{lean}`absoluteGaloisGroupEquivFixingSubgroup K L σ` and the identification of roots of unity
+{lean}`kummerCoeffMapSymm K n L σ`. The class of $`b` is represented by
+$`h \mapsto h \alpha / \alpha` for any {lean}`n`th root $`\alpha` of $`\sigma b`
+({forward}`fixingSubgroupKummerEquiv_ofMul_mk`). -/
 def fixingSubgroupKummerEquiv (hn : IsUnit (n : K)) :
     Additive (powerClassQuotient Lˣ n) ≃+
       H1 σ.fieldRange.fixingSubgroup (KummerCoeff K n) :=
@@ -217,8 +243,8 @@ def fixingSubgroupKummerEquiv (hn : IsUnit (n : K)) :
       continuous_of_discreteTopology continuous_of_discreteTopology
       (kummerCoeffMapSymm_smul K n L σ))
 
-/-- `fixingSubgroupKummerEquiv` is the Kummer isomorphism of `L` followed by the transport to the
-subgroup fixing `σ(L)`. -/
+/-- {name}`fixingSubgroupKummerEquiv` is the Kummer isomorphism of {lean}`L` followed by the
+transport to the subgroup fixing $`\sigma(L)`. -/
 theorem fixingSubgroupKummerEquiv_apply (hn : IsUnit (n : K))
     (x : Additive (powerClassQuotient Lˣ n)) :
     fixingSubgroupKummerEquiv σ hn x =
@@ -231,8 +257,8 @@ theorem fixingSubgroupKummerEquiv_apply (hn : IsUnit (n : K))
   explicitMap1Equiv_apply _ _ _ _ _ _ _ _ _ _
 
 variable {σ} in
-/-- **The Kummer class on the subgroup fixing `σ(L)` is represented by `h ↦ h α / α`**, for every
-`n`th root `α ∈ Kˢ` of `σ b`. -/
+/-- *The Kummer class on the subgroup fixing $`\sigma(L)` is represented by
+$`h \mapsto h \alpha / \alpha`*, for every {lean}`n`th root $`\alpha \in K^s` of {lean}`σ b`. -/
 theorem fixingSubgroupKummerEquiv_ofMul_mk (hn : IsUnit (n : K)) {b : Lˣ}
     {α : (SeparableClosure K)ˣ} (hα : (α : SeparableClosure K) ^ n = σ b) :
     fixingSubgroupKummerEquiv σ hn (Additive.ofMul (b : powerClassQuotient Lˣ n)) =
@@ -244,10 +270,11 @@ theorem fixingSubgroupKummerEquiv_ofMul_mk (hn : IsUnit (n : K)) {b : Lˣ}
     kummerCocycleClass_def, H1pi, QuotientAddGroup.mk'_apply, QuotientAddGroup.mk'_apply,
     explicitMap1_mk, cocyclesMap1_kummerCocycle hα]
 
-/-- **The Kummer isomorphism is Galois equivariant.** Let the subgroup `N` of `G_K` fixing `σ(L)`
-be normal, so that `G_K` acts on `H¹(N, μₙ)` by conjugation. If `g ∈ G_K` and the
-`K`-endomorphism `τ` of `L` satisfy `σ ∘ τ = g ∘ σ`, then conjugation by `g` corresponds under the
-Kummer isomorphism to the map of power classes `Lˣ ⧸ (Lˣ)ⁿ → Lˣ ⧸ (Lˣ)ⁿ` induced by `τ`. -/
+/-- *The Kummer isomorphism is Galois equivariant.* Let the subgroup $`N` of $`G_K` fixing
+$`\sigma(L)` be normal, so that $`G_K` acts on $`H^1(N, \mu_n)` by conjugation. If $`g \in G_K` and
+the {lean}`K`-endomorphism {lean}`τ` of {lean}`L` satisfy $`\sigma \circ \tau = g \circ \sigma`,
+then conjugation by {lean}`g` corresponds under the Kummer isomorphism to the map of power classes
+$`L^x / (L^x)^n \to L^x / (L^x)^n` induced by {lean}`τ`. -/
 theorem smul_fixingSubgroupKummerEquiv [σ.fieldRange.fixingSubgroup.Normal] (hn : IsUnit (n : K))
     (g : AbsoluteGaloisGroup K) (τ : L →ₐ[K] L) (hτ : ∀ x, σ (τ x) = g (σ x))
     (x : Additive (powerClassQuotient Lˣ n)) :
@@ -282,11 +309,12 @@ variable {M : Type*} [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction (AbsoluteGaloisGroup K) M]
   [ContinuousSMul (AbsoluteGaloisGroup K) M]
 
-/-- **The Kummer isomorphism with trivial coefficients**, `Lˣ ⧸ (Lˣ)ⁿ ≃ H¹(N, M)` on the subgroup
-`N` of `G_K` fixing `σ(L)`, when `N` acts trivially on `μₙ`, that is, when `σ(L)` contains the
-`n`th roots of unity, and `e : μₙ ≃ M` identifies `μₙ` with a module on which `G_K` acts trivially:
-`fixingSubgroupKummerEquiv` followed by the coefficient isomorphism induced by `e`, which is
-`N`-equivariant because `N` acts trivially on both sides. -/
+/-- *The Kummer isomorphism with trivial coefficients*, $`L^x / (L^x)^n \simeq H^1(N, M)` on the
+subgroup $`N` of $`G_K` fixing $`\sigma(L)`, when $`N` acts trivially on $`\mu_n`, that is, when
+$`\sigma(L)` contains the {lean}`n`th roots of unity, and $`e : \mu_n \simeq M` identifies $`\mu_n`
+with a module on which $`G_K` acts trivially: {name}`fixingSubgroupKummerEquiv` followed by the
+coefficient isomorphism induced by {lean}`e`, which is $`N`-equivariant because $`N` acts trivially
+on both sides. -/
 def fixingSubgroupKummerEquivOfTrivial (hn : IsUnit (n : K)) (e : KummerCoeff K n ≃+ M)
     (htriv : ∀ (g : AbsoluteGaloisGroup K) (m : M), g • m = m)
     (hN : ∀ h : AbsoluteGaloisGroup K, h ∈ σ.fieldRange.fixingSubgroup →
@@ -297,8 +325,8 @@ def fixingSubgroupKummerEquivOfTrivial (hn : IsUnit (n : K)) (e : KummerCoeff K 
       continuous_of_discreteTopology continuous_of_discreteTopology fun h ξ => by
         rw [Subgroup.smul_def, Subgroup.smul_def, hN _ h.property, htriv])
 
-/-- `fixingSubgroupKummerEquivOfTrivial` is the Kummer isomorphism followed by the coefficient map
-induced by `e`. -/
+/-- {name}`fixingSubgroupKummerEquivOfTrivial` is the Kummer isomorphism followed by the coefficient
+map induced by {lean}`e`. -/
 theorem fixingSubgroupKummerEquivOfTrivial_apply (hn : IsUnit (n : K)) (e : KummerCoeff K n ≃+ M)
     (htriv : ∀ (g : AbsoluteGaloisGroup K) (m : M), g • m = m)
     (hN : ∀ h : AbsoluteGaloisGroup K, h ∈ σ.fieldRange.fixingSubgroup →
@@ -311,11 +339,12 @@ theorem fixingSubgroupKummerEquivOfTrivial_apply (hn : IsUnit (n : K)) (e : Kumm
         (fixingSubgroupKummerEquiv σ hn x) :=
   (rfl)
 
-/-- **The Kummer isomorphism with trivial coefficients is equivariant up to the cyclotomic
-twist.** If `g ∈ G_K` acts on `μₙ` as the `k`th power map and the `K`-endomorphism `τ` of `L`
-satisfies `σ ∘ τ = g ∘ σ`, then `k` times the conjugate by `g` of the class of `x` is the class of
-`τ x`. As `k` is the value at `g` of the cyclotomic character modulo `n`, this identifies `H¹(N, M)`
-with `μₙ^{⊗ -1} ⊗ Lˣ ⧸ (Lˣ)ⁿ` as a module over `G_K ⧸ N`. -/
+/-- *The Kummer isomorphism with trivial coefficients is equivariant up to the cyclotomic twist.* If
+$`g \in G_K` acts on $`\mu_n` as the {lean}`k`th power map and the {lean}`K`-endomorphism {lean}`τ`
+of {lean}`L` satisfies $`\sigma \circ \tau = g \circ \sigma`, then {lean}`k` times the conjugate by
+{lean}`g` of the class of {lean}`x` is the class of $`\tau x`. As {lean}`k` is the value at
+{lean}`g` of the cyclotomic character modulo {lean}`n`, this identifies $`H^1(N, M)` with
+$`\mu_n^{\otimes -1} \otimes L^x / (L^x)^n` as a module over $`G_K / N`. -/
 theorem nsmul_smul_fixingSubgroupKummerEquivOfTrivial [σ.fieldRange.fixingSubgroup.Normal]
     (hn : IsUnit (n : K)) (e : KummerCoeff K n ≃+ M)
     (htriv : ∀ (g : AbsoluteGaloisGroup K) (m : M), g • m = m)
@@ -343,9 +372,9 @@ universe u v
 -- Adapted from the Tau Ceti lookahead branch
 -- `lookahead/ClassFieldTheory/kummer-equiv-mixed-equivariant` (split 2).
 
-/-! ### Power classes as a `ZMod`-module -/
+/-! ### Power classes as a {name}`ZMod`-module -/
 
-/-- The `n`th power classes, written additively, form a `ZMod n`-module. -/
+/-- The {lean}`n`th power classes, written additively, form a {lean}`ZMod n`-module. -/
 instance instModuleZModPowerClassQuotient {L : Type*} [Field L] (n : ℕ) :
     Module (ZMod n) (Additive (powerClassQuotient Lˣ n)) :=
   AddCommGroup.zmodModule fun x ↦ by
@@ -358,8 +387,8 @@ instance instModuleZModPowerClassQuotient {L : Type*} [Field L] (n : ℕ) :
 
 variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L]
 
-/-- The action of `Gal(L/K)` on `n`th power classes, induced functorially by its action on
-`Lˣ`. -/
+/-- The action of $`\operatorname{Gal}(L/K)` on {lean}`n`th power classes, induced functorially by
+its action on $`L^x`. -/
 def powerClassRepresentation (n : ℕ) :
     Representation (ZMod n) Gal(L/K) (Additive (powerClassQuotient Lˣ n)) where
   toFun tau := AddMonoidHom.toZModLinearMap n
@@ -385,11 +414,12 @@ def powerClassRepresentation (n : ℕ) :
     rw [hmap, powerClassMap_comp]
     rfl
 
-/-- The `ZMod n[Gal(L/K)]`-representation on the `n`th power classes of `L`. -/
+/-- The $`\operatorname{ZMod}(n)[\operatorname{Gal}(L/K)]`-representation on the {lean}`n`th power
+classes of {lean}`L`. -/
 @[expose] def powerClassFiniteRep (n : ℕ) : Rep (ZMod n) Gal(L/K) :=
   Rep.of (powerClassRepresentation (K := K) (L := L) n)
 
-/-- The action of a `K`-automorphism on the power-class representation is the map induced on
+/-- The action of a {lean}`K`-automorphism on the power-class representation is the map induced on
 units. -/
 @[simp]
 theorem powerClassRepresentation_apply (n : ℕ) (tau : Gal(L/K))
@@ -400,7 +430,7 @@ theorem powerClassRepresentation_apply (n : ℕ) (tau : Gal(L/K))
   rfl
 
 /-- The natural identification of additive reduction with power classes is equivariant for the
-action of `Gal(L/K)`. -/
+action of $`\operatorname{Gal}(L/K)`. -/
 def quotSMulTopUnitsPowerClassRepresentationEquiv (n : ℕ) :
     ((Representation.ofDistribMulAction ℤ Gal(L/K) (Additive Lˣ)).quotSMulTop
       (n : ℤ)).Equiv
@@ -413,7 +443,7 @@ def quotSMulTopUnitsPowerClassRepresentationEquiv (n : ℕ) :
     -- On `Additive Lˣ`, the action of `tau` is the map induced by `Units.map tau`.
     exact quotSMulTopPowerClassEquiv_map n (Units.map (tau : L →* L)) x
 
-/-- The equivariant reduction/power-class identification sends the class of `x` to its power
+/-- The equivariant reduction/power-class identification sends the class of {lean}`x` to its power
 class. -/
 @[simp]
 theorem quotSMulTopUnitsPowerClassRepresentationEquiv_mk (n : ℕ) (x : Additive Lˣ) :
@@ -422,14 +452,14 @@ theorem quotSMulTopUnitsPowerClassRepresentationEquiv_mk (n : ℕ) (x : Additive
   -- The underlying linear equivalence is `quotSMulTopPowerClassEquiv n`, read `ℤ`-linearly.
   quotSMulTopPowerClassEquiv_mk n x
 
-/-! ### The roots of unity of `L` -/
+/-! ### The roots of unity of $`L` -/
 
 section RootsOfUnity
 
 variable (sigma : L →ₐ[K] SeparableClosure K) (n : ℕ)
 
-/-- An `n`-torsion element of `Lˣ`, written additively, read as an `n`th root of unity of `Kˢ`
-through the embedding `σ`. -/
+/-- An {lean}`n`-torsion element of $`L^x`, written additively, read as an {lean}`n`th root of unity
+of $`K^s` through the embedding $`\sigma`. -/
 private def torsionByUnitsToKummerCoeff :
     Submodule.torsionBy ℤ (Additive Lˣ) (n : ℤ) →+ KummerCoeff K n :=
   (restrictRootsOfUnity sigma n).toAdditive.comp (torsionByUnitsEquivRootsOfUnity n).toAddMonoidHom
@@ -475,8 +505,8 @@ section FiniteGalois
 variable [Normal K L]
   (sigma : L →ₐ[K] SeparableClosure K) (n : ℕ)
 
-/-- The roots-of-unity representation of `Gal(L/K)`, obtained by factoring the absolute Galois
-action through the subgroup fixing `sigma(L)`. -/
+/-- The roots-of-unity representation of $`\operatorname{Gal}(L/K)`, obtained by factoring the
+absolute Galois action through the subgroup fixing $`\operatorname{sigma}(L)`. -/
 def kummerCoeffFiniteRepresentation
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
       ∀ xi : KummerCoeff K n, g • xi = xi) :
@@ -492,7 +522,7 @@ def kummerCoeffFiniteRepresentation
   exact (rho.ofQuotient sigma.fieldRange.fixingSubgroup).comp
     (quotientFixingSubgroupFieldRangeEquiv K L sigma).symm.toMonoidHom
 
-/-- The roots-of-unity representation as an object of `Rep`. -/
+/-- The roots-of-unity representation as an object of {name}`Rep`. -/
 def kummerCoeffFiniteRep
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
       ∀ xi : KummerCoeff K n, g • xi = xi) :
@@ -525,10 +555,11 @@ theorem kummerCoeffFiniteRepresentation_restrictNormalHom
   rw [hq, Representation.ofQuotient_coe_apply]
   rfl
 
-/-- **The roots of unity of `L` are those of `Kˢ`.** If the subgroup of `G_K` fixing `σ(L)`
-fixes the `n`th roots of unity of `Kˢ`, then `σ` identifies the `n`-torsion `μ_n(L)` of `Lˣ`
-with `μ_n(Kˢ)`, as representations of `Gal(L/K)`: an `n`th root of unity fixed by that subgroup
-lies in `σ(L)` by infinite Galois theory (`InfiniteGalois.fixedField_fixingSubgroup`). -/
+/-- *The roots of unity of {lean}`L` are those of $`K^s`.* If the subgroup of $`G_K` fixing
+$`\sigma(L)` fixes the {lean}`n`th roots of unity of $`K^s`, then $`\sigma` identifies the
+{lean}`n`-torsion $`\mu_n(L)` of $`L^x` with $`\mu_n(K^s)`, as representations of
+$`\operatorname{Gal}(L/K)`: an {lean}`n`th root of unity fixed by that subgroup lies in $`\sigma(L)`
+by infinite Galois theory ({name}`InfiniteGalois.fixedField_fixingSubgroup`). -/
 def torsionByUnitsEquivKummerCoeff
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
       ∀ xi : KummerCoeff K n, g • xi = xi) :
@@ -544,7 +575,8 @@ def torsionByUnitsEquivKummerCoeff
   ext
   simp [torsionByUnitsToKummerCoeff, restrictRootsOfUnity_coe_apply, AlgEquiv.smul_units_def]
 
-/-- `torsionByUnitsEquivKummerCoeff` sends an `n`-torsion unit `x` of `L` to `σ x`. -/
+/-- {name}`torsionByUnitsEquivKummerCoeff` sends an {lean}`n`-torsion unit {lean}`x` of {lean}`L` to
+$`\sigma x`. -/
 @[simp]
 theorem coe_torsionByUnitsEquivKummerCoeff_apply
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
@@ -562,7 +594,7 @@ local instance : ContinuousSMul (AbsoluteGaloisGroup K) (ZMod n) :=
   ⟨continuous_snd⟩
 
 /-- The conjugation action of the absolute Galois group on first cohomology, as a linear
-representation over `ZMod n`. -/
+representation over {lean}`ZMod n`. -/
 def kummerH1AbsoluteRepresentation :
     Representation (ZMod n) (AbsoluteGaloisGroup K)
       (H1 sigma.fieldRange.fixingSubgroup (ZMod n)) where
@@ -575,7 +607,7 @@ def kummerH1AbsoluteRepresentation :
     ext x
     simp
 
-/-- The conjugation representation on `H¹` is trivial on the subgroup acting by inner
+/-- The conjugation representation on $`H^1` is trivial on the subgroup acting by inner
 automorphisms. -/
 instance instIsTrivialKummerH1AbsoluteRepresentation : Representation.IsTrivial
     ((kummerH1AbsoluteRepresentation sigma n).comp
@@ -584,7 +616,9 @@ instance instIsTrivialKummerH1AbsoluteRepresentation : Representation.IsTrivial
     ext x
     exact ContCohomology.smul_eq_self_of_mem sigma.fieldRange.fixingSubgroup g x
 
-/-- The `Gal(L/K)`-representation on `H¹(Gal(Kˢ/sigma(L)), ZMod n)` induced by conjugation. -/
+/-- The $`\operatorname{Gal}(L/K)`-representation on
+$`H^1(\operatorname{Gal}(K^s/\operatorname{sigma}(L)), \operatorname{ZMod}(n))` induced by
+conjugation. -/
 def kummerH1FiniteRepresentation :
     Representation (ZMod n) Gal(L/K)
       (H1 sigma.fieldRange.fixingSubgroup (ZMod n)) :=
@@ -592,7 +626,7 @@ def kummerH1FiniteRepresentation :
       sigma.fieldRange.fixingSubgroup).comp
     (quotientFixingSubgroupFieldRangeEquiv K L sigma).symm.toMonoidHom
 
-/-- The finite-layer first-cohomology representation as an object of `Rep`. -/
+/-- The finite-layer first-cohomology representation as an object of {name}`Rep`. -/
 def kummerH1FiniteRep : Rep (ZMod n) Gal(L/K) :=
   Rep.of (kummerH1FiniteRepresentation sigma n)
 
@@ -614,9 +648,9 @@ theorem kummerH1FiniteRepresentation_restrictNormalHom (g : AbsoluteGaloisGroup 
 
 /-! ### Equivariant Kummer theory -/
 
-/-- The Kummer isomorphism with coefficients `ℤ/n` intertwines the actions of `Gal(L/K)` up to
-the character of the roots-of-unity representation: the hypothesis of
-`Representation.rankOneTwistEquiv` for `kummerH1FiniteRepresentationEquiv`. -/
+/-- The Kummer isomorphism with coefficients $`\mathbb{Z}/n` intertwines the actions of
+$`\operatorname{Gal}(L/K)` up to the character of the roots-of-unity representation: the hypothesis
+of {name}`Representation.rankOneTwistEquiv` for {forward}`kummerH1FiniteRepresentationEquiv`. -/
 private theorem rankOneCharacter_smul_kummerH1FiniteRepresentation (hn : IsUnit (n : K))
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
       ∀ xi : KummerCoeff K n, g • xi = xi)
@@ -650,17 +684,20 @@ private theorem rankOneCharacter_smul_kummerH1FiniteRepresentation (hn : IsUnit 
 
 -- Adapted from the Tau Ceti lookahead branch
 -- `lookahead/ClassFieldTheory/kummer-equiv-mixed-equivariant` (split 3).
-/-- **Equivariant Kummer theory with constant coefficients.** Let `L/K` be normal, `n` invertible
-in `K`, and let the subgroup `N` of `G_K` fixing `sigma(L)` act trivially on `μₙ`, that is,
-`sigma(L)` contains the `n`th roots of unity. Then `H¹(N, ℤ/n)` is isomorphic to
-`Hom(μₙ, ℤ/n) ⊗ Lˣ ⧸ (Lˣ)ⁿ` as a `ZMod n`-representation of `Gal(L/K)`, where `Gal(L/K)` acts on
-`H¹(N, ℤ/n)` by conjugation, on `μₙ` through `G_K`, and on power classes through its action on
-`Lˣ`. Being an isomorphism of representations, it is natural in the `K`-automorphisms of `L`.
+/-- *Equivariant Kummer theory with constant coefficients.* Let $`L/K` be normal, {lean}`n`
+invertible in {lean}`K`, and let the subgroup $`N` of $`G_K` fixing $`\operatorname{sigma}(L)` act
+trivially on $`\mu_n`, that is, $`\operatorname{sigma}(L)` contains the {lean}`n`th roots of unity.
+Then $`H^1(N, \mathbb{Z}/n)` is isomorphic to
+$`\operatorname{Hom}(\mu_n, \mathbb{Z}/n) \otimes L^x / (L^x)^n` as a {lean}`ZMod n`-representation
+of $`\operatorname{Gal}(L/K)`, where $`\operatorname{Gal}(L/K)` acts on $`H^1(N, \mathbb{Z}/n)` by
+conjugation, on $`\mu_n` through $`G_K`, and on power classes through its action on $`L^x`. Being an
+isomorphism of representations, it is natural in the {lean}`K`-automorphisms of {lean}`L`.
 
 The underlying isomorphism is the Kummer isomorphism with trivial coefficients
-`fixingSubgroupKummerEquivOfTrivial`, along `μₙ ≃ ℤ/n` (`kummerCoeffAddEquivZMod`), with its
-cyclotomic twist removed by `Representation.rankOneTwistEquiv`; it sends the class of `x` to
-`ξ ↦ log ξ • x` (`dualTensorHom_kummerH1FiniteRepresentationEquiv`). -/
+{name}`fixingSubgroupKummerEquivOfTrivial`, along $`\mu_n \simeq \mathbb{Z}/n`
+({name}`kummerCoeffAddEquivZMod`), with its cyclotomic twist removed by
+{name}`Representation.rankOneTwistEquiv`; it sends the class of $`x` to
+$`\xi \mapsto \log \xi \cdot x` ({forward}`dualTensorHom_kummerH1FiniteRepresentationEquiv`). -/
 def kummerH1FiniteRepresentationEquiv (hn : IsUnit (n : K))
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →
       ∀ xi : KummerCoeff K n, g • xi = xi) :
@@ -676,10 +713,10 @@ def kummerH1FiniteRepresentationEquiv (hn : IsUnit (n : K))
       rw [AddEquiv.coe_toLinearEquiv]
       exact rankOneCharacter_smul_kummerH1FiniteRepresentation sigma n hn hN tau x
 
-/-- **The equivariant Kummer isomorphism on Kummer classes.** Under
-`kummerH1FiniteRepresentationEquiv`, the Kummer class of a power class `x` corresponds to the
-homomorphism `μₙ → Lˣ ⧸ (Lˣ)ⁿ` sending `ξ` to `log ξ • x`, with `log : μₙ ≃ ℤ/n` the
-identification `kummerCoeffAddEquivZMod`. -/
+/-- *The equivariant Kummer isomorphism on Kummer classes.* Under
+{name}`kummerH1FiniteRepresentationEquiv`, the Kummer class of a power class {lean}`x` corresponds
+to the homomorphism $`\mu_n \to L^x / (L^x)^n` sending $`\xi` to $`\log \xi \cdot x`, with
+$`\log : \mu_n \simeq \mathbb{Z}/n` the identification {name}`kummerCoeffAddEquivZMod`. -/
 @[simp]
 theorem dualTensorHom_kummerH1FiniteRepresentationEquiv (hn : IsUnit (n : K))
     (hN : ∀ g : AbsoluteGaloisGroup K, g ∈ sigma.fieldRange.fixingSubgroup →

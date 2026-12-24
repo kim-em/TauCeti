@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Convex.Extreme
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Marginal vectors as extreme core payoffs
 
@@ -25,7 +27,7 @@ empty worth follows from that membership.
 
 ## References
 
-* L. S. Shapley, *Notes on n-person games VII: cores of convex games*,
+* L. S. Shapley, _Notes on n-person games VII: cores of convex games_,
   RAND RM-4571-PR (1965), Theorem 2.
 -/
 

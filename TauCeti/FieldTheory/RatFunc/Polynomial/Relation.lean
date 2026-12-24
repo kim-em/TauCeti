@@ -10,13 +10,15 @@ public import Mathlib.RingTheory.Polynomial.Content
 public import TauCeti.Algebra.Polynomial.Bivariate.Basic
 import Mathlib.RingTheory.Localization.Integral
 
+set_option doc.verso true
+
 /-!
 # Primitive polynomial relations
 
-If `y` is algebraic over `k(x)` for a field `k`, clearing coefficient denominators and removing
-the content gives a primitive relation `P(x, y) = 0`
-with `P ∈ k[X][Y]`. Primitivity ensures that specializing `X` at any scalar leaves a nonzero
-polynomial in `Y`, even at a zero of the denominators of the original relation.
+If $`y` is algebraic over $`k(x)` for a field $`k`, clearing coefficient denominators and removing
+the content gives a primitive relation $`P(x, y) = 0`
+with $`P \in k[X][Y]`. Primitivity ensures that specializing $`X` at any scalar leaves a nonzero
+polynomial in $`Y`, even at a zero of the denominators of the original relation.
 -/
 
 public noncomputable section
@@ -24,7 +26,7 @@ public noncomputable section
 open Polynomial
 open scoped IntermediateField Polynomial.Bivariate
 
-/-- Algebraicity over `k(x)` gives a primitive bivariate polynomial relation. Consequently no
+/-- Algebraicity over $`k(x)` gives a primitive bivariate polynomial relation. Consequently no
 scalar specialization of its inner variable is the zero polynomial. -/
 theorem IsAlgebraic.exists_isPrimitive_aevalAeval_eq_zero
     {k F : Type*} [Field k] [Field F] [Algebra k F] {x y : F}

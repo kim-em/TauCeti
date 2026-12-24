@@ -7,31 +7,34 @@ module
 
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 import TauCeti.FieldTheory.PurelyInseparable.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of extensions of prime degree
 
-An extension of fields of degree `d` is separable as soon as `d ≠ 0` in the base field. Indeed the
-inseparable degree divides `d` and is a power of the exponential characteristic `q`, so it is `1`
-unless `q` is a prime dividing `d`. In particular an extension of prime degree `p` is separable
-unless the characteristic is `p`, and a quadratic extension away from characteristic two is
-separable.
+An extension of fields of degree $`d` is separable as soon as $`d \ne 0` in the base field. Indeed
+the inseparable degree divides $`d` and is a power of the exponential characteristic $`q`, so it is
+$`1` unless $`q` is a prime dividing $`d`. In particular an extension of prime degree $`p` is
+separable unless the characteristic is $`p`, and a quadratic extension away from characteristic two
+is separable.
 
-The characteristic-`p` exception is genuine: over `K = 𝔽_p(t)` the extension `K(t ^ (1 / p)) / K`
-has degree `p` and is purely inseparable.
+The characteristic-$`p` exception is genuine: over $`K = \mathbb{F}_p(t)` the extension
+$`K(t^{1 / p}) / K` has degree $`p` and is purely inseparable.
 
-Conversely, an inseparable extension of prime degree `p` contains the `p`-th power of each of its
-elements in the base field. Consequently, if `L` is separable over some simple subextension
-`K⟮t⟯`, then `L` is inseparable of degree `p` over at most one intermediate field.
+Conversely, an inseparable extension of prime degree $`p` contains the $`p`-th power of each of its
+elements in the base field. Consequently, if $`L` is separable over some simple subextension
+$`K(t)`, then $`L` is inseparable of degree $`p` over at most one intermediate field.
 
 ## Main results
 
-* `TauCeti.Algebra.isSeparable_of_cast_finrank_ne_zero`
-* `TauCeti.Algebra.isSeparable_of_finrank_eq_two`
-* `TauCeti.Algebra.isPurelyInseparable_iff_not_isSeparable`
-* `TauCeti.Algebra.pow_finrank_mem_range_algebraMap_of_not_isSeparable`
-* `TauCeti.Algebra.finrank_eq_two_of_not_isSeparable`
-* `TauCeti.IntermediateField.eq_of_finrank_eq_of_not_isSeparable`
+* {forward}`TauCeti.Algebra.isSeparable_of_cast_finrank_ne_zero`
+* {forward}`TauCeti.Algebra.isSeparable_of_finrank_eq_two`
+* {forward}`TauCeti.Algebra.isPurelyInseparable_iff_not_isSeparable`
+* {forward}`TauCeti.Algebra.pow_finrank_mem_range_algebraMap_of_not_isSeparable`
+* {forward}`TauCeti.Algebra.finrank_eq_two_of_not_isSeparable`
+* {forward}`TauCeti.IntermediateField.eq_of_finrank_eq_of_not_isSeparable`
 -/
 
 public section
@@ -46,7 +49,7 @@ open Module
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **An extension of prime degree is purely inseparable exactly when it is not separable**: its
+/-- *An extension of prime degree is purely inseparable exactly when it is not separable*: its
 separable degree divides its degree, so it is either one or the whole degree. -/
 theorem isPurelyInseparable_iff_not_isSeparable (hp : (finrank K L).Prime) :
     IsPurelyInseparable K L ↔ ¬Algebra.IsSeparable K L := by
@@ -55,7 +58,7 @@ theorem isPurelyInseparable_iff_not_isSeparable (hp : (finrank K L).Prime) :
   rcases (Nat.dvd_prime hp).mp (Field.finSepDegree_dvd_finrank K L) with h | h <;>
     simp [h, hp.ne_one, hp.ne_one.symm]
 
-/-- **A finite extension of degree at most two that is not separable has degree exactly two.** -/
+/-- *A finite extension of degree at most two that is not separable has degree exactly two.* -/
 theorem finrank_eq_two_of_not_isSeparable [FiniteDimensional K L] (h : finrank K L ≤ 2)
     (hs : ¬Algebra.IsSeparable K L) : finrank K L = 2 := by
   have hne := mt (Field.finSepDegree_eq_finrank_iff K L).mp hs
@@ -63,10 +66,10 @@ theorem finrank_eq_two_of_not_isSeparable [FiniteDimensional K L] (h : finrank K
   have hpos : 0 < Field.finSepDegree K L := Nat.pos_of_ne_zero (NeZero.ne _)
   omega
 
-/-- **A field extension whose degree is nonzero in the base field is separable**: the inseparable
+/-- *A field extension whose degree is nonzero in the base field is separable*: the inseparable
 degree divides the degree and is a power of the exponential characteristic.
 
-The hypothesis is the nonvanishing of the degree in the base field rather than a `CharP`
+The hypothesis is the nonvanishing of the degree in the base field rather than a {name}`CharP`
 assumption, so that it transfers along any field extension by injectivity of the structure map.
 It also forces the degree to be nonzero, so the extension is finite. -/
 theorem isSeparable_of_cast_finrank_ne_zero (h : (finrank K L : K) ≠ 0) :
@@ -86,13 +89,13 @@ theorem isSeparable_of_cast_finrank_ne_zero (h : (finrank K L : K) ≠ 0) :
     · exact pow_zero q
     · exact absurd ((CharP.cast_eq_zero_iff K q _).2 ((dvd_pow_self q m.succ_ne_zero).trans hdvd)) h
 
-/-- **A field extension of degree two with `2 ≠ 0` in the base field is separable.** -/
+/-- *A field extension of degree two with $`2 \ne 0` in the base field is separable.* -/
 theorem isSeparable_of_finrank_eq_two (h2 : (2 : K) ≠ 0) (h : finrank K L = 2) :
     Algebra.IsSeparable K L :=
   isSeparable_of_cast_finrank_ne_zero (by rwa [h, Nat.cast_ofNat])
 
-/-- **A field extension of prime degree `p` that is not separable contains the `p`-th power of each
-of its elements in the base field**: it is purely inseparable of exponent one. -/
+/-- *A field extension of prime degree $`p` that is not separable contains the $`p`-th power of each
+of its elements in the base field*: it is purely inseparable of exponent one. -/
 theorem pow_finrank_mem_range_algebraMap_of_not_isSeparable (hp : (finrank K L).Prime)
     (hs : ¬Algebra.IsSeparable K L) (a : L) : a ^ finrank K L ∈ (algebraMap K L).range := by
   have : FiniteDimensional K L := Module.finite_of_finrank_pos hp.pos
@@ -109,8 +112,8 @@ namespace IntermediateField
 
 open Module Polynomial
 
-/-- **Two intermediate fields of prime index `p` over which `L` is inseparable coincide**, as soon
-as `L` is separable over `K⟮t⟯` for some `t`. -/
+/-- *Two intermediate fields of prime index {lean}`p` over which {lean}`L` is inseparable coincide*,
+as soon as {lean}`L` is separable over {lean}`K⟮t⟯` for some {lean}`t`. -/
 theorem eq_of_finrank_eq_of_not_isSeparable {K L : Type*} [Field K] [Field L] [Algebra K L]
     (t : L) [Algebra.IsSeparable K⟮t⟯ L] {p : ℕ} (hp : p.Prime) {E₁ E₂ : IntermediateField K L}
     (h₁ : finrank E₁ L = p) (hs₁ : ¬Algebra.IsSeparable E₁ L) (h₂ : finrank E₂ L = p)

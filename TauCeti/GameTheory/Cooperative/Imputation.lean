@@ -12,6 +12,8 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Imputations of a cooperative game
 
@@ -23,7 +25,7 @@ surplus, when all these vectors coincide. No normalization at the empty coalitio
 
 ## References
 
-* L. S. Shapley, *A value for n-person games*, RAND paper P-295 (1952), Section 5,
+* L. S. Shapley, _A value for n-person games_, RAND paper P-295 (1952), Section 5,
   for the simplex of imputations.
 -/
 
@@ -64,7 +66,7 @@ theorem convex_imputations (v : Finset ι → ℝ) : Convex ℝ (imputations v) 
 
 variable [DecidableEq ι]
 
-/-- Allocate each singleton worth and give all the remaining surplus to player `i`.
+/-- Allocate each singleton worth and give all the remaining surplus to player {lean}`i`.
 This is an imputation exactly when the surplus is nonnegative. -/
 def imputationVertex (v : Finset ι → ℝ) (i : ι) : ι → ℝ :=
   fun j ↦ v {j} + if i = j then v univ - ∑ k, v {k} else 0

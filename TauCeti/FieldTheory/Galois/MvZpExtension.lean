@@ -11,13 +11,17 @@ public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multivariate `ℤ_p`-extensions and uniform layers
+# Multivariate $`\mathbb{Z}_p`-extensions and uniform layers
 
-A multivariate `ℤ_p`-extension is a Galois extension whose Galois group, with its Krull topology,
-is identified with a product of copies of the additive group of the p-adic integers. The index
-type can be empty or infinite. The rank-one case recovers `ZpExtension`.
+A multivariate $`\mathbb{Z}_p`-extension is a Galois extension whose Galois group, with its Krull
+topology, is identified with a product of copies of the additive group of the p-adic integers. The
+index type can be empty or infinite. The rank-one case recovers
+{forward_lean (ns := TauCeti.MvZpExtension)}`ZpExtension`.
 
 The uniform layer of index n is the fixed field of the closed subgroup of pⁿ-th powers.
 These subgroups and their fixed fields depend only on the extension. They
@@ -25,22 +29,23 @@ are carried to one another by isomorphisms of extensions. The uniform layers inc
 the base field to the whole extension, strictly when there is at least one coordinate.
 In finite rank the defining subgroups are open.
 
-The construction follows the rank-one API in `TauCeti.FieldTheory.Galois.ZpExtension` and uses
-the uniform power subgroups of p-adic products from
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Product`.
+The construction follows the rank-one API in {module}`TauCeti.FieldTheory.Galois.ZpExtension` and
+uses the uniform power subgroups of p-adic products from
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Product`.
 
 ## References
 
-* K. Rubin, [*Euler systems*](https://swc-math.github.io/notes/files/99RubinES.pdf#page=31),
+* K. Rubin, [_Euler systems_](https://swc-math.github.io/notes/files/99RubinES.pdf#page=31),
   Definition II.1.1(ii), p. 21, for the Galois group in positive finite rank.
-* D. Wan, [*Class numbers and p-ranks in ℤₚᵈ-towers*](https://arxiv.org/pdf/1712.02906#page=1),
+* D. Wan, [_Class numbers and p-ranks in ℤₚᵈ-towers_](https://arxiv.org/pdf/1712.02906#page=1),
   §1, for the uniform layers in finite rank.
 
 ## Provenance
 
-Jz Pan's [lean-iwasawa implementation of multivariate towers and their layers](https://github.com/acmepjz/lean-iwasawa/blob/autoformalize.v1/Iwasawalib/FieldTheory/ZpExtension/Basic.lean#L35-L72)
-was consulted as an implementation guide. The structure and proofs here use the rank-one and
-product APIs cited above, with independently written Lean code.
+Jz Pan's [lean-iwasawa implementation of multivariate towers and their
+layers](https://github.com/acmepjz/lean-iwasawa/blob/autoformalize.v1/Iwasawalib/FieldTheory/ZpExtension/Basic.lean#L35-L72)
+was consulted as an implementation guide. The structure and proofs here use the rank-one and product
+APIs cited above, with independently written Lean code.
 -/
 
 public section

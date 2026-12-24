@@ -12,42 +12,51 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.GroupWithZero.Action
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.Probability.Moments.SubGaussian.FiniteHoeffding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `k`-uniform mixed strategies and the sampling theorem
+# $`k`-uniform mixed strategies and the sampling theorem
 
-A mixed strategy `x : ι → ℝ` is `k`-uniform if it is the uniform distribution on a multiset of
-`k` actions: `x a = count a s / k` for a multiset `s` of cardinality `k`. These are the mixed
-strategies with small supports and simple weights that sampling produces.
+A mixed strategy $`x : \iota \to \mathbb{R}` is $`k`-uniform if it is the uniform distribution on a
+multiset of $`k` actions: $`x(a) = \operatorname{count}(a, s) / k` for a multiset $`s` of
+cardinality $`k`. These are the mixed strategies with small supports and simple weights that
+sampling produces.
 
-Fix a mixed strategy `x` on a finite action type, `ε ≥ 0` and a finite family of functions
-into `[0, 1]`. The sampling theorem gives a `k`-uniform strategy `x'` supported inside the
-support of `x` with `x ⬝ᵥ f c - ε ≤ x' ⬝ᵥ f c` for every function `f c`, as soon as
-`Real.log |J| < 2 * k * ε ^ 2`, where `|J|` counts the functions. The proof draws `k` actions
-independently from `x`. By Hoeffding's inequality
-(`TauCeti.Probability.sum_filter_prod_weights_le_exp`) the draws lose at least `ε` on a fixed
-function with probability at most `Real.exp (-2 * k * ε ^ 2)`, and the union bound over the
-functions leaves a draw of positive probability that loses less than `ε` on all of them.
+Fix a mixed strategy $`x` on a finite action type, $`\varepsilon \ge 0` and a finite family of
+functions into $`[0, 1]`. The sampling theorem gives a $`k`-uniform strategy $`x'` supported inside
+the support of $`x` with $`x \cdot f(c) - \varepsilon \le x' \cdot f(c)` for every function $`f(c)`,
+as soon as {forward_lean}`Real.log |J| < 2 * k * ε ^ 2`, where $`|J|` counts the functions. The
+proof draws $`k` actions independently from $`x`. By Hoeffding's inequality
+({name}`TauCeti.Probability.sum_filter_prod_weights_le_exp`) the draws lose at least $`\varepsilon`
+on a fixed function with probability at most {forward_lean}`Real.exp (-2 * k * ε ^ 2)`, and the
+union bound over the functions leaves a draw of positive probability that loses less than
+$`\varepsilon` on all of them.
 
-Testing each function together with its complement gives a two-sided bound on the same sample
-when `Real.log (2 * |J|) < 2 * k * ε ^ 2`. For this bound the functions need only take values
-in `[0, 1]` on the support of `x`. In `TauCeti.GameTheory.Bimatrix.Sampling`, the bound on pure
-response payoffs gives a well-supported approximate equilibrium within the supports of a given
-exact equilibrium in a finite bimatrix game with payoffs in `[0, 1]`.
+Testing each function together with its complement gives a two-sided bound on the same sample when
+{forward_lean}`Real.log (2 * |J|) < 2 * k * ε ^ 2`. For this bound the functions need only take
+values in $`[0, 1]` on the support of $`x`. In
+{module -checked}`TauCeti.GameTheory.Bimatrix.Sampling`, the bound on pure response payoffs gives a
+well-supported approximate equilibrium within the supports of a given exact equilibrium in a finite
+bimatrix game with payoffs in $`[0, 1]`.
 
 ## Main definitions
 
-* `TauCeti.IsKUniform k x`: `x` is the uniform distribution on a multiset of `k` actions.
+* {forward}`TauCeti.IsKUniform` $`k` $`x`: $`x` is the uniform distribution on a multiset of $`k`
+  actions.
 
 ## Main results
 
-* `TauCeti.isKUniform_zero_iff`, `TauCeti.isKUniform_one_iff`: the only `0`-uniform vector is
-  `0`, and the `1`-uniform vectors are the pure strategies.
-* `TauCeti.IsKUniform.mem_simplex`: for `k ≠ 0`, a `k`-uniform vector is a mixed strategy.
-* `TauCeti.exists_isKUniform_ge`: the sampling theorem.
-* `TauCeti.exists_isKUniform_abs_sub_le`: on a finite action type, the bound
-  `Real.log (2 * |J|) < 2 * k * ε ^ 2` with `ε ≥ 0` gives two-sided error at most `ε` for a
-  finite family of tests taking values in `[0, 1]` on the support of `x`.
+* {forward}`TauCeti.isKUniform_zero_iff`, {forward}`TauCeti.isKUniform_one_iff`: the only
+  $`0`-uniform vector is $`0`, and the $`1`-uniform vectors are the pure strategies.
+* {forward}`TauCeti.IsKUniform.mem_simplex`: for $`k \ne 0`, a $`k`-uniform vector is a mixed
+  strategy.
+* {forward}`TauCeti.exists_isKUniform_ge`: the sampling theorem.
+* {forward}`TauCeti.exists_isKUniform_abs_sub_le`: on a finite action type, the bound
+  {forward_lean}`Real.log (2 * |J|) < 2 * k * ε ^ 2` with $`\varepsilon \ge 0` gives two-sided error
+  at most $`\varepsilon` for a finite family of tests taking values in $`[0, 1]` on the support of
+  $`x`.
 
 ## References
 
@@ -55,9 +64,9 @@ exact equilibrium in a finite bimatrix game with payoffs in `[0, 1]`.
   complexity theory*, STOC 1994; arXiv:cs/0205035v1 (2002), Definition 1 and Theorem 2 with its
   proof, p. 3. They attribute Theorem 2 also to I. Althöfer, *On sparse approximations to
   randomized strategies and convex combinations*, Linear Algebra Appl. 199 (1994).
-* R. J. Lipton, E. Markakis and A. Mehta, *Playing large games using simple strategies*,
+* R. J. Lipton, E. Markakis and A. Mehta, _Playing large games using simple strategies_,
   Proceedings of the 4th ACM Conference on Electronic Commerce (2003), 36–41, for the term
-  `k`-uniform strategy.
+  $`k`-uniform strategy.
 -/
 
 public section
@@ -68,23 +77,24 @@ namespace TauCeti
 
 variable {ι : Type*} [DecidableEq ι] {k : ℕ} {x : ι → ℝ}
 
-/-- `x` is `k`-uniform: it is the uniform distribution on a multiset `s` of `k` actions,
-`x a = count a s / k`. For `k = 0` this forces `x = 0`, which is not a mixed strategy. -/
+/-- {lean}`x` is {lean}`k`-uniform: it is the uniform distribution on a multiset $`s` of {lean}`k`
+actions, $`x(a) = \operatorname{count}(a, s) / k`. For $`k = 0` this forces $`x = 0`, which is not a
+mixed strategy. -/
 def IsKUniform (k : ℕ) (x : ι → ℝ) : Prop :=
   ∃ s : Multiset ι, Multiset.card s = k ∧ ∀ a, x a = (s.count a : ℝ) / k
 
-/-- Unfolding `IsKUniform`. -/
+/-- Unfolding {name}`IsKUniform`. -/
 theorem isKUniform_iff : IsKUniform k x ↔
     ∃ s : Multiset ι, Multiset.card s = k ∧ ∀ a, x a = (s.count a : ℝ) / k := Iff.rfl
 
-/-- The only `0`-uniform vector is `0`. -/
+/-- The only $`0`-uniform vector is $`0`. -/
 @[simp]
 theorem isKUniform_zero_iff : IsKUniform 0 x ↔ x = 0 := by
   refine ⟨fun ⟨_, _, hx⟩ ↦ funext fun a ↦ by simp [hx a], ?_⟩
   rintro rfl
   exact ⟨0, rfl, fun _ ↦ by simp⟩
 
-/-- The `1`-uniform vectors are the pure strategies. -/
+/-- The $`1`-uniform vectors are the pure strategies. -/
 theorem isKUniform_one_iff : IsKUniform 1 x ↔ ∃ a, x = Pi.single a 1 := by
   constructor
   · rintro ⟨s, hs, hx⟩
@@ -97,7 +107,7 @@ theorem isKUniform_one_iff : IsKUniform 1 x ↔ ∃ a, x = Pi.single a 1 := by
     rw [Multiset.count_singleton, Pi.single_apply]
     split_ifs <;> simp
 
-/-- For `k ≠ 0`, a `k`-uniform vector is a mixed strategy. -/
+/-- For $`k \ne 0`, a {lean}`k`-uniform vector is a mixed strategy. -/
 theorem IsKUniform.mem_simplex [Finite ι] (h : IsKUniform k x) (hk : k ≠ 0) :
     x ∈ simplex ι := by
   have := Fintype.ofFinite ι
@@ -110,9 +120,10 @@ theorem IsKUniform.mem_simplex [Finite ι] (h : IsKUniform k x) (hk : k ≠ 0) :
 /-! ### The sampling theorem -/
 
 omit [DecidableEq ι] in
-/-- Hoeffding's inequality for `k` independent draws from the mixed strategy `x` and one function
-`g` with values in `[0, 1]`: the draws `ω` whose total payoff falls short of `k` times the mean
-by at least `k * ε` have total probability at most `Real.exp (-(2 * k * ε ^ 2))`. -/
+/-- Hoeffding's inequality for {lean}`k` independent draws from the mixed strategy {lean}`x` and one
+function {lean}`g` with values in $`[0, 1]`: the draws $`\omega` whose total payoff falls short of
+{lean}`k` times the mean by at least $`k \cdot \varepsilon` have total probability at most
+{lean}`Real.exp (-(2 * k * ε ^ 2))`. -/
 private theorem sum_filter_prod_le_exp [Fintype ι] (hx : x ∈ simplex ι) {g : ι → ℝ}
     (hg : ∀ a, g a ∈ Set.Icc (0 : ℝ) 1) {ε : ℝ} (hε : 0 ≤ ε) (hk : (0 : ℝ) < k) :
     ∑ ω : Fin k → ι with k * ε ≤ ∑ s, (x ⬝ᵥ g - g (ω s)), ∏ s, x (ω s) ≤
@@ -128,8 +139,9 @@ private theorem sum_filter_prod_le_exp [Fintype ι] (hx : x ∈ simplex ι) {g :
   field_simp
 
 omit [DecidableEq ι] in
-/-- The sampling step: if `Real.log |J| < 2 * k * ε ^ 2`, some draw `ω` of `k` actions, each
-played with positive probability by `x`, loses less than `ε` against `x` on every function. -/
+/-- The sampling step: if {forward_lean}`Real.log |J| < 2 * k * ε ^ 2`, some draw $`\omega` of
+{lean}`k` actions, each played with positive probability by {lean}`x`, loses less than {lean}`ε`
+against {lean}`x` on every function. -/
 private theorem exists_forall_lt_sum_div [Fintype ι] {J : Type*} [Fintype J] {f : J → ι → ℝ}
     (hf : ∀ c a, f c a ∈ Set.Icc (0 : ℝ) 1) (hx : x ∈ simplex ι) {ε : ℝ} (hε : 0 ≤ ε)
     (hk0 : (0 : ℝ) < k) (hk : Real.log (Fintype.card J) < 2 * k * ε ^ 2) :
@@ -166,11 +178,11 @@ private theorem exists_forall_lt_sum_div [Fintype ι] {J : Type*} [Fintype J] {f
     _ = _ := by simp
   linarith
 
-/-- **The sampling theorem** (Althöfer; Lipton and Young). Let `f` be a finite family of
-functions with values in `[0, 1]`, `x` a mixed strategy, `ε ≥ 0`, and `k` with
-`Real.log |J| < 2 * k * ε ^ 2` (so in fact `ε > 0` and `k ≥ 1`). Then some `k`-uniform `x'`,
-supported inside the support of `x`, loses at most `ε` against `x` on every function:
-`x ⬝ᵥ f c - ε ≤ x' ⬝ᵥ f c`. -/
+/-- *The sampling theorem* (Althöfer; Lipton and Young). Let {lean}`f` be a finite family of
+functions with values in $`[0, 1]`, {lean}`x` a mixed strategy, $`\varepsilon \ge 0`, and {lean}`k`
+with {forward_lean}`Real.log |J| < 2 * k * ε ^ 2` (so in fact $`\varepsilon > 0` and $`k \ge 1`).
+Then some {lean}`k`-uniform $`x'`, supported inside the support of {lean}`x`, loses at most
+{lean}`ε` against {lean}`x` on every function: $`x \cdot f(c) - \varepsilon \le x' \cdot f(c)`. -/
 theorem exists_isKUniform_ge [Fintype ι] {J : Type*} [Fintype J] (f : J → ι → ℝ)
     (hf : ∀ c a, f c a ∈ Set.Icc (0 : ℝ) 1) (hx : x ∈ simplex ι) {ε : ℝ} (hε : 0 ≤ ε)
     (hk : Real.log (Fintype.card J) < 2 * k * ε ^ 2) :
@@ -194,10 +206,11 @@ theorem exists_isKUniform_ge [Fintype ι] {J : Type*} [Fintype J] (f : J → ι 
     simp only [Function.comp_apply]
     linarith
 
-/-- Let `x` be a mixed strategy on a finite action type and `f` a finite family of functions
-taking values in `[0, 1]` on its support. If `ε ≥ 0` and `log (2 * |J|) < 2 * k * ε ^ 2`, some
-`k`-uniform mixed strategy supported inside the support of `x` approximates all the expectations
-under `x` to within `ε`. -/
+/-- Let {lean}`x` be a mixed strategy on a finite action type and {lean}`f` a finite family of
+functions taking values in $`[0, 1]` on its support. If $`\varepsilon \ge 0` and
+$`\log (2 \cdot |J|) < 2 \cdot k \cdot \varepsilon^2`, some {lean}`k`-uniform mixed strategy
+supported inside the support of {lean}`x` approximates all the expectations under {lean}`x` to
+within {lean}`ε`. -/
 theorem exists_isKUniform_abs_sub_le [Fintype ι] {J : Type*} [Fintype J] (f : J → ι → ℝ)
     (hf : ∀ c a, x a ≠ 0 → f c a ∈ Set.Icc (0 : ℝ) 1) (hx : x ∈ simplex ι) {ε : ℝ}
     (hε : 0 ≤ ε) (hk : Real.log (2 * Fintype.card J : ℕ) < 2 * k * ε ^ 2) :

@@ -10,50 +10,55 @@ public import TauCeti.FieldTheory.Galois.GaloisSet.Relative
 public import TauCeti.FieldTheory.Galois.GaloisSet.Sum
 import TauCeti.Algebra.Group.End
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wreath Galois sets
 
-A wreath Galois set `TauCeti.WreathGaloisSet K m n` is an action of the Galois group of
-`SeparableClosure K` on `Fin n × Fin m`, given by a permutation representation with open kernel,
-that maps each fibre of `Prod.fst` onto a fibre. Its image lies in the wreath product `S_m ≀ S_n`,
-the stabilizer of the partition of `Fin n × Fin m` into these fibres. It is the Galois-set model
-of a tower `M / L / K` of étale algebras with `L` of degree `n` over `K` and `M` of degree `m`
-over `L`: the points of `Fin n` are the `K`-embeddings of `L`, and the fibre over each of them
-holds the embeddings of `M` extending it. Kedlaya's and Wood's mass formulas for `S_m ≀ S_n`
-count these towers.
+A wreath Galois set {forward}`TauCeti.WreathGaloisSet` $`K`, $`m`, $`n` is an action of the Galois
+group of {name}`SeparableClosure` $`K` on {forward_lean}`Fin n × Fin m`, given by a permutation
+representation with open kernel, that maps each fibre of {name}`Prod.fst` onto a fibre. Its image
+lies in the wreath product $`S_m \wr S_n`, the stabilizer of the partition of
+{forward_lean}`Fin n × Fin m` into these fibres. It is the Galois-set model of a tower $`M / L / K`
+of étale algebras with $`L` of degree $`n` over $`K` and $`M` of degree $`m` over $`L`: the points
+of {forward_lean}`Fin n` are the $`K`-embeddings of $`L`, and the fibre over each of them holds the
+embeddings of $`M` extending it. Kedlaya's and Wood's mass formulas for $`S_m \wr S_n` count these
+towers.
 
-For `m ≥ 1` the action on fibres is the **base** Galois set `TauCeti.WreathGaloisSet.base` of size
-`n`, which sends `i` to the first coordinate of the image of `(i, 0)`; every point of the fibre over
-`i` has its image in the same fibre (`TauCeti.WreathGaloisSet.fst_val_apply`). For `m = 1`
-the base is the whole wreath Galois set (`TauCeti.WreathGaloisSet.baseEquiv`, since
-`S_1 ≀ S_n = S_n`), and for `n = 1` so is the action on the only fibre
-(`TauCeti.WreathGaloisSet.fiberEquiv`, since `S_m ≀ S_1 = S_m`).
+For $`m \ge 1` the action on fibres is the *base* Galois set {forward}`TauCeti.WreathGaloisSet.base`
+of size $`n`, which sends $`i` to the first coordinate of the image of $`(i, 0)`; every point of the
+fibre over $`i` has its image in the same fibre ({forward}`TauCeti.WreathGaloisSet.fst_val_apply`).
+For $`m = 1` the base is the whole wreath Galois set ({forward}`TauCeti.WreathGaloisSet.baseEquiv`,
+since $`S_1 \wr S_n = S_n`), and for $`n = 1` so is the action on the only fibre
+({forward}`TauCeti.WreathGaloisSet.fiberEquiv`, since $`S_m \wr S_1 = S_m`).
 
-The stabilizer of a base point `i` acts on its fibre as a relative Galois set
-`TauCeti.WreathGaloisSet.fiber` over the finite fixed field `TauCeti.WreathGaloisSet.baseField`.
-For a transitive base, inclusion of that fibre identifies its relative orbits with the full
-orbits (`TauCeti.WreathGaloisSet.fiberOrbitEquiv`), preserving point stabilizers in the full
-Galois group (`TauCeti.WreathGaloisSet.map_stabilizer_fiber`). This lets discriminant weights
-of towers be computed from a single fibre.
+The stabilizer of a base point $`i` acts on its fibre as a relative Galois set
+{forward}`TauCeti.WreathGaloisSet.fiber` over the finite fixed field
+{forward}`TauCeti.WreathGaloisSet.baseField`. For a transitive base, inclusion of that fibre
+identifies its relative orbits with the full orbits
+({forward}`TauCeti.WreathGaloisSet.fiberOrbitEquiv`), preserving point stabilizers in the full
+Galois group ({forward}`TauCeti.WreathGaloisSet.map_stabilizer_fiber`). This lets discriminant
+weights of towers be computed from a single fibre.
 
-Wreath Galois sets decompose like Galois sets. Two of them, over `Fin k` and `Fin l`, assemble
-along a bijection `Fin k ⊕ Fin l ≃ Fin n` into their disjoint union
-(`TauCeti.WreathGaloisSet.sum`), whose base is the disjoint union of the bases; conversely the
-fibres over an invariant set of base labels carry a restricted wreath Galois set
-(`TauCeti.WreathGaloisSet.restrict`). Together they split the wreath Galois sets in which a label
-`i₀` has base orbit `s` into one with transitive base on the fibres over `s` and one on the other
-fibres (`TauCeti.WreathGaloisSet.orbitSumEquiv`), the decomposition behind the orbit recursion for
-wreath masses.
+Wreath Galois sets decompose like Galois sets. Two of them, over {forward_lean}`Fin k` and
+{forward_lean}`Fin l`, assemble along a bijection {forward_lean}`Fin k ⊕ Fin l ≃ Fin n` into their
+disjoint union ({forward}`TauCeti.WreathGaloisSet.sum`), whose base is the disjoint union of the
+bases; conversely the fibres over an invariant set of base labels carry a restricted wreath Galois
+set ({forward}`TauCeti.WreathGaloisSet.restrict`). Together they split the wreath Galois sets in
+which a label $`i_0` has base orbit $`s` into one with transitive base on the fibres over $`s` and
+one on the other fibres ({forward}`TauCeti.WreathGaloisSet.orbitSumEquiv`), the decomposition behind
+the orbit recursion for wreath masses.
 
-Only a field structure on `K` is needed here; valuations enter when assigning the counting
+Only a field structure on $`K` is needed here; valuations enter when assigning the counting
 function of these actions.
 
 ## References
 
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021, §8.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021, §8.
 * M. M. Wood, *Mass formulas for local Galois representations to wreath products and cross
-  products*, Algebra & Number Theory **2** (2008), 391–405, §2.
+  products*, Algebra & Number Theory *2* (2008), 391–405, §2.
 -/
 
 public section
@@ -64,10 +69,10 @@ namespace TauCeti
 
 universe u
 
-/-- A **wreath Galois set** for `S_m ≀ S_n`: a permutation representation of the Galois group of
-the separable closure on `Fin n × Fin m`, with open kernel in the Krull topology, that maps fibres
-of `Prod.fst` to fibres. Its image lies in the wreath product `S_m ≀ S_n`, the stabilizer of the
-fibre partition. -/
+/-- A *wreath Galois set* for $`S_m \wr S_n`: a permutation representation of the Galois group of
+the separable closure on {lean}`Fin n × Fin m`, with open kernel in the Krull topology, that maps
+fibres of {name}`Prod.fst` to fibres. Its image lies in the wreath product $`S_m \wr S_n`, the
+stabilizer of the fibre partition. -/
 abbrev WreathGaloisSet (K : Type u) [Field K] (m n : ℕ) : Type u :=
   {ρ : Gal(SeparableClosure K/K) →* Equiv.Perm (Fin n × Fin m) //
     IsOpen (ρ.ker : Set Gal(SeparableClosure K/K)) ∧
@@ -92,8 +97,8 @@ theorem fst_val_apply_eq (ρ : WreathGaloisSet K m n) (σ : Gal(SeparableClosure
     {x y : Fin n × Fin m} (h : x.1 = y.1) : (ρ.val σ x).1 = (ρ.val σ y).1 :=
   ρ.property.2 σ x y h
 
-/-- The action on `Fin n × Fin m` associated to a wreath Galois set. Install it locally with
-`letI := ρ.mulAction` to use the group-action API. -/
+/-- The action on {lean}`Fin n × Fin m` associated to a wreath Galois set. Install it locally with
+{tactic}`letI := ρ.mulAction` to use the group-action API. -/
 abbrev mulAction (ρ : WreathGaloisSet K m n) :
     MulAction Gal(SeparableClosure K/K) (Fin n × Fin m) :=
   MulAction.compHom (Fin n × Fin m) ρ.val
@@ -106,7 +111,7 @@ theorem smul_def (ρ : WreathGaloisSet K m n) (σ : Gal(SeparableClosure K/K))
 
 variable (K m n) in
 /-- The trivial wreath Galois set, in which the Galois group fixes every point. It is the Galois
-set of the split tower `K^(n × m) / K^n / K`. -/
+set of the split tower $`K^{n \times m} / K^n / K`. -/
 def trivial : WreathGaloisSet K m n :=
   ⟨1, by simp, fun _ _ _ h ↦ h⟩
 
@@ -118,8 +123,8 @@ theorem trivial_val_apply (σ : Gal(SeparableClosure K/K)) (x : Fin n × Fin m) 
     (trivial K m n).val σ x = x :=
   (rfl)
 
-/-- On an empty or one-point set there is only one wreath Galois set; in particular for `n = 0`
-or `m = 0`. -/
+/-- On an empty or one-point set there is only one wreath Galois set; in particular for $`n = 0`
+or $`m = 0`. -/
 instance [Subsingleton (Fin n × Fin m)] : Subsingleton (WreathGaloisSet K m n) :=
   ⟨fun _ _ ↦ ext fun _ _ ↦ Subsingleton.elim _ _⟩
 
@@ -130,7 +135,8 @@ section Base
 
 variable [NeZero m]
 
-/-- If `σ * τ = 1`, following `τ` and then `σ` on fibres returns every fibre to itself. -/
+/-- If $`\sigma \cdot \tau = 1`, following {lean}`τ` and then {lean}`σ` on fibres returns every
+fibre to itself. -/
 private theorem fst_val_apply_fst_val_apply (ρ : WreathGaloisSet K m n)
     {σ τ : Gal(SeparableClosure K/K)} (h : σ * τ = 1) (i : Fin n) :
     (ρ.val σ ((ρ.val τ (i, 0)).1, 0)).1 = i := by
@@ -138,8 +144,8 @@ private theorem fst_val_apply_fst_val_apply (ρ : WreathGaloisSet K m n)
     ← Equiv.Perm.mul_apply, ← map_mul, h]
   simp
 
-/-- The **base** of a wreath Galois set: the Galois set of size `n` by which it permutes the
-fibres, sending `i` to the first coordinate of the image of `(i, 0)`. Its kernel contains the
+/-- The *base* of a wreath Galois set: the Galois set of size {lean}`n` by which it permutes the
+fibres, sending $`i` to the first coordinate of the image of $`(i, 0)`. Its kernel contains the
 kernel of the wreath Galois set, so it is open. -/
 def base (ρ : WreathGaloisSet K m n) : GaloisSet K n where
   val :=
@@ -159,13 +165,14 @@ def base (ρ : WreathGaloisSet K m n) : GaloisSet K n where
       simp [hσ])
     ρ.isOpen_ker
 
-/-- The base permutation of `σ` sends `i` to the fibre containing the image of `(i, 0)`. -/
+/-- The base permutation of {lean}`σ` sends {lean}`i` to the fibre containing the image of
+$`(i, 0)`. -/
 theorem base_val_apply (ρ : WreathGaloisSet K m n) (σ : Gal(SeparableClosure K/K)) (i : Fin n) :
     ρ.base.val σ i = (ρ.val σ (i, 0)).1 :=
   (rfl)
 
-/-- The image of any point lies in the fibre given by the base: `Prod.fst` is equivariant from a
-wreath Galois set to its base. -/
+/-- The image of any point lies in the fibre given by the base: {name}`Prod.fst` is equivariant from
+a wreath Galois set to its base. -/
 @[simp]
 theorem fst_val_apply (ρ : WreathGaloisSet K m n) (σ : Gal(SeparableClosure K/K))
     (x : Fin n × Fin m) : (ρ.val σ x).1 = ρ.base.val σ x.1 :=
@@ -178,8 +185,8 @@ theorem base_trivial : (trivial K m n).base = GaloisSet.trivial K n :=
 
 end Base
 
-/-- For `m = 1` the fibres are points and `S_1 ≀ S_n = S_n`: a wreath Galois set is determined
-by its base, and every Galois set of size `n` is a base. -/
+/-- For $`m = 1` the fibres are points and $`S_1 \wr S_n = S_n`: a wreath Galois set is determined
+by its base, and every Galois set of size {lean}`n` is a base. -/
 def baseEquiv : WreathGaloisSet K 1 n ≃ GaloisSet K n where
   toFun ρ := ρ.base
   invFun τ :=
@@ -192,12 +199,12 @@ def baseEquiv : WreathGaloisSet K 1 n ≃ GaloisSet K n where
     ext σ i
     simp [base_val_apply, Equiv.permCongr_apply]
 
-/-- The Galois set corresponding to a wreath Galois set with `m = 1` is its base. -/
+/-- The Galois set corresponding to a wreath Galois set with $`m = 1` is its base. -/
 @[simp]
 theorem baseEquiv_apply (ρ : WreathGaloisSet K 1 n) : baseEquiv ρ = ρ.base :=
   (rfl)
 
-/-- The wreath Galois set with `m = 1` corresponding to a Galois set acts on the first
+/-- The wreath Galois set with $`m = 1` corresponding to a Galois set acts on the first
 coordinate. -/
 @[simp]
 theorem baseEquiv_symm_val_apply (τ : GaloisSet K n) (σ : Gal(SeparableClosure K/K))
@@ -205,14 +212,14 @@ theorem baseEquiv_symm_val_apply (τ : GaloisSet K n) (σ : Gal(SeparableClosure
   refine Prod.ext ?_ (Subsingleton.elim _ _)
   simp [baseEquiv, Equiv.permCongr_apply]
 
-/-- The base of the wreath Galois set with `m = 1` corresponding to a Galois set is that Galois
+/-- The base of the wreath Galois set with $`m = 1` corresponding to a Galois set is that Galois
 set. -/
 @[simp]
 theorem base_baseEquiv_symm (τ : GaloisSet K n) : (baseEquiv.symm τ).base = τ :=
   baseEquiv.apply_symm_apply τ
 
-/-- For `n = 1` there is a single fibre and `S_m ≀ S_1 = S_m`: a wreath Galois set is its action
-on that fibre, and every Galois set of size `m` arises. -/
+/-- For $`n = 1` there is a single fibre and $`S_m \wr S_1 = S_m`: a wreath Galois set is its action
+on that fibre, and every Galois set of size {lean}`m` arises. -/
 def fiberEquiv : WreathGaloisSet K m 1 ≃ GaloisSet K m where
   toFun ρ :=
     ⟨(Equiv.uniqueProd (Fin m) (Fin 1)).permCongrHom.toMonoidHom.comp ρ.val,
@@ -228,14 +235,14 @@ def fiberEquiv : WreathGaloisSet K m 1 ≃ GaloisSet K m where
     ext σ i
     simp [Equiv.permCongr_apply]
 
-/-- The Galois set corresponding to a wreath Galois set with `n = 1` is its action on the second
+/-- The Galois set corresponding to a wreath Galois set with $`n = 1` is its action on the second
 coordinate. -/
 @[simp]
 theorem fiberEquiv_val_apply (ρ : WreathGaloisSet K m 1) (σ : Gal(SeparableClosure K/K))
     (j : Fin m) : (fiberEquiv ρ).val σ j = (ρ.val σ (0, j)).2 := by
   simp [fiberEquiv, Equiv.permCongr_apply, Subsingleton.elim default (0 : Fin 1)]
 
-/-- The wreath Galois set with `n = 1` corresponding to a Galois set acts on the second
+/-- The wreath Galois set with $`n = 1` corresponding to a Galois set acts on the second
 coordinate. -/
 @[simp]
 theorem fiberEquiv_symm_val_apply (τ : GaloisSet K m) (σ : Gal(SeparableClosure K/K))
@@ -288,7 +295,7 @@ private theorem snd_val_inv_val (ρ : WreathGaloisSet K m n) (i : Fin n)
     Prod.ext (ρ.fst_val_apply_of_mem_fixingSubgroup i σ j).symm rfl
   simp [h]
 
-/-- The action on the fibre over `i`, as a Galois set over the field fixed by its base
+/-- The action on the fibre over {lean}`i`, as a Galois set over the field fixed by its base
 stabilizer. The permutation of a group element is the second coordinate of its action. -/
 def fiber (ρ : WreathGaloisSet K m n) (i : Fin n) : RelativeGaloisSet (ρ.baseField i) m where
   val :=
@@ -416,7 +423,7 @@ def fiberOrbitEquiv (ρ : WreathGaloisSet K m n) (hρ : ρ.base.IsTransitive) (i
   Equiv.ofBijective (ρ.fiberOrbitMap i)
     ⟨ρ.fiberOrbitMap_injective i, ρ.fiberOrbitMap_surjective hρ i⟩
 
-/-- The orbit equivalence sends the relative orbit of `j` to the full orbit of `(i, j)`. -/
+/-- The orbit equivalence sends the relative orbit of {lean}`j` to the full orbit of $`(i, j)`. -/
 @[simp]
 theorem fiberOrbitEquiv_mk (ρ : WreathGaloisSet K m n) (hρ : ρ.base.IsTransitive)
     (i : Fin n) (j : Fin m) :
@@ -433,9 +440,9 @@ variable {k l : ℕ}
 
 /-! ### Disjoint unions and restrictions of wreath Galois sets -/
 
-/-- The disjoint union of two wreath Galois sets along a bijection `Fin k ⊕ Fin l ≃ Fin n` of
-their bases: the fibre over `e (Sum.inl i)` is acted on through `ρ₁` and the fibre over
-`e (Sum.inr j)` through `ρ₂`. -/
+/-- The disjoint union of two wreath Galois sets along a bijection {lean}`Fin k ⊕ Fin l ≃ Fin n` of
+their bases: the fibre over $`e(\operatorname{inl}(i))` is acted on through {lean}`ρ₁` and the fibre
+over $`e(\operatorname{inr}(j))` through {lean}`ρ₂`. -/
 def sum (ρ₁ : WreathGaloisSet K m k) (ρ₂ : WreathGaloisSet K m l) (e : Fin k ⊕ Fin l ≃ Fin n) :
     WreathGaloisSet K m n :=
   ⟨((Equiv.sumProdDistrib (Fin k) (Fin l) (Fin m)).symm.trans
@@ -450,22 +457,23 @@ def sum (ρ₁ : WreathGaloisSet K m k) (ρ₂ : WreathGaloisSet K m l) (e : Fin
     · simp [Equiv.permCongr_apply, ρ₁.fst_val_apply_eq σ (x := (i, a)) (y := (i, b)) rfl]
     · simp [Equiv.permCongr_apply, ρ₂.fst_val_apply_eq σ (x := (i, a)) (y := (i, b)) rfl]⟩
 
-/-- On the fibre over a label of the left summand, `sum` acts through `ρ₁`. -/
+/-- On the fibre over a label of the left summand, {name}`sum` acts through {lean}`ρ₁`. -/
 @[simp]
 theorem sum_val_apply_inl (ρ₁ : WreathGaloisSet K m k) (ρ₂ : WreathGaloisSet K m l)
     (e : Fin k ⊕ Fin l ≃ Fin n) (σ : Gal(SeparableClosure K/K)) (i : Fin k) (a : Fin m) :
     (sum ρ₁ ρ₂ e).val σ (e (.inl i), a) = (e (.inl (ρ₁.val σ (i, a)).1), (ρ₁.val σ (i, a)).2) := by
   simp [sum, Equiv.permCongr_apply]
 
-/-- On the fibre over a label of the right summand, `sum` acts through `ρ₂`. -/
+/-- On the fibre over a label of the right summand, {name}`sum` acts through {lean}`ρ₂`. -/
 @[simp]
 theorem sum_val_apply_inr (ρ₁ : WreathGaloisSet K m k) (ρ₂ : WreathGaloisSet K m l)
     (e : Fin k ⊕ Fin l ≃ Fin n) (σ : Gal(SeparableClosure K/K)) (j : Fin l) (a : Fin m) :
     (sum ρ₁ ρ₂ e).val σ (e (.inr j), a) = (e (.inr (ρ₂.val σ (j, a)).1), (ρ₂.val σ (j, a)).2) := by
   simp [sum, Equiv.permCongr_apply]
 
-/-- Restrict a wreath Galois set to the fibres over an invariant predicate `p` on its base,
-transported to `Fin k × Fin m` along a bijection `e` of `Fin k` with the support of `p`. -/
+/-- Restrict a wreath Galois set to the fibres over an invariant predicate {lean}`p` on its base,
+transported to {lean}`Fin k × Fin m` along a bijection {lean}`e` of {lean}`Fin k` with the support
+of {lean}`p`. -/
 def restrict (ρ : WreathGaloisSet K m n) {p : Fin n → Prop}
     (hp : ∀ σ x, p (ρ.val σ x).1 ↔ p x.1) (e : Fin k ≃ {i : Fin n // p i}) :
     WreathGaloisSet K m k :=
@@ -480,8 +488,8 @@ def restrict (ρ : WreathGaloisSet K m n) {p : Fin n → Prop}
     simp [Equiv.permCongr_apply, Equiv.prodSubtypeFstEquivSubtypeProd,
       ρ.fst_val_apply_eq σ (x := ((e i : Fin n), a)) (y := ((e i : Fin n), b)) rfl]⟩
 
-/-- The permutation of a restricted wreath Galois set transports the action of `ρ` on the fibres
-over `p` along `e`. -/
+/-- The permutation of a restricted wreath Galois set transports the action of {lean}`ρ` on the
+fibres over {lean}`p` along {lean}`e`. -/
 @[simp]
 theorem restrict_val_apply (ρ : WreathGaloisSet K m n) {p : Fin n → Prop}
     (hp : ∀ σ x, p (ρ.val σ x).1 ↔ p x.1) (e : Fin k ≃ {i : Fin n // p i})
@@ -492,8 +500,8 @@ theorem restrict_val_apply (ρ : WreathGaloisSet K m n) {p : Fin n → Prop}
   simp [restrict, Equiv.permCongr_apply,
     Equiv.prodSubtypeFstEquivSubtypeProd]
 
-/-- Embedding a restricted wreath Galois set back into `Fin n × Fin m` along `e` intertwines the
-actions. -/
+/-- Embedding a restricted wreath Galois set back into {lean}`Fin n × Fin m` along {lean}`e`
+intertwines the actions. -/
 theorem coe_apply_restrict_val_apply (ρ : WreathGaloisSet K m n) {p : Fin n → Prop}
     (hp : ∀ σ x, p (ρ.val σ x).1 ↔ p x.1) (e : Fin k ≃ {i : Fin n // p i})
     (σ : Gal(SeparableClosure K/K)) (x : Fin k × Fin m) :
@@ -501,7 +509,7 @@ theorem coe_apply_restrict_val_apply (ρ : WreathGaloisSet K m n) {p : Fin n →
       ρ.val σ ((e x.1 : Fin n), x.2) := by
   simp
 
-/-- A disjoint union along `Equiv.sumCompl p` preserves the fibres over `p`. -/
+/-- A disjoint union along {lean}`Equiv.sumCompl p` preserves the fibres over {lean}`p`. -/
 private theorem sum_sumCompl_mem_iff {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin k ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {i : Fin n // ¬ p i})
     (ρ₁ : WreathGaloisSet K m k) (ρ₂ : WreathGaloisSet K m l) (σ : Gal(SeparableClosure K/K))
@@ -515,9 +523,9 @@ private theorem sum_sumCompl_mem_iff {p : Fin n → Prop} [DecidablePred p]
   · rw [sum_val_apply_inr]
     simpa [e] using iff_of_false (e₂ _).property (e₂ i).property
 
-/-- Decompose the wreath Galois sets whose base preserves a decidable predicate `p` into a wreath
-Galois set over `Fin k` (labelling `{i // p i}` via `e₁`) and one over `Fin l` (labelling
-`{i // ¬ p i}` via `e₂`). -/
+/-- Decompose the wreath Galois sets whose base preserves a decidable predicate {lean}`p` into a
+wreath Galois set over {lean}`Fin k` (labelling {lean}`{i // p i}` via {lean}`e₁`) and one over
+{lean}`Fin l` (labelling {lean}`{i // ¬ p i}` via {lean}`e₂`). -/
 def sumComplEquiv {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin k ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {i : Fin n // ¬ p i}) :
     WreathGaloisSet K m k × WreathGaloisSet K m l ≃
@@ -548,7 +556,8 @@ def sumComplEquiv {p : Fin n → Prop} [DecidablePred p]
     · rw [sum_val_apply_inr]
       simp [e]
 
-/-- The forward direction of `sumComplEquiv` is `WreathGaloisSet.sum` along `Equiv.sumCompl p`. -/
+/-- The forward direction of {name}`sumComplEquiv` is {name}`WreathGaloisSet.sum` along
+{lean}`Equiv.sumCompl p`. -/
 @[simp]
 theorem coe_sumComplEquiv_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin k ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {i : Fin n // ¬ p i})
@@ -557,7 +566,8 @@ theorem coe_sumComplEquiv_apply {p : Fin n → Prop} [DecidablePred p]
       sum q.1 q.2 ((Equiv.sumCongr e₁ e₂).trans (Equiv.sumCompl p)) :=
   (rfl)
 
-/-- The first component of `sumComplEquiv.symm` restricts along `e₁`. -/
+/-- The first component of {lean}`(sumComplEquiv (K := K) (m := m) e₁ e₂).symm` restricts along
+{lean}`e₁`. -/
 @[simp]
 theorem fst_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin k ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {i : Fin n // ¬ p i})
@@ -565,7 +575,8 @@ theorem fst_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     ((sumComplEquiv e₁ e₂).symm ρ).1 = ρ.val.restrict ρ.property e₁ :=
   (rfl)
 
-/-- The second component of `sumComplEquiv.symm` restricts along `e₂`. -/
+/-- The second component of {lean}`(sumComplEquiv (K := K) (m := m) e₁ e₂).symm` restricts along
+{lean}`e₂`. -/
 @[simp]
 theorem snd_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin k ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {i : Fin n // ¬ p i})
@@ -605,9 +616,9 @@ theorem fst_val_apply_mem_iff_of_orbit_eq {ρ : WreathGaloisSet K m n} {i₀ : F
   rw [fst_val_apply]
   exact GaloisSet.val_apply_mem_iff_of_orbit_eq hs σ x.1
 
-/-- Decompose the wreath Galois sets in which a base label `i₀` has base orbit `s` into a wreath
-Galois set with transitive base over `Fin k` (labelling `s` via `e₁`) and a wreath Galois set over
-`Fin l` (labelling the complement via `e₂`). -/
+/-- Decompose the wreath Galois sets in which a base label {lean}`i₀` has base orbit {lean}`s` into
+a wreath Galois set with transitive base over {lean}`Fin k` (labelling {lean}`s` via {lean}`e₁`) and
+a wreath Galois set over {lean}`Fin l` (labelling the complement via {lean}`e₂`). -/
 def orbitSumEquiv {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin k ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s}) :
     {ρ₁ : WreathGaloisSet K m k // ρ₁.base.IsTransitive} × WreathGaloisSet K m l ≃
@@ -620,8 +631,8 @@ def orbitSumEquiv {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
       exact GaloisSet.isTransitive_iff_orbit_sum_sumCompl_eq hi₀ e₁ e₂ _ _)).trans
     (Equiv.subtypeSubtypeEquivSubtype fun {_} horb ↦ fst_val_apply_mem_iff_of_orbit_eq horb)
 
-/-- The forward direction of `orbitSumEquiv` is `WreathGaloisSet.sum` along the induced bijection
-`Fin k ⊕ Fin l ≃ Fin n`. -/
+/-- The forward direction of {name}`orbitSumEquiv` is {name}`WreathGaloisSet.sum` along the induced
+bijection {lean}`Fin k ⊕ Fin l ≃ Fin n`. -/
 @[simp]
 theorem coe_orbitSumEquiv_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin k ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})
@@ -630,7 +641,8 @@ theorem coe_orbitSumEquiv_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred 
       sum q.1.val q.2 ((Equiv.sumCongr e₁ e₂).trans (Equiv.sumCompl (· ∈ s))) :=
   coe_sumComplEquiv_apply e₁ e₂ (q.1.val, q.2)
 
-/-- The first component of `orbitSumEquiv.symm` restricts to the fibres over `s` along `e₁`. -/
+/-- The first component of {lean}`(orbitSumEquiv (K := K) (m := m) hi₀ e₁ e₂).symm` restricts to
+the fibres over {lean}`s` along {lean}`e₁`. -/
 @[simp]
 theorem coe_fst_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin k ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})
@@ -640,7 +652,8 @@ theorem coe_fst_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [Decid
       ρ.val.restrict (fst_val_apply_mem_iff_of_orbit_eq ρ.property) e₁ :=
   fst_sumComplEquiv_symm_apply e₁ e₂ ⟨ρ.val, fst_val_apply_mem_iff_of_orbit_eq ρ.property⟩
 
-/-- The second component of `orbitSumEquiv.symm` restricts to the other fibres along `e₂`. -/
+/-- The second component of {lean}`(orbitSumEquiv (K := K) (m := m) hi₀ e₁ e₂).symm` restricts to
+the other fibres along {lean}`e₂`. -/
 @[simp]
 theorem snd_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin k ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})

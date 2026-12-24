@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.RingTheory.SimpleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Ring homomorphisms out of a real closed field
 
@@ -16,8 +19,8 @@ monotone: it maps the nonnegative elements, which are squares, to squares.
 
 ## Main results
 
-* `RingHom.strictMono_of_isRealClosed`: a ring homomorphism from an ordered real closed field to
-  a nontrivial ordered ring is strictly monotone.
+* {forward}`RingHom.strictMono_of_isRealClosed`: a ring homomorphism from an ordered real closed
+  field to a nontrivial ordered ring is strictly monotone.
 
 ## References
 

@@ -11,49 +11,55 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of the cyclotomic character
 
-This file reads two properties of the field `K` off the image of its `p`-adic cyclotomic
-character `χ = localCyclotomicCharacter p K`.
+This file reads two properties of the field $`K` off the image of its $`p`-adic cyclotomic
+character $`\chi = \operatorname{localCyclotomicCharacter}(p, K)`.
 
-* **Roots of unity of the base field.** The values of `χ` modulo `p ^ n` record the action of
-  `Gal(K^alg/K)` on the `p ^ n`-th roots of unity. So when `p` is invertible in `K`, the image of
-  `χ` lies in the principal unit group `U^(n) = 1 + p ^ n ℤ_p` exactly when `K` contains a
-  primitive `p ^ n`-th root of unity.
-* **A square root of `-2`.** If `-2` is a square in `K`, every value of the `2`-adic character is
-  `1` or `3` modulo `8`. When `2 ≠ 0` in `K`, a square root of `-2` in the algebraic closure is
-  `ξ + ξ ^ 3` for a primitive eighth root of unity `ξ`, and it is negated by the automorphisms
-  acting on `ξ` by the exponents `5` and `7`; in characteristic `2` the character is trivial.
-* **Infinitude over a finite extension of `ℚ_p`.** For `K` finite over `ℚ_p`, the image of `χ` is
-  infinite. If it had `m` elements, every `p`-power root of unity would have at most `m`
-  conjugates over `K`, hence degree at most `[K : ℚ_p] · m` over `ℚ_p`. This contradicts the
-  irreducibility of the cyclotomic polynomials `Φ_{p ^ n}` over `ℚ_p`.
+* *Roots of unity of the base field.* The values of $`\chi` modulo $`p^n` record the action of
+  $`\operatorname{Gal}(K^{alg}/K)` on the $`p^n`-th roots of unity. So when $`p` is invertible in
+  $`K`, the image of $`\chi` lies in the principal unit group $`U^n = 1 + p^n \mathbb{Z}_p` exactly
+  when $`K` contains a primitive $`p^n`-th root of unity.
+* *A square root of $`-2`.* If $`-2` is a square in $`K`, every value of the $`2`-adic character is
+  $`1` or $`3` modulo $`8`. When $`2 \ne 0` in $`K`, a square root of $`-2` in the algebraic closure
+  is $`\xi + \xi^3` for a primitive eighth root of unity $`\xi`, and it is negated by the
+  automorphisms acting on $`\xi` by the exponents $`5` and $`7`; in characteristic $`2` the
+  character is trivial.
+* *Infinitude over a finite extension of $`\mathbb{Q}_p`.* For $`K` finite over $`\mathbb{Q}_p`, the
+  image of $`\chi` is infinite. If it had $`m` elements, every $`p`-power root of unity would have
+  at most $`m` conjugates over $`K`, hence degree at most $`[K : \mathbb{Q}_p] \cdot m` over
+  $`\mathbb{Q}_p`. This contradicts the irreducibility of the cyclotomic polynomials $`\Phi_{p^n}`
+  over $`\mathbb{Q}_p`.
 
 In the dyadic case these are the two inputs that, together with the classification of the closed
-subgroups of `ℤ₂ˣ`, determine the image of `χ` in each branch of the marked classification.
+subgroups of $`\mathbb{Z}_2^x`, determine the image of $`\chi` in each branch of the marked
+classification.
 
 ## Main results
 
-* `IsPrimitiveRoot.apply_eq_self_iff_localCyclotomicCharacter_mem_unitsPrincipal`: an automorphism
-  fixes a primitive `p ^ n`-th root of unity if and only if its character is in `U^(n)`.
-* `TauCeti.localCyclotomicCharacter_mem_unitsPrincipal`: if `μ_{p ^ n} ⊆ K`, every value of the
-  cyclotomic character lies in `U^(n)`;
-  `TauCeti.abelianizedLocalCyclotomicCharacter_mem_unitsPrincipal` is the same statement on the
-  topological abelianization.
-* `TauCeti.range_localCyclotomicCharacter_le_unitsPrincipal_iff`: if `p` is invertible in `K`,
-  the image lies in `U^(n)` if and only if `μ_{p ^ n} ⊆ K`.
-* `TauCeti.toZModPow_three_localCyclotomicCharacter_eq_one_or_eq_three`: if `-2` is a square in
-  `K`, every value of the `2`-adic cyclotomic character is `1` or `3` modulo `8`.
-* `TauCeti.isClosed_range_localCyclotomicCharacter`: the image is closed, since the absolute
-  Galois group is compact.
-* `TauCeti.infinite_range_localCyclotomicCharacter`: the image is infinite when `K` is a finite
-  extension of `ℚ_p`.
+* {forward}`IsPrimitiveRoot.apply_eq_self_iff_localCyclotomicCharacter_mem_unitsPrincipal`: an
+  automorphism fixes a primitive $`p^n`-th root of unity if and only if its character is in $`U^n`.
+* {forward}`TauCeti.localCyclotomicCharacter_mem_unitsPrincipal`: if $`\mu_{p^n} \subseteq K`, every
+  value of the cyclotomic character lies in $`U^n`;
+  {forward}`TauCeti.abelianizedLocalCyclotomicCharacter_mem_unitsPrincipal` is the same statement on
+  the topological abelianization.
+* {forward}`TauCeti.range_localCyclotomicCharacter_le_unitsPrincipal_iff`: if $`p` is invertible in
+  $`K`, the image lies in $`U^n` if and only if $`\mu_{p^n} \subseteq K`.
+* {forward}`TauCeti.toZModPow_three_localCyclotomicCharacter_eq_one_or_eq_three`: if $`-2` is a
+  square in $`K`, every value of the $`2`-adic cyclotomic character is $`1` or $`3` modulo $`8`.
+* {forward}`TauCeti.isClosed_range_localCyclotomicCharacter`: the image is closed, since the
+  absolute Galois group is compact.
+* {forward}`TauCeti.infinite_range_localCyclotomicCharacter`: the image is infinite when $`K` is a
+  finite extension of $`\mathbb{Q}_p`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §4.
+* J.-P. Serre, _Local Fields_, Chapter IV, §4.
 -/
 
 public section
@@ -66,8 +72,8 @@ open TauCeti
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K]
 
-/-- An automorphism fixes a primitive `p ^ n`-th root of unity exactly when its local cyclotomic
-character is a principal unit of depth `n`. -/
+/-- An automorphism fixes a primitive $`p^n`-th root of unity exactly when its local cyclotomic
+character is a principal unit of depth {lean}`n`. -/
 theorem apply_eq_self_iff_localCyclotomicCharacter_mem_unitsPrincipal
     {n : ℕ} {ζ : AlgebraicClosure K}
     (hζ : IsPrimitiveRoot ζ (p ^ n)) (σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) :
@@ -99,8 +105,8 @@ namespace TauCeti
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K]
 
-/-- If `K` contains a primitive `p ^ n`-th root of unity, every value of the cyclotomic character
-of `K` is a principal unit `≡ 1 mod p ^ n`. -/
+/-- If {lean}`K` contains a primitive $`p^n`-th root of unity, every value of the cyclotomic
+character of {lean}`K` is a principal unit $`\equiv 1 \bmod p^n`. -/
 theorem localCyclotomicCharacter_mem_unitsPrincipal {n : ℕ}
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) (σ : Field.absoluteGaloisGroup K) :
     localCyclotomicCharacter p K σ ∈ unitsPrincipal p n := by
@@ -109,16 +115,16 @@ theorem localCyclotomicCharacter_mem_unitsPrincipal {n : ℕ}
     hζ.map_of_injective (algebraMap K (AlgebraicClosure K)).injective
   exact (hξ.apply_eq_self_iff_localCyclotomicCharacter_mem_unitsPrincipal σ).mp (σ.commutes ζ)
 
-/-- If `K` contains a primitive `p ^ n`-th root of unity, the image of the cyclotomic character of
-`K` lies in the principal unit group `U^(n) = 1 + p ^ n ℤ_p`. -/
+/-- If {lean}`K` contains a primitive $`p^n`-th root of unity, the image of the cyclotomic character
+of {lean}`K` lies in the principal unit group $`U^n = 1 + p^n \mathbb{Z}_p`. -/
 theorem range_localCyclotomicCharacter_le_unitsPrincipal {n : ℕ}
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) :
     (localCyclotomicCharacter p K).range ≤ unitsPrincipal p n := by
   rintro _ ⟨σ, rfl⟩
   exact localCyclotomicCharacter_mem_unitsPrincipal hmu σ
 
-/-- If `K` contains a primitive `p ^ n`-th root of unity, every value of the abelianized cyclotomic
-character of `K` is a principal unit `≡ 1 mod p ^ n`. -/
+/-- If {lean}`K` contains a primitive $`p^n`-th root of unity, every value of the abelianized
+cyclotomic character of {lean}`K` is a principal unit $`\equiv 1 \bmod p^n`. -/
 theorem abelianizedLocalCyclotomicCharacter_mem_unitsPrincipal {n : ℕ}
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n)) (g : Field.absoluteGaloisGroupAbelianization K) :
     abelianizedLocalCyclotomicCharacter p K g ∈ unitsPrincipal p n := by
@@ -126,8 +132,9 @@ theorem abelianizedLocalCyclotomicCharacter_mem_unitsPrincipal {n : ℕ}
   rw [abelianizedLocalCyclotomicCharacter_mk]
   exact localCyclotomicCharacter_mem_unitsPrincipal hmu σ
 
-/-- If `p` is invertible in `K`, the image of the cyclotomic character lies in the principal unit
-group `U^(n) = 1 + p ^ n ℤ_p` exactly when `K` contains a primitive `p ^ n`-th root of unity. -/
+/-- If {lean}`p` is invertible in {lean}`K`, the image of the cyclotomic character lies in the
+principal unit group $`U^n = 1 + p^n \mathbb{Z}_p` exactly when {lean}`K` contains a primitive
+$`p^n`-th root of unity. -/
 theorem range_localCyclotomicCharacter_le_unitsPrincipal_iff [NeZero (p : K)] (n : ℕ) :
     (localCyclotomicCharacter p K).range ≤ unitsPrincipal p n ↔
       ∃ ζ : K, IsPrimitiveRoot ζ (p ^ n) := by
@@ -152,11 +159,12 @@ theorem range_localCyclotomicCharacter_le_unitsPrincipal_iff [NeZero (p : K)] (n
   rw [IsScalarTower.algebraMap_apply K (perfectClosure K (AlgebraicClosure K)), hζ]
   exact hξ
 
-/-- **The cyclotomic character of a field containing `√-2`.** If `s ^ 2 = -2` for some `s ∈ K`,
-every value of the `2`-adic cyclotomic character of `K` is `1` or `3` modulo `8`. Equivalently,
-`σ ζ = ζ` or `σ ζ = ζ ^ 3` for every primitive eighth root of unity `ζ` of the algebraic closure.
-In characteristic `2` the algebraic closure has no primitive `2`-nd root of unity, so Mathlib's
-cyclotomic character is the trivial character there and the statement holds with the value `1`. -/
+/-- *The cyclotomic character of a field containing $`\sqrt{-}2`.* If $`s^2 = -2` for some
+$`s \in K`, every value of the $`2`-adic cyclotomic character of {lean}`K` is $`1` or $`3` modulo
+$`8`. Equivalently, $`\sigma \zeta = \zeta` or $`\sigma \zeta = \zeta^3` for every primitive eighth
+root of unity $`\zeta` of the algebraic closure. In characteristic $`2` the algebraic closure has no
+primitive $`2`-nd root of unity, so Mathlib's cyclotomic character is the trivial character there
+and the statement holds with the value $`1`. -/
 theorem toZModPow_three_localCyclotomicCharacter_eq_one_or_eq_three {s : K}
     (hs : s ^ 2 = -2) (σ : Field.absoluteGaloisGroup K) :
     PadicInt.toZModPow 3 (localCyclotomicCharacter 2 K σ : ℤ_[2]) = 1 ∨
@@ -219,14 +227,15 @@ theorem toZModPow_three_localCyclotomicCharacter_eq_one_or_eq_three {s : K}
     linear_combination (-1) * hfix + (ξ ^ 3 + ξ * (ξ ^ 16 - ξ ^ 12 + ξ ^ 8 - ξ ^ 4 + 1)) * h4
 
 variable (p K) in
-/-- The image of the cyclotomic character is closed in `ℤ_pˣ`. -/
+/-- The image of the cyclotomic character is closed in $`\mathbb{Z}_p^x`. -/
 theorem isClosed_range_localCyclotomicCharacter :
     IsClosed ((localCyclotomicCharacter p K).range : Set ℤ_[p]ˣ) := by
   rw [MonoidHom.coe_range]
   exact (isCompact_range (localCyclotomicCharacter_continuous p K)).isClosed
 
-/-- A `p ^ n`-th root of unity `ξ` of the algebraic closure has degree over `K` at most the number
-of values of the cyclotomic character: each conjugate of `ξ` is `σ ξ = ξ ^ (χ σ mod p ^ n)`. -/
+/-- A $`p^n`-th root of unity {lean}`ξ` of the algebraic closure has degree over {lean}`K` at most
+the number of values of the cyclotomic character: each conjugate of {lean}`ξ` is
+$`\sigma(\xi) = \xi^{\chi(\sigma) \bmod p^n}`. -/
 private theorem natDegree_minpoly_le_ncard_range [CharZero K]
     (hfin : ((localCyclotomicCharacter p K).range : Set ℤ_[p]ˣ).Finite) {n : ℕ}
     {ξ : AlgebraicClosure K} (hξ : ξ ^ p ^ n = 1) :
@@ -249,7 +258,8 @@ private theorem natDegree_minpoly_le_ncard_range [CharZero K]
   exact (Set.ncard_le_ncard hroots (hfin.image _)).trans (Set.ncard_image_le hfin)
 
 variable (p K) in
-/-- The image of the cyclotomic character of a finite extension `K` of `ℚ_p` is infinite. -/
+/-- The image of the cyclotomic character of a finite extension {lean}`K` of $`\mathbb{Q}_p` is
+infinite. -/
 theorem infinite_range_localCyclotomicCharacter [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] :
     Infinite (localCyclotomicCharacter p K).range := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective

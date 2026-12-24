@@ -7,15 +7,19 @@ module
 
 public import TauCeti.FieldTheory.RealClosure.OrderExtension
 public import Mathlib.RingTheory.PowerBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial sums of weighted squares
 
-The leading terms of sums of nonnegatively weighted squares cannot cancel.
-This is the degree argument needed for odd-degree order extension.
-`PowerBasis.exists_aeval_eq_of_mem_extensionCone` lifts cone certificates in a
-nontrivial algebra with a power basis to polynomial certificates of degree less
-than twice the dimension. The imported `extensionCone.map_mem` from `OrderExtension`
-specializes these certificates into any algebra over the base ring.
+The leading terms of sums of nonnegatively weighted squares cannot cancel. This is the degree
+argument needed for odd-degree order extension.
+{forward}`PowerBasis.exists_aeval_eq_of_mem_extensionCone` lifts cone certificates in a nontrivial
+algebra with a power basis to polynomial certificates of degree less than twice the dimension. The
+imported {name (full := TauCeti.RealClosure.extensionCone.map_mem)}`extensionCone.map_mem` from
+{module}`TauCeti.FieldTheory.RealClosure.OrderExtension` specializes these certificates into any
+algebra over the base ring.
 -/
 
 public section

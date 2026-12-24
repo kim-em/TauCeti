@@ -12,6 +12,9 @@ import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.IntermediateField.Inclusion
 import TauCeti.GroupTheory.NormalSubgroup.SimpleQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composita of Galois extensions with simple Galois groups
@@ -57,8 +60,8 @@ used in the proof of Qian's Lemma 2.6(2), with `Δ = PSL₂(𝔽_l)`.
 
 ## References
 
-* [L. Qian, *Potential automorphy for GL_n*, Invent. Math. 231 (2023), 1239–1275], proof of
-  Lemma 2.6(2).
+* \[L. Qian, _Potential automorphy for $`\mathrm{GL}_n`_, Invent. Math. 231 (2023), 1239–1275\],
+  proof of Lemma 2.6(2).
 -/
 
 public section
@@ -71,26 +74,26 @@ section Normal
 
 variable (K : ι → IntermediateField k Ω) [∀ i, Normal k (K i)]
 
-/-- Restriction from the compositum `⨆ i, K i` of a family of normal subextensions to each
-member `K i`. Its injectivity is `IntermediateField.restrictNormalHomISupPi_injective`; for two
-fields this is Mathlib's `IntermediateField.restrictNormalHomSupProd`. -/
+/-- Restriction from the compositum {lean}`⨆ i, K i` of a family of normal subextensions to each
+member $`K_i`. Its injectivity is {forward}`IntermediateField.restrictNormalHomISupPi_injective`;
+for two fields this is Mathlib's {name}`IntermediateField.restrictNormalHomSupProd`. -/
 noncomputable def restrictNormalHomISupPi : Gal(↥(⨆ i, K i)/k) →* ((i : ι) → Gal(K i/k)) :=
   MonoidHom.pi fun i ↦ (inclusion (le_iSup K i)).restrictNormalHom
 
-/-- The `i`-th component of `restrictNormalHomISupPi K σ` is the restriction of `σ` along the
-inclusion of `K i` into the compositum. -/
+/-- The {lean}`i`-th component of {lean}`restrictNormalHomISupPi K σ` is the restriction of
+{lean}`σ` along the inclusion of {lean}`K i` into the compositum. -/
 theorem restrictNormalHomISupPi_apply (σ : Gal(↥(⨆ i, K i)/k)) (i : ι) :
     restrictNormalHomISupPi K σ i = (inclusion (le_iSup K i)).restrictNormalHom σ :=
   (rfl)
 
-/-- The restriction of `σ` to `K i` agrees with `σ` on `K i`. -/
+/-- The restriction of {lean}`σ` to {lean}`K i` agrees with {lean}`σ` on {lean}`K i`. -/
 @[simp]
 theorem coe_restrictNormalHomISupPi_apply_apply (σ : Gal(↥(⨆ i, K i)/k)) (i : ι) (x : K i) :
     ((restrictNormalHomISupPi K σ i x : K i) : Ω) = σ (inclusion (le_iSup K i) x) :=
   congrArg Subtype.val ((inclusion (le_iSup K i)).restrictNormalHom_commutes σ x)
 
-/-- Restricting an automorphism of `⨆ i, K i` to the compositum of the subfamily indexed by `s`
-and then to a member agrees with restricting it to that member directly. -/
+/-- Restricting an automorphism of {lean}`⨆ i, K i` to the compositum of the subfamily indexed by
+{lean}`s` and then to a member agrees with restricting it to that member directly. -/
 @[simp]
 theorem restrictNormalHomISupPi_restrictNormalHom_inclusion (s : Set ι)
     (σ : Gal(↥(⨆ i, K i)/k)) (i : s) :
@@ -100,29 +103,29 @@ theorem restrictNormalHomISupPi_restrictNormalHom_inclusion (s : Set ι)
   rw [restrictNormalHomISupPi_apply, restrictNormalHomISupPi_apply,
     AlgHom.restrictNormalHom_restrictNormalHom, inclusion_comp_inclusion]
 
-/-- Restricting an automorphism of `Ω` to the compositum `⨆ i, K i` and then to a member agrees
-with restricting it to that member directly. -/
+/-- Restricting an automorphism of {lean}`Ω` to the compositum {lean}`⨆ i, K i` and then to a member
+agrees with restricting it to that member directly. -/
 @[simp]
 theorem restrictNormalHomISupPi_restrictNormalHom (σ : Gal(Ω/k)) (i : ι) :
     restrictNormalHomISupPi K (AlgEquiv.restrictNormalHom ↥(⨆ i, K i) σ) i =
       AlgEquiv.restrictNormalHom (K i) σ := by
   rw [restrictNormalHomISupPi_apply, restrictNormalHom_inclusion]
 
-/-- Restriction from the compositum `⨆ i, K i` to the members `K j` with `j` in a set `J`: the
-components of `restrictNormalHomISupPi K` indexed by `J`. -/
+/-- Restriction from the compositum {lean}`⨆ i, K i` to the members $`K_j` with $`j` in a set
+{lean}`J`: the components of {lean}`restrictNormalHomISupPi K` indexed by {lean}`J`. -/
 noncomputable def restrictNormalHomBiSupPi (J : Set ι) :
     Gal(↥(⨆ i, K i)/k) →* ((j : J) → Gal(K j/k)) :=
   MonoidHom.pi fun j : J ↦ (inclusion (le_iSup K (j : ι))).restrictNormalHom
 
-/-- The `j`-th component of `restrictNormalHomBiSupPi K J σ` is that of
-`restrictNormalHomISupPi K σ`. -/
+/-- The {lean}`j`-th component of {lean}`restrictNormalHomBiSupPi K J σ` is that of
+{lean}`restrictNormalHomISupPi K σ`. -/
 @[simp]
 theorem restrictNormalHomBiSupPi_apply (J : Set ι) (σ : Gal(↥(⨆ i, K i)/k)) (j : J) :
     restrictNormalHomBiSupPi K J σ j = restrictNormalHomISupPi K σ j :=
   (rfl)
 
-/-- The kernel of `restrictNormalHomBiSupPi K J` is the intersection of the kernels of the
-restrictions to the `K j` with `j ∈ J`. -/
+/-- The kernel of {lean}`restrictNormalHomBiSupPi K J` is the intersection of the kernels of the
+restrictions to the $`K_j` with $`j \in J`. -/
 theorem ker_restrictNormalHomBiSupPi (J : Set ι) :
     (restrictNormalHomBiSupPi K J).ker =
       ⨅ j ∈ J, (inclusion (le_iSup K j)).restrictNormalHom.ker := by
@@ -131,7 +134,7 @@ theorem ker_restrictNormalHomBiSupPi (J : Set ι) :
 
 variable {K}
 
-/-- The restrictions of an automorphism of the compositum `⨆ i, K i` to its members are
+/-- The restrictions of an automorphism of the compositum {lean}`⨆ i, K i` to its members are
 compatible under restriction between members. -/
 theorem restrictNormalHom_inclusion_restrictNormalHomISupPi (τ : Gal(↥(⨆ i, K i)/k))
     {i j : ι} (h : K i ≤ K j) :
@@ -140,8 +143,8 @@ theorem restrictNormalHom_inclusion_restrictNormalHomISupPi (τ : Gal(↥(⨆ i,
   rw [restrictNormalHomISupPi_apply, restrictNormalHomISupPi_apply,
     restrictNormalHom_inclusion_restrictNormalHom_inclusion]
 
-/-- An automorphism of the compositum that restricts to the identity on `K i` for every `i ∈ I`
-fixes every element of the compositum of those `K i`. -/
+/-- An automorphism of the compositum that restricts to the identity on $`K_i` for every $`i \in I`
+fixes every element of the compositum of those $`K_i`. -/
 theorem apply_eq_self_of_restrictNormalHomISupPi_eq_one {σ : Gal(↥(⨆ i, K i)/k)} {I : Set ι}
     (hσ : ∀ i ∈ I, restrictNormalHomISupPi K σ i = 1) {z : ↥(⨆ i, K i)}
     (hz : (z : Ω) ∈ ⨆ i ∈ I, K i) : σ z = z := by
@@ -156,8 +159,8 @@ theorem apply_eq_self_of_restrictNormalHomISupPi_eq_one {σ : Gal(↥(⨆ i, K i
   exact (mem_fixedField_zpowers_iff σ y).1 hy
 
 variable (K) in
-/-- **Restriction to the members of a compositum is injective**: an automorphism of `⨆ i, K i`
-is determined by its restrictions to the `K i`. -/
+/-- *Restriction to the members of a compositum is injective*: an automorphism of {lean}`⨆ i, K i`
+is determined by its restrictions to the $`K_i`. -/
 theorem restrictNormalHomISupPi_injective : Function.Injective (restrictNormalHomISupPi K) := by
   refine (injective_iff_map_eq_one _).2 fun σ hσ ↦ AlgEquiv.ext fun z ↦ ?_
   exact apply_eq_self_of_restrictNormalHomISupPi_eq_one (I := Set.univ)
@@ -169,9 +172,9 @@ section Galois
 
 variable {K : ι → IntermediateField k Ω} [∀ i, IsGalois k (K i)]
 
-/-- **A determining subfamily generates the compositum.** If automorphisms of the compositum of
-a family of Galois subextensions are already determined by their restrictions to the `K j` with
-`j ∈ J`, then those `K j` generate the compositum. -/
+/-- *A determining subfamily generates the compositum.* If automorphisms of the compositum of
+a family of Galois subextensions are already determined by their restrictions to the $`K_j` with
+$`j \in J`, then those $`K_j` generate the compositum. -/
 theorem biSup_eq_iSup_of_injective {J : Set ι}
     (hJ : Function.Injective (restrictNormalHomBiSupPi K J)) :
     (⨆ j ∈ J, K j) = ⨆ i, K i := by
@@ -196,11 +199,11 @@ theorem biSup_eq_iSup_of_injective {J : Set ι}
     exact mem_top
   exact (mem_restrict hJL ⟨x, hx⟩).1 hxE
 
-/-- **Composita of Galois extensions with simple Galois groups.** Let `K i` be finitely many
-Galois subextensions of `Ω / k`, each equal to `k` or with simple Galois group. Then there is a
-set `J` of indices with `K j ≠ k` for `j ∈ J` such that the `K j`, `j ∈ J`, generate the
-compositum `⨆ i, K i` and restriction identifies `Gal((⨆ i, K i) / k)` with
-`∏ j ∈ J, Gal(K j / k)`. -/
+/-- *Composita of Galois extensions with simple Galois groups.* Let $`K_i` be finitely many Galois
+subextensions of $`\Omega / k`, each equal to {lean}`k` or with simple Galois group. Then there is a
+set $`J` of indices with $`K j \ne k` for $`j \in J` such that the $`K_j`, $`j \in J`, generate the
+compositum {lean}`⨆ i, K i` and restriction identifies {lean}`Gal(↥(⨆ i, K i)/k)` with
+$`\prod_{j \in J} \operatorname{Gal}(K_j / k)`. -/
 theorem exists_biSup_eq_iSup_and_bijective_restrictNormalHomBiSupPi [Finite ι]
     (hK : ∀ i, K i = ⊥ ∨ IsSimpleGroup Gal(K i/k)) :
     ∃ J : Set ι, (∀ j ∈ J, K j ≠ ⊥) ∧ (⨆ j ∈ J, K j) = ⨆ i, K i ∧
@@ -222,10 +225,10 @@ theorem exists_biSup_eq_iSup_and_bijective_restrictNormalHomBiSupPi [Finite ι]
   refine ⟨J, fun j hj h ↦ ?_, biSup_eq_iSup_of_injective hinj, hinj, hJsurj⟩
   exact not_nontrivial_iff_subsingleton.2 (subsingleton_algEquiv_of_eq_bot h) (hJnt j hj)
 
-/-- **Disjoint parts of an independent subfamily are linearly disjoint.** If restriction from the
-compositum of finitely many finite Galois subextensions `K i` to the members `K j`, `j ∈ J`, is
-surjective, then for disjoint `I, I' ⊆ J` the composita `⨆ i ∈ I, K i` and `⨆ i ∈ I', K i` are
-linearly disjoint over `k`. -/
+/-- *Disjoint parts of an independent subfamily are linearly disjoint.* If restriction from the
+compositum of finitely many finite Galois subextensions $`K_i` to the members $`K_j`, $`j \in J`, is
+surjective, then for disjoint $`I, I' \subseteq J` the composita {lean}`⨆ i ∈ I, K i` and
+{lean}`⨆ i ∈ I', K i` are linearly disjoint over {lean}`k`. -/
 theorem linearDisjoint_biSup_of_surjective [Finite ι] [∀ i, FiniteDimensional k (K i)]
     {J : Set ι} (hJ : Function.Surjective (restrictNormalHomBiSupPi K J))
     {I I' : Set ι} (hI : I ⊆ J) (hI' : I' ⊆ J) (hII' : Disjoint I I') :
@@ -260,12 +263,13 @@ theorem linearDisjoint_biSup_of_surjective [Finite ι] [∀ i, FiniteDimensional
     simpa [hII'.notMem_of_mem_right hi] using congrFun h₁ ⟨i, hI' hi⟩) hx.2
   rw [← mul_inv_cancel_left (σ₁ * σ₂) σ, AlgEquiv.mul_apply, hzκ, AlgEquiv.mul_apply, hz₂, hz₁]
 
-/-- **The Galois group of a compositum of `Δ`-extensions is a power of `Δ`.** Let `K i` be
-finitely many finite Galois subextensions of `Ω / k`, each equal to `k` or with Galois group
-isomorphic to a fixed simple group `Δ`. Then for some set `J` of indices the `K j`, `j ∈ J`,
-generate the compositum, restriction identifies its Galois group with `∏ j ∈ J, Gal(K j / k)`,
-which is isomorphic to `Δ ^ J`, and for disjoint `I, I' ⊆ J` the composita `⨆ i ∈ I, K i` and
-`⨆ i ∈ I', K i` are linearly disjoint over `k`. -/
+/-- *The Galois group of a compositum of {lean}`Δ`-extensions is a power of {lean}`Δ`.* Let $`K_i`
+be finitely many finite Galois subextensions of $`\Omega / k`, each equal to {lean}`k` or with
+Galois group isomorphic to a fixed simple group {lean}`Δ`. Then for some set $`J` of indices the
+$`K_j`, $`j \in J`, generate the compositum, restriction identifies its Galois group with
+$`\prod_{j \in J} \operatorname{Gal}(K_j / k)`, which is isomorphic to $`\Delta^J`, and for disjoint
+$`I, I' \subseteq J` the composita $`\bigsqcup_{i \in I} K_i` and $`\bigsqcup_{i \in I'} K_i` are
+linearly disjoint over {lean}`k`. -/
 theorem exists_biSup_eq_iSup_and_nonempty_mulEquiv_and_linearDisjoint [Finite ι]
     [∀ i, FiniteDimensional k (K i)] {Δ : Type*} [Group Δ] [IsSimpleGroup Δ]
     (hK : ∀ i, K i = ⊥ ∨ Nonempty (Gal(K i/k) ≃* Δ)) :

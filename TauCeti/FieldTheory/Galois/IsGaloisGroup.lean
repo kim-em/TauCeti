@@ -6,45 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of Galois groups
 
-For a tower of fields `E ⊆ F ⊆ K` in which `K` is Galois over `E` with Galois group `G` and
-Galois over `F` with Galois group a subgroup `H` of `G`, the index of `H` in `G` is the degree
-`[F : E]`. This is the counting half of the Galois correspondence, in the `IsGaloisGroup` form:
-Mathlib's `IsGaloisGroup.card_eq_finrank` gives `Nat.card H = [K : F]` and
-`Nat.card G = [K : E]`, and the tower law cancels `[K : F]`.
+For a tower of fields $`E \subseteq F \subseteq K` in which $`K` is Galois over $`E` with Galois
+group $`G` and Galois over $`F` with Galois group a subgroup $`H` of $`G`, the index of $`H` in $`G`
+is the degree $`[F : E]`. This is the counting half of the Galois correspondence, in the
+{name}`IsGaloisGroup` form: Mathlib's {name}`IsGaloisGroup.card_eq_finrank` gives
+$`\operatorname{Nat.card}(H) = [K : F]` and $`\operatorname{Nat.card}(G) = [K : E]`, and the tower
+law cancels $`[K : F]`.
 
-For any extension `M / K`, every subgroup `H` of `Gal(M/K)` is a Galois group of `M` over
-its fixed field `M ^ H`. Mathlib's `IsGaloisGroup.subgroup` records this for the fixed points of a
-subgroup of an abstract Galois group; the instance here is the `IntermediateField.fixedField`
-form, which Mathlib's ring-of-integers instance then lifts to `𝓞 (M ^ H) ⊆ 𝓞 M`.
+For any extension $`M / K`, every subgroup $`H` of $`\operatorname{Gal}(M/K)` is a Galois group of
+$`M` over its fixed field $`M^H`. Mathlib's {name}`IsGaloisGroup.subgroup` records this for the
+fixed points of a subgroup of an abstract Galois group; the instance here is the
+{name}`IntermediateField.fixedField` form, which Mathlib's ring-of-integers instance then lifts to
+$`\mathcal{O} (M^H) \subseteq \mathcal{O} M`.
 
 ## Main results
 
-* `IsGaloisGroup.index_eq_finrank`: `H.index = Module.finrank E F`.
-* `IsGaloisGroup.fixedField`: `H` is a Galois group of `M` over `IntermediateField.fixedField H`.
-* `IsGaloisGroup.range_restrictScalarsHom`: the image of `Gal(M/L)` in `Gal(M/K)` under
-  restriction of scalars is a Galois group of `M / L`.
-* `TauCeti.comap_toAlgAut_fixingSubgroup_fieldRange`: for a tower `K ⊆ L ⊆ Ω` and a group `Γ`
-  acting on `Ω` by `K`-algebra automorphisms, the preimage of the fixing subgroup of `L` under
-  `MulSemiringAction.toAlgAut` is the subgroup of `Γ` fixing `L` pointwise.
+* {forward}`IsGaloisGroup.index_eq_finrank`:
+  $`\operatorname{index}(H) = \operatorname{Module.finrank}(E, F)`.
+* {forward}`IsGaloisGroup.fixedField`: $`H` is a Galois group of $`M` over
+  {name}`IntermediateField.fixedField` of $`H`.
+* {forward}`IsGaloisGroup.range_restrictScalarsHom`: the image of $`\operatorname{Gal}(M/L)` in
+  $`\operatorname{Gal}(M/K)` under restriction of scalars is a Galois group of $`M / L`.
+* {forward}`TauCeti.comap_toAlgAut_fixingSubgroup_fieldRange`: for a tower
+  $`K \subseteq L \subseteq \Omega` and a group $`\Gamma` acting on $`\Omega` by $`K`-algebra
+  automorphisms, the preimage of the fixing subgroup of $`L` under
+  {name}`MulSemiringAction.toAlgAut` is the subgroup of $`\Gamma` fixing $`L` pointwise.
 
 ## Provenance
 
-Built directly on Mathlib's `IsGaloisGroup.card_eq_finrank` and `Module.finrank_mul_finrank`,
-and on the faithful subgroup action and the definition of `IntermediateField.fixedField`.
+Built directly on Mathlib's {name}`IsGaloisGroup.card_eq_finrank` and
+{name}`Module.finrank_mul_finrank`, and on the faithful subgroup action and the definition of
+{name}`IntermediateField.fixedField`.
 -/
 
 public section
 
 namespace IsGaloisGroup
 
-/-- **The index of a subgroup is the degree of its fixed field.** If `K` is Galois over `E` with
-Galois group `G` and `H` is a subgroup of `G` whose fixed field is `F`, then `H.index = [F : E]`.
-This is `IsGaloisGroup.card_eq_finrank` at the two ends of the tower `E ⊆ F ⊆ K`, combined with
-the tower law for degrees. -/
+/-- *The index of a subgroup is the degree of its fixed field.* If {lean}`K` is Galois over
+{lean}`E` with Galois group {lean}`G` and {lean}`H` is a subgroup of {lean}`G` whose fixed field is
+{lean}`F`, then {lean}`H.index = Module.finrank E F`. This is {name}`IsGaloisGroup.card_eq_finrank`
+at the two ends of the tower $`E \subseteq F \subseteq K`, combined with the tower law for degrees.
+-/
 theorem index_eq_finrank {G : Type*} [Group G] (H : Subgroup G) (E F K : Type*) [Field E]
     [Field F] [Field K] [Algebra E F] [Algebra F K] [Algebra E K] [IsScalarTower E F K]
     [FiniteDimensional F K] [MulSemiringAction G K] [IsGaloisGroup G E K] [IsGaloisGroup H F K] :
@@ -53,8 +63,9 @@ theorem index_eq_finrank {G : Type*} [Group G] (H : Subgroup G) (E F K : Type*) 
   rw [card_eq_finrank H F K, card_eq_finrank G E K, ← Module.finrank_mul_finrank E F K] at h
   exact Nat.eq_of_mul_eq_mul_right Module.finrank_pos h
 
-/-- **A subgroup is the Galois group over its fixed field.** For any extension `M / K` and a
-subgroup `H` of `Gal(M/K)`, the action of `H` on `M` makes it a Galois group of `M / M ^ H`. -/
+/-- *A subgroup is the Galois group over its fixed field.* For any extension $`M / K` and a subgroup
+{lean}`H` of $`\operatorname{Gal}(M/K)`, the action of {lean}`H` on {lean}`M` makes it a Galois
+group of $`M / M^H`. -/
 instance fixedField {K M : Type*} [Field K] [Field M] [Algebra K M]
     (H : Subgroup (M ≃ₐ[K] M)) : IsGaloisGroup H ↥(IntermediateField.fixedField H) M where
   faithful := inferInstance
@@ -66,9 +77,10 @@ instance fixedField {K M : Type*} [Field K] [Field M] [Algebra K M]
     rw [map_mul, (IntermediateField.mem_fixedField_iff H a.val).1 a.property g g.property]⟩
   isInvariant := ⟨fun x hx ↦ ⟨⟨x, hx⟩, rfl⟩⟩
 
-/-- **The image of `Gal(M/L)` in `Gal(M/K)` is a Galois group of `M / L`.** For a tower of fields
-`K ⊆ L ⊆ M` with `M / L` Galois, the subgroup of `Gal(M/K)` obtained by restricting scalars from
-`Gal(M/L)` is a Galois group of `M` over `L`. -/
+/-- *The image of $`\operatorname{Gal}(M/L)` in $`\operatorname{Gal}(M/K)` is a Galois group of
+$`M / L`.* For a tower of fields $`K \subseteq L \subseteq M` with $`M / L` Galois, the subgroup of
+$`\operatorname{Gal}(M/K)` obtained by restricting scalars from $`\operatorname{Gal}(M/L)` is a
+Galois group of {lean}`M` over {lean}`L`. -/
 theorem range_restrictScalarsHom (K L M : Type*) [Field K] [Field L] [Field M]
     [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [IsGalois L M] :
     IsGaloisGroup (AlgEquiv.restrictScalarsHom K : Gal(M/L) →* Gal(M/K)).range L M := by
@@ -84,8 +96,9 @@ end IsGaloisGroup
 
 namespace TauCeti
 
-/-- The preimage under `toAlgAut Γ K Ω` of the Galois fixing subgroup of the image of `L` in `Ω`
-is the subgroup of `Γ` fixing `Set.range (algebraMap L Ω)` pointwise. -/
+/-- The preimage under $`\operatorname{toAlgAut}(\Gamma, K, \Omega)` of the Galois fixing subgroup
+of the image of {lean}`L` in {lean}`Ω` is the subgroup of {lean}`Γ` fixing
+{lean}`Set.range (algebraMap L Ω)` pointwise. -/
 theorem comap_toAlgAut_fixingSubgroup_fieldRange {Γ K L Ω : Type*} [Group Γ] [Field K] [Field L]
     [Field Ω] [Algebra K Ω] [Algebra L Ω] [Algebra K L] [IsScalarTower K L Ω]
     [MulSemiringAction Γ Ω] [SMulCommClass Γ K Ω] :

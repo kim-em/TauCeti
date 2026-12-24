@@ -14,35 +14,43 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.FieldTheory.Minpoly.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power bases for prime-degree purely inseparable adjunctions
 
-In prime characteristic `p`, an element `x ∉ Set.range (algebraMap E k)` of a field extension
-`k / E` whose `p`-th power lies in `Set.range (algebraMap E k)` has `X ^ p - C (x ^ p)` irreducible
-over `E` (via Mathlib's `irreducible_X_pow_sub_C_of_prime` in
-`Mathlib.FieldTheory.KummerPolynomial`), so `1, x, …, x ^ (p - 1)` are linearly independent
-over `E`. In particular, if `k` has rank at most `p` over `E`, then `x` generates `k` over `E`.
+In prime characteristic $`p`, an element
+$`x \notin \operatorname{range}(\operatorname{algebraMap}(E, k))` of a field extension $`k / E`
+whose $`p`-th power lies in $`\operatorname{range}(\operatorname{algebraMap}(E, k))` has
+$`X^p - C (x^p)` irreducible over $`E` (via Mathlib's {name}`irreducible_X_pow_sub_C_of_prime` in
+{module}`Mathlib.FieldTheory.KummerPolynomial`), so $`1, x, \ldots, x^{p - 1}` are linearly
+independent over $`E`. In particular, if $`k` has rank at most $`p` over $`E`, then $`x` generates
+$`k` over $`E`.
 
 ## Main results
 
-* `TauCeti.minpoly_eq_X_pow_sub_C_of_notMem_range`: in a field extension `k / E` where `k` has
-  characteristic `p` for a prime `p`, an element `x ∉ Set.range (algebraMap E k)` with
-  `x ^ p = algebraMap E k a` has minimal polynomial `X ^ p - C a` over `E`.
-* `TauCeti.linearIndependent_pow_of_notMem_range`: in a field extension `k / E` where `k` has
-  characteristic `p` for a prime `p`, an element `x ∉ Set.range (algebraMap E k)` with
-  `x ^ p ∈ Set.range (algebraMap E k)` has `1, x, …, x ^ (p - 1)` linearly independent over `E`.
-* `TauCeti.adjoin_simple_eq_top_of_rank_le`: if moreover `k` has rank at most `p` over `E`, then
-  `E⟮x⟯ = k`.
+* {forward}`TauCeti.minpoly_eq_X_pow_sub_C_of_notMem_range`: in a field extension $`k / E` where
+  $`k` has characteristic $`p` for a prime $`p`, an element
+  $`x \notin \operatorname{range}(\operatorname{algebraMap}(E, k))` with
+  $`x^p = \operatorname{algebraMap}(E, k)(a)` has minimal polynomial $`X^p - C a` over $`E`.
+* {forward}`TauCeti.linearIndependent_pow_of_notMem_range`: in a field extension $`k / E` where $`k`
+  has characteristic $`p` for a prime $`p`, an element
+  $`x \notin \operatorname{range}(\operatorname{algebraMap}(E, k))` with
+  $`x^p \in \operatorname{range}(\operatorname{algebraMap}(E, k))` has
+  $`1, x, \ldots, x^{p - 1}` linearly independent over $`E`.
+* {forward}`TauCeti.adjoin_simple_eq_top_of_rank_le`: if moreover $`k` has rank at most $`p` over
+  $`E`, then $`E(x) = k`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a field extension `k / E` where `k` has characteristic `p` for a prime `p`, an element
-`x ∉ Set.range (algebraMap E k)` with `x ^ p = algebraMap E k a` has minimal polynomial
-`X ^ p - C a` over `E`. -/
+/-- In a field extension $`k / E` where {lean}`k` has characteristic {lean}`p` for a prime
+{lean}`p`, an element {lean}`x ∉ Set.range (algebraMap E k)` with {lean}`x ^ p = algebraMap E k a`
+has minimal polynomial $`X^p - C a` over {lean}`E`. -/
 theorem minpoly_eq_X_pow_sub_C_of_notMem_range {p : ℕ} [Fact p.Prime] {E k : Type*}
     [Field E] [Field k] [Algebra E k] [ExpChar k p] {x : k}
     (hx : x ∉ Set.range (algebraMap E k)) {a : E} (hxp : x ^ p = algebraMap E k a) :
@@ -58,9 +66,10 @@ theorem minpoly_eq_X_pow_sub_C_of_notMem_range {p : ℕ} [Fact p.Prime] {E k : T
     simp [hxp]
   exact (minpoly.eq_of_irreducible_of_monic hirr haeval hmonic).symm
 
-/-- In a field extension `k / E` where `k` has characteristic `p` for a prime `p`, an element
-`x ∉ Set.range (algebraMap E k)` with `x ^ p ∈ Set.range (algebraMap E k)` has
-`1, x, …, x ^ (p - 1)` linearly independent over `E`. -/
+/-- In a field extension $`k / E` where {lean}`k` has characteristic {lean}`p` for a prime
+{lean}`p`, an element {lean}`x ∉ Set.range (algebraMap E k)` with
+{lean}`x ^ p ∈ Set.range (algebraMap E k)` has $`1, x, \ldots, x^{p - 1}` linearly independent over
+{lean}`E`. -/
 theorem linearIndependent_pow_of_notMem_range {p : ℕ} [Fact p.Prime] {E k : Type*}
     [Field E] [Field k] [Algebra E k] [ExpChar k p] {x : k}
     (hx : x ∉ Set.range (algebraMap E k)) (hxp : x ^ p ∈ Set.range (algebraMap E k)) :
@@ -78,9 +87,9 @@ theorem linearIndependent_pow_of_notMem_range {p : ℕ} [Fact p.Prime] {E k : Ty
   exact linearIndependent_pow (K := E) x
 
 open scoped IntermediateField in
-/-- In a field extension `k / E` of rank at most `p`, where `k` has characteristic `p` for a prime
-`p`, an element `x ∉ Set.range (algebraMap E k)` with `x ^ p ∈ Set.range (algebraMap E k)`
-generates `k` over `E`. -/
+/-- In a field extension $`k / E` of rank at most {lean}`p`, where {lean}`k` has characteristic
+{lean}`p` for a prime {lean}`p`, an element {lean}`x ∉ Set.range (algebraMap E k)` with
+{lean}`x ^ p ∈ Set.range (algebraMap E k)` generates {lean}`k` over {lean}`E`. -/
 theorem adjoin_simple_eq_top_of_rank_le {p : ℕ} [Fact p.Prime] {E k : Type*}
     [Field E] [Field k] [Algebra E k] [ExpChar k p] {x : k}
     (hx : x ∉ Set.range (algebraMap E k)) (hxp : x ^ p ∈ Set.range (algebraMap E k))

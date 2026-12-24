@@ -11,42 +11,48 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 public import Mathlib.RepresentationTheory.Invariants
 import TauCeti.FieldTheory.GaloisCohomology.Hilbert90
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reducing the bound on `H²(Gal(L/K), Lˣ)` to subextensions of prime degree
+# Reducing the bound on $`H^2(\operatorname{Gal}(L/K), L^x)` to subextensions of prime degree
 
-Let `L/K` be a finite Galois extension of fields whose Galois group is solvable. This file shows
-that the order of the relative Brauer group `H²(Gal(L/K), Lˣ)` divides `[L : K]` as soon as the
-same holds for every Galois subextension `F/E` of `L/K` of prime degree
-(`TauCeti.natCard_groupCohomology_two_units_dvd_finrank`).
+Let $`L/K` be a finite Galois extension of fields whose Galois group is solvable. This file shows
+that the order of the relative Brauer group $`H^2(\operatorname{Gal}(L/K), L^x)` divides $`[L : K]`
+as soon as the same holds for every Galois subextension $`F/E` of $`L/K` of prime degree
+({forward}`TauCeti.natCard_groupCohomology_two_units_dvd_finrank`).
 
 This is the field-theoretic form of the group-cohomological reduction
-`TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard`, whose two hypotheses about
-subgroups `H` of `Gal(L/K)` and their normal subgroups `N` are discharged by Galois theory:
+{name}`TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard`, whose two hypotheses about
+subgroups $`H` of $`\operatorname{Gal}(L/K)` and their normal subgroups $`N` are discharged by
+Galois theory:
 
-* `H` is the Galois group of `L` over the fixed field `E` of `H`, so `H¹(H, Lˣ) = 0` is Noether's
-  form of Hilbert's Theorem 90 for `L/E` (`TauCeti.isZero_groupCohomology_one_res_units`, in
-  `TauCeti.FieldTheory.GaloisCohomology.Hilbert90`);
-* for `F` the fixed field of `N`, the quotient `H ⧸ N` is `Gal(F/E)` and the `N`-invariant units
-  of `L` are the units of `F`, compatibly with the two actions, so `H²(H ⧸ N, (Lˣ)^N)` is
-  `H²(Gal(F/E), Fˣ)` and `[H : N] = [F : E]`.
+* $`H` is the Galois group of $`L` over the fixed field $`E` of $`H`, so $`H^1(H, L^x) = 0` is
+  Noether's form of Hilbert's Theorem 90 for $`L/E`
+  ({name}`TauCeti.isZero_groupCohomology_one_res_units`, in
+  {module}`TauCeti.FieldTheory.GaloisCohomology.Hilbert90`);
+* for $`F` the fixed field of $`N`, the quotient $`H / N` is $`\operatorname{Gal}(F/E)` and the
+  $`N`-invariant units of $`L` are the units of $`F`, compatibly with the two actions, so
+  $`H^2(H / N, (L^x)^N)` is $`H^2(\operatorname{Gal}(F/E), F^x)` and $`[H : N] = [F : E]`.
 
-For a finite Galois extension of nonarchimedean local fields the Galois group is solvable and
-every subextension is again an extension of local fields, of which those of prime degree are
-cyclic. So the local bound `#H²(Gal(L/K), Lˣ) ∣ [L : K]` reduces to cyclic extensions of prime
-degree, where it is a Herbrand quotient computation.
+For a finite Galois extension of nonarchimedean local fields the Galois group is solvable and every
+subextension is again an extension of local fields, of which those of prime degree are cyclic. So
+the local bound $`\#H^2(\operatorname{Gal}(L/K), L^\times) \mid [L : K]` reduces to cyclic
+extensions of prime degree, where it is a Herbrand quotient computation.
 
 ## Main statements
 
-* `TauCeti.natCard_groupCohomology_two_units_dvd_finrank`: if `Gal(L/K)` is solvable and every
-  Galois subextension `F/E` of prime degree satisfies `#H²(Gal(F/E), Fˣ) ∣ [F : E]`, then
-  `#H²(Gal(L/K), Lˣ) ∣ [L : K]`.
+* {forward}`TauCeti.natCard_groupCohomology_two_units_dvd_finrank`: if $`\operatorname{Gal}(L/K)` is
+  solvable and every Galois subextension $`F/E` of prime degree satisfies
+  $`\#H^2(\operatorname{Gal}(F/E), F^\times) \mid [F : E]`, then
+  $`\#H^2(\operatorname{Gal}(L/K), L^\times) \mid [L : K]`.
 
 ## References
 
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §1.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter III, §2.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §1.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter III, §2.
 -/
 
 public section
@@ -69,8 +75,9 @@ algebra instances without the elaborator unfolding that term. -/
 variable (N : Subgroup H) [N.Normal] {Q : Subgroup Gal(L/fixedField f.range)}
   [Q.Normal]
 
-/-- For `Q` the image of a normal subgroup `N` of `H` in `Gal(L/E)`, the quotient `H ⧸ N` is the
-Galois group of the fixed field of `Q` over `E`. -/
+/-- For {lean}`Q` the image of a normal subgroup {lean}`N` of {lean}`H` in
+$`\operatorname{Gal}(L/E)`, the quotient $`H / N` is the Galois group of the fixed field of
+{lean}`Q` over $`E`. -/
 private def quotientGalEquiv
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q) :
     H ⧸ N ≃* Gal(fixedField Q/fixedField f.range) :=
@@ -84,8 +91,8 @@ private theorem quotientGalEquiv_mk_apply
     AlgEquiv.restrictNormalHom_apply]
 
 omit [FiniteDimensional K L] [N.Normal] [Q.Normal] in
-/-- An automorphism acts on a unit of a field, in the representation `Rep.ofMulDistribMulAction`,
-by acting on its underlying element. -/
+/-- An automorphism acts on a unit of a field, in the representation
+{name}`Rep.ofMulDistribMulAction`, by acting on its underlying element. -/
 private theorem coe_toMul_ofMulDistribMulAction_ρ_apply {E F : Type} [Field E] [Field F]
     [Algebra E F] (σ : Gal(F/E)) (y : (Rep.ofMulDistribMulAction Gal(F/E) Fˣ).V) :
     ((Additive.toMul (Rep.toAdditive ((Rep.ofMulDistribMulAction Gal(F/E) Fˣ).ρ σ y)) : Fˣ) : F) =
@@ -100,7 +107,8 @@ private theorem mem_fixedField_iff_of_map_eq
   simp [mem_fixedField_iff, galEquivOfInjective_apply]
 
 omit [FiniteDimensional K L] [N.Normal] [Q.Normal] in
-/-- A unit of `L` is invariant under `N` exactly when it lies in the fixed field of `Q`. -/
+/-- A unit of {lean}`L` is invariant under {lean}`N` exactly when it lies in the fixed field of
+{lean}`Q`. -/
 private theorem mem_invariants_iff
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (x : Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) :
@@ -112,7 +120,7 @@ private theorem mem_invariants_iff
     (Rep.toAdditive (M := Gal(L/K)) (G := Lˣ)).injective.eq_iff.symm.trans <|
       Additive.toMul.injective.eq_iff.symm.trans Units.ext_iff
 
-/-- An `N`-invariant unit of `L`, as a unit of the fixed field of `Q`. -/
+/-- An {lean}`N`-invariant unit of {lean}`L`, as a unit of the fixed field of {lean}`Q`. -/
 private def invariantsToUnits
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (x : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
@@ -122,7 +130,8 @@ private def invariantsToUnits
     (fun h => Units.ne_zero _ (congrArg Subtype.val h))
 
 omit [FiniteDimensional K L] [Q.Normal] in
-/-- The underlying element of `L` of `invariantsToUnits x` is that of `x`. -/
+/-- The underlying element of {lean}`L` of {lean}`invariantsToUnits hf N hQ x` is that of {lean}`x`.
+-/
 private theorem coe_invariantsToUnits
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (x : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
@@ -131,8 +140,8 @@ private theorem coe_invariantsToUnits
   rfl
 
 omit [FiniteDimensional K L] [Q.Normal] in
-/-- Addition of `N`-invariant units in the representation is multiplication of units of the fixed
-field of `Q`. -/
+/-- Addition of {lean}`N`-invariant units in the representation is multiplication of units of the
+fixed field of {lean}`Q`. -/
 private theorem invariantsToUnits_add
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (x y : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
@@ -141,7 +150,7 @@ private theorem invariantsToUnits_add
     rw [Units.val_mul, MulMemClass.coe_mul, coe_invariantsToUnits, coe_invariantsToUnits,
       coe_invariantsToUnits, Submodule.coe_add, map_add, toMul_add, Units.val_mul]
 
-/-- A unit of the fixed field of `Q`, as an `N`-invariant unit of `L`. -/
+/-- A unit of the fixed field of {lean}`Q`, as an {lean}`N`-invariant unit of {lean}`L`. -/
 private def unitsToInvariants
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (u : (fixedField Q)ˣ) :
@@ -150,7 +159,7 @@ private def unitsToInvariants
       (Additive.ofMul (Units.map (algebraMap (fixedField Q) L : fixedField Q →* L) u)),
     (mem_invariants_iff hf N hQ _).2 (u : fixedField Q).property⟩
 
-/-- The `N`-invariant units of `L` are the units of the fixed field of `Q`. -/
+/-- The {lean}`N`-invariant units of {lean}`L` are the units of the fixed field of {lean}`Q`. -/
 private def invariantsUnitsEquiv
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q) :
     ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V ≃ₗ[ℤ]
@@ -176,8 +185,8 @@ private def invariantsUnitsEquiv
       exact congrArg Additive.ofMul (invariantsToUnits_add hf N hQ x y) }
 
 omit [FiniteDimensional K L] [Q.Normal] in
-/-- The underlying element of `L` of the image of an `N`-invariant unit under
-`invariantsUnitsEquiv`. -/
+/-- The underlying element of {lean}`L` of the image of an {lean}`N`-invariant unit under
+{name}`invariantsUnitsEquiv`. -/
 private theorem coe_toMul_invariantsUnitsEquiv_apply
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q)
     (x : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
@@ -188,7 +197,8 @@ private theorem coe_toMul_invariantsUnitsEquiv_apply
   rfl
 
 omit [FiniteDimensional K L] [Finite H] [Q.Normal] in
-/-- The class of `h` acts on an `N`-invariant unit of `L` through the automorphism `f h`. -/
+/-- The class of {lean}`h` acts on an {lean}`N`-invariant unit of {lean}`L` through the automorphism
+{lean}`f h`. -/
 private theorem coe_toMul_quotientToInvariants_ρ_mk_apply (h : H)
     (x : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
     ((Additive.toMul (Rep.toAdditive (M := Gal(L/K)) (G := Lˣ)
@@ -197,8 +207,8 @@ private theorem coe_toMul_quotientToInvariants_ρ_mk_apply (h : H)
       f h ((Additive.toMul (Rep.toAdditive (M := Gal(L/K)) (G := Lˣ) x.val) : Lˣ) : L) :=
   rfl
 
-/-- `invariantsUnitsEquiv` intertwines the action of `H ⧸ N` with that of the Galois group of the
-fixed field of `Q` over `E`. -/
+/-- {name}`invariantsUnitsEquiv` intertwines the action of $`H / N` with that of the Galois group of
+the fixed field of {lean}`Q` over $`E`. -/
 private theorem invariantsUnitsEquiv_ρ_mk_apply
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q) (h : H)
     (x : ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N).V) :
@@ -216,8 +226,9 @@ private theorem invariantsUnitsEquiv_ρ_mk_apply
     coe_toMul_invariantsUnitsEquiv_apply, coe_toMul_invariantsUnitsEquiv_apply,
     coe_toMul_quotientToInvariants_ρ_mk_apply]
 
-/-- The cohomology of `H ⧸ N` acting on the `N`-invariant units of `L` is the cohomology of the
-Galois group of the fixed field of `Q` over `E` acting on the units of that field. -/
+/-- The cohomology of $`H / N` acting on the {lean}`N`-invariant units of {lean}`L` is the
+cohomology of the Galois group of the fixed field of {lean}`Q` over $`E` acting on the units of that
+field. -/
 private def groupCohomologyQuotientToInvariantsIso
     (hQ : N.map (galEquivOfInjective hf : H →* Gal(L/fixedField f.range)) = Q) (n : ℕ) :
     groupCohomology ((Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)).quotientToInvariants N)
@@ -231,9 +242,10 @@ private def groupCohomologyQuotientToInvariantsIso
 
 end Quotient
 
-/-- **The bound on `H²(Gal(L/K), Lˣ)` reduces to subextensions of prime degree.** Let `L/K` be a
-finite Galois extension with solvable Galois group. If every Galois subextension `F/E` of `L/K` of
-prime degree satisfies `#H²(Gal(F/E), Fˣ) ∣ [F : E]`, then `#H²(Gal(L/K), Lˣ) ∣ [L : K]`. -/
+/-- *The bound on $`H^2(\operatorname{Gal}(L/K), L^x)` reduces to subextensions of prime degree.*
+Let $`L/K` be a finite Galois extension with solvable Galois group. If every Galois subextension
+$`F/E` of $`L/K` of prime degree satisfies $`\#H^2(\operatorname{Gal}(F/E), F^\times) \mid [F : E]`,
+then $`\#H^2(\operatorname{Gal}(L/K), L^\times) \mid [L : K]`. -/
 theorem natCard_groupCohomology_two_units_dvd_finrank [IsGalois K L]
     [Group.IsSolvable Gal(L/K)]
     (hprime : ∀ (E : IntermediateField K L) (F : IntermediateField E L) [IsGalois E F],

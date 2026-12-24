@@ -8,45 +8,52 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import TauCeti.Data.ZMod.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted boundaries of matrix-valued Galois cochains
 
-For a matrix-valued one-cochain `x` of the absolute Galois group, its twisted boundary is
+For a matrix-valued one-cochain $`x` of the absolute Galois group, its twisted boundary is
 
-`δx(g, h) = x(g) · g(x(h)) · x(gh)⁻¹`.
+$`\delta x(g, h) = x(g) \cdot g(x(h)) \cdot x(gh)^{-1}`.
 
-This is the nonabelian boundary used to compare lifts of orthogonal Galois cocycles.  Changing a
-cochain by the Galois-twisted conjugation `x(g) ↦ Q⁻¹ x(g) g(Q)` conjugates its boundary by the
-constant matrix `Q`.  In particular, a scalar boundary is unchanged.  The mod-two reading
-`twistedBoundaryF2` records whether the boundary is the identity; when `K` has characteristic
-different from two, `n` is nonempty, and the boundary is a sign matrix `±1`, this is its exponent.
+This is the nonabelian boundary used to compare lifts of orthogonal Galois cocycles. Changing a
+cochain by the Galois-twisted conjugation $`x(g) \mapsto Q^{-1} x(g) g(Q)` conjugates its boundary
+by the constant matrix $`Q`. In particular, a scalar boundary is unchanged. The mod-two reading
+{forward (full := TauCeti.twistedBoundaryF2)}`twistedBoundaryF2` records whether the boundary is the
+identity; when $`K` has characteristic different from two, $`n` is nonempty, and the boundary is a
+sign matrix $`\pm1`, this is its exponent.
 
-The convention for the order of the Galois action is important: applying `h` to the entries and
-then `g` is the action of `g * h`.  This is the convention of `Gal(SeparableClosure K / K)` and is
-the one needed for the descent cocycles of transferred quadratic forms.
+The convention for the order of the Galois action is important: applying $`h` to the entries and
+then $`g` is the action of $`g \cdot h`. This is the convention of
+$`\operatorname{Gal}(\operatorname{SeparableClosure} K / K)` and is the one needed for the descent
+cocycles of transferred quadratic forms.
 
 ## Main definitions
 
-* `TauCeti.twistedBoundary`: the matrix-valued twisted boundary.
-* `TauCeti.twistedBoundaryF2`: its mod-two reading, the exponent of a sign boundary away from
-  characteristic two when `n` is nonempty.
+* {forward}`TauCeti.twistedBoundary`: the matrix-valued twisted boundary.
+* {forward}`TauCeti.twistedBoundaryF2`: its mod-two reading, the exponent of a sign boundary away
+  from characteristic two when $`n` is nonempty.
 
 ## Main results
 
-* `TauCeti.twistedBoundary_conj`: twisted conjugation conjugates the boundary by the constant
-  matrix.
-* `TauCeti.twistedBoundary_conj_of_eq_scalar`: a scalar boundary is invariant under twisted
+* {forward}`TauCeti.twistedBoundary_conj`: twisted conjugation conjugates the boundary by the
+  constant matrix.
+* {forward}`TauCeti.twistedBoundary_conj_of_eq_scalar`: a scalar boundary is invariant under twisted
   conjugation.
-* `TauCeti.twistedBoundary_conj_eq_iff`: conjugation preserves a boundary commuting with the frame.
-* `TauCeti.twistedBoundary_neg_one_pow_mul`: a sign twist changes the boundary by a coboundary.
+* {forward}`TauCeti.twistedBoundary_conj_eq_iff`: conjugation preserves a boundary commuting with
+  the frame.
+* {forward}`TauCeti.twistedBoundary_neg_one_pow_mul`: a sign twist changes the boundary by a
+  coboundary.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section
@@ -62,7 +69,7 @@ universe u
 variable {K : Type u} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- The twisted boundary of a matrix-valued one-cochain of the absolute Galois group:
-`δx(g, h) = x(g) · g(x(h)) · x(gh)⁻¹`. -/
+$`\delta x(g, h) = x(g) \cdot g(x(h)) \cdot x(gh)^{-1}`. -/
 def twistedBoundary
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
     (q : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K) :
@@ -83,7 +90,7 @@ theorem twistedBoundary_one (g h : AbsoluteGaloisGroup K) :
   simp [twistedBoundary]
 
 /-- The twisted boundary is the identity exactly when the cochain satisfies the multiplicative
-one-cocycle equation at `(g, h)`. -/
+one-cocycle equation at $`(g, h)`. -/
 theorem twistedBoundary_eq_one_iff
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
     (g h : AbsoluteGaloisGroup K) (hx : IsUnit (x (g * h)).det) :
@@ -96,9 +103,9 @@ theorem twistedBoundary_eq_one_iff
   · intro hδ
     rw [twistedBoundary_apply, hδ, Matrix.mul_nonsing_inv _ hx]
 
-/-- The twisted boundary read in `𝔽₂`: it is `0` at the identity and `1` elsewhere.  When `K`
-has characteristic different from two, `n` is nonempty, and the boundary is a sign matrix `±1`,
-this is precisely its exponent. -/
+/-- The twisted boundary read in $`\mathbb{F}_2`: it is $`0` at the identity and $`1` elsewhere.
+When {lean}`K` has characteristic different from two, {lean}`n` is nonempty, and the boundary is a
+sign matrix $`\pm1`, this is precisely its exponent. -/
 noncomputable def twistedBoundaryF2
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
     (q : AbsoluteGaloisGroup K × AbsoluteGaloisGroup K) : ZMod 2 := by
@@ -114,7 +121,7 @@ theorem twistedBoundaryF2_eq_zero_iff
   classical
   simp [twistedBoundaryF2]
 
-/-- The mod-two twisted boundary is `1` exactly when the matrix boundary is not the identity. -/
+/-- The mod-two twisted boundary is $`1` exactly when the matrix boundary is not the identity. -/
 @[simp]
 theorem twistedBoundaryF2_eq_one_iff
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
@@ -194,9 +201,10 @@ theorem twistedBoundary_conj_of_eq_scalar
   rw [twistedBoundary_conj x Q hQ g h, hx, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.mul_one, Matrix.nonsing_inv_mul Q hQ]
 
-/-- **A change of frame does not change a twisted boundary commuting with it:** for an invertible
-matrix `Q` and a matrix `S` commuting with `Q` (for instance a scalar such as a sign `(−1)^n`), the
-twisted boundary of `g ↦ Q⁻¹ · x(g) · g(Q)` is `S` exactly where that of `x` is. -/
+/-- *A change of frame does not change a twisted boundary commuting with it:* for an invertible
+matrix {lean}`Q` and a matrix {lean}`S` commuting with {lean}`Q` (for instance a scalar such as a
+sign $`(-1)^n`), the twisted boundary of $`g \mapsto Q^{-1} \cdot x(g) \cdot g(Q)` is {lean}`S`
+exactly where that of {lean}`x` is. -/
 theorem twistedBoundary_conj_eq_iff
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
     {Q S : Matrix n n (SeparableClosure K)} (hQ : IsUnit Q.det) (hS : Commute S Q)
@@ -213,9 +221,10 @@ theorem twistedBoundary_conj_eq_iff
           rw [h, ← hc, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hQ, Matrix.mul_one]
   · rw [h, Matrix.mul_assoc, hc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hQ, Matrix.one_mul]
 
-/-- **A sign twist changes the twisted boundary by a coboundary:** multiplying a cochain `x` by
-the signs `(−1)^{ψ(g)}` multiplies its twisted boundary by `(−1)^{∂ψ}`, where
-`∂ψ(g, h) = ψ(h) − ψ(g h) + ψ(g)` is the coboundary of `ψ : G_K → 𝔽₂`. -/
+/-- *A sign twist changes the twisted boundary by a coboundary:* multiplying a cochain {lean}`x` by
+the signs $`(-1)^{\psi(g)}` multiplies its twisted boundary by $`(-1)^{\partial\psi}`, where
+$`\partial\psi(g, h) = \psi(h) - \psi(g h) + \psi(g)` is the coboundary of
+$`\psi : G_K \to \mathbb{F}_2`. -/
 theorem twistedBoundary_neg_one_pow_mul
     (x : AbsoluteGaloisGroup K → Matrix n n (SeparableClosure K))
     (ψ : AbsoluteGaloisGroup K → ZMod 2) (g h : AbsoluteGaloisGroup K) :

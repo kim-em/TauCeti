@@ -9,47 +9,51 @@ public import TauCeti.FieldTheory.Hilbertian.Basic
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Valuation.LocalSubring
 import TauCeti.Data.Multiset.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert sets through rational roots
 
-Irreducibility of the specializations `f(t, Y)` of an irreducible polynomial `f ∈ K(T)[Y]` is
+Irreducibility of the specializations $`f(t, Y)` of an irreducible polynomial $`f \in K(T)[Y]` is
 controlled by finitely many conditions of a simpler kind: that certain irreducible polynomials
-`p(t, Y)` of degree at least two have no root in `K`. This file proves that the Hilbert set of
+$`p(t, Y)` of degree at least two have no root in $`K`. This file proves that the Hilbert set of
 every irreducible separable polynomial contains such a root-free set, up to finitely many
-parameters, so a field is Hilbertian exactly
-when the root-free sets of finite families of irreducible separable polynomials of degree at
-least two are nonempty after removing any finite set. This is the form in which Hilbert's
-irreducibility theorem over `ℚ` is proved, by counting the integers `t` at which `p(t, Y)` has a
-rational root.
+parameters, so a field is Hilbertian exactly when the root-free sets of finite families of
+irreducible separable polynomials of degree at least two are nonempty after removing any finite set.
+This is the form in which Hilbert's irreducibility theorem over $`\mathbb{Q}` is proved, by counting
+the integers $`t` at which $`p(t, Y)` has a rational root.
 
 ## Main results
 
-* `TauCeti.RationalSpecialization.exists_setOf_forall_eval_ne_zero_diff_subset_hilbertSet`: for
-  irreducible separable `f ∈ K(T)[Y]` there are finitely many irreducible separable polynomials
-  `p ∈ K(T)[Y]` of degree at least two and a finite set `A ⊆ K` such that every `t ∉ A` at which
-  no `p(t, Y)` has a root in `K` lies in the Hilbert set of `f`.
-* `TauCeti.isHilbertian_iff_forall_exists_notMem_forall_eval_ne_zero`: `K` is Hilbertian exactly
-  when, for every finite family of irreducible separable polynomials of degree at least two in
-  `K(T)[Y]` and every finite set `A ⊆ K`, some `t ∉ A` makes every specialization root-free.
+* {forward}`TauCeti.RationalSpecialization.exists_setOf_forall_eval_ne_zero_diff_subset_hilbertSet`:
+  for irreducible separable $`f \in K(T)[Y]` there are finitely many irreducible separable
+  polynomials $`p \in K(T)[Y]` of degree at least two and a finite set $`A \subseteq K` such that
+  every $`t \notin A` at which no $`p(t, Y)` has a root in $`K` lies in the Hilbert set of $`f`.
+* {forward}`TauCeti.isHilbertian_iff_forall_exists_notMem_forall_eval_ne_zero`: $`K` is Hilbertian
+  exactly when, for every finite family of irreducible separable polynomials of degree at least two
+  in $`K(T)[Y]` and every finite set $`A \subseteq K`, some $`t \notin A` makes every specialization
+  root-free.
 
 ## Implementation notes
 
-The polynomials `p` are the minimal polynomials over `K(T)` of the coefficients outside `K(T)` of
-the monic factors `∏_{y ∈ J} (Y - y)` of `f` over its splitting field `L`, for submultisets `J` of
-the roots. To specialize them, the valuation ring of the place `T = t` of `K(T)` is dominated by a
-valuation ring `𝒪` of `L`. When the coefficients of `f` are regular at `t` and its degree is kept,
-the roots of `f` lie in `𝒪`, and over the residue field `f(t, Y)` is a constant times the product
-of the `Y - r` over the residues `r` of the roots. A proper monic factor of `f(t, Y)` over `K` is
-then the reduction of some `∏_{y ∈ J} (Y - y)`. This product does not lie in `K(T)[Y]` because `f`
-is irreducible, so one of its coefficients `c ∉ K(T)` reduces to a coefficient of the factor,
-which lies in `K` and is a root of the specialization of the minimal polynomial of `c`.
+The polynomials $`p` are the minimal polynomials over $`K(T)` of the coefficients outside $`K(T)` of
+the monic factors $`\prod_{y \in J} (Y - y)` of $`f` over its splitting field $`L`, for submultisets
+$`J` of the roots. To specialize them, the valuation ring of the place $`T = t` of $`K(T)` is
+dominated by a valuation ring $`\mathcal{O}` of $`L`. When the coefficients of $`f` are regular at
+$`t` and its degree is kept, the roots of $`f` lie in $`\mathcal{O}`, and over the residue field
+$`f(t, Y)` is a constant times the product of the $`Y - r` over the residues $`r` of the roots. A
+proper monic factor of $`f(t, Y)` over $`K` is then the reduction of some
+$`\prod_{y \in J} (Y - y)`. This product does not lie in $`K(T)[Y]` because $`f` is irreducible, so
+one of its coefficients $`c \notin K(T)` reduces to a coefficient of the factor, which lies in $`K`
+and is a root of the specialization of the minimal polynomial of $`c`.
 
 ## References
 
-* M. Fried, M. Jarden, *Field Arithmetic*, 3rd ed., §12.1.
-* J.-P. Serre, *Topics in Galois Theory*, §3.1.
-* P. Dèbes, *Arithmétique des revêtements de la droite*, §5.2.
+* M. Fried, M. Jarden, _Field Arithmetic_, 3rd ed., §12.1.
+* J.-P. Serre, _Topics in Galois Theory_, §3.1.
+* P. Dèbes, _Arithmétique des revêtements de la droite_, §5.2.
 -/
 
 public section
@@ -66,10 +70,10 @@ variable {K : Type*} [Field K]
 
 variable {L : Type*} [Field L] [Algebra (RatFunc K) L]
 
-/-- Specialization at `t` through a valuation ring `𝒪` of `L` and an embedding `ι` of `K` into its
-residue field: every polynomial over `K(T)` with coefficients regular at `t` lifts to `𝒪[Y]`, and
-the residue map sends the lift to the specialization at `t`, read in the residue field through
-`ι`. -/
+/-- Specialization at {lean}`t` through a valuation ring $`\mathcal{O}` of {lean}`L` and an
+embedding {lean}`ι` of {lean}`K` into its residue field: every polynomial over $`K(T)` with
+coefficients regular at {lean}`t` lifts to $`\mathcal{O}[Y]`, and the residue map sends the lift to
+the specialization at {lean}`t`, read in the residue field through {lean}`ι`. -/
 private def LiftsResidue (t : K) (A : ValuationSubring L) (ι : K →+* IsLocalRing.ResidueField A) :
     Prop :=
   ∀ p : (RatFunc K)[X], (∀ n, (p.coeff n).denom.eval t ≠ 0) → ∃ q : A[X],
@@ -77,7 +81,8 @@ private def LiftsResidue (t : K) (A : ValuationSubring L) (ι : K →+* IsLocalR
       q.map (IsLocalRing.residue A) = (specialize t p).map ι
 
 variable (L) in
-/-- A valuation ring of `L` dominating the place `T = t` of `K(T)` specializes at `t`. -/
+/-- A valuation ring of {lean}`L` dominating the place $`T = t` of $`K(T)` specializes at {lean}`t`.
+-/
 private theorem exists_liftsResidue (t : K) :
     ∃ (A : ValuationSubring L) (ι : K →+* IsLocalRing.ResidueField A), LiftsResidue t A ι := by
   set P := Place.adicOfIrreducible (irreducible_X_sub_C t)
@@ -106,9 +111,10 @@ private theorem exists_liftsResidue (t : K) :
   ext n
   simp [hres]
 
-/-- Let `fA ∈ 𝒪[Y]` lift `f ∈ K(T)[Y]` to a valuation ring `𝒪` of `L` and reduce to `f(t, Y)`
-through an embedding `ι` of `K` into the residue field. If specialization keeps the degree of `f`,
-the leading coefficient of `fA` is a unit, so every root of `f` in `L` lies in `𝒪`. -/
+/-- Let $`\mathit{fA} \in \mathcal{O}[Y]` lift $`f \in K(T)[Y]` to a valuation ring $`\mathcal{O}`
+of {lean}`L` and reduce to $`f(t, Y)` through an embedding {lean}`ι` of {lean}`K` into the residue
+field. If specialization keeps the degree of {lean}`f`, the leading coefficient of {lean}`fA` is a
+unit, so every root of {lean}`f` in {lean}`L` lies in $`\mathcal{O}`. -/
 private theorem mem_of_mem_roots {A : ValuationSubring L} {ι : K →+* IsLocalRing.ResidueField A}
     {t : K} {f : (RatFunc K)[X]} {fA : A[X]} (hfA : fA.map (algebraMap A L) =
       f.map (algebraMap (RatFunc K) L)) (hres : fA.map (IsLocalRing.residue A) =
@@ -138,9 +144,9 @@ private theorem mem_of_mem_roots {A : ValuationSubring L} {ι : K →+* IsLocalR
   rw [this, ValuationSubring.algebraMap_apply]
   exact SetLike.coe_mem _
 
-/-- If `f` splits in `L`, has coefficients regular at `t` and keeps its degree, its roots in `L`
-lift to a multiset `RA` over `𝒪` whose residues are the roots of `f(t, Y)` in the residue field,
-counted with multiplicity. -/
+/-- If {lean}`f` splits in {lean}`L`, has coefficients regular at {lean}`t` and keeps its degree,
+its roots in {lean}`L` lift to a multiset $`\mathit{RA}` over $`\mathcal{O}` whose residues are the
+roots of $`f(t, Y)` in the residue field, counted with multiplicity. -/
 private theorem exists_map_eq_roots_and_roots_map_eq {t : K} {A : ValuationSubring L}
     {ι : K →+* IsLocalRing.ResidueField A} (hA : LiftsResidue t A ι) {f : (RatFunc K)[X]}
     (hsplit : (f.map (algebraMap (RatFunc K) L)).Splits)
@@ -173,9 +179,10 @@ private theorem exists_map_eq_roots_and_roots_map_eq {t : K} {A : ValuationSubri
     exact hft0 hft
   rw [hft, roots_C_mul _ hne, roots_multiset_prod_X_sub_C]
 
-/-- With the roots of `f` lifted to `RA` over `𝒪` as in `exists_map_eq_roots_and_roots_map_eq`,
-every monic factor `h` of `f(t, Y)` is, over the residue field, the reduction of
-`∏_{y ∈ J} (Y - y)` for a submultiset `J` of the roots of `f` with `h.natDegree` elements. -/
+/-- With the roots of {lean}`f` lifted to {lean}`RA` over $`\mathcal{O}` as in
+{name}`exists_map_eq_roots_and_roots_map_eq`, every monic factor {lean}`h` of $`f(t, Y)` is, over
+the residue field, the reduction of $`\prod_{y \in J} (Y - y)` for a submultiset $`J` of the roots
+of {lean}`f` with {lean}`h.natDegree` elements. -/
 private theorem exists_le_roots_map_prod_eq {t : K} {A : ValuationSubring L}
     {ι : K →+* IsLocalRing.ResidueField A} {f : (RatFunc K)[X]} {RA : Multiset A}
     (hRA : RA.map (algebraMap A L) = (f.map (algebraMap (RatFunc K) L)).roots)
@@ -196,10 +203,11 @@ private theorem exists_le_roots_map_prod_eq {t : K} {A : ValuationSubring L}
   · rw [hhsplit.eq_prod_roots_of_monic (hmon.map ι), hJAeq]
     simp [Polynomial.map_multiset_prod, Multiset.map_map]
 
-/-- The specialization `f(t, Y)` of an irreducible `f` with coefficients regular at `t` and the
-same degree is irreducible if, for every submultiset `J` of the roots of `f` in its splitting field
-and every coefficient `c ∉ K(T)` of `∏_{y ∈ J} (Y - y)`, the minimal polynomial of `c` over `K(T)`
-has coefficients regular at `t` and its specialization has no root in `K`. -/
+/-- The specialization $`f(t, Y)` of an irreducible {lean}`f` with coefficients regular at {lean}`t`
+and the same degree is irreducible if, for every submultiset $`J` of the roots of {lean}`f` in its
+splitting field and every coefficient $`c \notin K(T)` of $`\prod_{y \in J} (Y - y)`, the minimal
+polynomial of $`c` over $`K(T)` has coefficients regular at {lean}`t` and its specialization has no
+root in {lean}`K`. -/
 private theorem irreducible_specialize_of_forall_eval_minpoly_ne_zero {f : (RatFunc K)[X]}
     (hf : Irreducible f) {t : K} (hreg : ∀ n, (f.coeff n).denom.eval t ≠ 0)
     (hdeg : (specialize t f).natDegree = f.natDegree)
@@ -256,10 +264,10 @@ private theorem irreducible_specialize_of_forall_eval_minpoly_ne_zero {f : (RatF
   rw [hpres, hQres, coeff_map, eval_map_apply, map_eq_zero_iff _ ι.injective] at h1
   exact hproot _ h1
 
-/-- **Hilbert sets contain root-free sets.** For an irreducible separable `f ∈ K(T)[Y]` there
-are finitely many irreducible separable polynomials `p ∈ K(T)[Y]` of degree at least two and a
-finite set `A ⊆ K` such that every parameter `t ∉ A` at which no specialization `p(t, Y)` has a
-root in `K` lies in the Hilbert set of `f`. -/
+/-- *Hilbert sets contain root-free sets.* For an irreducible separable $`f \in K(T)[Y]` there are
+finitely many irreducible separable polynomials $`p \in K(T)[Y]` of degree at least two and a finite
+set $`A \subseteq K` such that every parameter $`t \notin A` at which no specialization $`p(t, Y)`
+has a root in {lean}`K` lies in the Hilbert set of {lean}`f`. -/
 theorem exists_setOf_forall_eval_ne_zero_diff_subset_hilbertSet {f : (RatFunc K)[X]}
     (hf : Irreducible f) (hfs : f.Separable) :
     ∃ (s : Finset (RatFunc K)[X]) (A : Set K), A.Finite ∧
@@ -310,10 +318,10 @@ open RationalSpecialization
 
 variable {K : Type*} [Field K]
 
-/-- **Hilbertian fields through rational roots.** A field `K` is Hilbertian exactly when, for every
-finite family of irreducible separable polynomials of degree at least two in `K(T)[Y]` and every
-finite set `A ⊆ K`, some parameter `t ∉ A` makes every specialization `p(t, Y)` free of roots in
-`K`. -/
+/-- *Hilbertian fields through rational roots.* A field {lean}`K` is Hilbertian exactly when, for
+every finite family of irreducible separable polynomials of degree at least two in $`K(T)[Y]` and
+every finite set $`A \subseteq K`, some parameter $`t \notin A` makes every specialization
+$`p(t, Y)` free of roots in {lean}`K`. -/
 theorem isHilbertian_iff_forall_exists_notMem_forall_eval_ne_zero : IsHilbertian K ↔
     ∀ s : Finset (RatFunc K)[X], (∀ p ∈ s, Irreducible p ∧ p.Separable ∧ 2 ≤ p.natDegree) →
       ∀ A : Set K, A.Finite → ∃ t ∉ A, ∀ p ∈ s, ∀ y : K, (specialize t p).eval y ≠ 0 := by

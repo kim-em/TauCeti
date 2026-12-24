@@ -12,31 +12,43 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.Localization.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transferring submodule relations over adjoined intermediate fields
 
-Given an intermediate field `IntermediateField.adjoin K S` of a field extension `L / K` and a
-`D`-submodule `W` of `L`, this file transfers linear relations `∑ l ∈ s, φ (r l) * v l ∈ W` with
-weights `v l ∈ IntermediateField.adjoin K S` across a map `f : A → A` whenever `f` scales the
-corresponding `Algebra.adjoin K S`-weighted sums by an element of `D`.
+Given an intermediate field {name}`IntermediateField.adjoin` $`K` $`S` of a field extension $`L / K`
+and a $`D`-submodule $`W` of $`L`, this file transfers linear relations
+$`\sum_{l \in s} \varphi(r(l)) \cdot v(l) \in W` with weights
+$`v(l) \in \operatorname{adjoin}(K, S)` across a map $`f : A \to A` whenever $`f` scales the
+corresponding {name}`Algebra.adjoin` $`K` $`S`-weighted sums by an element of $`D`.
 
 ## Main results
 
-* `TauCeti.IntermediateField.sum_map_mul_mem_of_mem_adjoin`: clearing denominators transfers
-  `∑ l ∈ s, φ (r l) * v l ∈ W` to `∑ l ∈ s, φ (f (r l)) * v l ∈ W` for `v l ∈ adjoin K S`.
-* `TauCeti.IntermediateField.sum_map_mul_mem_of_mem_adjoin_submonoid`: generator form for a
-  submonoid `P : Submonoid L`, checking the scaling hypothesis on `K`-linear combinations in `P`.
-* `TauCeti.IntermediateField.sub_map_mem_of_sub_mem`: two-term specialization for `y - φ r ∈ W`.
-* `TauCeti.IntermediateField.smul_sum_sub_mem_of_approx`: transfers `G`-equivariant congruences
-  from `f r` to `x` via an approximation `c * x - φ r ∈ W` with `c * x ∈ adjoin K S`.
+* {forward}`TauCeti.IntermediateField.sum_map_mul_mem_of_mem_adjoin`: clearing denominators
+  transfers $`\sum_{l \in s} \varphi(r(l)) \cdot v(l) \in W` to
+  $`\sum_{l \in s} \varphi(f(r(l))) \cdot v(l) \in W` for $`v(l) \in \operatorname{adjoin}(K, S)`.
+* {forward}`TauCeti.IntermediateField.sum_map_mul_mem_of_mem_adjoin_submonoid`: generator form for a
+  submonoid $`P` of type {name}`Submonoid` $`L`, checking the scaling hypothesis on $`K`-linear
+  combinations in $`P`.
+* {forward}`TauCeti.IntermediateField.sub_map_mem_of_sub_mem`: two-term specialization for
+  $`y - \varphi r \in W`.
+* {forward}`TauCeti.IntermediateField.smul_sum_sub_mem_of_approx`: transfers $`G`-equivariant
+  congruences from $`f(r)` to $`x` via an approximation $`c \cdot x - \varphi(r) \in W` with
+  $`c \cdot x \in \operatorname{adjoin}(K, S)`.
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-file `src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean`
-(`New.Lift.KummerChart.sum_phiInvToBdR_map_mul_mem_of_mem_valueField` and
-`New.Lift.KummerChart.smul_sub_mem_hodgeFil_of_valueField`), generalized to arbitrary
-intermediate fields, submodules, and equivariant monoid actions.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean][KummerChartDeRham] (the source's lemma
+transferring weighted sums of the inverse Frobenius map into the de Rham period ring along
+value-field weights and the source's lemma on scaled differences in the Hodge filtration over the
+value field), generalized to arbitrary intermediate fields, submodules, and equivariant monoid
+actions.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[KummerChartDeRham]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean
 -/
 
 public section
@@ -50,9 +62,11 @@ section Adjoin
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- If `f : A → A` scales every `Algebra.adjoin K S`-weighted sum `∑ l ∈ s, w l * φ (r l)` by an
-element of `D`, then `∑ l ∈ s, φ (r l) * v l ∈ W` implies `∑ l ∈ s, φ (f (r l)) * v l ∈ W` for any
-`D`-submodule `W` of `L` and weights `v l ∈ IntermediateField.adjoin K S`. -/
+/-- If $`f : A \to A` scales every {lean}`Algebra.adjoin K S`-weighted sum
+$`\sum_{l \in s} w(l) \cdot \varphi(r(l))` by an element of {lean}`D`, then
+{lean}`∑ l ∈ s, φ (r l) * v l ∈ W` implies {lean}`∑ l ∈ s, φ (f (r l)) * v l ∈ W` for any
+{lean}`D`-submodule {lean}`W` of {lean}`L` and weights
+{lean}`∀ l ∈ s, v l ∈ IntermediateField.adjoin K S`. -/
 theorem sum_map_mul_mem_of_mem_adjoin {D A ι : Type*} [CommSemiring D] [Algebra D L]
     {S : Set L} {φ : A → L} {f : A → A} {s : Finset ι} {r : ι → A} {v : ι → L}
     (hv : ∀ l ∈ s, v l ∈ adjoin K S)
@@ -87,8 +101,9 @@ theorem sum_map_mul_mem_of_mem_adjoin {D A ι : Type*} [CommSemiring D] [Algebra
   rw [heq]
   exact W.smul_mem u hsum
 
-/-- Submonoid-generator form of `sum_map_mul_mem_of_mem_adjoin`: when `P : Submonoid L`, it
-suffices to check the scaling hypothesis on `K`-linear combinations of elements of `P`. -/
+/-- Submonoid-generator form of {name}`sum_map_mul_mem_of_mem_adjoin`: when {lean}`P : Submonoid L`,
+it suffices to check the scaling hypothesis on {lean}`K`-linear combinations of elements of
+{lean}`P`. -/
 theorem sum_map_mul_mem_of_mem_adjoin_submonoid {D A ι : Type*} [CommSemiring D] [Algebra D L]
     {P : Submonoid L} {φ : A → L} {f : A → A} {s : Finset ι} {r : ι → A} {v : ι → L}
     (hv : ∀ l ∈ s, v l ∈ adjoin K (P : Set L))
@@ -129,9 +144,9 @@ theorem sum_map_mul_mem_of_mem_adjoin_submonoid {D A ι : Type*} [CommSemiring D
     rw [← Finset.sum_mul, hg l]
   exact ⟨u, by rw [← hsum_eq (fun a ↦ φ (f a)), ← hsum_eq φ]; exact hu⟩
 
-/-- Two-term specialization of `sum_map_mul_mem_of_mem_adjoin`: if `φ 1 = 1` and `f 1 = 1`, then
-an approximation `y - φ r ∈ W` with `y ∈ IntermediateField.adjoin K S` transfers to
-`y - φ (f r) ∈ W`. -/
+/-- Two-term specialization of {name}`sum_map_mul_mem_of_mem_adjoin`: if {lean}`φ 1 = 1` and
+{lean}`f 1 = 1`, then an approximation {lean}`y - φ r ∈ W` with
+{lean}`y ∈ IntermediateField.adjoin K S` transfers to {lean}`y - φ (f r) ∈ W`. -/
 theorem sub_map_mem_of_sub_mem {D A : Type*} [CommSemiring D] [Algebra D L] [One A]
     {S : Set L} {φ : A → L} {f : A → A} {y : L} {r : A}
     (hφ1 : φ 1 = 1) (hf1 : f 1 = 1) (hy : y ∈ adjoin K S)
@@ -149,11 +164,12 @@ theorem sub_map_mem_of_sub_mem {D A : Type*} [CommSemiring D] [Algebra D L] [One
     (fun w hw ↦ hscale w fun i ↦ hw i (Finset.mem_univ i)) hsum
   simpa [Fin.sum_univ_two, hf1, hφ1, sub_eq_add_neg] using hres
 
-/-- For a `G`-equivariant additive map `φ : A →+ L` with `φ 1 = 1` and a `G`-stable `D`-submodule
-`W`, if `c * x ∈ IntermediateField.adjoin K S` (where multiplication by `c` commutes with the
-`G`-action and `c` is `W`-regular) is approximated modulo `W` by `φ r`, then
-`φ (g • ∑ l ∈ s, t l • f r - ∑ l ∈ s, t l • f r) ∈ W` implies
-`g • ∑ l ∈ s, t l • x - ∑ l ∈ s, t l • x ∈ W`. -/
+/-- For a {lean}`G`-equivariant additive map {lean}`φ : A →+ L` with {lean}`φ 1 = 1` and a
+{lean}`G`-stable {lean}`D`-submodule {lean}`W`, if {lean}`c * x ∈ IntermediateField.adjoin K S`
+(where multiplication by {lean}`c` commutes with the {lean}`G`-action and {lean}`c` is
+{lean}`W`-regular) is approximated modulo {lean}`W` by {lean}`φ r`, then
+{lean}`φ (g • ∑ l ∈ s, t l • f r - ∑ l ∈ s, t l • f r) ∈ W` implies
+{lean}`g • ∑ l ∈ s, t l • x - ∑ l ∈ s, t l • x ∈ W`. -/
 theorem smul_sum_sub_mem_of_approx {D A G ι : Type*} [CommRing D] [Algebra D L]
     [AddCommGroup A] [One A] [Monoid G] [DistribMulAction G L] [SMul G A]
     {S : Set L} {φ : A →+ L} {f : A → A}

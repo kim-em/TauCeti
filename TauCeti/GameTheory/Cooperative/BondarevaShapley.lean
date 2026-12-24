@@ -10,6 +10,8 @@ public import TauCeti.GameTheory.Cooperative.Balanced
 import TauCeti.Geometry.Convex.Cone.Farkas
 import Mathlib.Algebra.BigOperators.Field
 
+set_option doc.verso true
+
 /-!
 # The Bondareva–Shapley theorem
 
@@ -19,15 +21,15 @@ in both the core inequalities and the balanced weights, so the theorem requires 
 normalization and also covers an empty player set.
 
 The converse uses the Farkas infeasibility certificate from
-`Matrix.not_exists_mulVec_le_and_mulVec_eq_iff` on the coalition inequalities and the
+{name}`Matrix.not_exists_mulVec_le_and_mulVec_eq_iff` on the coalition inequalities and the
 reversed grand-coalition inequality. Normalizing
 nonnegative covering weights after adding one unit at the grand coalition avoids any
 assumption that the covering multiplicity is positive.
 
 ## References
 
-* L. S. Shapley, *On balanced sets and cores*, RAND RM-4601-PR (1965), Theorem 1.
-* K. Jain and M. Mahdian, *Cost sharing*, in *Algorithmic game theory* (2007), Theorem 15.6
+* L. S. Shapley, _On balanced sets and cores_, RAND RM-4601-PR (1965), Theorem 1.
+* K. Jain and M. Mahdian, _Cost sharing_, in _Algorithmic game theory_ (2007), Theorem 15.6
   (with the cost convention reversed).
 -/
 
@@ -65,7 +67,7 @@ private theorem sum_mul_le_of_cover {v : Finset ι → ℝ}
   rw [heq, div_le_iff₀ hcpos] at hh
   nlinarith
 
-/-- **The Bondareva–Shapley theorem.** The core is nonempty exactly when every balanced
+/-- *The Bondareva–Shapley theorem.* The core is nonempty exactly when every balanced
 weighted sum of coalition worths is at most the worth of the grand coalition. No assumption
 on the empty coalition's worth or on the existence of players is required. -/
 theorem core_nonempty_iff_forall_isBalanced (v : Finset ι → ℝ) :

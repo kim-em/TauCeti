@@ -9,6 +9,8 @@ public import TauCeti.GameTheory.Cooperative.Core
 public import Mathlib.Analysis.Convex.Combination
 import Mathlib.Algebra.BigOperators.Pi
 
+set_option doc.verso true
+
 /-!
 # Veto players and the core
 

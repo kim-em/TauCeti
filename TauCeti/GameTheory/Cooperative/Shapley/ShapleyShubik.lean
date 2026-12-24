@@ -6,13 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GameTheory.Cooperative.Shapley.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Shapley–Shubik index
 
-A player satisfies `IsPivotal` in an order when joining their predecessors changes the worth from
-zero to one. Using `shapleyValue_eq_sum_marginalVector`, we prove
-`shapleyValue_eq_pivotalOrderCount_div_factorial` for monotone binary-valued games.
+A player satisfies {forward (full := TauCeti.IsPivotal)}`IsPivotal` in an order when joining their
+predecessors changes the worth from zero to one. Using
+{name (full := TauCeti.shapleyValue_eq_sum_marginalVector)}`shapleyValue_eq_sum_marginalVector`, we
+prove
+{forward (full := TauCeti.shapleyValue_eq_pivotalOrderCount_div_factorial)}`shapleyValue_eq_pivotalOrderCount_div_factorial`
+for monotone binary-valued games.
 
 ## References
 
@@ -28,20 +34,21 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A player is pivotal in `σ` if the predecessor coalition has worth zero and adding the player
-raises its worth to one. -/
+/-- A player is pivotal in {lean}`σ` if the predecessor coalition has worth zero and adding the
+player raises its worth to one. -/
 def IsPivotal (v : Finset ι → ℝ) (σ : ι ≃ Fin (Fintype.card ι)) (i : ι) : Prop :=
   v (predecessors σ i) = 0 ∧ v (insert i (predecessors σ i)) = 1
 
-/-- Pivotality in `σ` is equivalent to worth zero before `i` joins and worth one afterward. -/
+/-- Pivotality in {lean}`σ` is equivalent to worth zero before {lean}`i` joins and worth one
+afterward. -/
 @[simp]
 theorem isPivotal_iff {v : Finset ι → ℝ} {σ : ι ≃ Fin (Fintype.card ι)} {i : ι} :
     IsPivotal v σ i ↔ v (predecessors σ i) = 0 ∧ v (insert i (predecessors σ i)) = 1 := Iff.rfl
 
 open Classical in
-/-- The Shapley value of `i` is the fraction of orders in which `i` is pivotal if the game
-takes only values zero and one and adding `i` never decreases a coalition's worth.
-In particular, this holds for monotone binary-valued games. -/
+/-- The Shapley value of {lean}`i` is the fraction of orders in which {lean}`i` is pivotal if the
+game takes only values zero and one and adding {lean}`i` never decreases a coalition's worth. In
+particular, this holds for monotone binary-valued games. -/
 theorem shapleyValue_eq_pivotalOrderCount_div_factorial {v : Finset ι → ℝ} (i : ι)
     (hv : ∀ S, v S ≤ v (insert i S)) (h01 : ∀ S, v S = 0 ∨ v S = 1) :
     shapleyValue v i =

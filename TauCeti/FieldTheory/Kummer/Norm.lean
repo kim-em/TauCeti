@@ -10,31 +10,37 @@ public import TauCeti.RingTheory.Norm.RationalPoint
 public import TauCeti.RingTheory.Norm.Units
 import Mathlib.FieldTheory.SeparableDegree
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms from radical extensions
 
-This file establishes two norm properties for radical extensions `L = K(s)` with `sⁿ = b`:
+This file establishes two norm properties for radical extensions $`L = K(s)` with $`s^n = b`:
 
-1. **Split base change** (`IsPrimitiveRoot.normUnits_tensorProduct_surjective_of_pow_eq`): when `K`
-   contains a primitive `n`-th root of unity and `b` has an `n`-th root in a field extension `F/K`,
-   the norm from `F ⊗[K] L` is surjective on units. The binomial need not be irreducible, and no
-   assumption that `n` is prime or that `[L : K] = n` is made. Taking `F` to be a completion gives
-   the local norm conditions at places where the radicand is a power, used in the Kummer proof of
-   the fundamental inequalities.
-2. **Tate's Steinberg norm-product criterion** (`Submonoid.mem_of_add_eq_one_of_normUnits_mem`):
-   for any field `K` in which `n` is invertible and units `a, b ∈ Kˣ` with `a + b = 1`, `a` is a
-   product of norms from finite separable simple radical extensions `L = K(β)` with `βⁿ = b`.
-   Factoring `Xⁿ - b` into monic irreducible polynomials `f`, each factor contributes
-   `f(1) = N_{K[X]/(f)/K}(1 - θ)` via `AdjoinRoot.norm_algebraMap_sub_root`. This is the
-   field-generic core factored from `TauCeti/FieldTheory/GaloisCohomology/Steinberg.lean`
-   (`TauCeti.explicitCup11_kummerMap_eq_zero_of_add_eq_one`) and shared with the local
-   norm-residue symbol (`TauCeti/NumberTheory/LocalField/NormResidueSymbol/Steinberg.lean`).
+1. *Split base change* ({forward}`IsPrimitiveRoot.normUnits_tensorProduct_surjective_of_pow_eq`):
+   when $`K` contains a primitive $`n`-th root of unity and $`b` has an $`n`-th root in a field
+   extension $`F/K`, the norm from $`F \otimes_{K} L` is surjective on units. The binomial need not
+   be irreducible, and no assumption that $`n` is prime or that $`[L : K] = n` is made. Taking $`F`
+   to be a completion gives the local norm conditions at places where the radicand is a power, used
+   in the Kummer proof of the fundamental inequalities.
+2. *Tate's Steinberg norm-product criterion*
+   ({forward}`Submonoid.mem_of_add_eq_one_of_normUnits_mem`): for any field $`K` in which $`n` is
+   invertible and units $`a, b \in K^x` with $`a + b = 1`, $`a` is a product of norms from finite
+   separable simple radical extensions $`L = K(\beta)` with $`\beta^n = b`. Factoring $`X^n - b`
+   into monic irreducible polynomials $`f`, each factor contributes
+   $`f(1) = N_{K[X]/(f)/K}(1 - \theta)` via {name}`AdjoinRoot.norm_algebraMap_sub_root`. This is the
+   field-generic core factored from
+   {module -checked}`TauCeti.FieldTheory.GaloisCohomology.Steinberg`
+   ({name (scope := "TauCeti.FieldTheory.GaloisCohomology.Steinberg")}`TauCeti.explicitCup11_kummerMap_eq_zero_of_add_eq_one`)
+   and shared with the local norm-residue symbol
+   ({module -checked}`TauCeti.NumberTheory.LocalField.NormResidueSymbol.Steinberg`).
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Proposition 6.10.
-* J. Tate, *Relations between K₂ and Galois cohomology*, Invent. Math. 36 (1976), 257–274.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Proposition 6.10.
+* J. Tate, _Relations between K₂ and Galois cohomology_, Invent. Math. 36 (1976), 257–274.
 -/
 
 public noncomputable section
@@ -67,9 +73,9 @@ namespace Submonoid
 
 universe u
 
-/-- For a monic irreducible factor `f` of `Xⁿ - b` with `(b : K) ≠ 1`, `f(1)` is a unit equal to
-`N_{K[X]/(f)/K}(1 - θ)` and hence lies in any submonoid `S ≤ Kˣ` containing norms from finite
-separable simple `n`-th-root extensions of `b`. -/
+/-- For a monic irreducible factor {lean}`f` of $`X^n - b` with $`(b : K) \ne 1`, $`f(1)` is a unit
+equal to $`N_{K[X]/(f)/K}(1 - \theta)` and hence lies in any submonoid $`S \le K^x` containing norms
+from finite separable simple {lean}`n`-th-root extensions of {lean}`b`. -/
 private theorem exists_eval_one_mem_of_dvd_X_pow_sub_C {K : Type u} [Field K] (S : Submonoid Kˣ)
     {n : ℕ} (hn : (n : K) ≠ 0) {b : Kˣ} (hb : (b : K) ≠ 1) {f : K[X]} (hirr : Irreducible f)
     (hmonic : f.Monic) (hdvd : f ∣ X ^ n - C (b : K))
@@ -105,10 +111,11 @@ private theorem exists_eval_one_mem_of_dvd_X_pow_sub_C {K : Type u} [Field K] (S
   rw [TauCeti.Algebra.coe_normUnits, Units.val_mk0, ← map_one (AdjoinRoot.of f),
     AdjoinRoot.norm_algebraMap_sub_root hmonic]
 
-/-- **Tate's Steinberg norm-product criterion** (Tate, *Invent. Math.* 36 (1976), 257–274).
-Let `K` be a field in which `n` is invertible, `a, b ∈ Kˣ` with `(a : K) + b = 1`, and
-`S : Submonoid Kˣ`. If `S` contains `Algebra.normUnits K c` for every unit `c` of every finite
-separable simple radical extension `L = K(β)` with `βⁿ = b`, then `a ∈ S`. -/
+/-- *Tate's Steinberg norm-product criterion* (Tate, _Invent. Math._ 36 (1976), 257–274). Let
+{lean}`K` be a field in which {lean}`n` is invertible, $`a, b \in K^x` with $`(a : K) + b = 1`, and
+{lean}`S : Submonoid Kˣ`. If {lean}`S` contains
+{name (full := TauCeti.Algebra.normUnits)}`Algebra.normUnits` $`K` $`c` for every unit $`c` of every
+finite separable simple radical extension $`L = K(\beta)` with $`\beta^n = b`, then $`a \in S`. -/
 theorem mem_of_add_eq_one_of_normUnits_mem {K : Type u} [Field K] (S : Submonoid Kˣ) {n : ℕ}
     (hn : (n : K) ≠ 0) {a b : Kˣ} (hab : (a : K) + b = 1)
     (hS : ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]

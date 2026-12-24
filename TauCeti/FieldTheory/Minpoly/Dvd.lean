@@ -8,35 +8,39 @@ module
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factors of the minimal polynomial and divisibility
 
-Let `x` be an element of a `k`-algebra `A`, integral over a field `k`. If a polynomial `P` of
-positive degree divides the minimal polynomial of `x`, then `P(x)` is not invertible in `A`:
-writing `minpoly k x = P * Q`, invertibility of `P(x)` would force `Q(x) = 0` with
-`deg Q < deg (minpoly k x)`. Applied to an endomorphism `g` of a finite-dimensional vector space and
-an irreducible factor `P` of its minimal polynomial, this says that `P(g)` has a nonzero kernel.
+Let $`x` be an element of a $`k`-algebra $`A`, integral over a field $`k`. If a polynomial $`P` of
+positive degree divides the minimal polynomial of $`x`, then $`P(x)` is not invertible in $`A`:
+writing $`\operatorname{minpoly}(k, x) = P \cdot Q`, invertibility of $`P(x)` would force
+$`Q(x) = 0` with $`\deg Q < \deg(\operatorname{minpoly}(k, x))`. Applied to an endomorphism $`g` of
+a finite-dimensional vector space and an irreducible factor $`P` of its minimal polynomial, this
+says that $`P(g)` has a nonzero kernel.
 
-Let `f` be a monic polynomial over a ring `R` with a root `x` in a nontrivial algebra over a field
-`F` containing `R`. If `f` is irreducible over `F`, it is the minimal polynomial of `x` over `F`, so
-it divides over `F` every polynomial over `R` vanishing at `x`. As `f` is monic, the divisibility
-descends to `R`.
+Let $`f` be a monic polynomial over a ring $`R` with a root $`x` in a nontrivial algebra over a
+field $`F` containing $`R`. If $`f` is irreducible over $`F`, it is the minimal polynomial of $`x`
+over $`F`, so it divides over $`F` every polynomial over $`R` vanishing at $`x`. As $`f` is monic,
+the divisibility descends to $`R`.
 
-Over an integrally closed domain `R`, a monic irreducible polynomial is the minimal polynomial
-of any of its roots in a faithful `R`-algebra. The resultant detects common roots without
+Over an integrally closed domain $`R`, a monic irreducible polynomial is the minimal polynomial
+of any of its roots in a faithful $`R`-algebra. The resultant detects common roots without
 requiring an embedding of the algebra into an algebra over a field.
 
 ## Main results
 
-* `minpoly.not_isUnit_aeval_of_dvd`: a factor `P` of positive degree of the minimal polynomial of
-  `x` is not invertible at `x`.
-* `minpoly.aeval_ne_zero_of_minpoly_eq_mul`: if `minpoly A x = q * h` with `q` monic and not a
-  unit, then `h(x) ≠ 0`.
-* `Polynomial.Monic.dvd_of_aeval_eq_zero`: a monic polynomial over `R`, irreducible over a field
-  containing `R`, divides every polynomial over `R` vanishing at one of its roots.
-* `Polynomial.Monic.eq_minpoly_of_irreducible_of_aeval_eq_zero` identifies a monic irreducible
-  polynomial over an integrally closed domain with the minimal polynomial of a root in a
+* {forward}`minpoly.not_isUnit_aeval_of_dvd`: a factor $`P` of positive degree of the minimal
+  polynomial of $`x` is not invertible at $`x`.
+* {forward}`minpoly.aeval_ne_zero_of_minpoly_eq_mul`: if $`\operatorname{minpoly}(A, x) = q \cdot h`
+  with $`q` monic and not a unit, then $`h(x) \ne 0`.
+* {forward}`Polynomial.Monic.dvd_of_aeval_eq_zero`: a monic polynomial over $`R`, irreducible over a
+  field containing $`R`, divides every polynomial over $`R` vanishing at one of its roots.
+* {forward}`Polynomial.Monic.eq_minpoly_of_irreducible_of_aeval_eq_zero` identifies a monic
+  irreducible polynomial over an integrally closed domain with the minimal polynomial of a root in a
   faithful algebra.
 -/
 
@@ -46,8 +50,8 @@ open Polynomial
 
 namespace minpoly
 
-/-- If a polynomial `P` of positive degree divides the minimal polynomial of `x`, then `P(x)` is
-not invertible. -/
+/-- If a polynomial {lean}`P` of positive degree divides the minimal polynomial of {lean}`x`, then
+$`P(x)` is not invertible. -/
 theorem not_isUnit_aeval_of_dvd {k A : Type*} [Field k] [Ring A] [Algebra k A] {x : A}
     (hx : IsIntegral k x) {P : k[X]} (hP : 0 < P.natDegree) (h : P ∣ minpoly k x) :
     ¬IsUnit (Polynomial.aeval x P) := by
@@ -64,8 +68,8 @@ theorem not_isUnit_aeval_of_dvd {k A : Type*} [Field k] [Ring A] [Algebra k A] {
   rw [hQ, natDegree_mul (ne_zero_of_natDegree_gt hP) hQ_ne] at h_deg
   omega
 
-/-- If the minimal polynomial of `x` factors as `q * h` with `q` monic and not a unit, then the
-cofactor `h` does not vanish at `x`. -/
+/-- If the minimal polynomial of {lean}`x` factors as $`q \cdot h` with {lean}`q` monic and not a
+unit, then the cofactor {lean}`h` does not vanish at {lean}`x`. -/
 theorem aeval_ne_zero_of_minpoly_eq_mul {A B : Type*} [CommRing A] [Nontrivial A] [Ring B]
     [Algebra A B] {x : B} (hx : IsIntegral A x) {q h : A[X]} (hq : q.Monic) (hqu : ¬IsUnit q)
     (hh : minpoly A x = q * h) : Polynomial.aeval x h ≠ 0 := by
@@ -76,9 +80,9 @@ end minpoly
 
 namespace Polynomial.Monic
 
-/-- Let `f` be a monic polynomial over `R` with a root `x` in a nontrivial algebra over a field `F`
-containing `R`. If `f` is irreducible over `F`, it divides every polynomial over `R` vanishing at
-`x`. -/
+/-- Let {lean}`f` be a monic polynomial over {lean}`R` with a root {lean}`x` in a nontrivial algebra
+over a field {lean}`F` containing {lean}`R`. If {lean}`f` is irreducible over {lean}`F`, it divides
+every polynomial over {lean}`R` vanishing at {lean}`x`. -/
 theorem dvd_of_aeval_eq_zero {R F A : Type*} [CommRing R] [Field F] [Algebra R F]
     [FaithfulSMul R F] [Ring A] [Nontrivial A] [Algebra R A] [Algebra F A] [IsScalarTower R F A]
     {f : R[X]} (hf : f.Monic) (hirr : Irreducible (f.map (algebraMap R F))) {x : A}

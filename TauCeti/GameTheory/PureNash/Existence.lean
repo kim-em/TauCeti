@@ -11,51 +11,54 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Order.OrderClosed
 import TauCeti.Analysis.Convex.KakutaniFixedPoint
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of pure Nash equilibria in continuous games
 
-**The Debreu–Glicksberg–Fan theorem** (`TauCeti.exists_isPureNashEquilibrium`): a game with
-finitely many players, in which player `i` chooses a strategy in a nonempty compact subset
-`S i` of a real normed space `E i`, the payoff `u i` of each player is continuous on the set of
-strategy profiles `Set.univ.pi S`, and each payoff is quasiconcave in the player's own strategy
-at every profile, has a pure Nash equilibrium (`TauCeti.IsPureNashEquilibrium`).
+*The Debreu–Glicksberg–Fan theorem* ({forward}`TauCeti.exists_isPureNashEquilibrium`): a game with
+finitely many players, in which player $`i` chooses a strategy in a nonempty compact subset $`S(i)`
+of a real normed space $`E(i)`, the payoff $`u(i)` of each player is continuous on the set of
+strategy profiles {forward_lean}`Set.univ.pi S`, and each payoff is quasiconcave in the player's own
+strategy at every profile, has a pure Nash equilibrium ({name}`TauCeti.IsPureNashEquilibrium`).
 
-Payoffs take values in any linearly ordered space with closed order relation, such as `ℝ`.
+Payoffs take values in any linearly ordered space with closed order relation, such as $`\mathbb{R}`.
 The strategy sets are not assumed convex: a set carrying a quasiconcave function is convex
-(`QuasiconcaveOn.convex`). Neither are they assumed finite-dimensional, since Kakutani's
-fixed-point theorem `TauCeti.kakutani_fixedPoint` holds in every real normed space.
+({name}`QuasiconcaveOn.convex`). Neither are they assumed finite-dimensional, since Kakutani's
+fixed-point theorem {name}`TauCeti.kakutani_fixedPoint` holds in every real normed space.
 
-Quasiconcavity, compactness and continuity cannot be dropped. In matching pennies with strategy
-sets `{0, 1}` there is no pure equilibrium, and quasiconcavity fails since `{0, 1}` is not convex.
-One player with `S = [0, 1)` and payoff `s ↦ s` has no best reply, so compactness is needed; one
-player with `S = [0, 1]` and payoff `s ↦ s` for `s < 1` and `1 ↦ 0` has none either, so
-continuity is needed.
+Quasiconcavity, compactness and continuity cannot be dropped. In matching pennies with strategy sets
+$`\{0, 1\}` there is no pure equilibrium, and quasiconcavity fails since $`\{0, 1\}` is not convex.
+One player with $`S = [0, 1)` and payoff $`s \mapsto s` has no best reply, so compactness is needed;
+one player with $`S = [0, 1]` and payoff $`s \mapsto s` for $`s < 1` and $`1 \mapsto 0` has none
+either, so continuity is needed.
 
 ## Main results
 
-* `TauCeti.exists_isPureNashEquilibrium`: the Debreu–Glicksberg–Fan theorem.
+* {forward}`TauCeti.exists_isPureNashEquilibrium`: the Debreu–Glicksberg–Fan theorem.
 
 ## Implementation notes
 
-The proof applies Kakutani's theorem to the best-reply correspondence on the compact convex set
-of profiles, sending a profile `s` to the profiles each of whose strategies `t i` maximizes
-`t' ↦ u i (Function.update s i t')` on `S i`. Its values are nonempty because a continuous
-function on a nonempty compact set attains its maximum, and convex because they are
-intersections of superlevel sets of quasiconcave functions. Its graph over the profiles is
-closed because each defining inequality compares two functions continuous on the closed set of
-pairs of profiles. A fixed point of the correspondence is a profile that is a best reply to
-itself, which is a pure Nash equilibrium.
+The proof applies Kakutani's theorem to the best-reply correspondence on the compact convex set of
+profiles, sending a profile $`s` to the profiles each of whose strategies $`t(i)` maximizes
+$`t' \mapsto u(i)(\operatorname{update}(s, i, t'))` (with {name}`Function.update`) on $`S(i)`. Its
+values are nonempty because a continuous function on a nonempty compact set attains its maximum, and
+convex because they are intersections of superlevel sets of quasiconcave functions. Its graph over
+the profiles is closed because each defining inequality compares two functions continuous on the
+closed set of pairs of profiles. A fixed point of the correspondence is a profile that is a best
+reply to itself, which is a pure Nash equilibrium.
 
 ## References
 
-* G. Debreu, *A social equilibrium existence theorem*, Proc. Natl. Acad. Sci. USA 38 (1952),
+* G. Debreu, _A social equilibrium existence theorem_, Proc. Natl. Acad. Sci. USA 38 (1952),
   886–893.
 * I. L. Glicksberg, *A further generalization of the Kakutani fixed point theorem, with
   application to Nash equilibrium points*, Proc. Amer. Math. Soc. 3 (1952), 170–174.
-* K. Fan, *Fixed-point and minimax theorems in locally convex topological linear spaces*,
+* K. Fan, _Fixed-point and minimax theorems in locally convex topological linear spaces_,
   Proc. Natl. Acad. Sci. USA 38 (1952), 121–126.
-* Asu Ozdaglar, *6.254 Game Theory with Engineering Applications*, MIT OpenCourseWare, Spring
+* Asu Ozdaglar, _6.254 Game Theory with Engineering Applications_, MIT OpenCourseWare, Spring
   2010, Lecture 5, slides 20–24, and Lecture 6, §4.
 -/
 
@@ -72,8 +75,8 @@ section BestReplies
 
 variable [LinearOrder R]
 
-/-- The best replies to the profile `s`: the profiles `t` each of whose strategies `t i`
-maximizes the payoff `u i` of player `i` over the deviations from `s` within `S i`. -/
+/-- The best replies to the profile {lean}`s`: the profiles $`t` each of whose strategies $`t(i)`
+maximizes the payoff $`u(i)` of player $`i` over the deviations from {lean}`s` within $`S(i)`. -/
 private def bestReplies (S : ∀ i, Set (E i)) (u : ι → (∀ i, E i) → R) (s : ∀ i, E i) :
     Set (∀ i, E i) :=
   univ.pi fun i ↦ {t ∈ S i | ∀ t' ∈ S i, u i (update s i t') ≤ u i (update s i t)}
@@ -136,11 +139,11 @@ private theorem isClosed_graph_bestReplies [∀ i, TopologicalSpace (E i)] [Topo
 
 end BestReplies
 
-/-- **The Debreu–Glicksberg–Fan theorem.** Consider a game with finitely many players in which
-player `i` chooses a strategy in a nonempty compact subset `S i` of a real normed space `E i`,
-the payoff `u i` of player `i` is continuous on the set of strategy profiles, and at every
-profile `s` the payoff `t ↦ u i (Function.update s i t)` of a unilateral deviation is
-quasiconcave on `S i`. Then the game has a pure Nash equilibrium. -/
+/-- *The Debreu–Glicksberg–Fan theorem.* Consider a game with finitely many players in which player
+$`i` chooses a strategy in a nonempty compact subset $`S(i)` of a real normed space $`E(i)`, the
+payoff $`u(i)` of player $`i` is continuous on the set of strategy profiles, and at every profile
+$`s` the payoff $`t \mapsto u(i)(\operatorname{update}(s, i, t))` (with {name}`Function.update`) of
+a unilateral deviation is quasiconcave on $`S(i)`. Then the game has a pure Nash equilibrium. -/
 theorem exists_isPureNashEquilibrium [Finite ι] [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] [LinearOrder R] [TopologicalSpace R] [OrderClosedTopology R]
     (hS : ∀ i, IsCompact (S i)) (hne : ∀ i, (S i).Nonempty)

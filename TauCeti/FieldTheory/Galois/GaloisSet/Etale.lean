@@ -8,37 +8,41 @@ module
 public import TauCeti.FieldTheory.Galois.GaloisSet.Relabelling
 public import TauCeti.RingTheory.Etale.Galois
 import TauCeti.FieldTheory.KrullTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The labelled Galois sets of étale algebras
 
-An étale algebra `A` over a field `K` has finitely many points `A →ₐ[K] SeparableClosure K`, on
-which the absolute Galois group acts by postcomposition. A labelling `ℓ` of these points by
-`Fin n` turns this action into a labelled Galois set, `TauCeti.GaloisSet.ofAlgebra A ℓ`.
+An étale algebra $`A` over a field $`K` has finitely many points $`K`-algebra homomorphisms from
+$`A` to {name}`SeparableClosure` $`K`, on which the absolute Galois group acts by postcomposition. A
+labelling $`\mathcal{l}` of these points by {forward_lean}`Fin n` turns this action into a labelled
+Galois set, {forward}`TauCeti.GaloisSet.ofAlgebra` of $`A` and $`\mathcal{l}`.
 
-By Grothendieck's Galois theory for a field (`TauCeti.exists_mulActionHom_algHom_bijective` and
-`Algebra.Etale.algEquivEquivEquivariant`), this accounts for all labelled Galois sets up to
-relabelling:
+By Grothendieck's Galois theory for a field ({name}`TauCeti.exists_mulActionHom_algHom_bijective`
+and {name}`Algebra.Etale.algEquivEquivEquivariant`), this accounts for all labelled Galois sets up
+to relabelling:
 
-* every labelled Galois set is the Galois set of an étale algebra in the universe of `K`
-  (`TauCeti.GaloisSet.exists_eq_ofAlgebra`);
-* relabelling the Galois set of `A` relabels the points of `A`
-  (`TauCeti.GaloisSet.smul_ofAlgebra`), and the Galois sets of `A` and `B` lie in one
-  relabelling orbit exactly when `A` and `B` are isomorphic
-  (`TauCeti.GaloisSet.ofAlgebra_mem_orbit_ofAlgebra_iff`);
-* the relabellings fixing the Galois set of `A` correspond to the automorphisms of `A`
-  (`TauCeti.GaloisSet.natCard_stabilizer_ofAlgebra`).
+* every labelled Galois set is the Galois set of an étale algebra in the universe of $`K`
+  ({forward}`TauCeti.GaloisSet.exists_eq_ofAlgebra`);
+* relabelling the Galois set of $`A` relabels the points of $`A`
+  ({forward}`TauCeti.GaloisSet.smul_ofAlgebra`), and the Galois sets of $`A` and $`B` lie in one
+  relabelling orbit exactly when $`A` and $`B` are isomorphic
+  ({forward}`TauCeti.GaloisSet.ofAlgebra_mem_orbit_ofAlgebra_iff`);
+* the relabellings fixing the Galois set of $`A` correspond to the automorphisms of $`A`
+  ({forward}`TauCeti.GaloisSet.natCard_stabilizer_ofAlgebra`).
 
-So the relabelling orbits of labelled Galois sets of size `n` are the isomorphism classes of étale
-algebras of degree `n`, and the class of `A` contains `n! / #Aut_K(A)` labelled Galois sets. This is
-how a sum over labelled Galois sets divided by `n!` becomes a sum over étale algebras weighted by
-the reciprocals of their automorphism counts, as in Bhargava's mass formula.
+So the relabelling orbits of labelled Galois sets of size $`n` are the isomorphism classes of étale
+algebras of degree $`n`, and the class of $`A` contains $`n! / \#\operatorname{Aut}_K(A)` labelled
+Galois sets. This is how a sum over labelled Galois sets divided by $`n!` becomes a sum over étale
+algebras weighted by the reciprocals of their automorphism counts, as in Bhargava's mass formula.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density
   of number field discriminants*, IMRN 2007, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021.
 -/
 
 public section
@@ -55,10 +59,10 @@ section ofAlgebra
 
 variable (A : Type*) [CommRing A] [Algebra K A] [Algebra.Etale K A]
 
-/-- The labelled Galois set of an étale algebra `A`: the action of the absolute Galois group on
-the points `A →ₐ[K] SeparableClosure K` by postcomposition, transported to `Fin n` along a
-labelling `ℓ` of the points. Its kernel is open because the stabilizer of each of the finitely many
-points is open (`AlgHom.stabilizer_isOpen`). -/
+/-- The labelled Galois set of an étale algebra {lean}`A`: the action of the absolute Galois group
+on the points {lean}`A →ₐ[K] SeparableClosure K` by postcomposition, transported to {lean}`Fin n`
+along a labelling {lean}`ℓ` of the points. Its kernel is open because the stabilizer of each of the
+finitely many points is open ({name}`AlgHom.stabilizer_isOpen`). -/
 def ofAlgebra (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K)) : GaloisSet K n :=
   ⟨ℓ.symm.permCongrHom.toMonoidHom.comp (MulAction.toPermHom _ _), by
     have : Module.Finite K A := Algebra.FormallyUnramified.finite_of_free K A
@@ -66,22 +70,23 @@ def ofAlgebra (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K)) : GaloisSet K n
       ker_toPermHom_eq_iInf_stabilizer, Subgroup.coe_iInf]
     exact isOpen_iInter_of_finite fun φ ↦ φ.stabilizer_isOpen⟩
 
-/-- The Galois set of `A` moves the label of a point `φ` to the label of `σ • φ`. -/
+/-- The Galois set of {lean}`A` moves the label of a point $`\varphi` to the label of
+$`\sigma \cdot \varphi`. -/
 @[simp]
 theorem ofAlgebra_val_apply (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K))
     (σ : Gal(SeparableClosure K/K)) (i : Fin n) :
     (ofAlgebra A ℓ).val σ i = ℓ.symm (σ • ℓ i) :=
   (rfl)
 
-/-- Relabelling the Galois set of `A` amounts to relabelling the points of `A`. -/
+/-- Relabelling the Galois set of {lean}`A` amounts to relabelling the points of {lean}`A`. -/
 @[simp]
 theorem smul_ofAlgebra (e : Equiv.Perm (Fin n)) (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K)) :
     e • ofAlgebra A ℓ = ofAlgebra A (e.symm.trans ℓ) := by
   ext σ i
   simp
 
-/-- **Every labelled Galois set is the Galois set of an étale algebra**, which may be taken in the
-universe of `K`. -/
+/-- *Every labelled Galois set is the Galois set of an étale algebra*, which may be taken in the
+universe of {lean}`K`. -/
 theorem exists_eq_ofAlgebra (ρ : GaloisSet K n) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra K A) (_ : Algebra.Etale K A)
       (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K)), ρ = ofAlgebra A ℓ := by
@@ -94,9 +99,10 @@ theorem exists_eq_ofAlgebra (ρ : GaloisSet K n) :
 
 variable {A} {B : Type*} [CommRing B] [Algebra K B] [Algebra.Etale K B]
 
-/-- The relabellings carrying the Galois set of `A` to that of `B` correspond to the isomorphisms
-`A ≃ₐ[K] B`: conjugated by the labellings, such a relabelling is an equivariant bijection of
-points, and these are the isomorphisms (`Algebra.Etale.algEquivEquivEquivariant`). -/
+/-- The relabellings carrying the Galois set of {lean}`A` to that of {lean}`B` correspond to the
+isomorphisms {lean}`A ≃ₐ[K] B`: conjugated by the labellings, such a relabelling is an equivariant
+bijection of points, and these are the isomorphisms
+({name}`Algebra.Etale.algEquivEquivEquivariant`). -/
 private def smulEqEquivAlgEquiv (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K))
     (ℓ' : Fin n ≃ (B →ₐ[K] SeparableClosure K)) :
     {e : Equiv.Perm (Fin n) // e • ofAlgebra A ℓ = ofAlgebra B ℓ'} ≃ (A ≃ₐ[K] B) :=
@@ -108,8 +114,8 @@ private def smulEqEquivAlgEquiv (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K
       · simpa [← Equiv.eq_symm_apply] using h σ (ℓ i)).trans
     (Algebra.Etale.algEquivEquivEquivariant (SeparableClosure K)).symm
 
-/-- **The Galois sets of two étale algebras lie in one relabelling orbit exactly when the algebras
-are isomorphic.** -/
+/-- *The Galois sets of two étale algebras lie in one relabelling orbit exactly when the algebras
+are isomorphic.* -/
 theorem ofAlgebra_mem_orbit_ofAlgebra_iff (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K))
     (ℓ' : Fin n ≃ (B →ₐ[K] SeparableClosure K)) :
     ofAlgebra B ℓ' ∈ MulAction.orbit (Equiv.Perm (Fin n)) (ofAlgebra A ℓ) ↔
@@ -117,7 +123,7 @@ theorem ofAlgebra_mem_orbit_ofAlgebra_iff (ℓ : Fin n ≃ (A →ₐ[K] Separabl
   rw [MulAction.mem_orbit_iff, ← (smulEqEquivAlgEquiv ℓ ℓ').nonempty_congr]
   exact ⟨fun ⟨e, he⟩ ↦ ⟨⟨e, he⟩⟩, fun ⟨⟨e, he⟩⟩ ↦ ⟨e, he⟩⟩
 
-/-- **The relabellings fixing the Galois set of an étale algebra are its automorphisms**, in
+/-- *The relabellings fixing the Galois set of an étale algebra are its automorphisms*, in
 number. -/
 theorem natCard_stabilizer_ofAlgebra (ℓ : Fin n ≃ (A →ₐ[K] SeparableClosure K)) :
     Nat.card (MulAction.stabilizer (Equiv.Perm (Fin n)) (ofAlgebra A ℓ)) =

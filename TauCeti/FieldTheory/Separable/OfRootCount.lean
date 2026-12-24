@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A polynomial that attains its degree in distinct roots is separable
 
-A polynomial has at most `natDegree p` roots counted with multiplicity, and at most that many
-distinct ones. If a nonzero polynomial has at least that many *distinct* roots then both bounds
-are equalities: it splits, and none of its roots repeats — which is separability.
+A polynomial has at most $`\operatorname{natDegree}(p)` roots counted with multiplicity, and at most
+that many distinct ones. If a nonzero polynomial has at least that many _distinct_ roots then both
+bounds are equalities: it splits, and none of its roots repeats — which is separability.
 
-No closure assumption is needed: the root count already forces `p` to split; assuming an
+No closure assumption is needed: the root count already forces $`p` to split; assuming an
 algebraically closed field would only be a way of guaranteeing the hypothesis, not of using it.
 
-Mathlib has the corresponding equivalence as `Polynomial.card_rootSet_eq_natDegree_iff_of_splits`,
-phrased with `rootSet` over an extension and with splitting and equality as hypotheses. A counting
-argument supplies none of those: it supplies a lower bound on the number of roots in the field
-itself. This is that form, and it is the shape every root-counting proof of separability ends in.
+Mathlib has the corresponding equivalence as
+{name}`Polynomial.card_rootSet_eq_natDegree_iff_of_splits`, phrased with
+{name (full := Polynomial.rootSet)}`rootSet` over an extension and with splitting and equality as
+hypotheses. A counting argument supplies none of those: it supplies a lower bound on the number of
+roots in the field itself. This is that form, and it is the shape every root-counting proof of
+separability ends in.
 
-The same bound can be read on the root set in any commutative domain `F`-algebra, without assuming
+The same bound can be read on the root set in any commutative domain $`F`-algebra, without assuming
 that the algebra is a field or that the polynomial splits.
 
 ## Main results
 
-* `Polynomial.separable_of_natDegree_le_card_roots`
-* `Polynomial.separable_of_natDegree_le_card_rootSet`
+* {forward}`Polynomial.separable_of_natDegree_le_card_roots`
+* {forward}`Polynomial.separable_of_natDegree_le_card_rootSet`
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace Polynomial
 
 open Finset
 
-/-- **A nonzero polynomial with at least as many distinct roots as its degree is separable.** The
+/-- *A nonzero polynomial with at least as many distinct roots as its degree is separable.* The
 hypothesis is a lower bound because that is what a counting argument gives; the reverse inequality
-always holds, and the two together force `p` to split with distinct roots. -/
+always holds, and the two together force {lean}`p` to split with distinct roots. -/
 theorem separable_of_natDegree_le_card_roots {F : Type*} [Field F] [DecidableEq F]
     {p : F[X]} (hp : p ≠ 0) (h : p.natDegree ≤ #p.roots.toFinset) : p.Separable := by
   -- The chain `p.natDegree ≤ #p.roots.toFinset ≤ p.roots.card ≤ p.natDegree` forces both

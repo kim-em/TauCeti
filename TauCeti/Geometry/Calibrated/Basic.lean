@@ -14,41 +14,45 @@ public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth calibrations on Riemannian manifolds
 
-A **calibration** on a Riemannian manifold `(M, g)` is a smooth closed real `k`-form `φ` whose
-pointwise comass is at most `1`, meaning `|φ_x(v)| ≤ 1` for every `g_x`-orthonormal `k`-frame `v`
-of `T_x M`. In positive degree this is equivalent to the one-sided bound `φ_x(v) ≤ 1` on
-orthonormal frames; in degree zero a calibration is a locally constant function taking values in
-`[-1, 1]`. Calibrations are preserved under pullback along smooth immersions (for the pulled-back
-metric), restriction to open submanifolds, and Riemannian isometries.
+A *calibration* on a Riemannian manifold $`(M, g)` is a smooth closed real $`k`-form $`\varphi`
+whose pointwise comass is at most $`1`, meaning $`|\varphi_x(v)| \le 1` for every $`g_x`-orthonormal
+$`k`-frame $`v` of $`T_x M`. In positive degree this is equivalent to the one-sided bound
+$`\varphi_x(v) \le 1` on orthonormal frames; in degree zero a calibration is a locally constant
+function taking values in $`[-1, 1]`. Calibrations are preserved under pullback along smooth
+immersions (for the pulled-back metric), restriction to open submanifolds, and Riemannian
+isometries.
 
 ## Main definitions
 
-* `TauCeti.IsCalibration`: a smooth closed real `k`-form of pointwise comass at most `1`.
+* {forward}`TauCeti.IsCalibration`: a smooth closed real $`k`-form of pointwise comass at most $`1`.
 
 ## Main results
 
-* `TauCeti.isCalibration_iff_opNorm_le_one`: equivalence with the operator-norm comass bound
-  `‖φ x‖ ≤ 1` in the metric inner product.
-* `TauCeti.isCalibration_iff_apply_le_one`: in positive degree, the one-sided bound `φ_x(v) ≤ 1`
-  on orthonormal frames suffices.
-* `TauCeti.isCalibration_iff_isLocallyConstant_and_abs_apply_le_one`: degree-zero calibrations are
-  locally constant functions into `[-1, 1]`.
-* `TauCeti.IsCalibration.mpullback_of_inner_eq`, `TauCeti.IsCalibration.pullback`,
-  `TauCeti.IsCalibration.restrictOpenTangentSpace`,
-  `TauCeti.IsCalibration.mpullback_riemannianIsometry`, and
-  `TauCeti.isCalibration_mpullback_riemannianIsometry_iff`: functoriality under metric-preserving
-  smooth maps, immersions, open restriction, and Riemannian isometries.
+* {forward}`TauCeti.isCalibration_iff_opNorm_le_one`: equivalence with the operator-norm comass
+  bound $`\|\varphi x\| \le 1` in the metric inner product.
+* {forward}`TauCeti.isCalibration_iff_apply_le_one`: in positive degree, the one-sided bound
+  $`\varphi_x(v) \le 1` on orthonormal frames suffices.
+* {forward}`TauCeti.isCalibration_iff_isLocallyConstant_and_abs_apply_le_one`: degree-zero
+  calibrations are locally constant functions into $`[-1, 1]`.
+* {forward}`TauCeti.IsCalibration.mpullback_of_inner_eq`, {forward}`TauCeti.IsCalibration.pullback`,
+  {forward}`TauCeti.IsCalibration.restrictOpenTangentSpace`,
+  {forward}`TauCeti.IsCalibration.mpullback_riemannianIsometry`, and
+  {forward}`TauCeti.isCalibration_mpullback_riemannianIsometry_iff`: functoriality under
+  metric-preserving smooth maps, immersions, open restriction, and Riemannian isometries.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. **148** (1982), 47–157,
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. *148* (1982), 47–157,
   Definition II.4.1.
-* D. Joyce, *Lectures on special Lagrangian geometry*, in *Global Theory of Minimal Surfaces*,
-  Clay Math. Proc. **2** (2005), arXiv:math/0111111v3, Definition 2.1.
+* D. Joyce, _Lectures on special Lagrangian geometry_, in _Global Theory of Minimal Surfaces_,
+  Clay Math. Proc. *2* (2005), arXiv:math/0111111v3, Definition 2.1.
 -/
 
 public section
@@ -68,17 +72,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M]
 
-/-- A smooth calibration for the smooth Riemannian metric `g` on `M`: a smooth closed real
-`k`-form `φ` of comass at most one at every point, that is `|φ_x(v)| ≤ 1` for every
-`g_x`-orthonormal frame `v` of `T_x M`. In degree zero this is a locally constant function with
-values in `[-1, 1]`. -/
+/-- A smooth calibration for the smooth Riemannian metric {lean}`g` on {lean}`M`: a smooth closed
+real {lean}`k`-form {lean}`φ` of comass at most one at every point, that is $`|\varphi_x(v)| \le 1`
+for every $`g_x`-orthonormal frame $`v` of $`T_x M`. In degree zero this is a locally constant
+function with values in $`[-1, 1]`. -/
 def IsCalibration (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {k : ℕ}
     (φ : RoughForm I M ℝ k) : Prop :=
   IsSmoothForm I ∞ φ ∧ mextDeriv φ = 0 ∧
     ∀ x (v : Fin k → TangentSpace I x),
       (∀ i j, g.inner x (v i) (v j) = if i = j then 1 else 0) → |φ x v| ≤ 1
 
-/-- Unfolding characterization of `IsCalibration`. -/
+/-- Unfolding characterization of {name}`IsCalibration`. -/
 theorem isCalibration_iff (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {k : ℕ} (φ : RoughForm I M ℝ k) :
     IsCalibration g φ ↔ IsSmoothForm I ∞ φ ∧ mextDeriv φ = 0 ∧
@@ -97,24 +101,25 @@ theorem isSmoothForm (hφ : IsCalibration g φ) : IsSmoothForm I ∞ φ := hφ.1
 /-- A calibration is closed. -/
 theorem mextDeriv_eq_zero (hφ : IsCalibration g φ) : mextDeriv φ = 0 := hφ.2.1
 
-/-- At every point, a calibration evaluates to at most `1` in absolute value on every
-`g`-orthonormal frame. -/
+/-- At every point, a calibration evaluates to at most $`1` in absolute value on every
+{lean}`g`-orthonormal frame. -/
 theorem abs_apply_le_one (hφ : IsCalibration g φ) (x : M) (v : Fin k → TangentSpace I x)
     (hv : ∀ i j, g.inner x (v i) (v j) = if i = j then 1 else 0) : |φ x v| ≤ 1 :=
   hφ.2.2 x v hv
 
-/-- At every point, a calibration evaluates to at most `1` on every `g`-orthonormal frame. -/
+/-- At every point, a calibration evaluates to at most $`1` on every {lean}`g`-orthonormal frame. -/
 theorem apply_le_one (hφ : IsCalibration g φ) (x : M) (v : Fin k → TangentSpace I x)
     (hv : ∀ i j, g.inner x (v i) (v j) = if i = j then 1 else 0) : φ x v ≤ 1 :=
   (le_abs_self _).trans (hφ.abs_apply_le_one x v hv)
 
-/-- At every point, a calibration evaluates to at least `-1` on every `g`-orthonormal frame. -/
+/-- At every point, a calibration evaluates to at least $`-1` on every {lean}`g`-orthonormal frame.
+-/
 theorem neg_one_le_apply (hφ : IsCalibration g φ) (x : M) (v : Fin k → TangentSpace I x)
     (hv : ∀ i j, g.inner x (v i) (v j) = if i = j then 1 else 0) : -1 ≤ φ x v :=
   neg_le_of_abs_le (hφ.abs_apply_le_one x v hv)
 
-/-- With `g` installed as the Riemannian bundle metric, a calibration has operator norm at most
-`1` at every point. -/
+/-- With {lean}`g` installed as the Riemannian bundle metric, a calibration has operator norm at
+most $`1` at every point. -/
 theorem opNorm_le_one (hφ : IsCalibration g φ) (x : M) :
     letI : RiemannianBundle (fun y : M ↦ TangentSpace I y) := ⟨g.toRiemannianMetric⟩
     ‖φ x‖ ≤ 1 := by
@@ -138,7 +143,7 @@ protected theorem neg (hφ : IsCalibration g φ) : IsCalibration g (-φ) :=
 end IsCalibration
 
 /-- A smooth closed form is a calibration exactly when its pointwise operator norm (comass) in
-the Riemannian metric `g` is at most `1` everywhere. -/
+the Riemannian metric {lean}`g` is at most $`1` everywhere. -/
 theorem isCalibration_iff_opNorm_le_one
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {k : ℕ} (φ : RoughForm I M ℝ k) :
@@ -161,8 +166,8 @@ theorem isCalibration_neg_iff
     IsCalibration g (-φ) ↔ IsCalibration g φ :=
   ⟨fun h ↦ by simpa using h.neg, IsCalibration.neg⟩
 
-/-- In positive degree, the absolute comass bound `|φ_x(v)| ≤ 1` in `IsCalibration` is
-equivalent to the one-sided bound `φ_x(v) ≤ 1` on orthonormal frames. -/
+/-- In positive degree, the absolute comass bound $`|\varphi_x(v)| \le 1` in {name}`IsCalibration`
+is equivalent to the one-sided bound $`\varphi_x(v) \le 1` on orthonormal frames. -/
 theorem isCalibration_iff_apply_le_one [NeZero k]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (φ : RoughForm I M ℝ k) :
@@ -187,7 +192,7 @@ theorem isCalibration_iff_apply_le_one [NeZero k]
   have hbound := hle x v' hv'
   linarith
 
-/-- In degree zero, a calibration is a locally constant function with values in `[-1, 1]`. -/
+/-- In degree zero, a calibration is a locally constant function with values in $`[-1, 1]`. -/
 theorem isCalibration_iff_isLocallyConstant_and_abs_apply_le_one
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (φ : RoughForm I M ℝ 0) :

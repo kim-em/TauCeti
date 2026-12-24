@@ -7,23 +7,29 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import TauCeti.RingTheory.Kaehler.FormallyEtale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials of a rational function field
 
-The rational function field `k(X)` is a localization of the polynomial ring `k[X]`, hence formally
-étale over `k[X]`. Base-changing Mathlib's polynomial differential basis along `k[X] → k(X)` shows
-that `Ω[k(X)⁄k]` is free of rank one over `k(X)` with basis `d X`, and in particular `d X ≠ 0`.
+The rational function field $`k(X)` is a localization of the polynomial ring $`k[X]`, hence formally
+étale over $`k[X]`. Base-changing Mathlib's polynomial differential basis along $`k[X] \to k(X)`
+shows that $`\Omega_{k(X)/k}` is free of rank one over $`k(X)` with basis $`d X`, and in particular
+$`d X \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.kaehlerBasisRatFunc`: `d X` is a basis of `Ω[k(X)⁄k]`.
+* {forward}`TauCeti.kaehlerBasisRatFunc`: $`d X` is a basis of $`\Omega_{k(X)/k}`.
 
 ## Main results
 
-* `TauCeti.kaehlerBasisRatFunc_apply`: evaluating `kaehlerBasisRatFunc` gives
-  `D k (RatFunc k) RatFunc.X`.
-* `TauCeti.RatFunc.D_X_ne_zero`: `D k (RatFunc k) RatFunc.X ≠ 0`.
+* {forward}`TauCeti.kaehlerBasisRatFunc_apply`: evaluating
+  {forward (full := TauCeti.kaehlerBasisRatFunc)}`kaehlerBasisRatFunc` gives
+  {name}`KaehlerDifferential.D` applied to $`k`, {name}`RatFunc` $`k` and {name}`RatFunc.X`.
+* {forward}`TauCeti.RatFunc.D_X_ne_zero`: {name}`KaehlerDifferential.D` applied to $`k`,
+  {name}`RatFunc` $`k` and {name}`RatFunc.X` is nonzero.
 -/
 
 public section
@@ -38,8 +44,8 @@ open scoped nonZeroDivisors
 
 variable (k : Type*) [Field k]
 
-/-- `d X` is a basis of the module of Kähler differentials of the rational function field
-`k(X)` over `k`. -/
+/-- $`d X` is a basis of the module of Kähler differentials of the rational function field
+$`k(X)` over {lean}`k`. -/
 def kaehlerBasisRatFunc : Basis Unit (RatFunc k) Ω[RatFunc k⁄k] :=
   haveI : Algebra.FormallyEtale k[X] (RatFunc k) :=
     Algebra.FormallyEtale.of_isLocalization (Rₘ := RatFunc k) (k[X])⁰

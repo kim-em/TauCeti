@@ -9,37 +9,46 @@ public import TauCeti.Analysis.Convex.StdSimplex.ProbabilitySimplex
 import TauCeti.Data.Finset.Update
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected utilities and correlated equilibria
 
-In a finite game, the players `N` choose actions `A i`, and `u i a` is the utility of player `i`
-at the action profile `a : ∀ i, A i`. A mixed profile `σ : ∀ i, A i → ℝ` gives player `i` the
-expected utility `∑ a, (∏ j, σ j (a j)) * u i a`. A correlated distribution is a point `μ` of the
-simplex on the action profiles. It is a correlated equilibrium (Aumann) if no player gains more
-than its tolerance `ε i` in expectation by replacing each recommended action `a i` by `φ (a i)`,
-and a coarse correlated equilibrium (Hart and Mas-Colell, after Hannan) if this holds for the
-constant replacements.
+In a finite game, the players $`N` choose actions $`A(i)`, and $`u(i, a)` is the utility of player
+$`i` at the action profile $`a \in \prod_i A(i)`. A mixed profile
+$`\sigma : \forall i,\ A(i) \to \mathbb{R}` gives player $`i` the expected utility
+$`\sum_a \left(\prod_j \sigma(j, a(j))\right) u(i, a)`. A correlated distribution is a point $`\mu`
+of the simplex on the action profiles. It is a correlated equilibrium (Aumann) if no player gains
+more than its tolerance $`\varepsilon i` in expectation by replacing each recommended action $`a(i)`
+by $`\varphi(a(i))`, and a coarse correlated equilibrium (Hart and Mas-Colell, after Hannan) if this
+holds for the constant replacements.
 
 ## Main definitions
 
-* `TauCeti.expectedUtility u σ i`: the expected utility of player `i` under the mixed profile `σ`.
-* `TauCeti.IsCoarseCorrelatedEq u μ ε` and `TauCeti.IsCorrelatedEq u μ ε`: coarse correlated and
-  correlated equilibria with per-player tolerances `ε`.
+* {forward}`TauCeti.expectedUtility` applied to u, σ and i: the expected utility of player $`i`
+  under the mixed profile $`\sigma`.
+* {forward}`TauCeti.IsCoarseCorrelatedEq` and {forward}`TauCeti.IsCorrelatedEq`, applied to
+  utilities $`u`, a distribution $`\mu` and tolerances $`\varepsilon`: coarse correlated and
+  correlated equilibria with per-player tolerances $`\varepsilon`.
 
 ## Main statements
 
-* `TauCeti.expectedUtility_pi_single`: at a pure profile, the expected utility is the utility.
-* `TauCeti.IsCorrelatedEq.isCoarseCorrelatedEq`: a correlated equilibrium is coarse correlated.
-* `TauCeti.sum_prod_mul_update_eq`: the expected utility of a replacement `φ` of the actions of
-  player `i` is the `σ i`-average of the expected utilities of the pure deviations `φ c`.
+* {forward}`TauCeti.expectedUtility_pi_single`: at a pure profile, the expected utility is the
+  utility.
+* {forward}`TauCeti.IsCorrelatedEq.isCoarseCorrelatedEq`: a correlated equilibrium is coarse
+  correlated.
+* {forward}`TauCeti.sum_prod_mul_update_eq`: the expected utility of a replacement $`\varphi` of the
+  actions of player $`i` is the $`\sigma i`-average of the expected utilities of the pure deviations
+  $`\varphi c`.
 
 ## References
 
-* R. J. Aumann, *Subjectivity and correlation in randomized strategies*, J. Math. Econom. **1**
+* R. J. Aumann, _Subjectivity and correlation in randomized strategies_, J. Math. Econom. *1*
   (1974), 67-96, Section 3, for correlated equilibria.
-* S. Hart and A. Mas-Colell, *A simple adaptive procedure leading to correlated equilibrium*,
-  Econometrica **68** (2000), 1127-1150, Section 4(c), for the coarse notion, which they
+* S. Hart and A. Mas-Colell, _A simple adaptive procedure leading to correlated equilibrium_,
+  Econometrica *68* (2000), 1127-1150, Section 4(c), for the coarse notion, which they
   attribute to Hannan.
 -/
 
@@ -55,37 +64,38 @@ section Game
 
 variable [Fintype N] [DecidableEq N] [∀ i, Fintype (A i)]
 
-/-- The expected utility of player `i` under the mixed profile `σ`. -/
+/-- The expected utility of player {lean}`i` under the mixed profile {lean}`σ`. -/
 noncomputable def expectedUtility (u : N → (∀ i, A i) → ℝ) (σ : ∀ i, A i → ℝ) (i : N) : ℝ :=
   ∑ a : ∀ j, A j, (∏ j, σ j (a j)) * u i a
 
-/-- The expected utility is the sum over the action profiles `a` of the probability
-`∏ j, σ j (a j)` of `a` times the utility `u i a`. -/
+/-- The expected utility is the sum over the action profiles $`a` of the probability
+$`\prod_j \sigma(j, a(j))` of $`a` times the utility $`u(i, a)`. -/
 theorem expectedUtility_def (u : N → (∀ i, A i) → ℝ) (σ : ∀ i, A i → ℝ) (i : N) :
     expectedUtility u σ i = ∑ a : ∀ j, A j, (∏ j, σ j (a j)) * u i a :=
   (rfl)
 
-/-- `μ` is a coarse correlated equilibrium with per-player tolerances `ε`: it is a distribution on
-the action profiles, and no player `i` gains more than `ε i` by a constant deviation `b`. -/
+/-- {lean}`μ` is a coarse correlated equilibrium with per-player tolerances {lean}`ε`: it is a
+distribution on the action profiles, and no player $`i` gains more than $`\varepsilon i` by a
+constant deviation $`b`. -/
 def IsCoarseCorrelatedEq (u : N → (∀ i, A i) → ℝ) (μ : (∀ i, A i) → ℝ) (ε : N → ℝ) : Prop :=
   μ ∈ simplex (∀ i, A i) ∧
     ∀ i, ∀ b : A i, ∑ a, μ a * u i (Function.update a i b) ≤ ∑ a, μ a * u i a + ε i
 
-/-- `μ` is a correlated equilibrium with per-player tolerances `ε`: it is a distribution on the
-action profiles, and no player `i` gains more than `ε i` by replacing each recommended action
-`a i` by `φ (a i)`. -/
+/-- {lean}`μ` is a correlated equilibrium with per-player tolerances {lean}`ε`: it is a distribution
+on the action profiles, and no player $`i` gains more than $`\varepsilon i` by replacing each
+recommended action $`a(i)` by $`\varphi(a(i))`. -/
 def IsCorrelatedEq (u : N → (∀ i, A i) → ℝ) (μ : (∀ i, A i) → ℝ) (ε : N → ℝ) : Prop :=
   μ ∈ simplex (∀ i, A i) ∧
     ∀ i, ∀ φ : A i → A i,
       ∑ a, μ a * u i (Function.update a i (φ (a i))) ≤ ∑ a, μ a * u i a + ε i
 
-/-- Unfolds `IsCoarseCorrelatedEq` into its two conditions. -/
+/-- Unfolds {name}`IsCoarseCorrelatedEq` into its two conditions. -/
 theorem isCoarseCorrelatedEq_iff {u : N → (∀ i, A i) → ℝ} {μ : (∀ i, A i) → ℝ} {ε : N → ℝ} :
     IsCoarseCorrelatedEq u μ ε ↔ μ ∈ simplex (∀ i, A i) ∧
       ∀ i, ∀ b : A i, ∑ a, μ a * u i (Function.update a i b) ≤ ∑ a, μ a * u i a + ε i :=
   Iff.rfl
 
-/-- Unfolds `IsCorrelatedEq` into its two conditions. -/
+/-- Unfolds {name}`IsCorrelatedEq` into its two conditions. -/
 theorem isCorrelatedEq_iff {u : N → (∀ i, A i) → ℝ} {μ : (∀ i, A i) → ℝ} {ε : N → ℝ} :
     IsCorrelatedEq u μ ε ↔ μ ∈ simplex (∀ i, A i) ∧
       ∀ i, ∀ φ : A i → A i,
@@ -103,8 +113,8 @@ section Deviation
 
 variable [∀ i, DecidableEq (A i)]
 
-/-- At the pure profile that plays `a j` for each player `j`, the expected utility of player `i`
-is its utility `u i a`. -/
+/-- At the pure profile that plays $`a(j)` for each player $`j`, the expected utility of player
+{lean}`i` is its utility {lean}`u i a`. -/
 @[simp]
 theorem expectedUtility_pi_single (u : N → (∀ i, A i) → ℝ) (a : ∀ i, A i) (i : N) :
     expectedUtility u (fun j ↦ Pi.single (a j) 1) i = u i a := by
@@ -115,8 +125,8 @@ theorem expectedUtility_pi_single (u : N → (∀ i, A i) → ℝ) (a : ∀ i, A
     rw [prod_eq_zero (mem_univ j) (Pi.single_eq_of_ne hj 1), zero_mul]
   · simp
 
-/-- The expected utility of player `i` when it plays the pure strategy `d` against the mixed
-profile `σ` of the other players. -/
+/-- The expected utility of player {lean}`i` when it plays the pure strategy {lean}`d` against the
+mixed profile {lean}`σ` of the other players. -/
 theorem expectedUtility_update_single (u : N → (∀ i, A i) → ℝ) (σ : ∀ i, A i → ℝ) (i : N)
     (d : A i) : expectedUtility u (update σ i (Pi.single d 1)) i =
       ∑ a with a i = d, (∏ j ∈ univ.erase i, σ j (a j)) * u i a := by
@@ -129,9 +139,9 @@ theorem expectedUtility_update_single (u : N → (∀ i, A i) → ℝ) (σ : ∀
   rw [hprod, Pi.single_apply]
   split_ifs <;> simp only [one_mul, zero_mul]
 
-/-- The expected utility of player `i` after it replaces each action `c` by `φ c`, under the
-product of the mixed profile `σ`, is the `σ i`-average of the utilities of the pure deviations
-`φ c` against the other players. -/
+/-- The expected utility of player {lean}`i` after it replaces each action $`c` by $`\varphi c`,
+under the product of the mixed profile {lean}`σ`, is the {lean}`σ i`-average of the utilities of the
+pure deviations $`\varphi c` against the other players. -/
 theorem sum_prod_mul_update_eq (u : N → (∀ i, A i) → ℝ) (σ : ∀ i, A i → ℝ) (i : N)
     (φ : A i → A i) :
     ∑ a, (∏ j, σ j (a j)) * u i (update a i (φ (a i))) =

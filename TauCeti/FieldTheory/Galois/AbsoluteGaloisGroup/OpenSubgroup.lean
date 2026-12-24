@@ -8,29 +8,33 @@ module
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import TauCeti.FieldTheory.Normal.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite separable subextensions and open fixing subgroups
 
-In a normal extension `Ω/K`, a separable intermediate field has an open fixing subgroup
-exactly when it is finite over `K`. This criterion follows from
-`IntermediateField.finrank_eq_fixingSubgroup_index_of_normal` in
-`TauCeti.FieldTheory.Normal.Embeddings`. Hence the finite intermediate fields of a separable
-`L/K` inside `Ω` correspond, reversing inclusion, to the open subgroups of `Gal(Ω/K)` containing
-`L.fixingSubgroup`.
+In a normal extension $`\Omega/K`, a separable intermediate field has an open fixing subgroup
+exactly when it is finite over $`K`. This criterion follows from
+{name}`IntermediateField.finrank_eq_fixingSubgroup_index_of_normal` in
+{module}`TauCeti.FieldTheory.Normal.Embeddings`. Hence the finite intermediate fields of a separable
+$`L/K` inside $`\Omega` correspond, reversing inclusion, to the open subgroups of
+$`\operatorname{Gal}(\Omega/K)` containing {name}`IntermediateField.fixingSubgroup` of $`L`.
 
 The inverse takes the separable part of the fixed field. This is essential over an imperfect
 base: the full fixed field in an algebraic closure can contain purely inseparable elements.
 The correspondence therefore applies in particular to Mathlib's algebraic-closure model of
-the absolute Galois group, without assuming that `K` is perfect or that `L/K` is finite.
+the absolute Galois group, without assuming that $`K` is perfect or that $`L/K` is finite.
 
-The subfield of an intermediate field `L` fixed by a subgroup `N` has fixing subgroup
-`N ⊔ L.fixingSubgroup` as soon as that subgroup is closed
-(`IntermediateField.fixingSubgroup_fixedField_inf`). For a separable `L` and `N ⊔ L.fixingSubgroup`
-open, that subfield is therefore the finite subextension of `L/K` the correspondence attaches to
-this open subgroup.
+The subfield of an intermediate field $`L` fixed by a subgroup $`N` has fixing subgroup
+$`N \sqcup H`, where $`H` is the {name}`IntermediateField.fixingSubgroup` of $`L`, as soon as that
+subgroup is closed ({forward}`IntermediateField.fixingSubgroup_fixedField_inf`). For a separable
+$`L` and $`N \sqcup H`, where $`H` is the {name}`IntermediateField.fixingSubgroup` of $`L`, open,
+that subfield is therefore the finite subextension of $`L/K` the correspondence attaches to this
+open subgroup.
 
-This refines `TauCeti.intermediateFieldEquivClosedSubgroup`, using its fixed-field identities
+This refines {name}`TauCeti.intermediateFieldEquivClosedSubgroup`, using its fixed-field identities
 and restriction to the separable closure, as in the fundamental theorem of infinite Galois theory.
 -/
 
@@ -65,8 +69,9 @@ theorem finiteDimensional_fixedField_inf_separableClosure_of_isOpen
     TauCeti.fixingSubgroup_fixedField (Subgroup.isClosed_of_isOpen H hH)]
   exact hH
 
-/-- **The separable part of the fixed field of `N ⊔ Gal(Ω/L)`** is the separable part of the
-subfield of `L` fixed by `N`, for any intermediate field `L` and subgroup `N` of `Gal(Ω/K)`. -/
+/-- *The separable part of the fixed field of $`N \sqcup \operatorname{Gal}(\Omega/L)`* is the
+separable part of the subfield of {lean}`L` fixed by {lean}`N`, for any intermediate field {lean}`L`
+and subgroup {lean}`N` of $`\operatorname{Gal}(\Omega/K)`. -/
 theorem fixedField_sup_fixingSubgroup_inf_separableClosure (N : Subgroup Gal(Ω/K))
     (L : IntermediateField K Ω) :
     fixedField (N ⊔ L.fixingSubgroup) ⊓ separableClosure K Ω =
@@ -74,9 +79,11 @@ theorem fixedField_sup_fixingSubgroup_inf_separableClosure (N : Subgroup Gal(Ω/
   rw [Subgroup.fixedField_sup, inf_assoc, inf_assoc, ← fixingSubgroup_inf_separableClosure L,
     fixedField_fixingSubgroup_inf_separableClosure inf_le_right]
 
-/-- **The fixing subgroup of the subfield of `L` fixed by `N`** is `N ⊔ Gal(Ω/L)`, for an
-intermediate field `L` of a normal extension and a subgroup `N` of `Gal(Ω/K)` such that
-`N ⊔ Gal(Ω/L)` is closed. When `N` is normal this is the product `N · Gal(Ω/L)`. -/
+/-- *The fixing subgroup of the subfield of {lean}`L` fixed by {lean}`N`* is
+$`N \sqcup \operatorname{Gal}(\Omega/L)`, for an intermediate field {lean}`L` of a normal extension
+and a subgroup {lean}`N` of $`\operatorname{Gal}(\Omega/K)` such that
+$`N \sqcup \operatorname{Gal}(\Omega/L)` is closed. When {lean}`N` is normal this is the product
+$`N \cdot \operatorname{Gal}(\Omega/L)`. -/
 theorem fixingSubgroup_fixedField_inf {N : Subgroup Gal(Ω/K)} {L : IntermediateField K Ω}
     (hN : IsClosed ((N ⊔ L.fixingSubgroup : Subgroup Gal(Ω/K)) : Set Gal(Ω/K))) :
     (fixedField N ⊓ L).fixingSubgroup = N ⊔ L.fixingSubgroup := by
@@ -86,9 +93,10 @@ theorem fixingSubgroup_fixedField_inf {N : Subgroup Gal(Ω/K)} {L : Intermediate
 
 variable (L : IntermediateField K Ω) [Algebra.IsSeparable K L]
 
-/-- Finite intermediate fields contained in a separable `L/K` correspond, reversing inclusion,
-to the open subgroups of `Gal(Ω/K)` containing `L.fixingSubgroup`. This uses only normality of
-`Ω/K`; in particular it applies to an algebraic closure in every characteristic. -/
+/-- Finite intermediate fields contained in a separable $`L/K` correspond, reversing inclusion, to
+the open subgroups of $`\operatorname{Gal}(\Omega/K)` containing {lean}`L.fixingSubgroup`. This uses
+only normality of $`\Omega/K`; in particular it applies to an algebraic closure in every
+characteristic. -/
 def finiteSubextensionEquivOpenSubgroup :
     {M : IntermediateField K Ω // M ≤ L ∧ FiniteDimensional K M} ≃o
       {U : OpenSubgroup Gal(Ω/K) // L.fixingSubgroup ≤ U.toSubgroup}ᵒᵈ where

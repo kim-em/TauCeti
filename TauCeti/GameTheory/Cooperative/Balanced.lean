@@ -14,6 +14,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Balanced coalition weights
 
@@ -28,8 +30,8 @@ the sum of a weight in this slice and a nonnegative weight supported at the empt
 
 ## References
 
-* L. S. Shapley, *On balanced sets and cores*, RAND RM-4601-PR (1965), Section 1.
-* K. Jain and M. Mahdian, *Cost sharing*, in *Algorithmic game theory* (2007), Definition 15.5.
+* L. S. Shapley, _On balanced sets and cores_, RAND RM-4601-PR (1965), Section 1.
+* K. Jain and M. Mahdian, _Cost sharing_, in _Algorithmic game theory_ (2007), Definition 15.5.
 -/
 
 public section
@@ -154,7 +156,7 @@ theorem isBalanced_iff_of_isEmpty [IsEmpty ι] {w : Finset ι → ℝ} :
   · intro h
     exact ⟨fun S ↦ by rw [Subsingleton.elim S ∅]; exact h, fun i ↦ isEmptyElim i⟩
 
-/-- Giving every coalition of size `k` the reciprocal of the number of such coalitions
+/-- Giving every coalition of size {lean}`k` the reciprocal of the number of such coalitions
 containing a fixed player produces balanced weights. -/
 theorem isBalanced_card {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ Fintype.card ι) :
     IsBalanced (fun S : Finset ι ↦

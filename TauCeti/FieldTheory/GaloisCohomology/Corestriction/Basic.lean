@@ -9,49 +9,62 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.ConjugateSubgroups
 public import TauCeti.FieldTheory.GaloisCohomology.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Conjugation
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.IndexTwo.EvensConj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction across a finite extension of fields
 
-A finite extension `L/K` and an embedding `σ : L →ₐ[K] Kˢ` identify `G_L` with the open
-subgroup `galoisSubgroup K L σ` of `G_K`, of index `[L : K]`. This file defines corestriction
-`Hⁿ(G_L, 𝔽₂) ⟶ Hⁿ(G_K, 𝔽₂)` along `L/K`, with trivial `𝔽₂` coefficients and in every degree, as
-the transport along `galoisF2Iso K L σ` followed by all-degree corestriction at
-`galoisSubgroup K L σ`. It is the companion of `TauCeti.galoisRes`, and the two satisfy
-`cor ∘ res = [L : K]`.
+A finite extension $`L/K` and an embedding $`\sigma \colon L \to K^s` over $`K` identify $`G_L` with
+the open subgroup $`\operatorname{galoisSubgroup}(K, L, \sigma)` of $`G_K`, of index $`[L : K]`.
+This file defines corestriction $`H^n(G_L, \mathbb{F}_2) \longrightarrow H^n(G_K, \mathbb{F}_2)`
+along $`L/K`, with trivial $`\mathbb{F}_2` coefficients and in every degree, as the transport along
+$`\operatorname{galoisF2Iso}(K, L, \sigma)` followed by all-degree corestriction at
+$`\operatorname{galoisSubgroup}(K, L, \sigma)`. It is the companion of {name}`TauCeti.galoisRes`,
+and the two satisfy $`\operatorname{cor} \circ \operatorname{res} = [L : K]`.
 
-The composite the other way round, `res ∘ cor`, is the identity plus the endomorphism
-`galoisConj`. For a quadratic extension the double-coset formula makes `galoisConj` conjugation by
-the nontrivial coset of `G_L` in `G_K`; it is written through `res ∘ cor` rather than through an
-element of that coset, so no such element is chosen.
+The composite the other way round, $`\operatorname{res} \circ \operatorname{cor}`, is the identity
+plus the endomorphism {forward (full := TauCeti.galoisConj)}`galoisConj`. For a quadratic extension
+the double-coset formula makes {forward (full := TauCeti.galoisConj)}`galoisConj` conjugation by the
+nontrivial coset of $`G_L` in $`G_K`; it is written through
+$`\operatorname{res} \circ \operatorname{cor}` rather than through an element of that coset, so no
+such element is chosen.
 
-Neither map depends on `σ`: another embedding changes the open subgroup and its identification
-with `G_L` by conjugation by an element of `G_K`, and corestriction is invariant under conjugation
-(`TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`). So `galoisCor` and `galoisConj`
-are attached to `L/K` alone.
+Neither map depends on $`\sigma`: another embedding changes the open subgroup and its identification
+with $`G_L` by conjugation by an element of $`G_K`, and corestriction is invariant under conjugation
+({name}`TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`). So
+{forward (full := TauCeti.galoisCor)}`galoisCor` and
+{forward (full := TauCeti.galoisConj)}`galoisConj` are attached to $`L/K` alone.
 
 ## Main definitions
 
-* `TauCeti.galoisCor`: corestriction from `G_L` to `G_K` on `𝔽₂`-cohomology.
-* `TauCeti.galoisConj`: the endomorphism `res ∘ cor - id` of the `𝔽₂`-cohomology of `G_L`.
+* {forward}`TauCeti.galoisCor`: corestriction from $`G_L` to $`G_K` on $`\mathbb{F}_2`-cohomology.
+* {forward}`TauCeti.galoisConj`: the endomorphism
+  $`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` of the
+  $`\mathbb{F}_2`-cohomology of $`G_L`.
 
 ## Main results
 
-* `TauCeti.galoisRes_comp_galoisCor`, `TauCeti.galoisCor_galoisRes`: restriction followed by
-  corestriction is multiplication by the degree `[L : K]`.
-* `TauCeti.galoisCor_comp_galoisRes`, `TauCeti.galoisRes_galoisCor`: corestriction followed by
-  restriction is `y ↦ y + galoisConj y`.
-* `TauCeti.galoisConj_galoisRes`: on a restricted class, `galoisConj` is multiplication by
-  `[L : K] - 1`.
-* `TauCeti.galoisConj_evensConj`: for a quadratic extension, `galoisConj` is the conjugation
-  `OpenSubgroup.evensConj` of the index-two subgroup `galoisSubgroup K L σ`, read through
-  `galoisF2Iso`.
-* `TauCeti.galoisCor_embedding_independent`, `TauCeti.galoisConj_embedding_independent`:
-  corestriction and `galoisConj` do not depend on the embedding of `L` into `Kˢ`.
+* {forward}`TauCeti.galoisRes_comp_galoisCor`, {forward}`TauCeti.galoisCor_galoisRes`: restriction
+  followed by corestriction is multiplication by the degree $`[L : K]`.
+* {forward}`TauCeti.galoisCor_comp_galoisRes`, {forward}`TauCeti.galoisRes_galoisCor`: corestriction
+  followed by restriction is $`y \mapsto y + \operatorname{galoisConj}(y)`.
+* {forward}`TauCeti.galoisConj_galoisRes`: on a restricted class,
+  {forward (full := TauCeti.galoisConj)}`galoisConj` is multiplication by $`[L : K] - 1`.
+* {forward}`TauCeti.galoisConj_evensConj`: for a quadratic extension,
+  {forward (full := TauCeti.galoisConj)}`galoisConj` is the conjugation
+  {name}`OpenSubgroup.evensConj` of the index-two subgroup
+  $`\operatorname{galoisSubgroup}(K, L, \sigma)`, read through
+  {forward_lean (ns := TauCeti)}`galoisF2Iso`.
+* {forward}`TauCeti.galoisCor_embedding_independent`,
+  {forward}`TauCeti.galoisConj_embedding_independent`: corestriction and
+  {forward (full := TauCeti.galoisConj)}`galoisConj` do not depend on the embedding of $`L` into
+  $`K^s`.
 
 ## Reference
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Chapter I, §5, and (1.5.7), for corestriction through the open subgroup associated to a finite
   extension.
 -/
@@ -69,9 +82,9 @@ universe u
 variable (K : Type u) [Field K] (L : Type u) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K) [FiniteDimensional K L]
 
-/-- Corestriction on `𝔽₂`-cohomology for the finite extension `L/K`, relative to `σ`.
-It is the canonical identification of `G_L` with `galoisSubgroup K L σ`, followed by
-corestriction from that open subgroup to `G_K`. -/
+/-- Corestriction on $`\mathbb{F}_2`-cohomology for the finite extension $`L/K`, relative to
+{lean}`σ`. It is the canonical identification of $`G_L` with {lean}`galoisSubgroup K L σ`, followed
+by corestriction from that open subgroup to $`G_K`. -/
 def galoisCor (n : ℕ) :
     continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L)) ⟶
       continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K)) :=
@@ -96,14 +109,16 @@ theorem galoisF2Iso_hom_comp_galoisCor (n : ℕ) :
         (galoisSubgroup K L σ).isOpen n := by
   rw [galoisCor_def, Iso.hom_inv_id_assoc]
 
-/-- **`cor ∘ res = [L : K]`** on `𝔽₂`-cohomology, in every degree (NSW (1.5.7)). -/
+/-- *$`\operatorname{cor} \circ \operatorname{res} = [L : K]`* on $`\mathbb{F}_2`-cohomology, in
+every degree (NSW (1.5.7)). -/
 theorem galoisRes_comp_galoisCor (n : ℕ) :
     galoisRes K L σ n ≫ galoisCor K L σ n =
       Module.finrank K L • 𝟙 (continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K))) := by
   rw [galoisRes_def, Category.assoc, galoisF2Iso_hom_comp_galoisCor,
     trivialF2ResMap_comp_trivialF2CorMap, galoisSubgroup_index]
 
-/-- **`cor (res x) = [L : K] • x`** for every class `x ∈ Hⁿ(G_K, 𝔽₂)`. -/
+/-- *$`\operatorname{cor}(\operatorname{res}(x)) = [L : K] \cdot x`* for every class
+$`x \in H^n(G_K, \mathbb{F}_2)`. -/
 @[simp]
 theorem galoisCor_galoisRes (n : ℕ)
     (x : continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K))) :
@@ -112,29 +127,32 @@ theorem galoisCor_galoisRes (n : ℕ)
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- The endomorphism `res ∘ cor - id` of `Hⁿ(G_L, 𝔽₂)` for the finite extension `L/K`, relative
-to `σ`. For a quadratic extension the double-coset formula identifies `res ∘ cor` with the sum of a
-class and its conjugate under the nontrivial coset of `G_L` in `G_K`, so this is the conjugate
-class; it is written through restriction and corestriction so that no element of that coset is
-chosen. -/
+/-- The endomorphism $`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` of
+$`H^n(G_L, \mathbb{F}_2)` for the finite extension $`L/K`, relative to {lean}`σ`. For a quadratic
+extension the double-coset formula identifies $`\operatorname{res} \circ \operatorname{cor}` with
+the sum of a class and its conjugate under the nontrivial coset of $`G_L` in $`G_K`, so this is the
+conjugate class; it is written through restriction and corestriction so that no element of that
+coset is chosen. -/
 def galoisConj (n : ℕ) :
     continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L)) ⟶
       continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L)) :=
   galoisCor K L σ n ≫ galoisRes K L σ n - 𝟙 _
 
-/-- The definition of `galoisConj` as corestriction followed by restriction, minus the
+/-- The definition of {name}`galoisConj` as corestriction followed by restriction, minus the
 identity. -/
 theorem galoisConj_def (n : ℕ) :
     galoisConj K L σ n = galoisCor K L σ n ≫ galoisRes K L σ n - 𝟙 _ :=
   (rfl)
 
-/-- **`res ∘ cor = id + galoisConj`** on `Hⁿ(G_L, 𝔽₂)`, the definition of `galoisConj` solved for
-`res ∘ cor`. -/
+/-- *$`\operatorname{res} \circ \operatorname{cor} = \operatorname{id} + \operatorname{galoisConj}`*
+on $`H^n(G_L, \mathbb{F}_2)`, the definition of {name}`galoisConj` solved for
+$`\operatorname{res} \circ \operatorname{cor}`. -/
 theorem galoisCor_comp_galoisRes (n : ℕ) :
     galoisCor K L σ n ≫ galoisRes K L σ n = 𝟙 _ + galoisConj K L σ n := by
   rw [galoisConj_def, add_sub_cancel]
 
-/-- **`res (cor y) = y + galoisConj y`** for every class `y ∈ Hⁿ(G_L, 𝔽₂)`. -/
+/-- *$`\operatorname{res}(\operatorname{cor}(y)) = y + \operatorname{galoisConj}(y)`* for every
+class $`y \in H^n(G_L, \mathbb{F}_2)`. -/
 theorem galoisRes_galoisCor (n : ℕ)
     (y : continuousCohomology n (trivialF2 (AbsoluteGaloisGroup L))) :
     galoisRes K L σ n (galoisCor K L σ n y) = y + galoisConj K L σ n y := by
@@ -142,7 +160,7 @@ theorem galoisRes_galoisCor (n : ℕ)
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- On a restricted class, `galoisConj` is multiplication by `[L : K] - 1`. For a quadratic
+/-- On a restricted class, {name}`galoisConj` is multiplication by $`[L : K] - 1`. For a quadratic
 extension a restricted class is its own conjugate. -/
 theorem galoisConj_galoisRes (n : ℕ)
     (x : continuousCohomology n (trivialF2 (AbsoluteGaloisGroup K))) :
@@ -154,10 +172,11 @@ theorem galoisConj_galoisRes (n : ℕ)
   rw [hd, zero_add, Nat.add_sub_cancel]
   exact (add_left_cancel h).symm
 
-/-- **For a quadratic extension, `galoisConj` is the index-two conjugation.** Read through the
-identification `galoisF2Iso` of `G_L` with the open subgroup `galoisSubgroup K L σ` of index two,
-`galoisConj` is the conjugation `OpenSubgroup.evensConj` of the nontrivial coset of that subgroup;
-this is what lets identities stated with `evensConj` be read on the `L/K` side. -/
+/-- *For a quadratic extension, {name}`galoisConj` is the index-two conjugation.* Read through the
+identification {name}`galoisF2Iso` of $`G_L` with the open subgroup {lean}`galoisSubgroup K L σ` of
+index two, {name}`galoisConj` is the conjugation {name}`OpenSubgroup.evensConj` of the nontrivial
+coset of that subgroup; this is what lets identities stated with
+{name (full := OpenSubgroup.evensConj)}`evensConj` be read on the $`L/K` side. -/
 theorem galoisConj_evensConj (hL : Module.finrank K L = 2) (n : ℕ) :
     galoisConj K L σ n =
       (galoisF2Iso K L σ n).inv ≫
@@ -168,11 +187,13 @@ theorem galoisConj_evensConj (hL : Module.finrank K L = 2) (n : ℕ) :
 
 /-! ### Independence of the embedding -/
 
-/-- **Field-extension corestriction does not depend on the embedding**: two `K`-embeddings
-`σ τ : L →ₐ[K] Kˢ` induce the same corestriction `Hⁿ(G_L, 𝔽₂) ⟶ Hⁿ(G_K, 𝔽₂)`, in every degree.
-The automorphism `γ` of `Kˢ` carrying the identification of separable closures attached to `σ` to
-the one attached to `τ` conjugates `galoisSubgroup K L σ` onto `galoisSubgroup K L τ`, compatibly
-with the two identifications with `G_L`, and corestriction is invariant under conjugation. -/
+/-- *Field-extension corestriction does not depend on the embedding*: two {lean}`K`-embeddings
+$`\sigma, \tau \colon L \to K^s` over $`K` induce the same corestriction
+$`H^n(G_L, \mathbb{F}_2) \longrightarrow H^n(G_K, \mathbb{F}_2)`, in every degree. The automorphism
+$`\gamma` of $`K^s` carrying the identification of separable closures attached to {lean}`σ` to the
+one attached to {lean}`τ` conjugates {lean}`galoisSubgroup K L σ` onto {lean}`galoisSubgroup K L τ`,
+compatibly with the two identifications with $`G_L`, and corestriction is invariant under
+conjugation. -/
 theorem galoisCor_embedding_independent (τ : L →ₐ[K] SeparableClosure K) (n : ℕ) :
     galoisCor K L σ n = galoisCor K L τ n := by
   obtain ⟨γ, hγ⟩ := exists_galoisSubgroupComparison_eq_conj K L σ τ
@@ -196,9 +217,11 @@ theorem galoisCor_embedding_independent (τ : L →ₐ[K] SeparableClosure K) (n
   ext v : 1
   simp [κ]
 
-/-- **The endomorphism `galoisConj = res ∘ cor - id` does not depend on the embedding**: two
-`K`-embeddings `σ τ : L →ₐ[K] Kˢ` induce the same endomorphism `galoisConj` of `Hⁿ(G_L, 𝔽₂)`.
-For a quadratic extension it is conjugation by the nontrivial coset of `G_L` in `G_K`. -/
+/-- *The endomorphism
+$`\operatorname{galoisConj} = \operatorname{res} \circ \operatorname{cor} - \operatorname{id}` does
+not depend on the embedding*: two {lean}`K`-embeddings $`\sigma, \tau \colon L \to K^s` over $`K`
+induce the same endomorphism {name}`galoisConj` of $`H^n(G_L, \mathbb{F}_2)`. For a quadratic
+extension it is conjugation by the nontrivial coset of $`G_L` in $`G_K`. -/
 theorem galoisConj_embedding_independent (τ : L →ₐ[K] SeparableClosure K) (n : ℕ) :
     galoisConj K L σ n = galoisConj K L τ n := by
   rw [galoisConj_def, galoisConj_def, galoisCor_embedding_independent K L σ τ,

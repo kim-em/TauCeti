@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Algebraic
 
+set_option doc.verso true
+
 /-!
 # Finite intermediate fields under inverse images
 
@@ -21,8 +23,9 @@ namespace IntermediateField
 
 variable {F E L : Type*} [Field F] [Field E] [Field L] [Algebra F E] [Algebra F L]
 
-/-- The preimage of a finite intermediate field `M` of `E/F` under an `F`-algebra map `g` into `E`
-is finite over `F`: restricting `g` embeds it `F`-linearly into `M`. -/
+/-- The preimage of a finite intermediate field {lean}`M` of $`E/F` under an {lean}`F`-algebra map
+{lean}`g` into {lean}`E` is finite over {lean}`F`: restricting {lean}`g` embeds it
+{lean}`F`-linearly into {lean}`M`. -/
 instance finiteDimensional_comap (M : IntermediateField F E) [FiniteDimensional F M]
     (g : L →ₐ[F] E) : FiniteDimensional F (M.comap g) :=
   .of_injective ((g.comp (val _)).codRestrict M.toSubalgebra fun x ↦ x.property).toLinearMap

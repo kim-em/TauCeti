@@ -13,12 +13,14 @@ import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
 import Mathlib.Algebra.Field.Equiv
 
+set_option doc.verso true
+
 /-! # Finite extensions of an abstract real closed field
 
 Odd-degree field extensions of a real closed field are trivial. A field of characteristic
 different from two in which every element is a square has no quadratic extension; more
 generally, no commutative domain is two-dimensional over it. These are the degree reductions
-used by the Sylow argument in `Galois.lean`.
+used by the Sylow argument in {module -checked}`TauCeti.FieldTheory.RealClosure.Galois`.
 
 ## References
 

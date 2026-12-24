@@ -10,53 +10,59 @@ public import Mathlib.RingTheory.Norm.Transitivity
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.FieldTheory.Normal.Embeddings
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a finite subextension as a product over the absolute Galois group
 
-Let `K` be a field, `Kˢ` a separable closure, `L/K` a finite extension and `σ : L →ₐ[K] Kˢ` a
-`K`-embedding. Composing with `σ` identifies the coset space of the open subgroup
-`Gal(Kˢ/σ(L))` cut out by `σ` with the set of `K`-embeddings of `L` into `Kˢ`,
+Let $`K` be a field, $`K^s` a separable closure, $`L/K` a finite extension and $`\sigma` from $`L`
+to $`K^s`, a $`K`-algebra homomorphism, that is, a $`K`-embedding. Composing with $`\sigma`
+identifies the coset space of the open subgroup $`\operatorname{Gal}(K^s/\sigma(L))` cut out by
+$`\sigma` with the set of $`K`-embeddings of $`L` into $`K^s`,
 
-```text
+```
 G_K ⧸ Gal(Kˢ/σ(L)) ≃ (L →ₐ[K] Kˢ),    g ↦ g ∘ σ,
 ```
 
-which is `TauCeti.FieldTheory.fixingSubgroupQuotientEquivAlgHom` for the normal extension
-`Kˢ / K`. Under that identification the classical formula "the norm is the product of the
-conjugates" becomes a product over a system `t` of coset representatives:
+which is {name}`TauCeti.FieldTheory.fixingSubgroupQuotientEquivAlgHom` for the normal extension
+$`K^s / K`. Under that identification the classical formula "the norm is the product of the
+conjugates" becomes a product over a system $`t` of coset representatives:
 
-```text
+```
 algebraMap K Kˢ (N_{L/K} b) = ∏ u : G_K ⧸ Gal(Kˢ/σ(L)), t u (σ b).
 ```
 
-This is the shape in which the norm of a finite extension meets the cohomology of `G_K`, where a
-sum `x ↦ ∑ u, t u • x` over a transversal is the standard degree-zero corestriction: on units of
-`Kˢ` fixed by `Gal(Kˢ/σ(L))`, that sum is the norm of `L/K`.
+This is the shape in which the norm of a finite extension meets the cohomology of $`G_K`, where a
+sum $`x \mapsto \sum_u t(u) \cdot x` over a transversal is the standard degree-zero corestriction:
+on units of $`K^s` fixed by $`\operatorname{Gal}(K^s/\sigma(L))`, that sum is the norm of $`L/K`.
 
-Separability of `L/K` is not assumed. An embedding of `L` into a separable closure of `K` forces
-it by Mathlib's `Algebra.IsSeparable.of_algHom`. Finiteness of `L/K` is used twice: it bounds the
-index of `Gal(Kˢ/σ(L))` by `[L : K]`, so that the coset space is a finite index set, and it is the
-hypothesis of Mathlib's product formula for the norm, `Algebra.norm_eq_prod_embeddings`.
+Separability of $`L/K` is not assumed. An embedding of $`L` into a separable closure of $`K` forces
+it by Mathlib's {name}`Algebra.IsSeparable.of_algHom`. Finiteness of $`L/K` is used twice: it bounds
+the index of $`\operatorname{Gal}(K^s/\sigma(L))` by $`[L : K]`, so that the coset space is a finite
+index set, and it is the hypothesis of Mathlib's product formula for the norm,
+{name}`Algebra.norm_eq_prod_embeddings`.
 
-The same holds relatively. For open subgroups `W` and `W'` of `G_K` with fixed fields `E ⊆ E'`,
-the cosets of `W'` in `W` are the `E`-embeddings of `E'` into `Kˢ`, so the norm of `E'/E` is the
-product of the translates by representatives of these cosets. This is the form in which the norm
-`x ↦ ∑ q, q.out • x` between the levels of `W'` and `W` of a discrete `G_K`-module is compared with
-the norm of the extension `E'/E`.
+The same holds relatively. For open subgroups $`W` and $`W'` of $`G_K` with fixed fields
+$`E \subseteq E'`, the cosets of $`W'` in $`W` are the $`E`-embeddings of $`E'` into $`K^s`, so the
+norm of $`E'/E` is the product of the translates by representatives of these cosets. This is the
+form in which the norm $`x \mapsto \sum_q \tilde{q} \cdot x` (with $`\tilde{q}` the representative
+{name}`Quotient.out` of $`q`) between the levels of $`W'` and $`W` of a discrete $`G_K`-module is
+compared with the norm of the extension $`E'/E`.
 
 ## Main results
 
-* `TauCeti.algebraMap_norm_eq_prod_transversal`: the norm of `L/K` is the product of the
-  conjugates of `σ`, indexed by a transversal of `Gal(Kˢ/σ(L))`.
-* `TauCeti.algebraMap_norm_eq_prod_algHom`: the norm of a finite separable `L/K` is the product
-  of the images under all `K`-embeddings of `L` into `Kˢ`.
-* `TauCeti.coe_norm_eq_prod_quotient_out`: the norm of `E'/E` is the product of the translates by
-  representatives of the cosets of `W'` in `W`.
+* {forward}`TauCeti.algebraMap_norm_eq_prod_transversal`: the norm of $`L/K` is the product of the
+  conjugates of $`\sigma`, indexed by a transversal of $`\operatorname{Gal}(K^s/\sigma(L))`.
+* {forward}`TauCeti.algebraMap_norm_eq_prod_algHom`: the norm of a finite separable $`L/K` is the
+  product of the images under all $`K`-embeddings of $`L` into $`K^s`.
+* {forward}`TauCeti.coe_norm_eq_prod_quotient_out`: the norm of $`E'/E` is the product of the
+  translates by representatives of the cosets of $`W'` in $`W`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I §5, where
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I §5, where
   the degree-zero corestriction along a finite extension of fields is the norm.
 -/
 
@@ -77,9 +83,9 @@ variable [FiniteDimensional K L]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **The norm of `L/K` is the product of the conjugates of `σ`** (NSW, Ch. I §5): for any system
-`t` of representatives of the cosets of `Gal(Kˢ/σ(L))`, the image of `N_{L/K} b` in `Kˢ`
-is `∏ u, t u (σ b)`. -/
+/-- *The norm of $`L/K` is the product of the conjugates of {lean}`σ`* (NSW, Ch. I §5): for any
+system {lean}`t` of representatives of the cosets of $`\operatorname{Gal}(K^s/\sigma(L))`, the image
+of $`N_{L/K} b` in $`K^s` is {lean}`∏ u, t u (σ b)`. -/
 theorem algebraMap_norm_eq_prod_transversal
     (t : AbsoluteGaloisGroup K ⧸ σ.fieldRange.fixingSubgroup → AbsoluteGaloisGroup K)
     (ht : ∀ u, (QuotientGroup.mk (t u) :
@@ -102,10 +108,10 @@ theorem algebraMap_norm_eq_prod_transversal
     AlgHom.comp_apply, AlgEquiv.coe_toAlgHom]
 
 omit σ in
-/-- **The norm of a finite separable extension is the product of its conjugates in `Kˢ`**: the
-image of `N_{L/K} b` in `Kˢ` is the product of `τ b` over all `K`-embeddings `τ : L →ₐ[K] Kˢ`.
-This is Mathlib's `Algebra.norm_eq_prod_embeddings` with the separable closure of `K` in place of
-an algebraically closed field. -/
+/-- *The norm of a finite separable extension is the product of its conjugates in $`K^s`*: the image
+of $`N_{L/K} b` in $`K^s` is the product of $`\tau b` over all {lean}`K`-embeddings $`\tau` in
+{lean}`L →ₐ[K] SeparableClosure K`. This is Mathlib's {name}`Algebra.norm_eq_prod_embeddings` with
+the separable closure of {lean}`K` in place of an algebraically closed field. -/
 theorem algebraMap_norm_eq_prod_algHom [Algebra.IsSeparable K L] (b : L) :
     algebraMap K (SeparableClosure K) (Algebra.norm K b) =
       ∏ τ : L →ₐ[K] SeparableClosure K, τ b := by
@@ -122,10 +128,10 @@ variable {K} {E E' : IntermediateField K (SeparableClosure K)} [Algebra E E']
   {W W' : OpenSubgroup (AbsoluteGaloisGroup K)}
 
 omit σ [FiniteDimensional K L] in
-/-- **The relative norm of `E'/E` is the product of the conjugates over `G_E`**: if `W` and `W'`
-are open subgroups of `G_K` with fixed fields `E ⊆ E'`, then the norm `N_{E'/E} x`, read in `Kˢ`,
-is the product of the translates of `x` by representatives of the cosets of `W'` in `W`. The
-extension `E'/E` need not be normal. -/
+/-- *The relative norm of $`E'/E` is the product of the conjugates over $`G_E`*: if {lean}`W` and
+{lean}`W'` are open subgroups of $`G_K` with fixed fields $`E \subseteq E'`, then the norm
+$`N_{E'/E} x`, read in $`K^s`, is the product of the translates of {lean}`x` by representatives of
+the cosets of {lean}`W'` in {lean}`W`. The extension $`E'/E` need not be normal. -/
 theorem coe_norm_eq_prod_quotient_out (hW : fixedField W.toSubgroup = E)
     (hW' : fixedField W'.toSubgroup = E') (x : E') :
     ((Algebra.norm E x : E) : SeparableClosure K) =

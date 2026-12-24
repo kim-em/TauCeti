@@ -10,14 +10,19 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Algebra.Order.Hom.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Ordered intermediate fields of a field extension
 
-The ambient field need not be ordered. An intermediate field carries its
-positive cone, allowing compatible chains of ordered fields to be united.
-`OrderedIntermediateField.exists_isMax` supplies the Zorn maximal element, and
-`OrderedIntermediateField.mem_of_isMax` shows that ordered extensions embedded in the ambient
-field stay inside it. This is the maximality step in the real-closure construction.
+The ambient field need not be ordered. An intermediate field carries its positive cone, allowing
+compatible chains of ordered fields to be united.
+{forward (full := TauCeti.RealClosure.OrderedIntermediateField.exists_isMax)}`OrderedIntermediateField.exists_isMax`
+supplies the Zorn maximal element, and
+{forward (full := TauCeti.RealClosure.OrderedIntermediateField.mem_of_isMax)}`OrderedIntermediateField.mem_of_isMax`
+shows that ordered extensions embedded in the ambient field stay inside it. This is the maximality
+step in the real-closure construction.
 -/
 
 public section
@@ -63,11 +68,12 @@ private def ofEmbedding {E : Type*} [Field E] [LinearOrder E] [IsOrderedRing E]
   algebraMap_mem_nonneg x hx :=
     ⟨algebraMap K E x, by simpa using algebraMap_mono E hx, f.commutes x⟩
 
-/-- An equivalent characterization of `OrderedIntermediateField`.
-For `F : IntermediateField K L`, this constructor makes `F` into an `OrderedIntermediateField K L`
-if the linear order on `F` is compatible with its ring structure and restricts to the linear order
-on `K`. This can be seen to be equivalent because the order, ordered-ring structure, and
-ordered-module structure on `F` are recovered from the corresponding instances. -/
+/-- An equivalent characterization of {name}`OrderedIntermediateField`. For
+{lean}`F : IntermediateField K L`, this constructor makes {lean}`F` into an
+{lean}`OrderedIntermediateField K L` if the linear order on {lean}`F` is compatible with its ring
+structure and restricts to the linear order on {lean}`K`. This can be seen to be equivalent because
+the order, ordered-ring structure, and ordered-module structure on {lean}`F` are recovered from the
+corresponding instances. -/
 def ofIntermediateField (F : IntermediateField K L) [LinearOrder F] [IsOrderedRing F]
     [IsOrderedModule K F] : OrderedIntermediateField K L := by
   let f : F →ₐ[K] L := (Algebra.ofId F L).restrictScalars K
@@ -79,8 +85,8 @@ def ofIntermediateField (F : IntermediateField K L) [LinearOrder F] [IsOrderedRi
     · rintro ⟨y, rfl⟩
       exact y.property)
 
-/-- An element of `F` is nonnegative in `ofIntermediateField F` exactly when it is
-nonnegative in `F`. -/
+/-- An element of {lean}`F` is nonnegative in {lean}`ofIntermediateField F` exactly when it is
+nonnegative in {lean}`F`. -/
 @[simp] theorem mem_nonneg_ofIntermediateField (F : IntermediateField K L) [LinearOrder F]
     [IsOrderedRing F] [IsOrderedModule K F] (x : F) :
     (x : L) ∈ (ofIntermediateField F).nonneg ↔ 0 ≤ x := by
@@ -93,7 +99,7 @@ private def image {E : Type*} [Field E] [LinearOrder E] [IsOrderedRing E] [Algeb
     intro x
     rw [f.mem_fieldRange])
 
-/-- The underlying intermediate field of `ofIntermediateField F` is `F`. -/
+/-- The underlying intermediate field of {lean}`ofIntermediateField F` is {lean}`F`. -/
 @[simp] theorem toIntermediateField_ofIntermediateField (F : IntermediateField K L)
     [LinearOrder F] [IsOrderedRing F] [IsOrderedModule K F] :
     (ofIntermediateField F).toIntermediateField = F := (rfl)
@@ -163,13 +169,14 @@ theorem algebraMap_strictMono (P : OrderedIntermediateField K L) : letI := P.lin
     (P.nonneg_iff _).mpr (P.algebraMap_mem_nonneg x hx)).strictMono_of_injective
       (algebraMap K P.toIntermediateField).injective
 
-/-- For `P : OrderedIntermediateField K L`, the order on `P.toIntermediateField` is compatible
-with that on `K`. -/
+/-- For {lean}`P : OrderedIntermediateField K L`, the order on {lean}`P.toIntermediateField` is
+compatible with that on {lean}`K`. -/
 instance (P : OrderedIntermediateField K L) : IsOrderedModule K P.toIntermediateField :=
   IsOrderedModule.of_algebraMap_mono P.algebraMap_strictMono.monotone
 
-/-- For `P : OrderedIntermediateField K L`, converting it to the underlying `IntermediateField K L`
-and then converting it back using the inferred instances gives the same result. -/
+/-- For {lean}`P : OrderedIntermediateField K L`, converting it to the underlying
+{lean}`IntermediateField K L` and then converting it back using the inferred instances gives the
+same result. -/
 @[simp] theorem ofIntermediateField_toIntermediateField (P : OrderedIntermediateField K L) :
     ofIntermediateField P.toIntermediateField = P := by
   apply OrderedIntermediateField.ext
@@ -258,8 +265,8 @@ theorem exists_le_mem (P : OrderedIntermediateField K L) {E : Type*}
     have hy : 0 ≤ y := (P.nonneg_iff y).mpr hx
     exact ⟨algebraMap P.toIntermediateField E y, by simpa using algebraMap_mono E hy, f.commutes y⟩
 
-/-- Every embedding of an ordered extension of a maximal ordered intermediate field `P`
-into the ambient field has its image inside `P.toIntermediateField`. -/
+/-- Every embedding of an ordered extension of a maximal ordered intermediate field {lean}`P`
+into the ambient field has its image inside {lean}`P.toIntermediateField`. -/
 theorem mem_of_isMax (P : OrderedIntermediateField K L) (hP : IsMax P) {E : Type*}
     [Field E] [LinearOrder E] [IsOrderedRing E] [Algebra K E]
     [Algebra P.toIntermediateField E] [IsScalarTower K P.toIntermediateField E]

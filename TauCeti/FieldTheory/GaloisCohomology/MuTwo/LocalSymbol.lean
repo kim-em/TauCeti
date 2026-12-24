@@ -10,29 +10,33 @@ public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.CupNorm
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Symbol
 
+set_option doc.verso true
+
 /-!
 # Comparing the two mod-two Kummer cups
 
-The Kummer cup with roots-of-unity coefficients and the cup with trivial `𝔽₂` coefficients
-have the same vanishing criterion. The coefficient dictionary sends the pairing selected by a
-primitive second root of unity to multiplication in `𝔽₂`. Naturality of the explicit cup and
-the supplied comparisons with canonical continuous cohomology then identify the two cups.
+The Kummer cup with roots-of-unity coefficients and the cup with trivial $`\mathbb{F}_2`
+coefficients have the same vanishing criterion. The coefficient dictionary sends the pairing
+selected by a primitive second root of unity to multiplication in $`\mathbb{F}_2`. Naturality of the
+explicit cup and the supplied comparisons with canonical continuous cohomology then identify the two
+cups.
 
-Consequently the cohomological local symbol, formed from the roots-of-unity cup and any
-additive identification of its degree-two cohomology with `ZMod 2`, vanishes exactly when the
-norm equation `b = x² - a y²` is solvable. Translating `0, 1 : ZMod 2` to `+1, -1`
-upgrades this vanishing criterion to equality with the norm-equation Hilbert symbol. The cup
-comparison itself requires no local-field hypothesis and no choice of a degree-two invariant.
+Consequently the cohomological local symbol, formed from the roots-of-unity cup and any additive
+identification of its degree-two cohomology with {lean}`ZMod 2`, vanishes exactly when the norm
+equation $`b = x^2 - a y^2` is solvable. Translating {lean}`(0 : ZMod 2)`, {lean}`(1 : ZMod 2)` to
+$`+1, -1` upgrades this vanishing criterion to equality with the norm-equation Hilbert symbol. The
+cup comparison itself requires no local-field hypothesis and no choice of a degree-two invariant.
 
-The same criterion holds after the coefficient inclusion into the Brauer group, which is
-injective because `2` is invertible: the Kummer-cup Brauer class of `a` and `b` vanishes exactly
-when `(a, b) = 1`. So any injective additive map from the Brauer group to `ZMod 2`, such as the
-real invariant `Br ℝ ≃ ZMod 2`, reads the Hilbert symbol off that class as a sign.
+The same criterion holds after the coefficient inclusion into the Brauer group, which is injective
+because $`2` is invertible: the Kummer-cup Brauer class of $`a` and $`b` vanishes exactly when
+$`(a, b) = 1`. So any injective additive map from the Brauer group to {lean}`ZMod 2`, such as the
+real invariant $`\operatorname{Br}(\mathbb{R}) \simeq \operatorname{ZMod}(2)`, reads the Hilbert
+symbol off that class as a sign.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), XIV §2, Propositions 4–5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), XIV §2, Propositions 4–5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (6.2.1)–(6.2.2).
 -/
 
@@ -50,8 +54,8 @@ variable {K : Type u} [Field K] [Invertible (2 : K)]
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- The `μ₂ ≃ 𝔽₂` dictionary carries the pairing of a primitive second root of unity to
-multiplication in `𝔽₂`. -/
+/-- The $`\mu_2 \simeq \mathbb{F}_2` dictionary carries the pairing of a primitive second root of
+unity to multiplication in $`\mathbb{F}_2`. -/
 theorem kummerCoeffEquiv_kummerCoeffPairing {ζ : K} (hζ : IsPrimitiveRoot ζ 2)
     (x y : KummerCoeff K 2) :
     kummerCoeffEquiv K (ClassFieldTheory.kummerCoeffPairing
@@ -106,7 +110,7 @@ private theorem explicitCup11_kummerCoeffPairing_eq_zero_iff {ζ : K}
 
 /-- Transporting arbitrary degree-one classes through the two coefficient dictionaries
 preserves cup vanishing: the roots-of-unity cup vanishes exactly when the corresponding
-trivial-`𝔽₂` cup does. -/
+trivial-$`\mathbb{F}_2` cup does. -/
 theorem cup_galRepOfModuleH1Equiv_eq_zero_iff {ζ : K} (hζ : IsPrimitiveRoot ζ 2)
     (x y : H1 (AbsoluteGaloisGroup K) (KummerCoeff K 2)) :
     (ClassFieldTheory.kummerCupPairing ζ hζ).cup 1 1
@@ -132,8 +136,8 @@ theorem cup_galRepOfModuleH1Equiv_eq_zero_iff {ζ : K} (hζ : IsPrimitiveRoot ζ
     kummerCohomMap_explicitH1, trivialF2TopPairing_cup_one_one_explicitH1, ht] using
     explicitCup11_kummerCoeffPairing_eq_zero_iff hζ x y
 
-/-- The roots-of-unity cup and the trivial-`𝔽₂` cup have the same vanishing criterion on
-Kummer classes, over every field in which `2` is invertible. -/
+/-- The roots-of-unity cup and the trivial-$`\mathbb{F}_2` cup have the same vanishing criterion on
+Kummer classes, over every field in which $`2` is invertible. -/
 @[simp]
 theorem cup_muNRep_kummerClass_eq_zero_iff {ζ : K} (hζ : IsPrimitiveRoot ζ 2) (a b : Kˣ) :
     (ClassFieldTheory.kummerCupPairing ζ hζ).cup 1 1
@@ -149,7 +153,7 @@ theorem cup_muNRep_kummerClass_eq_zero_iff {ζ : K} (hζ : IsPrimitiveRoot ζ 2)
       (Multiplicative.toAdd (kummerMap K 2 (isUnit_of_invertible (2 : K)) a))
       (Multiplicative.toAdd (kummerMap K 2 (isUnit_of_invertible (2 : K)) b))
 
-/-- The mod-two local symbol vanishes exactly when the canonical trivial-`𝔽₂` Kummer cup
+/-- The mod-two local symbol vanishes exactly when the canonical trivial-$`\mathbb{F}_2` Kummer cup
 vanishes. The statement is independent of the additive degree-two identification. -/
 theorem localSymbol_eq_zero_iff_cup {ζ : K} (hζ : IsPrimitiveRoot ζ 2)
     (tr : continuousCohomology 2 (ClassFieldTheory.muNRep 2 K) ≃+ ZMod 2) (a b : Kˣ) :
@@ -162,7 +166,7 @@ theorem localSymbol_eq_zero_iff_cup {ζ : K} (hζ : IsPrimitiveRoot ζ 2)
   exact cup_muNRep_kummerClass_eq_zero_iff hζ a b
 
 /-- The roots-of-unity local symbol vanishes exactly when the norm-equation Hilbert symbol
-is `1`. This criterion applies to any additive identification of degree-two cohomology. -/
+is $`1`. This criterion applies to any additive identification of degree-two cohomology. -/
 theorem localSymbol_eq_zero_iff_hilbertSymbol_eq_one
     {F : Type u} [Field F] [Invertible (2 : F)] {ζ : F} (hζ : IsPrimitiveRoot ζ 2)
     (tr : continuousCohomology 2 (ClassFieldTheory.muNRep 2 F) ≃+ ZMod 2) (a b : Fˣ) :
@@ -194,9 +198,10 @@ theorem hilbertSymbol_eq_cohomological
         (ClassFieldTheory.kummerClass F (isUnit_of_invertible (2 : F)) b)) :=
   (eq_neg_one_uzpow_iff _ _).mpr (localSymbol_eq_zero_iff_hilbertSymbol_eq_one hζ tr a b).symm
 
-/-- **The Kummer-cup Brauer class detects the Hilbert symbol.** The Brauer class of the cup of the
-Kummer classes of `a` and `b` vanishes exactly when the norm-equation Hilbert symbol `(a, b)` is
-`1`. The coefficient inclusion into the Brauer group is injective because `2` is invertible. -/
+/-- *The Kummer-cup Brauer class detects the Hilbert symbol.* The Brauer class of the cup of the
+Kummer classes of {lean}`a` and {lean}`b` vanishes exactly when the norm-equation Hilbert symbol
+$`(a, b)` is $`1`. The coefficient inclusion into the Brauer group is injective because $`2` is
+invertible. -/
 theorem kummerBrauerClass_eq_zero_iff_hilbertSymbol_eq_one
     {F : Type u} [Field F] [Invertible (2 : F)] {ζ : F} (hζ : IsPrimitiveRoot ζ 2) (a b : Fˣ) :
     ClassFieldTheory.kummerBrauerClass ζ hζ a b = 0 ↔ hilbertSymbol a b = 1 := by
@@ -205,8 +210,8 @@ theorem kummerBrauerClass_eq_zero_iff_hilbertSymbol_eq_one
   exact (cup_muNRep_kummerClass_eq_zero_iff hζ a b).trans
     (cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one a b)
 
-/-- The norm-equation Hilbert symbol is the sign of the Kummer-cup Brauer class, read in `ZMod 2`
-through any injective additive map on the Brauer group. -/
+/-- The norm-equation Hilbert symbol is the sign of the Kummer-cup Brauer class, read in
+{lean}`ZMod 2` through any injective additive map on the Brauer group. -/
 theorem hilbertSymbol_eq_neg_one_uzpow_kummerBrauerClass
     {F : Type u} [Field F] [Invertible (2 : F)] {ζ : F} (hζ : IsPrimitiveRoot ζ 2)
     {f : ClassFieldTheory.Br F →+ ZMod 2} (hf : Function.Injective f) (a b : Fˣ) :

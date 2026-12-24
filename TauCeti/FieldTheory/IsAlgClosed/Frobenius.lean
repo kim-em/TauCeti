@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso true
+
 /-!
 # Frobenius equations over an algebraically closed field
 

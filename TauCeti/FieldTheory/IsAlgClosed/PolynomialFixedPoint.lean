@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzero fixed points of polynomials over algebraically closed fields
 
-Over an algebraically closed field, a nonzero polynomial `g` divisible by `X ^ 2` has a nonzero
-fixed point: writing `g = X ^ 2 * h`, any root `t` of `X * h - 1` satisfies `g t = t`.
+Over an algebraically closed field, a nonzero polynomial $`g` divisible by $`X^2` has a nonzero
+fixed point: writing $`g = X^2 \cdot h`, any root $`t` of $`X \cdot h - 1` satisfies $`g(t) = t`.
 
 This is used to find nonzero fixed vectors of Frobenius-semilinear maps, where the fixed-point
-condition reduces to an equation `∑ cᵢ t ^ (qⁱ) = t` with every exponent `qⁱ ≥ 2`.
+condition reduces to an equation $`\sum_i c_i t^{q^i} = t` with every exponent $`q^i \ge 2`.
 
 ## Main results
 
-* `IsAlgClosed.exists_ne_zero_eval_eq_self`: a nonzero `g` with `X ^ 2 ∣ g` has a nonzero `t`
-  with `g.eval t = t`.
+* {forward}`IsAlgClosed.exists_ne_zero_eval_eq_self`: a nonzero $`g` with $`X^2 \mid g` has a
+  nonzero $`t` with $`g(t) = t`.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace IsAlgClosed
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
 
-/-- Over an algebraically closed field, a nonzero polynomial divisible by `X ^ 2` has a nonzero
+/-- Over an algebraically closed field, a nonzero polynomial divisible by $`X^2` has a nonzero
 fixed point. -/
 theorem exists_ne_zero_eval_eq_self {g : k[X]} (hg : g ≠ 0) (h2 : X ^ 2 ∣ g) :
     ∃ t ≠ 0, g.eval t = t := by

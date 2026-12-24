@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate intermediate fields
 
-A monoid acting on `L` by `K`-algebra endomorphisms acts on the intermediate fields of `L / K`
-by mapping their elements, in parallel with `Subalgebra.pointwiseMulAction`. In particular the
-automorphism group of the extension acts this way, and the conjugates of a field form its orbit
-under that action.
+A monoid acting on $`L` by $`K`-algebra endomorphisms acts on the intermediate fields of $`L / K` by
+mapping their elements, in parallel with
+{name (scope := "Mathlib.Algebra.Algebra.Subalgebra.Pointwise")}`Subalgebra.pointwiseMulAction`. In
+particular the automorphism group of the extension acts this way, and the conjugates of a field form
+its orbit under that action.
 
 ## Main definitions
 
-* `IntermediateField.pointwiseMulAction`: the pointwise action, an instance in the `Pointwise`
-  locale.
-* `IntermediateField.conjugateFields`: the orbit of an intermediate field under the
+* {forward}`IntermediateField.pointwiseMulAction`: the pointwise action, an instance in the
+  Pointwise locale.
+* {forward}`IntermediateField.conjugateFields`: the orbit of an intermediate field under the
   automorphism group.
 
 ## Main results
 
-* `IntermediateField.pointwise_smul_def`: the action is `IntermediateField.map`.
-* `IntermediateField.coe_pointwise_smul`, `IntermediateField.mem_smul_pointwise_iff_exists`:
-  the underlying set and the elements of a translated intermediate field.
-* `AlgEquiv.smul_intermediateField_def`: an automorphism acts by mapping along it.
-* `IntermediateField.mem_conjugateFields_iff`: orbit membership is an automorphism image.
+* {forward}`IntermediateField.pointwise_smul_def`: the action is {name}`IntermediateField.map`.
+* {forward}`IntermediateField.coe_pointwise_smul`,
+  {forward}`IntermediateField.mem_smul_pointwise_iff_exists`: the underlying set and the elements of
+  a translated intermediate field.
+* {forward}`AlgEquiv.smul_intermediateField_def`: an automorphism acts by mapping along it.
+* {forward}`IntermediateField.mem_conjugateFields_iff`: orbit membership is an automorphism image.
 -/
 
 public section
@@ -46,7 +51,7 @@ variable {G : Type*} [Monoid G] [MulSemiringAction G L] [SMulCommClass G K L]
 
 /-- The action on intermediate fields given by applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the Pointwise locale. -/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction G (IntermediateField K L) where
   smul g E := E.map (MulSemiringAction.toAlgHom K L g)
@@ -66,7 +71,7 @@ theorem coe_pointwise_smul (g : G) (E : IntermediateField K L) :
     ((g • E : IntermediateField K L) : Set L) = g • (E : Set L) :=
   (rfl)
 
-/-- The elements of `g • E` are the translates of the elements of `E`. -/
+/-- The elements of $`g \cdot E` are the translates of the elements of {lean}`E`. -/
 @[simp]
 theorem mem_smul_pointwise_iff_exists (g : G) (x : L) (E : IntermediateField K L) :
     x ∈ g • E ↔ ∃ y ∈ E, g • y = x :=
@@ -88,11 +93,12 @@ end AlgEquiv
 
 namespace IntermediateField
 
-/-- The set of images of `E` under automorphisms of the ambient extension. -/
+/-- The set of images of {lean}`E` under automorphisms of the ambient extension. -/
 def conjugateFields (E : IntermediateField K L) : Set (IntermediateField K L) :=
   orbit (L ≃ₐ[K] L) E
 
-/-- Membership in `conjugateFields E` means being the image of `E` under an automorphism. -/
+/-- Membership in {lean}`conjugateFields E` means being the image of {lean}`E` under an
+automorphism. -/
 @[simp]
 theorem mem_conjugateFields_iff {E E' : IntermediateField K L} :
     E' ∈ conjugateFields E ↔ ∃ σ : L ≃ₐ[K] L, E.map σ = E' := by

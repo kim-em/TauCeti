@@ -9,12 +9,15 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.FieldTheory.Minpoly.Finite
 public import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An irreducibility test from a degree bound
 
-`Polynomial.irreducible_of_dvd_map_comp_of_finrank_mul_natDegree_sub_one_lt` uses the
-`AdjoinRoot` construction and the degree bound on a minimal polynomial to test a divisor
+{forward}`Polynomial.irreducible_of_dvd_map_comp_of_finrank_mul_natDegree_sub_one_lt` uses the
+{name}`AdjoinRoot` construction and the degree bound on a minimal polynomial to test a divisor
 of a mapped composition for irreducibility. A polynomial of positive degree is also irreducible
 if every irreducible factor generates a root field of the full degree.
 -/
@@ -35,8 +38,9 @@ theorem irreducible_of_finrank_adjoinRoot {f : K[X]} (hf : 0 < f.natDegree)
     finrank_quotient_span_eq_natDegree.symm.trans (h g hg hdvd)
   exact (associated_of_dvd_of_natDegree_le hdvd (ne_zero_of_natDegree_gt hf) hdeg.ge).irreducible hg
 
-/-- Over `L`, a positive-degree polynomial `p` dividing `(g.map _).comp b` is irreducible
-if the irreducible `K`-polynomial `g` has degree greater than `[L : K] * (p.natDegree - 1)`. -/
+/-- Over {lean}`L`, a positive-degree polynomial {lean}`p` dividing {lean}`(g.map _).comp b` is
+irreducible if the irreducible {lean}`K`-polynomial {lean}`g` has degree greater than
+{lean}`Module.finrank K L * (p.natDegree - 1)`. -/
 theorem irreducible_of_dvd_map_comp_of_finrank_mul_natDegree_sub_one_lt {p b : L[X]} {g : K[X]}
     (hp : 0 < p.natDegree) (hg : Irreducible g)
     (hdeg : Module.finrank K L * (p.natDegree - 1) < g.natDegree)

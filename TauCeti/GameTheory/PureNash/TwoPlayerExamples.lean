@@ -9,20 +9,25 @@ public import TauCeti.GameTheory.PureNash
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-player examples of pure Nash equilibria
 
-`IsPureNashEquilibrium.cournot_iff` characterizes the equilibrium of the Cournot duopoly,
-and `IsPureNashEquilibrium.not_matching_pennies` rules out pure equilibria in matching pennies.
+{forward (full := TauCeti.IsPureNashEquilibrium.cournot_iff)}`IsPureNashEquilibrium.cournot_iff`
+characterizes the equilibrium of the Cournot duopoly, and
+{forward (full := TauCeti.IsPureNashEquilibrium.not_matching_pennies)}`IsPureNashEquilibrium.not_matching_pennies`
+rules out pure equilibria in matching pennies.
 -/
 
 public section
 
 namespace TauCeti.IsPureNashEquilibrium
 
-/-- With quantities in `[0, 1]` and inverse demand `1 - s 0 - s 1`, both players produce
-`1 / 3` at the unique pure equilibrium of the Cournot duopoly. -/
+/-- With quantities in $`[0, 1]` and inverse demand {lean}`1 - s 0 - s 1`, both players produce
+$`1 / 3` at the unique pure equilibrium of the Cournot duopoly. -/
 theorem cournot_iff (s : Fin 2 → ℝ) :
     IsPureNashEquilibrium (fun _ ↦ Set.Icc (0 : ℝ) 1)
       (fun i (q : Fin 2 → ℝ) ↦ q i * (1 - q 0 - q 1)) s ↔
@@ -55,9 +60,9 @@ theorem cournot_iff (s : Fin 2 → ℝ) :
       rw [hbi, sub_self] at hdiff
       nlinarith only [hdiff, sq_nonneg (s i - t)]
 
-/-- There is no pure equilibrium in matching pennies: player `0` gains one unit on a
-match and loses one unit otherwise, and player `1` gets the opposite payoff. The two
-pure strategies are represented by `false` and `true`. -/
+/-- There is no pure equilibrium in matching pennies: player $`0` gains one unit on a
+match and loses one unit otherwise, and player $`1` gets the opposite payoff. The two
+pure strategies are represented by {name}`false` and {name}`true`. -/
 theorem not_matching_pennies (s : Fin 2 → Bool) :
     ¬ IsPureNashEquilibrium (fun _ ↦ Set.univ)
       (fun i (q : Fin 2 → Bool) ↦

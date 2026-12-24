@@ -13,62 +13,70 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import TauCeti.RingTheory.AlgebraicIndependent.BaseChange
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometrically reduced field extensions and separable generation
 
-Let `k` be a field of exponential characteristic `p` and `A` a commutative `k`-algebra which is
-geometrically reduced, i.e. `AlgebraicClosure k ⊗[k] A` is reduced. Then the `p`-th powers of
-`k`-linearly independent elements of `A` are again `k`-linearly independent. Indeed, if
-`∑ cᵢ sᵢ ^ p = 0` with `cᵢ ∈ k`, choose `p`-th roots `dᵢ` of the `cᵢ` in the algebraic closure.
-Then `∑ dᵢ ⊗ sᵢ` has `p`-th power `1 ⊗ ∑ cᵢ sᵢ ^ p = 0`, so it vanishes; since the `1 ⊗ sᵢ` are
-linearly independent over the algebraic closure, every `dᵢ`, hence every `cᵢ`, is zero.
+Let $`k` be a field of exponential characteristic $`p` and $`A` a commutative $`k`-algebra which is
+geometrically reduced, i.e. $`\operatorname{AlgebraicClosure}(k) \otimes_{k} A` is reduced. Then the
+$`p`-th powers of $`k`-linearly independent elements of $`A` are again $`k`-linearly independent.
+Indeed, if $`\sum_i c_i s_i^p = 0` with $`c_i \in k`, choose $`p`-th roots $`d_i` of the $`c_i` in
+the algebraic closure. Then $`\sum_i d_i \otimes s_i` has $`p`-th power
+$`1 \otimes \sum_i c_i s_i^p = 0`, so it vanishes; since the $`1 \otimes s_i` are linearly
+independent over the algebraic closure, every $`d_i`, hence every $`c_i`, is zero.
 
-For a finitely generated field extension `K / k`, Mathlib's
-`exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType` turns this
+For a finitely generated field extension $`K / k`, Mathlib's
+{name}`exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType` turns this
 linear independence into a finite separating transcendence basis. Conversely, any separably
-generated field extension `K / k` (`Algebra.IsSeparablyGenerated k K`, not necessarily finitely
-generated) keeps every reduced `k`-algebra `A` reduced under `K ⊗[k] A`: the pure transcendental
-subextension `k(s)` is the fraction field of a polynomial ring `k[s]`, whose tensor product with
-`A` is `A[s]`, and `K / k(s)` is separable algebraic. Passing to finitely generated subextensions
-identifies geometric reducedness of an arbitrary field extension `K / k` with
-`Algebra.IsTranscendentalSeparable k K`. Consequently:
+generated field extension $`K / k` ({name}`Algebra.IsSeparablyGenerated` for $`k` and $`K`, not
+necessarily finitely generated) keeps every reduced $`k`-algebra $`A` reduced under
+$`K \otimes_{k} A`: the pure transcendental subextension $`k(s)` is the fraction field of a
+polynomial ring $`k[s]`, whose tensor product with $`A` is $`A[s]`, and $`K / k(s)` is separable
+algebraic. Passing to finitely generated subextensions identifies geometric reducedness of an
+arbitrary field extension $`K / k` with {name}`Algebra.IsTranscendentalSeparable` for $`k` and $`K`.
+Consequently:
 
-* For any geometrically reduced field extension `K / k` and any reduced `k`-algebra `A`,
-  `K ⊗[k] A` is reduced.
-* Geometric reducedness is transitive in towers of field extensions `k → E → F`
-  (`Algebra.IsGeometricallyReduced.trans`).
+* For any geometrically reduced field extension $`K / k` and any reduced $`k`-algebra $`A`,
+  $`K \otimes_{k} A` is reduced.
+* Geometric reducedness is transitive in towers of field extensions $`k \to E \to F`
+  ({forward}`Algebra.IsGeometricallyReduced.trans`).
 
-Reducedness after extending scalars to *any* algebraically closed field `L` suffices
-(`Algebra.IsGeometricallyReduced.of_isReduced_tensorProduct`, in
-`TauCeti.RingTheory.TensorProduct.Reduced`). In particular, a finitely generated field extension
-`K / k` with `L ⊗[k] K` a domain is separably generated.
+Reducedness after extending scalars to _any_ algebraically closed field $`L` suffices
+({name}`Algebra.IsGeometricallyReduced.of_isReduced_tensorProduct`, in
+{module}`TauCeti.RingTheory.TensorProduct.Reduced`). In particular, a finitely generated field
+extension $`K / k` with $`L \otimes_{k} K` a domain is separably generated.
 
 ## Main results
 
-* `TauCeti.linearIndepOn_pow_of_isGeometricallyReduced`: in a geometrically reduced algebra, the
-  `p`-th powers of `k`-linearly independent elements are `k`-linearly independent.
-* `TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`: a finitely
-  generated geometrically reduced field extension has a finite separating transcendence basis.
-* `TauCeti.isReduced_tensorProduct_of_isSeparablyGenerated`,
-  `TauCeti.isReduced_tensorProduct_of_isTranscendentalSeparable`,
-  `TauCeti.isReduced_tensorProduct_of_isGeometricallyReduced`: tensoring a reduced `k`-algebra with
-  a separably generated, transcendentally separable, or geometrically reduced field extension over
-  `k` yields a reduced ring.
-* `TauCeti.isGeometricallyReduced_iff_isSeparablyGenerated`: for a finitely generated field
-  extension `K / k`, `Algebra.IsGeometricallyReduced k K ↔ Algebra.IsSeparablyGenerated k K`.
-* `TauCeti.isGeometricallyReduced_iff_isTranscendentalSeparable`: for an arbitrary field extension
-  `K / k`, `Algebra.IsGeometricallyReduced k K ↔ Algebra.IsTranscendentalSeparable k K`.
-* `TauCeti.isTranscendentalSeparable_of_isSeparablyGenerated`: a separably generated field
+* {forward}`TauCeti.linearIndepOn_pow_of_isGeometricallyReduced`: in a geometrically reduced
+  algebra, the $`p`-th powers of $`k`-linearly independent elements are $`k`-linearly independent.
+* {forward}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`: a
+  finitely generated geometrically reduced field extension has a finite separating transcendence
+  basis.
+* {forward}`TauCeti.isReduced_tensorProduct_of_isSeparablyGenerated`,
+  {forward}`TauCeti.isReduced_tensorProduct_of_isTranscendentalSeparable`,
+  {forward}`TauCeti.isReduced_tensorProduct_of_isGeometricallyReduced`: tensoring a reduced
+  $`k`-algebra with a separably generated, transcendentally separable, or geometrically reduced
+  field extension over $`k` yields a reduced ring.
+* {forward}`TauCeti.isGeometricallyReduced_iff_isSeparablyGenerated`: for a finitely generated field
+  extension $`K / k`, {name}`Algebra.IsGeometricallyReduced` holds for $`k` and $`K` if and
+  only if {name}`Algebra.IsSeparablyGenerated` does.
+* {forward}`TauCeti.isGeometricallyReduced_iff_isTranscendentalSeparable`: for an arbitrary field
+  extension $`K / k`, {name}`Algebra.IsGeometricallyReduced` holds for $`k` and $`K` if and only if
+  {name}`Algebra.IsTranscendentalSeparable` does.
+* {forward}`TauCeti.isTranscendentalSeparable_of_isSeparablyGenerated`: a separably generated field
   extension is transcendentally separable.
-* `Algebra.IsGeometricallyReduced.trans`: transitivity of geometric reducedness for field towers
-  `k → E → F`.
+* {forward}`Algebra.IsGeometricallyReduced.trans`: transitivity of geometric reducedness for field
+  towers $`k \to E \to F`.
 
 ## References
 
 * [The Stacks project, Tag 030W](https://stacks.math.columbia.edu/tag/030W)
 * [The Stacks project, Tag 037R](https://stacks.math.columbia.edu/tag/037R)
-* S. Lang, *Introduction to Algebraic Geometry*, Chapter III, Section 1.
+* S. Lang, _Introduction to Algebraic Geometry_, Chapter III, Section 1.
 -/
 
 public section
@@ -79,8 +87,9 @@ namespace TauCeti
 
 variable {k : Type*} [Field k]
 
-/-- In a geometrically reduced commutative algebra over a field `k` of exponential characteristic
-`p`, the `p`-th powers of `k`-linearly independent elements are `k`-linearly independent. -/
+/-- In a geometrically reduced commutative algebra over a field {lean}`k` of exponential
+characteristic {lean}`p`, the {lean}`p`-th powers of {lean}`k`-linearly independent elements are
+{lean}`k`-linearly independent. -/
 theorem linearIndepOn_pow_of_isGeometricallyReduced {A : Type*} [CommRing A] [Algebra k A]
     (p : ℕ) [ExpChar k p] [Algebra.IsGeometricallyReduced k A] {s : Set A}
     (hs : LinearIndepOn k id s) : LinearIndepOn k (· ^ p) s := by
@@ -130,8 +139,8 @@ open scoped IntermediateField.algebraAdjoinAdjoin
 
 variable (k) (K : Type*) [Field K] [Algebra k K]
 
-/-- **A finitely generated geometrically reduced field extension is separably generated**: it has
-a finite transcendence basis `s` such that `K` is separable algebraic over `k(s)`. -/
+/-- *A finitely generated geometrically reduced field extension is separably generated*: it has
+a finite transcendence basis $`s` such that {lean}`K` is separable algebraic over $`k(s)`. -/
 theorem exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced
     [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyReduced k K] :
     ∃ s : Finset K, IsTranscendenceBasis k ((↑) : s → K) ∧
@@ -143,7 +152,7 @@ theorem exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced
       fun _ hs ↦ linearIndepOn_pow_of_isGeometricallyReduced p hs
 
 /-- A finitely generated geometrically reduced field extension satisfies
-`Algebra.IsSeparablyGenerated`. -/
+{name}`Algebra.IsSeparablyGenerated`. -/
 theorem isSeparablyGenerated_of_isGeometricallyReduced [Algebra.EssFiniteType k K]
     [Algebra.IsGeometricallyReduced k K] : Algebra.IsSeparablyGenerated k K :=
   let ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced k K
@@ -151,8 +160,8 @@ theorem isSeparablyGenerated_of_isGeometricallyReduced [Algebra.EssFiniteType k 
 
 variable {k K}
 
-/-- If `K / k` is separably generated (not necessarily finitely generated), then `K ⊗[k] A` is
-reduced for every reduced commutative `k`-algebra `A`. -/
+/-- If $`K / k` is separably generated (not necessarily finitely generated), then $`K \otimes_{k} A`
+is reduced for every reduced commutative {lean}`k`-algebra {lean}`A`. -/
 theorem isReduced_tensorProduct_of_isSeparablyGenerated [Algebra.IsSeparablyGenerated k K]
     (A : Type*) [CommRing A] [IsReduced A] [Algebra k A] : IsReduced (K ⊗[k] A) := by
   obtain ⟨s, hs, hsep⟩ := Algebra.IsSeparablyGenerated.isSeparable (k := k) (K := K)
@@ -172,7 +181,7 @@ theorem isGeometricallyReduced_of_isSeparablyGenerated [Algebra.IsSeparablyGener
   exact isReduced_of_injective (Algebra.TensorProduct.comm k (AlgebraicClosure k) K)
     (Algebra.TensorProduct.comm k (AlgebraicClosure k) K).injective
 
-/-- For a finitely generated field extension `K / k`, geometric reducedness is equivalent to
+/-- For a finitely generated field extension $`K / k`, geometric reducedness is equivalent to
 separable generation. -/
 theorem isGeometricallyReduced_iff_isSeparablyGenerated (k K : Type*) [Field k] [Field K]
     [Algebra k K] [Algebra.EssFiniteType k K] :
@@ -180,9 +189,9 @@ theorem isGeometricallyReduced_iff_isSeparablyGenerated (k K : Type*) [Field k] 
   ⟨fun _ ↦ isSeparablyGenerated_of_isGeometricallyReduced k K,
     fun _ ↦ isGeometricallyReduced_of_isSeparablyGenerated⟩
 
-/-- If every finitely generated subextension of `K / k` is separably generated
-(`Algebra.IsTranscendentalSeparable k K`), then `K ⊗[k] A` is reduced for every reduced
-commutative `k`-algebra `A`. -/
+/-- If every finitely generated subextension of $`K / k` is separably generated
+({lean}`Algebra.IsTranscendentalSeparable k K`), then $`K \otimes_{k} A` is reduced for every
+reduced commutative {lean}`k`-algebra {lean}`A`. -/
 theorem isReduced_tensorProduct_of_isTranscendentalSeparable
     [Algebra.IsTranscendentalSeparable k K] (A : Type*) [CommRing A] [IsReduced A] [Algebra k A] :
     IsReduced (K ⊗[k] A) := by
@@ -208,8 +217,8 @@ theorem isReduced_tensorProduct_of_isTranscendentalSeparable
   exact isReduced_of_injective (Algebra.TensorProduct.comm k K A)
     (Algebra.TensorProduct.comm k K A).injective
 
-/-- For an arbitrary field extension `K / k`, geometric reducedness is equivalent to
-`Algebra.IsTranscendentalSeparable k K` (every finitely generated subextension is separably
+/-- For an arbitrary field extension $`K / k`, geometric reducedness is equivalent to
+{lean}`Algebra.IsTranscendentalSeparable k K` (every finitely generated subextension is separably
 generated). -/
 theorem isGeometricallyReduced_iff_isTranscendentalSeparable (k K : Type*) [Field k] [Field K]
     [Algebra k K] :
@@ -226,17 +235,17 @@ theorem isGeometricallyReduced_iff_isTranscendentalSeparable (k K : Type*) [Fiel
     exact isReduced_of_injective (Algebra.TensorProduct.comm k (AlgebraicClosure k) K)
       (Algebra.TensorProduct.comm k (AlgebraicClosure k) K).injective
 
-/-- A separably generated field extension `K / k` (`Algebra.IsSeparablyGenerated k K`, not
+/-- A separably generated field extension $`K / k` ({lean}`Algebra.IsSeparablyGenerated k K`, not
 necessarily finitely generated) is transcendentally separable. See also
-`TauCeti.isGeometricallyReduced_of_isSeparablyGenerated` and
-`TauCeti.isGeometricallyReduced_iff_isTranscendentalSeparable`. -/
+{name}`TauCeti.isGeometricallyReduced_of_isSeparablyGenerated` and
+{name}`TauCeti.isGeometricallyReduced_iff_isTranscendentalSeparable`. -/
 instance (priority := low) isTranscendentalSeparable_of_isSeparablyGenerated
     [Algebra.IsSeparablyGenerated k K] : Algebra.IsTranscendentalSeparable k K :=
   (isGeometricallyReduced_iff_isTranscendentalSeparable k K).mp
     isGeometricallyReduced_of_isSeparablyGenerated
 
-/-- If `K / k` is a geometrically reduced field extension, then `K ⊗[k] A` is reduced for every
-reduced commutative `k`-algebra `A`. -/
+/-- If $`K / k` is a geometrically reduced field extension, then $`K \otimes_{k} A` is reduced for
+every reduced commutative {lean}`k`-algebra {lean}`A`. -/
 theorem isReduced_tensorProduct_of_isGeometricallyReduced [Algebra.IsGeometricallyReduced k K]
     (A : Type*) [CommRing A] [IsReduced A] [Algebra k A] : IsReduced (K ⊗[k] A) :=
   have := (isGeometricallyReduced_iff_isTranscendentalSeparable k K).mp inferInstance
@@ -248,8 +257,8 @@ end TauCeti
 
 namespace Algebra.IsGeometricallyReduced
 
-/-- **Geometric reducedness is transitive in towers of field extensions**: if `E / k` and `F / E`
-are geometrically reduced field extensions, then `F / k` is geometrically reduced. -/
+/-- *Geometric reducedness is transitive in towers of field extensions*: if $`E / k` and $`F / E`
+are geometrically reduced field extensions, then $`F / k` is geometrically reduced. -/
 theorem trans (k E F : Type*) [Field k] [Field E] [Field F] [Algebra k E] [Algebra E F]
     [Algebra k F] [IsScalarTower k E F] [IsGeometricallyReduced k E]
     [IsGeometricallyReduced E F] : IsGeometricallyReduced k F := by

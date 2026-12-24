@@ -8,41 +8,50 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Transfer
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Class
 public import TauCeti.LinearAlgebra.QuadraticForm.Transfer.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Stiefel–Whitney class of a transferred line
 
-Let `L/K` be a finite extension of fields in which `2` is invertible, `s : L → K` a nonzero
-`K`-linear functional, and `a ∈ Lˣ` with Kummer class `x = (a) ∈ H¹(G_L, 𝔽₂)`. The first
-Stiefel–Whitney class of the Scharlau transfer of the line `⟨a⟩` is
+Let $`L/K` be a finite extension of fields in which $`2` is invertible, $`s : L \to K` a nonzero
+$`K`-linear functional, and $`a \in L^x` with Kummer class $`x = (a) \in H^1(G_L, \mathbb{F}_2)`.
+The first Stiefel–Whitney class of the Scharlau transfer of the line $`\langle a\rangle` is
 
-```text
+```
 w₁(s_*⟨a⟩) = w₁(s_*⟨1⟩) + cor(x),
 ```
 
-where `cor : H¹(G_L, 𝔽₂) → H¹(G_K, 𝔽₂)` is corestriction along any `K`-embedding of `L` into a
-separable closure of `K`. For the trace of a finite separable extension this is the degree-one
-part of Kahn's relative Stiefel–Whitney formula for `Tr_*⟨a⟩`.
+where $`\operatorname{cor} : H^1(G_L, \mathbb{F}_2) \to H^1(G_K, \mathbb{F}_2)` is corestriction
+along any $`K`-embedding of $`L` into a separable closure of $`K`. For the trace of a finite
+separable extension this is the degree-one part of Kahn's relative Stiefel–Whitney formula for
+$`\operatorname{Tr}_*\langle a\rangle`.
 
-Since `w₁` is the Kummer class of the discriminant, the formula is the discriminant identity
-`d(s_*⟨a⟩) = d(s_*⟨1⟩) · N_{L/K}(a)` (`TauCeti.discr_formClass_scharlauTransfer_smul_sq`) read
-through the Kummer isomorphism, together with the law `cor (a) = (N_{L/K} a)`
-(`TauCeti.galoisCor_kummerClass`).
+Since $`w_1` is the Kummer class of the discriminant, the formula is the discriminant identity
+$`d(s_*\langle a\rangle) = d(s_*\langle 1\rangle) \cdot N_{L/K}(a)`
+({name}`TauCeti.discr_formClass_scharlauTransfer_smul_sq`) read through the Kummer isomorphism,
+together with the law $`\operatorname{cor}(a) = (N_{L/K}(a))`
+({name}`TauCeti.galoisCor_kummerClass`).
 
 ## Main results
 
-* `TauCeti.sw1Class_scharlauTransfer_mk_rankOne`: `w₁(s_*⟨a⟩) = w₁(s_*⟨1⟩) + cor (a)` for the
-  class-level transfer along a nonzero functional.
-* `TauCeti.sw1Class_traceTransfer_mk_rankOne`: `w₁(Tr_*⟨a⟩) = w₁(Tr_*⟨1⟩) + cor (a)` for a
-  finite separable extension.
-* `TauCeti.sw1Class_formClass_scharlauTransfer_smul_sq` and
-  `TauCeti.sw1Class_formClass_traceTransfer_smul_sq`: the same identity for the transferred forms
-  `x ↦ s(a x²)` and `x ↦ s(x²)` on `L` themselves, in particular for the twisted trace forms.
-* `TauCeti.sw1_eq_add_galoisCor_of_equivalent_scharlauTransfer` and
-  `TauCeti.sw1_eq_add_galoisCor_of_equivalent_traceTransfer`: the identity read on diagonal
-  presentations: if `s_*⟨1⟩ ≅ ⟨t₁, …, tₘ⟩` and `s_*⟨a⟩ ≅ ⟨b₁, …, bₙ⟩`, then
-  `∑ⱼ (bⱼ) = ∑ᵢ (tᵢ) + cor (a)`. This is the form in which the formula is applied to an explicit
-  diagonalization of the two transferred forms over a fixed base field.
+* {forward}`TauCeti.sw1Class_scharlauTransfer_mk_rankOne`:
+  $`w_1(s_*\langle a\rangle) = w_1(s_*\langle 1\rangle) + \operatorname{cor}(a)` for the class-level
+  transfer along a nonzero functional.
+* {forward}`TauCeti.sw1Class_traceTransfer_mk_rankOne`:
+  $`w_1(\operatorname{Tr}_*\langle a\rangle) = w_1(\operatorname{Tr}_*\langle 1\rangle) + \operatorname{cor}(a)`
+  for a finite separable extension.
+* {forward}`TauCeti.sw1Class_formClass_scharlauTransfer_smul_sq` and
+  {forward}`TauCeti.sw1Class_formClass_traceTransfer_smul_sq`: the same identity for the transferred
+  forms $`x \mapsto s(a x^2)` and $`x \mapsto s(x^2)` on $`L` themselves, in particular for the
+  twisted trace forms.
+* {forward}`TauCeti.sw1_eq_add_galoisCor_of_equivalent_scharlauTransfer` and
+  {forward}`TauCeti.sw1_eq_add_galoisCor_of_equivalent_traceTransfer`: the identity read on diagonal
+  presentations: if $`s_*\langle 1\rangle \cong \langle t_1, \ldots, t_m\rangle` and
+  $`s_*\langle a\rangle \cong \langle b_1, \ldots, b_n\rangle`, then
+  $`\sum_j (b_j) = \sum_i (t_i) + \operatorname{cor}(a)`. This is the form in which the formula is
+  applied to an explicit diagonalization of the two transferred forms over a fixed base field.
 
 ## References
 
@@ -61,9 +70,10 @@ universe u
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [Invertible (2 : K)] [Invertible (2 : L)] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The first Stiefel–Whitney class of a transferred line**: for a nonzero functional
-`s : L → K` and `a ∈ Lˣ`, `w₁(s_*⟨a⟩) = w₁(s_*⟨1⟩) + cor (a)`, with corestriction taken along
-any `K`-embedding `σ` of `L` into a separable closure of `K`. -/
+/-- *The first Stiefel–Whitney class of a transferred line*: for a nonzero functional $`s : L \to K`
+and $`a \in L^x`, $`w_1(s_*\langle a\rangle) = w_1(s_*\langle 1\rangle) + \operatorname{cor}(a)`,
+with corestriction taken along any {lean}`K`-embedding {lean}`σ` of {lean}`L` into a separable
+closure of {lean}`K`. -/
 theorem sw1Class_scharlauTransfer_mk_rankOne (s : L →ₗ[K] K) (hs : s ≠ 0) (a : Lˣ) :
     sw1Class (RegularFormClass.scharlauTransfer s hs
         (Quotient.mk (regularFormSetoid L) ⟨1, fun _ => a⟩)) =
@@ -72,10 +82,10 @@ theorem sw1Class_scharlauTransfer_mk_rankOne (s : L →ₗ[K] K) (hs : s ≠ 0) 
     RegularFormClass.discr_scharlauTransfer_mk_rankOne, map_add,
     kummerSquareClassEquiv_squareClass, galoisCor_kummerClass]
 
-/-- **The first Stiefel–Whitney class of a transferred line, on the forms themselves**: for a
-`K`-linear functional `s : L → K` and `a ∈ Lˣ`, the first Stiefel–Whitney classes of the regular
-forms `x ↦ s(a x²)` and `x ↦ s(x²)` on `L` differ by `cor (a)`. Regularity of the two forms is a
-hypothesis. -/
+/-- *The first Stiefel–Whitney class of a transferred line, on the forms themselves*: for a
+{lean}`K`-linear functional $`s : L \to K` and $`a \in L^x`, the first Stiefel–Whitney classes of
+the regular forms $`x \mapsto s(a x^2)` and $`x \mapsto s(x^2)` on {lean}`L` differ by
+$`\operatorname{cor}(a)`. Regularity of the two forms is a hypothesis. -/
 theorem sw1Class_formClass_scharlauTransfer_smul_sq (s : L →ₗ[K] K) (a : Lˣ)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Nondegenerate)
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Nondegenerate) :
@@ -84,10 +94,11 @@ theorem sw1Class_formClass_scharlauTransfer_smul_sq (s : L →ₗ[K] K) (a : Lˣ
     discr_formClass_scharlauTransfer_smul_sq s a ha h1, map_add,
     kummerSquareClassEquiv_squareClass, galoisCor_kummerClass]
 
-/-- **The relative Stiefel–Whitney formula in degree one, on the trace forms themselves**: for a
-finite extension `L/K` and `a ∈ Lˣ`, the first Stiefel–Whitney classes of the regular
-forms `x ↦ Tr_{L/K}(a x²)` and `x ↦ Tr_{L/K}(x²)` on `L` differ by `cor (a)`. Regularity of the
-two forms is a hypothesis; it forces `L/K` to be separable. -/
+/-- *The relative Stiefel–Whitney formula in degree one, on the trace forms themselves*: for a
+finite extension $`L/K` and $`a \in L^x`, the first Stiefel–Whitney classes of the regular forms
+$`x \mapsto \operatorname{Tr}_{L/K}(a x^2)` and $`x \mapsto \operatorname{Tr}_{L/K}(x^2)` on
+{lean}`L` differ by $`\operatorname{cor}(a)`. Regularity of the two forms is a hypothesis; it forces
+$`L/K` to be separable. -/
 theorem sw1Class_formClass_traceTransfer_smul_sq (a : Lˣ)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate)
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate) :
@@ -95,11 +106,12 @@ theorem sw1Class_formClass_traceTransfer_smul_sq (a : Lˣ)
   simp only [QuadraticMap.traceTransfer_eq_scharlauTransfer] at ha h1 ⊢
   exact sw1Class_formClass_scharlauTransfer_smul_sq σ _ a ha h1
 
-/-- **The relative Stiefel–Whitney formula in degree one, on diagonal presentations**: for a
-`K`-linear functional `s : L → K` and `a ∈ Lˣ`, if the transferred forms `x ↦ s(x²)` and
-`x ↦ s(a x²)` on `L` are isometric to `⟨t₁, …, tₘ⟩` and `⟨b₁, …, bₙ⟩`, then
-`∑ⱼ (bⱼ) = ∑ᵢ (tᵢ) + cor (a)`. No regularity hypothesis is needed: isometry with a diagonal form
-with unit coefficients already makes both transferred forms regular. -/
+/-- *The relative Stiefel–Whitney formula in degree one, on diagonal presentations*: for a
+{lean}`K`-linear functional $`s : L \to K` and $`a \in L^x`, if the transferred forms
+$`x \mapsto s(x^2)` and $`x \mapsto s(a x^2)` on {lean}`L` are isometric to
+$`\langle t_1, \ldots, t_m\rangle` and $`\langle b_1, \ldots, b_n\rangle`, then
+$`\sum_j (b_j) = \sum_i (t_i) + \operatorname{cor}(a)`. No regularity hypothesis is needed: isometry
+with a diagonal form with unit coefficients already makes both transferred forms regular. -/
 theorem sw1_eq_add_galoisCor_of_equivalent_scharlauTransfer (s : L →ₗ[K] K) (a : Lˣ) {m n : ℕ}
     {t : Fin m → Kˣ} {b : Fin n → Kˣ}
     (ht : ((QuadraticMap.sq (R := L) (A := L)).scharlauTransfer s).Equivalent
@@ -116,9 +128,11 @@ theorem sw1_eq_add_galoisCor_of_equivalent_scharlauTransfer (s : L →ₗ[K] K) 
   rw [← sw1Class_formClass _ h1 t ⟨et⟩, ← sw1Class_formClass _ ha b ⟨eb⟩,
     sw1Class_formClass_scharlauTransfer_smul_sq σ s a ha h1]
 
-/-- **The relative Stiefel–Whitney formula in degree one, on diagonal presentations of the trace
-forms**: for a finite extension `L/K` and `a ∈ Lˣ`, if `Tr_*⟨1⟩ ≅ ⟨t₁, …, tₘ⟩` and
-`Tr_*⟨a⟩ ≅ ⟨b₁, …, bₙ⟩`, then `∑ⱼ (bⱼ) = ∑ᵢ (tᵢ) + cor (a)`. -/
+/-- *The relative Stiefel–Whitney formula in degree one, on diagonal presentations of the trace
+forms*: for a finite extension $`L/K` and $`a \in L^x`, if
+$`\operatorname{Tr}_*\langle 1\rangle \cong \langle t_1, \ldots, t_m\rangle` and
+$`\operatorname{Tr}_*\langle a\rangle \cong \langle b_1, \ldots, b_n\rangle`, then
+$`\sum_j (b_j) = \sum_i (t_i) + \operatorname{cor}(a)`. -/
 theorem sw1_eq_add_galoisCor_of_equivalent_traceTransfer (a : Lˣ) {m n : ℕ}
     {t : Fin m → Kˣ} {b : Fin n → Kˣ}
     (ht : ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Equivalent
@@ -131,9 +145,11 @@ theorem sw1_eq_add_galoisCor_of_equivalent_traceTransfer (a : Lˣ) {m n : ℕ}
 
 variable [Algebra.IsSeparable K L]
 
-/-- **The relative Stiefel–Whitney formula in degree one**: for a finite separable extension
-`L/K` and `a ∈ Lˣ`, `w₁(Tr_*⟨a⟩) = w₁(Tr_*⟨1⟩) + cor (a)`, with corestriction taken along any
-`K`-embedding `σ` of `L` into a separable closure of `K`. -/
+/-- *The relative Stiefel–Whitney formula in degree one*: for a finite separable extension $`L/K`
+and $`a \in L^x`,
+$`w_1(\operatorname{Tr}_*\langle a\rangle) = w_1(\operatorname{Tr}_*\langle 1\rangle) + \operatorname{cor}(a)`,
+with corestriction taken along any {lean}`K`-embedding {lean}`σ` of {lean}`L` into a separable
+closure of {lean}`K`. -/
 theorem sw1Class_traceTransfer_mk_rankOne (a : Lˣ) :
     sw1Class (RegularFormClass.traceTransfer K
         (Quotient.mk (regularFormSetoid L) ⟨1, fun _ => a⟩)) =

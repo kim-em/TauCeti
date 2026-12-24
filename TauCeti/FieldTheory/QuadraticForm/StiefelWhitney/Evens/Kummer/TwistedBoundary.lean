@@ -9,55 +9,62 @@ public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.TwistedBoundary
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Frame
 import TauCeti.FieldTheory.KrullTopology
 import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.CartanDieudonne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted boundary of the Kummer lift in a diagonal frame
 
-Let `L/K` be a separable quadratic extension, `σ : L → Kˢ` a `K`-embedding, `a ∈ Lˣ`, and let
-`ρ_a : G_K → C₂ ≀ C₂ ⊂ O₂(Kˢ)` be the signed-permutation representation of `TauCeti.kummerInd`.
-For a square root `√2 ∈ Kˢ` of `2`, its lift `\tilde{ρ}_a = pinLift ∘ ρ_a` into `Pin⁺`
-(`TauCeti.kummerIndLift`) has a twisted boundary `δ(\tilde{ρ}_a)` with values `±1`
-(`TauCeti.twistedBoundary`).
+Let $`L/K` be a separable quadratic extension, $`\sigma : L \to K^s` a $`K`-embedding, $`a \in L^x`,
+and let $`\rho_a : G_K \to C_2 \wr C_2 \subset O_2(K^s)` be the signed-permutation representation of
+{name}`TauCeti.kummerInd`. For a square root $`\sqrt{2} \in K^s` of $`2`, its lift
+$`\tilde{\rho}_a = \operatorname{pinLift} \circ \rho_a` into $`\operatorname{Pin}^+`
+({name}`TauCeti.kummerIndLift`) has a twisted boundary $`\delta(\tilde{\rho}_a)` with values $`\pm1`
+({name}`TauCeti.twistedBoundary`).
 
-Let `(y₀, y₁)` be an orthogonal basis of the transferred form `Tr_*⟨a⟩`, with values
-`w_j = Tr_{L/K}(a y_j²)`, and let `c_j ∈ Kˢ` be square roots of the `w_j`. The frame `P` of `y`
-(`TauCeti.kummerFrame`) conjugates `ρ_a` into the diagonal cocycle of the Kummer characters of
-`w₀` and `w₁` (`TauCeti.kummerFrame_conj`). This file transports that diagonalization to the
-twisted boundary:
+Let $`(y_0, y_1)` be an orthogonal basis of the transferred form
+$`\operatorname{Tr}_*\langle a\rangle`, with values $`w_j = \operatorname{Tr}_{L/K}(a y_j^2)`, and
+let $`c_j \in K^s` be square roots of the $`w_j`. The frame $`P` of $`y`
+({name}`TauCeti.kummerFrame`) conjugates $`\rho_a` into the diagonal cocycle of the Kummer
+characters of $`w_0` and $`w_1` ({name}`TauCeti.kummerFrame_conj`). This file transports that
+diagonalization to the twisted boundary:
 
-```text
+```
 δ(\tilde{ρ}_a)(g, h) = rootSign c₁ g · rootSign c₀ h + ∂ψ(g, h)
 ```
 
-in `𝔽₂`, for a continuous `ψ : G_K → 𝔽₂` (`TauCeti.twistedBoundaryF2_kummerIndLift_cohomologous`),
-that is, `δ(\tilde{ρ}_a)` is cohomologous to the cup product `(w₁) ∪ (w₀)` at cochain level.
+in $`\mathbb{F}_2`, for a continuous $`\psi : G_K \to \mathbb{F}_2`
+({forward}`TauCeti.twistedBoundaryF2_kummerIndLift_cohomologous`), that is,
+$`\delta(\tilde{\rho}_a)` is cohomologous to the cup product $`(w_1) \cup (w_0)` at cochain level.
 
-The argument is Serre's. `P` has a `Pin⁺` lift `\tilde{P}` (`TauCeti.exists_isPinLift`), and
-changing frame by `\tilde{P}` conjugates the twisted boundary by `\tilde{P}`
-(`TauCeti.twistedBoundary_conj`), which leaves the scalar `δ(\tilde{ρ}_a)` unchanged. The
-conjugated cochain `g ↦ \tilde{P}⁻¹ \tilde{ρ}_a(g) g(\tilde{P})` and the diagonal lift
-`g ↦ e₁^{rootSign c₀ g} e₂^{rootSign c₁ g}` both lift the diagonal cocycle, so they differ by a
-sign `(−1)^{ψ(g)}` (`TauCeti.IsPinLift.eq_or_eq_neg`), which is locally constant in `g`. The twisted
-boundary of the diagonal lift is the cup product
-(`TauCeti.twistedBoundary_pinDiagonalLift_rootSign`) and the sign changes it by `∂ψ`
-(`TauCeti.twistedBoundary_neg_one_pow_mul`).
+The argument is Serre's. $`P` has a $`\operatorname{Pin}^+` lift $`\tilde{P}`
+({name}`TauCeti.exists_isPinLift`), and changing frame by $`\tilde{P}` conjugates the twisted
+boundary by $`\tilde{P}` ({name}`TauCeti.twistedBoundary_conj`), which leaves the scalar
+$`\delta(\tilde{\rho}_a)` unchanged. The conjugated cochain
+$`g \mapsto \tilde{P}^{-1} \tilde{\rho}_a(g) g(\tilde{P})` and the diagonal lift
+$`g \mapsto e_1^{\operatorname{rootSign}(c_0, g)} e_2^{\operatorname{rootSign}(c_1, g)}` both lift
+the diagonal cocycle, so they differ by a sign $`(-1)^{\psi(g)}`
+({name}`TauCeti.IsPinLift.eq_or_eq_neg`), which is locally constant in $`g`. The twisted boundary of
+the diagonal lift is the cup product ({name}`TauCeti.twistedBoundary_pinDiagonalLift_rootSign`) and
+the sign changes it by $`\partial\psi` ({name}`TauCeti.twistedBoundary_neg_one_pow_mul`).
 
-Together with `TauCeti.twistedBoundaryF2_kummerIndLift`, this shows that the pullback
-`ρ_a^* c_{D₁₆}`, whose class is the Evens norm `N^{Ev}((a))`, is cohomologous to
-`(w₁) ∪ (w₀) + (2) ∪ (d)`.
+Together with {name}`TauCeti.twistedBoundaryF2_kummerIndLift`, this shows that the pullback
+$`\rho_a^* c_{D_{16}}`, whose class is the Evens norm $`N^{\mathrm{Ev}}((a))`, is cohomologous to
+$`(w_1) \cup (w_0) + (2) \cup (d)`.
 
 ## Main results
 
-* `TauCeti.twistedBoundaryF2_kummerIndLift_cohomologous`: the twisted boundary of
-  `\tilde{ρ}_a`, read in `𝔽₂`, is the cup product of the Kummer characters of `w₁` and `w₀` up to
-  the coboundary of a continuous `𝔽₂`-valued cochain.
+* {forward}`TauCeti.twistedBoundaryF2_kummerIndLift_cohomologous`: the twisted boundary of
+  $`\tilde{\rho}_a`, read in $`\mathbb{F}_2`, is the cup product of the Kummer characters of $`w_1`
+  and $`w_0` up to the coboundary of a continuous $`\mathbb{F}_2`-valued cochain.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section
@@ -73,12 +80,14 @@ universe u
 variable {K : Type u} [Field K] [NeZero (2 : K)] {L : Type u} [Field L] [Algebra K L]
   [FiniteDimensional K L]
 
-/-- **The twisted boundary of the Kummer lift is cohomologous to a cup product.** Let `y` be an
-orthogonal basis of `Tr_*⟨a⟩`, with values `w_j = Tr_{L/K}(a y_j²)`, and let `c_j ∈ Kˢ` be
-nonzero square roots of the `w_j`. Then there is a continuous `ψ : G_K → 𝔽₂` with
-`δ(\tilde{ρ}_a)(g, h) = rootSign c₁ g · rootSign c₀ h + (ψ h − ψ (g h) + ψ g)` in `𝔽₂`: the
-twisted boundary of `\tilde{ρ}_a = kummerIndLift σ hdeg a r hr s hs hr2` is cohomologous to the
-cup product `(w₁) ∪ (w₀)` at cochain level. -/
+/-- *The twisted boundary of the Kummer lift is cohomologous to a cup product.* Let {lean}`y` be an
+orthogonal basis of $`\operatorname{Tr}_*\langle a\rangle`, with values
+$`w_j = \operatorname{Tr}_{L/K}(a y_j^2)`, and let $`c_j \in K^s` be nonzero square roots of the
+$`w_j`. Then there is a continuous $`\psi : G_K \to \mathbb{F}_2` with
+$`\delta(\tilde{\rho}_a)(g, h) = \operatorname{rootSign}(c_1, g) \cdot \operatorname{rootSign}(c_0, h) + (\psi(h) - \psi(g h) + \psi(g))`
+in $`\mathbb{F}_2`: the twisted boundary of $`\tilde{\rho}_a = `
+{lean}`kummerIndLift σ hdeg a r hr s hs hr2` is cohomologous to the cup product $`(w_1) \cup (w_0)`
+at cochain level. -/
 theorem twistedBoundaryF2_kummerIndLift_cohomologous (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (a : Lˣ) (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L))
     (s : AbsoluteGaloisGroup K) (hs : s ∉ galoisSubgroup K L σ) {r2 : SeparableClosure K}

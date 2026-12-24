@@ -8,49 +8,53 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import TauCeti.RingTheory.AdjoinRoot.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Belyi's degree reduction
 
-Let `F` be a perfect field, for instance `ℚ`. Every finite set `S` of elements algebraic over `F`
-is carried into `F` by a polynomial `q ∈ F[X]` with nonzero derivative whose critical values,
-the values of `q` at the roots of `q′` in any field extension, also lie in `F`. This is the first
-half of Belyi's construction of a Belyi map on a curve over `AlgebraicClosure ℚ`. A polynomial
-also fixes `∞`, so a finite subset of `ℙ¹(AlgebraicClosure ℚ)` is carried into `ℙ¹(ℚ)` together
-with the critical values of `q`.
+Let $`F` be a perfect field, for instance $`\mathbb{Q}`. Every finite set $`S` of elements algebraic
+over $`F` is carried into $`F` by a polynomial $`q \in F[X]` with nonzero derivative whose critical
+values, the values of $`q` at the roots of $`q'` in any field extension, also lie in $`F`. This is
+the first half of Belyi's construction of a Belyi map on a curve over {lean}`AlgebraicClosure ℚ`. A
+polynomial also fixes $`\infty`, so a finite subset of
+$`\mathbb{P}^1(\operatorname{AlgebraicClosure} \mathbb{Q})` is carried into
+$`\mathbb{P}^1(\mathbb{Q})` together with the critical values of $`q`.
 
 ## Main results
 
-* `TauCeti.exists_irreducible_finset_dvd_comp`: the degree-reduction step.
-* `TauCeti.exists_forall_dvd_sub_C`: for a finite set `P` of irreducible polynomials, a
-  polynomial `q` with `q′ ≠ 0` that is constant modulo every member of `P` and modulo every
-  irreducible factor of `q′`.
-* `TauCeti.exists_polynomial_aeval_mem_range`: the same statement for a finite set of algebraic
-  elements of a field extension, with the critical values of `q` taken in an arbitrary field
-  extension.
+* {forward}`TauCeti.exists_irreducible_finset_dvd_comp`: the degree-reduction step.
+* {forward}`TauCeti.exists_forall_dvd_sub_C`: for a finite set $`P` of irreducible polynomials, a
+  polynomial $`q` with $`q' \ne 0` that is constant modulo every member of $`P` and modulo every
+  irreducible factor of $`q'`.
+* {forward}`TauCeti.exists_polynomial_aeval_mem_range`: the same statement for a finite set of
+  algebraic elements of a field extension, with the critical values of $`q` taken in an arbitrary
+  field extension.
 
 ## Implementation notes
 
-The set `S` is replaced by the finite set of minimal polynomials of its elements, which records
-its closure under conjugation over `F`. A root of an irreducible `r ∈ F[X]` is mapped by a
-polynomial `μ` into the root set of an irreducible `p'` exactly when `r ∣ p'.comp μ`, and `q`
-takes a value `c ∈ F` at the roots of `r` exactly when `r ∣ q - C c`. All statements are made in
-these terms over `F` and transferred to elements of field extensions at the end.
+The set $`S` is replaced by the finite set of minimal polynomials of its elements, which records its
+closure under conjugation over $`F`. A root of an irreducible $`r \in F[X]` is mapped by a
+polynomial $`\mu` into the root set of an irreducible $`p'` exactly when $`r \mid p'(\mu)`, and $`q`
+takes a value $`c \in F` at the roots of $`r` exactly when $`r \mid q - C c`. All statements are
+made in these terms over $`F` and transferred to elements of field extensions at the end.
 
-The degree-reduction step: if `μ` has the largest degree `d ≥ 2` among the polynomials in such a
-set `P`, then `μ` maps the roots of `P`, together with the roots of `μ′`, into the roots of a
-new finite set `P'` of irreducible polynomials of degree at most `d`, with strictly fewer of
-degree exactly `d`. Indeed the roots of `μ` go to `0`, every root of any polynomial in `P` goes to
-a point of no larger degree, and the roots of `μ′` have degree at most `d - 1` since `μ′ ≠ 0`
-(here perfectness is used). The well-founded measure of the induction is therefore the pair
-(largest degree `d`, number of members of degree `d`), ordered lexicographically. The
-cardinality of the root set alone need not drop: `X ^ 2 - 2` sends `{√2, -√2}` to `{0}` and adds
-its critical value `-2`.
+The degree-reduction step: if $`\mu` has the largest degree $`d \ge 2` among the polynomials in such
+a set $`P`, then $`\mu` maps the roots of $`P`, together with the roots of $`\mu'`, into the roots
+of a new finite set $`P'` of irreducible polynomials of degree at most $`d`, with strictly fewer of
+degree exactly $`d`. Indeed the roots of $`\mu` go to $`0`, every root of any polynomial in $`P`
+goes to a point of no larger degree, and the roots of $`\mu'` have degree at most $`d - 1` since
+$`\mu' \ne 0` (here perfectness is used). The well-founded measure of the induction is therefore the
+pair (largest degree $`d`, number of members of degree $`d`), ordered lexicographically. The
+cardinality of the root set alone need not drop: $`X^2 - 2` sends $`\{\sqrt{2}, -\sqrt{2}\}` to
+$`\{0\}` and adds its critical value $`-2`.
 
 ## References
 
-* G. V. Belyi, *On Galois extensions of a maximal cyclotomic field*, Math. USSR Izv. 14 (1980).
-* B. Köck, *Belyi's theorem revisited*, Beiträge Algebra Geom. 45 (2004), Lemma 3.5.
+* G. V. Belyi, _On Galois extensions of a maximal cyclotomic field_, Math. USSR Izv. 14 (1980).
+* B. Köck, _Belyi's theorem revisited_, Beiträge Algebra Geom. 45 (2004), Lemma 3.5.
 -/
 
 public section
@@ -62,11 +66,12 @@ namespace TauCeti
 
 variable {F : Type*} [Field F]
 
-/-- **The degree-reduction step.** Let `P` be a finite set of irreducible polynomials, and let
-`μ ∈ P`, with `μ′ ≠ 0`, have the largest degree `d ≥ 2` in `P`. Then there is a finite set `P'`
-of irreducible polynomials of degree at most `d`, with fewer members of degree `d` than `P`, such
-that `μ` maps the roots of every member of `P`, and the roots of `μ′`, into the roots of members
-of `P'`. Over a perfect field the hypothesis `μ′ ≠ 0` holds for every irreducible `μ`. -/
+/-- *The degree-reduction step.* Let {lean}`P` be a finite set of irreducible polynomials, and let
+$`\mu \in P`, with $`\mu' \ne 0`, have the largest degree $`d \ge 2` in {lean}`P`. Then there is a
+finite set $`P'` of irreducible polynomials of degree at most $`d`, with fewer members of degree
+$`d` than {lean}`P`, such that {lean}`μ` maps the roots of every member of {lean}`P`, and the roots
+of $`\mu'`, into the roots of members of $`P'`. Over a perfect field the hypothesis $`\mu' \ne 0`
+holds for every irreducible {lean}`μ`. -/
 theorem exists_irreducible_finset_dvd_comp {P : Finset F[X]}
     (hP : ∀ p ∈ P, Irreducible p) {μ : F[X]} (hμ : μ ∈ P) (hμ' : derivative μ ≠ 0)
     (hdeg : ∀ p ∈ P, p.natDegree ≤ μ.natDegree) (hμ2 : 2 ≤ μ.natDegree) :
@@ -116,9 +121,10 @@ theorem exists_irreducible_finset_dvd_comp {P : Finset F[X]}
     exact ⟨_, Finset.mem_image_of_mem _ (Finset.mem_union_right _ (Multiset.mem_toFinset.2 hr₀)),
       hassoc.dvd.trans (AdjoinRoot.dvd_minpoly_mk_comp r₀ μ)⟩
 
-/-- If `μ` maps the roots of `P`, and the roots of `μ′`, into the roots of `P'`, and `q` is
-constant modulo every member of `P'` and every irreducible factor of `q′`, then `q.comp μ` is
-constant modulo every member of `P` and every irreducible factor of its derivative. -/
+/-- If {lean}`μ` maps the roots of {lean}`P`, and the roots of $`\mu'`, into the roots of
+{lean}`P'`, and {lean}`q` is constant modulo every member of {lean}`P'` and every irreducible factor
+of $`q'`, then {lean}`q.comp μ` is constant modulo every member of {lean}`P` and every irreducible
+factor of its derivative. -/
 private theorem forall_dvd_sub_C_comp {P P' : Finset F[X]} {μ q : F[X]} (hμ' : derivative μ ≠ 0)
     (hPP' : ∀ p ∈ P, ∃ p' ∈ P', p ∣ p'.comp μ)
     (hcrit : ∀ r, Irreducible r → r ∣ derivative μ → ∃ p' ∈ P', r ∣ p'.comp μ)
@@ -151,7 +157,7 @@ private theorem forall_dvd_sub_C_comp {P P' : Finset F[X]} {μ q : F[X]} (hμ' :
       (AdjoinRoot.minpoly_mk_dvd_iff.2 h)
     exact ⟨c, dvd_comp_sub_C (AdjoinRoot.dvd_minpoly_mk_comp r μ) hc⟩
 
-/-- The polynomial `X` has nonzero derivative and is constant modulo every irreducible
+/-- The polynomial {name}`X` has nonzero derivative and is constant modulo every irreducible
 polynomial of degree one. -/
 private theorem forall_dvd_sub_C_X {P : Finset F[X]} (hP : ∀ p ∈ P, Irreducible p)
     (hdeg : ∀ p ∈ P, p.natDegree ≤ 1) :
@@ -164,10 +170,10 @@ private theorem forall_dvd_sub_C_X {P : Finset F[X]} (hP : ∀ p ∈ P, Irreduci
   obtain ⟨c, hc⟩ := exists_root_of_degree_eq_one hp1
   exact ⟨c, ((irreducible_X_sub_C c).associated_of_dvd (hP p hp) (dvd_iff_isRoot.2 hc)).symm.dvd⟩
 
-/-- **Belyi's degree reduction over `F`.** For a finite set `P` of irreducible polynomials over a
-perfect field `F`, there is a polynomial `q ∈ F[X]` with `q′ ≠ 0` that is constant modulo every
-member of `P` and modulo every irreducible factor of `q′`: at the roots of each of these, in any
-field extension, `q` takes a value in `F`. -/
+/-- *Belyi's degree reduction over {lean}`F`.* For a finite set {lean}`P` of irreducible polynomials
+over a perfect field {lean}`F`, there is a polynomial $`q \in F[X]` with $`q' \ne 0` that is
+constant modulo every member of {lean}`P` and modulo every irreducible factor of $`q'`: at the roots
+of each of these, in any field extension, $`q` takes a value in {lean}`F`. -/
 theorem exists_forall_dvd_sub_C [PerfectField F] {P : Finset F[X]}
     (hP : ∀ p ∈ P, Irreducible p) :
     ∃ q : F[X], derivative q ≠ 0 ∧ (∀ p ∈ P, ∃ c, p ∣ q - C c) ∧
@@ -213,10 +219,10 @@ theorem exists_forall_dvd_sub_C [PerfectField F] {P : Finset F[X]}
 
 universe w
 
-/-- **Belyi's degree reduction.** Every finite set `S` of elements algebraic over a perfect field
-`F`, such as a finite subset of `AlgebraicClosure ℚ`, is carried into `F` by a polynomial
-`q ∈ F[X]` with `q′ ≠ 0`, in particular nonconstant, whose critical values in every field
-extension of `F` also lie in `F`. -/
+/-- *Belyi's degree reduction.* Every finite set {lean}`S` of elements algebraic over a perfect
+field {lean}`F`, such as a finite subset of {lean}`AlgebraicClosure ℚ`, is carried into {lean}`F` by
+a polynomial $`q \in F[X]` with $`q' \ne 0`, in particular nonconstant, whose critical values in
+every field extension of {lean}`F` also lie in {lean}`F`. -/
 theorem exists_polynomial_aeval_mem_range [PerfectField F] {K : Type*} [Field K] [Algebra F K]
     {S : Finset K} (hS : ∀ s ∈ S, IsIntegral F s) :
     ∃ q : F[X], derivative q ≠ 0 ∧ (∀ s ∈ S, aeval s q ∈ Set.range (algebraMap F K)) ∧

@@ -7,45 +7,50 @@ module
 
 public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quartic.Basic
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of quartics and their resolvent cubics
 
-A monic quartic of degree four and the cubic obtained by specializing `quarticD4Spec` have the
-same discriminant. Consequently, the specialized resolvent is separable exactly when the quartic
-is separable, so downstream quartic Galois-group criteria require no additional separation
-hypothesis.
+A monic quartic of degree four and the cubic obtained by specializing
+{forward_lean (ns := TauCeti)}`quarticD4Spec` have the same discriminant. Consequently, the
+specialized resolvent is separable exactly when the quartic is separable, so downstream quartic
+Galois-group criteria require no additional separation hypothesis.
 
 For the depressed quartic
 
-`X⁴ + pX² + qX + r`
+$`X^4 + pX^2 + qX + r`
 
 and its cubic resolvent
 
-`X³ - pX² - 4rX + (4pr - q²)`
+$`X^3 - pX^2 - 4rX + (4pr - q^2)`
 
-the specialized resolvent is `TauCeti.resolventCubic p q r`, giving the corresponding closed-form
-identity and separability results. All these statements hold over an arbitrary commutative ring.
+the specialized resolvent is {forward}`TauCeti.resolventCubic` applied to $`p`, $`q` and $`r`,
+giving the corresponding closed-form identity and separability results. All these statements hold
+over an arbitrary commutative ring.
 
 ## Main results
 
-* `Polynomial.Monic.discr_of_natDegree_eq_four`: the coefficient formula for the discriminant of
-  a monic quartic.
-* `TauCeti.discr_depressedQuartic`: the explicit discriminant of a depressed quartic.
-* `TauCeti.discr_quarticD4Spec_specialize`: a monic quartic of degree four and its specialized
-  resolvent have equal discriminants.
-* `TauCeti.separable_quarticD4Spec_specialize_iff`: the quartic is separable exactly when its
-  specialized resolvent is.
-* `TauCeti.resolventSeparationEvidence_quarticD4Spec_iff`: a monic quartic of degree four has
-  separation evidence exactly when it is separable.
-* `TauCeti.discr_resolventCubic`: a depressed quartic and its resolvent cubic have equal
+* {name}`Polynomial.Monic.discr_of_natDegree_eq_four`: the coefficient formula for the discriminant
+  of a monic quartic.
+* {name}`TauCeti.discr_depressedQuartic`: the explicit discriminant of a depressed quartic.
+* {forward}`TauCeti.discr_quarticD4Spec_specialize`: a monic quartic of degree four and its
+  specialized resolvent have equal discriminants.
+* {forward}`TauCeti.separable_quarticD4Spec_specialize_iff`: the quartic is separable exactly when
+  its specialized resolvent is.
+* {forward}`TauCeti.resolventSeparationEvidence_quarticD4Spec_iff`: a monic quartic of degree four
+  has separation evidence exactly when it is separable.
+* {forward}`TauCeti.discr_resolventCubic`: a depressed quartic and its resolvent cubic have equal
   discriminants.
-* `TauCeti.separable_resolventCubic_iff`: the quartic is separable exactly when its resolvent is.
-* `TauCeti.separable_resolventCubic`: a separable quartic has a separable resolvent cubic.
+* {forward}`TauCeti.separable_resolventCubic_iff`: the quartic is separable exactly when its
+  resolvent is.
+* {forward}`TauCeti.separable_resolventCubic`: a separable quartic has a separable resolvent cubic.
 
 ## References
 
-* K. Conrad, *Galois groups of cubics and quartics (not in characteristic 2)*, Theorem 3.4.
+* K. Conrad, _Galois groups of cubics and quartics (not in characteristic 2)_, Theorem 3.4.
 -/
 
 public section
@@ -56,7 +61,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- A monic quartic of degree four and the specialization of the quartic `D₄` resolvent have the
+/-- A monic quartic of degree four and the specialization of the quartic $`D_4` resolvent have the
 same discriminant. -/
 theorem discr_quarticD4Spec_specialize {f : R[X]} (hmonic : f.Monic)
     (hf : f.natDegree = 4) :
@@ -74,7 +79,7 @@ theorem discr_quarticD4Spec_specialize {f : R[X]} (hmonic : f.Monic)
     hmonic.discr_of_natDegree_eq_four hf]
   ring
 
-/-- The specialization of the quartic `D₄` resolvent is separable exactly when the monic
+/-- The specialization of the quartic $`D_4` resolvent is separable exactly when the monic
 quartic of degree four is separable. -/
 theorem separable_quarticD4Spec_specialize_iff {f : R[X]} (hmonic : f.Monic)
     (hf : f.natDegree = 4) :
@@ -84,7 +89,7 @@ theorem separable_quarticD4Spec_specialize_iff {f : R[X]} (hmonic : f.Monic)
     ← hmonic.isUnit_discr_iff, discr_quarticD4Spec_specialize hmonic hf]
 
 /-- For a monic quartic of degree four, separability of the quartic itself is exactly the
-separation evidence needed to use the `D₄` resolvent criterion. -/
+separation evidence needed to use the $`D_4` resolvent criterion. -/
 theorem resolventSeparationEvidence_quarticD4Spec_iff {F : Type*} [Field F] {f : F[X]}
     (hmonic : f.Monic) (hf : f.natDegree = 4) :
     ResolventSeparationEvidence quarticD4Spec f ↔ f.Separable :=

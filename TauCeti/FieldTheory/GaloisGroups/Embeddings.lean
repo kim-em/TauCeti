@@ -9,24 +9,28 @@ public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.Algebra.GroupAction.AlgHom
 public import TauCeti.FieldTheory.GaloisGroups.NormalClosure
 public import TauCeti.FieldTheory.IntermediateField.Adjoin.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings of a simple field indexed by root-stabilizer cosets
 
-Let `x` be an element of a field extension `E / F` that is integral over `F` and whose minimal
-polynomial `minpoly F x` splits in `E`, and put `N` for the normal closure of `F⟮x⟯` in `E`. The
-`F`-embeddings of `F⟮x⟯` into `N` are determined by the image of the generator, which is a root of
-`minpoly F x`. By orbit-stabilizer, they are therefore indexed by the cosets `G / H` of a root
-stabilizer `H`, either in `G = Gal(N/F)` or in the polynomial Galois group of `minpoly F x`. These
-identifications respect the Galois action by postcomposition.
+Let $`x` be an element of a field extension $`E / F` that is integral over $`F` and whose minimal
+polynomial $`\operatorname{minpoly}(F, x)` splits in $`E`, and put $`N` for the normal closure of
+$`F(x)` in $`E`. The $`F`-embeddings of $`F(x)` into $`N` are determined by the image of the
+generator, which is a root of $`\operatorname{minpoly}(F, x)`. By orbit-stabilizer, they are
+therefore indexed by the cosets $`G / H` of a root stabilizer $`H`, either in
+$`G = \operatorname{Gal}(N/F)` or in the polynomial Galois group of $`\operatorname{minpoly}(F, x)`.
+These identifications respect the Galois action by postcomposition.
 
 ## Main results
 
-* `TauCeti.quotientStabilizerEquivAlgHomSimpleField`: the quotient of the normal-closure Galois
-  group by a root stabilizer is the set of embeddings of the simple field.
-* `TauCeti.quotientGalStabilizerEquivAlgHomSimpleField`: the corresponding quotient of the
+* {forward}`TauCeti.quotientStabilizerEquivAlgHomSimpleField`: the quotient of the normal-closure
+  Galois group by a root stabilizer is the set of embeddings of the simple field.
+* {forward}`TauCeti.quotientGalStabilizerEquivAlgHomSimpleField`: the corresponding quotient of the
   polynomial Galois group indexes those embeddings.
-* `TauCeti.quotientStabilizerEquivAlgHomSimpleField_smul`: this equivalence respects the
+* {forward}`TauCeti.quotientStabilizerEquivAlgHomSimpleField_smul`: this equivalence respects the
   Galois action by postcomposition.
 -/
 
@@ -38,8 +42,8 @@ open _root_.IntermediateField MulAction Polynomial
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
-/-- The cosets of the stabilizer of a root are in bijection with the `F`-embeddings of `F⟮x⟯`
-into its normal closure. -/
+/-- The cosets of the stabilizer of a root are in bijection with the {lean}`F`-embeddings of
+{lean}`F⟮x⟯` into its normal closure. -/
 noncomputable def quotientStabilizerEquivAlgHomSimpleField {x : E} (hx : IsIntegral F x)
     (hsplit : ((minpoly F x).map (algebraMap F E)).Splits)
     (y : (minpoly F x).rootSet (normalClosure F F⟮x⟯ E)) :
@@ -51,7 +55,7 @@ noncomputable def quotientStabilizerEquivAlgHomSimpleField {x : E} (hx : IsInteg
   (rootSetEquivQuotientStabilizer (minpoly.irreducible hx) y.property).symm.trans
     (rootSetEquivAlgHomAdjoin F (normalClosure F F⟮x⟯ E) hx)
 
-/-- The embedding indexed by the coset of `σ` sends the generator to `σ • y`. -/
+/-- The embedding indexed by the coset of {lean}`σ` sends the generator to $`\sigma \cdot y`. -/
 @[simp]
 theorem quotientStabilizerEquivAlgHomSimpleField_mk_gen {x : E} (hx : IsIntegral F x)
     (hsplit : ((minpoly F x).map (algebraMap F E)).Splits)
@@ -121,8 +125,8 @@ noncomputable def quotientGalStabilizerEquivAlgHomSimpleField {x : E} (hx : IsIn
     (map_stabilizer_galEquivNormalClosure_eq_stabilizer hx hsplit y)).trans
       (quotientStabilizerEquivAlgHomSimpleField hx hsplit y')
 
-/-- A polynomial Galois coset represented by `σ` sends the generator to the image of `y`
-under `σ`, transported to the normal closure. -/
+/-- A polynomial Galois coset represented by {lean}`σ` sends the generator to the image of {lean}`y`
+under {lean}`σ`, transported to the normal closure. -/
 @[simp]
 theorem quotientGalStabilizerEquivAlgHomSimpleField_mk_gen {x : E} (hx : IsIntegral F x)
     (hsplit : ((minpoly F x).map (algebraMap F E)).Splits)

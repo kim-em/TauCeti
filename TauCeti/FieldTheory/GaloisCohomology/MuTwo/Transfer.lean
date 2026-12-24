@@ -8,52 +8,58 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.Corestriction.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.BrauerTorsion
 public import TauCeti.FieldTheory.GaloisCohomology.Units.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and corestriction of mod-two Kummer classes
 
-Let `L/K` be a finite extension of fields in which `2` is invertible, and `σ : L →ₐ[K] Kˢ` a
-`K`-embedding into a separable closure. Restriction `TauCeti.galoisRes` and corestriction
-`TauCeti.galoisCor` along `σ` act on `H¹(-, 𝔽₂)`, and the Kummer class `(a) ∈ H¹(G_K, 𝔽₂)` of a
-unit is `TauCeti.kummerClass`. This file proves the two transfer laws of Kummer classes:
+Let $`L/K` be a finite extension of fields in which $`2` is invertible, and $`\sigma : L \to K^s` a
+$`K`-embedding into a separable closure. Restriction {name}`TauCeti.galoisRes` and corestriction
+{name}`TauCeti.galoisCor` along $`\sigma` act on $`H^1(-, \mathbb{F}_2)`, and the Kummer class
+$`(a) \in H^1(G_K, \mathbb{F}_2)` of a unit is {name}`TauCeti.kummerClass`. This file proves the two
+transfer laws of Kummer classes:
 
-```text
+```
 res (a) = (a)     for a ∈ Kˣ, read in Lˣ,
 cor (b) = (N b)   for b ∈ Lˣ, with N = N_{L/K}.
 ```
 
-Both are the Kummer squares at `n = 2` of `TauCeti.Kummer`, read through the `μ₂` coefficient
-dictionary `TauCeti.mu2EquivZMod2`; the one input specific to `μ₂` is that the dictionaries of `K`
-and of `L` agree along the identification of separable closures
-(`TauCeti.mu2EquivZMod2_kummerCoeffMap`), because that identification sends `-1` to `-1`.
+Both are the Kummer squares at $`n = 2` of the Kummer theory file, read through the $`\mu_2`
+coefficient dictionary {name}`TauCeti.mu2EquivZMod2`; the one input specific to $`\mu_2` is that the
+dictionaries of $`K` and of $`L` agree along the identification of separable closures
+({forward}`TauCeti.mu2EquivZMod2_kummerCoeffMap`), because that identification sends $`-1` to $`-1`.
 
-Restriction is the restriction square `TauCeti.kummerRes_kummerCocycleClass` of the explicit Kummer
-cocycle classes, and corestriction is the norm square `TauCeti.kummerCor_kummerMap` of the Kummer
-isomorphism. Both are carried to `𝔽₂` coefficients by commuting squares of compatible pairs,
-`TauCeti.ContCohomology.explicitMap1_explicitMap1_of_comp_eq`, whose coefficient sides are the
-agreement of the two dictionaries; corestriction also uses its naturality in the coefficients,
-`TauCeti.ContCohomology.explicitCor1_explicitMap1_id`.
+Restriction is the restriction square {name}`TauCeti.kummerRes_kummerCocycleClass` of the explicit
+Kummer cocycle classes, and corestriction is the norm square {name}`TauCeti.kummerCor_kummerMap` of
+the Kummer isomorphism. Both are carried to $`\mathbb{F}_2` coefficients by commuting squares of
+compatible pairs, {name}`TauCeti.ContCohomology.explicitMap1_explicitMap1_of_comp_eq`, whose
+coefficient sides are the agreement of the two dictionaries; corestriction also uses its naturality
+in the coefficients, {name}`TauCeti.ContCohomology.explicitCor1_explicitMap1_id`.
 
-Finally, the map `TauCeti.h2MuToUnits : H²(G_K, 𝔽₂) → H²(G_K, (Kˢ)ˣ)` induced by `μ₂ ⊆ (Kˢ)ˣ`
-commutes with restriction, `TauCeti.galoisRes` on the source and `TauCeti.galoisResUnits` on the
-target. Both composites are compatible-pair maps along `G_L → G_K`
-(`TauCeti.ContinuousCohomology.map_comp_coeffMap`), and their coefficient maps agree because both
-send the nontrivial element of `𝔽₂` to `-1`.
+Finally, the map $`\operatorname{h2MuToUnits} : H^2(G_K, \mathbb{F}_2) \to H^2(G_K, (K^s)^x)`
+induced by $`\mu_2 \subseteq (K^s)^x` commutes with restriction, {name}`TauCeti.galoisRes` on the
+source and {name}`TauCeti.galoisResUnits` on the target. Both composites are compatible-pair maps
+along $`G_L \to G_K` ({name}`TauCeti.ContinuousCohomology.map_comp_coeffMap`), and their coefficient
+maps agree because both send the nontrivial element of $`\mathbb{F}_2` to $`-1`.
 
 ## Main results
 
-* `TauCeti.mu2EquivZMod2_kummerCoeffMap`, `TauCeti.mu2EquivZMod2_kummerCoeffMapSymm`: the value
-  dictionaries `μ₂ ≃+ ZMod 2` of `K` and `L` agree along the identification of separable closures.
-* `TauCeti.galoisRes_kummerClass`: restriction of the Kummer class of `a ∈ Kˣ` is the Kummer class
-  of its image in `Lˣ`.
-* `TauCeti.galoisCor_kummerClass`: corestriction of the Kummer class of `b ∈ Lˣ` is the Kummer
-  class of `N_{L/K} b`.
-* `TauCeti.galoisRes_comp_h2MuToUnits`, `TauCeti.h2MuToUnits_galoisRes`: `TauCeti.h2MuToUnits`
-  commutes with restriction.
+* {forward}`TauCeti.mu2EquivZMod2_kummerCoeffMap`,
+  {forward}`TauCeti.mu2EquivZMod2_kummerCoeffMapSymm`: the value dictionaries
+  $`\mu_2 \simeq_{+} \operatorname{ZMod}(2)` of $`K` and $`L` agree along the identification of
+  separable closures.
+* {forward}`TauCeti.galoisRes_kummerClass`: restriction of the Kummer class of $`a \in K^x` is the
+  Kummer class of its image in $`L^x`.
+* {forward}`TauCeti.galoisCor_kummerClass`: corestriction of the Kummer class of $`b \in L^x` is the
+  Kummer class of $`N_{L/K} b`.
+* {forward}`TauCeti.galoisRes_comp_h2MuToUnits`, {forward}`TauCeti.h2MuToUnits_galoisRes`:
+  {name}`TauCeti.h2MuToUnits` commutes with restriction.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1) and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1) and the
   display following it.
 -/
 
@@ -74,9 +80,9 @@ attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
 variable [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- **The `μ₂` dictionaries of `K` and `L` agree along the identification of separable
-closures**: `TauCeti.kummerCoeffMap` sends `-1` to `-1`, so it does not change the value in
-`ZMod 2`. -/
+/-- *The $`\mu_2` dictionaries of {lean}`K` and {lean}`L` agree along the identification of
+separable closures*: {name}`TauCeti.kummerCoeffMap` sends $`-1` to $`-1`, so it does not change the
+value in {lean}`ZMod 2`. -/
 @[simp]
 theorem mu2EquivZMod2_kummerCoeffMap (x : KummerCoeff K 2) :
     mu2EquivZMod2 L (kummerCoeffMap K 2 L σ x) = mu2EquivZMod2 K x := by
@@ -86,16 +92,16 @@ theorem mu2EquivZMod2_kummerCoeffMap (x : KummerCoeff K 2) :
       Additive.toMul.injective (Subtype.ext (Units.ext (by simp)))
     rw [h, mu2EquivZMod2_apply_mu2NegOne, mu2EquivZMod2_apply_mu2NegOne]
 
-/-- The inverse identification `TauCeti.kummerCoeffMapSymm` does not change the value in
-`ZMod 2` either. -/
+/-- The inverse identification {name}`TauCeti.kummerCoeffMapSymm` does not change the value in
+{lean}`ZMod 2` either. -/
 @[simp]
 theorem mu2EquivZMod2_kummerCoeffMapSymm (y : KummerCoeff L 2) :
     mu2EquivZMod2 K (kummerCoeffMapSymm K 2 L σ y) = mu2EquivZMod2 L y := by
   rw [← mu2EquivZMod2_kummerCoeffMap K L σ, kummerCoeffMap_kummerCoeffMapSymm]
 
-/-- **The coefficient dictionaries along `L/K`**: reading a value of `μ₂(Kˢ)` in `𝔽₂` and carrying
-it to the trivial `𝔽₂` object of `G_L` is carrying it to `μ₂(Lˢ)` by `TauCeti.kummerCoeffMap` and
-reading it there. -/
+/-- *The coefficient dictionaries along $`L/K`*: reading a value of $`\mu_2(K^s)` in $`\mathbb{F}_2`
+and carrying it to the trivial $`\mathbb{F}_2` object of $`G_L` is carrying it to $`\mu_2(L^s)` by
+{name}`TauCeti.kummerCoeffMap` and reading it there. -/
 private theorem comp_kummerCoeffEquiv_eq_comp_kummerCoeffMap :
     ((trivialF2Equiv (AbsoluteGaloisGroup K)).trans
         (trivialF2Equiv (AbsoluteGaloisGroup L)).symm).toAddMonoidHom.comp
@@ -103,9 +109,9 @@ private theorem comp_kummerCoeffEquiv_eq_comp_kummerCoeffMap :
       (kummerCoeffEquiv L).toAddMonoidHom.comp (kummerCoeffMap K 2 L σ) :=
   AddMonoidHom.ext fun x => (trivialF2Equiv _).injective (by simp)
 
-/-- The coefficient dictionaries along `L/K` in the other direction: reading a value of `μ₂(Lˢ)`
-in `𝔽₂` and carrying it to the trivial `𝔽₂` object of `G_K` is carrying it to `μ₂(Kˢ)` by
-`TauCeti.kummerCoeffMapSymm` and reading it there. -/
+/-- The coefficient dictionaries along $`L/K` in the other direction: reading a value of
+$`\mu_2(L^s)` in $`\mathbb{F}_2` and carrying it to the trivial $`\mathbb{F}_2` object of $`G_K` is
+carrying it to $`\mu_2(K^s)` by {name}`TauCeti.kummerCoeffMapSymm` and reading it there. -/
 private theorem comp_kummerCoeffEquiv_eq_comp_kummerCoeffMapSymm :
     ((trivialF2Equiv (AbsoluteGaloisGroup L)).trans
         (trivialF2Equiv (AbsoluteGaloisGroup K)).symm).toAddMonoidHom.comp
@@ -115,8 +121,8 @@ private theorem comp_kummerCoeffEquiv_eq_comp_kummerCoeffMapSymm :
 
 omit [Invertible (2 : L)] in
 /-- The explicit mod-two Kummer class is the generic Kummer cocycle class pushed along the
-coefficient dictionary `μ₂ ≃ 𝔽₂`, written as a compatible-pair pullback along the identity so
-that it composes with the other pullbacks below. -/
+coefficient dictionary $`\mu_2 \simeq \mathbb{F}_2`, written as a compatible-pair pullback along the
+identity so that it composes with the other pullbacks below. -/
 private theorem kummerCocycleModTwoClass_eq_explicitMap1 {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     kummerCocycleModTwoClass K hα =
@@ -134,8 +140,9 @@ private theorem kummerCocycleModTwoClass_eq_explicitMap1 {a : Kˣ} {α : (Separa
 variable [FiniteDimensional K L]
 
 omit [Invertible (2 : K)] [Invertible (2 : L)] in
-/-- The composite `G_L ≃ galoisSubgroup K L σ ≤ G_K` used by `TauCeti.galoisRes_eq_map` is the
-composite `G_L ≃ Gal(Kˢ/σ(L)) ≤ G_K` used by `TauCeti.galoisResUnits`. -/
+/-- The composite $`G_L \simeq \operatorname{galoisSubgroup}(K, L, \sigma) \le G_K` used by
+{name}`TauCeti.galoisRes_eq_map` is the composite
+$`G_L \simeq \operatorname{Gal}(K^s/\sigma(L)) \le G_K` used by {name}`TauCeti.galoisResUnits`. -/
 private theorem galoisSubgroup_comp_eq_fixingSubgroup_comp :
     (ContinuousMonoidHom.subgroupSubtype (galoisSubgroup K L σ).toSubgroup).comp
         (ContinuousMonoidHom.ofClass (galoisSubgroupEquiv K L σ)) =
@@ -145,9 +152,10 @@ private theorem galoisSubgroup_comp_eq_fixingSubgroup_comp :
     (galoisSubgroupEquiv_apply K L σ g y).trans
       (absoluteGaloisGroupEquivFixingSubgroup_apply K L σ g y).symm
 
-/-- **Restriction of a Kummer class** (NSW, the display after (6.2.1), at `n = 2`): for a
-`K`-embedding `σ : L →ₐ[K] Kˢ` of a finite extension, restriction `H¹(G_K, 𝔽₂) → H¹(G_L, 𝔽₂)`
-sends the Kummer class of `a ∈ Kˣ` to the Kummer class of its image in `Lˣ`. -/
+/-- *Restriction of a Kummer class* (NSW, the display after (6.2.1), at $`n = 2`): for a
+{lean}`K`-embedding $`\sigma : L \to K^s` of a finite extension, restriction
+$`H^1(G_K, \mathbb{F}_2) \to H^1(G_L, \mathbb{F}_2)` sends the Kummer class of $`a \in K^x` to the
+Kummer class of its image in $`L^x`. -/
 theorem galoisRes_kummerClass (a : Kˣ) :
     galoisRes K L σ 1 (kummerClass a) =
       kummerClass (Units.map (algebraMap K L).toMonoidHom a) := by
@@ -187,7 +195,7 @@ theorem galoisRes_kummerClass (a : Kˣ) :
 
 omit [Invertible (2 : K)] in
 /-- The norm square of the Kummer isomorphism on explicit cocycle classes: the Kummer class of
-`N_{L/K} b` is the corestriction of the transported Kummer class of `b`. -/
+$`N_{L/K} b` is the corestriction of the transported Kummer class of {lean}`b`. -/
 private theorem kummerCocycleClass_norm {b : Lˣ} {β : (SeparableClosure L)ˣ}
     (hβ : β ^ 2 = Units.map (algebraMap L (SeparableClosure L)).toMonoidHom b)
     {γ : (SeparableClosure K)ˣ}
@@ -206,8 +214,8 @@ private theorem kummerCocycleClass_norm {b : Lˣ} {β : (SeparableClosure L)ˣ}
   rw [toAdd_kummerCor, kummerMap_eq_kummerCocycleClass _ hβ] at h
   exact (kummerMap_eq_kummerCocycleClass _ hγ).symm.trans h.symm
 
-/-- Corestriction of the explicit mod-two Kummer class of `b` along `L/K` is the explicit mod-two
-Kummer class of `N_{L/K} b`. -/
+/-- Corestriction of the explicit mod-two Kummer class of {lean}`b` along $`L/K` is the explicit
+mod-two Kummer class of $`N_{L/K} b`. -/
 private theorem explicitCor1_kummerCocycleModTwoClass {b : Lˣ} {β : (SeparableClosure L)ˣ}
     (hβ : β ^ 2 = Units.map (algebraMap L (SeparableClosure L)).toMonoidHom b)
     {γ : (SeparableClosure K)ˣ}
@@ -233,10 +241,11 @@ private theorem explicitCor1_kummerCocycleModTwoClass {b : Lˣ} {β : (Separable
   exact explicitMap1_explicitMap1_of_comp_eq (hφ := by exact ContinuousMonoidHom.ext fun _ => rfl)
     (hqf := by exact comp_kummerCoeffEquiv_eq_comp_kummerCoeffMapSymm K L σ) ..
 
-/-- Corestriction along `L/K` of the Kummer class of `b`, computed at any open subgroup `U` of
-`G_K` presented by an isomorphism `e : G_L ≃ₜ* U` that agrees with the one of `σ`. Quantifying
-over `U` and `e` is what lets the statement be specialized both to the subgroup fixing `σ(L)`,
-where the norm square of the Kummer isomorphism lives, and to `galoisSubgroup K L σ`. -/
+/-- Corestriction along $`L/K` of the Kummer class of {lean}`b`, computed at any open subgroup
+{lean}`U` of $`G_K` presented by an isomorphism $`e : G_L \simeq_{t*} U` that agrees with the one of
+{lean}`σ`. Quantifying over {lean}`U` and {lean}`e` is what lets the statement be specialized both
+to the subgroup fixing $`\sigma(L)`, where the norm square of the Kummer isomorphism lives, and to
+{lean}`galoisSubgroup K L σ`. -/
 private theorem trivialF2CorMap_trivialF2Map_kummerClass
     (U : Subgroup (AbsoluteGaloisGroup K)) (hU : IsOpen (U : Set (AbsoluteGaloisGroup K)))
     [U.FiniteIndex] (e : AbsoluteGaloisGroup L ≃ₜ* U) (hUσ : U = σ.fieldRange.fixingSubgroup)
@@ -271,10 +280,10 @@ private theorem trivialF2CorMap_trivialF2Map_kummerClass
     trivialF2CorMap_explicitH1AddEquivContinuousCohomology]
   exact congrArg _ (congrArg _ (explicitCor1_kummerCocycleModTwoClass K L σ hβ hγ))
 
-/-- **Corestriction of a Kummer class is the Kummer class of the norm** (NSW, the display after
-(6.2.1), at `n = 2`): for a `K`-embedding `σ : L →ₐ[K] Kˢ` of a finite extension, corestriction
-`H¹(G_L, 𝔽₂) → H¹(G_K, 𝔽₂)` sends the Kummer class of `b ∈ Lˣ` to the Kummer class of
-`N_{L/K} b`. -/
+/-- *Corestriction of a Kummer class is the Kummer class of the norm* (NSW, the display after
+(6.2.1), at $`n = 2`): for a {lean}`K`-embedding $`\sigma : L \to K^s` of a finite extension,
+corestriction $`H^1(G_L, \mathbb{F}_2) \to H^1(G_K, \mathbb{F}_2)` sends the Kummer class of
+$`b \in L^x` to the Kummer class of $`N_{L/K} b`. -/
 theorem galoisCor_kummerClass (b : Lˣ) :
     galoisCor K L σ 1 (kummerClass b) = kummerClass (Algebra.normUnits K b) := by
   rw [galoisCor_def, galoisF2Iso_inv, ConcreteCategory.comp_apply]
@@ -284,9 +293,10 @@ theorem galoisCor_kummerClass (b : Lˣ) :
 /-! ### Restriction and the map to the cohomological Brauer group -/
 
 omit [FiniteDimensional K L] in
-/-- **The coefficient square of `μ₂ ⊆ (Kˢ)ˣ` along `L/K`**: reading a value of `𝔽₂` in `μ₂(Kˢ)`,
-including it into `(Kˢ)ˣ` and carrying it to `(Lˢ)ˣ` by `TauCeti.unitsCoeffMap` is reading it in
-`μ₂(Lˢ)` and including it into `(Lˢ)ˣ`. Both composites send `0` to `1` and `1` to `-1`. -/
+/-- *The coefficient square of $`\mu_2 \subseteq (K^s)^x` along $`L/K`*: reading a value of
+$`\mathbb{F}_2` in $`\mu_2(K^s)`, including it into $`(K^s)^x` and carrying it to $`(L^s)^x` by
+{name}`TauCeti.unitsCoeffMap` is reading it in $`\mu_2(L^s)` and including it into $`(L^s)^x`. Both
+composites send $`0` to $`1` and $`1` to $`-1`. -/
 private theorem resFunctor_map_comp_ofDiscreteModulePair :
     (TopRep.resFunctor ((ContinuousMonoidHom.subgroupSubtype σ.fieldRange.fixingSubgroup).comp
         (absoluteGaloisGroupEquivFixingSubgroup K L σ).toContinuousMonoidHom :
@@ -310,9 +320,10 @@ private theorem resFunctor_map_comp_ofDiscreteModulePair :
     rw [AddEquiv.symm_apply_eq, mu2EquivZMod2_kummerCoeffMap, AddEquiv.apply_symm_apply]]
   exact Additive.toMul.injective <| Units.ext <| by simp
 
-/-- **Restriction commutes with `H²(G, 𝔽₂) → H²(G, (Kˢ)ˣ)`**, as morphisms: restricting a class
-of `H²(G_K, 𝔽₂)` to `G_L` and then carrying it to `H²(G_L, (Lˢ)ˣ)` is carrying it to
-`H²(G_K, (Kˢ)ˣ)` and then restricting with multiplicative coefficients. -/
+/-- *Restriction commutes with $`H^2(G, \mathbb{F}_2) \to H^2(G, (K^s)^x)`*, as morphisms:
+restricting a class of $`H^2(G_K, \mathbb{F}_2)` to $`G_L` and then carrying it to
+$`H^2(G_L, (L^s)^x)` is carrying it to $`H^2(G_K, (K^s)^x)` and then restricting with multiplicative
+coefficients. -/
 @[reassoc]
 theorem galoisRes_comp_h2MuToUnits :
     galoisRes K L σ 2 ≫ h2MuToUnits L = h2MuToUnits K ≫ galoisResUnits K L σ 2 := by
@@ -322,9 +333,9 @@ theorem galoisRes_comp_h2MuToUnits :
   exact ContinuousCohomology.map_comp_coeffMap _ _ _ _ _
     (resFunctor_map_comp_ofDiscreteModulePair K L σ) 2
 
-/-- **Compatibility of `TauCeti.h2MuToUnits` with restriction**: for `x ∈ H²(G_K, 𝔽₂)`, the image
-in `H²(G_L, (Lˢ)ˣ)` of the restriction of `x` is the restriction of the image of `x` in
-`H²(G_K, (Kˢ)ˣ)`. -/
+/-- *Compatibility of {name}`TauCeti.h2MuToUnits` with restriction*: for
+$`x \in H^2(G_K, \mathbb{F}_2)`, the image in $`H^2(G_L, (L^s)^x)` of the restriction of {lean}`x`
+is the restriction of the image of {lean}`x` in $`H^2(G_K, (K^s)^x)`. -/
 theorem h2MuToUnits_galoisRes
     (x : continuousCohomology 2 (trivialF2 (AbsoluteGaloisGroup K))) :
     (h2MuToUnits L).hom ((galoisRes K L σ 2).hom x) =

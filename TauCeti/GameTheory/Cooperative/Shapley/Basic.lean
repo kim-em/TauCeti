@@ -13,6 +13,8 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The Shapley value
 
@@ -23,7 +25,7 @@ The construction is linear in the worth function and does not require the empty 
 to have worth zero.
 
 The coalition formula and its random-order interpretation follow L. S. Shapley,
-*A value for n-person games*, RAND P-295 (1952), formulas (12)–(13) and Section 6.
+_A value for n-person games_, RAND P-295 (1952), formulas (12)–(13) and Section 6.
 -/
 
 public noncomputable section
@@ -33,7 +35,8 @@ open scoped Nat
 
 namespace Nat
 
-/-- The coefficient of a coalition of size `k` in the Shapley formula for `n` players. -/
+/-- The coefficient of a coalition of size {lean}`k` in the Shapley formula for {lean}`n` players.
+-/
 def shapleyWeight (n k : ℕ) : ℝ :=
   (k.factorial : ℝ) * (n - k - 1).factorial / n.factorial
 
@@ -46,8 +49,8 @@ theorem shapleyWeight_pos (n k : ℕ) : 0 < shapleyWeight n k := by
   rw [shapleyWeight_def]
   positivity
 
-/-- The Shapley weights are symmetric: a coalition of size `k` among the other `n - 1`
-players has the same weight as its complement there, of size `n - 1 - k`. -/
+/-- The Shapley weights are symmetric: a coalition of size {lean}`k` among the other $`n - 1`
+players has the same weight as its complement there, of size $`n - 1 - k`. -/
 theorem shapleyWeight_sub_one_sub {n k : ℕ} (hk : k ≤ n - 1) :
     shapleyWeight n (n - 1 - k) = shapleyWeight n k := by
   rw [shapleyWeight_def, shapleyWeight_def, show n - (n - 1 - k) - 1 = k by omega,
@@ -175,7 +178,7 @@ theorem shapleyValue_of_pair (v : Finset ι → ℝ) {i j : ι} (hij : i ≠ j)
   simp [shapleyValue_def, hu, hn, hij, hp, shapleyWeight_def]
   ring
 
-/-! ### Examples -/
+/-! ## Examples -/
 
 private theorem shapleyValue_fin_three_zero (v : Finset (Fin 3) → ℝ) :
     shapleyValue v 0 = (v {0} - v ∅) / 3 + (v {0, 1} - v {1}) / 6 +

@@ -8,21 +8,23 @@ module
 public import TauCeti.FieldTheory.GaloisGroups.Orbits
 public import TauCeti.GroupTheory.Perm.Partition
 
+set_option doc.verso true
+
 /-!
 # Intrinsic cycle types of a polynomial Galois group
 
-`Polynomial.Gal.cycleTypes p` is the set of full cycle types exhibited by the Galois action on
-the distinct roots of `p`. Fixed roots contribute parts equal to one. The set can be computed
-in any splitting extension and with any numbering of the roots, so comparisons with factor
-degrees or reference permutation groups do not require a preferred splitting field.
+{forward_lean}`Polynomial.Gal.cycleTypes p` is the set of full cycle types exhibited by the Galois
+action on the distinct roots of $`p`. Fixed roots contribute parts equal to one. The set can be
+computed in any splitting extension and with any numbering of the roots, so comparisons with
+factor degrees or reference permutation groups do not require a preferred splitting field.
 
-Every member has sum equal to the number of distinct roots and least common multiple dividing
-the order of `p.Gal`. For separable polynomials the sum is `p.natDegree`. No separability or
-irreducibility is required to define the invariant: for an inseparable polynomial it describes
-the action on its distinct roots.
+Every member has sum equal to the number of distinct roots and least common multiple dividing the
+order of {forward_lean}`Polynomial.Gal p`. For separable polynomials the sum is the natural degree
+of $`p`. No separability or irreducibility is required to define the invariant: for an inseparable
+polynomial it describes the action on its distinct roots.
 
-The construction uses `Polynomial.Gal.galActionHom`, its equivariant comparison
-`Polynomial.Gal.galActionHom_eq_permCongr`, and `Equiv.Perm.fullCycleType_permCongr`.
+The construction uses {name}`Polynomial.Gal.galActionHom`, its equivariant comparison
+{name}`Polynomial.Gal.galActionHom_eq_permCongr`, and {name}`Equiv.Perm.fullCycleType_permCongr`.
 -/
 
 public section
@@ -34,7 +36,7 @@ universe u v w
 variable {F : Type u} [Field F]
 
 open scoped Classical in
-/-- The full cycle types of the Galois action on the distinct roots of `p`, including one part
+/-- The full cycle types of the Galois action on the distinct roots of {lean}`p`, including one part
 for every fixed root. This is an intrinsic invariant of the polynomial. -/
 noncomputable def cycleTypes (p : F[X]) : Set (Multiset ℕ) :=
   letI : Fact ((p.map (algebraMap F p.SplittingField)).Splits) :=

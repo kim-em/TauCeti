@@ -14,47 +14,51 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Convex.Combination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Correlated equilibria of no-regret play
 
-In a finite game, the players `N` choose actions `A i`, and `u i a` is the utility of player `i`
-at the action profile `a : ∀ i, A i`. The expected utilities and the (coarse) correlated
-equilibria are in `TauCeti.GameTheory.CorrelatedEquilibrium.Defs`.
+In a finite game, the players $`N` choose actions $`A(i)`, and $`u(i, a)` is the utility of player
+$`i` at the action profile $`a \in \prod_i A(i)`. The expected utilities and the (coarse) correlated
+equilibria are in {module}`TauCeti.GameTheory.CorrelatedEquilibrium.Defs`.
 
-If each player plays the mixed strategy `σ t i` at the times `t < T`, the payoff sequence of
-player `i` is the expected utility of each pure deviation against the other players. This file
+If each player plays the mixed strategy $`\sigma t i` at the times $`t < T`, the payoff sequence of
+player $`i` is the expected utility of each pure deviation against the other players. This file
 shows that the empirical distribution of the product profiles is a coarse correlated equilibrium
-with tolerances `R i / T` when the external regrets are at most `R i`, and a correlated
-equilibrium with tolerances `SR i / T` when the swap regrets are at most `SR i`.
+with tolerances $`R(i) / T` when the external regrets are at most $`R(i)`, and a correlated
+equilibrium with tolerances $`SR(i) / T` when the swap regrets are at most $`SR(i)`.
 
 ## Main definitions
 
-* `TauCeti.deviationPayoff u σ i`: the payoff sequence of player `i` against the other players'
-  mixed strategies.
-* `TauCeti.empiricalDistribution σ T`: the average of the product distributions of the mixed
-  profiles `σ t` for `t < T`.
+* {forward_lean}`TauCeti.deviationPayoff u σ i`: the payoff sequence of player $`i` against the
+  other players' mixed strategies.
+* {forward_lean}`TauCeti.empiricalDistribution σ T`: the average of the product distributions of
+  the mixed profiles $`\sigma t` for $`t < T`.
 
 ## Main statements
 
-* `TauCeti.dotProduct_deviationPayoff`: `σ t i ⬝ᵥ deviationPayoff u σ i t` is the expected
-  utility of player `i` at time `t`.
-* `TauCeti.isCoarseCorrelatedEq_of_regret`: external regrets at most `R i` give a coarse
-  correlated equilibrium with tolerances `R i / T`.
-* `TauCeti.isCorrelatedEq_of_swapRegret`: swap regrets at most `SR i` give a correlated
-  equilibrium with tolerances `SR i / T`.
+* {forward}`TauCeti.dotProduct_deviationPayoff`:
+  $`\sigma(t, i) \cdot \operatorname{deviationPayoff}(u, \sigma, i, t)` is the expected utility of
+  player $`i` at time $`t`.
+* {forward}`TauCeti.isCoarseCorrelatedEq_of_regret`: external regrets at most $`R(i)` give a coarse
+  correlated equilibrium with tolerances $`R(i) / T`.
+* {forward}`TauCeti.isCorrelatedEq_of_swapRegret`: swap regrets at most $`SR(i)` give a correlated
+  equilibrium with tolerances $`SR(i) / T`.
 
 ## References
 
-* S. Hart and A. Mas-Colell, *A simple adaptive procedure leading to correlated equilibrium*,
-  Econometrica **68** (2000), 1127-1150, Section 3, Proposition, for the correlated case in its
+* S. Hart and A. Mas-Colell, _A simple adaptive procedure leading to correlated equilibrium_,
+  Econometrica *68* (2000), 1127-1150, Section 3, Proposition, for the correlated case in its
   asymptotic form.
-* A. Blum and Y. Mansour, *From external to internal regret*, J. Mach. Learn. Res. **8** (2007),
+* A. Blum and Y. Mansour, _From external to internal regret_, J. Mach. Learn. Res. *8* (2007),
   1307-1324, Section 2.1, Theorem 3.
-* N. Cesa-Bianchi and G. Lugosi, *Prediction, learning, and games*, Cambridge University Press,
+* N. Cesa-Bianchi and G. Lugosi, _Prediction, learning, and games_, Cambridge University Press,
   2006, Section 7.4.
 
-The finite-`T` statements are proved here.
+The finite-$`T` statements are proved here.
 -/
 
 public section
@@ -69,24 +73,26 @@ section Empirical
 
 variable [Fintype N]
 
-/-- The empirical distribution of the product profiles `σ t` over the first `T` rounds: the
-average over `t < T` of the probabilities `∏ j, σ t j (a j)` of the action profiles `a`. -/
+/-- The empirical distribution of the product profiles $`\sigma t` over the first {lean}`T` rounds:
+the average over $`t < T` of the probabilities $`\prod_j \sigma(t, j, a(j))` of the action profiles
+$`a`. -/
 noncomputable def empiricalDistribution (σ : ℕ → ∀ i, A i → ℝ) (T : ℕ) : (∀ i, A i) → ℝ :=
   fun a ↦ (1 / (T : ℝ)) * ∑ t ∈ range T, ∏ j, σ t j (a j)
 
-/-- The value of the empirical distribution at the action profile `a`. -/
+/-- The value of the empirical distribution at the action profile {lean}`a`. -/
 theorem empiricalDistribution_apply (σ : ℕ → ∀ i, A i → ℝ) (T : ℕ) (a : ∀ i, A i) :
     empiricalDistribution σ T a = (1 / (T : ℝ)) * ∑ t ∈ range T, ∏ j, σ t j (a j) :=
   (rfl)
 
-/-- Before any round, the empirical distribution is `0`. -/
+/-- Before any round, the empirical distribution is $`0`. -/
 @[simp]
 theorem empiricalDistribution_zero (σ : ℕ → ∀ i, A i → ℝ) : empiricalDistribution σ 0 = 0 := by
   funext a
   simp [empiricalDistribution_apply]
 
-/-- The `empiricalDistribution σ T`-average of a function `g` of the action profiles is `1 / T`
-times the sum over `t < T` of the averages of `g` under the product profiles `σ t`. -/
+/-- The {lean}`empiricalDistribution σ T`-average of a function {lean}`g` of the action profiles is
+$`1 / T` times the sum over $`t < T` of the averages of {lean}`g` under the product profiles
+$`\sigma t`. -/
 theorem sum_empiricalDistribution_mul [DecidableEq N] [∀ i, Fintype (A i)]
     (σ : ℕ → ∀ i, A i → ℝ) (T : ℕ) (g : (∀ i, A i) → ℝ) :
     ∑ a, empiricalDistribution σ T a * g a =
@@ -94,9 +100,9 @@ theorem sum_empiricalDistribution_mul [DecidableEq N] [∀ i, Fintype (A i)]
   simp only [empiricalDistribution_apply, mul_assoc, sum_mul, ← mul_sum]
   exact congrArg _ sum_comm
 
-/-- If each `σ t` with `t < T` is a mixed profile and `T ≠ 0`, the empirical distribution is a
-distribution on the action profiles: it is the average of the product distributions of the
-`σ t`, which lie in the simplex by `prod_mem_simplex`. -/
+/-- If each $`\sigma t` with $`t < T` is a mixed profile and $`T \ne 0`, the empirical distribution
+is a distribution on the action profiles: it is the average of the product distributions of the
+$`\sigma t`, which lie in the simplex by {name}`prod_mem_simplex`. -/
 theorem empiricalDistribution_mem_simplex [∀ i, Finite (A i)] {σ : ℕ → ∀ i, A i → ℝ} {T : ℕ}
     (hσ : ∀ t < T, ∀ i, σ t i ∈ simplex (A i)) (hT : T ≠ 0) :
     empiricalDistribution σ T ∈ simplex (∀ i, A i) := by
@@ -114,22 +120,22 @@ section Game
 
 variable [Fintype N] [DecidableEq N] [∀ i, Fintype (A i)] [∀ i, DecidableEq (A i)]
 
-/-- The payoff sequence of player `i` against the other players' mixed strategies: at time `t`,
-the payoff of the action `b` is the expected utility of the pure deviation to `b` from the mixed
-profile `σ t`. -/
+/-- The payoff sequence of player {lean}`i` against the other players' mixed strategies: at time
+$`t`, the payoff of the action $`b` is the expected utility of the pure deviation to $`b` from the
+mixed profile $`\sigma t`. -/
 noncomputable def deviationPayoff (u : N → (∀ i, A i) → ℝ) (σ : ℕ → ∀ i, A i → ℝ) (i : N) :
     ℕ → A i → ℝ :=
   fun t b ↦ expectedUtility u (Function.update (σ t) i (Pi.single b 1)) i
 
-/-- The payoff of the action `b` at time `t` is the expected utility of the pure deviation to
-`b` from the mixed profile `σ t`. -/
+/-- The payoff of the action {lean}`b` at time {lean}`t` is the expected utility of the pure
+deviation to {lean}`b` from the mixed profile {lean}`σ t`. -/
 theorem deviationPayoff_apply (u : N → (∀ i, A i) → ℝ) (σ : ℕ → ∀ i, A i → ℝ) (i : N) (t : ℕ)
     (b : A i) :
     deviationPayoff u σ i t b = expectedUtility u (Function.update (σ t) i (Pi.single b 1)) i :=
   (rfl)
 
-/-- The expected payoff `σ t i ⬝ᵥ deviationPayoff u σ i t` of the play of player `i` at time `t`
-is its expected utility under the mixed profile `σ t`. -/
+/-- The expected payoff {lean}`σ t i ⬝ᵥ deviationPayoff u σ i t` of the play of player {lean}`i` at
+time {lean}`t` is its expected utility under the mixed profile {lean}`σ t`. -/
 theorem dotProduct_deviationPayoff (u : N → (∀ i, A i) → ℝ) (σ : ℕ → ∀ i, A i → ℝ) (i : N)
     (t : ℕ) : σ t i ⬝ᵥ deviationPayoff u σ i t = expectedUtility u (σ t) i := by
   have h := sum_prod_mul_update_eq u (σ t) i id
@@ -137,9 +143,10 @@ theorem dotProduct_deviationPayoff (u : N → (∀ i, A i) → ℝ) (σ : ℕ �
   simp only [dotProduct, deviationPayoff_apply]
   rw [expectedUtility_def u (σ t) i, h]
 
-/-- The gain of player `i` from replacing each action `c` by `φ c` under the empirical
-distribution is `1 / T` times the sum over `t < T` of the `σ t i`-averages of the gains
-`deviationPayoff u σ i t (φ c) - deviationPayoff u σ i t c`. -/
+/-- The gain of player {lean}`i` from replacing each action $`c` by $`\varphi c` under the empirical
+distribution is $`1 / T` times the sum over $`t < T` of the $`\sigma t i`-averages of the gains
+$`\operatorname{deviationPayoff}(u, \sigma, i, t, \varphi(c)) - \operatorname{deviationPayoff}(u, \sigma, i, t, c)`.
+-/
 theorem sum_empiricalDistribution_mul_update_sub (u : N → (∀ i, A i) → ℝ)
     (σ : ℕ → ∀ i, A i → ℝ) (i : N) (T : ℕ) (φ : A i → A i) :
     ∑ a, empiricalDistribution σ T a * u i (update a i (φ (a i))) -
@@ -152,10 +159,10 @@ theorem sum_empiricalDistribution_mul_update_sub (u : N → (∀ i, A i) → ℝ
   rw [sum_prod_mul_update_eq, ← expectedUtility_def, ← dotProduct_deviationPayoff]
   simp only [dotProduct, mul_sub, sum_sub_distrib, deviationPayoff_apply]
 
-/-- **No external regret gives a coarse correlated equilibrium.** If each player `i` plays mixed
-strategies for `T ≥ 1` rounds with external regret at most `R i` against its payoff sequence
-`deviationPayoff u σ i`, the empirical distribution of the product profiles is a coarse
-correlated equilibrium with tolerances `R i / T`. -/
+/-- *No external regret gives a coarse correlated equilibrium.* If each player $`i` plays mixed
+strategies for $`T \ge 1` rounds with external regret at most $`R(i)` against its payoff sequence
+$`\operatorname{deviationPayoff}(u, \sigma, i)`, the empirical distribution of the product profiles
+is a coarse correlated equilibrium with tolerances $`R(i) / T`. -/
 theorem isCoarseCorrelatedEq_of_regret (u : N → (∀ i, A i) → ℝ) (σ : ℕ → ∀ i, A i → ℝ)
     {T : ℕ} (hσ : ∀ t < T, ∀ i, σ t i ∈ simplex (A i)) (hT : 1 ≤ T) (R : N → ℝ)
     (hR : ∀ i b, regret (fun t ↦ σ t i) (deviationPayoff u σ i) T b ≤ R i) :
@@ -175,10 +182,10 @@ theorem isCoarseCorrelatedEq_of_regret (u : N → (∀ i, A i) → ℝ) (σ : �
   have hdiv : R i / T = 1 / (T : ℝ) * R i := by ring
   linarith
 
-/-- **No swap regret gives a correlated equilibrium.** If each player `i` plays mixed strategies
-for `T ≥ 1` rounds with swap regret at most `SR i` against its payoff sequence
-`deviationPayoff u σ i`, the empirical distribution of the product profiles is a correlated
-equilibrium with tolerances `SR i / T`. -/
+/-- *No swap regret gives a correlated equilibrium.* If each player $`i` plays mixed strategies for
+$`T \ge 1` rounds with swap regret at most $`SR(i)` against its payoff sequence
+$`\operatorname{deviationPayoff}(u, \sigma, i)`, the empirical distribution of the product profiles
+is a correlated equilibrium with tolerances $`SR(i) / T`. -/
 theorem isCorrelatedEq_of_swapRegret (u : N → (∀ i, A i) → ℝ) (σ : ℕ → ∀ i, A i → ℝ)
     {T : ℕ} (hσ : ∀ t < T, ∀ i, σ t i ∈ simplex (A i)) (hT : 1 ≤ T) (SR : N → ℝ)
     (hSR : ∀ i, swapRegret (fun t ↦ σ t i) (deviationPayoff u σ i) T ≤ SR i) :

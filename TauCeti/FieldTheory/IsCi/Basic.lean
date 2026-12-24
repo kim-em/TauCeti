@@ -12,34 +12,38 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import TauCeti.Algebra.Polynomial.Homogenize.Evaluation
 import TauCeti.LinearAlgebra.QuadraticForm.MvPolynomial
 import TauCeti.RingTheory.MvPolynomial.CommonZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C_i` fields
+# $`C_i` fields
 
-A field `F` is `C_i` when every homogeneous polynomial of positive degree `d` over `F` in more than
-`dⁱ` variables has a nonzero zero. This is the property behind the Tsen–Lang theorem: finite
-fields are `C₁`, and an extension of transcendence degree `t` of a `C_i` field is `C_{i+t}`. For
-quadratic forms it bounds the dimension of anisotropic forms, which is how it enters the isotropy
-of Pfister forms over henselian valued fields with residue field of finite transcendence degree.
+A field $`F` is $`C_i` when every homogeneous polynomial of positive degree $`d` over $`F` in more
+than $`d^i` variables has a nonzero zero. This is the property behind the Tsen–Lang theorem: finite
+fields are $`C_1`, and an extension of transcendence degree $`t` of a $`C_i` field is $`C_{i+t}`.
+For quadratic forms it bounds the dimension of anisotropic forms, which is how it enters the
+isotropy of Pfister forms over henselian valued fields with residue field of finite transcendence
+degree.
 
 ## Main definitions and results
 
-* `TauCeti.IsCi i F`: the field `F` is `C_i`.
-* `TauCeti.IsCi.exists_ne_zero_eval_eq_zero`: the defining property for polynomials in any finite
-  family of variables.
-* `TauCeti.IsCi.mono`: a `C_i` field is `C_j` for every `j ≥ i`.
-* `TauCeti.isCi_zero_iff`: a field is `C₀` exactly when it is algebraically closed.
-* `TauCeti.IsCi.not_anisotropic`: over a `C_i` field, every quadratic form on a space of
-  dimension greater than `2ⁱ` is isotropic.
+* {forward}`TauCeti.IsCi` $`i` $`F`: the field $`F` is $`C_i`.
+* {forward}`TauCeti.IsCi.exists_ne_zero_eval_eq_zero`: the defining property for polynomials in any
+  finite family of variables.
+* {forward}`TauCeti.IsCi.mono`: a $`C_i` field is $`C_j` for every $`j \ge i`.
+* {forward}`TauCeti.isCi_zero_iff`: a field is $`C_0` exactly when it is algebraically closed.
+* {forward}`TauCeti.IsCi.not_anisotropic`: over a $`C_i` field, every quadratic form on a space of
+  dimension greater than $`2^i` is isotropic.
 
-The finite fields, which are `C₁` by the Chevalley–Warning theorem, are in
-`TauCeti.FieldTheory.IsCi.Finite`.
+The finite fields, which are $`C_1` by the Chevalley–Warning theorem, are in
+{module -checked}`TauCeti.FieldTheory.IsCi.Finite`.
 
 ## References
 
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   §97.
-* S. Lang, *On quasi algebraic closure*, Ann. of Math. (2) **55** (1952), 373–390.
+* S. Lang, _On quasi algebraic closure_, Ann. of Math. (2) *55* (1952), 373–390.
 -/
 
 public section
@@ -48,7 +52,7 @@ open MvPolynomial Module
 
 namespace TauCeti
 
-/-- A field is `C_i` when every homogeneous polynomial of positive degree `d` in more than `dⁱ`
+/-- A field is $`C_i` when every homogeneous polynomial of positive degree $`d` in more than $`d^i`
 variables has a nonzero zero (EKM, §97). -/
 def IsCi (i : ℕ) (F : Type*) [Field F] : Prop :=
   ∀ (N d : ℕ) (f : MvPolynomial (Fin N) F), 0 < d → f.IsHomogeneous d → d ^ i < N →
@@ -56,12 +60,12 @@ def IsCi (i : ℕ) (F : Type*) [Field F] : Prop :=
 
 variable {F : Type*} [Field F] {i j : ℕ}
 
-/-- The defining property of a `C_i` field. -/
+/-- The defining property of a $`C_i` field. -/
 theorem isCi_iff : IsCi i F ↔ ∀ (N d : ℕ) (f : MvPolynomial (Fin N) F), 0 < d →
     f.IsHomogeneous d → d ^ i < N → ∃ x : Fin N → F, x ≠ 0 ∧ eval x f = 0 := Iff.rfl
 
-/-- Over a `C_i` field, a homogeneous polynomial of positive degree `d` in a finite family of more
-than `dⁱ` variables has a nonzero zero. -/
+/-- Over a $`C_i` field, a homogeneous polynomial of positive degree {lean}`d` in a finite family of
+more than $`d^i` variables has a nonzero zero. -/
 theorem IsCi.exists_ne_zero_eval_eq_zero (hF : IsCi i F) {σ : Type*} [Fintype σ] {d : ℕ}
     {f : MvPolynomial σ F} (hd : 0 < d) (hf : f.IsHomogeneous d) (hσ : d ^ i < Fintype.card σ) :
     ∃ x : σ → F, x ≠ 0 ∧ eval x f = 0 := by
@@ -71,18 +75,18 @@ theorem IsCi.exists_ne_zero_eval_eq_zero (hF : IsCi i F) {σ : Type*} [Fintype �
   ext k
   simpa using congr_fun h0 (e.symm k)
 
-/-- A `C_i` field is `C_j` for every `j ≥ i`. -/
+/-- A $`C_i` field is $`C_j` for every $`j \ge i`. -/
 theorem IsCi.mono (hF : IsCi i F) (hij : i ≤ j) : IsCi j F :=
   fun _ _ _ hd hf hN ↦ hF _ _ _ hd hf ((Nat.pow_le_pow_right hd hij).trans_lt hN)
 
-/-- An algebraically closed field is `C₀`. -/
+/-- An algebraically closed field is $`C_0`. -/
 theorem isCi_zero_of_isAlgClosed [IsAlgClosed F] : IsCi 0 F := by
   intro N d f hd hf hN
   obtain ⟨x, hx0, hx⟩ := exists_ne_zero_forall_aeval_eq_zero (K := F) (s := {f})
     (by simpa using hN) (by simpa using hf.constantCoeff_eq_zero hd.ne')
   exact ⟨x, hx0, by simpa [aeval_eq_eval] using hx f (Finset.mem_singleton_self f)⟩
 
-/-- A `C₀` field is algebraically closed. -/
+/-- A $`C_0` field is algebraically closed. -/
 theorem IsCi.isAlgClosed (hF : IsCi 0 F) : IsAlgClosed F := by
   -- The homogenization of a monic irreducible polynomial has a nonzero zero, and this zero cannot
   -- lie at infinity.
@@ -98,11 +102,11 @@ theorem IsCi.isAlgClosed (hF : IsCi 0 F) : IsAlgClosed F := by
     rw [Polynomial.eval_homogenize le_rfl x h1] at hx
     exact (mul_eq_zero.mp hx).resolve_right (pow_ne_zero _ h1)
 
-/-- A field is `C₀` exactly when it is algebraically closed. -/
+/-- A field is $`C_0` exactly when it is algebraically closed. -/
 theorem isCi_zero_iff : IsCi 0 F ↔ IsAlgClosed F :=
   ⟨IsCi.isAlgClosed, fun _ ↦ isCi_zero_of_isAlgClosed⟩
 
-/-- Over a `C_i` field, a quadratic form on a space of dimension greater than `2ⁱ` is
+/-- Over a $`C_i` field, a quadratic form on a space of dimension greater than $`2^i` is
 isotropic. -/
 theorem IsCi.not_anisotropic (hF : IsCi i F) {V : Type*} [AddCommGroup V] [Module F V]
     (Q : QuadraticForm F V) (hV : 2 ^ i < finrank F V) : ¬ Q.Anisotropic := by

@@ -8,18 +8,21 @@ module
 public import TauCeti.FieldTheory.GaloisGroups.Certificate.Evidence
 
 import Mathlib.RingTheory.Polynomial.RationalRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral roots of the quintic resolvent sextic
 
-The quintic resolvent sextic is monic over `ℤ`, so each of its rational roots is integral. This
-identifies the rational root condition used in the Galois-theoretic resolvent criterion with the
-integral root evidence carried by `TauCeti.HasSexticRoot`.
+The quintic resolvent sextic is monic over $`\mathbb{Z}`, so each of its rational roots is integral.
+This identifies the rational root condition used in the Galois-theoretic resolvent criterion with
+the integral root evidence carried by {name}`TauCeti.HasSexticRoot`.
 
 ## Main results
 
-* `TauCeti.exists_hasSexticRoot_iff`: a separable integral resolvent sextic has a rational root
-  exactly when it has the integral root required by resolvent evidence.
+* {forward}`TauCeti.exists_hasSexticRoot_iff`: a separable integral resolvent sextic has a rational
+  root exactly when it has the integral root required by resolvent evidence.
 -/
 
 public section
@@ -28,10 +31,10 @@ open Polynomial
 
 namespace TauCeti
 
-/-- **Rational roots of a separable resolvent sextic are exactly its certificate roots.** Since
-the resolvent sextic is monic over `ℤ`, the integral root theorem shows that every rational root
-is an integer. Thus a separable rational resolvent has a root precisely when the integral evidence
-predicate `HasSexticRoot` has a witness. -/
+/-- *Rational roots of a separable resolvent sextic are exactly its certificate roots.* Since the
+resolvent sextic is monic over $`\mathbb{Z}`, the integral root theorem shows that every rational
+root is an integer. Thus a separable rational resolvent has a root precisely when the integral
+evidence predicate {name}`HasSexticRoot` has a witness. -/
 theorem exists_hasSexticRoot_iff (f : ℤ[X]) :
     (∃ a : ℤ, HasSexticRoot f a) ↔
       (∃ a : ℚ, ((resolventSextic f).map (Int.castRingHom ℚ)).IsRoot a) ∧

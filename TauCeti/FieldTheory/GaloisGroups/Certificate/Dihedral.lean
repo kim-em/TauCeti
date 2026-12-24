@@ -13,49 +13,54 @@ import TauCeti.RingTheory.Polynomial.Resultant.Trinomial
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.ReduceModChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A dihedral quintic certificate
 
-The polynomial `X⁵ - 5X - 12` has Galois group the dihedral group `D₅` of order `10`, the label
-`5T2`; it defines the LMFDB number field `5.1.1000000.1`. This module certifies that label by the
-dihedral route of `TauCeti.QuinticCertificate`:
+The polynomial $`X^5 - 5X - 12` has Galois group the dihedral group $`D_5` of order $`10`, the label
+$`5T_2`; it defines the LMFDB number field
+[5.1.1000000.1](https://www.lmfdb.org/NumberField/5.1.1000000.1). This module certifies that label
+by the dihedral route of {name}`TauCeti.QuinticCertificate`:
 
-* `X⁵ - 5X - 12` is irreducible modulo `7`, which makes the Galois action transitive;
-* its discriminant is `8000² = 2¹² · 5⁶`, a square, so the Galois group is even;
-* its resolvent sextic `X⁶ - 40X⁵ + 1000X⁴ - 20000X³ + 250000X² - 66400000X + 976000000` has the
-  integral root `40` and is separable, since it is already separable modulo `7`; so the Galois
-  group lies in a conjugate of `F₂₀`;
-* modulo `3` it factors as `X (X² + X + 2) (X² + 2X + 2)`, of type `(1,2,2)`, which exhibits an
-  element of order two in the Galois group, and so rules out the cyclic label `5T1`.
+* $`X^5 - 5X - 12` is irreducible modulo $`7`, which makes the Galois action transitive;
+* its discriminant is $`8000^2 = 2^{12} \cdot 5^6`, a square, so the Galois group is even;
+* its resolvent sextic $`X^6 - 40X^5 + 1000X^4 - 20000X^3 + 250000X^2 - 66400000X + 976000000` has
+  the integral root $`40` and is separable, since it is already separable modulo $`7`; so the Galois
+  group lies in a conjugate of $`F_{20}`;
+* modulo $`3` it factors as $`X (X^2 + X + 2) (X^2 + 2X + 2)`, of type $`(1,2,2)`, which exhibits an
+  element of order two in the Galois group, and so rules out the cyclic label $`5T_1`.
 
-The discriminant and the sextic alone do not separate `5T1` from `5T2`: the cyclic quintic
-`X⁵ + X⁴ - 4X³ - 3X² + 3X + 1` also has a square discriminant and a separable resolvent sextic
-with an integral root. The factorization of type `(1,2,2)` is the datum that
-does. Conversely, every factorization type of `X⁵ - 5X - 12` at a good prime is a cycle type of
-`D₅ ≤ A₅`, so no factorization excludes `A₅`; that upper bound comes from the sextic
-(`TauCeti.factorDegrees_do_not_distinguish_D5_A5`).
+The discriminant and the sextic alone do not separate $`5T_1` from $`5T_2`: the cyclic quintic
+$`X^5 + X^4 - 4X^3 - 3X^2 + 3X + 1` also has a square discriminant and a separable resolvent sextic
+with an integral root. The factorization of type $`(1,2,2)` is the datum that
+does. Conversely, every factorization type of $`X^5 - 5X - 12` at a good prime is a cycle type of
+$`D_5 \le A_5`, so no factorization excludes $`A_5`; that upper bound comes from the sextic
+({forward}`TauCeti.factorDegrees_do_not_distinguish_D5_A5`).
 
 ## Main results
 
-* `TauCeti.discr_X_pow_five_sub_five_mul_X_sub_twelve`: the discriminant is `8000²`.
-* `TauCeti.hasSexticRoot_X_pow_five_sub_five_mul_X_sub_twelve`: `40` is a root of the separable
-  resolvent sextic.
-* `Polynomial.factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_seven`: the reduction modulo `7`
-  is irreducible.
-* `Polynomial.factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_three`: the reduction modulo `3`
-  has factor degrees `(1,2,2)`.
-* `TauCeti.QuinticCertificate.check_X_pow_five_sub_five_mul_X_sub_twelve`: the dihedral-route
-  certificate checks.
-* `TauCeti.hasGaloisLabel_X_pow_five_sub_five_mul_X_sub_twelve`: `X⁵ - 5X - 12` has label `5T2`,
-  and `TauCeti.natCard_gal_X_pow_five_sub_five_mul_X_sub_twelve`: its Galois group has order `10`.
-* `TauCeti.factorDegrees_do_not_distinguish_D5_A5`: every factorization type of `X⁵ - 5X - 12`
-  at a good prime is the full cycle type of an even permutation, although the Galois image does
-  not contain `A₅`.
+* {forward}`TauCeti.discr_X_pow_five_sub_five_mul_X_sub_twelve`: the discriminant is $`8000^2`.
+* {forward}`TauCeti.hasSexticRoot_X_pow_five_sub_five_mul_X_sub_twelve`: $`40` is a root of the
+  separable resolvent sextic.
+* {forward}`Polynomial.factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_seven`: the reduction
+  modulo $`7` is irreducible.
+* {forward}`Polynomial.factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_three`: the reduction
+  modulo $`3` has factor degrees $`(1,2,2)`.
+* {forward}`TauCeti.QuinticCertificate.check_X_pow_five_sub_five_mul_X_sub_twelve`: the
+  dihedral-route certificate checks.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_five_sub_five_mul_X_sub_twelve`: $`X^5 - 5X - 12` has label
+  $`5T_2`, and {forward}`TauCeti.natCard_gal_X_pow_five_sub_five_mul_X_sub_twelve`: its Galois group
+  has order $`10`.
+* {forward}`TauCeti.factorDegrees_do_not_distinguish_D5_A5`: every factorization type of
+  $`X^5 - 5X - 12` at a good prime is the full cycle type of an even permutation, although the
+  Galois image does not contain $`A_5`.
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991), 387–401.
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991), 387–401.
 -/
 
 public section
@@ -64,13 +69,13 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The discriminant of `X⁵ - 5X - 12` is `8000² = 2¹² · 5⁶`. -/
+/-- The discriminant of $`X^5 - 5X - 12` is $`8000^2 = 2^{12} \cdot 5^6`. -/
 theorem discr_X_pow_five_sub_five_mul_X_sub_twelve :
     (X ^ 5 - 5 * X - 12 : ℤ[X]).discr = 8000 ^ 2 := by
   simpa [sub_eq_add_neg] using discr_X_pow_five_add_C_mul_X_add_C (-5 : ℤ) (-12)
 
-/-- The integer `40` is a root of the resolvent sextic of `X⁵ - 5X - 12`, and that sextic has
-nonzero discriminant: its reduction modulo `7` is already separable. -/
+/-- The integer $`40` is a root of the resolvent sextic of $`X^5 - 5X - 12`, and that sextic has
+nonzero discriminant: its reduction modulo $`7` is already separable. -/
 theorem hasSexticRoot_X_pow_five_sub_five_mul_X_sub_twelve :
     HasSexticRoot (X ^ 5 - 5 * X - 12) 40 := by
   refine HasSexticRoot.mk isRoot_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve ?_
@@ -97,8 +102,8 @@ namespace Polynomial
 
 local instance fact_prime_seven_dihedral : Fact (Nat.Prime 7) := ⟨by decide⟩
 
-/-- The reduction of `X⁵ - 5X - 12` modulo `7` is irreducible: it has no root and no monic
-quadratic factor in `𝔽₇`. -/
+/-- The reduction of $`X^5 - 5X - 12` modulo $`7` is irreducible: it has no root and no monic
+quadratic factor in $`\mathbb{F}_7`. -/
 theorem irreducible_X_pow_five_sub_five_mul_X_sub_twelve_zmod_seven :
     Irreducible (X ^ 5 - 5 * X - 12 : (ZMod 7)[X]) := by
   have hf : (X ^ 5 - 5 * X - 12 : (ZMod 7)[X]) = X ^ 5 + C (-5) * X + C (-12) := by
@@ -107,7 +112,7 @@ theorem irreducible_X_pow_five_sub_five_mul_X_sub_twelve_zmod_seven :
   rw [hf]
   exact irreducible_X_pow_five_add_C_mul_X_add_C (by decide) (by decide)
 
-/-- `X⁵ - 5X - 12` has a single irreducible factor of degree five modulo `7`. -/
+/-- $`X^5 - 5X - 12` has a single irreducible factor of degree five modulo $`7`. -/
 @[simp] theorem factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_seven :
     (X ^ 5 - 5 * X - 12 : ℤ[X]).factorDegrees 7 = {5} := by
   rw [factorDegrees_eq_singleton_iff]
@@ -115,8 +120,8 @@ theorem irreducible_X_pow_five_sub_five_mul_X_sub_twelve_zmod_seven :
     Polynomial.map_ofNat]
   exact ⟨irreducible_X_pow_five_sub_five_mul_X_sub_twelve_zmod_seven, by compute_degree!⟩
 
-/-- The reduction of `X⁵ - 5X - 12` modulo `3` is `X (X² + X + 2) (X² + 2X + 2)`, with factor
-degrees `{1, 2, 2}`. -/
+/-- The reduction of $`X^5 - 5X - 12` modulo $`3` is $`X (X^2 + X + 2) (X^2 + 2X + 2)`, with factor
+degrees {lean}`({1, 2, 2} : Multiset ℕ)`. -/
 @[simp] theorem factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_three :
     (X ^ 5 - 5 * X - 12 : ℤ[X]).factorDegrees 3 = {1, 2, 2} := by
   have h3 : (3 : (ZMod 3)[X]) = 0 := by
@@ -145,9 +150,9 @@ end Polynomial
 
 namespace TauCeti
 
-/-- The dihedral-route certificate for `X⁵ - 5X - 12` checks: it is irreducible modulo `7`, its
-discriminant is `8000²`, `40` is a root of its separable resolvent sextic, and it has factor
-degrees `(1,2,2)` modulo `3`. Neither `7` nor `3` divides the discriminant. -/
+/-- The dihedral-route certificate for $`X^5 - 5X - 12` checks: it is irreducible modulo $`7`, its
+discriminant is $`8000^2`, $`40` is a root of its separable resolvent sextic, and it has factor
+degrees $`(1,2,2)` modulo $`3`. Neither $`7` nor $`3` divides the discriminant. -/
 @[simp] theorem QuinticCertificate.check_X_pow_five_sub_five_mul_X_sub_twelve :
     (QuinticCertificate.dihedral 7 3 8000 40).check (X ^ 5 - 5 * X - 12) = true := by
   have : Fact (Nat.Prime 7) := ⟨by decide⟩
@@ -163,8 +168,8 @@ degrees `(1,2,2)` modulo `3`. Neither `7` nor `3` divides the discriminant. -/
     hasSexticRoot_X_pow_five_sub_five_mul_X_sub_twelve,
     HasFactorDegrees.mk hgood3 factorDegrees_X_pow_five_sub_five_mul_X_sub_twelve_three⟩
 
-/-- **`X⁵ - 5X - 12` has Galois label `5T2`**: its Galois group over `ℚ` is the dihedral group
-`D₅` of order `10`. -/
+/-- *$`X^5 - 5X - 12` has Galois label $`5T_2`*: its Galois group over $`\mathbb{Q}` is the dihedral
+group $`D_5` of order $`10`. -/
 theorem hasGaloisLabel_X_pow_five_sub_five_mul_X_sub_twelve :
     HasGaloisLabel ((X ^ 5 - 5 * X - 12 : ℤ[X]).map (Int.castRingHom ℚ))
       (⟨1, by simp⟩ : TransitiveGroupIndex 5) := by
@@ -172,7 +177,7 @@ theorem hasGaloisLabel_X_pow_five_sub_five_mul_X_sub_twelve :
     QuinticCertificate.check_X_pow_five_sub_five_mul_X_sub_twelve
   rwa [QuinticCertificate.label_dihedral] at h
 
-/-- The Galois group of `X⁵ - 5X - 12` over `ℚ` has order `10`. -/
+/-- The Galois group of $`X^5 - 5X - 12` over $`\mathbb{Q}` has order $`10`. -/
 theorem natCard_gal_X_pow_five_sub_five_mul_X_sub_twelve :
     Nat.card (X ^ 5 - 5 * X - 12 : ℚ[X]).Gal = 10 := by
   have hmap : (X ^ 5 - 5 * X - 12 : ℤ[X]).map (Int.castRingHom ℚ) = X ^ 5 - 5 * X - 12 := by
@@ -187,13 +192,13 @@ local instance factSplitsSplittingField_dihedral (f : ℚ[X]) :
   ⟨SplittingField.splits f⟩
 
 open scoped Classical in
-/-- **Factorization types do not separate `D₅` from `A₅`.** At every prime `p` not dividing the
-discriminant, the degrees of the irreducible factors of `X⁵ - 5X - 12` modulo `p` are the full
+/-- *Factorization types do not separate $`D_5` from $`A_5`.* At every prime $`p` not dividing the
+discriminant, the degrees of the irreducible factors of $`X^5 - 5X - 12` modulo $`p` are the full
 cycle type of an even permutation of its complex roots; yet its Galois image, the dihedral group
-of order `10`, does not contain the alternating group. So no factorization type of this
-polynomial, at any good prime, rules out the label `5T4`: factorization types only exhibit
-elements of the Galois image, and every element of `D₅` lies in `A₅`. The upper bound that
-excludes `A₅` comes from the root `40` of the resolvent sextic instead. -/
+of order $`10`, does not contain the alternating group. So no factorization type of this
+polynomial, at any good prime, rules out the label $`5T_4`: factorization types only exhibit
+elements of the Galois image, and every element of $`D_5` lies in $`A_5`. The upper bound that
+excludes $`A_5` comes from the root $`40` of the resolvent sextic instead. -/
 theorem factorDegrees_do_not_distinguish_D5_A5 :
     (∀ (p : ℕ) [Fact p.Prime], ¬ (p : ℤ) ∣ (X ^ 5 - 5 * X - 12 : ℤ[X]).discr →
       ∃ σ ∈ alternatingGroup (((X ^ 5 - 5 * X - 12 : ℤ[X]).map (Int.castRingHom ℚ)).rootSet ℂ),

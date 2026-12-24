@@ -12,15 +12,23 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial Rolle over an abstract real closed field
 
-`polynomialRolle_of_isRealClosed` supplies `TauCeti.PolynomialRolle R` from `IsRealClosed R`.
-The direct `Polynomial.exists_derivative_root` and
-`Polynomial.exists_eval_sub_eq_derivative_eval_mul` give Rolle and mean value without a separate
-Rolle premise. The four `Polynomial.*On_of_derivative_*` theorems give monotonicity,
-antitonicity, and their strict variants on closed intervals. Under `IsRealClosed`, use these
-direct statements; `TauCeti.Algebra.Polynomial.Rolle` instead derives the same consequences
+{forward (full := TauCeti.RealClosure.polynomialRolle_of_isRealClosed)}`polynomialRolle_of_isRealClosed`
+supplies {name}`TauCeti.PolynomialRolle` for $`R` from {name}`IsRealClosed` for $`R`. The direct
+{forward}`Polynomial.exists_derivative_root` and
+{forward}`Polynomial.exists_eval_sub_eq_derivative_eval_mul` give Rolle and mean value without a
+separate Rolle premise. The four theorems
+{forward}`Polynomial.monotoneOn_of_derivative_nonneg`,
+{forward}`Polynomial.antitoneOn_of_derivative_nonpos`,
+{forward}`Polynomial.strictMonoOn_of_derivative_pos` and
+{forward}`Polynomial.strictAntiOn_of_derivative_neg` give monotonicity, antitonicity, and their
+strict variants on closed intervals. Under {name}`IsRealClosed`, use these direct statements;
+{module}`TauCeti.Algebra.Polynomial.Rolle` instead derives the same consequences
 from an explicit polynomial Rolle hypothesis over a general ordered field.
 
 Between consecutive roots, removing their multiplicities leaves a polynomial

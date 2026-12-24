@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Geometry.ComplexAnalyticSpace.Affine.Scheme
 
+set_option doc.verso true
+
 /-!
 # Affine analytic closed inclusions
 
 Adding polynomial equations to an affine analytic model gives a map of the local models over
-`ℂ`. On stalks it is the quotient factor map for the two extended germ ideals, retaining the
-actual ideals and their nilpotents.
+$`\mathbb{C}`. On stalks it is the quotient factor map for the two extended germ ideals, retaining
+the actual ideals and their nilpotents.
 
 ## References
 
 * SGA 1, Exposé XII, §3.
-* Axiom Math, `MMP`,
-  [`exists_stalk_ringEquiv_quotient_of_isClosedImmersion`](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/AnalytificationClosedImmersion.lean#L166-L187)
+* Axiom Math, MMP, the
+  [stalk ring isomorphism lemma for closed immersions](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/AnalytificationClosedImmersion.lean#L166-L187)
   (statement reference for the local comparison).
 -/
 
@@ -37,8 +39,8 @@ local notation "𝒰" => (⊤ : Opens (Fin n → ℂ))
 local notation "𝒪" => TopCat.Sheaf.presheaf (C := CommRingCat)
   (holomorphicStructureSheaf 𝓘(ℂ, Fin n → ℂ) 𝒰)
 
-/-- The inclusion of the affine complex analytic space of `J` into that of `I`, for nested
-polynomial ideals in the same ambient affine space. -/
+/-- The inclusion of the affine complex analytic space of {lean}`J` into that of {lean}`I`, for
+nested polynomial ideals in the same ambient affine space. -/
 def affineClosedInclusion {I J : Ideal 𝒫} (h : I ≤ J) :
     J.toComplexAnalyticSpace.{u} ⟶ I.toComplexAnalyticSpace.{u} :=
   ObjectProperty.homMk (eqToHom (Ideal.toComplexAnalyticSpace_obj.{u} J) ≫

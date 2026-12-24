@@ -10,28 +10,30 @@ public import TauCeti.FieldTheory.Separable.GeometricallyReduced
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import TauCeti.FieldTheory.RatFunc.Transcendental
 
+set_option doc.verso true
+
 /-!
 # Separating elements in transcendence degree one
 
 A finitely generated extension of a perfect field admits a finite separating transcendence
 basis.  When the extension has transcendence degree one, that basis consists of one element.
-Thus there is a transcendental `x` such that the extension is separable algebraic over the
-simple field `k(x)`.
+Thus there is a transcendental $`x` such that the extension is separable algebraic over the
+simple field $`k(x)`.
 
 This is the one-variable form of Mathlib's
-`exists_isTranscendenceBasis_and_isSeparable_of_perfectField`.  It is useful for passing from
+{name}`exists_isTranscendenceBasis_and_isSeparable_of_perfectField`.  It is useful for passing from
 abstract separable generation to constructions that require a single separating parameter.
 The same holds over an imperfect base field when the extension is geometrically reduced, by
-`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`, or when the
+{name}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`, or when the
 automorphisms of the extension fix only the base field, by
-`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`.
+{name}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`.
 
 An element outside the image of the base field with an exponential-characteristic power in
 that image rules out every separating element, even over an imperfect base field.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.10.2.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.10.2.
 -/
 
 public section
@@ -64,25 +66,25 @@ private theorem exists_transcendental_and_isSeparable_adjoin_of_finset
   exact hsep
 
 /-- A finitely generated extension of transcendence degree one over a perfect field has a
-**separating element**: an element `x` transcendental over the base such that the extension is
-separable algebraic over `k(x)`.
+*separating element*: an element $`x` transcendental over the base such that the extension is
+separable algebraic over $`k(x)`.
 
 This is the singleton form of
-`exists_isTranscendenceBasis_and_isSeparable_of_perfectField`. -/
+{name}`exists_isTranscendenceBasis_and_isSeparable_of_perfectField`. -/
 theorem exists_transcendental_and_isSeparable_adjoin_of_perfectField
     [PerfectField k] [Algebra.EssFiniteType k F] (htr : Algebra.trdeg k F = 1) :
     ∃ x : F, Transcendental k x ∧ Algebra.IsSeparable k⟮x⟯ F :=
   have ⟨_, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k F
   exists_transcendental_and_isSeparable_adjoin_of_finset htr hs hsep
 
-/-- A finitely generated **geometrically reduced** extension of transcendence degree one has a
-separating element: an element `x` transcendental over the base such that the extension is
-separable algebraic over `k(x)`. Unlike
-`TauCeti.exists_transcendental_and_isSeparable_adjoin_of_perfectField`, the base field may be
+/-- A finitely generated *geometrically reduced* extension of transcendence degree one has a
+separating element: an element $`x` transcendental over the base such that the extension is
+separable algebraic over $`k(x)`. Unlike
+{name}`TauCeti.exists_transcendental_and_isSeparable_adjoin_of_perfectField`, the base field may be
 imperfect.
 
 This is the singleton form of
-`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`. -/
+{name}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyReduced`. -/
 theorem exists_transcendental_and_isSeparable_adjoin_of_isGeometricallyReduced
     [Algebra.EssFiniteType k F] [Algebra.IsGeometricallyReduced k F]
     (htr : Algebra.trdeg k F = 1) :
@@ -91,11 +93,11 @@ theorem exists_transcendental_and_isSeparable_adjoin_of_isGeometricallyReduced
   exists_transcendental_and_isSeparable_adjoin_of_finset htr hs hsep
 
 /-- A finitely generated extension of transcendence degree one whose automorphisms fix only the
-base field has a separating element: an element `x` transcendental over the base such that the
-extension is separable algebraic over `k(x)`. The base field may be imperfect.
+base field has a separating element: an element $`x` transcendental over the base such that the
+extension is separable algebraic over $`k(x)`. The base field may be imperfect.
 
 This is the singleton form of
-`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`. -/
+{name}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`. -/
 theorem exists_transcendental_and_isSeparable_adjoin_of_fixedField_eq_bot
     [Algebra.EssFiniteType k F] (htr : Algebra.trdeg k F = 1)
     (h : fixedField (⊤ : Subgroup (F ≃ₐ[k] F)) = ⊥) :
@@ -103,9 +105,10 @@ theorem exists_transcendental_and_isSeparable_adjoin_of_fixedField_eq_bot
   have ⟨_, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot h
   exists_transcendental_and_isSeparable_adjoin_of_finset htr hs hsep
 
-/-- **A purely inseparable element outside `k` rules out separating elements**: if `α ∈ F` is not
-in `k` but some power `α ^ q ^ n`, `q` the exponential characteristic of `k`, is, then `F` is
-separable over `k(x)` for no `x` transcendental over `k`. -/
+/-- *A purely inseparable element outside {lean}`k` rules out separating elements*: if
+$`\alpha \in F` is not in {lean}`k` but some power $`\alpha^{q^n}`, {lean}`q` the exponential
+characteristic of {lean}`k`, is, then {lean}`F` is separable over $`k(x)` for no {lean}`x`
+transcendental over {lean}`k`. -/
 theorem not_isSeparable_adjoin_of_pow_mem (q : ℕ) [ExpChar k q] {α : F}
     (hα : α ∉ (algebraMap k F).range) {n : ℕ} (hn : α ^ q ^ n ∈ (algebraMap k F).range)
     {x : F} (hx : Transcendental k x) : ¬ Algebra.IsSeparable k⟮x⟯ F := by

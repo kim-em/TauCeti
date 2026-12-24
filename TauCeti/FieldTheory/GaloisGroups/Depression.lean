@@ -7,41 +7,47 @@ module
 
 public import TauCeti.FieldTheory.GaloisGroups.Label
 public import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating the variable, and depressed quartics
 
-Replacing `f(X)` by `f(X + t)` for a constant `t` of the base field moves every root of `f` by
-`-t`. Since `t` is fixed by every automorphism over the base field, this changes neither the
-splitting field nor the Galois action on the roots: the root sets correspond by `x ↦ x + t`,
+Replacing $`f(X)` by $`f(X + t)` for a constant $`t` of the base field moves every root of $`f` by
+$`-t`. Since $`t` is fixed by every automorphism over the base field, this changes neither the
+splitting field nor the Galois action on the roots: the root sets correspond by $`x \mapsto x + t`,
 equivariantly for every automorphism, and so the two Galois images are the same permutation group
-read through that bijection. In particular `f(X + t)` and `f` carry the same transitive-group label.
+read through that bijection. In particular $`f(X + t)` and $`f` carry the same transitive-group
+label.
 
-The classical use is depression. Away from characteristic `2` the substitution `X ↦ X - a/4`
-carries the quartic `X⁴ + aX³ + bX² + cX + d` to a quartic `X⁴ + pX² + qX + r` without cubic
+The classical use is depression. Away from characteristic $`2` the substitution $`X \mapsto X - a/4`
+carries the quartic $`X^4 + aX^3 + bX^2 + cX + d` to a quartic $`X^4 + pX^2 + qX + r` without cubic
 term, with
 ```
 p = b - 6s², q = c - 2bs + 8s³, r = d - cs + bs² - 3s⁴,   s = a/4.
 ```
 So the label of any quartic is the label of a depressed one, which is the form in which the
-resolvent cubic `TauCeti.resolventCubic` is written.
+resolvent cubic
+{name (scope := "TauCeti.FieldTheory.GaloisGroups.Resolvent.Quartic.Basic")}`TauCeti.resolventCubic`
+is written.
 
 ## Main results
 
-* `Polynomial.isSplittingField_comp_X_add_C_iff`: `f(X + t)` and `f` have the same splitting
-  fields.
-* `Polynomial.galActionHom_restrict_rootSetCompXAddCEquiv`: the bijection
-  `Polynomial.rootSetCompXAddCEquiv` of root sets is equivariant for every automorphism of a
-  normal extension in which `f` splits.
-* `Polynomial.map_range_galActionHom_comp_X_add_C`: the Galois images of `f(X + t)` and `f`
-  correspond along that bijection.
-* `TauCeti.hasGaloisLabel_comp_X_add_C_iff`: `f(X + t)` and `f` have the same label.
-* `TauCeti.quartic_comp_X_sub_C`, `TauCeti.hasGaloisLabel_quartic_iff_depressed`: the depression
-  of a quartic, and its invariance of the label.
+* {forward}`Polynomial.isSplittingField_comp_X_add_C_iff`: $`f(X + t)` and $`f` have the same
+  splitting fields.
+* {forward}`Polynomial.galActionHom_restrict_rootSetCompXAddCEquiv`: the bijection
+  {name}`Polynomial.rootSetCompXAddCEquiv` of root sets is equivariant for every automorphism of a
+  normal extension in which $`f` splits.
+* {forward}`Polynomial.map_range_galActionHom_comp_X_add_C`: the Galois images of $`f(X + t)` and
+  $`f` correspond along that bijection.
+* {forward}`TauCeti.hasGaloisLabel_comp_X_add_C_iff`: $`f(X + t)` and $`f` have the same label.
+* {forward}`TauCeti.quartic_comp_X_sub_C`, {forward}`TauCeti.hasGaloisLabel_quartic_iff_depressed`:
+  the depression of a quartic, and its invariance of the label.
 
 ## References
 
-* K. Conrad, *Galois groups of cubics and quartics (not in characteristic 2)*, §1.
+* K. Conrad, _Galois groups of cubics and quartics (not in characteristic 2)_, §1.
 -/
 
 public section
@@ -54,7 +60,7 @@ section Field
 
 variable {F : Type*} [Field F]
 
-/-- `p(X + t)` splits in an extension exactly when `p` does. -/
+/-- $`p(X + t)` splits in an extension exactly when {lean}`p` does. -/
 theorem splits_map_comp_X_add_C_iff {L : Type*} [Field L] [Algebra F L] {p : F[X]} {t : F} :
     ((p.comp (X + C t)).map (algebraMap F L)).Splits ↔ (p.map (algebraMap F L)).Splits := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -62,8 +68,8 @@ theorem splits_map_comp_X_add_C_iff {L : Type*} [Field L] [Algebra F L] {p : F[X
     simpa [Polynomial.map_comp, comp_assoc, add_assoc] using this
   · simpa [Polynomial.map_comp] using h.comp_X_add_C (algebraMap F L t)
 
-/-- `p(X + t)` and `p` have the same splitting fields: the roots of one are the roots of the other
-moved by an element of the base field, so they generate the same subalgebra. -/
+/-- $`p(X + t)` and {lean}`p` have the same splitting fields: the roots of one are the roots of the
+other moved by an element of the base field, so they generate the same subalgebra. -/
 theorem isSplittingField_comp_X_add_C_iff {L : Type*} [Field L] [Algebra F L] {p : F[X]}
     {t : F} : IsSplittingField F L (p.comp (X + C t)) ↔ IsSplittingField F L p := by
   have hadj : Algebra.adjoin F ((p.comp (X + C t)).rootSet L) =
@@ -88,9 +94,9 @@ theorem isSplittingField_comp_X_add_C_iff {L : Type*} [Field L] [Algebra F L] {p
 
 variable {E : Type*} [Field E] [Algebra F E] (p : F[X]) (t : F)
 
-/-- **The translation of roots is Galois-equivariant.** For an automorphism `ϕ` of an extension
-in which `p` splits, moving a root of `p(X + t)` by `t` and then applying `ϕ` agrees with applying
-`ϕ` and then moving by `t`, since `ϕ` fixes `t`. -/
+/-- *The translation of roots is Galois-equivariant.* For an automorphism {lean}`ϕ` of an extension
+in which {lean}`p` splits, moving a root of $`p(X + t)` by {lean}`t` and then applying {lean}`ϕ`
+agrees with applying {lean}`ϕ` and then moving by {lean}`t`, since {lean}`ϕ` fixes {lean}`t`. -/
 theorem galActionHom_restrict_rootSetCompXAddCEquiv [Fact (p.map (algebraMap F E)).Splits]
     [Fact ((p.comp (X + C t)).map (algebraMap F E)).Splits] (ϕ : Gal(E/F))
     (x : (p.comp (X + C t)).rootSet E) :
@@ -100,10 +106,10 @@ theorem galActionHom_restrict_rootSetCompXAddCEquiv [Fact (p.map (algebraMap F E
   apply Subtype.ext
   simp [Gal.galActionHom_restrict]
 
-/-- **The Galois images of `p(X + t)` and `p` correspond.** Read through the bijection
-`x ↦ x + t` of root sets, the permutations of the roots of `p(X + t)` induced by its Galois group
-are exactly those of the roots of `p` induced by the Galois group of `p`. The roots may be taken in
-any normal extension in which `p` splits. -/
+/-- *The Galois images of $`p(X + t)` and {lean}`p` correspond.* Read through the bijection
+$`x \mapsto x + t` of root sets, the permutations of the roots of $`p(X + t)` induced by its Galois
+group are exactly those of the roots of {lean}`p` induced by the Galois group of {lean}`p`. The
+roots may be taken in any normal extension in which {lean}`p` splits. -/
 theorem map_range_galActionHom_comp_X_add_C [Normal F E] [Fact (p.map (algebraMap F E)).Splits]
     [Fact ((p.comp (X + C t)).map (algebraMap F E)).Splits] :
     (Gal.galActionHom (p.comp (X + C t)) E).range.map
@@ -136,8 +142,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F]
 
-/-- **Translating the variable does not change the label.** `f(X + t)` carries the
-transitive-group label `j` exactly when `f` does. -/
+/-- *Translating the variable does not change the label.* $`f(X + t)` carries the
+transitive-group label {lean}`j` exactly when {lean}`f` does. -/
 @[simp]
 theorem hasGaloisLabel_comp_X_add_C_iff {f : F[X]} {t : F} {n : ℕ}
     {j : TransitiveGroupIndex n} :
@@ -181,7 +187,7 @@ theorem hasGaloisLabel_comp_X_add_C_iff {f : F[X]} {t : F} {n : ℕ}
     rw [key]
     exact h.transitiveGroupLabel e
 
-/-- **The depression of a quartic.** Substituting `X - s` into `X⁴ + 4s X³ + bX² + cX + d`
+/-- *The depression of a quartic.* Substituting $`X - s` into $`X^4 + 4s X^3 + bX^2 + cX + d`
 removes the cubic term. The identity holds over every commutative ring. -/
 theorem quartic_comp_X_sub_C {R : Type*} [CommRing R] (s b c d : R) :
     (X ^ 4 + C (4 * s) * X ^ 3 + C b * X ^ 2 + C c * X + C d).comp (X - C s) =
@@ -191,9 +197,9 @@ theorem quartic_comp_X_sub_C {R : Type*} [CommRing R] (s b c d : R) :
     map_pow, map_ofNat]
   ring
 
-/-- **Depression does not change the label.** Away from characteristic `2`, the quartic
-`X⁴ + aX³ + bX² + cX + d` carries the same label as the depressed quartic `X⁴ + pX² + qX + r`
-obtained from it by the substitution `X ↦ X - a/4`. -/
+/-- *Depression does not change the label.* Away from characteristic $`2`, the quartic
+$`X^4 + aX^3 + bX^2 + cX + d` carries the same label as the depressed quartic $`X^4 + pX^2 + qX + r`
+obtained from it by the substitution $`X \mapsto X - a/4`. -/
 theorem hasGaloisLabel_quartic_iff_depressed (hchar : ringChar F ≠ 2) (a b c d : F)
     {j : TransitiveGroupIndex 4} :
     HasGaloisLabel (X ^ 4 + C a * X ^ 3 + C b * X ^ 2 + C c * X + C d) j ↔

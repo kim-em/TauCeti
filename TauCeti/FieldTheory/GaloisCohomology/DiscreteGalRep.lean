@@ -10,25 +10,35 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousCohomologyIso
 public import TauCeti.Topology.Algebra.MulAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Discrete Galois modules as `TopRep` objects
+# Discrete Galois modules as {name}`TopRep` objects
 
-Continuous Galois cohomology on `Field.absoluteGaloisGroup F` uses bundled representations
-`A : TopRep R (Field.absoluteGaloisGroup F)` (and in particular `A : TauCeti.GalRep n F`, that is,
-`TopRep (ZMod n) (Field.absoluteGaloisGroup F)`) with Mathlib's `continuousCohomology`. Arithmetic
-applications—such as `(Fˢ)ˣ` for the Brauer group, Kummer modules, elliptic-curve torsion, and
-unramified local duality—instead work with discrete `AbsoluteGaloisGroup F`-modules `M` equipped
-with a `Module R M` instance and explicit low-degree cohomology `H⁰`, `H¹`, `H²`.
+Continuous Galois cohomology on {name}`Field.absoluteGaloisGroup` $`F` uses bundled representations
+objects $`A` of {name}`TopRep` over $`R` for {name}`Field.absoluteGaloisGroup` $`F` (and in
+particular $`A` of type {forward}`TauCeti.GalRep` with $`n` and $`F`, that is, {name}`TopRep` over
+{name}`ZMod` $`n` for {name}`Field.absoluteGaloisGroup` $`F`) with Mathlib's
+{name}`continuousCohomology`. Arithmetic applications—such as $`(F^s)^x` for the Brauer group,
+Kummer modules, elliptic-curve torsion, and unramified local duality—instead work with discrete
+{name}`TauCeti.AbsoluteGaloisGroup` $`F`-modules $`M` equipped with a {name}`Module` $`R` $`M`
+instance and explicit low-degree cohomology $`H^0`, $`H^1`, $`H^2`.
 
-This file builds the shared bridge between the two for an arbitrary field `F` and topological scalar
-ring `R`:
+This file builds the shared bridge between the two for an arbitrary field $`F` and topological
+scalar ring $`R`:
 
-* `TauCeti.GalRep`: `TopRep (ZMod n) (Field.absoluteGaloisGroup F)`.
-* `TauCeti.galRepOfModule`: restricts the `AbsoluteGaloisGroup F`-action on a discrete `R`-module
-  `M` along `TauCeti.absoluteGaloisGroupRestrictEquiv F` to obtain an object of
-  `TopRep R (Field.absoluteGaloisGroup F)`, together with `galRepOfModuleEquiv`,
-  `galRepOfModuleEquiv_smul`, and `galRepOfModuleH0Equiv` / `H1Equiv` / `H2Equiv`.
+* {forward}`TauCeti.GalRep`: {name}`TopRep` over {name}`ZMod` $`n` for
+  {name}`Field.absoluteGaloisGroup` $`F`.
+* {forward}`TauCeti.galRepOfModule`: restricts the {name}`TauCeti.AbsoluteGaloisGroup` $`F`-action
+  on a discrete $`R`-module $`M` along {name}`TauCeti.absoluteGaloisGroupRestrictEquiv` $`F` to
+  obtain an object of {name}`TopRep` over $`R` for {name}`Field.absoluteGaloisGroup` $`F`, together
+  with {forward (full := TauCeti.galRepOfModuleEquiv)}`galRepOfModuleEquiv`,
+  {forward (full := TauCeti.galRepOfModuleEquiv_smul)}`galRepOfModuleEquiv_smul`,
+  {forward (full := TauCeti.galRepOfModuleH0Equiv)}`galRepOfModuleH0Equiv`,
+  {forward (full := TauCeti.galRepOfModuleH1Equiv)}`galRepOfModuleH1Equiv`, and
+  {forward (full := TauCeti.galRepOfModuleH2Equiv)}`galRepOfModuleH2Equiv`.
 -/
 
 public noncomputable section
@@ -39,9 +49,9 @@ open CategoryTheory ContCohomology
 
 universe u
 
-/-- **Coefficient objects for the absolute Galois group with `ZMod n` scalars**: topological
-representations of `G_F = Field.absoluteGaloisGroup F` over `ZMod n`, on which Mathlib's
-`continuousCohomology` is defined. -/
+/-- *Coefficient objects for the absolute Galois group with {lean}`ZMod n` scalars*: topological
+representations of $`G_F` = {lean}`Field.absoluteGaloisGroup F` over {lean}`ZMod n`, on which
+Mathlib's {name}`continuousCohomology` is defined. -/
 abbrev GalRep (n : ℕ) (F : Type u) [Field F] : Type (u + 1) :=
   TopRep.{u} (ZMod n) (Field.absoluteGaloisGroup F)
 
@@ -52,28 +62,28 @@ variable (R : Type*) [Ring R] [TopologicalSpace R] (F : Type u) [Field F]
   [DistribMulAction (AbsoluteGaloisGroup F) M] [SMulCommClass (AbsoluteGaloisGroup F) R M]
   [ContinuousSMul R M]
 
-/-- **Bundle a discrete `AbsoluteGaloisGroup F`-module with an `R`-module structure as an object of
-`TopRep R (Field.absoluteGaloisGroup F)`**, restricting the Galois action along
-`TauCeti.absoluteGaloisGroupRestrictEquiv F`. -/
+/-- *Bundle a discrete {lean}`AbsoluteGaloisGroup F`-module with an {lean}`R`-module structure as an
+object of {lean}`TopRep R (Field.absoluteGaloisGroup F)`*, restricting the Galois action along
+{lean}`TauCeti.absoluteGaloisGroupRestrictEquiv F`. -/
 def galRepOfModule : TopRep.{u} R (Field.absoluteGaloisGroup F) :=
   TopRep.res
     (absoluteGaloisGroupRestrictEquiv F : Field.absoluteGaloisGroup F →* AbsoluteGaloisGroup F)
     (ofDiscreteModule R (AbsoluteGaloisGroup F) M)
 
-/-- The carrier of `galRepOfModule R F M` has the discrete topology. -/
+/-- The carrier of {lean}`galRepOfModule R F M` has the discrete topology. -/
 instance : DiscreteTopology (galRepOfModule R F M).V :=
   inferInstanceAs (DiscreteTopology M)
 
-/-- The coefficient dictionary `M ≃+ (galRepOfModule R F M).V`. -/
+/-- The coefficient dictionary {lean}`M ≃+ (galRepOfModule R F M).V`. -/
 def galRepOfModuleEquiv : M ≃+ (galRepOfModule R F M).V :=
   AddEquiv.refl M
 
-/-- Finiteness of `(galRepOfModule R F M).V` when `M` is finite. -/
+/-- Finiteness of {lean}`(galRepOfModule R F M).V` when {lean}`M` is finite. -/
 instance [Finite M] : Finite (galRepOfModule R F M).V :=
   Finite.of_equiv M (galRepOfModuleEquiv R F M).toEquiv
 
-/-- **The coefficient dictionary is equivariant**: `g ∈ Field.absoluteGaloisGroup F` acts on
-`galRepOfModule R F M` as its restriction to the separable closure acts on `M`. -/
+/-- *The coefficient dictionary is equivariant*: {lean}`(g : Field.absoluteGaloisGroup F)` acts on
+{lean}`galRepOfModule R F M` as its restriction to the separable closure acts on {lean}`M`. -/
 @[simp]
 theorem galRepOfModuleEquiv_smul (g : Field.absoluteGaloisGroup F) (x : M) :
     galRepOfModuleEquiv R F M (absoluteGaloisGroupRestrictEquiv F g • x) =
@@ -87,8 +97,9 @@ theorem galRepOfModuleEquiv_smul (g : Field.absoluteGaloisGroup F) (x : M) :
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- **Degree-zero cohomology comparison** between explicit `H⁰(AbsoluteGaloisGroup F, M)` and
-`continuousCohomology 0 (galRepOfModule R F M)`. -/
+/-- *Degree-zero cohomology comparison* between explicit
+$`H^0(\operatorname{AbsoluteGaloisGroup}(F), M)` and
+{lean}`continuousCohomology 0 (galRepOfModule R F M)`. -/
 def galRepOfModuleH0Equiv :
     H0 (AbsoluteGaloisGroup F) M ≃+ continuousCohomology 0 (galRepOfModule R F M) :=
   ((AddEquiv.ofBijective
@@ -110,7 +121,7 @@ def galRepOfModuleH0Equiv :
       (galRepOfModule R F M).V).toContinuousLinearEquiv.toAddEquiv).trans
     (ofDiscreteModuleRestrictScalarsIntEquiv (galRepOfModule R F M) 0)
 
-/-- `galRepOfModuleH0Equiv` is pullback along `absoluteGaloisGroupRestrictEquiv F`
+/-- {name}`galRepOfModuleH0Equiv` is pullback along {lean}`absoluteGaloisGroupRestrictEquiv F`
 followed by the degree-zero comparison with canonical continuous cohomology. -/
 theorem galRepOfModuleH0Equiv_apply (x : H0 (AbsoluteGaloisGroup F) M) :
     galRepOfModuleH0Equiv R F M x =
@@ -127,25 +138,27 @@ theorem galRepOfModuleH0Equiv_apply (x : H0 (AbsoluteGaloisGroup F) M) :
 
 variable [ContinuousSMul (AbsoluteGaloisGroup F) M]
 
-/-- `galRepOfModule R F M` is smooth and discrete when `AbsoluteGaloisGroup F` acts continuously
-on `M`. -/
+/-- {lean}`galRepOfModule R F M` is smooth and discrete when {lean}`AbsoluteGaloisGroup F` acts
+continuously on {lean}`M`. -/
 theorem isSmoothDiscrete_galRepOfModule :
     IsSmoothDiscrete R (galRepOfModule R F M) :=
   (ofDiscreteModule_isSmoothDiscrete R (AbsoluteGaloisGroup F) M).res
     (absoluteGaloisGroupRestrictEquiv F).continuous
 
-/-- `Fact` instance for `isSmoothDiscrete_galRepOfModule`. -/
+/-- {name}`Fact` instance for {name}`isSmoothDiscrete_galRepOfModule`. -/
 instance : Fact (IsSmoothDiscrete R (galRepOfModule R F M)) :=
   ⟨isSmoothDiscrete_galRepOfModule R F M⟩
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- The action of `Field.absoluteGaloisGroup F` on `galRepOfModule R F M` is continuous. -/
+/-- The action of {lean}`Field.absoluteGaloisGroup F` on {lean}`galRepOfModule R F M` is continuous.
+-/
 instance : ContinuousSMul (Field.absoluteGaloisGroup F) (galRepOfModule R F M).V :=
   (isSmoothDiscrete_galRepOfModule R F M).continuousSMul
 
-/-- **Degree-one cohomology comparison** between explicit `H¹(AbsoluteGaloisGroup F, M)` and
-`continuousCohomology 1 (galRepOfModule R F M)`. -/
+/-- *Degree-one cohomology comparison* between explicit
+$`H^1(\operatorname{AbsoluteGaloisGroup}(F), M)` and
+{lean}`continuousCohomology 1 (galRepOfModule R F M)`. -/
 def galRepOfModuleH1Equiv :
     H1 (AbsoluteGaloisGroup F) M ≃+ continuousCohomology 1 (galRepOfModule R F M) :=
   (explicitMap1Equiv (AbsoluteGaloisGroup F) M (Field.absoluteGaloisGroup F)
@@ -156,8 +169,8 @@ def galRepOfModuleH1Equiv :
         (TopRep.distribMulAction_smul _ g _).symm).trans
     (galRepOfModule R F M).explicitH1AddEquivContinuousCohomologyOfDiscrete
 
-/-- `galRepOfModuleH1Equiv` is degree-one pullback along
-`absoluteGaloisGroupRestrictEquiv F` followed by the comparison with canonical continuous
+/-- {name}`galRepOfModuleH1Equiv` is degree-one pullback along
+{lean}`absoluteGaloisGroupRestrictEquiv F` followed by the comparison with canonical continuous
 cohomology. -/
 theorem galRepOfModuleH1Equiv_apply (x : H1 (AbsoluteGaloisGroup F) M) :
     galRepOfModuleH1Equiv R F M x =
@@ -169,8 +182,9 @@ theorem galRepOfModuleH1Equiv_apply (x : H1 (AbsoluteGaloisGroup F) M) :
             (TopRep.distribMulAction_smul _ g _).symm) x) := by
   rw [galRepOfModuleH1Equiv, AddEquiv.trans_apply, explicitMap1Equiv_apply]
 
-/-- **Degree-two cohomology comparison** between explicit `H²(AbsoluteGaloisGroup F, M)` and
-`continuousCohomology 2 (galRepOfModule R F M)`. -/
+/-- *Degree-two cohomology comparison* between explicit
+$`H^2(\operatorname{AbsoluteGaloisGroup}(F), M)` and
+{lean}`continuousCohomology 2 (galRepOfModule R F M)`. -/
 def galRepOfModuleH2Equiv :
     H2 (AbsoluteGaloisGroup F) M ≃+ continuousCohomology 2 (galRepOfModule R F M) :=
   (explicitMap2Equiv (AbsoluteGaloisGroup F) M (Field.absoluteGaloisGroup F)
@@ -181,8 +195,8 @@ def galRepOfModuleH2Equiv :
         (TopRep.distribMulAction_smul _ g _).symm).trans
     (galRepOfModule R F M).explicitH2AddEquivContinuousCohomologyOfDiscrete
 
-/-- `galRepOfModuleH2Equiv` is degree-two pullback along
-`absoluteGaloisGroupRestrictEquiv F` followed by the comparison with canonical continuous
+/-- {name}`galRepOfModuleH2Equiv` is degree-two pullback along
+{lean}`absoluteGaloisGroupRestrictEquiv F` followed by the comparison with canonical continuous
 cohomology. -/
 theorem galRepOfModuleH2Equiv_apply (x : H2 (AbsoluteGaloisGroup F) M) :
     galRepOfModuleH2Equiv R F M x =

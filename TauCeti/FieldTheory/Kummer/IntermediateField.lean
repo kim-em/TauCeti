@@ -10,47 +10,58 @@ public import TauCeti.FieldTheory.IntermediateField.RootsOfUnity
 
 import Mathlib.FieldTheory.Relrank
 import TauCeti.Algebra.Group.PowerClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer extensions over an intermediate field
 
-Let `K` be a field, `Δ` a subgroup of `Kˣ`, and `L` an intermediate field of an extension `E/K`.
-Read in `Lˣ`, the subgroup `Δ` generates the Kummer field `L(Δ^{1/n})` over `L`, which is the
-compositum of `L` with `K(Δ^{1/n})` (`IntermediateField.restrictScalars_kummerField_map_eq_sup`).
-Write `Δ ∩ (Lˣ)ⁿ` for the elements of `Δ` that are `n`-th powers in `L`. Suppose that `n ≠ 0`,
-that every element of `Δ` has an `n`-th root in `E`, and that `L` contains the `n`-th roots of
-unity, as it does when `K` does (`IntermediateField.hasEnoughRootsOfUnity`). If `Δ ∩ (Lˣ)ⁿ` has
-finite index in `Δ`, then the degree of `L(Δ^{1/n})` over `L` is
+Let $`K` be a field, $`\Delta` a subgroup of $`K^x`, and $`L` an intermediate field of an extension
+$`E/K`. Read in $`L^x`, the subgroup $`\Delta` generates the Kummer field $`L(\Delta^{1/n})` over
+$`L`, which is the compositum of $`L` with $`K(\Delta^{1/n})`
+({forward}`IntermediateField.restrictScalars_kummerField_map_eq_sup`). Write $`\Delta \cap (L^x)^n`
+for the elements of $`\Delta` that are $`n`-th powers in $`L`. Suppose that $`n \ne 0`, that every
+element of $`\Delta` has an $`n`-th root in $`E`, and that $`L` contains the $`n`-th roots of unity,
+as it does when $`K` does ({name}`IntermediateField.hasEnoughRootsOfUnity`). If
+$`\Delta \cap (L^x)^n` has finite index in $`\Delta`, then the degree of $`L(\Delta^{1/n})` over
+$`L` is
 
-`[L(Δ^{1/n}) : L] = [Δ : Δ ∩ (Lˣ)ⁿ]`
+$`[L(\Delta^{1/n}) : L] = [\Delta : \Delta \cap (L^x)^n]`
 
-(`IntermediateField.finrank_kummerField_map`). When `L` lies inside `K(Δ^{1/n})`, this computes
-the degree of `K(Δ^{1/n})` over `L` (`TauCeti.finrank_extendScalars_kummerField`). If moreover `K`
-contains the `n`-th roots of unity and `Δ ∩ (Kˣ)ⁿ` has finite index in `Δ`, then `L` is itself the
-Kummer field of `Δ ∩ (Lˣ)ⁿ` (`TauCeti.kummerField_inf_comap_eq`), and
-`[L : K] = [Δ ∩ (Lˣ)ⁿ : Δ ∩ (Kˣ)ⁿ]` (`TauCeti.finrank_eq_relIndex_inf_comap`): the intermediate
-fields of `K(Δ^{1/n})/K` are the Kummer fields of the subgroups between `Δ ∩ (Kˣ)ⁿ` and `Δ`.
+({forward}`IntermediateField.finrank_kummerField_map`). When $`L` lies inside $`K(\Delta^{1/n})`,
+this computes the degree of $`K(\Delta^{1/n})` over $`L`
+({forward}`TauCeti.finrank_extendScalars_kummerField`). If moreover $`K` contains the $`n`-th roots
+of unity and $`\Delta \cap (K^x)^n` has finite index in $`\Delta`, then $`L` is itself the Kummer
+field of $`\Delta \cap (L^x)^n` ({forward}`TauCeti.kummerField_inf_comap_eq`), and
+$`[L : K] = [\Delta \cap (L^x)^n : \Delta \cap (K^x)^n]`
+({forward}`TauCeti.finrank_eq_relIndex_inf_comap`): the intermediate fields of $`K(\Delta^{1/n})/K`
+are the Kummer fields of the subgroups between $`\Delta \cap (K^x)^n` and $`\Delta`.
 
-Over a number field containing the `p`-th roots of unity, the degree formula is the count of the
-`S`-units that become `p`-th powers in a subfield `L` of `M = K(U(S)^{1/p})`, the index
-`[U(S) : U(S) ∩ (Lˣ)ᵖ] = [M : L]` of Milne's proof of the second inequality of global class field
-theory.
+Over a number field containing the $`p`-th roots of unity, the degree formula is the count of the
+$`S`-units that become $`p`-th powers in a subfield $`L` of $`M = K(U(S)^{1/p})`, the index
+$`[U(S) : U(S) \cap (L^x)^p] = [M : L]` of Milne's proof of the second inequality of global class
+field theory.
 
 ## Main results
 
-* `IntermediateField.restrictScalars_kummerField_map_eq_sup`: `L(Δ^{1/n}) = L ⊔ K(Δ^{1/n})`.
-* `IntermediateField.finrank_kummerField_map`: `[L(Δ^{1/n}) : L] = [Δ : Δ ∩ (Lˣ)ⁿ]`.
-* `TauCeti.kummerField_map_eq_extendScalars`, `TauCeti.finrank_extendScalars_kummerField`: for
-  `L ≤ K(Δ^{1/n})`, the field `L(Δ^{1/n})` is `K(Δ^{1/n})`, and
-  `[K(Δ^{1/n}) : L] = [Δ : Δ ∩ (Lˣ)ⁿ]`.
-* `TauCeti.kummerField_inf_comap_eq`, `TauCeti.finrank_eq_relIndex_inf_comap`: for
-  `L ≤ K(Δ^{1/n})`, `L = K((Δ ∩ (Lˣ)ⁿ)^{1/n})` and `[L : K] = [Δ ∩ (Lˣ)ⁿ : Δ ∩ (Kˣ)ⁿ]`.
+* {forward}`IntermediateField.restrictScalars_kummerField_map_eq_sup`:
+  $`L(\Delta^{1/n}) = L \sqcup K(\Delta^{1/n})`.
+* {forward}`IntermediateField.finrank_kummerField_map`:
+  $`[L(\Delta^{1/n}) : L] = [\Delta : \Delta \cap (L^x)^n]`.
+* {forward}`TauCeti.kummerField_map_eq_extendScalars`,
+  {forward}`TauCeti.finrank_extendScalars_kummerField`: for $`L \le K(\Delta^{1/n})`, the field
+  $`L(\Delta^{1/n})` is $`K(\Delta^{1/n})`, and
+  $`[K(\Delta^{1/n}) : L] = [\Delta : \Delta \cap (L^x)^n]`.
+* {forward}`TauCeti.kummerField_inf_comap_eq`, {forward}`TauCeti.finrank_eq_relIndex_inf_comap`: for
+  $`L \le K(\Delta^{1/n})`, $`L = K((\Delta \cap (L^x)^n)^{1/n})` and
+  $`[L : K] = [\Delta \cap (L^x)^n : \Delta \cap (K^x)^n]`.
 
 ## References
 
-* S. Lang, *Algebra*, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, §8,
+* S. Lang, _Algebra_, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, §8,
   Theorem 8.1.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Theorem A.3 and the proof of
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Theorem A.3 and the proof of
   Lemma 6.9.
 -/
 
@@ -63,8 +74,9 @@ namespace IntermediateField
 variable {K : Type*} [Field K] {E : Type*} [Field E] [Algebra K E] {n : ℕ} {Δ : Subgroup Kˣ}
   (L : IntermediateField K E)
 
-/-- **The Kummer field over an intermediate field is a compositum.** Read in `Lˣ`, the subgroup
-`Δ` of `Kˣ` generates over `L` the compositum `L(Δ^{1/n}) = L ⊔ K(Δ^{1/n})`. -/
+/-- *The Kummer field over an intermediate field is a compositum.* Read in $`L^x`, the subgroup
+{lean}`Δ` of $`K^x` generates over {lean}`L` the compositum
+$`L(\Delta^{1/n}) = L \sqcup K(\Delta^{1/n})`. -/
 theorem restrictScalars_kummerField_map_eq_sup :
     (kummerField E n (Δ.map (Units.map (algebraMap K L : K →* L)))).restrictScalars K =
       L ⊔ kummerField E n Δ := by
@@ -80,9 +92,10 @@ theorem restrictScalars_kummerField_map_eq_sup :
 
 variable [NeZero n]
 
-/-- **The degree of a Kummer extension over an intermediate field.** If `L` contains the `n`-th
-roots of unity and every element of `Δ` has an `n`-th root in `E`, then `[L(Δ^{1/n}) : L]` is the
-index in `Δ` of the elements that are `n`-th powers in `L`, as soon as this index is finite. -/
+/-- *The degree of a Kummer extension over an intermediate field.* If {lean}`L` contains the
+{lean}`n`-th roots of unity and every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`,
+then $`[L(\Delta^{1/n}) : L]` is the index in {lean}`Δ` of the elements that are {lean}`n`-th powers
+in {lean}`L`, as soon as this index is finite. -/
 theorem finrank_kummerField_map [HasEnoughRootsOfUnity L n]
     [((powMonoidHom n : Lˣ →* Lˣ).range.comap
       (Units.map (algebraMap K L : K →* L))).IsFiniteRelIndex Δ]
@@ -105,7 +118,8 @@ namespace TauCeti
 variable {K : Type*} [Field K] {E : Type*} [Field E] [Algebra K E] {n : ℕ} {Δ : Subgroup Kˣ}
   {L : IntermediateField K E}
 
-/-- For `L ≤ K(Δ^{1/n})`, the Kummer field of `Δ` over `L` is `K(Δ^{1/n})` itself. -/
+/-- For $`L \le K(\Delta^{1/n})`, the Kummer field of {lean}`Δ` over {lean}`L` is $`K(\Delta^{1/n})`
+itself. -/
 theorem kummerField_map_eq_extendScalars (hL : L ≤ kummerField E n Δ) :
     kummerField E n (Δ.map (Units.map (algebraMap K L : K →* L))) =
       extendScalars hL :=
@@ -114,10 +128,10 @@ theorem kummerField_map_eq_extendScalars (hL : L ≤ kummerField E n Δ) :
 
 variable [NeZero n]
 
-/-- **The degree of a Kummer extension over an intermediate field.** If `L` contains the `n`-th
-roots of unity, every element of `Δ` has an `n`-th root in `E`, and `L ≤ K(Δ^{1/n})`, then the
-degree `[K(Δ^{1/n}) : L]` is the index in `Δ` of the elements that are `n`-th powers in `L`, as
-soon as this index is finite. -/
+/-- *The degree of a Kummer extension over an intermediate field.* If {lean}`L` contains the
+{lean}`n`-th roots of unity, every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`, and
+$`L \le K(\Delta^{1/n})`, then the degree $`[K(\Delta^{1/n}) : L]` is the index in {lean}`Δ` of the
+elements that are {lean}`n`-th powers in {lean}`L`, as soon as this index is finite. -/
 theorem finrank_extendScalars_kummerField [HasEnoughRootsOfUnity L n]
     [((powMonoidHom n : Lˣ →* Lˣ).range.comap
       (Units.map (algebraMap K L : K →* L))).IsFiniteRelIndex Δ]
@@ -129,10 +143,11 @@ theorem finrank_extendScalars_kummerField [HasEnoughRootsOfUnity L n]
 
 variable [HasEnoughRootsOfUnity K n]
 
-/-- **The degree of an intermediate field of a Kummer extension.** If `K` contains the `n`-th
-roots of unity, every element of `Δ` has an `n`-th root in `E`, and `Δ ∩ (Kˣ)ⁿ` has finite index
-in `Δ`, then every intermediate field `L` of `K(Δ^{1/n})/K` has degree `[L : K]` equal to the
-index of `Δ ∩ (Kˣ)ⁿ` in the elements of `Δ` that are `n`-th powers in `L`. -/
+/-- *The degree of an intermediate field of a Kummer extension.* If {lean}`K` contains the
+{lean}`n`-th roots of unity, every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`, and
+$`\Delta \cap (K^x)^n` has finite index in {lean}`Δ`, then every intermediate field {lean}`L` of
+$`K(\Delta^{1/n})/K` has degree $`[L : K]` equal to the index of $`\Delta \cap (K^x)^n` in the
+elements of {lean}`Δ` that are {lean}`n`-th powers in {lean}`L`. -/
 theorem finrank_eq_relIndex_inf_comap [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ]
     (hroots : ∀ a ∈ Δ, ∃ x : E, x ^ n = algebraMap K E a) (hL : L ≤ kummerField E n Δ) :
     finrank K L = (powMonoidHom n : Kˣ →* Kˣ).range.relIndex
@@ -148,10 +163,11 @@ theorem finrank_eq_relIndex_inf_comap [(powMonoidHom n : Kˣ →* Kˣ).range.IsF
   rw [inf_eq_left.2 hPC, ← htower, inf_comm] at hindex
   exact (Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero Subgroup.relIndex_ne_zero) hindex).symm
 
-/-- **Intermediate fields of a Kummer extension are Kummer fields.** If `K` contains the `n`-th
-roots of unity, every element of `Δ` has an `n`-th root in `E`, and `Δ ∩ (Kˣ)ⁿ` has finite index
-in `Δ`, then every intermediate field `L` of `K(Δ^{1/n})/K` is the Kummer field of the elements of
-`Δ` that are `n`-th powers in `L`. -/
+/-- *Intermediate fields of a Kummer extension are Kummer fields.* If {lean}`K` contains the
+{lean}`n`-th roots of unity, every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`, and
+$`\Delta \cap (K^x)^n` has finite index in {lean}`Δ`, then every intermediate field {lean}`L` of
+$`K(\Delta^{1/n})/K` is the Kummer field of the elements of {lean}`Δ` that are {lean}`n`-th powers
+in {lean}`L`. -/
 theorem kummerField_inf_comap_eq [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ]
     (hroots : ∀ a ∈ Δ, ∃ x : E, x ^ n = algebraMap K E a) (hL : L ≤ kummerField E n Δ) :
     kummerField E n

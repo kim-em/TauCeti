@@ -16,53 +16,60 @@ import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.Galois.Hilbert90
 import TauCeti.FieldTheory.RealClosure.QuadraticExtension
 import TauCeti.FieldTheory.Separable.PerfectField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin–Schreier theorem
 
-If an algebraically closed field `C` has finite degree greater than one over a subfield `F`, then
-`[C : F] = 2` and `F` is real closed
-(`TauCeti.RealClosure.finrank_eq_two_of_isAlgClosed_of_one_lt_finrank` and
-`TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_one_lt_finrank`). Consequently a nontrivial
-automorphism of finite order of an algebraically closed field has order two and a real closed fixed
-field (`TauCeti.RealClosure.orderOf_eq_two_of_isOfFinOrder` and
-`TauCeti.RealClosure.isRealClosed_fixedField_zpowers`). This is what controls the torsion of
-absolute Galois groups: a field whose absolute Galois group has a nontrivial element of finite order
-is contained in a real closed field, hence is formally real.
+If an algebraically closed field $`C` has finite degree greater than one over a subfield $`F`, then
+$`[C : F] = 2` and $`F` is real closed
+({forward}`TauCeti.RealClosure.finrank_eq_two_of_isAlgClosed_of_one_lt_finrank` and
+{forward}`TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_one_lt_finrank`). Consequently a
+nontrivial automorphism of finite order of an algebraically closed field has order two and a real
+closed fixed field ({forward}`TauCeti.RealClosure.orderOf_eq_two_of_isOfFinOrder` and
+{forward}`TauCeti.RealClosure.isRealClosed_fixedField_zpowers`). This is what controls the torsion
+of absolute Galois groups: a field whose absolute Galois group has a nontrivial element of finite
+order is contained in a real closed field, hence is formally real.
 
-The extension `C / F` is Galois (`IsGalois.of_isAlgClosed_top`). The first step shows
-that `C` has no prime degree `ℓ ≠ 2` over any subfield:
+The extension $`C / F` is Galois ({name}`IsGalois.of_isAlgClosed_top`). The first step shows
+that $`C` has no prime degree $`\mathcal{l} \ne 2` over any subfield:
 
-* if `ℓ` is the characteristic `p` of `F`, a generator `g` of `Gal(C/F)` gives, by the additive
-  Hilbert 90, an element `y` with `g y = y + 1`, so `y ^ p - y` lies in `F`. Tracing a root of
-  `X ^ p - X - a θ`, with `θ` of trace one, shows that every `a` in `F` is `c ^ p - c` for some
-  `c` in `F`. Then `z = y - c` is fixed by Frobenius, so lies in the prime field and is fixed by
-  `g`, contradicting `g z = z + 1`;
-* if `ℓ` is odd and invertible in `F`, then `F` contains the `ℓ`-th roots of unity, whose degree
-  over `F` is at most `ℓ - 1` and divides `ℓ`. By Kummer theory `C = F(α)` with `α ^ ℓ = a` in `F`
-  and `a` not an `ℓ`-th power in `F`; then `X ^ ℓ ^ 2 - a` is irreducible over `F`, so its roots in
-  `C` have degree `ℓ ^ 2 > [C : F]`.
+* if $`\mathcal{l}` is the characteristic $`p` of $`F`, a generator $`g` of
+  $`\operatorname{Gal}(C/F)` gives, by the additive Hilbert 90, an element $`y` with
+  $`g(y) = y + 1`, so $`y^p - y` lies in $`F`. Tracing a root of $`X^p - X - a \theta`, with
+  $`\theta` of trace one, shows that every $`a` in $`F` is $`c^p - c` for some $`c` in $`F`. Then
+  $`z = y - c` is fixed by Frobenius, so lies in the prime field and is fixed by $`g`, contradicting
+  $`g(z) = z + 1`;
+* if $`\mathcal{l}` is odd and invertible in $`F`, then $`F` contains the $`\mathcal{l}`-th roots of
+  unity, whose degree over $`F` is at most $`\mathcal{l} - 1` and divides $`\mathcal{l}`. By Kummer
+  theory $`C = F(\alpha)` with $`\alpha^{\mathcal{l}} = a` in $`F` and $`a` not an $`\mathcal{l}`-th
+  power in $`F`; then $`X^{\mathcal{l}^2} - a` is irreducible over $`F`, so its roots in $`C` have
+  degree $`\mathcal{l}^2 > [C : F]`.
 
-Now let `i` be a square root of `-1` in `C`. If `C ≠ F(i)`, a subgroup of prime order of
-`Gal(C/F(i))` has a fixed field `E ⊇ F(i)` with `[C : E]` prime, hence two. Then `-1` is a square
-in `E` and `C` is an algebraically closed quadratic extension of `E`, which is impossible
-(`TauCeti.RealClosure.not_isSquare_neg_one_of_isAlgClosed_of_isQuadraticExtension`). Hence
-`[C : F] ≤ [F(i) : F] ≤ 2`, and an algebraically closed quadratic extension makes `F` real closed
-(`TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_isQuadraticExtension`).
+Now let $`i` be a square root of $`-1` in $`C`. If $`C \ne F(i)`, a subgroup of prime order of
+$`\operatorname{Gal}(C/F(i))` has a fixed field $`E \supseteq F(i)` with $`[C : E]` prime, hence
+two. Then $`-1` is a square in $`E` and $`C` is an algebraically closed quadratic extension of $`E`,
+which is impossible
+({name}`TauCeti.RealClosure.not_isSquare_neg_one_of_isAlgClosed_of_isQuadraticExtension`). Hence
+$`[C : F] \le [F(i) : F] \le 2`, and an algebraically closed quadratic extension makes $`F` real
+closed ({name}`TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_isQuadraticExtension`).
 
 ## Main results
 
-* `TauCeti.RealClosure.finrank_eq_two_of_isAlgClosed_of_one_lt_finrank` and
-  `TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_one_lt_finrank`: the Artin–Schreier theorem.
-* `TauCeti.RealClosure.orderOf_eq_two_of_isOfFinOrder` and
-  `TauCeti.RealClosure.isRealClosed_fixedField_zpowers`: automorphisms of finite order of an
-  algebraically closed field.
+* {forward}`TauCeti.RealClosure.finrank_eq_two_of_isAlgClosed_of_one_lt_finrank` and
+  {forward}`TauCeti.RealClosure.isRealClosed_of_isAlgClosed_of_one_lt_finrank`: the Artin–Schreier
+  theorem.
+* {forward}`TauCeti.RealClosure.orderOf_eq_two_of_isOfFinOrder` and
+  {forward}`TauCeti.RealClosure.isRealClosed_fixedField_zpowers`: automorphisms of finite order of
+  an algebraically closed field.
 
 ## References
 
-* E. Artin and O. Schreier, *Eine Kennzeichnung der reell abgeschlossenen Körper*, Abh. Math.
+* E. Artin and O. Schreier, _Eine Kennzeichnung der reell abgeschlossenen Körper_, Abh. Math.
   Sem. Univ. Hamburg 5 (1927), 225–231.
-* S. Lang, *Algebra*, third edition, Chapter VI, Corollary 9.3; the two cases of prime degree follow
+* S. Lang, _Algebra_, third edition, Chapter VI, Corollary 9.3; the two cases of prime degree follow
   its proof, through Theorems 6.4 and 9.1.
 -/
 
@@ -74,8 +81,8 @@ open Module Polynomial IntermediateField
 
 variable {F C : Type*} [Field F] [Field C] [Algebra F C] [IsAlgClosed C]
 
-/-- If an algebraically closed field `C` is finite of characteristic `p` over `F`, then every
-element of `F` has the form `c ^ p - c` for some `c` in `F`. -/
+/-- If an algebraically closed field {lean}`C` is finite of characteristic {lean}`p` over {lean}`F`,
+then every element of {lean}`F` has the form $`c^p - c` for some $`c` in {lean}`F`. -/
 private theorem exists_pow_sub_self_eq [FiniteDimensional F C] (p : ℕ) [Fact p.Prime] [CharP C p]
     (a : F) : ∃ c : F, c ^ p - c = a := by
   have := IsGalois.of_isAlgClosed_top F C
@@ -93,8 +100,8 @@ private theorem exists_pow_sub_self_eq [FiniteDimensional F C] (p : ℕ) [Fact p
   rw [← htr, ← map_sub, hx']
   simp [hθ]
 
-/-- An algebraically closed field `C` does not have degree `p` over a subfield `F` of
-characteristic `p`. -/
+/-- An algebraically closed field {lean}`C` does not have degree {lean}`p` over a subfield {lean}`F`
+of characteristic {lean}`p`. -/
 private theorem finrank_ne_of_charP (p : ℕ) [hp : Fact p.Prime] [CharP F p] : finrank F C ≠ p := by
   intro h
   have : FiniteDimensional F C := Module.finite_of_finrank_pos (h ▸ hp.out.pos)
@@ -127,8 +134,8 @@ private theorem finrank_ne_of_charP (p : ℕ) [hp : Fact p.Prime] [CharP F p] : 
   -- But `g z = z + 1`.
   simp [z, hgy] at hgz
 
-/-- If an algebraically closed field `C` has prime degree `ℓ` over a subfield `F` in which `ℓ` is
-invertible, then `F` contains a primitive `ℓ`-th root of unity. -/
+/-- If an algebraically closed field {lean}`C` has prime degree {lean}`ℓ` over a subfield {lean}`F`
+in which {lean}`ℓ` is invertible, then {lean}`F` contains a primitive {lean}`ℓ`-th root of unity. -/
 private theorem exists_isPrimitiveRoot {ℓ : ℕ} (hℓ : ℓ.Prime) (h : finrank F C = ℓ)
     (hℓF : (ℓ : F) ≠ 0) : ∃ ζ : F, IsPrimitiveRoot ζ ℓ := by
   have : FiniteDimensional F C := Module.finite_of_finrank_pos (h ▸ hℓ.pos)
@@ -146,8 +153,8 @@ private theorem exists_isPrimitiveRoot {ℓ : ℕ} (hℓ : ℓ.Prime) (h : finra
   obtain ⟨ζ₀, rfl⟩ := minpoly.natDegree_eq_one_iff.1 h1
   exact ⟨ζ₀, ((isRoot_cyclotomic_iff).1 hζ).of_map_of_injective (algebraMap F C).injective⟩
 
-/-- An algebraically closed field `C` does not have odd prime degree `ℓ` over a subfield `F` in
-which `ℓ` is invertible. -/
+/-- An algebraically closed field {lean}`C` does not have odd prime degree {lean}`ℓ` over a subfield
+{lean}`F` in which {lean}`ℓ` is invertible. -/
 private theorem finrank_ne_of_prime_of_ne_two {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2)
     (hℓF : (ℓ : F) ≠ 0) : finrank F C ≠ ℓ := by
   intro h
@@ -173,7 +180,8 @@ private theorem finrank_ne_of_prime_of_ne_two {ℓ : ℕ} (hℓ : ℓ.Prime) (h2
   rw [← hmin, natDegree_X_pow_sub_C, h] at hle
   nlinarith [hℓ.two_le]
 
-/-- If an algebraically closed field `C` has prime degree `ℓ` over a subfield `F`, then `ℓ = 2`. -/
+/-- If an algebraically closed field {lean}`C` has prime degree {lean}`ℓ` over a subfield {lean}`F`,
+then $`\mathcal{l} = 2`. -/
 private theorem eq_two_of_finrank_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (h : finrank F C = ℓ) :
     ℓ = 2 := by
   by_contra h2
@@ -183,8 +191,8 @@ private theorem eq_two_of_finrank_eq_prime {ℓ : ℕ} (hℓ : ℓ.Prime) (h : f
     exact finrank_ne_of_charP ℓ h
   · exact finrank_ne_of_prime_of_ne_two hℓ h2 hℓF h
 
-/-- If `-1` is a square in `F`, then an algebraically closed field `C` of finite degree over `F` is
-`F` itself. -/
+/-- If $`-1` is a square in {lean}`F`, then an algebraically closed field {lean}`C` of finite degree
+over {lean}`F` is {lean}`F` itself. -/
 private theorem finrank_eq_one_of_isSquare_neg_one [FiniteDimensional F C]
     (hF : IsSquare (-1 : F)) : finrank F C = 1 := by
   by_contra hne
@@ -202,8 +210,8 @@ private theorem finrank_eq_one_of_isSquare_neg_one [FiniteDimensional F C]
   exact not_isSquare_neg_one_of_isAlgClosed_of_isQuadraticExtension (R := E) (K := C)
     ⟨algebraMap F E r, by rw [← map_mul, ← hr, map_neg, map_one]⟩
 
-/-- **The Artin–Schreier theorem.** If an algebraically closed field `C` has finite degree greater
-than one over a subfield `F`, then this degree is two. -/
+/-- *The Artin–Schreier theorem.* If an algebraically closed field {lean}`C` has finite degree
+greater than one over a subfield {lean}`F`, then this degree is two. -/
 theorem finrank_eq_two_of_isAlgClosed_of_one_lt_finrank (h : 1 < finrank F C) :
     finrank F C = 2 := by
   have : FiniteDimensional F C := Module.finite_of_finrank_pos (by omega)
@@ -220,7 +228,7 @@ theorem finrank_eq_two_of_isAlgClosed_of_one_lt_finrank (h : 1 < finrank F C) :
   rw [← finrank_mul_finrank F F⟮i⟯ C, h1, mul_one] at h ⊢
   omega
 
-/-- **The Artin–Schreier theorem.** A field over which an algebraically closed field has finite
+/-- *The Artin–Schreier theorem.* A field over which an algebraically closed field has finite
 degree greater than one is real closed. -/
 theorem isRealClosed_of_isAlgClosed_of_one_lt_finrank (h : 1 < finrank F C) : IsRealClosed F :=
   have : Algebra.IsQuadraticExtension F C := ⟨finrank_eq_two_of_isAlgClosed_of_one_lt_finrank h⟩

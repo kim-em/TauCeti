@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Algebra.Field.ULift
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Galois levels under universe lifting
 
-A subextension of the separable closure of `K` has a corresponding subextension of the
-chosen separable closure of `ULift K`. The latter is the image of the actual lifted field,
-not a new choice of a splitting field. Finiteness, degree and the Galois property are
-preserved. Conjugating automorphisms through this identification commutes with restriction
-from the absolute Galois groups.
+A subextension of the separable closure of $`K` has a corresponding subextension of the chosen
+separable closure of {forward_lean}`ULift K`. The latter is the image of the actual lifted field,
+not a new choice of a splitting field. Finiteness, degree and the Galois property are preserved.
+Conjugating automorphisms through this identification commutes with restriction from the absolute
+Galois groups.
 
 These finite-level identifications supply the field and group data for comparing inflated
 cocycles across universes. They use the same chosen separable-closure identification as
-`RingEquiv.absoluteGaloisGroupCongr`; thus the restriction square compares actual maps,
+{name}`RingEquiv.absoluteGaloisGroupCongr`; thus the restriction square compares actual maps,
 independently of any Brauer or cohomology comparison.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67 (1979), Chapter X, §5.
+* J.-P. Serre, _Local Fields_, GTM 67 (1979), Chapter X, §5.
 -/
 
 public noncomputable section
@@ -40,13 +43,13 @@ variable {K : Type u} [Field K] (E : IntermediateField K (SeparableClosure K))
 private local instance uliftSeparableClosureAlgebra : Algebra (ULift.{w} K) (ULift.{w} E) :=
   ULift.algebra' K (ULift.{w} E)
 
-/-- The image of the lifted subextension inside the chosen separable closure of `ULift K`. -/
+/-- The image of the lifted subextension inside the chosen separable closure of {lean}`ULift K`. -/
 abbrev uliftSeparableClosure : IntermediateField (ULift.{w} K) (SeparableClosure (ULift.{w} K)) :=
   E.separableClosureCongr (ULift.ringEquiv.symm : K ≃+* ULift.{w} K)
 
 /-- The lifted field is isomorphic, over the lifted base, to its image in the separable closure.
 For operations requiring synthesis of the source algebra action, such as taking the inverse,
-use `letI := ULift.algebra' K (ULift E)` locally. -/
+use {tactic}`letI := ULift.algebra' K (ULift E)` locally. -/
 def uliftSeparableClosureEquiv :
     letI := ULift.algebra' K (ULift.{w} E)
     ULift.{w} E ≃ₐ[ULift.{w} K] uliftSeparableClosure.{u, w} E :=

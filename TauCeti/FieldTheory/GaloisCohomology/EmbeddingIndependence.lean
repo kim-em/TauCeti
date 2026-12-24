@@ -8,16 +8,18 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Basic
 
+set_option doc.verso true
+
 /-!
 # Independence of embeddings in first Galois cohomology
 
-For a field extension `L/K`, compatible coefficient maps along embeddings `Kˢ → Lˢ` induce
-the same map on explicit `H¹` if precomposing an embedding by an automorphism of `Kˢ`
+For a field extension $`L/K`, compatible coefficient maps along embeddings $`K^s \to L^s` induce
+the same map on explicit $`H^1` if precomposing an embedding by an automorphism of $`K^s`
 precomposes its coefficient map by the action of that automorphism. Two embeddings differ by
-such an automorphism, and conjugation of compatible pairs acts trivially on `H¹`.
+such an automorphism, and conjugation of compatible pairs acts trivially on $`H^1`.
 
 This is the embedding-independence consequence of the conjugation formalism in Neukirch,
-Schmidt and Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5.
+Schmidt and Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §5.
 -/
 
 public section
@@ -28,10 +30,10 @@ universe uK uL uM uN
 
 variable {K : Type uK} [Field K] {L : Type uL} [Field L] [Algebra K L]
 
-/-- Pullbacks on explicit `H¹` along embeddings of separable closures are independent of the
+/-- Pullbacks on explicit $`H^1` along embeddings of separable closures are independent of the
 embedding when the coefficient maps are equivariant and precomposition by an automorphism
 agrees with its action on coefficients. This follows from conjugation invariance in Neukirch,
-Schmidt and Wingberg, *Cohomology of Number Fields*, Chapter I, §5. -/
+Schmidt and Wingberg, _Cohomology of Number Fields_, Chapter I, §5. -/
 theorem explicitMap1_absoluteGaloisGroupMap_eq
     {M : Type uM} [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
     [DistribMulAction (AbsoluteGaloisGroup K) M] [ContinuousSMul (AbsoluteGaloisGroup K) M]

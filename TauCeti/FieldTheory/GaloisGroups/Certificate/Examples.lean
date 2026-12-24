@@ -9,18 +9,21 @@ public import TauCeti.FieldTheory.GaloisGroups.Certificate.Check
 
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.FieldTheory.GaloisGroups.FactorDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of quintic Galois-group certificate evidence
 
-This module gives a symmetric-route certificate for `X⁵ - X - 1`, from its factorizations modulo
-`5` and `2`, and reads the label `5T5` off it.
+This module gives a symmetric-route certificate for $`X^5 - X - 1`, from its factorizations modulo
+$`5` and $`2`, and reads the label $`5T_5` off it.
 
 ## Main results
 
-* `TauCeti.QuinticCertificate.check_symmetric_X_pow_five_sub_X_sub_one`: `X⁵ - X - 1` has a
-  symmetric-route certificate.
-* `TauCeti.hasGaloisLabel_X_pow_five_sub_X_sub_one`: `X⁵ - X - 1` has label `5T5`.
+* {forward}`TauCeti.QuinticCertificate.check_symmetric_X_pow_five_sub_X_sub_one`: $`X^5 - X - 1` has
+  a symmetric-route certificate.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_five_sub_X_sub_one`: $`X^5 - X - 1` has label $`5T_5`.
 -/
 
 public section
@@ -30,8 +33,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- `X⁵ - X - 1` has a symmetric-route certificate: it is irreducible modulo `5`, and has factor
-degrees `(2,3)` modulo `2`. Both primes are good, since neither divides its discriminant. -/
+/-- $`X^5 - X - 1` has a symmetric-route certificate: it is irreducible modulo $`5`, and has factor
+degrees $`(2,3)` modulo $`2`. Both primes are good, since neither divides its discriminant. -/
 theorem QuinticCertificate.check_symmetric_X_pow_five_sub_X_sub_one :
     (QuinticCertificate.symmetric 5 2).check (X ^ 5 - X - 1) = true := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
@@ -48,7 +51,7 @@ theorem QuinticCertificate.check_symmetric_X_pow_five_sub_X_sub_one :
   rw [factorDegrees_X_pow_five_sub_X_sub_one_two]
   decide
 
-/-- **`X⁵ - X - 1` has label `5T5`.** Its symmetric-route certificate checks. -/
+/-- *$`X^5 - X - 1` has label $`5T_5`.* Its symmetric-route certificate checks. -/
 theorem hasGaloisLabel_X_pow_five_sub_X_sub_one :
     HasGaloisLabel ((X ^ 5 - X - 1 : ℤ[X]).map (Int.castRingHom ℚ))
       (⟨4, by simp⟩ : TransitiveGroupIndex 5) := by

@@ -9,42 +9,47 @@ public import Mathlib.FieldTheory.KummerExtension
 import Mathlib.Algebra.Ring.Identities
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Capelli's theorem: irreducibility of `Xⁿ - a` over an arbitrary field
+# Capelli's theorem: irreducibility of $`X^n - a` over an arbitrary field
 
-Let `K` be a field of any characteristic, `n ≠ 0` and `a ∈ K`. **Capelli's theorem** says that
-`Xⁿ - a` is irreducible over `K` if and only if `a` is not a `p`-th power in `K` for any prime
-`p ∣ n`, and `a ∉ -4K⁴` when `4 ∣ n`. Mathlib proves the odd case
-(`irreducible_X_pow_sub_C_iff_forall_prime_of_odd`); the extra condition for `4 ∣ n` is needed
-because of Sophie Germain's identity `X⁴ + 4b⁴ = (X² - 2bX + 2b²)(X² + 2bX + 2b²)`, so for
-instance `X⁴ + 4` is reducible over `ℚ` although `-4` is not a square there.
+Let $`K` be a field of any characteristic, $`n \ne 0` and $`a \in K`. *Capelli's theorem* says that
+$`X^n - a` is irreducible over $`K` if and only if $`a` is not a $`p`-th power in $`K` for any prime
+$`p \mid n`, and $`a \notin -4K^4` when $`4 \mid n`. Mathlib proves the odd case
+({name}`irreducible_X_pow_sub_C_iff_forall_prime_of_odd`); the extra condition for $`4 \mid n` is
+needed because of Sophie Germain's identity $`X^4 + 4b^4 = (X^2 - 2bX + 2b^2)(X^2 + 2bX + 2b^2)`, so
+for instance $`X^4 + 4` is reducible over $`\mathbb{Q}` although $`-4` is not a square there.
 
 ## Main results
 
-* `TauCeti.X_pow_two_pow_sub_C_irreducible`: `X^(2ᵏ) - a` is irreducible when `a` is not a
-  square and, for `k ≥ 2`, `a ∉ -4K⁴`.
-* `TauCeti.neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C`: if `Xⁿ - a` is irreducible
-  and `4 ∣ n`, then `a ∉ -4K⁴`.
-* `TauCeti.X_pow_sub_C_irreducible_of_forall_prime`: the sufficiency half of Capelli's theorem.
-* `TauCeti.X_pow_sub_C_irreducible_iff_forall_prime`: **Capelli's theorem**.
+* {forward}`TauCeti.X_pow_two_pow_sub_C_irreducible`: $`X^{2^k} - a` is irreducible when $`a` is not
+  a square and, for $`k \ge 2`, $`a \notin -4K^4`.
+* {forward}`TauCeti.neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C`: if $`X^n - a` is
+  irreducible and $`4 \mid n`, then $`a \notin -4K^4`.
+* {forward}`TauCeti.X_pow_sub_C_irreducible_of_forall_prime`: the sufficiency half of Capelli's
+  theorem.
+* {forward}`TauCeti.X_pow_sub_C_irreducible_iff_forall_prime`: *Capelli's theorem*.
 
 ## Implementation notes
 
-The heart of the proof is the two-power case `n = 2ᵏ`. Let `β` be a root of the irreducible
-`X² - a` and `L = K(β)`. Writing an element of `L` as `x + yβ`, a fourth root `γ` of `a` in `L`
-satisfies `γ² = ±β`, which forces `x² + ay² = 0` and `2xy = ±1`, hence `a = -4x⁴`. So if
-`a ∉ -4K⁴`, then `β` is neither a square nor in `-4L⁴`, and induction over `L` applies. In
-characteristic `2` the equation `2xy = ±1` has no solution, so no case split is needed. For a
-general `n = 2ᵏm` with `m` odd one adjoins a root `α` of `Xᵐ - a` and transports the
-hypotheses to `α` with the norm, whose value at `α` is `a` because `m` is odd; this reduction
-follows the proof of Mathlib's `irreducible_X_pow_sub_C_of_odd`.
+The heart of the proof is the two-power case $`n = 2^k`. Let $`\beta` be a root of the irreducible
+$`X^2 - a` and $`L = K(\beta)`. Writing an element of $`L` as $`x + y\beta`, a fourth root $`\gamma`
+of $`a` in $`L` satisfies $`\gamma^2 = \pm\beta`, which forces $`x^2 + ay^2 = 0` and $`2xy = \pm1`,
+hence $`a = -4x^4`. So if $`a \notin -4K^4`, then $`\beta` is neither a square nor in $`-4L^4`, and
+induction over $`L` applies. In characteristic $`2` the equation $`2xy = \pm1` has no solution, so
+no case split is needed. For a general $`n = 2^km` with $`m` odd one adjoins a root $`\alpha` of
+$`X^m - a` and transports the hypotheses to $`\alpha` with the norm, whose value at $`\alpha` is
+$`a` because $`m` is odd; this reduction follows the proof of Mathlib's
+{name}`irreducible_X_pow_sub_C_of_odd`.
 
 ## References
 
-* S. Lang, *Algebra*, Chapter VI, Theorem 9.1.
-* F. Szechtman, *On the degree of repeated radical extensions*, Section 1, criterion (C).
-* B. Koley and A. S. Reddy, *Irreducibility of xⁿ − a*, Lemma 10 and Theorem 1.
+* S. Lang, _Algebra_, Chapter VI, Theorem 9.1.
+* F. Szechtman, _On the degree of repeated radical extensions_, Section 1, criterion (C).
+* B. Koley and A. S. Reddy, _Irreducibility of xⁿ − a_, Lemma 10 and Theorem 1.
 -/
 
 public section
@@ -59,8 +64,8 @@ section QuadraticStep
 
 variable {a : K} [Fact (Irreducible (X ^ 2 - C a))]
 
-/-- If `X² - a` is irreducible (so `a` is not a square in `K`) and `a` is a fourth power in
-`K(√a)`, then `a ∈ -4K⁴`. -/
+/-- If $`X^2 - a` is irreducible (so {lean}`a` is not a square in {lean}`K`) and {lean}`a` is a
+fourth power in $`K(\sqrt{a})`, then $`a \in -4K^4`. -/
 private theorem exists_neg_four_mul_pow_four_eq_of_pow_four_eq
     {γ : AdjoinRoot (X ^ 2 - C a)} (hγ : γ ^ 4 = algebraMap K _ a) :
     ∃ x : K, -4 * x ^ 4 = a := by
@@ -103,9 +108,10 @@ private theorem exists_neg_four_mul_pow_four_eq_of_pow_four_eq
 
 end QuadraticStep
 
-/-- **The two-power case of Capelli's theorem.** Over any field `K`, if `a` is not a square
-in `K` and, when `k ≥ 2`, `a` is not of the form `-4b⁴`, then `X^(2ᵏ) - a` is irreducible.
-The second condition cannot be dropped: `X⁴ + 4` is reducible over `ℚ`. -/
+/-- *The two-power case of Capelli's theorem.* Over any field {lean}`K`, if {lean}`a` is not a
+square in {lean}`K` and, when $`k \ge 2`, {lean}`a` is not of the form $`-4b^4`, then $`X^{2^k} - a`
+is irreducible. The second condition cannot be dropped: $`X^4 + 4` is reducible over $`\mathbb{Q}`.
+-/
 theorem X_pow_two_pow_sub_C_irreducible (k : ℕ) {a : K} (ha : ∀ b : K, b ^ 2 ≠ a)
     (ha' : 2 ≤ k → ∀ b : K, -4 * b ^ 4 ≠ a) : Irreducible (X ^ 2 ^ k - C a) := by
   induction k generalizing K a with
@@ -127,9 +133,9 @@ theorem X_pow_two_pow_sub_C_irreducible (k : ℕ) {a : K} (ha : ∀ b : K, b ^ 2
         rw [AdjoinRoot.algebraMap_eq, ← root_X_pow_sub_C_pow 2 a, ← hδ]; ring)
       exact ha'' x hx
 
-/-- If `Xⁿ - a` is irreducible and `4 ∣ n`, then `a` is not of the form `-4b⁴`: otherwise
-Sophie Germain's identity factors `Xⁿ - a` into two polynomials of degree `n / 2`. This is the
-companion of Mathlib's `pow_ne_of_irreducible_X_pow_sub_C`. -/
+/-- If $`X^n - a` is irreducible and $`4 \mid n`, then {lean}`a` is not of the form $`-4b^4`:
+otherwise Sophie Germain's identity factors $`X^n - a` into two polynomials of degree $`n / 2`. This
+is the companion of Mathlib's {name}`pow_ne_of_irreducible_X_pow_sub_C`. -/
 theorem neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C {n : ℕ} {a : K}
     (H : Irreducible (X ^ n - C a)) (hn : 4 ∣ n) (b : K) : -4 * b ^ 4 ≠ a := by
   obtain ⟨l, rfl⟩ := hn
@@ -151,9 +157,9 @@ theorem neg_four_mul_pow_four_ne_of_irreducible_X_pow_sub_C {n : ℕ} {a : K}
   · exact hdeg (by simp only [p₁]; compute_degree!) hu
   · exact hdeg (by simp only [p₂]; compute_degree!) hu
 
-/-- **Capelli's theorem**, sufficiency: over any field `K`, if `n ≠ 0`, `a` is not a `p`-th
-power for any prime `p ∣ n`, and `a` is not of the form `-4b⁴` when `4 ∣ n`, then `Xⁿ - a` is
-irreducible. -/
+/-- *Capelli's theorem*, sufficiency: over any field {lean}`K`, if $`n \ne 0`, {lean}`a` is not a
+$`p`-th power for any prime $`p \mid n`, and {lean}`a` is not of the form $`-4b^4` when $`4 \mid n`,
+then $`X^n - a` is irreducible. -/
 theorem X_pow_sub_C_irreducible_of_forall_prime {n : ℕ} (hn : n ≠ 0) {a : K}
     (ha : ∀ p : ℕ, p.Prime → p ∣ n → ∀ b : K, b ^ p ≠ a)
     (ha' : 4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) : Irreducible (X ^ n - C a) := by
@@ -188,10 +194,10 @@ theorem X_pow_sub_C_irreducible_of_forall_prime {n : ℕ} (hn : n ≠ 0) {a : K}
     rw [hpow] at this
     linear_combination this
 
-/-- **Capelli's theorem.** Over any field `K` and for `n ≠ 0`, the binomial `Xⁿ - a` is
-irreducible if and only if `a` is not a `p`-th power for any prime `p ∣ n` and, when `4 ∣ n`,
-`a` is not of the form `-4b⁴`. For odd `n` this is Mathlib's
-`irreducible_X_pow_sub_C_iff_forall_prime_of_odd`. -/
+/-- *Capelli's theorem.* Over any field {lean}`K` and for $`n \ne 0`, the binomial $`X^n - a` is
+irreducible if and only if {lean}`a` is not a $`p`-th power for any prime $`p \mid n` and, when
+$`4 \mid n`, {lean}`a` is not of the form $`-4b^4`. For odd {lean}`n` this is Mathlib's
+{name}`irreducible_X_pow_sub_C_iff_forall_prime_of_odd`. -/
 theorem X_pow_sub_C_irreducible_iff_forall_prime {n : ℕ} (hn : n ≠ 0) {a : K} :
     Irreducible (X ^ n - C a) ↔
       (∀ p : ℕ, p.Prime → p ∣ n → ∀ b : K, b ^ p ≠ a) ∧ (4 ∣ n → ∀ b : K, -4 * b ^ 4 ≠ a) :=

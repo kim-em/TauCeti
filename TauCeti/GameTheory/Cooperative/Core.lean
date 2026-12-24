@@ -11,6 +11,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # The core of a cooperative game
 
@@ -23,7 +25,7 @@ and the upper bound obtained from the complementary coalition. Core payoffs boun
 worth of any partition. Additive games have a singleton core, and positive scaling and additive
 shifts transport the core exactly. Payoffs from two cores can also be added.
 
-The definition uses the profit convention of L. S. Shapley, *On balanced sets and cores*, RAND
+The definition uses the profit convention of L. S. Shapley, _On balanced sets and cores_, RAND
 RM-4601-PR (1965), Section 2, equations (1)–(2).
 -/
 

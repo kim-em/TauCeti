@@ -10,18 +10,27 @@ public import TauCeti.Analysis.AbsoluteValue.Equivalence
 import Mathlib.Analysis.Normed.Field.Ultra
 import Mathlib.Data.Nat.PrimeFin
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places of the rational numbers
 
-This file defines the real place `realPlace` and the finite places `padicPlace p` of ℚ.
+This file defines the real place {forward (full := TauCeti.Field.Place.realPlace)}`realPlace` and
+the finite places {forward (full := TauCeti.Field.Place.padicPlace)}`padicPlace` $`p` of ℚ, one for
+each prime $`p`.
 
-* `eq_realPlace_or_eq_padicPlace` deduces the classification of places from Mathlib's
-  Ostrowski theorem for absolute values, `Rat.AbsoluteValue.equiv_real_or_padic`.
-* `rep_prime_ne_one_iff` shows that the representative `v.rep` takes a prime `p` to a
-  value different from one exactly when `v` is `realPlace` or `padicPlace p`.
-* `ratPlaceEquiv : Option Nat.Primes ≃ Place ℚ` sends `none` to the real place and
-  gives the `Countable` and `Infinite` instances for `Place ℚ`.
+* {forward (full := TauCeti.Field.Place.eq_realPlace_or_eq_padicPlace)}`eq_realPlace_or_eq_padicPlace`
+  deduces the classification of places from Mathlib's Ostrowski theorem for absolute values,
+  {name}`Rat.AbsoluteValue.equiv_real_or_padic`.
+* {forward (full := TauCeti.Field.Place.rep_prime_ne_one_iff)}`rep_prime_ne_one_iff` shows that the
+  representative {name}`TauCeti.Field.Place.rep` of $`v` takes a prime $`p` to a value different
+  from one exactly when $`v` is {forward (full := TauCeti.Field.Place.realPlace)}`realPlace` or
+  {forward (full := TauCeti.Field.Place.padicPlace)}`padicPlace` of $`p`.
+* {forward_lean (ns := TauCeti.Field.Place)}`(ratPlaceEquiv : Option Nat.Primes ≃ Place ℚ)` sends
+  {name}`none` to the real place and gives the {name}`Countable` and {name}`Infinite` instances for
+  {forward_lean (ns := TauCeti.Field.Place)}`Place ℚ`.
 -/
 
 public section
@@ -35,7 +44,7 @@ noncomputable section
 /-- The real place of ℚ. -/
 def realPlace : Place ℚ := mk real IsStandard.real.isNontrivial
 
-/-- The place of ℚ defined by the `p`-adic absolute value. -/
+/-- The place of ℚ defined by the {lean}`p`-adic absolute value. -/
 def padicPlace (p : ℕ) [Fact p.Prime] : Place ℚ :=
   mk (padic p) (IsStandard.padic p).isNontrivial
 
@@ -50,7 +59,7 @@ theorem mk_padic (p : ℕ) [Fact p.Prime] :
 theorem isEquiv_rep_realPlace : realPlace.rep.IsEquiv real :=
   isEquiv_rep_mk _ _
 
-/-- The representative at a finite place is equivalent to the corresponding `p`-adic norm. -/
+/-- The representative at a finite place is equivalent to the corresponding {lean}`p`-adic norm. -/
 theorem isEquiv_rep_padicPlace (p : ℕ) [Fact p.Prime] :
     (padicPlace p).rep.IsEquiv (padic p) :=
   isEquiv_rep_mk _ _
@@ -74,7 +83,7 @@ theorem realPlace_ne_padicPlace (p : ℕ) [Fact p.Prime] : realPlace ≠ padicPl
 theorem padicPlace_ne_realPlace (p : ℕ) [Fact p.Prime] : padicPlace p ≠ realPlace :=
   (realPlace_ne_padicPlace p).symm
 
-/-- **Ostrowski's theorem** for places of ℚ. -/
+/-- *Ostrowski's theorem* for places of ℚ. -/
 theorem eq_realPlace_or_eq_padicPlace (v : Place ℚ) :
     v = realPlace ∨ ∃ (p : ℕ) (_ : Fact p.Prime), v = padicPlace p := by
   rcases equiv_real_or_padic v.rep v.isNontrivial_rep with h | ⟨p, ⟨hp, h⟩, -⟩
@@ -94,14 +103,14 @@ theorem one_lt_realPlace_rep_natCast {n : ℕ} (hn : 1 < n) : 1 < realPlace.rep 
   rw [real_eq_abs, Nat.abs_cast]
   exact_mod_cast hn
 
-/-- At the `p`-adic place, `p` has value less than one. -/
+/-- At the {lean}`p`-adic place, {lean}`p` has value less than one. -/
 @[simp]
 theorem padicPlace_rep_self_lt_one (p : ℕ) [Fact p.Prime] : (padicPlace p).rep p < 1 := by
   apply (isEquiv_rep_padicPlace p).lt_one_iff.2
   rw [padic_eq_padicNorm]
   exact_mod_cast padicNorm.padicNorm_p_lt_one_of_prime (p := p)
 
-/-- Every other prime is a unit at the `p`-adic place. -/
+/-- Every other prime is a unit at the {lean}`p`-adic place. -/
 @[simp]
 theorem padicPlace_rep_eq_one_of_ne (h : p ≠ q) : (padicPlace p).rep q = 1 := by
   apply (isEquiv_rep_padicPlace p).eq_one_iff.2

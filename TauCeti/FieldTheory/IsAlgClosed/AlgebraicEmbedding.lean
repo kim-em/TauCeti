@@ -11,30 +11,37 @@ import Mathlib.Algebra.Algebra.Hom.Rat
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 import TauCeti.FieldTheory.Normal.Closure
 import TauCeti.FieldTheory.Normal.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending embeddings of algebraic subfields to automorphisms
 
-Let `Ω` be an algebraically closed field over `F` and `K` an intermediate field of `Ω / F`,
-algebraic over `F`. Every `F`-embedding `φ : K → Ω` extends to an `F`-automorphism of `Ω`. The
-embedding takes values in the relative algebraic closure `A` of `F` in `Ω`, which is normal
-over `F`, so an automorphism of `A` carries the inclusion `K ⊆ A` to it
-(`AlgEquiv.isPretransitiveAlgHom`), and an automorphism of `A` extends to `Ω`
-(`AlgEquiv.exists_algEquiv_apply_algebraMap`). For `Ω = ℂ`, every complex embedding of a subfield
-of `ℂ` of finite degree over `ℚ` is the restriction of an automorphism of `ℂ`.
+Let $`\Omega` be an algebraically closed field over $`F` and $`K` an intermediate field of
+$`\Omega / F`, algebraic over $`F`. Every $`F`-embedding $`\varphi : K \to \Omega` extends to an
+$`F`-automorphism of $`\Omega`. The embedding takes values in the relative algebraic closure $`A` of
+$`F` in $`\Omega`, which is normal over $`F`, so an automorphism of $`A` carries the inclusion
+$`K \subseteq A` to it ({name}`AlgEquiv.isPretransitiveAlgHom`), and an automorphism of $`A` extends
+to $`\Omega` ({name}`AlgEquiv.exists_algEquiv_apply_algebraMap`). For $`\Omega = \mathbb{C}`, every
+complex embedding of a subfield of $`\mathbb{C}` of finite degree over $`\mathbb{Q}` is the
+restriction of an automorphism of $`\mathbb{C}`.
 
 ## Main results
 
-* `IntermediateField.exists_algEquiv_apply_eq_of_isAlgebraic`: an `F`-embedding into `Ω` of an
-  algebraic intermediate field of `Ω / F` extends to an `F`-automorphism of `Ω`.
-* `IntermediateField.exists_ringEquiv_apply_eq_of_isAlgebraic`: the same for ring
-  homomorphisms of algebraic subfields of a field of characteristic zero, over `ℚ`.
-* `IntermediateField.normal_iff_forall_map_le_of_isAlgebraic`: an algebraic intermediate field of
-  `Ω / F` is normal over `F` iff every `F`-automorphism of `Ω` maps it into itself.
-* `AlgHom.exists_algEquiv_comp_eq_of_isAlgebraic`: any two `F`-embeddings into `Ω` of an algebraic
-  extension of `F` differ by an `F`-automorphism of `Ω`, and
-  `RingHom.exists_ringEquiv_comp_eq_of_isAlgebraic` is the same over `ℚ` for ring homomorphisms. For
-  `Ω = ℂ`, `Aut(ℂ)` acts transitively on the complex embeddings of a number field.
+* {forward}`IntermediateField.exists_algEquiv_apply_eq_of_isAlgebraic`: an $`F`-embedding into
+  $`\Omega` of an algebraic intermediate field of $`\Omega / F` extends to an $`F`-automorphism of
+  $`\Omega`.
+* {forward}`IntermediateField.exists_ringEquiv_apply_eq_of_isAlgebraic`: the same for ring
+  homomorphisms of algebraic subfields of a field of characteristic zero, over $`\mathbb{Q}`.
+* {forward}`IntermediateField.normal_iff_forall_map_le_of_isAlgebraic`: an algebraic intermediate
+  field of $`\Omega / F` is normal over $`F` iff every $`F`-automorphism of $`\Omega` maps it into
+  itself.
+* {forward}`AlgHom.exists_algEquiv_comp_eq_of_isAlgebraic`: any two $`F`-embeddings into $`\Omega`
+  of an algebraic extension of $`F` differ by an $`F`-automorphism of $`\Omega`, and
+  {forward}`RingHom.exists_ringEquiv_comp_eq_of_isAlgebraic` is the same over $`\mathbb{Q}` for ring
+  homomorphisms. For $`\Omega = \mathbb{C}`, $`\operatorname{Aut}(\mathbb{C})` acts transitively on
+  the complex embeddings of a number field.
 -/
 
 public section
@@ -43,9 +50,9 @@ namespace IntermediateField
 
 variable {F Ω : Type*} [Field F] [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
 
-/-- **Embeddings extend to automorphisms.** An `F`-embedding into an algebraically closed field
-`Ω` of an intermediate field `K` of `Ω / F`, algebraic over `F`, is the restriction of an
-`F`-automorphism of `Ω`. -/
+/-- *Embeddings extend to automorphisms.* An {lean}`F`-embedding into an algebraically closed field
+{lean}`Ω` of an intermediate field {lean}`K` of $`\Omega / F`, algebraic over {lean}`F`, is the
+restriction of an {lean}`F`-automorphism of {lean}`Ω`. -/
 theorem exists_algEquiv_apply_eq_of_isAlgebraic (K : IntermediateField F Ω)
     [Algebra.IsAlgebraic F K] (φ : K →ₐ[F] Ω) : ∃ τ : Ω ≃ₐ[F] Ω, ∀ x : K, τ x = φ x := by
   let A := algebraicClosure F Ω
@@ -64,20 +71,22 @@ theorem exists_algEquiv_apply_eq_of_isAlgebraic (K : IntermediateField F Ω)
   -- The right side is the coercion to `Ω` of the codomain restriction of `φ`.
   exact this.trans (AlgHom.coe_codRestrict φ A.toSubalgebra hmem x)
 
-/-- **Ring embeddings extend to automorphisms.** In an algebraically closed field `Ω` of
-characteristic zero, a ring homomorphism into `Ω` of a subfield `K` algebraic over `ℚ`, such as a
-complex embedding of a number field contained in `ℂ`, is the restriction of a ring automorphism
-of `Ω`. -/
+/-- *Ring embeddings extend to automorphisms.* In an algebraically closed field {lean}`Ω` of
+characteristic zero, a ring homomorphism into {lean}`Ω` of a subfield {lean}`K` algebraic over
+$`\mathbb{Q}`, such as a complex embedding of a number field contained in $`\mathbb{C}`, is the
+restriction of a ring automorphism of {lean}`Ω`. -/
 theorem exists_ringEquiv_apply_eq_of_isAlgebraic [CharZero Ω] (K : IntermediateField ℚ Ω)
     [Algebra.IsAlgebraic ℚ K] (φ : K →+* Ω) : ∃ τ : Ω ≃+* Ω, ∀ x : K, τ x = φ x := by
   obtain ⟨τ, hτ⟩ := exists_algEquiv_apply_eq_of_isAlgebraic K φ.toRatAlgHom
   exact ⟨τ.toRingEquiv, hτ⟩
 
-/-- **Normality inside an algebraically closed field.** An intermediate field `K` of `Ω / F`,
-algebraic over `F`, is normal over `F` exactly when every `F`-automorphism of `Ω` maps `K` into
-itself. For `Ω = ℂ`, a subfield of `ℂ` of finite degree over `ℚ` is normal over `ℚ` iff it is
-stable under `Aut(ℂ)`. Unlike `IntermediateField.normal_iff_forall_map_le'`, `Ω` need not be
-normal (that is, algebraic) over `F`. -/
+/-- *Normality inside an algebraically closed field.* An intermediate field {lean}`K` of
+$`\Omega / F`, algebraic over {lean}`F`, is normal over {lean}`F` exactly when every
+{lean}`F`-automorphism of {lean}`Ω` maps {lean}`K` into itself. For $`\Omega = \mathbb{C}`, a
+subfield of $`\mathbb{C}` of finite degree over $`\mathbb{Q}` is normal over $`\mathbb{Q}` iff it is
+stable under $`\operatorname{Aut}(\mathbb{C})`. Unlike
+{name}`IntermediateField.normal_iff_forall_map_le'`, {lean}`Ω` need not be normal (that is,
+algebraic) over {lean}`F`. -/
 theorem normal_iff_forall_map_le_of_isAlgebraic (K : IntermediateField F Ω)
     [Algebra.IsAlgebraic F K] : Normal F K ↔ ∀ σ : Ω ≃ₐ[F] Ω, K.map (σ : Ω →ₐ[F] Ω) ≤ K := by
   refine ⟨fun _ σ ↦ ?_, fun h ↦ ?_⟩
@@ -98,9 +107,9 @@ namespace AlgHom
 
 variable {F Ω : Type*} [Field F] [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
 
-/-- **Embeddings of an algebraic extension are conjugate.** Two `F`-embeddings of an algebraic
-extension `K` of `F` into an algebraically closed field `Ω` differ by an `F`-automorphism of
-`Ω`. -/
+/-- *Embeddings of an algebraic extension are conjugate.* Two {lean}`F`-embeddings of an algebraic
+extension {lean}`K` of {lean}`F` into an algebraically closed field {lean}`Ω` differ by an
+{lean}`F`-automorphism of {lean}`Ω`. -/
 theorem exists_algEquiv_comp_eq_of_isAlgebraic {K : Type*} [Field K] [Algebra F K]
     [Algebra.IsAlgebraic F K] (φ ψ : K →ₐ[F] Ω) :
     ∃ τ : Ω ≃ₐ[F] Ω, (τ : Ω →ₐ[F] Ω).comp φ = ψ := by
@@ -115,10 +124,10 @@ namespace RingHom
 
 variable {Ω : Type*} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
 
-/-- **Ring embeddings of an algebraic extension of `ℚ` are conjugate.** Two ring homomorphisms
-from a field algebraic over `ℚ` to an algebraically closed field `Ω` of characteristic zero differ
-by a ring automorphism of `Ω`. For `Ω = ℂ`, the automorphisms of `ℂ` act transitively on the
-complex embeddings of a number field. -/
+/-- *Ring embeddings of an algebraic extension of $`\mathbb{Q}` are conjugate.* Two ring
+homomorphisms from a field algebraic over $`\mathbb{Q}` to an algebraically closed field {lean}`Ω`
+of characteristic zero differ by a ring automorphism of {lean}`Ω`. For $`\Omega = \mathbb{C}`, the
+automorphisms of $`\mathbb{C}` act transitively on the complex embeddings of a number field. -/
 theorem exists_ringEquiv_comp_eq_of_isAlgebraic {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] (φ ψ : K →+* Ω) : ∃ τ : Ω ≃+* Ω, (τ : Ω →+* Ω).comp φ = ψ := by
   obtain ⟨τ, hτ⟩ := φ.toRatAlgHom.exists_algEquiv_comp_eq_of_isAlgebraic ψ.toRatAlgHom

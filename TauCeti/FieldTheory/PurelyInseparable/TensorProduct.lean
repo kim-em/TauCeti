@@ -9,35 +9,39 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor square of a purely inseparable extension
 
-Let `L / K` be a purely inseparable field extension. For every `x : L` some `p`-power of `x` lies
-in `K`, so the element `1 ⊗ x - x ⊗ 1` of `L ⊗[K] L` is nilpotent. Consequently `L ⊗[K] L` is
-reduced only when `L = K`. This is the obstruction showing that a nontrivial finite purely
-inseparable extension is not geometrically regular over its base.
+Let $`L / K` be a purely inseparable field extension. For every $`x : L` some $`p`-power of $`x`
+lies in $`K`, so the element $`1 \otimes x - x \otimes 1` of $`L \otimes_{K} L` is nilpotent.
+Consequently $`L \otimes_{K} L` is reduced only when $`L = K`. This is the obstruction showing that
+a nontrivial finite purely inseparable extension is not geometrically regular over its base.
 
-Mathlib proves the triviality of `L / K` from the stronger hypothesis that `L` is unramified over
-`K` (`Algebra.FormallyUnramified.range_eq_top_of_isPurelyInseparable`); here the hypothesis is only
-that the tensor square is reduced, and no finiteness of `L / K` is assumed.
+Mathlib proves the triviality of $`L / K` from the stronger hypothesis that $`L` is unramified over
+$`K` ({name}`Algebra.FormallyUnramified.range_eq_top_of_isPurelyInseparable`); here the hypothesis
+is only that the tensor square is reduced, and no finiteness of $`L / K` is assumed.
 
-The same nilpotence controls the zero divisors of `R ⊗[K] L` for a `K`-algebra `R`: every element
-has a positive power in the subring `R`. So if `R` is a domain and `R ⊗[K] L` is reduced, then
-`R ⊗[K] L` is a domain as well. For a tower `k → K → L` and a `k`-algebra `A`, applying this to
-`R = K ⊗[k] A` shows that `L ⊗[k] A` is a domain when `K ⊗[k] A` is a domain and `L ⊗[k] A` is
-reduced.
+The same nilpotence controls the zero divisors of $`R \otimes_{K} L` for a $`K`-algebra $`R`: every
+element has a positive power in the subring $`R`. So if $`R` is a domain and $`R \otimes_{K} L` is
+reduced, then $`R \otimes_{K} L` is a domain as well. For a tower $`k \to K \to L` and a
+$`k`-algebra $`A`, applying this to $`R = K \otimes_{k} A` shows that $`L \otimes_{k} A` is a domain
+when $`K \otimes_{k} A` is a domain and $`L \otimes_{k} A` is reduced.
 
 ## Main results
 
-* `TauCeti.IsPurelyInseparable.isNilpotent_one_tmul_sub_tmul_one`: `1 ⊗ x - x ⊗ 1` is nilpotent in
-  `L ⊗[K] L`.
-* `TauCeti.IsPurelyInseparable.surjective_algebraMap_of_isReduced_tensorProduct`: if `L ⊗[K] L` is
-  reduced, then `algebraMap K L` is surjective.
-* `TauCeti.IsPurelyInseparable.isDomain_tensorProduct`: if `R` is a domain and `R ⊗[K] L` is
-  reduced, then `R ⊗[K] L` is a domain.
-* `TauCeti.IsPurelyInseparable.isDomain_tensorProduct_of_isDomain_tensorProduct`: if `K ⊗[k] A` is
-  a domain and `L ⊗[k] A` is reduced, then `L ⊗[k] A` is a domain.
+* {forward}`TauCeti.IsPurelyInseparable.isNilpotent_one_tmul_sub_tmul_one`:
+  $`1 \otimes x - x \otimes 1` is nilpotent in $`L \otimes_{K} L`.
+* {forward}`TauCeti.IsPurelyInseparable.surjective_algebraMap_of_isReduced_tensorProduct`: if
+  $`L \otimes_{K} L` is reduced, then {name}`algebraMap` from $`K` to $`L` is surjective.
+* {forward}`TauCeti.IsPurelyInseparable.isDomain_tensorProduct`: if $`R` is a domain and
+  $`R \otimes_{K} L` is reduced, then $`R \otimes_{K} L` is a domain.
+* {forward}`TauCeti.IsPurelyInseparable.isDomain_tensorProduct_of_isDomain_tensorProduct`: if
+  $`K \otimes_{k} A` is a domain and $`L \otimes_{k} A` is reduced, then $`L \otimes_{k} A` is a
+  domain.
 -/
 
 public section
@@ -48,8 +52,8 @@ namespace TauCeti.IsPurelyInseparable
 
 variable (K L : Type*) [Field K] [Field L] [Algebra K L] [IsPurelyInseparable K L]
 
-/-- For a purely inseparable extension `L / K` and `x : L`, the element `1 ⊗ x - x ⊗ 1` of
-`L ⊗[K] L` is nilpotent. -/
+/-- For a purely inseparable extension $`L / K` and $`x : L`, the element
+$`1 \otimes x - x \otimes 1` of $`L \otimes_{K} L` is nilpotent. -/
 theorem isNilpotent_one_tmul_sub_tmul_one (x : L) :
     IsNilpotent (1 ⊗ₜ[K] x - x ⊗ₜ[K] 1 : L ⊗[K] L) := by
   nontriviality L ⊗[K] L
@@ -61,8 +65,8 @@ theorem isNilpotent_one_tmul_sub_tmul_one (x : L) :
   simp [Algebra.TensorProduct.tmul_pow, ← hr, Algebra.algebraMap_eq_smul_one,
     TensorProduct.smul_tmul]
 
-/-- A purely inseparable extension `L / K` whose tensor square `L ⊗[K] L` is reduced is trivial:
-`algebraMap K L` is surjective. -/
+/-- A purely inseparable extension $`L / K` whose tensor square $`L \otimes_{K} L` is reduced is
+trivial: {lean}`algebraMap K L` is surjective. -/
 theorem surjective_algebraMap_of_isReduced_tensorProduct [IsReduced (L ⊗[K] L)] :
     Function.Surjective (algebraMap K L) := by
   intro x
@@ -89,8 +93,8 @@ theorem surjective_algebraMap_of_isReduced_tensorProduct [IsReduced (L ⊗[K] L)
     rw [Algebra.FormallyUnramified.range_eq_top_of_isPurelyInseparable K E]; trivial
   exact ⟨y, congrArg Subtype.val hy⟩
 
-/-- Let `L / K` be a purely inseparable extension of fields and let `R` be a `K`-algebra that is a
-domain. If `R ⊗[K] L` is reduced, then it is a domain. -/
+/-- Let $`L / K` be a purely inseparable extension of fields and let {lean}`R` be a
+{lean}`K`-algebra that is a domain. If $`R \otimes_{K} L` is reduced, then it is a domain. -/
 theorem isDomain_tensorProduct (R : Type*) [CommRing R] [Algebra K R] [IsDomain R]
     [IsReduced (R ⊗[K] L)] : IsDomain (R ⊗[K] L) := by
   -- every element of `R ⊗[K] L` has a positive power in `R`
@@ -108,9 +112,10 @@ theorem isDomain_tensorProduct (R : Type*) [CommRing R] [Algebra K R] [IsDomain 
   · exact .inl (IsReduced.eq_zero a ⟨m, by rw [← hc, pow_eq_zero_iff hn.ne' |>.mp h, map_zero]⟩)
   · exact .inr (IsReduced.eq_zero b ⟨n, by rw [← hd, pow_eq_zero_iff hm.ne' |>.mp h, map_zero]⟩)
 
-/-- Let `L / K` be a purely inseparable extension of fields over a commutative semiring `k`, and
-let `A` be a commutative `k`-algebra, which need only be a semiring. If `K ⊗[k] A` is a domain
-and `L ⊗[k] A` is reduced, then `L ⊗[k] A` is a domain. -/
+/-- Let $`L / K` be a purely inseparable extension of fields over a commutative semiring {lean}`k`,
+and let {lean}`A` be a commutative {lean}`k`-algebra, which need only be a semiring. If
+$`K \otimes_{k} A` is a domain and $`L \otimes_{k} A` is reduced, then $`L \otimes_{k} A` is a
+domain. -/
 theorem isDomain_tensorProduct_of_isDomain_tensorProduct {k : Type*} [CommSemiring k]
     [Algebra k K] [Algebra k L] [IsScalarTower k K L] (A : Type*) [CommSemiring A] [Algebra k A]
     [hK : IsDomain (K ⊗[k] A)] [IsReduced (L ⊗[k] A)] : IsDomain (L ⊗[k] A) := by

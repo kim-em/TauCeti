@@ -13,68 +13,77 @@ import Mathlib.FieldTheory.KummerExtension
 import TauCeti.RingTheory.RootsOfUnity.PowFiber
 import TauCeti.Algebra.Polynomial.XPow.SubC
 import TauCeti.LinearAlgebra.LinearIndependent.MonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a Kummer extension
 
-Let `K` be a field containing the `n`-th roots of unity, that is, with `n` distinct `n`-th roots of
-unity (`HasEnoughRootsOfUnity K n`), and let `Δ` be a subgroup of `Kˣ`. Inside an extension `E` of
-`K`, the **Kummer field** `K(Δ^{1/n})` is the subfield generated over `K` by every `n`-th root of
-every element of `Δ` (`TauCeti.kummerField`). This file proves the main theorem of Kummer theory
-for it:
+Let $`K` be a field containing the $`n`-th roots of unity, that is, with $`n` distinct $`n`-th roots
+of unity ($`\operatorname{HasEnoughRootsOfUnity}(K, n)`), and let $`\Delta` be a subgroup of $`K^x`.
+Inside an extension $`E` of $`K`, the *Kummer field* $`K(\Delta^{1/n})` is the subfield generated
+over $`K` by every $`n`-th root of every element of $`\Delta` ({forward}`TauCeti.kummerField`). This
+file proves the main theorem of Kummer theory for it:
 
-* `K(Δ^{1/n})/K` is an abelian Galois extension (`TauCeti.isAbelianGalois_kummerField`), and it
-  is finite when `Δ` has finite image in the power classes `Kˣ ⧸ (Kˣ)ⁿ`
-  (`TauCeti.finiteDimensional_kummerField`);
-* if every element of `Δ` has an `n`-th root in `E`, its degree is the index of `Δ ∩ (Kˣ)ⁿ` in
-  `Δ`, that is, the order of the image of `Δ` in `Kˣ ⧸ (Kˣ)ⁿ` (`TauCeti.finrank_kummerField`).
+* $`K(\Delta^{1/n})/K` is an abelian Galois extension
+  ({forward}`TauCeti.isAbelianGalois_kummerField`), and it is finite when $`\Delta` has finite image
+  in the power classes $`K^x / (K^x)^n` ({forward}`TauCeti.finiteDimensional_kummerField`);
+* if every element of $`\Delta` has an $`n`-th root in $`E`, its degree is the index of
+  $`\Delta \cap (K^x)^n` in $`\Delta`, that is, the order of the image of $`\Delta` in
+  $`K^x / (K^x)^n` ({forward}`TauCeti.finrank_kummerField`).
 
-For instance, over a number field containing the `n`-th roots of unity, the `n`-th roots of the
-`S`-units, for a finite set `S` of places, generate such an extension; extensions of this kind are
+For instance, over a number field containing the $`n`-th roots of unity, the $`n`-th roots of the
+$`S`-units, for a finite set $`S` of places, generate such an extension; extensions of this kind are
 used in the proof of the second inequality of global class field theory.
 
-The degree is computed with the Kummer pairing `⟨σ, a⟩ = σ α / α`, for `σ` an automorphism of
-`K(Δ^{1/n})` and `α` an `n`-th root of `a ∈ Δ`. Two roots of `a` differ by an `n`-th root of unity,
-which lies in `K` (`TauCeti.exists_eq_algebraMap_mul_of_pow_eq`), so the pairing does not depend on
-the choice of `α`, and it is bimultiplicative. It embeds the Galois group in the characters of
-`Δ` modulo `n`-th powers, and `Δ` modulo `n`-th powers in the characters of the Galois group.
-Dedekind's bound on the number of characters of a finite group (`TauCeti.natCard_monoidHom_le`)
-turns these two embeddings into the equality of orders.
+The degree is computed with the Kummer pairing $`\langle\sigma, a\rangle = \sigma \alpha / \alpha`,
+for $`\sigma` an automorphism of $`K(\Delta^{1/n})` and $`\alpha` an $`n`-th root of
+$`a \in \Delta`. Two roots of $`a` differ by an $`n`-th root of unity, which lies in $`K`
+({forward}`TauCeti.exists_eq_algebraMap_mul_of_pow_eq`), so the pairing does not depend on the
+choice of $`\alpha`, and it is bimultiplicative. It embeds the Galois group in the characters of
+$`\Delta` modulo $`n`-th powers, and $`\Delta` modulo $`n`-th powers in the characters of the Galois
+group. Dedekind's bound on the number of characters of a finite group
+({name}`TauCeti.natCard_monoidHom_le`) turns these two embeddings into the equality of orders.
 
-The Kummer character `MonoidHom.kummerCharacter` of `TauCeti.FieldTheory.Kummer.Character` takes
-its values in the roots of unity of a base field that is algebraically closed in the extension; the
-base field here need not be, so the pairing below takes its values in the top field.
+The Kummer character
+{name (scope := "TauCeti.FieldTheory.Kummer.Character")}`MonoidHom.kummerCharacter` of
+{module -checked}`TauCeti.FieldTheory.Kummer.Character` takes its values in the roots of unity of a
+base field that is algebraically closed in the extension; the base field here need not be, so the
+pairing below takes its values in the top field.
 
 ## Main definitions
 
-* `TauCeti.kummerField`: the subfield `K(Δ^{1/n})` of `E`.
+* {forward}`TauCeti.kummerField`: the subfield $`K(\Delta^{1/n})` of $`E`.
 
 ## Main results
 
-* `TauCeti.isAbelianGalois_kummerField`: `K(Δ^{1/n})/K` is abelian Galois.
-* `TauCeti.exponent_algEquiv_kummerField_dvd`: its Galois group has exponent dividing `n`.
-* `TauCeti.finiteDimensional_kummerField`: it is finite when `Δ ∩ (Kˣ)ⁿ` has finite index in `Δ`.
-* `TauCeti.finrank_kummerField`: `[K(Δ^{1/n}) : K] = [Δ : Δ ∩ (Kˣ)ⁿ]`, when every element of `Δ`
-  has an `n`-th root in `E`.
-* `TauCeti.finrank_kummerField_le_relIndex_mul_finrank`: for a finite subextension `L` of `E`,
-  `[K(Δ^{1/n}) : K] ≤ [Δ : Δ ∩ (Lˣ)ⁿ] · [L : K]`.
-* `TauCeti.exists_eq_algebraMap_mul_of_pow_eq`: over a domain containing the `n`-th roots of
-  unity, two elements of a field extension with the same `n`-th power differ by a unit from the
-  base; so if `a` has an `n`-th root in a `K`-algebra `R` mapping to `M`, every `n`-th root of
-  `a` in `M` comes from `R` (`TauCeti.mem_range_algebraMap_of_pow_eq`).
-* `TauCeti.adjoin_pow_eq_algebraMap_kummerField_eq_top`: `K(Δ^{1/n})` is generated over `K` by
-  the `n`-th roots of elements of `Δ` that it contains.
-* `AlgEquiv.apply_div_self_eq_of_pow_eq`, `AlgEquiv.apply_div_self_eq_mul_of_pow_eq`,
-  `AlgEquiv.mul_apply_div_self_of_pow_eq`: the Kummer pairing `σ y / y` only depends on `y ^ n`,
-  and it is multiplicative in `y ^ n` and in `σ`.
-* `AlgEquiv.apply_eq_of_abelianization_of_eq`: so the action of `σ` on an `n`-th root of an
-  element of `K` only depends on the class of `σ` in the abelianization.
+* {forward}`TauCeti.isAbelianGalois_kummerField`: $`K(\Delta^{1/n})/K` is abelian Galois.
+* {forward}`TauCeti.exponent_algEquiv_kummerField_dvd`: its Galois group has exponent dividing $`n`.
+* {forward}`TauCeti.finiteDimensional_kummerField`: it is finite when $`\Delta \cap (K^x)^n` has
+  finite index in $`\Delta`.
+* {forward}`TauCeti.finrank_kummerField`: $`[K(\Delta^{1/n}) : K] = [\Delta : \Delta \cap (K^x)^n]`,
+  when every element of $`\Delta` has an $`n`-th root in $`E`.
+* {forward}`TauCeti.finrank_kummerField_le_relIndex_mul_finrank`: for a finite subextension $`L` of
+  $`E`, $`[K(\Delta^{1/n}) : K] \le [\Delta : \Delta \cap (L^x)^n] \cdot [L : K]`.
+* {forward}`TauCeti.exists_eq_algebraMap_mul_of_pow_eq`: over a domain containing the $`n`-th roots
+  of unity, two elements of a field extension with the same $`n`-th power differ by a unit from the
+  base; so if $`a` has an $`n`-th root in a $`K`-algebra $`R` mapping to $`M`, every $`n`-th root of
+  $`a` in $`M` comes from $`R` ({forward}`TauCeti.mem_range_algebraMap_of_pow_eq`).
+* {forward}`TauCeti.adjoin_pow_eq_algebraMap_kummerField_eq_top`: $`K(\Delta^{1/n})` is generated
+  over $`K` by the $`n`-th roots of elements of $`\Delta` that it contains.
+* {forward}`AlgEquiv.apply_div_self_eq_of_pow_eq`,
+  {forward}`AlgEquiv.apply_div_self_eq_mul_of_pow_eq`,
+  {forward}`AlgEquiv.mul_apply_div_self_of_pow_eq`: the Kummer pairing $`\sigma y / y` only depends
+  on $`y^n`, and it is multiplicative in $`y^n` and in $`\sigma`.
+* {forward}`AlgEquiv.apply_eq_of_abelianization_of_eq`: so the action of $`\sigma` on an $`n`-th
+  root of an element of $`K` only depends on the class of $`\sigma` in the abelianization.
 
 ## References
 
-* S. Lang, *Algebra*, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, §8,
+* S. Lang, _Algebra_, Graduate Texts in Mathematics 211, Springer (2002), Chapter VI, §8,
   Theorem 8.1.
-* J. S. Milne, *Class Field Theory*, Chapter VII, §5, where these extensions are used.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §5, where these extensions are used.
 -/
 
 public section
@@ -88,8 +97,8 @@ section RootsOfUnity
 variable {K : Type*} [CommRing K] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
   {F : Type*} [Field F] [Algebra K F] [FaithfulSMul K F]
 
-/-- If the domain `K` contains the `n`-th roots of unity, then two elements of a field extension
-of `K` with the same `n`-th power differ by a unit from `K`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, then two elements of a field
+extension of {lean}`K` with the same {lean}`n`-th power differ by a unit from {lean}`K`. -/
 theorem exists_eq_algebraMap_mul_of_pow_eq {x y : F} (h : x ^ n = y ^ n) :
     ∃ z : Kˣ, x = algebraMap K F z * y := by
   have : IsDomain K := (FaithfulSMul.algebraMap_injective K F).isDomain _
@@ -100,36 +109,37 @@ theorem exists_eq_algebraMap_mul_of_pow_eq {x y : F} (h : x ^ n = y ^ n) :
     ξ : Kˣ), ?_⟩
   rw [rootsOfUnityEquivOfPrimitiveRoots_symm_apply, rootsOfUnity.smul_eq_mul]
 
-/-- If the domain `K` contains the `n`-th roots of unity, a `K`-automorphism moves an
-`n`-th root of an element of `K` by a unit from `K`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, a {lean}`K`-automorphism moves
+an {lean}`n`-th root of an element of {lean}`K` by a unit from {lean}`K`. -/
 theorem _root_.AlgEquiv.exists_apply_eq_algebraMap_mul_of_pow_eq (σ : F ≃ₐ[K] F) {y : F}
     {a : K} (hy : y ^ n = algebraMap K F a) : ∃ z : Kˣ, σ y = algebraMap K F z * y :=
   exists_eq_algebraMap_mul_of_pow_eq (by rw [← map_pow, hy, σ.commutes])
 
-/-- If the domain `K` contains the `n`-th roots of unity, the ratio `σ y / y` of a
-`K`-automorphism only depends on `y ^ n`, even when this power does not lie in `K`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, the ratio {lean}`σ y / y` of a
+{lean}`K`-automorphism only depends on $`y^n`, even when this power does not lie in {lean}`K`. -/
 theorem _root_.AlgEquiv.apply_div_self_eq_of_pow_eq (σ : F ≃ₐ[K] F) {y y' : F}
     (h : y' ^ n = y ^ n) : σ y' / y' = σ y / y := by
   have : IsDomain K := (FaithfulSMul.algebraMap_injective K F).isDomain _
   obtain ⟨z, rfl⟩ := exists_eq_algebraMap_mul_of_pow_eq (K := K) h
   rw [map_mul, AlgEquiv.commutes, mul_div_mul_left _ _ (by simp)]
 
-/-- If the domain `K` contains the `n`-th roots of unity, the Kummer pairing `σ y / y` is
-trivial when `y ^ n` is the `n`-th power of a unit of `K`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, the Kummer pairing
+{lean}`σ y / y` is trivial when $`y^n` is the {lean}`n`-th power of a unit of {lean}`K`. -/
 theorem _root_.AlgEquiv.apply_div_self_eq_one_of_pow_eq (σ : F ≃ₐ[K] F) {y : F} {c : Kˣ}
     (hy : y ^ n = algebraMap K F ((c : K) ^ n)) : σ y / y = 1 := by
   have : IsDomain K := (FaithfulSMul.algebraMap_injective K F).isDomain _
   rw [σ.apply_div_self_eq_of_pow_eq (n := n) (y := algebraMap K F c)
     (by rw [hy, map_pow]), AlgEquiv.commutes, div_self (by simp)]
 
-/-- If the domain `K` contains the `n`-th roots of unity, the ratio `σ w / w` is the product
-of `σ y / y` and `σ y' / y'` whenever `w ^ n = (y * y') ^ n`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, the ratio {lean}`σ w / w` is
+the product of {lean}`σ y / y` and {lean}`σ y' / y'` whenever $`w^n = (y \cdot y')^n`. -/
 theorem _root_.AlgEquiv.apply_div_self_eq_mul_of_pow_eq (σ : F ≃ₐ[K] F) {y y' w : F}
     (hw : w ^ n = (y * y') ^ n) : σ w / w = σ y / y * (σ y' / y') := by
   rw [σ.apply_div_self_eq_of_pow_eq hw, map_mul, mul_div_mul_comm]
 
-/-- If the domain `K` contains the `n`-th roots of unity, the Kummer pairing `σ y / y` at an
-`n`-th root `y` of an element of `K` is multiplicative in `σ`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, the Kummer pairing
+{lean}`σ y / y` at an {lean}`n`-th root {lean}`y` of an element of {lean}`K` is multiplicative in
+{lean}`σ`. -/
 theorem _root_.AlgEquiv.mul_apply_div_self_of_pow_eq (σ τ : F ≃ₐ[K] F) {y : F} {a : K}
     (hy : y ^ n = algebraMap K F a) : (σ * τ) y / y = σ y / y * (τ y / y) := by
   by_cases hy0 : y = 0
@@ -140,7 +150,7 @@ theorem _root_.AlgEquiv.mul_apply_div_self_of_pow_eq (σ τ : F ≃ₐ[K] F) {y 
 
 end RootsOfUnity
 
-/-- An `n`-th root of a unit of `K` in a nontrivial `K`-algebra is nonzero. -/
+/-- An {lean}`n`-th root of a unit of {lean}`K` in a nontrivial {lean}`K`-algebra is nonzero. -/
 theorem ne_zero_of_pow_eq_algebraMap {K F : Type*} [CommSemiring K] [Semiring F] [Nontrivial F]
     [Algebra K F] {n : ℕ} [NeZero n] {x : F} {a : Kˣ} (hx : x ^ n = algebraMap K F a) :
     x ≠ 0 := by
@@ -148,9 +158,9 @@ theorem ne_zero_of_pow_eq_algebraMap {K F : Type*} [CommSemiring K] [Semiring F]
   rw [zero_pow (NeZero.ne n)] at hx
   exact (a.isUnit.map (algebraMap K F)).ne_zero hx.symm
 
-/-- If the domain `K` contains the `n`-th roots of unity, the action of a `K`-automorphism on an
-`n`-th root of an element of `K` only depends on its class in the abelianization, through the
-Kummer character `σ ↦ σ y / y`. -/
+/-- If the domain {lean}`K` contains the {lean}`n`-th roots of unity, the action of a
+{lean}`K`-automorphism on an {lean}`n`-th root of an element of {lean}`K` only depends on its class
+in the abelianization, through the Kummer character $`\sigma \mapsto \sigma y / y`. -/
 theorem _root_.AlgEquiv.apply_eq_of_abelianization_of_eq {K F : Type*} [CommRing K] [Field F]
     [Algebra K F] [FaithfulSMul K F] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
     {σ σ' : F ≃ₐ[K] F} {y : F} {a : K} (hy : y ^ n = algebraMap K F a)
@@ -163,8 +173,9 @@ theorem _root_.AlgEquiv.apply_eq_of_abelianization_of_eq {K F : Type*} [CommRing
   have hχ : χ σ = χ σ' := congrArg (Group.Abelianization.lift χ) h
   exact (div_left_inj₀ hy0).mp (congrArg Units.val hχ)
 
-/-- If the base field contains the `n`-th roots of unity, an intermediate field contains
-an `n`-th root of `a` exactly when it contains any chosen `n`-th root of `a`. -/
+/-- If the base field contains the {lean}`n`-th roots of unity, an intermediate field contains an
+{lean}`n`-th root of {lean}`a` exactly when it contains any chosen {lean}`n`-th root of {lean}`a`.
+-/
 theorem _root_.IntermediateField.exists_mem_pow_eq_iff_of_pow_eq
     {K M : Type*} [Field K] [Field M] [Algebra K M] {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] (L : IntermediateField K M) {a α : M} (hα : α ^ n = a) :
@@ -174,8 +185,9 @@ theorem _root_.IntermediateField.exists_mem_pow_eq_iff_of_pow_eq
   rw [hc]
   exact L.mul_mem (L.algebraMap_mem c) hβL
 
-/-- If the base field contains the `n`-th roots of unity and `a` has an `n`-th root in a
-`K`-algebra `R` mapping to `M`, then every `n`-th root of `a` in `M` comes from `R`. -/
+/-- If the base field contains the {lean}`n`-th roots of unity and {lean}`a` has an {lean}`n`-th
+root in a {lean}`K`-algebra {lean}`R` mapping to {lean}`M`, then every {lean}`n`-th root of
+{lean}`a` in {lean}`M` comes from {lean}`R`. -/
 theorem mem_range_algebraMap_of_pow_eq {K R M : Type*} [Field K] [CommRing R] [Field M]
     [Algebra K R] [Algebra K M] [Algebra R M] [IsScalarTower K R M] {n : ℕ} [NeZero n]
     [HasEnoughRootsOfUnity K n] {a : K} {x : M} (hx : x ^ n = algebraMap K M a) {c : R}
@@ -187,33 +199,34 @@ theorem mem_range_algebraMap_of_pow_eq {K R M : Type*} [Field K] [CommRing R] [F
 
 variable {K : Type*} [Field K] (E : Type*) [Field E] [Algebra K E] (n : ℕ)
 
-/-- The **Kummer field** `K(Δ^{1/n})`: the subfield of `E` generated over `K` by the `n`-th roots
-in `E` of the elements of the subgroup `Δ` of `Kˣ`. -/
+/-- The *Kummer field* $`K(\Delta^{1/n})`: the subfield of {lean}`E` generated over {lean}`K` by the
+{lean}`n`-th roots in {lean}`E` of the elements of the subgroup {lean}`Δ` of $`K^x`. -/
 def kummerField (Δ : Subgroup Kˣ) : IntermediateField K E :=
   adjoin K {x : E | ∃ a ∈ Δ, x ^ n = algebraMap K E a}
 
 variable {E n} {Δ : Subgroup Kˣ}
 
-/-- `K(Δ^{1/n})` is the subfield of `E` generated over `K` by the `n`-th roots of the elements of
-`Δ`. -/
+/-- $`K(\Delta^{1/n})` is the subfield of {lean}`E` generated over {lean}`K` by the {lean}`n`-th
+roots of the elements of {lean}`Δ`. -/
 theorem kummerField_def :
     kummerField E n Δ = adjoin K {x : E | ∃ a ∈ Δ, x ^ n = algebraMap K E a} :=
   (rfl)
 
-/-- An `n`-th root of an element of `Δ` lies in `K(Δ^{1/n})`. -/
+/-- An {lean}`n`-th root of an element of {lean}`Δ` lies in $`K(\Delta^{1/n})`. -/
 theorem mem_kummerField_of_pow_eq {x : E} {a : Kˣ} (ha : a ∈ Δ)
     (hx : x ^ n = algebraMap K E a) : x ∈ kummerField E n Δ :=
   subset_adjoin _ _ ⟨a, ha, hx⟩
 
-/-- If every element of `Δ` has an `n`-th root in `E`, then it has one in `K(Δ^{1/n})`. -/
+/-- If every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`, then it has one in
+$`K(\Delta^{1/n})`. -/
 theorem exists_pow_eq_kummerField (hroots : ∀ a ∈ Δ, ∃ x : E, x ^ n = algebraMap K E a) :
     ∀ a ∈ Δ, ∃ y : kummerField E n Δ, y ^ n = algebraMap K (kummerField E n Δ) a := by
   intro a ha
   obtain ⟨x, hx⟩ := hroots a ha
   exact ⟨⟨x, mem_kummerField_of_pow_eq ha hx⟩, Subtype.ext (by simpa using hx)⟩
 
-/-- The Kummer field `K(Δ^{1/n})` is generated over `K` by the `n`-th roots of the elements of `Δ`
-that it contains, viewed as elements of `K(Δ^{1/n})` itself. -/
+/-- The Kummer field $`K(\Delta^{1/n})` is generated over {lean}`K` by the {lean}`n`-th roots of the
+elements of {lean}`Δ` that it contains, viewed as elements of $`K(\Delta^{1/n})` itself. -/
 theorem adjoin_pow_eq_algebraMap_kummerField_eq_top :
     adjoin K {y : kummerField E n Δ | ∃ a ∈ Δ, y ^ n = algebraMap K _ a} = ⊤ := by
   apply lift_injective
@@ -227,13 +240,14 @@ theorem adjoin_pow_eq_algebraMap_kummerField_eq_top :
   · rintro ⟨a, ha, hx⟩
     exact ⟨⟨x, mem_kummerField_of_pow_eq ha hx⟩, ⟨a, ha, Subtype.ext (by simpa using hx)⟩, rfl⟩
 
-/-- `K(Δ^{1/n})` is the smallest subfield containing the `n`-th roots of the elements of `Δ`. -/
+/-- $`K(\Delta^{1/n})` is the smallest subfield containing the {lean}`n`-th roots of the elements of
+{lean}`Δ`. -/
 theorem kummerField_le_iff {F : IntermediateField K E} :
     kummerField E n Δ ≤ F ↔ ∀ a ∈ Δ, ∀ x : E, x ^ n = algebraMap K E a → x ∈ F := by
   rw [kummerField_def, adjoin_le_iff]
   exact ⟨fun h a ha x hx ↦ h ⟨a, ha, hx⟩, fun h _ ⟨a, ha, hx⟩ ↦ h a ha _ hx⟩
 
-/-- `K(Δ^{1/n})` is monotone in `Δ`. -/
+/-- $`K(\Delta^{1/n})` is monotone in {lean}`Δ`. -/
 theorem kummerField_mono {Δ' : Subgroup Kˣ} (h : Δ ≤ Δ') :
     kummerField E n Δ ≤ kummerField E n Δ' :=
   kummerField_le_iff.2 fun _ ha _ hx ↦ mem_kummerField_of_pow_eq (h ha) hx
@@ -242,8 +256,9 @@ section Finite
 
 variable [NeZero n]
 
-/-- `K(Δ^{1/n})/K` is finite when `Δ ∩ (Kˣ)ⁿ` has finite index in `Δ`: it is generated by the
-`n`-th roots of finitely many representatives of `Δ` modulo `n`-th powers. -/
+/-- $`K(\Delta^{1/n})/K` is finite when $`\Delta \cap (K^x)^n` has finite index in {lean}`Δ`: it is
+generated by the {lean}`n`-th roots of finitely many representatives of {lean}`Δ` modulo
+{lean}`n`-th powers. -/
 instance finiteDimensional_kummerField
     [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ] :
     FiniteDimensional K (kummerField E n Δ) := by
@@ -275,9 +290,10 @@ section Galois
 
 variable [NeZero n] [HasEnoughRootsOfUnity K n]
 
-/-- **`K(Δ^{1/n})/K` is an abelian Galois extension** when `K` contains the `n`-th roots of unity.
-Each generator is a root of a separable binomial `Xⁿ - a` that splits in `K(Δ^{1/n})`, and each
-automorphism multiplies each generator by a constant, so any two automorphisms commute. -/
+/-- *$`K(\Delta^{1/n})/K` is an abelian Galois extension* when {lean}`K` contains the {lean}`n`-th
+roots of unity. Each generator is a root of a separable binomial $`X^n - a` that splits in
+$`K(\Delta^{1/n})`, and each automorphism multiplies each generator by a constant, so any two
+automorphisms commute. -/
 instance isAbelianGalois_kummerField : IsAbelianGalois K (kummerField E n Δ) := by
   set M := kummerField E n Δ
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot K n
@@ -311,8 +327,9 @@ instance isAbelianGalois_kummerField : IsAbelianGalois K (kummerField E n Δ) :=
     algHom_ext_of_eq_adjoin K kummerField_def fun x ⟨a, ha, hx⟩ ↦ hcomm σ τ _ (hgen ha hx)⟩ }
 
 omit [NeZero n] in
-/-- **The Galois group of a Kummer extension has exponent dividing the radical exponent.**
-Every `K`-automorphism of `K(Δ^{1/n})`, raised to the `n`-th power, fixes each radical generator.
+/-- *The Galois group of a Kummer extension has exponent dividing the radical exponent.* Every
+{lean}`K`-automorphism of $`K(\Delta^{1/n})`, raised to the {lean}`n`-th power, fixes each radical
+generator.
 -/
 theorem exponent_algEquiv_kummerField_dvd :
     Monoid.exponent (kummerField E n Δ ≃ₐ[K] kummerField E n Δ) ∣ n := by
@@ -336,8 +353,8 @@ theorem exponent_algEquiv_kummerField_dvd :
   rw [AlgEquiv.coe_toAlgHom, AlgEquiv.coe_toAlgHom, AlgEquiv.one_apply, ← div_eq_one_iff_eq hy0,
     hpow, hone]
 
-/-- In the Galois group of `K(Δ^{1/n})/K`, an automorphism is determined by how it moves one
-chosen `n`-th root `r a` of each `a ∈ Δ`. -/
+/-- In the Galois group of $`K(\Delta^{1/n})/K`, an automorphism is determined by how it moves one
+chosen {lean}`n`-th root $`r(a)` of each $`a \in \Delta`. -/
 private theorem algEquiv_ext_of_apply_div_self_eq {r : Δ → kummerField E n Δ}
     (hr : ∀ a, r a ^ n = algebraMap K _ ((a : Kˣ) : K)) {σ τ : kummerField E n Δ ≃ₐ[K] _}
     (h : ∀ a, σ (r a) / r a = τ (r a) / r a) : σ = τ := by
@@ -351,8 +368,9 @@ private theorem algEquiv_ext_of_apply_div_self_eq {r : Δ → kummerField E n Δ
   rw [h, ← hτ, div_left_inj₀ (ne_zero_of_pow_eq_algebraMap hy)] at hσ
   exact hσ
 
-/-- **The Galois group of `K(Δ^{1/n})/K` embeds in the characters of `Δ` modulo `n`-th powers**,
-by the Kummer pairing; so its order is at most `[Δ : Δ ∩ (Kˣ)ⁿ]`. -/
+/-- *The Galois group of $`K(\Delta^{1/n})/K` embeds in the characters of {lean}`Δ` modulo
+{lean}`n`-th powers*, by the Kummer pairing; so its order is at most
+$`[\Delta : \Delta \cap (K^x)^n]`. -/
 private theorem natCard_algEquiv_kummerField_le
     [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ] {r : Δ → kummerField E n Δ}
     (hr : ∀ a, r a ^ n = algebraMap K _ ((a : Kˣ) : K)) :
@@ -372,8 +390,9 @@ private theorem natCard_algEquiv_kummerField_le
     fun a ↦ DFunLike.congr_fun h (QuotientGroup.mk a)
   exact (Nat.card_le_card_of_injective χ hχ).trans (natCard_monoidHom_le _ _)
 
-/-- **`Δ` modulo `n`-th powers embeds in the characters of the Galois group of `K(Δ^{1/n})/K`**,
-by the Kummer pairing; so `[Δ : Δ ∩ (Kˣ)ⁿ]` is at most the order of the Galois group. -/
+/-- *{lean}`Δ` modulo {lean}`n`-th powers embeds in the characters of the Galois group of
+$`K(\Delta^{1/n})/K`*, by the Kummer pairing; so $`[\Delta : \Delta \cap (K^x)^n]` is at most the
+order of the Galois group. -/
 private theorem relIndex_le_natCard_algEquiv_kummerField
     [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ] {r : Δ → kummerField E n Δ}
     (hr : ∀ a, r a ^ n = algebraMap K _ ((a : Kˣ) : K)) :
@@ -413,9 +432,10 @@ private theorem relIndex_le_natCard_algEquiv_kummerField
     rw [powMonoidHom_apply, Units.val_pow_eq_pow_val, Units.val_mk0, map_pow, hc, hr]
   exact (Nat.card_le_card_of_injective ψ hψ).trans (natCard_monoidHom_le _ _)
 
-/-- **The degree of a Kummer extension.** If `K` contains the `n`-th roots of unity and every
-element of `Δ` has an `n`-th root in `E`, then `[K(Δ^{1/n}) : K] = [Δ : Δ ∩ (Kˣ)ⁿ]`, the order of
-the image of `Δ` in `Kˣ ⧸ (Kˣ)ⁿ`, as soon as this index is finite. -/
+/-- *The degree of a Kummer extension.* If {lean}`K` contains the {lean}`n`-th roots of unity and
+every element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E`, then
+$`[K(\Delta^{1/n}) : K] = [\Delta : \Delta \cap (K^x)^n]`, the order of the image of {lean}`Δ` in
+$`K^x / (K^x)^n`, as soon as this index is finite. -/
 theorem finrank_kummerField [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ]
     (hroots : ∀ a ∈ Δ, ∃ x : E, x ^ n = algebraMap K E a) :
     finrank K (kummerField E n Δ) = (powMonoidHom n : Kˣ →* Kˣ).range.relIndex Δ := by
@@ -424,10 +444,11 @@ theorem finrank_kummerField [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIn
   exact le_antisymm (natCard_algEquiv_kummerField_le hr)
     (relIndex_le_natCard_algEquiv_kummerField hr)
 
-/-- **The elements of `Δ` that become `n`-th powers in a subfield `L`.** If every element of `Δ`
-has an `n`-th root in `E` and `L` is a finite subextension of `E`, then
-`[K(Δ^{1/n}) : K] ≤ [Δ : Δ ∩ (Lˣ)ⁿ] · [L : K]`, where `Δ ∩ (Lˣ)ⁿ` consists of the elements of `Δ`
-that are `n`-th powers in `L`. -/
+/-- *The elements of {lean}`Δ` that become {lean}`n`-th powers in a subfield {lean}`L`.* If every
+element of {lean}`Δ` has an {lean}`n`-th root in {lean}`E` and {lean}`L` is a finite subextension of
+{lean}`E`, then $`[K(\Delta^{1/n}) : K] \le [\Delta : \Delta \cap (L^x)^n] \cdot [L : K]`, where
+$`\Delta \cap (L^x)^n` consists of the elements of {lean}`Δ` that are {lean}`n`-th powers in
+{lean}`L`. -/
 theorem finrank_kummerField_le_relIndex_mul_finrank
     [(powMonoidHom n : Kˣ →* Kˣ).range.IsFiniteRelIndex Δ]
     (hroots : ∀ a ∈ Δ, ∃ x : E, x ^ n = algebraMap K E a) (L : IntermediateField K E)

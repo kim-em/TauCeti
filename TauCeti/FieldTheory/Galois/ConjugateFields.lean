@@ -10,6 +10,9 @@ public import TauCeti.FieldTheory.Galois.FixedField
 public import TauCeti.FieldTheory.IntermediateField.ConjugateFields
 public import TauCeti.FieldTheory.IntermediateField.SubfieldMultiset
 import Mathlib.FieldTheory.Galois.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate intermediate fields
@@ -20,39 +23,41 @@ with conjugation of fixing subgroups.  Consequently the conjugates of an interme
 correspond bijectively to the conjugates of its fixing subgroup, and their number is the index
 of the subgroup's normalizer.
 
-This distinguishes two quotients attached to an intermediate field `E`.  Its embeddings into
-the ambient Galois extension are indexed by the cosets of `E.fixingSubgroup`, whereas the
-distinct images of those embeddings are indexed by the cosets of
-`E.fixingSubgroup.normalizer`.  The latter quotient can be strictly smaller.
+This distinguishes two quotients attached to an intermediate field $`E`.  Its embeddings into
+the ambient Galois extension are indexed by the cosets of its fixing subgroup
+({name}`IntermediateField.fixingSubgroup`), whereas the distinct images of those embeddings are
+indexed by the cosets of that subgroup's normalizer ({name}`Subgroup.normalizer`).  The latter
+quotient can be strictly smaller.
 
-Over a normal extension the conjugates of `E` are exactly the intermediate fields `K`-isomorphic
-to `E`, because a `K`-isomorphism between intermediate fields extends to an automorphism of the
+Over a normal extension the conjugates of $`E` are exactly the intermediate fields $`K`-isomorphic
+to $`E`, because a $`K`-isomorphism between intermediate fields extends to an automorphism of the
 ambient field. Combined with the conjugation-equivariance of fixed fields, two finite subgroups of
 the automorphism group have isomorphic fixed fields exactly when they are conjugate; abstractly
 isomorphic subgroups need not have isomorphic fixed fields.
 
 ## Main definitions
 
-* `IntermediateField.conjugateFieldsEquivConjugateSubgroups`: the Galois-correspondence
+* {forward}`IntermediateField.conjugateFieldsEquivConjugateSubgroups`: the Galois-correspondence
   bijection between those two sets.
-* `IntermediateField.quotientNormalizerEquivConjugateFields`: normalizer cosets index the
+* {forward}`IntermediateField.quotientNormalizerEquivConjugateFields`: normalizer cosets index the
   conjugate fields.
 
 ## Main results
 
-* `IntermediateField.stabilizer_eq_normalizer_fixingSubgroup`: the field stabilizer is the
+* {forward}`IntermediateField.stabilizer_eq_normalizer_fixingSubgroup`: the field stabilizer is the
   normalizer of its fixing subgroup.
-* `IntermediateField.ncard_conjugateFields`: the number of fields is the normalizer index.
-* `IntermediateField.nonempty_algEquiv_iff_mem_conjugateFields`: over a normal extension, the
-  intermediate fields isomorphic to `E` are its conjugates.
-* `Subgroup.nonempty_fixedField_algEquiv_iff_exists_map_conj_eq`: two finite subgroups of the
-  automorphism group of a normal extension have isomorphic fixed fields exactly when they are
+* {forward}`IntermediateField.ncard_conjugateFields`: the number of fields is the normalizer index.
+* {forward}`IntermediateField.nonempty_algEquiv_iff_mem_conjugateFields`: over a normal extension,
+  the intermediate fields isomorphic to $`E` are its conjugates.
+* {forward}`Subgroup.nonempty_fixedField_algEquiv_iff_exists_map_conj_eq`: two finite subgroups of
+  the automorphism group of a normal extension have isomorphic fixed fields exactly when they are
   conjugate.
-* `IntermediateField.count_mk_subfieldMultiset_of_isGalois`: in a finite Galois extension, the
-  class of a proper intermediate field occurs in the subfield multiset as often as the index of
+* {forward}`IntermediateField.count_mk_subfieldMultiset_of_isGalois`: in a finite Galois extension,
+  the class of a proper intermediate field occurs in the subfield multiset as often as the index of
   the normalizer of its fixing subgroup.
-* `IntermediateField.card_subfieldMultiset_of_isGalois`: in a finite Galois extension, the subfield
-  multiset has one entry for each subgroup of the Galois group other than `⊥` and `⊤`.
+* {forward}`IntermediateField.card_subfieldMultiset_of_isGalois`: in a finite Galois extension, the
+  subfield multiset has one entry for each subgroup of the Galois group other than $`\bot` and
+  $`\top`.
 -/
 
 public section
@@ -64,10 +69,10 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
 namespace IntermediateField
 
-/-- **Isomorphic intermediate fields of a normal extension are conjugate.** Two intermediate
-fields of a normal extension `L / K` are isomorphic as `K`-algebras exactly when an automorphism of
-`L` carries one onto the other. Normality is used only for the forward direction, where it extends
-a `K`-isomorphism `E ≃ₐ[K] E'` to an automorphism of `L`. -/
+/-- *Isomorphic intermediate fields of a normal extension are conjugate.* Two intermediate fields of
+a normal extension $`L / K` are isomorphic as {lean}`K`-algebras exactly when an automorphism of
+{lean}`L` carries one onto the other. Normality is used only for the forward direction, where it
+extends a {lean}`K`-isomorphism {lean}`E ≃ₐ[K] E'` to an automorphism of {lean}`L`. -/
 theorem nonempty_algEquiv_iff_mem_conjugateFields [Normal K L] {E E' : IntermediateField K L} :
     Nonempty (E ≃ₐ[K] E') ↔ E' ∈ conjugateFields E := by
   rw [mem_conjugateFields_iff]
@@ -163,7 +168,7 @@ noncomputable def quotientNormalizerEquivConjugateFields (E : IntermediateField 
         simp only [mem_orbit_iff, AlgEquiv.smul_intermediateField_def,
           mem_conjugateFields_iff]))
 
-/-- A normalizer coset represented by `σ` gives the field `σ • E`. -/
+/-- A normalizer coset represented by {lean}`σ` gives the field $`\sigma \cdot E`. -/
 @[simp]
 theorem quotientNormalizerEquivConjugateFields_mk (E : IntermediateField K L)
     (σ : L ≃ₐ[K] L) :
@@ -198,10 +203,10 @@ theorem ncard_conjugateFields (E : IntermediateField K L) :
   rw [hcard, ← MulAction.index_stabilizer,
     stabilizer_eq_normalizer_fixingSubgroup]
 
-/-- **Multiplicities in the subfield multiset of a Galois extension.** In a finite Galois
-extension, the class of a proper intermediate field `E` occurs in the subfield multiset as often as
-the index of the normalizer of its fixing subgroup: the intermediate fields `K`-isomorphic to `E`
-are its conjugates. -/
+/-- *Multiplicities in the subfield multiset of a Galois extension.* In a finite Galois extension,
+the class of a proper intermediate field {lean}`E` occurs in the subfield multiset as often as the
+index of the normalizer of its fixing subgroup: the intermediate fields {lean}`K`-isomorphic to
+{lean}`E` are its conjugates. -/
 theorem count_mk_subfieldMultiset_of_isGalois [FiniteDimensional K L]
     [DecidableEq (Quotient (algEquivSetoid K L))] {E : IntermediateField K L} (hbot : E ≠ ⊥)
     (htop : E ≠ ⊤) :
@@ -214,7 +219,7 @@ theorem count_mk_subfieldMultiset_of_isGalois [FiniteDimensional K L]
 
 variable (K L) in
 /-- In a finite Galois extension, the subfield multiset has one entry for each subgroup of the
-Galois group other than `⊥` and `⊤`. -/
+Galois group other than $`\bot` and $`\top`. -/
 theorem card_subfieldMultiset_of_isGalois [FiniteDimensional K L] :
     Multiset.card (subfieldMultiset K L) =
       {H : Subgroup (L ≃ₐ[K] L) | H ≠ ⊥ ∧ H ≠ ⊤}.ncard := by
@@ -236,14 +241,15 @@ end IntermediateField
 
 namespace Subgroup
 
-/-- **Isomorphic fixed fields and conjugate subgroups.** For finite subgroups `H` and `H'` of the
-automorphism group of a normal extension `L / K`, the fixed fields of `H` and `H'` are isomorphic
-as `K`-algebras exactly when `H'` is a conjugate `σ H σ⁻¹` of `H`.
+/-- *Isomorphic fixed fields and conjugate subgroups.* For finite subgroups {lean}`H` and {lean}`H'`
+of the automorphism group of a normal extension $`L / K`, the fixed fields of {lean}`H` and
+{lean}`H'` are isomorphic as {lean}`K`-algebras exactly when {lean}`H'` is a conjugate
+$`\sigma H \sigma^{-1}` of {lean}`H`.
 
-For a finite Galois extension every subgroup is finite, so this compares the fixed fields of any
-two subgroups. Isomorphic subgroups do not suffice: in a Galois extension of `ℚ` with group `S₄`,
-the normal Klein four-group and a non-normal one are isomorphic but not conjugate, and their fixed
-fields are not isomorphic. -/
+For a finite Galois extension every subgroup is finite, so this compares the fixed fields of any two
+subgroups. Isomorphic subgroups do not suffice: in a Galois extension of $`\mathbb{Q}` with group
+$`S_4`, the normal Klein four-group and a non-normal one are isomorphic but not conjugate, and their
+fixed fields are not isomorphic. -/
 theorem nonempty_fixedField_algEquiv_iff_exists_map_conj_eq [_root_.Normal K L]
     (H H' : Subgroup (L ≃ₐ[K] L)) [Finite H] [Finite H'] :
     Nonempty (fixedField H ≃ₐ[K] fixedField H') ↔

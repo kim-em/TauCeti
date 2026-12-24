@@ -7,38 +7,44 @@ module
 
 public import TauCeti.Algebra.Group.ElementaryTwoQuotient.Basic
 public import TauCeti.FieldTheory.SquareClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative square classes
 
-This file relates the literal quotient `Kˣ ⧸ (Kˣ)²` to the additive square-class group used by
+This file relates the literal quotient $`K^x / (K^x)^2` to the additive square-class group used by
 the multiquadratic development. The multiplicative quotient is convenient for products and for
-cardinality formulas, while `SquareClassGroup K` carries the canonical `ZMod 2`-module structure.
-The comparison with `ElementaryTwoQuotient Kˣ` reuses the generic functorial quotient developed
-for commutative groups.
+cardinality formulas, while {name (full := TauCeti.SquareClassGroup)}`SquareClassGroup` $`K` carries
+the canonical {lean}`ZMod 2`-module structure. The comparison with
+{name (full := TauCeti.ElementaryTwoQuotient)}`ElementaryTwoQuotient` $`K^\times` reuses the generic
+functorial quotient developed for commutative groups.
 
-Both presentations are functorial in field homomorphisms. Their canonical equivalence identifies
-the class of a unit on the multiplicative side with `squareClass` on the additive side, so results
-may move between the two conventions without choosing representatives.
+Both presentations are functorial in field homomorphisms. Their canonical equivalence identifies the
+class of a unit on the multiplicative side with {name (full := TauCeti.squareClass)}`squareClass` on
+the additive side, so results may move between the two conventions without choosing representatives.
 
 ## Main definitions and results
 
-* `TauCeti.squareClassHom`: the native quotient homomorphism on units, with its kernel,
+* {forward}`TauCeti.squareClassHom`: the native quotient homomorphism on units, with its kernel,
   trivial-class criterion and surjectivity.
-* `TauCeti.MultiplicativeSquareClassGroup`: the literal quotient `Kˣ ⧸ (Kˣ)²`.
-* `TauCeti.multiplicativeSquareClassEquiv`: its canonical multiplicative equivalence with
-  `Multiplicative (SquareClassGroup K)`.
-* `TauCeti.quotientRangePowMonoidHomEquiv`: the same comparison for the quotient
-  `Kˣ ⧸ (powMonoidHom 2).range` used by Mathlib's Selmer groups, with
-  `TauCeti.quotientRangePowMonoidHom_mk_eq_mk_iff` comparing classes of units.
-* `TauCeti.elementaryTwoQuotientEquivSquareClassGroup`: the `ZMod 2`-linear comparison with the
-  generic elementary-two quotient.
-* `TauCeti.natCard_multiplicativeSquareClassGroup`: equality of the cardinalities of the two
-  presentations.
-* `RingHom.multiplicativeSquareClassMap` and `RingHom.squareClassMap`: pushforward of square
-  classes along a field homomorphism, in the two conventions.
-* `RingEquiv.squareClassMap_symm_squareClassMap`, `RingEquiv.squareClassMap_squareClassMap_symm`:
-  pushforward along a field isomorphism and pushforward along its inverse are mutually inverse.
+* {forward}`TauCeti.MultiplicativeSquareClassGroup`: the literal quotient $`K^x / (K^x)^2`.
+* {forward}`TauCeti.multiplicativeSquareClassEquiv`: its canonical multiplicative equivalence with
+  {name}`Multiplicative` applied to {name (full := TauCeti.SquareClassGroup)}`SquareClassGroup`
+  $`K`.
+* {forward}`TauCeti.quotientRangePowMonoidHomEquiv`: the same comparison for the quotient
+  $`K^\times / \operatorname{range}(\operatorname{powMonoidHom}(2))` used by Mathlib's Selmer
+  groups, with {forward}`TauCeti.quotientRangePowMonoidHom_mk_eq_mk_iff` comparing classes of units.
+* {forward}`TauCeti.elementaryTwoQuotientEquivSquareClassGroup`: the {lean}`ZMod 2`-linear
+  comparison with the generic elementary-two quotient.
+* {forward}`TauCeti.natCard_multiplicativeSquareClassGroup`: equality of the cardinalities of the
+  two presentations.
+* {forward}`RingHom.multiplicativeSquareClassMap` and {forward}`RingHom.squareClassMap`: pushforward
+  of square classes along a field homomorphism, in the two conventions.
+* {forward}`RingEquiv.squareClassMap_symm_squareClassMap`,
+  {forward}`RingEquiv.squareClassMap_squareClassMap_symm`: pushforward along a field isomorphism and
+  pushforward along its inverse are mutually inverse.
 -/
 
 public section
@@ -125,15 +131,16 @@ theorem squareClassHom_eq_iff (u v : Kˣ) :
   simp only [squareClassHom_apply, multiplicativeSquareClassEquiv_mk]
   exact Multiplicative.ofAdd.injective.eq_iff
 
-/-- The canonical equivalence from the quotient `Kˣ ⧸ (powMonoidHom 2).range`, the form of
-`Kˣ ⧸ (Kˣ)²` used by Mathlib's `IsDedekindDomain.selmerGroup`, to the multiplicative form of the
-square-class group. -/
+/-- The canonical equivalence from the quotient {lean}`Kˣ ⧸ (powMonoidHom 2).range`, the form of
+$`K^x / (K^x)^2` used by Mathlib's
+{name (scope := "Mathlib.RingTheory.DedekindDomain.SelmerGroup")}`IsDedekindDomain.selmerGroup`, to
+the multiplicative form of the square-class group. -/
 noncomputable def quotientRangePowMonoidHomEquiv :
     Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range ≃* Multiplicative (SquareClassGroup K) :=
   (QuotientGroup.quotientMulEquivOfEq square_eq_range_powMonoidHom.symm).trans
     multiplicativeSquareClassEquiv
 
-/-- The equivalence `quotientRangePowMonoidHomEquiv` sends the class of a unit to its square
+/-- The equivalence {name}`quotientRangePowMonoidHomEquiv` sends the class of a unit to its square
 class. -/
 @[simp]
 theorem quotientRangePowMonoidHomEquiv_mk (u : Kˣ) :
@@ -141,7 +148,7 @@ theorem quotientRangePowMonoidHomEquiv_mk (u : Kˣ) :
   rw [quotientRangePowMonoidHomEquiv, MulEquiv.trans_apply,
     QuotientGroup.quotientMulEquivOfEq_mk, multiplicativeSquareClassEquiv_mk]
 
-/-- Two units have the same class in `Kˣ ⧸ (powMonoidHom 2).range` exactly when they have the
+/-- Two units have the same class in {lean}`Kˣ ⧸ (powMonoidHom 2).range` exactly when they have the
 same square class. -/
 @[simp]
 theorem quotientRangePowMonoidHom_mk_eq_mk_iff (u w : Kˣ) :
@@ -150,7 +157,7 @@ theorem quotientRangePowMonoidHom_mk_eq_mk_iff (u w : Kˣ) :
   rw [← quotientRangePowMonoidHomEquiv.injective.eq_iff, quotientRangePowMonoidHomEquiv_mk,
     quotientRangePowMonoidHomEquiv_mk, Multiplicative.ofAdd.injective.eq_iff]
 
-/-- The generic elementary-two quotient of the unit group is canonically `ZMod 2`-linearly
+/-- The generic elementary-two quotient of the unit group is canonically {lean}`ZMod 2`-linearly
 equivalent to the square-class group. -/
 noncomputable def elementaryTwoQuotientEquivSquareClassGroup :
     ElementaryTwoQuotient Kˣ ≃ₗ[ZMod 2] SquareClassGroup K :=
@@ -176,7 +183,7 @@ theorem finite_multiplicativeSquareClassGroup_iff :
   (multiplicativeSquareClassEquiv (K := K)).toEquiv.finite_iff
 
 /-- The multiplicative and additive presentations of the square-class group have the same
-`Nat.card`. -/
+{name}`Nat.card`. -/
 theorem natCard_multiplicativeSquareClassGroup :
     Nat.card (MultiplicativeSquareClassGroup K) = Nat.card (SquareClassGroup K) :=
   Nat.card_congr (multiplicativeSquareClassEquiv (K := K)).toEquiv

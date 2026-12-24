@@ -11,18 +11,20 @@ import TauCeti.Algebra.CharP.Two
 import TauCeti.FieldTheory.RatFunc.Kaehler
 import TauCeti.FieldTheory.RatFunc.Transcendental
 
+set_option doc.verso true
+
 /-!
 # Two independent nonsquares in a rational function field
 
-In characteristic two, the two variables of `k(s)(u)` are `2`-independent: the elements
-`1, s, u, s * u` are linearly independent over the subfield of squares. In particular,
-`s` is not a square, and `u` cannot be written as `a² + s b²`. These are the residue-field
+In characteristic two, the two variables of $`k(s)(u)` are $`2`-independent: the elements
+$`1, s, u, s \cdot u` are linearly independent over the subfield of squares. In particular,
+$`s` is not a square, and $`u` cannot be written as $`a^2 + s b^2`. These are the residue-field
 conditions for constructing fierce biquadratic extensions of discrete valuation rings.
 
 ## References
 
-* S. Lang, *Algebra*, 3rd ed., Chapter VIII, Section 4, for `p`-independence.
-* I. B. Fesenko, S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., for
+* S. Lang, _Algebra_, 3rd ed., Chapter VIII, Section 4, for $`p`-independence.
+* I. B. Fesenko, S. V. Vostokov, _Local Fields and Their Extensions_, 2nd ed., for
   fierce extensions with inseparable residue fields.
 -/
 
@@ -34,7 +36,7 @@ open TauCeti
 
 variable {k : Type*} [Field k]
 
-/-- The first variable of `k(s)(u)` is not an `n`th power for `1 < n`,
+/-- The first variable of $`k(s)(u)` is not an {lean}`n`th power for $`1 < n`,
 over any coefficient field. -/
 theorem pow_ne_C_X {n : ℕ} (hn : 1 < n) (a : RatFunc (RatFunc k)) :
     a ^ n ≠ RatFunc.C (RatFunc.X : RatFunc k) := by
@@ -46,8 +48,8 @@ theorem pow_ne_C_X {n : ℕ} (hn : 1 < n) (a : RatFunc (RatFunc k)) :
     exact h
   exact ratFunc_pow_ne_X hn b (RatFunc.C_injective hC)
 
-/-- In characteristic `p` the variable is not a sum `a ^ p + c * b ^ p`
-with `c` constant. -/
+/-- In characteristic {lean}`p` the variable is not a sum $`a^p + c \cdot b^p`
+with {lean}`c` constant. -/
 theorem pow_add_C_mul_pow_ne_X (p : ℕ) [CharP k p] (a b : RatFunc k) (c : k) :
     a ^ p + RatFunc.C c * b ^ p ≠ RatFunc.X := by
   intro h
@@ -64,7 +66,7 @@ open _root_.RatFunc
 
 variable {k : Type*} [Field k] [CharP k 2]
 
-/-- The quadratic form `a² + s b²` over `k(s)(u)` in characteristic two
+/-- The quadratic form $`a^2 + s b^2` over $`k(s)(u)` in characteristic two
 vanishes only when both coefficients vanish. -/
 theorem eq_zero_of_sq_add_C_X_mul_sq_eq_zero {a b : RatFunc (RatFunc k)}
     (h : a ^ 2 + RatFunc.C (RatFunc.X : RatFunc k) * b ^ 2 = 0) :
@@ -82,8 +84,8 @@ namespace TauCeti
 
 variable {k : Type*} [Field k] [CharP k 2]
 
-/-- The two variables of `k(s)(u)` in characteristic two are `2`-independent. Equivalently,
-`1, s, u, s u` are linearly independent over the subfield of squares. -/
+/-- The two variables of $`k(s)(u)` in characteristic two are $`2`-independent. Equivalently,
+$`1, s, u, s u` are linearly independent over the subfield of squares. -/
 theorem isPIndependent_ratFunc_C_X_X :
     IsPIndependent 2 ![RatFunc.C (RatFunc.X : RatFunc k), (RatFunc.X : RatFunc (RatFunc k))] := by
   rw [isPIndependent_pair_iff]

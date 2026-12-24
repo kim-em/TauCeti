@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame of an orthogonal basis of the transferred plane
 
-Let `L/K` be a separable quadratic extension, `σ : L → Kˢ` a `K`-embedding, `s ∈ G_K` outside
-`G_L = galoisSubgroup K L σ`, `a ∈ Lˣ`, and `r ∈ Kˢ` a square root of `σ(a)`. The map
-`φ(y) = (σ(y) r, s(σ(y) r))` (`TauCeti.kummerPoint`) realizes the transferred form `Tr_*⟨a⟩` inside
-`(Kˢ)²`, and `g ∈ G_K` acts on its coordinates by `ρ_a(g)ᵀ`, where `ρ_a` is the signed-permutation
-representation of `TauCeti.kummerInd`.
+Let $`L/K` be a separable quadratic extension, $`\sigma : L \to K^s` a $`K`-embedding, $`s \in G_K`
+outside $`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)`, $`a \in L^x`, and $`r \in K^s` a
+square root of $`\sigma(a)`. The map $`\varphi(y) = (\sigma(y) r, s(\sigma(y) r))`
+({name}`TauCeti.kummerPoint`) realizes the transferred form $`\operatorname{Tr}_*\langle a\rangle`
+inside $`(K^s)^2`, and $`g \in G_K` acts on its coordinates by $`\rho_a(g)^T`, where $`\rho_a` is
+the signed-permutation representation of {name}`TauCeti.kummerInd`.
 
-Let `(y₀, y₁)` be an orthogonal basis of `Tr_*⟨a⟩` with values `w_j = Tr_{L/K}(a y_j²)`, and choose
-square roots `c_j ∈ Kˢ` of `w_j`. The matrix `P` whose `j`-th column is `φ(y_j)/c_j`
-(`TauCeti.kummerFrame`) is orthogonal, and
+Let $`(y_0, y_1)` be an orthogonal basis of $`\operatorname{Tr}_*\langle a\rangle` with values
+$`w_j = \operatorname{Tr}_{L/K}(a y_j^2)`, and choose square roots $`c_j \in K^s` of $`w_j`. The
+matrix $`P` whose $`j`-th column is $`\varphi(y_j)/c_j` ({forward}`TauCeti.kummerFrame`) is
+orthogonal, and
 
-```text
+```
 P⁻¹ ρ_a(g) g(P) = diag((−1)^{rootSign c₀ g}, (−1)^{rootSign c₁ g})
 ```
 
-(`TauCeti.kummerFrame_conj`). In other words, in `Z¹(G_K, O₂(Kˢ))` the cocycle `ρ_a` is
-cohomologous to the diagonal cocycle of the Kummer characters of `w₀` and `w₁`. This is the
-diagonalization step of Serre's computation of the Evens norm of a Kummer class.
+({forward}`TauCeti.kummerFrame_conj`). In other words, in $`Z^1(G_K, O_2(K^s))` the cocycle
+$`\rho_a` is cohomologous to the diagonal cocycle of the Kummer characters of $`w_0` and $`w_1`.
+This is the diagonalization step of Serre's computation of the Evens norm of a Kummer class.
 
 ## Main definitions
 
-* `TauCeti.kummerFrame`: the matrix whose `j`-th column is `φ(y_j)/c_j`.
+* {forward}`TauCeti.kummerFrame`: the matrix whose $`j`-th column is $`\varphi(y_j)/c_j`.
 
 ## Main results
 
-* `TauCeti.kummerFrame_mem_orthogonalGroup`: the frame of an orthogonal basis, normalized by
-  square roots of its values, is an orthogonal matrix.
-* `TauCeti.wreathSignedPerm_kummerInd_mul_map_kummerFrame`: `ρ_a(g) g(P) = P D(g)` for the
-  diagonal sign matrix `D(g)` of the Kummer characters of the values.
-* `TauCeti.kummerFrame_conj`: `P` is orthogonal and `P⁻¹ ρ_a(g) g(P) = D(g)`.
+* {forward}`TauCeti.kummerFrame_mem_orthogonalGroup`: the frame of an orthogonal basis, normalized
+  by square roots of its values, is an orthogonal matrix.
+* {forward}`TauCeti.wreathSignedPerm_kummerInd_mul_map_kummerFrame`: $`\rho_a(g) g(P) = P D(g)` for
+  the diagonal sign matrix $`D(g)` of the Kummer characters of the values.
+* {forward}`TauCeti.kummerFrame_conj`: $`P` is orthogonal and $`P^{-1} \rho_a(g) g(P) = D(g)`.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section
@@ -60,15 +65,15 @@ universe u v
 
 variable {K : Type u} [Field K]
 
-/-- **The frame of a basis of the transferred plane:** for `y : Fin 2 → L` and
-`c : Fin 2 → Kˢ`, the matrix whose `j`-th column is `φ(y_j) / c_j`, where
-`φ = kummerPoint σ r s`. -/
+/-- *The frame of a basis of the transferred plane:* for {lean}`y : Fin 2 → L` and
+$`c : \operatorname{Fin}(2) \to K^s`, the matrix whose $`j`-th column is $`\varphi(y_j) / c_j`,
+where $`\varphi = \operatorname{kummerPoint}(\sigma, r, s)`. -/
 def kummerFrame {L : Type v} [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
     (r : SeparableClosure K) (s : AbsoluteGaloisGroup K) (y : Fin 2 → L)
     (c : Fin 2 → SeparableClosure K) : Matrix (Fin 2) (Fin 2) (SeparableClosure K) :=
   Matrix.of fun i j => kummerPoint σ r s (y j) i / c j
 
-/-- The `(i, j)` entry of the frame is the `i`-th coordinate of `φ(y_j) / c_j`. -/
+/-- The $`(i, j)` entry of the frame is the {lean}`i`-th coordinate of $`\varphi(y_j) / c_j`. -/
 @[simp]
 theorem kummerFrame_apply {L : Type v} [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
     (r : SeparableClosure K) (s : AbsoluteGaloisGroup K) (y : Fin 2 → L)
@@ -76,9 +81,9 @@ theorem kummerFrame_apply {L : Type v} [Field L] [Algebra K L] (σ : L →ₐ[K]
     kummerFrame σ r s y c i j = kummerPoint σ r s (y j) i / c j :=
   (rfl)
 
-/-- **The frame of an orthogonal basis is orthogonal.** If `Tr_{L/K}(a y₀ y₁) = 0` and
-`c_j² = Tr_{L/K}(a y_j²)` with `c_j ≠ 0`, then the columns `φ(y_j) / c_j` are orthonormal for the
-unit form of `(Kˢ)²`. -/
+/-- *The frame of an orthogonal basis is orthogonal.* If $`\operatorname{Tr}_{L/K}(a y_0 y_1) = 0`
+and $`c_j^2 = \operatorname{Tr}_{L/K}(a y_j^2)` with $`c_j \ne 0`, then the columns
+$`\varphi(y_j) / c_j` are orthonormal for the unit form of $`(K^s)^2`. -/
 theorem kummerFrame_mem_orthogonalGroup {L : Type v} [Field L] [Algebra K L]
     [FiniteDimensional K L] (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (a : L) (r : SeparableClosure K) (hr : r ^ 2 = σ a)
@@ -102,10 +107,10 @@ theorem kummerFrame_mem_orthogonalGroup {L : Type v} [Field L] [Algebra K L]
   · simp [hy']
   · simp [← pow_two, mul_assoc, ← hc, hc0]
 
-/-- **The frame turns `ρ_a` into a diagonal cocycle:** `ρ_a(g) g(P) = P D(g)`, where `P` is the
-frame of `y` normalized by elements `c_j` whose squares lie in `K`, and
-`D(g) = diag((−1)^{rootSign c₀ g}, (−1)^{rootSign c₁ g})`. No orthogonality of `y` and no
-nonvanishing of `c` is needed for this identity. -/
+/-- *The frame turns $`\rho_a` into a diagonal cocycle:* $`\rho_a(g) g(P) = P D(g)`, where $`P` is
+the frame of {lean}`y` normalized by elements $`c_j` whose squares lie in {lean}`K`, and
+$`D(g) = \operatorname{diag}((-1)^{\operatorname{rootSign}(c_0, g)}, (-1)^{\operatorname{rootSign}(c_1, g)})`.
+No orthogonality of {lean}`y` and no nonvanishing of {lean}`c` is needed for this identity. -/
 theorem wreathSignedPerm_kummerInd_mul_map_kummerFrame {L : Type u}
     [Field L] [Algebra K L] [FiniteDimensional K L]
     (σ : L →ₐ[K] SeparableClosure K) (hdeg : Module.finrank K L = 2) (a : Lˣ)
@@ -133,12 +138,14 @@ theorem wreathSignedPerm_kummerInd_mul_map_kummerFrame {L : Type u}
   rw [hmap, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
     (mem_orthogonalGroup_iff _ _).1 (wreathSignedPerm_mem_orthogonalGroup _), Matrix.one_mul]
 
-/-- **The diagonalization of `ρ_a`.** Let `y` be an orthogonal basis of `Tr_*⟨a⟩`, with values
-`w_j = Tr_{L/K}(a y_j²)`, and let `c_j ∈ Kˢ` be nonzero with `c_j² = w_j`. Then the frame `P` of
-`y` normalized by `c` is orthogonal and
-`P⁻¹ ρ_a(g) g(P) = diag((−1)^{rootSign c₀ g}, (−1)^{rootSign c₁ g})`: in `Z¹(G_K, O₂(Kˢ))` the
-cocycle `ρ_a = wreathSignedPerm ∘ kummerInd` is cohomologous to the diagonal cocycle of the Kummer
-characters of `w₀` and `w₁`. -/
+/-- *The diagonalization of $`\rho_a`.* Let {lean}`y` be an orthogonal basis of
+$`\operatorname{Tr}_*\langle a\rangle`, with values $`w_j = \operatorname{Tr}_{L/K}(a y_j^2)`, and
+let $`c_j \in K^s` be nonzero with $`c_j^2 = w_j`. Then the frame $`P` of {lean}`y` normalized by
+{lean}`c` is orthogonal and
+$`P^{-1} \rho_a(g) g(P) = \operatorname{diag}((-1)^{\operatorname{rootSign}(c_0, g)}, (-1)^{\operatorname{rootSign}(c_1, g)})`:
+in $`Z^1(G_K, O_2(K^s))` the cocycle $`\rho_a` = {name}`TauCeti.wreathSignedPerm` ∘
+{name}`TauCeti.kummerInd` is cohomologous to the diagonal cocycle of the Kummer characters of $`w_0`
+and $`w_1`. -/
 theorem kummerFrame_conj {L : Type u} [Field L] [Algebra K L]
     [FiniteDimensional K L] (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (a : Lˣ) (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L))

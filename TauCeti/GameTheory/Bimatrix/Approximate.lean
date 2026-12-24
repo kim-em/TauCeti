@@ -8,44 +8,52 @@ module
 public import TauCeti.Analysis.Convex.StdSimplex.DotProduct
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate and well-supported Nash equilibria of bimatrix games
 
-In the bimatrix game `(A, B)` with rows `ι` and columns `κ`, the row player plays a mixed
-strategy `x ∈ simplex ι` and receives `x ⬝ᵥ (A *ᵥ y)`, the column player plays `y ∈ simplex κ`
-and receives `x ⬝ᵥ (B *ᵥ y)`. The pair `(x, y)` is an `ε`-approximate Nash equilibrium if no
-deviation gains a player more than `ε`, and an `ε`-well-supported one if every action played with
-positive probability is within `ε` of a best response.
+In the bimatrix game $`(A, B)` with rows $`\iota` and columns $`\kappa`, the row player plays a
+mixed strategy $`x \in \operatorname{simplex}(\iota)` and receives $`x \cdot (A y)`, the column
+player plays $`y \in \operatorname{simplex}(\kappa)` and receives $`x \cdot (B y)`. The pair
+$`(x, y)` is an $`\varepsilon`-approximate Nash equilibrium if no deviation gains a player more than
+$`\varepsilon`, and an $`\varepsilon`-well-supported one if every action played with positive
+probability is within $`\varepsilon` of a best response.
 
 ## Main definitions
 
-* `Matrix.IsApproxNash A B ε x y`: `(x, y)` is an `ε`-approximate Nash equilibrium.
-* `Matrix.IsWellSupportedNash A B ε x y`: `(x, y)` is an `ε`-well-supported Nash equilibrium.
+* {forward}`Matrix.IsApproxNash` (arguments $`A`, $`B`, $`\varepsilon`, $`x`, $`y`): $`(x, y)` is an
+  $`\varepsilon`-approximate Nash equilibrium.
+* {forward}`Matrix.IsWellSupportedNash` (same arguments): $`(x, y)` is an
+  $`\varepsilon`-well-supported Nash equilibrium.
 
 ## Main results
 
-* `Matrix.IsWellSupportedNash.isApproxNash`: well-supported equilibria are approximate ones,
-  for all payoffs and all `ε`.
-* `Matrix.isApproxNash_iff_forall_le`: pure deviations suffice.
-* `Matrix.isApproxNash_zero_iff_isWellSupportedNash`: at `ε = 0` the two notions agree.
-* `Matrix.isApproxNash_smul_add_const_iff`, `Matrix.isWellSupportedNash_smul_add_const_iff`: a
-  positive affine change `c A + d`, `c B + d'` of the payoffs multiplies the tolerance by `c`,
-  for both notions.
-* `Matrix.exists_isWellSupportedNash_of_isApproxNash`: with payoffs in `[0, 1]` and `ε ≥ 0`,
-  every `ε² / 8`-approximate equilibrium yields an `ε`-well-supported one inside its supports.
-* `Matrix.isApproxNash_half`: the construction of Daskalakis, Mehta and Papadimitriou, a
-  `1 / 2`-approximate equilibrium with supports of size at most two and one, for payoffs in
-  `[0, 1]`.
-* `Matrix.isWellSupportedNash_of_mem_Icc`: if each player's payoffs lie in an interval of
-  width at most `ε`, every pair of mixed strategies is `ε`-well-supported.
+* {forward}`Matrix.IsWellSupportedNash.isApproxNash`: well-supported equilibria are approximate
+  ones, for all payoffs and all $`\varepsilon`.
+* {forward}`Matrix.isApproxNash_iff_forall_le`: pure deviations suffice.
+* {forward}`Matrix.isApproxNash_zero_iff_isWellSupportedNash`: at $`\varepsilon = 0` the two notions
+  agree.
+* {forward}`Matrix.isApproxNash_smul_add_const_iff`,
+  {forward}`Matrix.isWellSupportedNash_smul_add_const_iff`: a positive affine change $`c A + d`,
+  $`c B + d'` of the payoffs multiplies the tolerance by $`c`, for both notions.
+* {forward}`Matrix.exists_isWellSupportedNash_of_isApproxNash`: with payoffs in $`[0, 1]` and
+  $`\varepsilon \ge 0`, every $`\varepsilon^2 / 8`-approximate equilibrium yields an
+  $`\varepsilon`-well-supported one inside its supports.
+* {forward}`Matrix.isApproxNash_half`: the construction of Daskalakis, Mehta and Papadimitriou, a
+  $`1 / 2`-approximate equilibrium with supports of size at most two and one, for payoffs in
+  $`[0, 1]`.
+* {forward}`Matrix.isWellSupportedNash_of_mem_Icc`: if each player's payoffs lie in an interval of
+  width at most $`\varepsilon`, every pair of mixed strategies is $`\varepsilon`-well-supported.
 
 ## References
 
 * X. Chen, X. Deng and S.-H. Teng, *Computing Nash equilibria: approximation and smoothed
   complexity*, arXiv:cs/0602043v2 (2006), Definitions 7 and 8, p. 17, and Lemma 5 with its
   proof, p. 18.
-* C. Daskalakis, A. Mehta and C. Papadimitriou, *A note on approximate Nash equilibria*,
+* C. Daskalakis, A. Mehta and C. Papadimitriou, _A note on approximate Nash equilibria_,
   Internet and Network Economics (WINE 2006), Lecture Notes in Computer Science 4286, Springer,
   2006; Theoretical Computer Science 410 (2009), 1581–1588; §2 and §3, Theorem 1.
 -/
@@ -60,15 +68,16 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-! ### Approximate and well-supported equilibria -/
 
-/-- `(x, y)` is an `ε`-approximate Nash equilibrium of the bimatrix game `(A, B)`: both are mixed
-strategies, and no mixed deviation gains a player more than `ε`. -/
+/-- $`(x, y)` is an {lean}`ε`-approximate Nash equilibrium of the bimatrix game $`(A, B)`: both are
+mixed strategies, and no mixed deviation gains a player more than {lean}`ε`. -/
 def IsApproxNash (A B : Matrix ι κ ℝ) (ε : ℝ) (x : ι → ℝ) (y : κ → ℝ) : Prop :=
   x ∈ simplex ι ∧ y ∈ simplex κ ∧
     (∀ x' ∈ simplex ι, x' ⬝ᵥ (A *ᵥ y) ≤ x ⬝ᵥ (A *ᵥ y) + ε) ∧
     ∀ y' ∈ simplex κ, x ⬝ᵥ (B *ᵥ y') ≤ x ⬝ᵥ (B *ᵥ y) + ε
 
-/-- `(x, y)` is an `ε`-well-supported Nash equilibrium of `(A, B)`: both are mixed strategies,
-and every action played with positive probability is within `ε` of a best response. -/
+/-- $`(x, y)` is an {lean}`ε`-well-supported Nash equilibrium of $`(A, B)`: both are mixed
+strategies, and every action played with positive probability is within {lean}`ε` of a best
+response. -/
 def IsWellSupportedNash (A B : Matrix ι κ ℝ) (ε : ℝ) (x : ι → ℝ) (y : κ → ℝ) : Prop :=
   x ∈ simplex ι ∧ y ∈ simplex κ ∧
     (∀ a, 0 < x a → ∀ a', (A *ᵥ y) a' ≤ (A *ᵥ y) a + ε) ∧
@@ -76,24 +85,26 @@ def IsWellSupportedNash (A B : Matrix ι κ ℝ) (ε : ℝ) (x : ι → ℝ) (y 
 
 variable {A B : Matrix ι κ ℝ} {ε ε' : ℝ} {x : ι → ℝ} {y : κ → ℝ}
 
-/-- Unfolding `IsApproxNash`. -/
+/-- Unfolding {name}`IsApproxNash`. -/
 theorem isApproxNash_iff : IsApproxNash A B ε x y ↔ x ∈ simplex ι ∧ y ∈ simplex κ ∧
     (∀ x' ∈ simplex ι, x' ⬝ᵥ (A *ᵥ y) ≤ x ⬝ᵥ (A *ᵥ y) + ε) ∧
     ∀ y' ∈ simplex κ, x ⬝ᵥ (B *ᵥ y') ≤ x ⬝ᵥ (B *ᵥ y) + ε := Iff.rfl
 
-/-- Unfolding `IsWellSupportedNash`. -/
+/-- Unfolding {name}`IsWellSupportedNash`. -/
 theorem isWellSupportedNash_iff : IsWellSupportedNash A B ε x y ↔ x ∈ simplex ι ∧
     y ∈ simplex κ ∧ (∀ a, 0 < x a → ∀ a', (A *ᵥ y) a' ≤ (A *ᵥ y) a + ε) ∧
     ∀ b, 0 < y b → ∀ b', (x ᵥ* B) b' ≤ (x ᵥ* B) b + ε := Iff.rfl
 
-/-- An `ε`-approximate equilibrium is `ε'`-approximate for every `ε' ≥ ε`. -/
+/-- An {lean}`ε`-approximate equilibrium is {lean}`ε'`-approximate for every
+$`\varepsilon' \ge \varepsilon`. -/
 theorem IsApproxNash.mono (h : IsApproxNash A B ε x y) (hε : ε ≤ ε') :
     IsApproxNash A B ε' x y := by
   obtain ⟨hx, hy, hr, hc⟩ := isApproxNash_iff.1 h
   exact isApproxNash_iff.2 ⟨hx, hy, fun x' hx' ↦ (hr x' hx').trans (by linarith),
     fun y' hy' ↦ (hc y' hy').trans (by linarith)⟩
 
-/-- An `ε`-well-supported equilibrium is `ε'`-well-supported for every `ε' ≥ ε`. -/
+/-- An {lean}`ε`-well-supported equilibrium is {lean}`ε'`-well-supported for every
+$`\varepsilon' \ge \varepsilon`. -/
 theorem IsWellSupportedNash.mono (h : IsWellSupportedNash A B ε x y) (hε : ε ≤ ε') :
     IsWellSupportedNash A B ε' x y := by
   obtain ⟨hx, hy, hr, hc⟩ := isWellSupportedNash_iff.1 h
@@ -119,14 +130,14 @@ theorem IsApproxNash.tolerance_nonneg (h : IsApproxNash A B ε x y) : 0 ≤ ε :
 theorem IsWellSupportedNash.tolerance_nonneg (h : IsWellSupportedNash A B ε x y) : 0 ≤ ε :=
   h.isApproxNash.tolerance_nonneg
 
-/-- Pure deviations suffice: `(x, y)` is `ε`-approximate exactly when both are mixed strategies
-and no single row or column gains its player more than `ε`. -/
+/-- Pure deviations suffice: $`(x, y)` is {lean}`ε`-approximate exactly when both are mixed
+strategies and no single row or column gains its player more than {lean}`ε`. -/
 theorem isApproxNash_iff_forall_le : IsApproxNash A B ε x y ↔ x ∈ simplex ι ∧ y ∈ simplex κ ∧
     (∀ a, (A *ᵥ y) a ≤ x ⬝ᵥ (A *ᵥ y) + ε) ∧ ∀ b, (x ᵥ* B) b ≤ x ⬝ᵥ (B *ᵥ y) + ε := by
   simp only [isApproxNash_iff, dotProduct_mulVec x B, dotProduct_comm (x ᵥ* B),
     forall_mem_simplex_dotProduct_le_iff]
 
-/-- At tolerance `0`, approximate and well-supported equilibria are the same. -/
+/-- At tolerance $`0`, approximate and well-supported equilibria are the same. -/
 theorem isApproxNash_zero_iff_isWellSupportedNash :
     IsApproxNash A B 0 x y ↔ IsWellSupportedNash A B 0 x y := by
   refine ⟨fun h ↦ ?_, IsWellSupportedNash.isApproxNash⟩
@@ -136,13 +147,15 @@ theorem isApproxNash_zero_iff_isWellSupportedNash :
     fun a ha a' ↦ by simpa using le_of_forall_le_dotProduct hx hr ha a',
     fun b hb b' ↦ by simpa using le_of_forall_le_dotProduct hy hc hb b'⟩
 
-/-- A positive affine change `c X + e` of two payoffs multiplies the gap between them by `c`. -/
+/-- A positive affine change {lean}`c * X + e` of two payoffs multiplies the gap between them by
+{lean}`c`.
+-/
 private theorem mul_add_le_mul_add_add_mul_iff {c : ℝ} (hc : 0 < c) (X X' e : ℝ) :
     c * X' + e ≤ c * X + e + c * ε ↔ X' ≤ X + ε := by
   rw [add_right_comm, add_le_add_iff_right, ← mul_add, mul_le_mul_iff_of_pos_left hc]
 
-/-- Scaling the payoffs by `c > 0` and shifting every entry of `A` by `d` and of `B` by `d'`
-multiplies the tolerance of an approximate equilibrium by `c`. -/
+/-- Scaling the payoffs by $`c > 0` and shifting every entry of {lean}`A` by {lean}`d` and of
+{lean}`B` by {lean}`d'` multiplies the tolerance of an approximate equilibrium by {lean}`c`. -/
 @[simp] theorem isApproxNash_smul_add_const_iff {c : ℝ} (hc : 0 < c) (d d' : ℝ) :
     IsApproxNash (c • A + of fun _ _ ↦ d) (c • B + of fun _ _ ↦ d') (c * ε) x y ↔
       IsApproxNash A B ε x y := by
@@ -158,8 +171,8 @@ multiplies the tolerance of an approximate equilibrium by `c`. -/
     rw [dotProduct_smul_add_const_mulVec hp (mem_simplex_iff.1 hy').2,
       dotProduct_smul_add_const_mulVec hp hq, mul_add_le_mul_add_add_mul_iff hc]
 
-/-- Scaling the payoffs by `c > 0` and shifting every entry of `A` by `d` and of `B` by `d'`
-multiplies the tolerance of a well-supported equilibrium by `c`. -/
+/-- Scaling the payoffs by $`c > 0` and shifting every entry of {lean}`A` by {lean}`d` and of
+{lean}`B` by {lean}`d'` multiplies the tolerance of a well-supported equilibrium by {lean}`c`. -/
 @[simp] theorem isWellSupportedNash_smul_add_const_iff {c : ℝ} (hc : 0 < c) (d d' : ℝ) :
     IsWellSupportedNash (c • A + of fun _ _ ↦ d) (c • B + of fun _ _ ↦ d') (c * ε) x y ↔
       IsWellSupportedNash A B ε x y := by
@@ -185,9 +198,9 @@ theorem isWellSupportedNash_of_mem_Icc {l u l' u' : ℝ} (hA : ∀ a b, A a b �
     linarith [(mulVec_apply_mem_Icc_of_mem_simplex (hBt b') hx).2,
       (mulVec_apply_mem_Icc_of_mem_simplex (hBt b) hx).1]
 
-/-- From approximate to well-supported equilibria: with payoffs in `[0, 1]` and `ε ≥ 0`, every
-`ε² / 8`-approximate equilibrium `(u, v)` yields an `ε`-well-supported equilibrium supported
-inside the supports of `u` and `v`. -/
+/-- From approximate to well-supported equilibria: with payoffs in $`[0, 1]` and
+$`\varepsilon \ge 0`, every $`\varepsilon^2 / 8`-approximate equilibrium $`(u, v)` yields an
+{lean}`ε`-well-supported equilibrium supported inside the supports of {lean}`u` and {lean}`v`. -/
 theorem exists_isWellSupportedNash_of_isApproxNash (hA : ∀ a b, A a b ∈ Set.Icc (0 : ℝ) 1)
     (hB : ∀ a b, B a b ∈ Set.Icc (0 : ℝ) 1) (hε : 0 ≤ ε) {u : ι → ℝ} {v : κ → ℝ}
     (huv : IsApproxNash A B (ε ^ 2 / 8) u v) :
@@ -233,8 +246,9 @@ theorem exists_isWellSupportedNash_of_isApproxNash (hA : ∀ a b, A a b ∈ Set.
     rw [← mulVec_transpose]
     linarith [mulVec_normalizeWeights_indicator_compl_le (hBt b) (hBt b') hu (hbT b').le S]
 
-/-- The even mixture against `b` needs only a unit bound on the row player's loss at `a₁`
-and on the column player's possible gains at `a₂`, in addition to the two best responses. -/
+/-- The even mixture against {lean}`b` needs only a unit bound on the row player's loss at
+{lean}`a₁` and on the column player's possible gains at {lean}`a₂`, in addition to the two best
+responses. -/
 theorem isApproxNash_half_of_le_add_one [DecidableEq ι] [DecidableEq κ]
     (a₁ : ι) (b : κ) (a₂ : ι) (hb : ∀ b', B a₁ b' ≤ B a₁ b) (ha₂ : ∀ a', A a' b ≤ A a₂ b)
     (hA : A a₂ b ≤ A a₁ b + 1) (hB : ∀ b', B a₂ b' ≤ B a₂ b + 1) :
@@ -254,10 +268,10 @@ theorem isApproxNash_half_of_le_add_one [DecidableEq ι] [DecidableEq κ]
     rw [dotProduct_mulVec, dotProduct_single_one, havg, havg]
     linarith [hb b', hB b']
 
-/-- The `1 / 2`-approximate equilibrium of Daskalakis, Mehta and Papadimitriou: with payoffs in
-`[0, 1]`, if `b` is a best response of the column player to the row `a₁` and `a₂` a best response
-of the row player to `b`, then the even mixture of `a₁` and `a₂` against `b` is a
-`1 / 2`-approximate equilibrium. -/
+/-- The $`1 / 2`-approximate equilibrium of Daskalakis, Mehta and Papadimitriou: with payoffs in
+$`[0, 1]`, if {lean}`b` is a best response of the column player to the row {lean}`a₁` and {lean}`a₂`
+a best response of the row player to {lean}`b`, then the even mixture of {lean}`a₁` and {lean}`a₂`
+against {lean}`b` is a $`1 / 2`-approximate equilibrium. -/
 theorem isApproxNash_half [DecidableEq ι] [DecidableEq κ]
     (hA : ∀ a b, A a b ∈ Set.Icc (0 : ℝ) 1) (hB : ∀ a b, B a b ∈ Set.Icc (0 : ℝ) 1)
     (a₁ : ι) (b : κ) (a₂ : ι) (hb : ∀ b', B a₁ b' ≤ B a₁ b) (ha₂ : ∀ a', A a' b ≤ A a₂ b) :

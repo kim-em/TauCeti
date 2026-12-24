@@ -13,62 +13,78 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.GaloisCohomology.Hilbert90
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.InflationRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units along a tower of Galois extensions
 
-Let `K ⊆ L ⊆ M` be a tower of fields with `L/K` normal. Restriction `Gal(M/K) → Gal(L/K)` and the
-inclusion `Lˣ → Mˣ` are compatible: `σ(ι(a)) = ι(σ|_L(a))` for `σ ∈ Gal(M/K)` and `a ∈ Lˣ`. This
-file records the inclusion as a morphism `unitsInflationHom K L M` from the restriction of the
-`Gal(L/K)`-representation `Lˣ` to the `Gal(M/K)`-representation `Mˣ`. Through
-`groupCohomology.map (AlgEquiv.restrictNormalHom L)` it induces the inflation maps
+Let $`K \subseteq L \subseteq M` be a tower of fields with $`L/K` normal. Restriction
+$`\operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)` and the inclusion $`L^x \to M^x` are
+compatible: $`\sigma(\iota(a)) = \iota(\sigma|_L(a))` for $`\sigma \in \operatorname{Gal}(M/K)` and
+$`a \in L^x`. This file records the inclusion as a morphism {forward}`TauCeti.unitsInflationHom`
+applied to $`K`, $`L` and $`M` from the restriction of the $`\operatorname{Gal}(L/K)`-representation
+$`L^x` to the $`\operatorname{Gal}(M/K)`-representation $`M^x`. Through {name}`groupCohomology.map`
+applied to {name}`AlgEquiv.restrictNormalHom` of $`L` it induces the inflation maps
 
-`Hⁿ(Gal(L/K), Lˣ) → Hⁿ(Gal(M/K), Mˣ)`,
+$`H^n(\operatorname{Gal}(L/K), L^x) \to H^n(\operatorname{Gal}(M/K), M^x)`,
 
-in particular the inflation of relative Brauer groups `H²(Gal(L/K), Lˣ) → H²(Gal(M/K), Mˣ)` along
-which local invariants are compared.
+in particular the inflation of relative Brauer groups
+$`H^2(\operatorname{Gal}(L/K), L^x) \to H^2(\operatorname{Gal}(M/K), M^x)` along which local
+invariants are compared.
 
-More generally, for `K ⊆ K'` and `L ⊆ M'` with `M'` a `K'`-algebra, every `σ ∈ Gal(M'/K')` is
-`K`-linear and restricts to `L`. The inclusion `Lˣ → M'ˣ` is then a morphism
-`unitsBaseChangeHom K L K' M'` from the restriction of `Lˣ` along `Gal(M'/K') → Gal(L/K)` to
-`M'ˣ`. Together with that homomorphism it induces the base change map
-`Hⁿ(Gal(L/K), Lˣ) → Hⁿ(Gal(M'/K'), M'ˣ)`.
+More generally, for $`K \subseteq K'` and $`L \subseteq M'` with $`M'` a $`K'`-algebra, every
+$`\sigma \in \operatorname{Gal}(M'/K')` is $`K`-linear and restricts to $`L`. The inclusion
+$`L^x \to M'^x` is then a morphism {forward}`TauCeti.unitsBaseChangeHom` applied to $`K`, $`L`,
+$`K'` and $`M'` from the restriction of $`L^x` along
+$`\operatorname{Gal}(M'/K') \to \operatorname{Gal}(L/K)` to $`M'^x`. Together with that homomorphism
+it induces the base change map
+$`H^n(\operatorname{Gal}(L/K), L^x) \to H^n(\operatorname{Gal}(M'/K'), M'^x)`.
 
-For `K' = L` and `M' = M` the base change map is restriction `Hⁿ(Gal(M/K), Mˣ) → Hⁿ(Gal(M/L), Mˣ)`,
-and inflation from `Gal(E/K)` followed by restriction to `Gal(M/L)` is base change from `E/K` to
-`M/L` (`map_unitsInflationHom_comp_map_unitsBaseChangeHom`). In degree two, for `M/K` finite
-Galois, inflation and restriction form the exact sequence
+For $`K' = L` and $`M' = M` the base change map is restriction
+$`H^n(\operatorname{Gal}(M/K), M^x) \to H^n(\operatorname{Gal}(M/L), M^x)`, and inflation from
+$`\operatorname{Gal}(E/K)` followed by restriction to $`\operatorname{Gal}(M/L)` is base change from
+$`E/K` to $`M/L`
+({forward (full := TauCeti.map_unitsInflationHom_comp_map_unitsBaseChangeHom)}`map_unitsInflationHom_comp_map_unitsBaseChangeHom`).
+In degree two, for $`M/K` finite Galois, inflation and restriction form the exact sequence
 
-`0 → H²(Gal(L/K), Lˣ) → H²(Gal(M/K), Mˣ) → H²(Gal(M/L), Mˣ)`
+$`0 \to H^2(\operatorname{Gal}(L/K), L^x) \to H^2(\operatorname{Gal}(M/K), M^x) \to H^2(\operatorname{Gal}(M/L), M^x)`
 
-(`map_unitsInflationHom_two_injective`, `mem_range_map_unitsInflationHom_two_iff`): this is the
-inflation-restriction sequence of `Gal(M/L) → Gal(M/K) → Gal(L/K)`, whose hypothesis
-`H¹(Gal(M/L), Mˣ) = 0` is Hilbert's Theorem 90, and whose quotient term is identified with
-`H²(Gal(L/K), Lˣ)` because the units of `M` fixed by `Gal(M/L)` are the units of `L`. In the
-language of relative Brauer groups, `Br(M/K) ∩ ker(res_{M/L}) = Br(L/K)`.
+({forward (full := TauCeti.map_unitsInflationHom_two_injective)}`map_unitsInflationHom_two_injective`,
+{forward (full := TauCeti.mem_range_map_unitsInflationHom_two_iff)}`mem_range_map_unitsInflationHom_two_iff`):
+this is the inflation-restriction sequence of
+$`\operatorname{Gal}(M/L) \to \operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)`, whose hypothesis
+$`H^1(\operatorname{Gal}(M/L), M^x) = 0` is Hilbert's Theorem 90, and whose quotient term is
+identified with $`H^2(\operatorname{Gal}(L/K), L^x)` because the units of $`M` fixed by
+$`\operatorname{Gal}(M/L)` are the units of $`L`. In the language of relative Brauer groups,
+$`\operatorname{Br}(M/K) \cap \ker(\operatorname{res}_{M/L}) = \operatorname{Br}(L/K)`.
 
 ## Main definitions
 
-* `TauCeti.unitsInflationHom`: the inclusion `Lˣ → Mˣ` as a morphism of `Gal(M/K)`-representations
-  from the restriction of `Lˣ` along `Gal(M/K) → Gal(L/K)`.
-* `TauCeti.unitsBaseChangeHom`: the inclusion `Lˣ → M'ˣ` as a morphism of
-  `Gal(M'/K')`-representations from the restriction of `Lˣ` along `Gal(M'/K') → Gal(L/K)`.
+* {forward}`TauCeti.unitsInflationHom`: the inclusion $`L^x \to M^x` as a morphism of
+  $`\operatorname{Gal}(M/K)`-representations from the restriction of $`L^x` along
+  $`\operatorname{Gal}(M/K) \to \operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.unitsBaseChangeHom`: the inclusion $`L^x \to M'^x` as a morphism of
+  $`\operatorname{Gal}(M'/K')`-representations from the restriction of $`L^x` along
+  $`\operatorname{Gal}(M'/K') \to \operatorname{Gal}(L/K)`.
 
 ## Main results
 
-* `TauCeti.exists_unitsMap_eq_of_forall_apply_eq`: a Galois-fixed unit of `E` comes from the base
-  field, for any Galois extension `E/F`.
-* `TauCeti.map_unitsInflationHom_comp_map_unitsBaseChangeHom`: inflation followed by restriction
-  is base change.
-* `TauCeti.map_unitsInflationHom_two_injective`: inflation `H²(Gal(L/K), Lˣ) → H²(Gal(M/K), Mˣ)`
-  is injective.
-* `TauCeti.mem_range_map_unitsInflationHom_two_iff`: a class of `H²(Gal(M/K), Mˣ)` is inflated
-  from `H²(Gal(L/K), Lˣ)` exactly when its restriction to `Gal(M/L)` vanishes.
+* {forward}`TauCeti.exists_unitsMap_eq_of_forall_apply_eq`: a Galois-fixed unit of $`E` comes from
+  the base field, for any Galois extension $`E/F`.
+* {forward}`TauCeti.map_unitsInflationHom_comp_map_unitsBaseChangeHom`: inflation followed by
+  restriction is base change.
+* {forward}`TauCeti.map_unitsInflationHom_two_injective`: inflation
+  $`H^2(\operatorname{Gal}(L/K), L^x) \to H^2(\operatorname{Gal}(M/K), M^x)` is injective.
+* {forward}`TauCeti.mem_range_map_unitsInflationHom_two_iff`: a class of
+  $`H^2(\operatorname{Gal}(M/K), M^x)` is inflated from $`H^2(\operatorname{Gal}(L/K), L^x)` exactly
+  when its restriction to $`\operatorname{Gal}(M/L)` vanishes.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §4.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter II, Proposition 1.34.
+* J.-P. Serre, _Local Fields_, Chapter X, §4.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter II, Proposition 1.34.
 -/
 
 public section
@@ -81,8 +97,9 @@ section Fixed
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E] [IsGalois F E]
 
-/-- **A Galois-fixed unit comes from the base field**: a unit of a Galois extension `E/F`, not
-necessarily finite, that is fixed by `Gal(E/F)` is the image of a unit of `F`. -/
+/-- *A Galois-fixed unit comes from the base field*: a unit of a Galois extension $`E/F`, not
+necessarily finite, that is fixed by $`\operatorname{Gal}(E/F)` is the image of a unit of {lean}`F`.
+-/
 theorem exists_unitsMap_eq_of_forall_apply_eq {x : Eˣ} (hx : ∀ σ : Gal(E/F), σ (x : E) = x) :
     ∃ a : Fˣ, Units.map (algebraMap F E : F →* E) a = x :=
   (mem_range_iff_exists_units_map_eq (algebraMap F E) x).1
@@ -93,10 +110,11 @@ end Fixed
 variable (K L M : Type u) [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M] [Algebra L M]
   [IsScalarTower K L M] [Normal K L]
 
-/-- **The units along a tower of Galois extensions**: for `K ⊆ L ⊆ M` with `L/K` normal, the
-inclusion `Lˣ → Mˣ` is a morphism of `Gal(M/K)`-representations from `Lˣ`, on which `Gal(M/K)` acts
-through restriction to `L`, to `Mˣ`. It is the coefficient map of inflation
-`Hⁿ(Gal(L/K), Lˣ) → Hⁿ(Gal(M/K), Mˣ)`. -/
+/-- *The units along a tower of Galois extensions*: for $`K \subseteq L \subseteq M` with $`L/K`
+normal, the inclusion $`L^x \to M^x` is a morphism of $`\operatorname{Gal}(M/K)`-representations
+from $`L^x`, on which $`\operatorname{Gal}(M/K)` acts through restriction to {lean}`L`, to $`M^x`.
+It is the coefficient map of inflation
+$`H^n(\operatorname{Gal}(L/K), L^x) \to H^n(\operatorname{Gal}(M/K), M^x)`. -/
 noncomputable def unitsInflationHom :
     Rep.res (AlgEquiv.restrictNormalHom L : Gal(M/K) →* Gal(L/K))
         (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) ⟶
@@ -106,7 +124,7 @@ noncomputable def unitsInflationHom :
       Additive.toMul.injective <| Units.ext <|
         AlgEquiv.restrictNormal_commutes σ L (Rep.toAdditive a).toMul
 
-/-- `unitsInflationHom K L M` is the inclusion `Lˣ → Mˣ`. -/
+/-- {lean}`unitsInflationHom K L M` is the inclusion $`L^x \to M^x`. -/
 theorem unitsInflationHom_apply (a : Lˣ) :
     (unitsInflationHom K L M).hom
         ((Rep.toAdditive (M := Gal(L/K)) (G := Lˣ)).symm (Additive.ofMul a)) =
@@ -114,7 +132,8 @@ theorem unitsInflationHom_apply (a : Lˣ) :
         (Additive.ofMul (Units.map (algebraMap L M : L →* M) a)) :=
   (rfl)
 
-/-- Read through `Rep.toAdditive`, `unitsInflationHom K L M` is `Units.map (algebraMap L M)`. -/
+/-- Read through {name}`Rep.toAdditive`, {lean}`unitsInflationHom K L M` is
+{lean}`Units.map (algebraMap L M : L →* M)`. -/
 private theorem toAdditive_comp_unitsInflationHom :
     Rep.toAdditive (M := Gal(M/K)) (G := Mˣ) ∘ (unitsInflationHom K L M).hom =
       Additive.ofMul ∘ Units.map (algebraMap L M : L →* M) ∘ Additive.toMul ∘
@@ -129,11 +148,12 @@ section BaseChange
 variable (K' M' : Type u) [Field K'] [Field M'] [Algebra K K'] [Algebra K' M'] [Algebra K M']
   [IsScalarTower K K' M'] [Algebra L M'] [IsScalarTower K L M']
 
-/-- **The units along a base change of Galois extensions**: for `K ⊆ K'` and `L ⊆ M'` with `L/K`
-normal and `M'` a `K'`-algebra, the inclusion `Lˣ → M'ˣ` is a morphism of
-`Gal(M'/K')`-representations from `Lˣ`, on which `Gal(M'/K')` acts through restriction to `L`, to
-`M'ˣ`. Together with the homomorphism `Gal(M'/K') → Gal(L/K)` it induces the cohomology map
-`Hⁿ(Gal(L/K), Lˣ) → Hⁿ(Gal(M'/K'), M'ˣ)`. -/
+/-- *The units along a base change of Galois extensions*: for $`K \subseteq K'` and
+$`L \subseteq M'` with $`L/K` normal and {lean}`M'` a {lean}`K'`-algebra, the inclusion
+$`L^x \to M'^x` is a morphism of $`\operatorname{Gal}(M'/K')`-representations from $`L^x`, on which
+$`\operatorname{Gal}(M'/K')` acts through restriction to {lean}`L`, to $`M'^x`. Together with the
+homomorphism $`\operatorname{Gal}(M'/K') \to \operatorname{Gal}(L/K)` it induces the cohomology map
+$`H^n(\operatorname{Gal}(L/K), L^x) \to H^n(\operatorname{Gal}(M'/K'), M'^x)`. -/
 noncomputable def unitsBaseChangeHom :
     Rep.res ((AlgEquiv.restrictNormalHom L).comp (AlgEquiv.restrictScalarsHom K) :
         Gal(M'/K') →* Gal(L/K))
@@ -144,7 +164,7 @@ noncomputable def unitsBaseChangeHom :
       Additive.toMul.injective <| Units.ext <|
         AlgEquiv.restrictNormal_commutes (σ.restrictScalars K) L (Rep.toAdditive a).toMul
 
-/-- `unitsBaseChangeHom K L K' M'` is the inclusion `Lˣ → M'ˣ`. -/
+/-- {lean}`unitsBaseChangeHom K L K' M'` is the inclusion $`L^x \to M'^x`. -/
 theorem unitsBaseChangeHom_apply (a : Lˣ) :
     (unitsBaseChangeHom K L K' M').hom
         ((Rep.toAdditive (M := Gal(L/K)) (G := Lˣ)).symm (Additive.ofMul a)) =
@@ -152,8 +172,8 @@ theorem unitsBaseChangeHom_apply (a : Lˣ) :
         (Additive.ofMul (Units.map (algebraMap L M' : L →* M') a)) :=
   (rfl)
 
-/-- Read through `Rep.toAdditive`, `unitsBaseChangeHom K L K' M'` is
-`Units.map (algebraMap L M')`. -/
+/-- Read through {name}`Rep.toAdditive`, {lean}`unitsBaseChangeHom K L K' M'` is
+{lean}`Units.map (algebraMap L M' : L →* M')`. -/
 private theorem toAdditive_comp_unitsBaseChangeHom :
     Rep.toAdditive (M := Gal(M'/K')) (G := M'ˣ) ∘ (unitsBaseChangeHom K L K' M').hom =
       Additive.ofMul ∘ Units.map (algebraMap L M' : L →* M') ∘ Additive.toMul ∘
@@ -174,8 +194,8 @@ variable (K E L M : Type) [Field K] [Field E] [Field L] [Field M] [Algebra K E] 
   [Normal K E] [Normal K M]
 
 omit [Normal K M] in
-/-- The values of a `2`-cocycle pushed along `unitsBaseChangeHom K E L M` are the images in `Mˣ`
-of its values at the restrictions to `E`. -/
+/-- The values of a $`2`-cocycle pushed along {lean}`unitsBaseChangeHom K E L M` are the images in
+$`M^x` of its values at the restrictions to {lean}`E`. -/
 theorem toMul_mapCocycles₂_unitsBaseChangeHom
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(E/K) Eˣ)) (g h : Gal(M/L)) :
     Additive.toMul (Rep.toAdditive ((groupCohomology.mapCocycles₂
@@ -188,8 +208,8 @@ theorem toMul_mapCocycles₂_unitsBaseChangeHom
   simp only [Function.comp_apply] at h
   rw [groupCohomology.mapCocycles₂_apply, h, toMul_ofMul]
 
-/-- Including `Eˣ` into `Mˣ` and then base changing from `M/K` to `M/L` is base change from `E/K`
-to `M/L`. -/
+/-- Including $`E^x` into $`M^x` and then base changing from $`M/K` to $`M/L` is base change from
+$`E/K` to $`M/L`. -/
 private theorem unitsBaseChangeHom_unitsInflationHom
     (x : Rep.res (AlgEquiv.restrictNormalHom E : Gal(M/K) →* Gal(E/K))
       (Rep.ofMulDistribMulAction Gal(E/K) Eˣ)) :
@@ -203,9 +223,10 @@ private theorem unitsBaseChangeHom_unitsInflationHom
   rw [h₁, h₂, h₃]
   simp
 
-/-- **Inflation followed by restriction is base change.** For `K ⊆ E ⊆ M` and `K ⊆ L ⊆ M`,
-inflating a class of `Hⁿ(Gal(E/K), Eˣ)` to `Hⁿ(Gal(M/K), Mˣ)` and restricting it to
-`Hⁿ(Gal(M/L), Mˣ)` is the base change map from `E/K` to `M/L`. -/
+/-- *Inflation followed by restriction is base change.* For $`K \subseteq E \subseteq M` and
+$`K \subseteq L \subseteq M`, inflating a class of $`H^n(\operatorname{Gal}(E/K), E^x)` to
+$`H^n(\operatorname{Gal}(M/K), M^x)` and restricting it to $`H^n(\operatorname{Gal}(M/L), M^x)` is
+the base change map from $`E/K` to $`M/L`. -/
 theorem map_unitsInflationHom_comp_map_unitsBaseChangeHom (n : ℕ) :
     groupCohomology.map (AlgEquiv.restrictNormalHom E) (unitsInflationHom K E M) n ≫
         groupCohomology.map ((AlgEquiv.restrictNormalHom M).comp (AlgEquiv.restrictScalarsHom K))
@@ -225,7 +246,7 @@ section InflationRestriction
 variable (K L M : Type) [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M] [Algebra L M]
   [IsScalarTower K L M]
 
-/-- `unitsBaseChangeHom K M L M` is the identity of `Mˣ`, so it is bijective. -/
+/-- {lean}`unitsBaseChangeHom K M L M` is the identity of $`M^x`, so it is bijective. -/
 private theorem unitsBaseChangeHom_self_bijective [Normal K M] :
     Function.Bijective (unitsBaseChangeHom K M L M).hom := by
   refine (Function.Bijective.of_comp_iff' (Rep.toAdditive (M := Gal(M/L)) (G := Mˣ)).bijective
@@ -237,7 +258,7 @@ private theorem unitsBaseChangeHom_self_bijective [Normal K M] :
 
 variable [Normal K L]
 
-/-- `unitsInflationHom K L M` maps a unit of `L` to its image in `M`. -/
+/-- {lean}`unitsInflationHom K L M` maps a unit of {lean}`L` to its image in {lean}`M`. -/
 private theorem coe_toMul_unitsInflationHom_apply
     (x : Rep.res (AlgEquiv.restrictNormalHom L : Gal(M/K) →* Gal(L/K))
       (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) :
@@ -248,7 +269,7 @@ private theorem coe_toMul_unitsInflationHom_apply
   rw [← ofMul_toMul a, unitsInflationHom_apply]
   simp
 
-/-- `unitsInflationHom K L M` is injective. -/
+/-- {lean}`unitsInflationHom K L M` is injective. -/
 private theorem unitsInflationHom_injective :
     Function.Injective (unitsInflationHom K L M).hom := by
   refine Function.Injective.of_comp (f := Rep.toAdditive (M := Gal(M/K)) (G := Mˣ)) ?_
@@ -258,7 +279,8 @@ private theorem unitsInflationHom_injective :
 
 variable [FiniteDimensional K M] [IsGalois K M]
 
-/-- The units of `M` fixed by `Gal(M/L)`, the kernel of restriction to `L`, are the units of `L`. -/
+/-- The units of {lean}`M` fixed by $`\operatorname{Gal}(M/L)`, the kernel of restriction to
+{lean}`L`, are the units of {lean}`L`. -/
 private theorem range_unitsInflationHom :
     LinearMap.range (unitsInflationHom K L M).hom.toLinearMap =
       Representation.invariants ((Rep.ofMulDistribMulAction Gal(M/K) Mˣ).ρ.comp
@@ -295,9 +317,10 @@ private theorem range_unitsInflationHom :
     rw [coe_toMul_unitsInflationHom_apply, AddEquiv.apply_symm_apply, toMul_ofMul]
     exact congrArg Units.val ha
 
-/-- **Inflation into `H²(Gal(M/K), Mˣ)` is injective.** For a tower `K ⊆ L ⊆ M` with `M/K` finite
-Galois and `L/K` normal, inflation `H²(Gal(L/K), Lˣ) → H²(Gal(M/K), Mˣ)` is injective: by
-Hilbert 90, `H¹(Gal(M/L), Mˣ) = 0`. -/
+/-- *Inflation into $`H^2(\operatorname{Gal}(M/K), M^x)` is injective.* For a tower
+$`K \subseteq L \subseteq M` with $`M/K` finite Galois and $`L/K` normal, inflation
+$`H^2(\operatorname{Gal}(L/K), L^x) \to H^2(\operatorname{Gal}(M/K), M^x)` is injective: by Hilbert
+90, $`H^1(\operatorname{Gal}(M/L), M^x) = 0`. -/
 theorem map_unitsInflationHom_two_injective :
     Function.Injective
       (groupCohomology.map (AlgEquiv.restrictNormalHom L) (unitsInflationHom K L M) 2).hom :=
@@ -306,10 +329,12 @@ theorem map_unitsInflationHom_two_injective :
       obtain rfl : i = 0 := by omega
       exact isZero_groupCohomology_one_res_units (Subgroup.subtype_injective _)
 
-/-- **The inflation-restriction sequence of relative Brauer groups.** For a tower `K ⊆ L ⊆ M`
-with `M/K` finite Galois and `L/K` normal, a class of `H²(Gal(M/K), Mˣ)` is inflated from
-`H²(Gal(L/K), Lˣ)` exactly when its restriction to `H²(Gal(M/L), Mˣ)` vanishes. Restriction is the
-base change map `unitsBaseChangeHom K M L M` along `Gal(M/L) → Gal(M/K)`. -/
+/-- *The inflation-restriction sequence of relative Brauer groups.* For a tower
+$`K \subseteq L \subseteq M` with $`M/K` finite Galois and $`L/K` normal, a class of
+$`H^2(\operatorname{Gal}(M/K), M^x)` is inflated from $`H^2(\operatorname{Gal}(L/K), L^x)` exactly
+when its restriction to $`H^2(\operatorname{Gal}(M/L), M^x)` vanishes. Restriction is the base
+change map {lean}`unitsBaseChangeHom K M L M` along
+$`\operatorname{Gal}(M/L) \to \operatorname{Gal}(M/K)`. -/
 theorem mem_range_map_unitsInflationHom_two_iff
     (x : groupCohomology (Rep.ofMulDistribMulAction Gal(M/K) Mˣ) 2) :
     x ∈ LinearMap.range

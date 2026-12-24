@@ -8,30 +8,34 @@ module
 public import TauCeti.GameTheory.Bimatrix.Approximate
 public import TauCeti.GameTheory.KUniform
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-support equilibria near a given bimatrix equilibrium
 
 At an exact equilibrium, every action in a player's support is a best response. Redistributing
-weight within that support leaves the player's payoff unchanged against the original opponent.
-In a finite bimatrix game, we use `TauCeti.exists_isKUniform_abs_sub_le` to sample each
-opponent's strategy while controlling the payoffs of all pure responses at once. Each player's
-payoffs need only lie in `[0, 1]` against actions in the opponent's original support.
-An error of at most `ε / 2` in those payoffs changes their average by at most `ε / 2` and the
-gap between any two by at most `ε`.
+weight within that support leaves the player's payoff unchanged against the original opponent. In a
+finite bimatrix game, we use {name}`TauCeti.exists_isKUniform_abs_sub_le` to sample each opponent's
+strategy while controlling the payoffs of all pure responses at once. Each player's payoffs need
+only lie in $`[0, 1]` against actions in the opponent's original support. An error of at most
+$`\varepsilon / 2` in those payoffs changes their average by at most $`\varepsilon / 2` and the gap
+between any two by at most $`\varepsilon`.
 
 ## Main results
 
-* `Matrix.exists_isKUniform_near_isApproxNash_zero_of_mem_Icc_on_support` gives a `k`-uniform
-  `ε`-well-supported equilibrium inside the supports of a given exact equilibrium, with each
-  payoff within `ε / 2` of its original value, under the support bounds above, `ε ≥ 0` and
-  `k * ε ^ 2 > 2 * log (2 * max m n)` in an `m` by `n` game.
-* `Matrix.exists_isKUniform_near_isApproxNash_zero` specializes this to games with all payoffs
-  in `[0, 1]` and `ε > 0`.
+* {forward}`Matrix.exists_isKUniform_near_isApproxNash_zero_of_mem_Icc_on_support` gives a
+  $`k`-uniform $`\varepsilon`-well-supported equilibrium inside the supports of a given exact
+  equilibrium, with each payoff within $`\varepsilon / 2` of its original value, under the support
+  bounds above, $`\varepsilon \ge 0` and $`k \cdot \varepsilon^2 > 2 \cdot \log(2 \cdot \max(m, n))`
+  in an $`m` by $`n` game.
+* {forward}`Matrix.exists_isKUniform_near_isApproxNash_zero` specializes this to games with all
+  payoffs in $`[0, 1]` and $`\varepsilon > 0`.
 
 ## References
 
-* R. J. Lipton, E. Markakis and A. Mehta, *Playing large games using simple strategies*,
+* R. J. Lipton, E. Markakis and A. Mehta, _Playing large games using simple strategies_,
   Proceedings of the 4th ACM Conference on Electronic Commerce (2003), 36–41, for approximate
   equilibria with supports of logarithmic size. Here we bound the loss of each played action
   against a best response and the change in each player's payoff.
@@ -45,10 +49,11 @@ namespace Matrix
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- Let `(xs, ys)` be an exact equilibrium of an `m` by `n` game. Suppose each player's payoffs
-lie in `[0, 1]` against every action in the opponent's equilibrium support.
-If `ε ≥ 0` and `2 * log (2 * max m n) < k * ε ^ 2`, there is a `k`-uniform `ε`-well-supported
-equilibrium inside its supports, with both expected payoffs within `ε / 2` of the originals. -/
+/-- Let {lean}`(xs, ys)` be an exact equilibrium of an $`m` by $`n` game. Suppose each player's
+payoffs lie in $`[0, 1]` against every action in the opponent's equilibrium support. If
+$`\varepsilon \ge 0` and $`2 \cdot \log(2 \cdot \max(m, n)) < k \cdot \varepsilon^2`, there is a
+{lean}`k`-uniform {lean}`ε`-well-supported equilibrium inside its supports, with both expected
+payoffs within $`\varepsilon / 2` of the originals. -/
 theorem exists_isKUniform_near_isApproxNash_zero_of_mem_Icc_on_support
     [DecidableEq ι] [DecidableEq κ]
     {A B : Matrix ι κ ℝ} {xs : ι → ℝ} {ys : κ → ℝ}
@@ -91,9 +96,10 @@ theorem exists_isKUniform_near_isApproxNash_zero_of_mem_Icc_on_support
     rw [dotProduct_eq_of_forall_pos hys hy hc hc']
     exact abs_dotProduct_sub_dotProduct_le_of_mem_simplex hy fun b _ ↦ hcol b
 
-/-- In an `m` by `n` game with payoffs in `[0, 1]`, let `(xs, ys)` be an exact equilibrium.
-If `ε > 0` and `2 * log (2 * max m n) < k * ε ^ 2`, there is a `k`-uniform `ε`-well-supported
-equilibrium inside its supports, with both expected payoffs within `ε / 2` of the originals. -/
+/-- In an $`m` by $`n` game with payoffs in $`[0, 1]`, let {lean}`(xs, ys)` be an exact equilibrium.
+If $`\varepsilon > 0` and $`2 \cdot \log(2 \cdot \max(m, n)) < k \cdot \varepsilon^2`, there is a
+{lean}`k`-uniform {lean}`ε`-well-supported equilibrium inside its supports, with both expected
+payoffs within $`\varepsilon / 2` of the originals. -/
 theorem exists_isKUniform_near_isApproxNash_zero [DecidableEq ι] [DecidableEq κ]
     {A B : Matrix ι κ ℝ}
     (hA : ∀ a b, A a b ∈ Set.Icc (0 : ℝ) 1) (hB : ∀ a b, B a b ∈ Set.Icc (0 : ℝ) 1)

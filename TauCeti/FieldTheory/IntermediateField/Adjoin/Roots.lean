@@ -7,22 +7,26 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining roots of finitely many elements
 
-For finitely many elements of a field `F` and `0 < n`, there is a finite extension of `F` in
-which each of them has an `n`-th root: adjoin the roots inside an algebraic closure.
+For finitely many elements of a field $`F` and $`0 < n`, there is a finite extension of $`F` in
+which each of them has an $`n`-th root: adjoin the roots inside an algebraic closure.
 
 Nothing here is specific to purely inseparable extensions or to a characteristic exponent; the
-result is stated for an arbitrary positive power. It supplies the finite extension `k'` of the
-coefficient field in `TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`
-(`TauCeti/RingTheory/IntegralClosure/PurelyInseparable.lean`).
+result is stated for an arbitrary positive power. It supplies the finite extension $`k'` of the
+coefficient field in
+{name (scope := "TauCeti.RingTheory.IntegralClosure.PurelyInseparable")}`TauCeti.IsIntegralClosure.finite_mvPolynomial_of_isPurelyInseparable`
+({module -checked}`TauCeti.RingTheory.IntegralClosure.PurelyInseparable`).
 
 ## Main results
 
-* `TauCeti.exists_finiteDimensional_forall_exists_pow_eq`: a finite extension of `F` containing
-  `n`-th roots of finitely many given elements of `F`.
+* {forward}`TauCeti.exists_finiteDimensional_forall_exists_pow_eq`: a finite extension of $`F`
+  containing $`n`-th roots of finitely many given elements of $`F`.
 
 ## Provenance
 
@@ -37,10 +41,10 @@ universe u
 
 namespace TauCeti
 
-/-- For finitely many elements `s` of a field `F` and `0 < n`, there is a finite extension `E` of
-`F` in which every `c ∈ s` has an `n`-th root. The extension is obtained by adjoining chosen
-`n`-th roots inside an algebraic closure; nothing is asserted about `E / F` beyond finiteness (in
-particular it need not be purely inseparable). -/
+/-- For finitely many elements {lean}`s` of a field {lean}`F` and $`0 < n`, there is a finite
+extension $`E` of {lean}`F` in which every $`c \in s` has an {lean}`n`-th root. The extension is
+obtained by adjoining chosen {lean}`n`-th roots inside an algebraic closure; nothing is asserted
+about $`E / F` beyond finiteness (in particular it need not be purely inseparable). -/
 theorem exists_finiteDimensional_forall_exists_pow_eq (F : Type u) [Field F] (s : Finset F)
     {n : ℕ} (hn : 0 < n) :
     ∃ (E : Type u) (_ : Field E) (_ : Algebra F E),

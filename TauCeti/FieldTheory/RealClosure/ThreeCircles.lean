@@ -9,37 +9,40 @@ public import TauCeti.Algebra.Polynomial.Homogenize.Roots
 public import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 public import TauCeti.FieldTheory.RealClosure.Discs
 import Mathlib.FieldTheory.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots of the interval transform and the three circles
 
-For a polynomial `f` of degree `n` over a real closed field `R` and `a, b ∈ R`, the transform
-`T = (1 + y) ^ n f((a + b y)/(1 + y))` is `Polynomial.homogSubst f n !![b, a; 1, 1]`; its sign
-variations bound the number of roots of `f` between `a` and `b` (Basu–Pollack–Roy,
-Proposition 10.27). This file locates the roots of `T` in `R[i] = QuadraticAlgebra R (-1) 0` from
-those of `f`, which is the geometric half of the theorem of three circles (Basu–Pollack–Roy,
-Theorem 10.44):
+For a polynomial $`f` of degree $`n` over a real closed field $`R` and $`a, b \in R`, the transform
+$`T = (1 + y)^n f((a + b y)/(1 + y))` is {forward_lean}`Polynomial.homogSubst f n !![b, a; 1, 1]`;
+its sign variations bound the number of roots of $`f` between $`a` and $`b` (Basu–Pollack–Roy,
+Proposition 10.27). This file locates the roots of $`T` in $`R[i] =`
+{forward_lean}`QuadraticAlgebra R (-1) 0` from those of $`f`, which is the geometric half of the
+theorem of three circles (Basu–Pollack–Roy, Theorem 10.44):
 
-* `TauCeti.re_neg_of_mem_roots_map_homogSubst`: if no root of `f` in `R[i]` lies in the closed
-  disc with diameter the segment between `a` and `b`, every root of `T` in `R[i]` has negative
-  real part;
-* `TauCeti.exists_roots_map_homogSubst_eq_cons`: if `f` is squarefree, `f(a) f(b) ≠ 0` and
-  exactly one root of `f` in `R[i]` lies in the two circumscribed discs, then the roots of `T` in
-  `R[i]` are one positive element of `R` together with roots `w` with `Re w < 0` and
-  `(Im w)² < 3 (Re w)²`, which lie in the interior of the sector of half-angle `π/3` about the
-  negative real axis.
+* {forward}`TauCeti.re_neg_of_mem_roots_map_homogSubst`: if no root of $`f` in $`R[i]` lies in the
+  closed disc with diameter the segment between $`a` and $`b`, every root of $`T` in $`R[i]` has
+  negative real part;
+* {forward}`TauCeti.exists_roots_map_homogSubst_eq_cons`: if $`f` is squarefree, $`f(a) f(b) \ne 0`
+  and exactly one root of $`f` in $`R[i]` lies in the two circumscribed discs, then the roots of
+  $`T` in $`R[i]` are one positive element of $`R` together with roots $`w` with
+  $`\operatorname{Re} w < 0` and $`(\operatorname{Im} w)^2 < 3 (\operatorname{Re} w)^2`, which lie
+  in the interior of the sector of half-angle $`\pi/3` about the negative real axis.
 
-Both results apply the imported theorem `Polynomial.roots_map_homogSubst_natDegree_eq_map_div`
-with `L = R[i]`: if `b` is not a root of `f`, the roots of `T` in `R[i]` are the images of the
-roots of `f` in `R[i]` under the Möbius map `z ↦ (z - a)/(b - z)`, with multiplicity.
-The descriptions of the two regions under this map are
-`TauCeti.notMem_diameterDisc_iff_re_div_neg` and `TauCeti.notMem_circumscribedDiscs_iff`. No order
-between `a` and `b` is assumed, and in the first statement `a = b` is allowed: then `T` is
-`f(a) (1 + y) ^ n` and its roots are `-1`.
+Both results apply the imported theorem {name}`Polynomial.roots_map_homogSubst_natDegree_eq_map_div`
+with $`L = R[i]`: if $`b` is not a root of $`f`, the roots of $`T` in $`R[i]` are the images of the
+roots of $`f` in $`R[i]` under the Möbius map $`z \mapsto (z - a)/(b - z)`, with multiplicity. The
+descriptions of the two regions under this map are
+{name}`TauCeti.notMem_diameterDisc_iff_re_div_neg` and
+{name}`TauCeti.notMem_circumscribedDiscs_iff`. No order between $`a` and $`b` is assumed, and in the
+first statement $`a = b` is allowed: then $`T` is $`f(a) (1 + y)^n` and its roots are $`-1`.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Proposition 10.27, p. 361, and Theorem 10.44 with its proof, pp. 371–372.
 -/
 
@@ -52,9 +55,9 @@ open scoped RealClosure
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- **The first circle.** If no root of `f` in `R[i]` lies in the closed disc with diameter the
-segment between `a` and `b`, then every root in `R[i]` of the transform
-`(1 + y) ^ n f((a + b y)/(1 + y))`, `n = natDegree f`, has negative real part. -/
+/-- *The first circle.* If no root of {lean}`f` in $`R[i]` lies in the closed disc with diameter the
+segment between {lean}`a` and {lean}`b`, then every root in $`R[i]` of the transform
+$`(1 + y)^n f((a + b y)/(1 + y))`, $`n = \operatorname{natDegree}(f)`, has negative real part. -/
 theorem re_neg_of_mem_roots_map_homogSubst {f : R[X]} {a b : R}
     (h : ∀ z ∈ (f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots, z ∉ diameterDisc a b)
     {w : QuadraticAlgebra R (-1) 0}
@@ -67,11 +70,12 @@ theorem re_neg_of_mem_roots_map_homogSubst {f : R[X]} {a b : R}
   obtain ⟨z, hz, rfl⟩ := hw
   exact notMem_diameterDisc_iff_re_div_neg.mp (h z hz)
 
-/-- **The two circumscribed circles.** If `f` is squarefree, `f(a) ≠ 0`, `f(b) ≠ 0` and exactly
-one root of `f` in `R[i]` lies in the circumscribed discs on the segment between `a` and `b`,
-then the roots in `R[i]` of the transform `(1 + y) ^ n f((a + b y)/(1 + y))`,
-`n = natDegree f`, counted with multiplicity, are one positive element `c` of `R` and roots `w`
-with `Re w < 0` and `(Im w)² < 3 (Re w)²`. -/
+/-- *The two circumscribed circles.* If {lean}`f` is squarefree, $`f(a) \ne 0`, $`f(b) \ne 0` and
+exactly one root of {lean}`f` in $`R[i]` lies in the circumscribed discs on the segment between
+{lean}`a` and {lean}`b`, then the roots in $`R[i]` of the transform
+$`(1 + y)^n f((a + b y)/(1 + y))`, $`n = \operatorname{natDegree}(f)`, counted with multiplicity,
+are one positive element $`c` of {lean}`R` and roots $`w` with $`\operatorname{Re} w < 0` and
+$`(\operatorname{Im} w)^2 < 3 (\operatorname{Re} w)^2`. -/
 theorem exists_roots_map_homogSubst_eq_cons {f : R[X]} (hf : Squarefree f) {a b : R}
     (ha : f.eval a ≠ 0) (hb : f.eval b ≠ 0)
     (h : ∃! z, z ∈ (f.map (algebraMap R (QuadraticAlgebra R (-1) 0))).roots ∧

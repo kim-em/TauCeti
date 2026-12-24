@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import TauCeti.FieldTheory.IntermediateField.NormalSubfield.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted isomorphism-class sums over a normal intermediate field
 
-Let `Ω / K` be a normal field extension and `U` a normal intermediate field of `Ω / K` with
-finitely many `K`-automorphisms. For any intermediate field `M` of `Ω / K` with `U ≤ M`, the
-`U`-isomorphism classes of intermediate fields `E` of `Ω / U` whose underlying `K`-field
-`E.restrictScalars K` is `K`-isomorphic to `M` form an orbit of size
-`#Aut_K(U) / #{τ ∈ Aut_K(U) | τ extends to M}`
-(`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq`),
-each having `#Aut_U(extendScalars hUM)` automorphisms over `U`
-(`IntermediateField.natCard_extendScalars_algEquiv_eq_of_algEquiv_restrictScalars`), while
-`#Aut_K(M) = #Aut_U(extendScalars hUM) · #{τ ∈ Aut_K(U) | τ extends to M}`
-(`IntermediateField.natCard_algEquiv_eq_mul_of_le`).
+Let $`\Omega / K` be a normal field extension and $`U` a normal intermediate field of $`\Omega / K`
+with finitely many $`K`-automorphisms. For any intermediate field $`M` of $`\Omega / K` with
+$`U \le M`, the $`U`-isomorphism classes of intermediate fields $`E` of $`\Omega / U` whose
+underlying $`K`-field $`E` with scalars restricted to $`K`
+({name}`IntermediateField.restrictScalars`) is $`K`-isomorphic to $`M` form an orbit of size
+$`\#\operatorname{Aut}_K(U) / \#\{\tau \in \operatorname{Aut}_K(U) \mid \tau \text{ extends to } M\}`
+({name}`IntermediateField.ncard_isomorphic_restrictScalars_mul_natCard_eq`), each having
+$`\#\operatorname{Aut}_U(\operatorname{extendScalars}(hUM))` automorphisms over $`U`
+({name}`IntermediateField.natCard_extendScalars_algEquiv_eq_of_algEquiv_restrictScalars`), while
+$`\#\operatorname{Aut}_K(M) = \#\operatorname{Aut}_U(\operatorname{extendScalars}(hUM)) \cdot \#\{\tau \in \operatorname{Aut}_K(U) \mid \tau \text{ extends to } M\}`
+({name}`IntermediateField.natCard_algEquiv_eq_mul_of_le`).
 
-Summing `w(E) / #Aut_U(E)` for any `K`-isomorphism-invariant weight `w` valued in `ℝ≥0∞` over
-`U`-isomorphism representatives therefore multiplies the corresponding sum of `w(M) / #Aut_K(M)`
-over `K`-isomorphism representatives by `#Aut_K(U)`: the index of the extendable-automorphism
-subgroup cancels term-by-term between orbit sizes and automorphism counts.
+Summing $`w(E) / \#\operatorname{Aut}_U(E)` for any $`K`-isomorphism-invariant weight $`w` valued in
+$`\mathbb{R}\ge0\infty` over $`U`-isomorphism representatives therefore multiplies the corresponding
+sum of $`w(M) / \#\operatorname{Aut}_K(M)` over $`K`-isomorphism representatives by
+$`\#\operatorname{Aut}_K(U)`: the index of the extendable-automorphism subgroup cancels term-by-term
+between orbit sizes and automorphism counts.
 
 ## Main results
 
-* `TauCeti.tsum_isomorphic_restrictScalars_div_natCard_algEquiv_eq`: single-class weighted sum
-  `∑'_{E ∈ R_U, E ≃_K M} w(E) / #Aut_U(E) = #Aut_K(U) · (w(M) / #Aut_K(M))`.
-* `TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le`:
-  `#Aut_K(U) · ∑'_{M ∈ R_K} w(M) / #Aut_K(M) = ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`.
-* `TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_le`:
-  `∑'_{M ∈ R_K} w(M) / #Aut_K(M) = (#Aut_K(U))⁻¹ · ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`.
+* {forward}`TauCeti.tsum_isomorphic_restrictScalars_div_natCard_algEquiv_eq`: single-class weighted
+  sum
+  $`\sum_{E \in R_U,\, E \simeq_K M} w(E) / \#\operatorname{Aut}_U(E) = \#\operatorname{Aut}_K(U) \cdot (w(M) / \#\operatorname{Aut}_K(M))`.
+* {forward}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le`:
+  $`\#\operatorname{Aut}_K(U) \cdot \sum_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = \sum_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
+* {forward}`TauCeti.tsum_div_natCard_algEquiv_eq_inv_mul_of_le`:
+  $`\sum_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = (\#\operatorname{Aut}_K(U))^{-1} \cdot \sum_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
 -/
 
 public section
@@ -47,11 +53,14 @@ namespace TauCeti
 
 variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] [Normal K Ω]
 
-/-- On a single `K`-isomorphism class representative `M` containing a normal intermediate field `U`
-with `Finite (U ≃ₐ[K] U)`, summing `w(E) / #Aut_U(E)` over the `U`-isomorphism representatives
-`E ∈ R_U` lying in the `K`-class of `M` gives `#Aut_K(U) · (w(M) / #Aut_K(M))`: there are
-`#Aut_K(U) / #Stab(M)` such `U`-classes, each with `#Aut_U(M)` automorphisms over `U`, and
-`#Aut_K(M) = #Aut_U(M) · #Stab(M)`. -/
+/-- On a single {lean}`K`-isomorphism class representative {lean}`M` containing a normal
+intermediate field {lean}`U` with {lean}`Finite (U ≃ₐ[K] U)`, summing
+$`w(E) / \#\operatorname{Aut}_U(E)` over the {lean}`U`-isomorphism representatives $`E \in R_U`
+lying in the {lean}`K`-class of {lean}`M` gives
+$`\#\operatorname{Aut}_K(U) \cdot (w(M) / \#\operatorname{Aut}_K(M))`: there are
+$`\#\operatorname{Aut}_K(U) / \#\operatorname{Stab}(M)` such {lean}`U`-classes, each with
+$`\#\operatorname{Aut}_U(M)` automorphisms over {lean}`U`, and
+$`\#\operatorname{Aut}_K(M) = \#\operatorname{Aut}_U(M) \cdot \#\operatorname{Stab}(M)`. -/
 theorem tsum_isomorphic_restrictScalars_div_natCard_algEquiv_eq {U M : IntermediateField K Ω}
     [Normal K U] [Finite (U ≃ₐ[K] U)] (hUM : U ≤ M) {R_U : Set (IntermediateField U Ω)}
     (hRU : ∀ E : IntermediateField U Ω, Nonempty (M ≃ₐ[K] E.restrictScalars K) →
@@ -98,13 +107,15 @@ theorem tsum_isomorphic_restrictScalars_div_natCard_algEquiv_eq {U M : Intermedi
     _ = (Nat.card (U ≃ₐ[K] U) : ℝ≥0∞) * (w M / (a * s)) := by
           rw [hcs, ← ENNReal.mul_inv (.inr hs_top) (.inl ha_top), ← div_eq_mul_inv]
 
-/-- **Weighted class-sum relation over a normal intermediate field.** Let `Ω / K` be normal and let
-`U` be a normal intermediate field of `Ω / K` with `Finite (U ≃ₐ[K] U)`. For any
-`K`-isomorphism-closed family `S` of intermediate fields of `Ω / K`, any set `R_K ⊆ S` of
-`K`-isomorphism representatives of `S` with `U ≤ M` for all `M ∈ R_K`, any set `R_U` of
-`U`-isomorphism representatives of `{E : IntermediateField U Ω | E.restrictScalars K ∈ S}`, and any
-weight `w : IntermediateField K Ω → ℝ≥0∞` invariant under `K`-isomorphisms out of `S`,
-`#Aut_K(U) · ∑'_{M ∈ R_K} w(M) / #Aut_K(M) = ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`. -/
+/-- *Weighted class-sum relation over a normal intermediate field.* Let $`\Omega / K` be normal and
+let {lean}`U` be a normal intermediate field of $`\Omega / K` with {lean}`Finite (U ≃ₐ[K] U)`. For
+any {lean}`K`-isomorphism-closed family {lean}`S` of intermediate fields of $`\Omega / K`, any set
+$`R_K \subseteq S` of {lean}`K`-isomorphism representatives of {lean}`S` with $`U \le M` for all
+$`M \in R_K`, any set {lean}`R_U` of {lean}`U`-isomorphism representatives of
+{lean}`{E : IntermediateField U Ω | E.restrictScalars K ∈ S}`, and any weight
+{lean}`w : IntermediateField K Ω → ℝ≥0∞` invariant under {lean}`K`-isomorphisms out of {lean}`S`,
+$`\#\operatorname{Aut}_K(U) \cdot \sum_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = \sum_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
+-/
 theorem mul_tsum_div_natCard_algEquiv_eq_of_le {U : IntermediateField K Ω} [Normal K U]
     [Finite (U ≃ₐ[K] U)] {S R_K : Set (IntermediateField K Ω)}
     (hS_iso : ∀ {L M : IntermediateField K Ω}, L ∈ S → (L ≃ₐ[K] M) → M ∈ S)
@@ -142,9 +153,10 @@ theorem mul_tsum_div_natCard_algEquiv_eq_of_le {U : IntermediateField K Ω} [Nor
   exact (tsum_isomorphic_restrictScalars_div_natCard_algEquiv_eq (hRK_le M.val M.property)
     (fun E ⟨e⟩ ↦ hRU E (hS_iso (hRK_sub M.property) e)) w (hw (hRK_sub M.property))).symm
 
-/-- **Weighted class-sum relation over a normal intermediate field (divided form).** Divided form of
-`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le`:
-`∑'_{M ∈ R_K} w(M) / #Aut_K(M) = (#Aut_K(U))⁻¹ · ∑'_{E ∈ R_U} w(E) / #Aut_U(E)`. -/
+/-- *Weighted class-sum relation over a normal intermediate field (divided form).* Divided form of
+{name}`TauCeti.mul_tsum_div_natCard_algEquiv_eq_of_le`:
+$`\sum_{M \in R_K} w(M) / \#\operatorname{Aut}_K(M) = (\#\operatorname{Aut}_K(U))^{-1} \cdot \sum_{E \in R_U} w(E) / \#\operatorname{Aut}_U(E)`.
+-/
 theorem tsum_div_natCard_algEquiv_eq_inv_mul_of_le {U : IntermediateField K Ω} [Normal K U]
     [Finite (U ≃ₐ[K] U)] {S R_K : Set (IntermediateField K Ω)}
     (hS_iso : ∀ {L M : IntermediateField K Ω}, L ∈ S → (L ≃ₐ[K] M) → M ∈ S)

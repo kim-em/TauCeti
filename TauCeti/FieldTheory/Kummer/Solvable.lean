@@ -7,20 +7,23 @@ module
 
 public import Mathlib.FieldTheory.AbelRuffini
 public import TauCeti.FieldTheory.SplittingField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial extensions have solvable automorphism groups
 
-Mathlib proves that the Galois group `(X ^ n - C a).Gal` of a binomial is solvable
-(`gal_X_pow_sub_C_isSolvable`), as a statement about the chosen splitting field
-`(X ^ n - C a).SplittingField`. This file transports it to an arbitrary splitting field `L`
-(through `Polynomial.isSolvable_of_isSplittingField`), so that a radical extension presented through
-`Polynomial.IsSplittingField` has a solvable automorphism group.
+Mathlib proves that the Galois group $`\operatorname{Gal}(X^n - C(a))` of a binomial is solvable
+({name}`gal_X_pow_sub_C_isSolvable`), as a statement about the chosen splitting field
+{name}`Polynomial.SplittingField` of $`X^n - C(a)`. This file transports it to an arbitrary
+splitting field $`L` (through {name}`Polynomial.isSolvable_of_isSplittingField`), so that a radical
+extension presented through {name}`Polynomial.IsSplittingField` has a solvable automorphism group.
 
 ## Main results
 
-* `TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`: the automorphism group of any splitting
-  field of `X ^ n - C a` is solvable.
+* {forward}`TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`: the automorphism group of any
+  splitting field of $`X^n - C a` is solvable.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The automorphism group of a splitting field of `X ^ n - C a` is solvable. -/
+/-- The automorphism group of a splitting field of {lean}`X ^ n - C a` is solvable. -/
 theorem isSolvable_of_isSplittingField_X_pow_sub_C {F L : Type*} [Field F] [Field L]
     [Algebra F L] (n : ℕ) (a : F) [IsSplittingField F L (X ^ n - C a)] :
     Group.IsSolvable (L ≃ₐ[F] L) :=

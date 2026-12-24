@@ -13,47 +13,53 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Substitution
 
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import Mathlib.Algebra.Polynomial.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric descent for the universal resolvent
 
-Given a multivariable polynomial `Φ` over a commutative ring in finitely many formal roots, its
-universal resolvent is the product of `X - Ψ` over the orbit of `Φ` under permutations of the
-variables. Permuting the formal roots permutes these factors, so every coefficient of the product
-is symmetric.
+Given a multivariable polynomial $`\Phi` over a commutative ring in finitely many formal roots, its
+universal resolvent is the product of $`X - \Psi` over the orbit of $`\Phi` under permutations of
+the variables. Permuting the formal roots permutes these factors, so every coefficient of the
+product is symmetric.
 
-For `n` formal roots, the fundamental theorem of symmetric polynomials then gives a unique
+For $`n` formal roots, the fundamental theorem of symmetric polynomials then gives a unique
 polynomial whose coefficients specialize to the universal resolvent after sending the variables to
-the elementary symmetric polynomials (`TauCeti.esymmSubst`, defined in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Substitution`). Over `ℤ`, this is the integral orbit
-product used by a resolvent specification.
+the elementary symmetric polynomials ({name}`TauCeti.esymmSubst`, defined in
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Substitution`). Over $`\mathbb{Z}`, this is the
+integral orbit product used by a resolvent specification.
 
 ## Main definitions
 
-* `MvPolynomial.renameStabilizer`: the subgroup of permutations fixing an invariant.
-* `MvPolynomial.renameOrbit`: the finite set of polynomials obtained by permuting the variables.
-* `MvPolynomial.universalResolvent`: the product over the rename-orbit of an invariant.
+* {forward}`MvPolynomial.renameStabilizer`: the subgroup of permutations fixing an invariant.
+* {forward}`MvPolynomial.renameOrbit`: the finite set of polynomials obtained by permuting the
+  variables.
+* {forward}`MvPolynomial.universalResolvent`: the product over the rename-orbit of an invariant.
 
 ## Main results
 
-* `MvPolynomial.rename_eq_rename_iff`: two permutations give the same renaming exactly when
+* {forward}`MvPolynomial.rename_eq_rename_iff`: two permutations give the same renaming exactly when
   their quotient stabilizes the polynomial.
-* `MvPolynomial.card_renameOrbit`: the rename-orbit has size the index of the stabilizer.
-* `MvPolynomial.renameOrbit_rename` and `MvPolynomial.universalResolvent_rename`: renaming an
-  invariant does not change its orbit or universal resolvent.
-* `MvPolynomial.image_rename_renameOrbit`: renaming the variables permutes the rename-orbit.
-* `MvPolynomial.universalResolvent_def`: the universal resolvent is the product of the linear
-  factors attached to the orbit.
-* `MvPolynomial.universalResolvent_map_rename`: the universal resolvent is invariant under
+* {forward}`MvPolynomial.card_renameOrbit`: the rename-orbit has size the index of the stabilizer.
+* {forward}`MvPolynomial.renameOrbit_rename` and {forward}`MvPolynomial.universalResolvent_rename`:
+  renaming an invariant does not change its orbit or universal resolvent.
+* {forward}`MvPolynomial.image_rename_renameOrbit`: renaming the variables permutes the
+  rename-orbit.
+* {forward}`MvPolynomial.universalResolvent_def`: the universal resolvent is the product of the
+  linear factors attached to the orbit.
+* {forward}`MvPolynomial.universalResolvent_map_rename`: the universal resolvent is invariant under
   renaming.
-* `MvPolynomial.isSymmetric_universalResolvent_coeff`: all of its coefficients are
+* {forward}`MvPolynomial.isSymmetric_universalResolvent_coeff`: all of its coefficients are
   symmetric.
-* `MvPolynomial.existsUnique_orbitProduct`: the universal resolvent descends uniquely
+* {forward}`MvPolynomial.existsUnique_orbitProduct`: the universal resolvent descends uniquely
   through elementary-symmetric substitution.
-* `MvPolynomial.monic_universalResolvent` and `MvPolynomial.natDegree_universalResolvent`: the
-  universal resolvent is monic of degree the size of the orbit, and
-  `MvPolynomial.monic_of_map_esymmSubst_eq`, `MvPolynomial.natDegree_of_map_esymmSubst_eq`
-  transfer this to its expression in the elementary symmetric polynomials.
+* {forward}`MvPolynomial.monic_universalResolvent` and
+  {forward}`MvPolynomial.natDegree_universalResolvent`: the universal resolvent is monic of degree
+  the size of the orbit, and {forward}`MvPolynomial.monic_of_map_esymmSubst_eq`,
+  {forward}`MvPolynomial.natDegree_of_map_esymmSubst_eq` transfer this to its expression in the
+  elementary symmetric polynomials.
 -/
 
 public section
@@ -113,7 +119,7 @@ section Orbit
 
 variable {σ R : Type*} [Finite σ] [CommSemiring R]
 
-/-- The finite set of distinct polynomials obtained by permuting the variables of `Φ`. -/
+/-- The finite set of distinct polynomials obtained by permuting the variables of {lean}`Φ`. -/
 noncomputable def renameOrbit (Φ : MvPolynomial σ R) : Finset (MvPolynomial σ R) :=
   (Set.finite_range fun e : Equiv.Perm σ => rename (⇑e) Φ).toFinset
 
@@ -123,7 +129,7 @@ theorem mem_renameOrbit (Φ Ψ : MvPolynomial σ R) :
     Ψ ∈ renameOrbit Φ ↔ ∃ e : Equiv.Perm σ, rename (⇑e) Φ = Ψ := by
   simp [renameOrbit]
 
-/-- **Orbit–stabilizer for invariants.** The rename-orbit of `Φ` has as many elements as the
+/-- *Orbit–stabilizer for invariants.* The rename-orbit of {lean}`Φ` has as many elements as the
 index of its stabilizer. -/
 theorem card_renameOrbit (Φ : MvPolynomial σ R) :
     (renameOrbit Φ).card = (renameStabilizer Φ).index := by
@@ -167,11 +173,12 @@ section Resolvent
 
 variable {σ R : Type*} [Finite σ] [CommRing R]
 
-/-- The universal resolvent of `Φ`, formed over the orbit obtained by permuting its variables. -/
+/-- The universal resolvent of {lean}`Φ`, formed over the orbit obtained by permuting its variables.
+-/
 noncomputable def universalResolvent (Φ : MvPolynomial σ R) : (MvPolynomial σ R)[X] :=
   ∏ Ψ ∈ renameOrbit Φ, (Polynomial.X - Polynomial.C Ψ)
 
-/-- The universal resolvent is the product of the monic linear factors `X - Ψ` attached to the
+/-- The universal resolvent is the product of the monic linear factors $`X - \Psi` attached to the
 elements of the rename-orbit. -/
 theorem universalResolvent_def (Φ : MvPolynomial σ R) :
     universalResolvent Φ = ∏ Ψ ∈ renameOrbit Φ, (Polynomial.X - Polynomial.C Ψ) := (rfl)

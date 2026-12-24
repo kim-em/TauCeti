@@ -11,82 +11,95 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
 public import TauCeti.RingTheory.RootsOfUnity.ZMod
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.TopologicallyFinitelyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `μ₂` coefficients as trivial `F₂` coefficients
+# The $`\mu_2` coefficients as trivial $`F_2` coefficients
 
-Let `K` be a field with `[Invertible (2 : K)]` and `G_K = AbsoluteGaloisGroup K`. This file
-identifies the Kummer coefficient module `μ₂ = μ₂(Kˢ)` of `TauCeti.Kummer` with the trivial `𝔽₂`
-coefficient object `TauCeti.trivialF2 G_K` of the profinite-cohomology layer.
+Let $`K` be a field with {name}`Invertible` $`2` in $`K` and $`G_K` the
+{name}`TauCeti.AbsoluteGaloisGroup` of $`K`. This file identifies the Kummer coefficient module
+$`\mu_2 = \mu_2(K^s)` of {module}`TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic` with
+the trivial $`\mathbb{F}_2` coefficient object $`\operatorname{trivialF2}(G_K)` of the
+profinite-cohomology layer.
 
-The identification is elementary: an element of `μ₂` is a root of unity `ζ` of a separable closure
-with `ζ ^ 2 = 1`, so `ζ` is `±1`, and `±1 ∈ K`, so the Galois action on `μ₂` is trivial
-(`TauCeti.mu2_smul_eq_self`). The value dictionary `TauCeti.mu2EquivZMod2` is the specialization of
-the general roots-of-unity dictionary `IsPrimitiveRoot.zmodEquivRootsOfUnity` of
-`TauCeti.RingTheory.RootsOfUnity.ZMod` at the primitive root `-1`, which is primitive at every
-characteristic other than `2` (`IsPrimitiveRoot.neg_one`); it sends `0` to `0` and `-1` to `1`,
-and its type pins it, because `ZMod 2` has no additive self-equivalence other than the identity,
-so sending `0` to `0` already determines it.
+The identification is elementary: an element of $`\mu_2` is a root of unity $`\zeta` of a separable
+closure with $`\zeta^2 = 1`, so $`\zeta` is $`\pm1`, and $`\pm1 \in K`, so the Galois action on
+$`\mu_2` is trivial ({forward}`TauCeti.mu2_smul_eq_self`). The value dictionary
+{forward}`TauCeti.mu2EquivZMod2` is the specialization of the general roots-of-unity dictionary
+{name}`IsPrimitiveRoot.zmodEquivRootsOfUnity` of {module}`TauCeti.RingTheory.RootsOfUnity.ZMod` at
+the primitive root $`-1`, which is primitive at every characteristic other than $`2`
+({name}`IsPrimitiveRoot.neg_one`); it sends $`0` to $`0` and $`-1` to $`1`, and its type pins it,
+because {lean}`ZMod 2` has no additive self-equivalence other than the identity, so sending $`0` to
+$`0` already determines it.
 
-Crossed with the universe lift of `TauCeti.trivialF2Equiv`, the value dictionary is an
-isomorphism of coefficient objects `TauCeti.kummerCoeffIsoTrivialF2` from the `KummerCoeff K 2`
-object of `TopRep ℤ G_K` to the trivial `𝔽₂` object, which is the coefficient object that
-degree-one continuous cohomology is written against here. Nothing here is specific to local
-fields: the action on `μ₂` is trivial over every field, and the hypothesis
-`[Invertible (2 : K)]` is what makes `1` and `-1` distinct, so that `μ₂` has two elements and the
-dictionary with `ZMod 2` exists at all. Over a field of characteristic `2` the second roots of
-unity are the single element `1 = -1`, which `ZMod 2` is not.
+Crossed with the universe lift of {name}`TauCeti.trivialF2Equiv`, the value dictionary is an
+isomorphism of coefficient objects {forward}`TauCeti.kummerCoeffIsoTrivialF2` from the
+{name}`TauCeti.KummerCoeff` of $`K` and $`2` object of $`\operatorname{TopRep}(\mathbb{Z}, G_K)` to
+the trivial $`\mathbb{F}_2` object, which is the coefficient object that degree-one continuous
+cohomology is written against here. Nothing here is specific to local fields: the action on $`\mu_2`
+is trivial over every field, and the hypothesis {name}`Invertible` $`2` in $`K` is what makes $`1`
+and $`-1` distinct, so that $`\mu_2` has two elements and the dictionary with {lean}`ZMod 2` exists
+at all. Over a field of characteristic $`2` the second roots of unity are the single element
+$`1 = -1`, which {lean}`ZMod 2` is not.
 
-The Kummer class `(a) ∈ H¹(G_K, 𝔽₂)` of a unit `a` is read in that trivial carrier, and
-`TauCeti.kummerSquareClassEquiv` identifies the square-class group `Kˣ ⧸ (Kˣ)²` with it by sending
-the class of `a` to `(a)`.
+The Kummer class $`(a) \in H^1(G_K, \mathbb{F}_2)` of a unit $`a` is read in that trivial carrier,
+and {forward}`TauCeti.kummerSquareClassEquiv` identifies the square-class group $`K^x / (K^x)^2`
+with it by sending the class of $`a` to $`(a)`.
 
 ## Main definitions
 
-* `TauCeti.mu2NegOne`: the element of `μ₂` represented by `-1`, that is `-1` read as a `2`nd root
-  of unity; it is the nontrivial element of `μ₂` when `[Invertible (2 : K)]` holds.
-* `TauCeti.mu2EquivZMod2`: the value dictionary `μ₂ ≃+ ZMod 2`.
-* `TauCeti.kummerCoeffEquiv`: the same dictionary, crossed with the universe lift, as an additive
-  equivalence of the coefficient carriers `KummerCoeff K 2 ≃+ (trivialF2 G_K).V`.
-* `TauCeti.kummerCoeffIsoTrivialF2`: the isomorphism of coefficient objects
-  `ofDiscreteModule ℤ G_K (KummerCoeff K 2) ≅ trivialF2 G_K`, whose application rules
-  `TauCeti.kummerCoeffIsoTrivialF2_hom_apply` and
-  `TauCeti.kummerCoeffIsoTrivialF2_inv_apply` are the value dictionary and its inverse.
-* `TauCeti.trivialF2ToMu2`: the inverse dictionary `𝔽₂ → μ₂` as a `G_K`-equivariant map.
-* `TauCeti.kummerClass`: the Kummer class `(a) ∈ H¹(G_K, 𝔽₂)` of a unit, read in the
-  `trivialF2 G_K` carrier.
-* `TauCeti.kummerCocycleModTwo` and `TauCeti.kummerCocycleModTwoClass`: the explicit
-  `𝔽₂`-valued Kummer cocycle of a chosen square root and its cohomology class.
-* `TauCeti.kummerSquareClassEquiv`: the Kummer isomorphism on the square-class group
-  `Kˣ ⧸ (Kˣ)²`, an additive equivalence with `H¹(G_K, 𝔽₂)`.
+* {forward}`TauCeti.mu2NegOne`: the element of $`\mu_2` represented by $`-1`, that is $`-1` read as
+  a $`2`nd root of unity; it is the nontrivial element of $`\mu_2` when {name}`Invertible` $`2` in
+  $`K` holds.
+* {forward}`TauCeti.mu2EquivZMod2`: the value dictionary an additive equivalence from $`\mu_2` to
+  {lean}`ZMod 2`.
+* {forward}`TauCeti.kummerCoeffEquiv`: the same dictionary, crossed with the universe lift, as an
+  additive equivalence of the coefficient carriers
+  $`\operatorname{KummerCoeff}(K, 2) \simeq_{+} \operatorname{trivialF2}(G_K).V`.
+* {forward}`TauCeti.kummerCoeffIsoTrivialF2`: the isomorphism of coefficient objects
+  $`\operatorname{ofDiscreteModule}(\mathbb{Z}, G_K, \operatorname{KummerCoeff}(K, 2)) \cong \operatorname{trivialF2}(G_K)`,
+  whose application rules {forward}`TauCeti.kummerCoeffIsoTrivialF2_hom_apply` and
+  {forward}`TauCeti.kummerCoeffIsoTrivialF2_inv_apply` are the value dictionary and its inverse.
+* {forward}`TauCeti.trivialF2ToMu2`: the inverse dictionary $`\mathbb{F}_2 \to \mu_2` as a
+  $`G_K`-equivariant map.
+* {forward}`TauCeti.kummerClass`: the Kummer class $`(a) \in H^1(G_K, \mathbb{F}_2)` of a unit, read
+  in the $`\operatorname{trivialF2}(G_K)` carrier.
+* {forward}`TauCeti.kummerCocycleModTwo` and {forward}`TauCeti.kummerCocycleModTwoClass`: the
+  explicit $`\mathbb{F}_2`-valued Kummer cocycle of a chosen square root and its cohomology class.
+* {forward}`TauCeti.kummerSquareClassEquiv`: the Kummer isomorphism on the square-class group
+  $`K^x / (K^x)^2`, an additive equivalence with $`H^1(G_K, \mathbb{F}_2)`.
 
 ## Main results
 
-* `TauCeti.toMul_eq_one_or_neg_one` and `TauCeti.eq_zero_or_eq_mu2NegOne`: the `2`nd roots of
-  unity of a separable closure are `1` and `-1`, so an element of `μ₂` is `0` or `mu2NegOne`.
-* `TauCeti.mu2NegOne_ne_zero`: the two elements of `μ₂` are distinct, because `2` is invertible
-  in `K`.
-* `TauCeti.mu2EquivZMod2_apply_mu2NegOne`, `TauCeti.mu2EquivZMod2_eq_one_iff`: the value
-  dictionary on the nontrivial element of `μ₂`.
-* `TauCeti.mu2_smul_eq_self`: the Galois action on `μ₂` is trivial.
-* `TauCeti.kummerClass_one` and `TauCeti.kummerClass_mul`: the Kummer class of a unit is a
-  homomorphism from `Kˣ` into `H¹(G_K, 𝔽₂)` written additively.
-* `TauCeti.mu2EquivZMod2_kummerCocycle` and `TauCeti.kummerCocycleModTwo_apply`: the Kummer
-  cocycle, read in `ZMod 2`, is `0` when a Galois element fixes the chosen square root and `1`
-  otherwise.
-* `TauCeti.kummerCocycleModTwoClass_eq_explicitCoeff1Equiv`: the explicit mod-two cocycle class
-  is the generic Kummer cocycle class read through the coefficient dictionary `μ₂ ≃ 𝔽₂`.
-* `TauCeti.kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq`: that explicit class is the canonical
-  Kummer class, under the degree-one comparison with continuous cohomology.
-* `TauCeti.kummerClass_eq_zero_iff_square`: the Kummer class of a unit of `Kˣ` vanishes exactly
-  at the squares in `Kˣ`.
-* `TauCeti.kummerSquareClassEquiv_squareClass`: a square class is sent to the Kummer class of
-  any of its representatives.
-* `TauCeti.kummerClass_eq_kummerClass_iff_isSquare_mul`: two units have the same Kummer class
-  exactly when their product is a square.
-* `TauCeti.finite_squareClassGroup_of_isTopologicallyFinitelyGenerated`: a field with `2 ≠ 0`
-  whose absolute Galois group is topologically finitely generated has finitely many square
-  classes.
+* {forward}`TauCeti.toMul_eq_one_or_neg_one` and {forward}`TauCeti.eq_zero_or_eq_mu2NegOne`: the
+  $`2`nd roots of unity of a separable closure are $`1` and $`-1`, so an element of $`\mu_2` is $`0`
+  or {forward (full := TauCeti.mu2NegOne)}`mu2NegOne`.
+* {forward}`TauCeti.mu2NegOne_ne_zero`: the two elements of $`\mu_2` are distinct, because $`2` is
+  invertible in $`K`.
+* {forward}`TauCeti.mu2EquivZMod2_apply_mu2NegOne`, {forward}`TauCeti.mu2EquivZMod2_eq_one_iff`: the
+  value dictionary on the nontrivial element of $`\mu_2`.
+* {forward}`TauCeti.mu2_smul_eq_self`: the Galois action on $`\mu_2` is trivial.
+* {forward}`TauCeti.kummerClass_one` and {forward}`TauCeti.kummerClass_mul`: the Kummer class of a
+  unit is a homomorphism from $`K^x` into $`H^1(G_K, \mathbb{F}_2)` written additively.
+* {forward}`TauCeti.mu2EquivZMod2_kummerCocycle` and {forward}`TauCeti.kummerCocycleModTwo_apply`:
+  the Kummer cocycle, read in {lean}`ZMod 2`, is $`0` when a Galois element fixes the chosen square
+  root and $`1` otherwise.
+* {forward}`TauCeti.kummerCocycleModTwoClass_eq_explicitCoeff1Equiv`: the explicit mod-two cocycle
+  class is the generic Kummer cocycle class read through the coefficient dictionary
+  $`\mu_2 \simeq \mathbb{F}_2`.
+* {forward}`TauCeti.kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq`: that explicit class is the
+  canonical Kummer class, under the degree-one comparison with continuous cohomology.
+* {forward}`TauCeti.kummerClass_eq_zero_iff_square`: the Kummer class of a unit of $`K^x` vanishes
+  exactly at the squares in $`K^x`.
+* {forward}`TauCeti.kummerSquareClassEquiv_squareClass`: a square class is sent to the Kummer class
+  of any of its representatives.
+* {forward}`TauCeti.kummerClass_eq_kummerClass_iff_isSquare_mul`: two units have the same Kummer
+  class exactly when their product is a square.
+* {forward}`TauCeti.finite_squareClassGroup_of_isTopologicallyFinitelyGenerated`: a field with
+  $`2 \ne 0` whose absolute Galois group is topologically finitely generated has finitely many
+  square classes.
 -/
 
 public section
@@ -103,25 +116,25 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-! ### The elements of `μ₂` -/
+/-! ### The elements of $`\mu_2` -/
 
-/-- The element of `μ₂` represented by `-1`, that is `-1` read as a `2`nd root of unity in a
-separable closure of the base field. It is the nontrivial element of `μ₂` when `2` is invertible in
-`K` (`TauCeti.mu2NegOne_ne_zero`); in characteristic two `-1 = 1`, and then it is the element `0`
-of `μ₂`. -/
+/-- The element of $`\mu_2` represented by $`-1`, that is $`-1` read as a $`2`nd root of unity in a
+separable closure of the base field. It is the nontrivial element of $`\mu_2` when $`2` is
+invertible in {lean}`K` ({forward}`TauCeti.mu2NegOne_ne_zero`); in characteristic two $`-1 = 1`, and
+then it is the element $`0` of $`\mu_2`. -/
 noncomputable def mu2NegOne : KummerCoeff K 2 :=
   Additive.ofMul (rootsOfUnity.mkOfPowEq (-1 : (SeparableClosure K)) (by simp))
 
-/-- The underlying unit of `TauCeti.mu2NegOne` is `-1`, so `mu2NegOne` is exactly `-1` read
-as a `2`nd root of unity in a separable closure of the base field. -/
+/-- The underlying unit of {name}`TauCeti.mu2NegOne` is $`-1`, so {name}`mu2NegOne` is exactly $`-1`
+read as a $`2`nd root of unity in a separable closure of the base field. -/
 @[simp]
 theorem toMul_mu2NegOne : mu2NegOne.toMul.val = (-1 : (SeparableClosure K)ˣ) :=
   Units.ext (by simp [mu2NegOne])
 
-/-- **The `2`nd roots of unity of a separable closure are `1` and `-1`**: `ζ ^ 2 = 1` in a field
-forces `ζ = 1` or `ζ = -1`. No hypothesis on the characteristic is needed here: in characteristic
-two the two values coincide (`-1 = 1`), which is why the two roots are shown to be *distinct* only
-under `[Invertible (2 : K)]` (`TauCeti.mu2NegOne_ne_zero`). -/
+/-- *The $`2`nd roots of unity of a separable closure are $`1` and $`-1`*: $`\zeta^2 = 1` in a field
+forces $`\zeta = 1` or $`\zeta = -1`. No hypothesis on the characteristic is needed here: in
+characteristic two the two values coincide ($`-1 = 1`), which is why the two roots are shown to be
+_distinct_ only under {lean}`[Invertible (2 : K)]` ({forward}`TauCeti.mu2NegOne_ne_zero`). -/
 theorem toMul_eq_one_or_neg_one (x : KummerCoeff K 2) :
     x.toMul = 1 ∨ x.toMul.val = -1 := by
   have hu : (x.toMul.val : (SeparableClosure K)ˣ) ^ 2 = 1 :=
@@ -130,15 +143,15 @@ theorem toMul_eq_one_or_neg_one (x : KummerCoeff K 2) :
   · exact Or.inl (Subtype.ext (Units.ext h))
   · exact Or.inr (Units.ext h)
 
-/-- An element of `μ₂` is `0` or `-1`. -/
+/-- An element of $`\mu_2` is $`0` or $`-1`. -/
 theorem eq_zero_or_eq_mu2NegOne (x : KummerCoeff K 2) :
     x = 0 ∨ x = mu2NegOne := by
   rcases toMul_eq_one_or_neg_one x with h | h
   · exact Or.inl (Additive.toMul.injective h)
   · exact Or.inr (Additive.toMul.injective (Subtype.ext (h.trans toMul_mu2NegOne.symm)))
 
-/-- The separable closure of a field in which `2` is invertible does not have characteristic `2`:
-`2` would then vanish in it, and it does not, because the algebra map into it is injective. -/
+/-- The separable closure of a field in which $`2` is invertible does not have characteristic $`2`:
+$`2` would then vanish in it, and it does not, because the algebra map into it is injective. -/
 private theorem ringChar_ne_two [Invertible (2 : K)] : ringChar (SeparableClosure K) ≠ 2 := by
   intro h
   have hz : (2 : (SeparableClosure K)) = 0 :=
@@ -146,12 +159,12 @@ private theorem ringChar_ne_two [Invertible (2 : K)] : ringChar (SeparableClosur
   exact (map_ne_zero (algebraMap K (SeparableClosure K)) (a := (2 : K))).mpr
     (Invertible.ne_zero (2 : K)) hz
 
-/-- `-1` is not `1` in a separable closure of a field in which `2` is invertible: its
-characteristic is not `2`, and characteristic `≠ 2` is what separates `-1` from `1`. -/
+/-- $`-1` is not $`1` in a separable closure of a field in which $`2` is invertible: its
+characteristic is not $`2`, and characteristic $`\ne 2` is what separates $`-1` from $`1`. -/
 private theorem neg_one_ne_one [Invertible (2 : K)] : (-1 : (SeparableClosure K)) ≠ 1 :=
   Ring.neg_one_ne_one_of_char_ne_two ringChar_ne_two
 
-/-- The two elements of `μ₂` are distinct, because `2` is invertible in the base field. -/
+/-- The two elements of $`\mu_2` are distinct, because $`2` is invertible in the base field. -/
 theorem mu2NegOne_ne_zero [Invertible (2 : K)] : mu2NegOne ≠ (0 : KummerCoeff K 2) := by
   intro h
   have h1 : (-1 : (SeparableClosure K)ˣ) = 1 := by
@@ -162,11 +175,12 @@ theorem mu2NegOne_ne_zero [Invertible (2 : K)] : mu2NegOne ≠ (0 : KummerCoeff 
 
 variable (K)
 
-/-- **The Galois action on `μ₂` is trivial.** Every `2`nd root of unity in a separable closure is
-`±1` (TauCeti.toMul_eq_one_or_neg_one), hence lies in the base field and is fixed by `G_K`. This
-is what makes the Kummer coefficients at `n = 2` isomorphic to the trivial `F₂` coefficient
-object, whereas the action on `μₙ` for `n > 2` is not trivial in general. It is a statement about
-a field in any characteristic: the hypothesis `[Invertible (2 : K)]` is what tells the two roots
+/-- *The Galois action on $`\mu_2` is trivial.* Every $`2`nd root of unity in a separable closure
+is $`\pm 1` ({name}`TauCeti.toMul_eq_one_or_neg_one`), hence lies in the base field and is fixed
+by $`G_K`. This is what makes the Kummer coefficients at $`n = 2` isomorphic to the trivial
+$`\mathbb{F}_2` coefficient object, whereas the action on $`\mu_n` for $`n > 2` is not trivial in
+general. It is a statement about a field in any characteristic: the hypothesis
+{lean}`[Invertible (2 : K)]` is what tells the two roots
 apart, not what triviality of the action needs. -/
 @[simp]
 theorem mu2_smul_eq_self (g : AbsoluteGaloisGroup K) (x : KummerCoeff K 2) :
@@ -178,28 +192,29 @@ theorem mu2_smul_eq_self (g : AbsoluteGaloisGroup K) (x : KummerCoeff K 2) :
 
 variable [Invertible (2 : K)]
 
-/-- **`-1` is a primitive `2`nd root of unity in a separable closure**: this is Mathlib's
-`IsPrimitiveRoot.neg_one`, read at the characteristic of the separable closure, which is not `2`
-because `2` is invertible in the base field, and transferred to the units by
-`IsPrimitiveRoot.coe_units_iff`. It is what makes the value dictionary the specialization of the
-general roots-of-unity equivalence `IsPrimitiveRoot.zmodEquivRootsOfUnity` of
-`TauCeti.RingTheory.RootsOfUnity.ZMod` rather than a hand-built one. -/
+/-- *$`-1` is a primitive $`2`nd root of unity in a separable closure*: this is Mathlib's
+{name}`IsPrimitiveRoot.neg_one`, read at the characteristic of the separable closure, which is not
+$`2` because $`2` is invertible in the base field, and transferred to the units by
+{name}`IsPrimitiveRoot.coe_units_iff`. It is what makes the value dictionary the specialization of
+the general roots-of-unity equivalence {name}`IsPrimitiveRoot.zmodEquivRootsOfUnity` of
+{module}`TauCeti.RingTheory.RootsOfUnity.ZMod` rather than a hand-built one. -/
 private theorem isPrimitiveRoot_mu2NegOne : IsPrimitiveRoot (-1 : (SeparableClosure K)ˣ) 2 := by
   have h : IsPrimitiveRoot (-1 : (SeparableClosure K)) 2 :=
     IsPrimitiveRoot.neg_one (p := ringChar (SeparableClosure K)) (h := ringChar.of_eq rfl)
       ringChar_ne_two
   exact IsPrimitiveRoot.coe_units_iff.mp h
 
-/-- **The `μ₂` coefficient module is `ZMod 2`**, as an additive group: it is the specialization of
-`IsPrimitiveRoot.zmodEquivRootsOfUnity` at the primitive root `-1` (`IsPrimitiveRoot.neg_one`,
-since the characteristic of `Kˢ` is not `2` when `2` is invertible in `K`), read backwards. The
-generator is canonical: it is the nontrivial element `-1` of `μ₂`, so the dictionary sends `0` to
-`0` and `-1` to `1`, and there is only one additive equivalence `ZMod 2 ≃+ ZMod 2`. -/
+/-- *The $`\mu_2` coefficient module is {lean}`ZMod 2`*, as an additive group: it is the
+specialization of {name}`IsPrimitiveRoot.zmodEquivRootsOfUnity` at the primitive root $`-1`
+({name}`IsPrimitiveRoot.neg_one`, since the characteristic of $`K^s` is not $`2` when $`2` is
+invertible in {lean}`K`), read backwards. The generator is canonical: it is the nontrivial element
+$`-1` of $`\mu_2`, so the dictionary sends $`0` to $`0` and $`-1` to $`1`, and there is only one
+additive equivalence {lean}`ZMod 2 ≃+ ZMod 2`. -/
 noncomputable def mu2EquivZMod2 : KummerCoeff K 2 ≃+ ZMod 2 :=
   (isPrimitiveRoot_mu2NegOne K).zmodEquivRootsOfUnity.symm
 
-/-- The value dictionary sends the nontrivial element of `μ₂` to `1`, read at the exponent
-`1` from the inverse rule `IsPrimitiveRoot.zmodEquivRootsOfUnity_symm_apply_pow`. -/
+/-- The value dictionary sends the nontrivial element of $`\mu_2` to $`1`, read at the exponent
+$`1` from the inverse rule {name}`IsPrimitiveRoot.zmodEquivRootsOfUnity_symm_apply_pow`. -/
 @[simp]
 theorem mu2EquivZMod2_apply_mu2NegOne : mu2EquivZMod2 K mu2NegOne = 1 := by
   -- `mu2NegOne` is `-1` read as a `2`nd root of unity, so it is the element `ζ ^ 1` that the
@@ -211,8 +226,8 @@ theorem mu2EquivZMod2_apply_mu2NegOne : mu2EquivZMod2 K mu2NegOne = 1 := by
     (isPrimitiveRoot_mu2NegOne K).zmodEquivRootsOfUnity_symm_apply_pow (1 : ℕ) (by simp)
   rw [mu2EquivZMod2, ← hone, hone', Nat.cast_one]
 
-/-- The value dictionary sends an element of `μ₂` to `1` exactly when it is the nontrivial
-element: the dictionary is an equivalence, and it sends `mu2NegOne` to `1`. -/
+/-- The value dictionary sends an element of $`\mu_2` to $`1` exactly when it is the nontrivial
+element: the dictionary is an equivalence, and it sends {name}`mu2NegOne` to $`1`. -/
 @[simp]
 theorem mu2EquivZMod2_eq_one_iff (x : KummerCoeff K 2) :
     mu2EquivZMod2 K x = 1 ↔ x = mu2NegOne := by
@@ -222,10 +237,11 @@ theorem mu2EquivZMod2_eq_one_iff (x : KummerCoeff K 2) :
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **The coefficient carriers of `μ₂` and of the trivial `𝔽₂` object are the same additive
-group.** This is `TauCeti.mu2EquivZMod2` crossed with the universe lift of
-`TauCeti.trivialF2Equiv`; it is the dictionary read on carriers, and
-`TauCeti.kummerCoeffIsoTrivialF2` is the same dictionary read in the category `TopRep ℤ G_K`. -/
+/-- *The coefficient carriers of $`\mu_2` and of the trivial $`\mathbb{F}_2` object are the same
+additive group.* This is {name}`TauCeti.mu2EquivZMod2` crossed with the universe lift of
+{name}`TauCeti.trivialF2Equiv`; it is the dictionary read on carriers, and
+{forward}`TauCeti.kummerCoeffIsoTrivialF2` is the same dictionary read in the category
+$`\operatorname{TopRep}(\mathbb{Z}, G_K)`. -/
 noncomputable def kummerCoeffEquiv :
     KummerCoeff K 2 ≃+ (trivialF2 (AbsoluteGaloisGroup K)).V :=
   (mu2EquivZMod2 K).trans (trivialF2Equiv (AbsoluteGaloisGroup K)).symm
@@ -247,16 +263,16 @@ theorem kummerCoeffEquiv_symm_apply (b : (trivialF2 (AbsoluteGaloisGroup K)).V) 
     Equiv.symm_symm_apply (trivialF2Equiv (AbsoluteGaloisGroup K)).toEquiv b
   rw [hsymm]
 
-/-- The dictionary is `G_K`-equivariant, the two sides being the trivial action. -/
+/-- The dictionary is $`G_K`-equivariant, the two sides being the trivial action. -/
 theorem kummerCoeffEquiv_equivariant (g : AbsoluteGaloisGroup K) (x : KummerCoeff K 2) :
     kummerCoeffEquiv K (g • x) = g • kummerCoeffEquiv K x := by
   simp only [kummerCoeffEquiv_apply, mu2_smul_eq_self,
     TopRep.distribMulAction_smul, trivialF2_ρ_apply_apply]
 
-/-- The coefficient dictionary read as a morphism of coefficient objects: the additive
-equivalence `TauCeti.kummerCoeffEquiv` is `G_K`-equivariant, because the Galois action on `μ₂` is
-trivial (`TauCeti.kummerCoeffEquiv_equivariant`) and the action on `TauCeti.trivialF2` is trivial
-as well. -/
+/-- The coefficient dictionary read as a morphism of coefficient objects: the additive equivalence
+{name}`TauCeti.kummerCoeffEquiv` is $`G_K`-equivariant, because the Galois action on $`\mu_2` is
+trivial ({name}`TauCeti.kummerCoeffEquiv_equivariant`) and the action on {name}`TauCeti.trivialF2`
+is trivial as well. -/
 private noncomputable def kummerCoeffToTrivialF2 :
     ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K 2) ⟶
       ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (trivialF2 (AbsoluteGaloisGroup K)).V :=
@@ -266,12 +282,13 @@ private theorem kummerCoeffToTrivialF2_apply (x : KummerCoeff K 2) :
     (kummerCoeffToTrivialF2 K) x = kummerCoeffEquiv K x :=
   ofDiscreteModuleMap_hom_apply _ _ _
 
-/-- **The Kummer coefficients at `n = 2` and the trivial `𝔽₂` coefficient object are the same
-coefficient object.** The isomorphism is the value dictionary of `TauCeti.mu2EquivZMod2`, crossed
-with the universe lift of `TauCeti.trivialF2Equiv`, and it is a morphism of coefficient objects
-because the Galois action on `μ₂` is trivial (`TauCeti.mu2_smul_eq_self`). The target is the
-trivial `𝔽₂` object itself, `TauCeti.kummerClass` is that isomorphism read on degree-one continuous
-cohomology, and its two application rules below are the value dictionary and its inverse. -/
+/-- *The Kummer coefficients at $`n = 2` and the trivial $`\mathbb{F}_2` coefficient object are the
+same coefficient object.* The isomorphism is the value dictionary of {name}`TauCeti.mu2EquivZMod2`,
+crossed with the universe lift of {name}`TauCeti.trivialF2Equiv`, and it is a morphism of
+coefficient objects because the Galois action on $`\mu_2` is trivial
+({name}`TauCeti.mu2_smul_eq_self`). The target is the trivial $`\mathbb{F}_2` object itself,
+{forward}`TauCeti.kummerClass` is that isomorphism read on degree-one continuous cohomology, and its
+two application rules below are the value dictionary and its inverse. -/
 noncomputable def kummerCoeffIsoTrivialF2 :
     ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K 2) ≅
       trivialF2 (AbsoluteGaloisGroup K) :=
@@ -279,9 +296,9 @@ noncomputable def kummerCoeffIsoTrivialF2 :
     (kummerCoeffEquiv_equivariant K)).trans
     (eqToIso (ofDiscreteModule_trivialF2 (AbsoluteGaloisGroup K)))
 
-/-- The coefficient isomorphism `TauCeti.kummerCoeffIsoTrivialF2` is the coefficient dictionary
-`TauCeti.kummerCoeffToTrivialF2` followed by the transport of
-`TauCeti.ofDiscreteModule_trivialF2`. -/
+/-- The coefficient isomorphism {name}`TauCeti.kummerCoeffIsoTrivialF2` is the coefficient
+dictionary {name}`TauCeti.kummerCoeffToTrivialF2` followed by the transport of
+{name}`TauCeti.ofDiscreteModule_trivialF2`. -/
 private theorem kummerCoeffIsoTrivialF2_hom :
     (kummerCoeffIsoTrivialF2 K).hom =
       kummerCoeffToTrivialF2 K ≫ eqToHom (ofDiscreteModule_trivialF2 (AbsoluteGaloisGroup K)) :=
@@ -289,7 +306,7 @@ private theorem kummerCoeffIsoTrivialF2_hom :
     (ofDiscreteModuleIso_hom (kummerCoeffEquiv K).toIntLinearEquiv
       (kummerCoeffEquiv_equivariant K))
 
-/-- **The isomorphism reads on carriers as the value dictionary.** -/
+/-- *The isomorphism reads on carriers as the value dictionary.* -/
 @[simp]
 theorem kummerCoeffIsoTrivialF2_hom_apply (x : KummerCoeff K 2) :
     (kummerCoeffIsoTrivialF2 K).hom x = kummerCoeffEquiv K x := by
@@ -301,7 +318,7 @@ theorem kummerCoeffIsoTrivialF2_hom_apply (x : KummerCoeff K 2) :
     ((kummerCoeffToTrivialF2 K) x) = kummerCoeffEquiv K x
   rw [kummerCoeffToTrivialF2_apply, eqToHom_ofDiscreteModule_trivialF2_apply]
 
-/-- **The inverse isomorphism reads on carriers as the inverse value dictionary.** -/
+/-- *The inverse isomorphism reads on carriers as the inverse value dictionary.* -/
 @[simp]
 theorem kummerCoeffIsoTrivialF2_inv_apply (b : (trivialF2 (AbsoluteGaloisGroup K)).V) :
     (kummerCoeffIsoTrivialF2 K).inv b = (kummerCoeffEquiv K).symm b := by
@@ -313,8 +330,9 @@ theorem kummerCoeffIsoTrivialF2_inv_apply (b : (trivialF2 (AbsoluteGaloisGroup K
   rw [eqToIso.inv, eqToHom_ofDiscreteModule_trivialF2_symm_apply]
   exact ofDiscreteModuleIso_inv_hom_apply _ _ _
 
-/-- **The inverse coefficient dictionary `𝔽₂ ≃ μ₂` as a `G_K`-equivariant map.** It is
-`(kummerCoeffEquiv K).symm`, equivariant because the Galois action on `μ₂` is trivial. -/
+/-- *The inverse coefficient dictionary $`\mathbb{F}_2 \simeq \mu_2` as a $`G_K`-equivariant map.*
+It is {lean}`(kummerCoeffEquiv K).symm`, equivariant because the Galois action on $`\mu_2` is
+trivial. -/
 noncomputable def trivialF2ToMu2 :
     (trivialF2 (AbsoluteGaloisGroup K)).V →+[AbsoluteGaloisGroup K] KummerCoeff K 2 :=
   { (kummerCoeffEquiv K).symm.toAddMonoidHom with
@@ -322,13 +340,13 @@ noncomputable def trivialF2ToMu2 :
       simp only [AddMonoidHom.toFun_eq_coe, AddEquiv.coe_toAddMonoidHom, MonoidHom.id_apply,
         mu2_smul_eq_self, TopRep.distribMulAction_smul, trivialF2_ρ_apply_apply] }
 
-/-- `TauCeti.trivialF2ToMu2` is the inverse coefficient dictionary. -/
+/-- {name}`TauCeti.trivialF2ToMu2` is the inverse coefficient dictionary. -/
 theorem trivialF2ToMu2_apply (b : (trivialF2 (AbsoluteGaloisGroup K)).V) :
     trivialF2ToMu2 K b = (kummerCoeffEquiv K).symm b :=
   (rfl)
 
-/-- The inverse of `TauCeti.kummerCoeffIsoTrivialF2`, read on the discrete module `𝔽₂`, is the
-coefficient map of `TauCeti.trivialF2ToMu2`. -/
+/-- The inverse of {name}`TauCeti.kummerCoeffIsoTrivialF2`, read on the discrete module
+$`\mathbb{F}_2`, is the coefficient map of {name}`TauCeti.trivialF2ToMu2`. -/
 theorem eqToHom_comp_kummerCoeffIsoTrivialF2_inv :
     eqToHom (ofDiscreteModule_trivialF2 (AbsoluteGaloisGroup K)) ≫
         (kummerCoeffIsoTrivialF2 K).inv =
@@ -345,8 +363,8 @@ theorem eqToHom_comp_kummerCoeffIsoTrivialF2_inv :
   rw [eqToHom_ofDiscreteModule_trivialF2_apply, kummerCoeffIsoTrivialF2_inv_apply]
   rfl
 
-/-- **The inverse coefficient dictionary in the multiplicative coefficients**: the element `0` of
-`𝔽₂` goes to `1` in `(Kˢ)ˣ`, and the element `1` goes to `-1`. -/
+/-- *The inverse coefficient dictionary in the multiplicative coefficients*: the element $`0` of
+$`\mathbb{F}_2` goes to $`1` in $`(K^s)^x`, and the element $`1` goes to $`-1`. -/
 theorem toMul_kummerCoeffIncl_trivialF2ToMu2 (b : (trivialF2 (AbsoluteGaloisGroup K)).V) :
     (kummerCoeffIncl K 2 (trivialF2ToMu2 K b)).toMul =
       if trivialF2Equiv (AbsoluteGaloisGroup K) b = 0 then 1 else -1 := by
@@ -360,17 +378,17 @@ theorem toMul_kummerCoeffIncl_trivialF2ToMu2 (b : (trivialF2 (AbsoluteGaloisGrou
 /-! ### The Kummer class of a unit -/
 
 /-- The degree-one map on continuous cohomology induced by the coefficient isomorphism
-`TauCeti.kummerCoeffIsoTrivialF2`, read off the image isomorphism the continuous-cohomology functor
-`TauCeti.ContinuousCohomology.continuousCohomologyFunctor` assigns to it. -/
+{name}`TauCeti.kummerCoeffIsoTrivialF2`, read off the image isomorphism the continuous-cohomology
+functor {name}`TauCeti.ContinuousCohomology.continuousCohomologyFunctor` assigns to it. -/
 noncomputable def kummerCohomMap :
     continuousCohomology 1 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K 2)) ⟶
       continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)) :=
   (ContinuousCohomology.continuousCohomologyFunctor ℤ (AbsoluteGaloisGroup K) 1).mapIso
     (kummerCoeffIsoTrivialF2 K) |>.hom
 
-/-- **`TauCeti.kummerCohomMap` factors through the coefficient map of the dictionary**: it is
-the coefficient map of `TauCeti.kummerCoeffToTrivialF2` followed by the transport of
-`TauCeti.ofDiscreteModule_trivialF2` on degree-one continuous cohomology. -/
+/-- *{name}`TauCeti.kummerCohomMap` factors through the coefficient map of the dictionary*: it is
+the coefficient map of {name}`TauCeti.kummerCoeffToTrivialF2` followed by the transport of
+{name}`TauCeti.ofDiscreteModule_trivialF2` on degree-one continuous cohomology. -/
 private theorem kummerCohomMap_eq_coeffMap_comp :
     kummerCohomMap K =
       ContinuousCohomology.coeffMap (kummerCoeffToTrivialF2 K) 1 ≫
@@ -380,11 +398,11 @@ private theorem kummerCohomMap_eq_coeffMap_comp :
     ContinuousCohomology.continuousCohomologyFunctor_map, kummerCoeffIsoTrivialF2_hom,
     ContinuousCohomology.coeffMap_comp, ContinuousCohomology.coeffMap_eqToHom]
 
-/-- **The coefficient isomorphism read on degree-one continuous cohomology, as an equivalence of
-additive groups**: the equivalence of additive groups that
-`TauCeti.ContinuousCohomology.continuousCohomologyFunctor` assigns to
-`TauCeti.kummerCoeffIsoTrivialF2`, read off the image isomorphism's own equivalence API rather
-than reassembled from the bijectivity of the morphism `TauCeti.kummerCohomMap`. -/
+/-- *The coefficient isomorphism read on degree-one continuous cohomology, as an equivalence of
+additive groups*: the equivalence of additive groups that
+{name}`TauCeti.ContinuousCohomology.continuousCohomologyFunctor` assigns to
+{name}`TauCeti.kummerCoeffIsoTrivialF2`, read off the image isomorphism's own equivalence API rather
+than reassembled from the bijectivity of the morphism {name}`TauCeti.kummerCohomMap`. -/
 private noncomputable def kummerCohomAddEquiv :
     continuousCohomology 1 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K 2)) ≃+
       continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)) :=
@@ -400,16 +418,16 @@ private theorem kummerCohomAddEquiv_apply
 
 variable {K}
 
-/-- **The Kummer class** `(a) ∈ H¹(G_K, 𝔽₂)` of a unit `a`: the canonical Kummer map
-`TauCeti.kummerMapCanonical` at `n = 2`, read through the coefficient-object isomorphism
-`TauCeti.kummerCoeffIsoTrivialF2`. -/
+/-- *The Kummer class* $`(a) \in H^1(G_K, \mathbb{F}_2)` of a unit {lean}`a`: the canonical Kummer
+map {name}`TauCeti.kummerMapCanonical` at $`n = 2`, read through the coefficient-object isomorphism
+{name}`TauCeti.kummerCoeffIsoTrivialF2`. -/
 noncomputable def kummerClass (a : Kˣ) :
     continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)) :=
   (kummerCohomMap K).hom
     (Multiplicative.toAdd (kummerMapCanonical K 2 (isUnit_of_invertible (2 : K)) a))
 
 /-- The Kummer class is the canonical Kummer map followed by the degree-one coefficient
-map from roots of unity to trivial `𝔽₂` coefficients. -/
+map from roots of unity to trivial $`\mathbb{F}_2` coefficients. -/
 theorem kummerClass_def (a : Kˣ) :
     kummerClass a = (kummerCohomMap K).hom
       (Multiplicative.toAdd (kummerMapCanonical K 2 (isUnit_of_invertible (2 : K)) a)) :=
@@ -417,32 +435,33 @@ theorem kummerClass_def (a : Kˣ) :
 
 variable (K)
 
-/-- **The Kummer class of `1` is the neutral element**: `TauCeti.kummerClass` is a homomorphism
-from `Kˣ` into `H¹(G_K, 𝔽₂)` written additively, paired with the multiplication law
-`TauCeti.kummerClass_mul`. -/
+/-- *The Kummer class of $`1` is the neutral element*: {name}`TauCeti.kummerClass` is a homomorphism
+from $`K^x` into $`H^1(G_K, \mathbb{F}_2)` written additively, paired with the multiplication law
+{forward}`TauCeti.kummerClass_mul`. -/
 @[simp]
 theorem kummerClass_one : kummerClass (1 : Kˣ) = 0 := by
   simp [kummerClass]
 
-/-- **The Kummer class of a product is the sum of the two Kummer classes**: the
+/-- *The Kummer class of a product is the sum of the two Kummer classes*: the
 multiplicative-to-additive law of the Kummer class, its identity law being
-`TauCeti.kummerClass_one`. -/
+{name}`TauCeti.kummerClass_one`. -/
 @[simp]
 theorem kummerClass_mul (a b : Kˣ) :
     kummerClass (a * b) = kummerClass a + kummerClass b := by
   simp [kummerClass]
 
-/-- Equality of units of a separable closure is decidable, classically. This is what lets the
-value formula `TauCeti.kummerCocycleModTwo_apply` be stated with an `if`; it carries no
+/-- Equality of units of a separable closure is decidable, classically. This is what lets the value
+formula {forward}`TauCeti.kummerCocycleModTwo_apply` be stated with an {tactic}`if`; it carries no
 mathematical content and is local to this file. -/
 -- Named rather than anonymous: Lean's generated name for the anonymous form carries an underscore
 -- (`instDecidableEqUnitsSeparableClosure_tauCeti`), which the `defsWithUnderscore` linter rejects.
 local instance instDecidableEqUnitsSeparableClosure : DecidableEq (SeparableClosure K)ˣ :=
   Classical.decEq _
 
-/-- **The `𝔽₂`-valued Kummer cocycle of a chosen square root.** If `α² = a`, this is
-the ratio cocycle `g ↦ g • α / α`, transported from `μ₂` to the trivial `𝔽₂` coefficient
-module. Its decoded values are computed by `TauCeti.kummerCocycleModTwo_apply`. -/
+/-- *The $`\mathbb{F}_2`-valued Kummer cocycle of a chosen square root.* If $`\alpha^2 = a`, this is
+the ratio cocycle $`g \mapsto g \cdot \alpha / \alpha`, transported from $`\mu_2` to the trivial
+$`\mathbb{F}_2` coefficient module. Its decoded values are computed by
+{forward}`TauCeti.kummerCocycleModTwo_apply`. -/
 noncomputable def kummerCocycleModTwo {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     Z1 (AbsoluteGaloisGroup K) (trivialF2 (AbsoluteGaloisGroup K)).V :=
@@ -452,8 +471,9 @@ noncomputable def kummerCocycleModTwo {a : Kˣ} {α : (SeparableClosure K)ˣ}
     continuous_of_discreteTopology (fun g x => by simp [kummerCoeffEquiv_apply])
     ⟨kummerCocycle hα, kummerCocycle_mem_Z1 hα⟩
 
-/-- **The value of the Kummer cocycle in `ZMod 2`.** The Kummer ratio `g • α / α` of a chosen
-square root `α` is `0` when `g` fixes `α` and `1` when it exchanges the two square roots. -/
+/-- *The value of the Kummer cocycle in {lean}`ZMod 2`.* The Kummer ratio $`g \cdot \alpha / \alpha`
+of a chosen square root {lean}`α` is $`0` when {lean}`g` fixes {lean}`α` and $`1` when it exchanges
+the two square roots. -/
 @[simp]
 theorem mu2EquivZMod2_kummerCocycle {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
@@ -475,8 +495,8 @@ theorem mu2EquivZMod2_kummerCocycle {a : Kˣ} {α : (SeparableClosure K)ˣ}
       · exact hz
     simp [hc]
 
-/-- **The square-root formula for the mod-two Kummer cocycle.** Its value at `g` is `0` when
-`g` fixes the chosen square root and `1` when it exchanges the two square roots. -/
+/-- *The square-root formula for the mod-two Kummer cocycle.* Its value at {lean}`g` is $`0` when
+{lean}`g` fixes the chosen square root and $`1` when it exchanges the two square roots. -/
 @[simp]
 theorem kummerCocycleModTwo_apply {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
@@ -493,7 +513,7 @@ theorem kummerCocycleModTwo_apply {a : Kˣ} {α : (SeparableClosure K)ˣ}
 
 /-- The explicit cohomology class of the mod-two Kummer cocycle attached to a chosen square
 root. It is independent of that choice because it is the coefficient transport of
-`TauCeti.kummerCocycleClass`. -/
+{name}`TauCeti.kummerCocycleClass`. -/
 noncomputable def kummerCocycleModTwoClass {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     H1 (AbsoluteGaloisGroup K) (trivialF2 (AbsoluteGaloisGroup K)).V :=
@@ -508,7 +528,7 @@ theorem kummerCocycleModTwoClass_def {a : Kˣ} {α : (SeparableClosure K)ˣ}
   (rfl)
 
 /-- The explicit mod-two cocycle class is the generic Kummer cocycle class transported along
-the coefficient equivalence `μ₂ ≃ 𝔽₂`. -/
+the coefficient equivalence $`\mu_2 \simeq \mathbb{F}_2`. -/
 theorem kummerCocycleModTwoClass_eq_explicitCoeff1Equiv {a : Kˣ} {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     kummerCocycleModTwoClass K hα =
@@ -546,7 +566,7 @@ theorem kummerCocycleModTwoClass_congr {a : Kˣ} {α β : (SeparableClosure K)ˣ
     kummerCocycleModTwoClass_eq_explicitCoeff1Equiv,
     kummerCocycleClass_congr hα hβ]
 
-/-- **The Kummer class of a unit vanishes exactly at the squares in `Kˣ`.** -/
+/-- *The Kummer class of a unit vanishes exactly at the squares in $`K^x`.* -/
 @[simp]
 theorem kummerClass_eq_zero_iff_square {a : Kˣ} :
     kummerClass a = 0 ↔ a ∈ Subgroup.square Kˣ := by
@@ -586,11 +606,13 @@ theorem kummerClass_eq_zero_iff_square {a : Kˣ} :
     rw [kummerClass, hzero]
     simp
 
-/-- **The degree-one comparison carries the coefficient dictionary to `TauCeti.kummerCohomMap`.**
-Reading the explicit coefficient equivalence `μ₂ ≃ 𝔽₂` on explicit `H¹` and then comparing with
-canonical continuous cohomology is the same as comparing first and then applying the map that
-`TauCeti.kummerCoeffIsoTrivialF2` induces; the trailing transport is the one of
-`TauCeti.ofDiscreteModule_trivialF2`, which `kummerCoeffIsoTrivialF2` absorbs into its target. -/
+/-- *The degree-one comparison carries the coefficient dictionary to
+{name}`TauCeti.kummerCohomMap`.* Reading the explicit coefficient equivalence
+$`\mu_2 \simeq \mathbb{F}_2` on explicit $`H^1` and then comparing with canonical continuous
+cohomology is the same as comparing first and then applying the map that
+{name}`TauCeti.kummerCoeffIsoTrivialF2` induces; the trailing transport is the one of
+{name}`TauCeti.ofDiscreteModule_trivialF2`, which {name}`kummerCoeffIsoTrivialF2` absorbs into its
+target. -/
 theorem kummerCohomMap_explicitH1 (x : H1 (AbsoluteGaloisGroup K) (KummerCoeff K 2)) :
     (kummerCohomMap K).hom
         (explicitH1AddEquivContinuousCohomology (AbsoluteGaloisGroup K) (KummerCoeff K 2) x) =
@@ -624,11 +646,12 @@ theorem kummerCohomMap_explicitH1 (x : H1 (AbsoluteGaloisGroup K) (KummerCoeff K
         (KummerCoeff K 2) { (kummerCoeffEquiv K).toAddMonoidHom with
           map_smul' := kummerCoeffEquiv_equivariant K } continuous_of_discreteTopology) x)).symm
 
-/-- **The mod-two Kummer class is the explicit mod-two cocycle class of any square root.**
-If `α² = a`, the class `TauCeti.kummerCocycleModTwoClass` of the `𝔽₂`-valued cocycle
-`g ↦ g • α / α` becomes the Kummer class `(a)` under the degree-one comparison with canonical
-continuous cohomology, followed by the transport of `TauCeti.ofDiscreteModule_trivialF2` that
-identifies the coefficient object of the comparison with `TauCeti.trivialF2` itself. -/
+/-- *The mod-two Kummer class is the explicit mod-two cocycle class of any square root.* If
+$`\alpha^2 = a`, the class {name}`TauCeti.kummerCocycleModTwoClass` of the $`\mathbb{F}_2`-valued
+cocycle $`g \mapsto g \cdot \alpha / \alpha` becomes the Kummer class $`(a)` under the degree-one
+comparison with canonical continuous cohomology, followed by the transport of
+{name}`TauCeti.ofDiscreteModule_trivialF2` that identifies the coefficient object of the comparison
+with {name}`TauCeti.trivialF2` itself. -/
 theorem kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq (a : Kˣ) (α : (SeparableClosure K)ˣ)
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     kummerClass a =
@@ -643,11 +666,12 @@ theorem kummerClass_eq_kummerCocycleModTwoClass_of_sq_eq (a : Kˣ) (α : (Separa
 
 /-! ### The Kummer isomorphism on square classes -/
 
-/-- **The literal square-class quotient is the power-class quotient at `n = 2`**: the subgroup of
-`n`th powers is at `n = 2` the subgroup of squares, so `TauCeti.MultiplicativeSquareClassGroup K`,
-the literal quotient `Kˣ ⧸ (Kˣ)²`, is the quotient `TauCeti.powerClassQuotient Kˣ 2` that
-`TauCeti.kummerIso` is stated on. The two subgroups are compared through their two descriptions of
-their elements, the squares and the `n`th powers at `n = 2` (`TauCeti.mem_powerSubgroup_iff`). -/
+/-- *The literal square-class quotient is the power-class quotient at $`n = 2`*: the subgroup of
+$`n`th powers is at $`n = 2` the subgroup of squares, so
+{lean}`TauCeti.MultiplicativeSquareClassGroup K`, the literal quotient $`K^x / (K^x)^2`, is the
+quotient {lean}`TauCeti.powerClassQuotient Kˣ 2` that {name}`TauCeti.kummerIso` is stated on. The
+two subgroups are compared through their two descriptions of their elements, the squares and the
+$`n`th powers at $`n = 2` ({name}`TauCeti.mem_powerSubgroup_iff`). -/
 private noncomputable def squareClassQuotientEquiv :
     MultiplicativeSquareClassGroup K ≃* powerClassQuotient Kˣ 2 :=
   QuotientGroup.quotientMulEquivOfEq (by
@@ -663,18 +687,18 @@ private noncomputable def squareClassQuotientEquiv :
 
 omit [Invertible (2 : K)] in
 /-- The literal square-class quotient is the identity on representatives: the application rule of
-`TauCeti.squareClassQuotientEquiv` on the class of a unit, which is how `TauCeti.kummerIso` is
-read on a representative. -/
+{name}`TauCeti.squareClassQuotientEquiv` on the class of a unit, which is how
+{name}`TauCeti.kummerIso` is read on a representative. -/
 @[simp]
 private theorem squareClassQuotientEquiv_mk (a : Kˣ) :
     squareClassQuotientEquiv K (QuotientGroup.mk a) = QuotientGroup.mk a :=
   QuotientGroup.quotientMulEquivOfEq_mk _ a
 
 omit [Invertible (2 : K)] in
-/-- The canonical equivalence reads the square class of `a` back to the class of `a` in
-`TauCeti.MultiplicativeSquareClassGroup K`: the application rule of
-`TauCeti.multiplicativeSquareClassEquiv` on its own value, in the direction that leaves the additive
-square-class group for the literal quotient. -/
+/-- The canonical equivalence reads the square class of {lean}`a` back to the class of {lean}`a` in
+{lean}`TauCeti.MultiplicativeSquareClassGroup K`: the application rule of
+{name}`TauCeti.multiplicativeSquareClassEquiv` on its own value, in the direction that leaves the
+additive square-class group for the literal quotient. -/
 @[simp]
 private theorem multiplicativeSquareClassEquiv_symm_mk (a : Kˣ) :
     (multiplicativeSquareClassEquiv (K := K)).symm (Multiplicative.ofAdd (squareClass a))
@@ -682,10 +706,11 @@ private theorem multiplicativeSquareClassEquiv_symm_mk (a : Kˣ) :
   rw [← multiplicativeSquareClassEquiv_mk a]
   exact MulEquiv.symm_apply_apply _ _
 
-/-- **The Kummer isomorphism on square classes**, into the explicit `H¹(G_K, μ₂)`: the generic
-Kummer isomorphism `TauCeti.kummerIso` at `n = 2`, whose domain is `Kˣ ⧸ (Kˣ)ⁿ`, read on the
-square-class group `TauCeti.SquareClassGroup K` through the two identifications
-`TauCeti.multiplicativeSquareClassEquiv` and `TauCeti.squareClassQuotientEquiv` above. -/
+/-- *The Kummer isomorphism on square classes*, into the explicit $`H^1(G_K, \mu_2)`: the generic
+Kummer isomorphism {name}`TauCeti.kummerIso` at $`n = 2`, whose domain is $`K^x / (K^x)^n`, read on
+the square-class group {lean}`TauCeti.SquareClassGroup K` through the two identifications
+{name}`TauCeti.multiplicativeSquareClassEquiv` and {name}`TauCeti.squareClassQuotientEquiv` above.
+-/
 private noncomputable def kummerSquareClassEquivH1 :
     SquareClassGroup K ≃+ H1 (AbsoluteGaloisGroup K) (KummerCoeff K 2) :=
   (AddEquiv.additiveMultiplicative (G := SquareClassGroup K)).symm.trans
@@ -693,9 +718,9 @@ private noncomputable def kummerSquareClassEquivH1 :
       ((multiplicativeSquareClassEquiv (K := K)).symm.trans
         ((squareClassQuotientEquiv K).trans (kummerIso K 2 (isUnit_of_invertible (2 : K))))))
 
-/-- **The Kummer isomorphism on square classes sends the square class of `a` to the Kummer class
-`(a)`**: the isomorphism read on a representative `a`, which is the only statement about it needed
-downstream. -/
+/-- *The Kummer isomorphism on square classes sends the square class of {lean}`a` to the Kummer
+class $`(a)`*: the isomorphism read on a representative {lean}`a`, which is the only statement about
+it needed downstream. -/
 @[simp]
 private theorem kummerSquareClassEquivH1_squareClass (a : Kˣ) :
     kummerSquareClassEquivH1 K (squareClass a)
@@ -708,10 +733,11 @@ private theorem kummerSquareClassEquivH1_squareClass (a : Kˣ) :
   simp [kummerSquareClassEquivH1, AddEquiv.toMultiplicativeRight_symm_apply_apply,
     multiplicativeSquareClassEquiv_symm_mk, squareClassQuotientEquiv_mk]
 
-/-- **The Kummer isomorphism on the square classes** `Kˣ ⧸ (Kˣ)² ≃+ H¹(G_K, 𝔽₂)`: the square class
-of a unit `a` is sent to the Kummer class `(a)`. The square-class side is the square-class group
-`Kˣ ⧸ (Kˣ)²`, that is `TauCeti.SquareClassGroup K`, in which the class of `a` is
-`TauCeti.squareClass a`. -/
+/-- *The Kummer isomorphism on the square classes*
+$`K^\times / (K^\times)^2 \simeq_{+} H^1(G_K, \mathbb{F}_2)`: the square class of a unit $`a` is
+sent to the Kummer class $`(a)`. The square-class side is the square-class group $`K^x / (K^x)^2`,
+that is {lean}`TauCeti.SquareClassGroup K`, in which the class of $`a` is
+{name}`TauCeti.squareClass` $`a`. -/
 noncomputable def kummerSquareClassEquiv :
     SquareClassGroup K ≃+ continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)) :=
   (kummerSquareClassEquivH1 K).trans
@@ -720,8 +746,8 @@ noncomputable def kummerSquareClassEquiv :
 
 variable {K}
 
-/-- The Kummer isomorphism on square classes sends the square class of `a` to the Kummer class
-`(a)`, which is the statement that identifies its two sides. -/
+/-- The Kummer isomorphism on square classes sends the square class of {lean}`a` to the Kummer class
+$`(a)`, which is the statement that identifies its two sides. -/
 @[simp]
 theorem kummerSquareClassEquiv_squareClass (a : Kˣ) :
     kummerSquareClassEquiv K (squareClass a) = kummerClass a := by
@@ -731,8 +757,8 @@ theorem kummerSquareClassEquiv_squareClass (a : Kˣ) :
   -- `TauCeti.explicitIso_kummerMap` reads as the explicit one.
   simp [kummerSquareClassEquiv, kummerClass, explicitIso_kummerMap]
 
-/-- **Two units have the same Kummer class exactly when their product is a square**: the
-quotient-free reading of equality of Kummer classes, through `TauCeti.kummerSquareClassEquiv`. -/
+/-- *Two units have the same Kummer class exactly when their product is a square*: the quotient-free
+reading of equality of Kummer classes, through {name}`TauCeti.kummerSquareClassEquiv`. -/
 theorem kummerClass_eq_kummerClass_iff_isSquare_mul (a b : Kˣ) :
     kummerClass a = kummerClass b ↔ IsSquare (a * b) := by
   rw [← kummerSquareClassEquiv_squareClass, ← kummerSquareClassEquiv_squareClass,
@@ -751,10 +777,11 @@ theorem linearIndependent_kummerClass_iff {ι : Type*} (a : ι → Kˣ) :
     h.trans (linearIndependent_squareClass_iff a)
 
 omit [Invertible (2 : K)] in
-/-- **A topologically finitely generated absolute Galois group has finitely many square classes.**
-If `2 ≠ 0` in `K` and `Γ_K` is topologically finitely generated, then `Kˣ ⧸ (Kˣ)²` is finite: by
-Kummer theory it is `H¹(Γ_K, 𝔽₂)`, the continuous homomorphisms `Γ_K → 𝔽₂`, and such a
-homomorphism is determined by its values on a finite topological generating set. -/
+/-- *A topologically finitely generated absolute Galois group has finitely many square classes.* If
+$`2 \ne 0` in {lean}`K` and $`\Gamma_K` is topologically finitely generated, then $`K^x / (K^x)^2`
+is finite: by Kummer theory it is $`H^1(\Gamma_K, \mathbb{F}_2)`, the continuous homomorphisms
+$`\Gamma_K \to \mathbb{F}_2`, and such a homomorphism is determined by its values on a finite
+topological generating set. -/
 theorem finite_squareClassGroup_of_isTopologicallyFinitelyGenerated (h2 : (2 : K) ≠ 0)
     (hfg : IsTopologicallyFinitelyGenerated (Field.absoluteGaloisGroup K)) :
     Finite (SquareClassGroup K) := by

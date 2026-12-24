@@ -9,48 +9,52 @@ public import TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Comparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ProjectionFormula
 import TauCeti.FieldTheory.Kummer.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Steinberg relation for cup products of Kummer classes
 
-Let `K` be a field and `n` a natural number invertible in `K`. Cupping the Kummer classes
-`(a), (b) ∈ H¹(G_K, μₙ)` along an equivariant biadditive pairing `μ : μₙ × μₙ → P` into a discrete
-`G_K`-module gives a class `(a) ⌣ (b) ∈ H²(G_K, P)`. This file proves the **Steinberg relation**:
-`(a) ⌣ (b) = 0` whenever `a + b = 1`. It holds for every such pairing, in particular for the
-pairing `μₙ × μₙ → μₙ` attached to a primitive `n`th root of unity of `K`, through which the local
-Hilbert symbol is defined.
+Let $`K` be a field and $`n` a natural number invertible in $`K`. Cupping the Kummer classes
+$`(a), (b) \in H^1(G_K, \mu_n)` along an equivariant biadditive pairing
+$`\mu : \mu_n \times \mu_n \to P` into a discrete $`G_K`-module gives a class
+$`(a) \smile (b) \in H^2(G_K, P)`. This file proves the *Steinberg relation*: $`(a) \smile (b) = 0`
+whenever $`a + b = 1`. It holds for every such pairing, in particular for the pairing
+$`\mu_n \times \mu_n \to \mu_n` attached to a primitive $`n`th root of unity of $`K`, through which
+the local Hilbert symbol is defined.
 
-The proof is Tate's, via `Submonoid.mem_of_add_eq_one_of_normUnits_mem`. For a finite extension
-`L/K` in which `a` is an `n`th power, the Kummer class of a norm is a corestriction
-(`TauCeti.kummerCor_kummerMap`), so by the projection formula
-`TauCeti.ContCohomology.explicitCup_projection11`
+The proof is Tate's, via {name}`Submonoid.mem_of_add_eq_one_of_normUnits_mem`. For a finite
+extension $`L/K` in which $`a` is an $`n`th power, the Kummer class of a norm is a corestriction
+({name}`TauCeti.kummerCor_kummerMap`), so by the projection formula
+{name}`TauCeti.ContCohomology.explicitCup_projection11`
 
-```text
+```
 (a) ⌣ (N_{L/K} c) = (a) ⌣ cor (c) = cor (res (a) ⌣ (c)) = 0,
 ```
 
-because the restriction of `(a)` to `G_L` is the Kummer class of an `n`th power. Factoring `Xⁿ - a`
-into monic irreducible polynomials writes `b = 1 - a` as a product of such norms.
+because the restriction of $`(a)` to $`G_L` is the Kummer class of an $`n`th power. Factoring
+$`X^n - a` into monic irreducible polynomials writes $`b = 1 - a` as a product of such norms.
 
-The proof is stated on the explicit low-degree cohomology of `G_K = Gal(Kˢ/K)`, where the Kummer
-map `TauCeti.kummerMap` and the projection formula live, and transported to Mathlib's continuous
-cohomology through the comparison of the explicit and canonical cup products.
+The proof is stated on the explicit low-degree cohomology of $`G_K = \operatorname{Gal}(K^s/K)`,
+where the Kummer map {name}`TauCeti.kummerMap` and the projection formula live, and transported to
+Mathlib's continuous cohomology through the comparison of the explicit and canonical cup products.
 
 ## Main results
 
-* `TauCeti.explicitRes1_kummerMap_eq_zero`: the Kummer class of `a` restricts to zero on the
-  subgroup fixing the image of an extension in which `a` is an `n`th power.
-* `TauCeti.explicitCup11_kummerMap_normUnits_eq_zero`: `(a) ⌣ (N_{L/K} c) = 0` for a finite
-  extension `L/K` in which `a` is an `n`th power.
-* `TauCeti.explicitCup11_kummerMap_eq_zero_of_add_eq_one`: the Steinberg relation
-  `(a) ⌣ (b) = 0` for `a + b = 1`.
-* `TauCeti.cup_kummerMapCanonical_eq_zero_of_add_eq_one`: the same relation for the canonical
-  Kummer classes and cup product on Mathlib's continuous cohomology.
+* {forward}`TauCeti.explicitRes1_kummerMap_eq_zero`: the Kummer class of $`a` restricts to zero on
+  the subgroup fixing the image of an extension in which $`a` is an $`n`th power.
+* {forward}`TauCeti.explicitCup11_kummerMap_normUnits_eq_zero`: $`(a) \smile (N_{L/K}(c)) = 0` for a
+  finite extension $`L/K` in which $`a` is an $`n`th power.
+* {forward}`TauCeti.explicitCup11_kummerMap_eq_zero_of_add_eq_one`: the Steinberg relation
+  $`(a) \smile (b) = 0` for $`a + b = 1`.
+* {forward}`TauCeti.cup_kummerMapCanonical_eq_zero_of_add_eq_one`: the same relation for the
+  canonical Kummer classes and cup product on Mathlib's continuous cohomology.
 
 ## References
 
-* J. Tate, *Relations between K₂ and Galois cohomology*, Invent. Math. 36 (1976), 257–274.
-* J.-P. Serre, *Local Fields*, GTM 67, Chapter XIV, §2.
+* J. Tate, _Relations between K₂ and Galois cohomology_, Invent. Math. 36 (1976), 257–274.
+* J.-P. Serre, _Local Fields_, GTM 67, Chapter XIV, §2.
 -/
 
 public section
@@ -65,10 +69,11 @@ universe u v
 
 variable {K : Type u} [Field K] {n : ℕ}
 
-/-- **The Kummer class of `a` dies where `a` becomes an `n`th power**: if `a = βⁿ` in an
-extension `L` of `K`, then the Kummer class of `a` restricts to zero on the subgroup of `G_K`
-fixing the image of any `K`-embedding `σ : L →ₐ[K] Kˢ`. It is represented there by the cocycle
-`g ↦ g (σ β) / σ β`, which is identically `1`. -/
+/-- *The Kummer class of {lean}`a` dies where {lean}`a` becomes an {lean}`n`th power*: if
+$`a = \beta^n` in an extension {lean}`L` of {lean}`K`, then the Kummer class of {lean}`a` restricts
+to zero on the subgroup of $`G_K` fixing the image of any {lean}`K`-embedding $`\sigma`, a
+$`K`-algebra map from $`L` to $`K^s`. It is represented there by the cocycle
+$`g \mapsto g(\sigma(\beta)) / \sigma(\beta)`, which is identically $`1`. -/
 theorem explicitRes1_kummerMap_eq_zero (hn : IsUnit (n : K)) {L : Type v} [Field L]
     [Algebra K L] (σ : L →ₐ[K] SeparableClosure K) {a : Kˣ} {β : Lˣ}
     (hβ : β ^ n = Units.map (algebraMap K L).toMonoidHom a) :
@@ -95,11 +100,12 @@ variable {P : Type*} [AddCommGroup P] [TopologicalSpace P] [DiscreteTopology P]
   (μ : KummerCoeff K n →+ KummerCoeff K n →+ P)
   (hμ : ∀ (g : AbsoluteGaloisGroup K) (x y : KummerCoeff K n), μ (g • x) (g • y) = g • μ x y)
 
-/-- **The Kummer class of `a` cups to zero with every norm from an extension in which `a` is an
-`n`th power**: if `a = βⁿ` in a finite extension `L/K`, then `(a) ⌣ (N_{L/K} c) = 0` for every
-`c ∈ Lˣ`. The Kummer class of the norm is the corestriction of the Kummer class of `c`, and by the
-projection formula `(a) ⌣ cor (c) = cor (res (a) ⌣ (c))`, where `res (a) = 0` by
-`TauCeti.explicitRes1_kummerMap_eq_zero`. -/
+/-- *The Kummer class of {lean}`a` cups to zero with every norm from an extension in which {lean}`a`
+is an {lean}`n`th power*: if $`a = \beta^n` in a finite extension $`L/K`, then
+$`(a) \smile (N_{L/K}(c)) = 0` for every $`c \in L^x`. The Kummer class of the norm is the
+corestriction of the Kummer class of {lean}`c`, and by the projection formula
+$`(a) \smile \operatorname{cor}(c) = \operatorname{cor}(\operatorname{res}(a) \smile (c))`, where
+$`\operatorname{res}(a) = 0` by {name}`TauCeti.explicitRes1_kummerMap_eq_zero`. -/
 theorem explicitCup11_kummerMap_normUnits_eq_zero (hn : IsUnit (n : K)) {L : Type v} [Field L]
     [Algebra K L] [FiniteDimensional K L] (σ : L →ₐ[K] SeparableClosure K) {a : Kˣ} {β : Lˣ}
     (hβ : β ^ n = Units.map (algebraMap K L).toMonoidHom a) (c : Lˣ) :
@@ -112,9 +118,10 @@ theorem explicitCup11_kummerMap_normUnits_eq_zero (hn : IsUnit (n : K)) {L : Typ
       continuous_of_discreteTopology hμ,
     explicitRes1_kummerMap_eq_zero hn σ hβ, map_zero, AddMonoidHom.zero_apply, map_zero]
 
-/-- **The Steinberg relation** (Tate): for `n` invertible in `K` and units `a`, `b` of `K` with
-`a + b = 1`, the cup product `(a) ⌣ (b) ∈ H²(G_K, P)` of their Kummer classes vanishes, for every
-equivariant biadditive pairing `μ : μₙ × μₙ → P`. -/
+/-- *The Steinberg relation* (Tate): for {lean}`n` invertible in {lean}`K` and units {lean}`a`,
+{lean}`b` of {lean}`K` with $`a + b = 1`, the cup product $`(a) \smile (b) \in H^2(G_K, P)` of their
+Kummer classes vanishes, for every equivariant biadditive pairing $`\mu : \mu_n \times \mu_n \to P`.
+-/
 theorem explicitCup11_kummerMap_eq_zero_of_add_eq_one (hn : IsUnit (n : K)) {a b : Kˣ}
     (hab : (a : K) + b = 1) :
     explicitCup11 (AbsoluteGaloisGroup K) (KummerCoeff K n) (KummerCoeff K n) P μ
@@ -144,10 +151,11 @@ variable {P : Type u} [AddCommGroup P] [TopologicalSpace P] [DiscreteTopology P]
   (μ : KummerCoeff K n →+ KummerCoeff K n →+ P)
   (hμ : ∀ (g : AbsoluteGaloisGroup K) (x y : KummerCoeff K n), μ (g • x) (g • y) = g • μ x y)
 
-/-- **The Steinberg relation on continuous cohomology** (Tate): for `n` invertible in `K` and
-units `a`, `b` of `K` with `a + b = 1`, the cup product `(a) ⌣ (b) ∈ H²(G_K, P)` of the canonical
-Kummer classes `TauCeti.kummerMapCanonical` vanishes, for every equivariant biadditive pairing
-`μ : μₙ × μₙ → P` into a discrete `G_K`-module. -/
+/-- *The Steinberg relation on continuous cohomology* (Tate): for {lean}`n` invertible in {lean}`K`
+and units {lean}`a`, {lean}`b` of {lean}`K` with $`a + b = 1`, the cup product
+$`(a) \smile (b) \in H^2(G_K, P)` of the canonical Kummer classes {name}`TauCeti.kummerMapCanonical`
+vanishes, for every equivariant biadditive pairing $`\mu : \mu_n \times \mu_n \to P` into a discrete
+$`G_K`-module. -/
 theorem cup_kummerMapCanonical_eq_zero_of_add_eq_one (hn : IsUnit (n : K)) {a b : Kˣ}
     (hab : (a : K) + b = 1) :
     (ofDiscreteModulePairing μ hμ).cup 1 1 (kummerMapCanonical K n hn a).toAdd

@@ -12,43 +12,50 @@ import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Inv
 import TauCeti.FieldTheory.Minpoly.IsConjRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials of inverses and reciprocal algebraic numbers
 
-The minimal polynomial of the inverse of a nonzero element `x` is the reverse
-`P* = X ^ d P(1 / X)` of the minimal polynomial `P` of `x`, divided by its constant coefficient
-`P(0)`.
+The minimal polynomial of the inverse of a nonzero element $`x` is the reverse
+$`P^* = X^d P(1 / X)` of the minimal polynomial $`P` of $`x`, divided by its constant coefficient
+$`P(0)`.
 
-Over an integrally closed domain `R` with fraction field `K`, an integral element `x ≠ 0` is
-conjugate over `K` to its inverse exactly when its minimal polynomial `P` over `R` is reciprocal up
-to sign: `P* = P` or `P* = -P`. Then `P(0) = ±1`, the inverse `x⁻¹` is again integral over `R`,
-so `x` is a unit of the integral closure of `R`, and the roots of `P` in any field are closed under
-inversion. The sign `P* = -P` only occurs for `P = X - 1`, as soon as `2 ≠ 0` in `R`.
+Over an integrally closed domain $`R` with fraction field $`K`, an integral element $`x \ne 0` is
+conjugate over $`K` to its inverse exactly when its minimal polynomial $`P` over $`R` is reciprocal
+up to sign: $`P^* = P` or $`P^* = -P`. Then $`P(0) = \pm1`, the inverse $`x^{-1}` is again integral
+over $`R`, so $`x` is a unit of the integral closure of $`R`, and the roots of $`P` in any field are
+closed under inversion. The sign $`P^* = -P` only occurs for $`P = X - 1`, as soon as $`2 \ne 0` in
+$`R`.
 
-For `R = ℤ` and `K = ℚ` this describes the reciprocal algebraic integers: the conjugates of a
-Salem number are closed under inversion, while Smyth's lower bound for the Mahler measure concerns
-the nonreciprocal algebraic integers.
+For $`R = \mathbb{Z}` and $`K = \mathbb{Q}` this describes the reciprocal algebraic integers: the
+conjugates of a Salem number are closed under inversion, while Smyth's lower bound for the Mahler
+measure concerns the nonreciprocal algebraic integers.
 
 ## Main results
 
-* `TauCeti.minpoly.inv`: `minpoly K x⁻¹ = C (P(0))⁻¹ * P*` for `x ≠ 0`, where `P = minpoly K x`.
-* `TauCeti.minpoly.nextCoeff_inv`: the second coefficient of `minpoly K x⁻¹` is `P'(0) / P(0)`.
-* `IsConjRoot.inv`: inversion preserves conjugacy over a field.
-* `TauCeti.isConjRoot_inv_iff_reverse_minpoly_eq_or_eq_neg`: over an integrally closed domain
-  `R` with fraction field `K`, an integral `x ≠ 0` is conjugate over `K` to `x⁻¹` exactly when
-  `P* = P` or `P* = -P`, where `P = minpoly R x`.
-* `IsConjRoot.isUnit_integralClosure`: a reciprocal integral element `x ≠ 0` is a unit of the
-  integral closure of `R`; for `R = ℤ`, a reciprocal algebraic integer is a unit.
-* `IsConjRoot.coeff_zero_minpoly_eq_one_or_eq_neg_one`: a reciprocal integral `x ≠ 0` has
-  `P(0) = ±1`.
-* `IsConjRoot.inv_mem_aroots_minpoly`: the roots of the minimal polynomial of a reciprocal
+* {forward}`TauCeti.minpoly.inv`: $`\operatorname{minpoly}(K, x^{-1}) = C(P(0)^{-1}) \cdot P^*` for
+  $`x \ne 0`, where $`P = \operatorname{minpoly}(K, x)`.
+* {forward}`TauCeti.minpoly.nextCoeff_inv`: the second coefficient of
+  $`\operatorname{minpoly}(K, x^{-1})` is $`P'(0) / P(0)`.
+* {forward}`IsConjRoot.inv`: inversion preserves conjugacy over a field.
+* {forward}`TauCeti.isConjRoot_inv_iff_reverse_minpoly_eq_or_eq_neg`: over an integrally closed
+  domain $`R` with fraction field $`K`, an integral $`x \ne 0` is conjugate over $`K` to $`x^{-1}`
+  exactly when $`P^* = P` or $`P^* = -P`, where $`P = \operatorname{minpoly}(R, x)`.
+* {forward}`IsConjRoot.isUnit_integralClosure`: a reciprocal integral element $`x \ne 0` is a unit
+  of the integral closure of $`R`; for $`R = \mathbb{Z}`, a reciprocal algebraic integer is a unit.
+* {forward}`IsConjRoot.coeff_zero_minpoly_eq_one_or_eq_neg_one`: a reciprocal integral $`x \ne 0`
+  has $`P(0) = \pm1`.
+* {forward}`IsConjRoot.inv_mem_aroots_minpoly`: the roots of the minimal polynomial of a reciprocal
   integral element are closed under inversion.
-* `TauCeti.minpoly.reverse_eq_neg_iff`: `P* = -P` exactly when `P = X - 1`, provided `2 ≠ 0`.
+* {forward}`TauCeti.minpoly.reverse_eq_neg_iff`: $`P^* = -P` exactly when $`P = X - 1`, provided
+  $`2 \ne 0`.
 
 ## References
 
-* C. Smyth, *The Mahler measure of algebraic numbers: a survey* (2008), §5.1.
+* C. Smyth, _The Mahler measure of algebraic numbers: a survey_ (2008), §5.1.
 -/
 
 public section
@@ -59,9 +66,9 @@ namespace TauCeti
 
 namespace minpoly
 
-/-- The minimal polynomial of the inverse of a nonzero element `x` is the reverse of the minimal
-polynomial of `x`, divided by its constant coefficient. When `x` is not algebraic, both sides
-vanish. -/
+/-- The minimal polynomial of the inverse of a nonzero element {lean}`x` is the reverse of the
+minimal polynomial of {lean}`x`, divided by its constant coefficient. When {lean}`x` is not
+algebraic, both sides vanish. -/
 theorem inv {K L : Type*} [Field K] [Field L] [Algebra K L] {x : L} (hx : x ≠ 0) :
     minpoly K x⁻¹ = C ((minpoly K x).coeff 0)⁻¹ * (minpoly K x).reverse := by
   by_cases hint : IsIntegral K x
@@ -79,9 +86,10 @@ theorem inv {K L : Type*} [Field K] [Field L] [Algebra K L] {x : L} (hx : x ≠ 
   rw [natDegree_C_mul (inv_ne_zero h0), reverse_natDegree,
     natTrailingDegree_eq_zero.mpr (.inr h0), Nat.sub_zero, natDegree_inv]
 
-/-- The second coefficient of the minimal polynomial of `x⁻¹` is `P'(0) / P(0)`, where
-`P = minpoly K x`: the roots of `minpoly K x⁻¹` are the inverses of the roots of `P`, whose sum is
-`-P'(0) / P(0)`. When `x = 0` or `x` is not algebraic, both sides vanish. -/
+/-- The second coefficient of the minimal polynomial of $`x^{-1}` is $`P'(0) / P(0)`, where
+$`P = \operatorname{minpoly}(K, x)`: the roots of {lean}`minpoly K x⁻¹` are the inverses of the
+roots of $`P`, whose sum is $`-P'(0) / P(0)`. When $`x = 0` or {lean}`x` is not algebraic, both
+sides vanish. -/
 theorem nextCoeff_inv {K L : Type*} [Field K] [Field L] [Algebra K L] (x : L) :
     (minpoly K x⁻¹).nextCoeff = (minpoly K x).coeff 1 / (minpoly K x).coeff 0 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -97,9 +105,9 @@ theorem nextCoeff_inv {K L : Type*} [Field K] [Field L] [Algebra K L] (x : L) :
   rw [inv hx, nextCoeff_C_mul, nextCoeff_of_natDegree_pos (by omega), hrev, coeff_reverse,
     revAt_le (by omega), Nat.sub_sub_self (by omega), div_eq_inv_mul]
 
-/-- If `2 ≠ 0` in the domain `R`, the minimal polynomial `P` of an integral element of a domain
-satisfies `P* = -P` only for `P = X - 1`. Over `ZMod 2` the reciprocal minimal polynomial
-`X ^ 2 + X + 1` is a counterexample. -/
+/-- If $`2 \ne 0` in the domain {lean}`R`, the minimal polynomial $`P` of an integral element of a
+domain satisfies $`P^* = -P` only for $`P = X - 1`. Over {lean}`ZMod 2` the reciprocal minimal
+polynomial $`X^2 + X + 1` is a counterexample. -/
 theorem reverse_eq_neg_iff {R L : Type*} [CommRing R] [IsDomain R] [CommRing L] [IsDomain L]
     [Algebra R L] {x : L} (hx : IsIntegral R x) (h2 : (2 : R) ≠ 0) :
     (minpoly R x).reverse = -minpoly R x ↔ minpoly R x = X - 1 := by
@@ -120,8 +128,8 @@ theorem reverse_eq_neg_iff {R L : Type*} [CommRing R] [IsDomain R] [CommRing L] 
 
 end minpoly
 
-/-- Inversion preserves conjugacy: if `y` is conjugate to `x` over `K`, then `y⁻¹` is conjugate
-to `x⁻¹`. -/
+/-- Inversion preserves conjugacy: if {lean}`y` is conjugate to {lean}`x` over {lean}`K`, then
+$`y^{-1}` is conjugate to $`x^{-1}`. -/
 theorem _root_.IsConjRoot.inv {K L : Type*} [Field K] [Field L] [Algebra K L] {x y : L}
     (h : IsConjRoot K x y) : IsConjRoot K x⁻¹ y⁻¹ := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -134,16 +142,18 @@ section IsIntegrallyClosed
 variable {R K L : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [Field K] [Algebra R K]
   [IsFractionRing R K] [Field L] [Algebra R L] [Algebra K L] [IsScalarTower R K L] {x : L}
 
-/-- If a nonzero element `x` integral over an integrally closed domain `R` is conjugate to `x⁻¹`
-over the fraction field, then `x` is a unit of the integral closure of `R`. -/
+/-- If a nonzero element {lean}`x` integral over an integrally closed domain {lean}`R` is conjugate
+to $`x^{-1}` over the fraction field, then {lean}`x` is a unit of the integral closure of {lean}`R`.
+-/
 theorem _root_.IsConjRoot.isUnit_integralClosure (h : IsConjRoot K x x⁻¹) (hx : IsIntegral R x)
     (hx0 : x ≠ 0) : IsUnit (⟨x, hx⟩ : integralClosure R L) :=
   ⟨⟨⟨x, hx⟩, ⟨x⁻¹, h.isIntegral_of_isIntegrallyClosed hx⟩, Subtype.ext (mul_inv_cancel₀ hx0),
     Subtype.ext (inv_mul_cancel₀ hx0)⟩, rfl⟩
 
-/-- Over an integrally closed domain `R` with fraction field `K`, a nonzero element `x` integral
-over `R` is conjugate over `K` to `x⁻¹` exactly when its minimal polynomial `P` over `R` is
-reciprocal up to sign: `P* = P` or `P* = -P`, where `P*` is the reverse of `P`. -/
+/-- Over an integrally closed domain {lean}`R` with fraction field {lean}`K`, a nonzero element
+{lean}`x` integral over {lean}`R` is conjugate over {lean}`K` to $`x^{-1}` exactly when its minimal
+polynomial $`P` over {lean}`R` is reciprocal up to sign: $`P^* = P` or $`P^* = -P`, where $`P^*` is
+the reverse of $`P`. -/
 theorem isConjRoot_inv_iff_reverse_minpoly_eq_or_eq_neg (hx : IsIntegral R x) (hx0 : x ≠ 0) :
     IsConjRoot K x x⁻¹ ↔
       (minpoly R x).reverse = minpoly R x ∨ (minpoly R x).reverse = -minpoly R x := by
@@ -165,9 +175,9 @@ theorem isConjRoot_inv_iff_reverse_minpoly_eq_or_eq_neg (hx : IsIntegral R x) (h
   rw [isConjRoot_def, TauCeti.minpoly.inv hx0, key _ h0, hrev, hmul,
     (map_injective _ (IsFractionRing.injective R K)).eq_iff, hP.reverse_eq_C_coeff_zero_mul_iff]
 
-/-- If a nonzero element `x` integral over an integrally closed domain `R` is conjugate to `x⁻¹`
-over the fraction field, then the constant coefficient of its minimal polynomial over `R` is
-`1` or `-1`. -/
+/-- If a nonzero element {lean}`x` integral over an integrally closed domain {lean}`R` is conjugate
+to $`x^{-1}` over the fraction field, then the constant coefficient of its minimal polynomial over
+{lean}`R` is $`1` or $`-1`. -/
 theorem _root_.IsConjRoot.coeff_zero_minpoly_eq_one_or_eq_neg_one (h : IsConjRoot K x x⁻¹)
     (hx : IsIntegral R x) (hx0 : x ≠ 0) :
     (minpoly R x).coeff 0 = 1 ∨ (minpoly R x).coeff 0 = -1 :=
@@ -175,9 +185,9 @@ theorem _root_.IsConjRoot.coeff_zero_minpoly_eq_one_or_eq_neg_one (h : IsConjRoo
     (minpoly.monic hx).coeff_zero_eq_one_of_reverse_eq
     (minpoly.monic hx).coeff_zero_eq_neg_one_of_reverse_eq_neg
 
-/-- If an element `x` integral over an integrally closed domain `R` is conjugate to `x⁻¹` over
-the fraction field, then the roots of its minimal polynomial over `R`, in any field, are closed
-under inversion. -/
+/-- If an element {lean}`x` integral over an integrally closed domain {lean}`R` is conjugate to
+$`x^{-1}` over the fraction field, then the roots of its minimal polynomial over {lean}`R`, in any
+field, are closed under inversion. -/
 theorem _root_.IsConjRoot.inv_mem_aroots_minpoly {M : Type*} [Field M] [Algebra R M]
     (h : IsConjRoot K x x⁻¹) (hx : IsIntegral R x) {z : M} (hz : z ∈ (minpoly R x).aroots M) :
     z⁻¹ ∈ (minpoly R x).aroots M := by

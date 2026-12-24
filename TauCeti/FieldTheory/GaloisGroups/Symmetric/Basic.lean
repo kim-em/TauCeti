@@ -7,18 +7,23 @@ module
 
 public import TauCeti.FieldTheory.GaloisGroups.Degree
 
+set_option doc.verso true
+
 /-!
 # Polynomials with full symmetric Galois group
 
-`Polynomial.HasFullSymmetricGaloisGroup f` requires separability and surjectivity of
-the Galois action on the roots in the splitting field. Separability ensures that this is the
-symmetric group on `f.natDegree` points, rather than on a smaller set of distinct roots.
-The predicate is also available as `f.HasFullSymmetricGaloisGroup` by dot notation.
+{forward}`Polynomial.HasFullSymmetricGaloisGroup` applied to $`f` requires separability and
+surjectivity of the Galois action on the roots in the splitting field. Separability ensures that
+this is the symmetric group on {name}`Polynomial.natDegree` of $`f` points, rather than on a smaller
+set of distinct roots. The predicate is also available as
+{forward_lean}`fun {F : Type} [Field F] (f : Polynomial F) => f.HasFullSymmetricGaloisGroup` by dot
+notation.
 
-The property can be checked in any field where `f` splits, or by checking that the Galois
-group has order `f.natDegree!`. A numbering of the roots gives an explicit group isomorphism
-with the permutations of `Fin f.natDegree`. These interfaces connect reduction criteria
-for Galois groups with realizations of symmetric groups over the rational numbers.
+The property can be checked in any field where $`f` splits, or by checking that the Galois group has
+order the factorial of {name}`Polynomial.natDegree` of $`f`. A numbering of the roots gives an
+explicit group isomorphism with the permutations of
+$`\operatorname{Fin}(\operatorname{natDegree}(f))`. These interfaces connect reduction criteria for
+Galois groups with realizations of symmetric groups over the rational numbers.
 -/
 
 public section
@@ -100,7 +105,7 @@ theorem not_hasFullSymmetricGaloisGroup_pow_of_not_isUnit
   omega
 
 /-- Repeated roots rule out full symmetric Galois group, even when the action on the
-distinct roots is surjective: in particular `X ^ n` is excluded for `2 ≤ n`. -/
+distinct roots is surjective: in particular $`X^n` is excluded for $`2 \le n`. -/
 @[simp]
 theorem not_hasFullSymmetricGaloisGroup_X_pow (n : ℕ) (hn : 2 ≤ n) :
     ¬ HasFullSymmetricGaloisGroup (X ^ n : F[X]) :=

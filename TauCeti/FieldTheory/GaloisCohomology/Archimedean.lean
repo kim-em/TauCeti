@@ -9,29 +9,33 @@ public import TauCeti.FieldTheory.GaloisCohomology.NormIndex
 public import TauCeti.FieldTheory.Galois.Complex
 public import TauCeti.RingTheory.Norm.Archimedean
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean multiplicative-group Herbrand quotients
 
-For every finite extension `L` of `ℝ` or `ℂ`, the Herbrand quotient of `Lˣ` with its
-Galois action equals the extension degree. Thus a real place which becomes complex
-contributes `2`, whereas an unchanged real place or a complex place contributes `1`.
-These are the archimedean factors in the Herbrand quotient calculation for `S`-ideles.
+For every finite extension $`L` of $`\mathbb{R}` or $`\mathbb{C}`, the Herbrand quotient of $`L^x`
+with its Galois action equals the extension degree. Thus a real place which becomes complex
+contributes $`2`, whereas an unchanged real place or a complex place contributes $`1`. These are the
+archimedean factors in the Herbrand quotient calculation for $`S`-ideles.
 
-The real calculation uses Mathlib's `Real.nonempty_algEquiv_or`: an algebraic extension
-of `ℝ` is isomorphic to `ℝ` or `ℂ`. For `ℂ/ℝ` the norm group consists of the positive
-units, whose subgroup has index two (`Units.index_posSubgroup`). Hilbert 90
-and cyclic two-periodicity identify each Herbrand quotient with this norm index.
+The real calculation uses Mathlib's {name}`Real.nonempty_algEquiv_or`: an algebraic extension of
+$`\mathbb{R}` is isomorphic to $`\mathbb{R}` or $`\mathbb{C}`. For $`\mathbb{C}/\mathbb{R}` the norm
+group consists of the positive units, whose subgroup has index two
+({name}`Units.index_posSubgroup`). Hilbert 90 and cyclic two-periodicity identify each Herbrand
+quotient with this norm index.
 
-The same holds over any field `F` isomorphic to `ℝ`
-(`TauCeti.herbrandQuotient_units_eq_finrank_of_ringEquiv`), such as the completion of a number
-field at a real place: through the isomorphism a finite extension of `F` becomes an `ℝ`-algebra
-with the same automorphisms.
+The same holds over any field $`F` isomorphic to $`\mathbb{R}`
+({forward}`TauCeti.herbrandQuotient_units_eq_finrank_of_ringEquiv`), such as the completion of a
+number field at a real place: through the isomorphism a finite extension of $`F` becomes an
+$`\mathbb{R}`-algebra with the same automorphisms.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Proposition 2.7, the local factors
-  of the `S`-idele Herbrand quotient: https://www.jmilne.org/math/CourseNotes/CFT.pdf
+* J. S. Milne, _Class Field Theory_, Chapter VII, Proposition 2.7, the local factors
+  of the $`S`-idele Herbrand quotient: https://www.jmilne.org/math/CourseNotes/CFT.pdf
 -/
 
 public noncomputable section
@@ -39,7 +43,7 @@ public noncomputable section
 namespace TauCeti
 
 /-- The multiplicative group of any finite real extension has Herbrand quotient equal to
-its degree, including the contribution `2` when a real place becomes complex. -/
+its degree, including the contribution $`2` when a real place becomes complex. -/
 @[simp]
 theorem herbrandQuotient_units_eq_finrank_real (L : Type) [Field L] [Algebra ℝ L]
     [FiniteDimensional ℝ L] :
@@ -57,9 +61,10 @@ theorem herbrandQuotient_units_eq_finrank_real (L : Type) [Field L] [Algebra ℝ
       isCyclic_of_injective e.autCongr.toMonoidHom e.autCongr.injective
     rw [herbrandQuotient_units_eq_index_normGroup, index_normGroup_real]
 
-/-- The multiplicative group of any finite extension `L` of a field `F` isomorphic to `ℝ` has
-Herbrand quotient equal to its degree. This applies to the completion of a number field at a
-real place, which is isomorphic to `ℝ` without being an `ℝ`-algebra. -/
+/-- The multiplicative group of any finite extension {lean}`L` of a field {lean}`F` isomorphic to
+$`\mathbb{R}` has Herbrand quotient equal to its degree. This applies to the completion of a number
+field at a real place, which is isomorphic to $`\mathbb{R}` without being an $`\mathbb{R}`-algebra.
+-/
 theorem herbrandQuotient_units_eq_finrank_of_ringEquiv {F : Type} [Field F] (φ : ℝ ≃+* F)
     (L : Type) [Field L] [Algebra F L] [FiniteDimensional F L] :
     TateCohomology.herbrandQuotient (Rep.ofMulDistribMulAction (L ≃ₐ[F] L) Lˣ) =

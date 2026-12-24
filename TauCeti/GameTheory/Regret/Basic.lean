@@ -12,47 +12,52 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Order
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regret in online decision problems
 
-In an online decision problem over finitely many actions `ι`, a player chooses a mixed strategy
-`p t` in each round `t` and then sees the payoff `u t a` of every action `a`. This file sets up the
-full-information protocol and the two notions of regret that measure the player against fixed
+In an online decision problem over finitely many actions $`\iota`, a player chooses a mixed strategy
+$`p(t)` in each round $`t` and then sees the payoff $`u(t, a)` of every action $`a`. This file sets
+up the full-information protocol and the two notions of regret that measure the player against fixed
 comparators.
 
-The mixed strategies over `ι` are the points of the probability simplex `TauCeti.simplex ι`,
-the nonnegative vectors of sum `1`.
+The mixed strategies over $`\iota` are the points of the probability simplex
+{forward_lean}`TauCeti.simplex ι`, the nonnegative vectors of sum $`1`.
 
-* `TauCeti.OnlineAlgorithm ι` and `TauCeti.OnlineAlgorithm.play`: a deterministic online
-  algorithm maps the payoffs of the past rounds to a strategy, and `play` runs it against a
-  payoff sequence. The strategy at time `t` depends only on the payoffs before `t`
-  (`TauCeti.OnlineAlgorithm.play_congr`).
-* `TauCeti.HasRange u Δ`: at each time all payoffs lie in one interval of length `Δ`; this says
-  that any two payoffs at the same time differ by at most `Δ` (`TauCeti.hasRange_iff`).
-* `TauCeti.regret p u T a`: the total payoff of the action `a` over the first `T` rounds minus the
-  total expected payoff `∑ t, p t ⬝ᵥ u t` of the plays. The external regret is
-  `⨆ a, regret p u T a`.
-* `TauCeti.swapRegret p u T`: the largest gain over the first `T` rounds from replacing each action
-  by its image under a fixed map `φ : ι → ι`.
+* {forward_lean}`TauCeti.OnlineAlgorithm ι` and {forward}`TauCeti.OnlineAlgorithm.play`: a
+  deterministic online algorithm maps the payoffs of the past rounds to a strategy, and
+  {forward (full := TauCeti.OnlineAlgorithm.play)}`play` runs it against a payoff sequence. The
+  strategy at time $`t` depends only on the payoffs before $`t`
+  ({forward}`TauCeti.OnlineAlgorithm.play_congr`).
+* {forward_lean}`TauCeti.HasRange u Δ`: at each time all payoffs lie in one interval of length
+  $`\Delta`; this says that any two payoffs at the same time differ by at most $`\Delta`
+  ({forward}`TauCeti.hasRange_iff`).
+* {forward}`TauCeti.regret` of $`p`, $`u`, $`T` and $`a`: the total payoff of the action $`a` over
+  the first $`T` rounds minus the total expected payoff $`\sum_{t} p(t) \cdot u(t)` of the plays.
+  The external regret is $`\sup_a \operatorname{regret}(p, u, T, a)`.
+* {forward}`TauCeti.swapRegret` of $`p`, $`u` and $`T`: the largest gain over the first $`T` rounds
+  from replacing each action by its image under a fixed map $`\varphi : \iota \to \iota`.
 
 ## Main results
 
-* `TauCeti.sum_sub_eq_sum_mul_regret`: the regret against a mixed comparator `q` is the
-  `q`-average of the regrets against the actions.
-* `TauCeti.isGreatest_sum_sub_image_simplex`: so the largest regret against a mixed comparator is
-  the external regret.
-* `TauCeti.regret_le_swapRegret`: the external regret is at most the swap regret, the constant
-  maps `φ` giving the regrets against single actions.
+* {forward}`TauCeti.sum_sub_eq_sum_mul_regret`: the regret against a mixed comparator $`q` is the
+  $`q`-average of the regrets against the actions.
+* {forward}`TauCeti.isGreatest_sum_sub_image_simplex`: so the largest regret against a mixed
+  comparator is the external regret.
+* {forward}`TauCeti.regret_le_swapRegret`: the external regret is at most the swap regret, the
+  constant maps $`\varphi` giving the regrets against single actions.
 
 Regret here is that of the mixed strategies, measured by expected payoffs, and players maximize
 payoffs.
 
 ## References
 
-* N. Cesa-Bianchi and G. Lugosi, *Prediction, learning, and games*, Cambridge University Press,
+* N. Cesa-Bianchi and G. Lugosi, _Prediction, learning, and games_, Cambridge University Press,
   2006, Sections 2.1 and 4.4.
-* A. Blum and Y. Mansour, *From external to internal regret*, J. Mach. Learn. Res. **8** (2007),
+* A. Blum and Y. Mansour, _From external to internal regret_, J. Mach. Learn. Res. *8* (2007),
   1307–1324, Section 2.
 -/
 
@@ -66,23 +71,24 @@ variable {ι : Type*}
 
 /-! ### Online algorithms -/
 
-/-- A deterministic online algorithm over the actions `ι`: at time `t` it maps the payoff vectors
-of the rounds `s < t` to the strategy it plays. -/
+/-- A deterministic online algorithm over the actions {lean}`ι`: at time $`t` it maps the payoff
+vectors of the rounds $`s < t` to the strategy it plays. -/
 abbrev OnlineAlgorithm (ι : Type*) := (t : ℕ) → (Fin t → ι → ℝ) → (ι → ℝ)
 
 namespace OnlineAlgorithm
 
-/-- The strategies the online algorithm `A` plays against the payoff sequence `u`: at time `t`,
-the output of `A` on the payoffs `u s` for `s < t`. -/
+/-- The strategies the online algorithm {lean}`A` plays against the payoff sequence {lean}`u`: at
+time {lean}`t`, the output of {lean}`A` on the payoffs $`u(s)` for $`s < t`. -/
 def play (A : OnlineAlgorithm ι) (u : ℕ → ι → ℝ) (t : ℕ) : ι → ℝ :=
   A t fun s ↦ u s
 
-/-- The strategy played at time `t` is the output of the algorithm on the payoffs before `t`. -/
+/-- The strategy played at time {lean}`t` is the output of the algorithm on the payoffs before
+{lean}`t`. -/
 theorem play_def (A : OnlineAlgorithm ι) (u : ℕ → ι → ℝ) (t : ℕ) :
     A.play u t = A t fun s ↦ u s :=
   (rfl)
 
-/-- The strategy played at time `t` depends only on the payoffs before `t`. -/
+/-- The strategy played at time {lean}`t` depends only on the payoffs before {lean}`t`. -/
 theorem play_congr (A : OnlineAlgorithm ι) {u v : ℕ → ι → ℝ} {t : ℕ}
     (h : ∀ s < t, u s = v s) : A.play u t = A.play v t := by
   simp only [play_def]
@@ -104,12 +110,13 @@ end OnlineAlgorithm
 
 section Range
 
-/-- The payoff sequence `u` has range `Δ`: at each time `t`, all payoffs `u t a` lie in one
-interval `[c t, c t + Δ]` of length `Δ`. -/
+/-- The payoff sequence {lean}`u` has range {lean}`Δ`: at each time $`t`, all payoffs $`u(t, a)` lie
+in one interval $`[c t, c t + \Delta]` of length {lean}`Δ`. -/
 def HasRange (u : ℕ → ι → ℝ) (Δ : ℝ) : Prop :=
   ∃ c : ℕ → ℝ, ∀ t a, c t ≤ u t a ∧ u t a ≤ c t + Δ
 
-/-- At time `t`, a payoff sequence of range `Δ` lies in an interval `Set.Icc c (c + Δ)`. -/
+/-- At time {lean}`t`, a payoff sequence of range {lean}`Δ` lies in an interval $`[c, c + \Delta]`.
+-/
 theorem HasRange.exists_mem_Icc {u : ℕ → ι → ℝ} {Δ : ℝ} (hu : HasRange u Δ) (t : ℕ) :
     ∃ c : ℝ, ∀ a, u t a ∈ Set.Icc c (c + Δ) := by
   obtain ⟨c, hc⟩ := hu
@@ -121,8 +128,8 @@ theorem HasRange.sub_le {u : ℕ → ι → ℝ} {Δ : ℝ} (hu : HasRange u Δ)
   obtain ⟨c, hc⟩ := hu
   linarith [(hc t a).2, (hc t b).1]
 
-/-- A payoff sequence has range `Δ` exactly when any two payoffs at the same time differ by at
-most `Δ`. -/
+/-- A payoff sequence has range {lean}`Δ` exactly when any two payoffs at the same time differ by at
+most {lean}`Δ`. -/
 theorem hasRange_iff {u : ℕ → ι → ℝ} {Δ : ℝ} :
     HasRange u Δ ↔ ∀ t a b, u t a - u t b ≤ Δ := by
   refine ⟨HasRange.sub_le, fun h ↦ ⟨fun t ↦ ⨅ b, u t b, fun t a ↦ ?_⟩⟩
@@ -137,7 +144,7 @@ theorem HasRange.nonneg [Nonempty ι] {u : ℕ → ι → ℝ} {Δ : ℝ} (hu : 
   obtain ⟨a⟩ := ‹Nonempty ι›
   simpa using hu.sub_le 0 a a
 
-/-- A payoff sequence of range `Δ` has every larger range. -/
+/-- A payoff sequence of range {lean}`Δ` has every larger range. -/
 theorem HasRange.mono {u : ℕ → ι → ℝ} {Δ Δ' : ℝ} (hu : HasRange u Δ) (hΔ : Δ ≤ Δ') :
     HasRange u Δ' := by
   obtain ⟨c, hc⟩ := hu
@@ -151,17 +158,19 @@ section Regret
 
 variable [Fintype ι]
 
-/-- The regret of the plays `p` against the action `a` after `T` rounds of the payoffs `u`: the
-total payoff of `a` minus the total expected payoff `p t ⬝ᵥ u t` of the plays. -/
+/-- The regret of the plays {lean}`p` against the action {lean}`a` after {lean}`T` rounds of the
+payoffs {lean}`u`: the total payoff of {lean}`a` minus the total expected payoff $`p(t) \cdot u(t)`
+of the plays. -/
 def regret (p u : ℕ → ι → ℝ) (T : ℕ) (a : ι) : ℝ :=
   ∑ t ∈ range T, (u t a - p t ⬝ᵥ u t)
 
-/-- The regret is the sum of the instantaneous regrets `u t a - p t ⬝ᵥ u t` over `t < T`. -/
+/-- The regret is the sum of the instantaneous regrets $`u(t, a) - p(t) \cdot u(t)` over $`t < T`.
+-/
 theorem regret_def (p u : ℕ → ι → ℝ) (T : ℕ) (a : ι) :
     regret p u T a = ∑ t ∈ range T, (u t a - p t ⬝ᵥ u t) :=
   (rfl)
 
-/-- Before any round, every regret is `0`. -/
+/-- Before any round, every regret is $`0`. -/
 @[simp]
 theorem regret_zero (p u : ℕ → ι → ℝ) (a : ι) : regret p u 0 a = 0 := by
   simp [regret_def]
@@ -194,15 +203,15 @@ theorem regret_le_sqrt_of_sum_sq_le {p u : ℕ → ι → ℝ} {Δ : ℕ → ℝ
   exact (single_le_sum (fun b _ ↦ sq_nonneg (S b)) (mem_univ a)).trans
     (hS.trans (sum_sum_sub_dotProduct_sq_le_of_ranges hp hu))
 
-/-- For a constant nonnegative range `Δ`, the regret bound in terms of the sum of squared
-ranges simplifies to `Δ √(n T)` for `n` actions. -/
+/-- For a constant nonnegative range {lean}`Δ`, the regret bound in terms of the sum of squared
+ranges simplifies to $`\Delta \sqrt{n T}` for {lean}`n` actions. -/
 theorem sqrt_mul_sum_range_const_sq {Δ : ℝ} (hΔ : 0 ≤ Δ) (n T : ℕ) :
     √((n : ℝ) * ∑ _t ∈ range T, Δ ^ 2) = Δ * √((n : ℝ) * T) := by
   rw [sum_const, card_range, nsmul_eq_mul, ← mul_assoc, Real.sqrt_mul' _ (sq_nonneg Δ),
     Real.sqrt_sq hΔ, mul_comm]
 
-/-- The regret against a mixed comparator `q` is the `q`-average of the regrets against the
-actions. Only the total weight of `q` matters, so `q` need not be nonnegative. -/
+/-- The regret against a mixed comparator {lean}`q` is the {lean}`q`-average of the regrets against
+the actions. Only the total weight of {lean}`q` matters, so {lean}`q` need not be nonnegative. -/
 theorem sum_sub_eq_sum_mul_regret (p u : ℕ → ι → ℝ) {q : ι → ℝ} (hq : ∑ a, q a = 1) (T : ℕ) :
     ∑ t ∈ range T, (q ⬝ᵥ u t - p t ⬝ᵥ u t) = ∑ a, q a * regret p u T a := by
   simp only [regret_def, mul_sum]
@@ -225,8 +234,8 @@ theorem isGreatest_sum_sub_image_simplex [Nonempty ι] (p u : ℕ → ι → ℝ
     rw [sum_sub_eq_sum_mul_regret p u (mem_simplex_iff.1 hq).2]
     exact dotProduct_le_of_mem_simplex hq fun a ↦ le_ciSup (Finite.bddAbove_range _) a
 
-/-- If every play has total weight `1` (for instance, is a mixed strategy) and the payoffs at each
-time are equal across actions, every regret is `0`. -/
+/-- If every play has total weight $`1` (for instance, is a mixed strategy) and the payoffs at each
+time are equal across actions, every regret is $`0`. -/
 theorem regret_const {p : ℕ → ι → ℝ} {T : ℕ} (hp : ∀ t < T, ∑ i, p t i = 1) (c : ℕ → ℝ)
     (a : ι) : regret p (fun t _ ↦ c t) T a = 0 := by
   rw [regret_def]
@@ -234,7 +243,7 @@ theorem regret_const {p : ℕ → ι → ℝ} {T : ℕ} (hp : ∀ t < T, ∑ i, 
   rw [← sum_mul_sub_eq_sub_dotProduct (hp t (mem_range.1 ht))]
   simp
 
-/-- With a single action, every regret of plays of total weight `1` is `0`. -/
+/-- With a single action, every regret of plays of total weight $`1` is $`0`. -/
 theorem regret_eq_zero_of_subsingleton [Subsingleton ι] {p : ℕ → ι → ℝ} {T : ℕ}
     (hp : ∀ t < T, ∑ i, p t i = 1) (u : ℕ → ι → ℝ) (a : ι) : regret p u T a = 0 := by
   have hu : u = fun t _ ↦ u t a := funext₂ fun t b ↦ by rw [Subsingleton.elim b a]
@@ -249,8 +258,9 @@ section SwapRegret
 
 variable [Fintype ι]
 
-/-- The swap regret of the plays `p` after `T` rounds of the payoffs `u`: the largest gain, over
-the maps `φ : ι → ι`, from playing `φ a` whenever the plays put weight on `a`. -/
+/-- The swap regret of the plays {lean}`p` after {lean}`T` rounds of the payoffs {lean}`u`: the
+largest gain, over the maps $`\varphi : \iota \to \iota`, from playing $`\varphi a` whenever the
+plays put weight on $`a`. -/
 noncomputable def swapRegret (p u : ℕ → ι → ℝ) (T : ℕ) : ℝ :=
   ⨆ φ : ι → ι, ∑ t ∈ range T, ∑ a, p t a * (u t (φ a) - u t a)
 
@@ -273,7 +283,7 @@ theorem exists_eq_swapRegret (p u : ℕ → ι → ℝ) (T : ℕ) :
   rw [swapRegret_def]
   exact exists_eq_ciSup_of_finite
 
-/-- The swap regret is at most `c` exactly when the gain from every map of the actions is. -/
+/-- The swap regret is at most {lean}`c` exactly when the gain from every map of the actions is. -/
 theorem swapRegret_le_iff {p u : ℕ → ι → ℝ} {T : ℕ} {c : ℝ} :
     swapRegret p u T ≤ c ↔ ∀ φ : ι → ι, ∑ t ∈ range T, ∑ a, p t a * (u t (φ a) - u t a) ≤ c := by
   have : Nonempty (ι → ι) := ⟨id⟩
@@ -284,14 +294,15 @@ theorem swapRegret_le_iff {p u : ℕ → ι → ℝ} {T : ℕ} {c : ℝ} :
 theorem swapRegret_nonneg (p u : ℕ → ι → ℝ) (T : ℕ) : 0 ≤ swapRegret p u T := by
   simpa using le_swapRegret p u T id
 
-/-- Before any round, the swap regret is `0`. -/
+/-- Before any round, the swap regret is $`0`. -/
 @[simp]
 theorem swapRegret_zero (p u : ℕ → ι → ℝ) : swapRegret p u 0 = 0 := by
   have : Nonempty (ι → ι) := ⟨id⟩
   simp [swapRegret_def]
 
-/-- The external regret is at most the swap regret when every play has total weight `1`, for
-instance is a mixed strategy: the regret against `a` is the gain from the constant map at `a`. -/
+/-- The external regret is at most the swap regret when every play has total weight $`1`, for
+instance is a mixed strategy: the regret against {lean}`a` is the gain from the constant map at
+{lean}`a`. -/
 theorem regret_le_swapRegret {p : ℕ → ι → ℝ} (u : ℕ → ι → ℝ) {T : ℕ}
     (hp : ∀ t < T, ∑ i, p t i = 1) (a : ι) : regret p u T a ≤ swapRegret p u T := by
   rw [regret_def]

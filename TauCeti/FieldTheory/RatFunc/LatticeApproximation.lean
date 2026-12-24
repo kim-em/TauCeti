@@ -11,26 +11,28 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 
+set_option doc.verso true
+
 /-!
 # Laurent approximation in rational-function lattices
 
-Write `A₀` for the rational functions regular at zero and `A` for the Laurent polynomials
-inside `K(X)`. Every rational function is a Laurent polynomial modulo `Xⁿ A₀`, for any integer
-`n`. More generally, if an `A`-submodule `Q` and an `A₀`-submodule `L` both span a `K(X)`-vector
-space `V`, then `V = Q + Xⁿ L` for every integer `n`. No finite-dimensionality or freeness is
+Write $`A_0` for the rational functions regular at zero and $`A` for the Laurent polynomials inside
+$`K(X)`. Every rational function is a Laurent polynomial modulo $`X^n A_0`, for any integer $`n`.
+More generally, if an $`A`-submodule $`Q` and an $`A_0`-submodule $`L` both span a $`K(X)`-vector
+space $`V`, then $`V = Q + X^n L` for every integer $`n`. No finite-dimensionality or freeness is
 needed for this approximation statement.
 
 This approximation property is used to lift vectors when comparing the intersections of
 Laurent forms and lattices in balanced triples.
 
-The scalar approximation uses the finite Laurent expansion at the rational place `X = 0`.
-The vector-space statement applies it to scalar multiples of generators of `Q`, after moving
-each generator into `L` by a power of `X`.
+The scalar approximation uses the finite Laurent expansion at the rational place $`X = 0`.
+The vector-space statement applies it to scalar multiples of generators of $`Q`, after moving
+each generator into $`L` by a power of $`X`.
 
 ## References
 
-* M. Kashiwara, *Global crystal bases of quantum groups*, Duke Math. J. 69 (1993), §2.2.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., §IV.2, for local expansions.
+* M. Kashiwara, _Global crystal bases of quantum groups_, Duke Math. J. 69 (1993), §2.2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., §IV.2, for local expansions.
 -/
 
 public section
@@ -44,7 +46,7 @@ namespace RatFunc
 variable {K : Type*} [Field K]
 
 /-- Every rational function has a Laurent-polynomial approximation to arbitrary integer order
-at zero: `K(X) = K[X, X⁻¹] + Xⁿ A₀`. -/
+at zero: $`K(X) = K[X, X^{-1}] + X^n A_0`. -/
 theorem exists_sub_laurentToRatFunc_eq_X_zpow_mul (f : RatFunc K) (n : ℤ) :
     ∃ p : K[T;T⁻¹], ∃ r : regularSubring (0 : K),
       f - laurentToRatFunc K p = RatFunc.X ^ n * (r : RatFunc K) := by
@@ -70,8 +72,8 @@ variable {K : Type*} [Field K]
 
 variable {V : Type*} [AddCommGroup V] [Module (RatFunc K) V]
 
-/-- If an `A₀`-submodule spans the ambient rational-function vector space, every vector can be
-moved into it by a nonnegative power of `X`. -/
+/-- If an $`A_0`-submodule spans the ambient rational-function vector space, every vector can be
+moved into it by a nonnegative power of $`X`. -/
 theorem exists_ratFunc_X_pow_smul_mem (L : Submodule (regularSubring (0 : K)) V)
     (hL : Submodule.span (RatFunc K) (L : Set V) = ⊤) (v : V) :
     ∃ n : ℕ, (RatFunc.X : RatFunc K) ^ n • v ∈ L := by
@@ -82,9 +84,9 @@ theorem exists_ratFunc_X_pow_smul_mem (L : Submodule (regularSubring (0 : K)) V)
   have := L.smul_mem (⟨_, hn⟩ : regularSubring (0 : K)) hcv
   simpa only [Subring.smul_def, smul_smul, mul_assoc, inv_mul_cancel₀ hc', mul_one] using this
 
-/-- If a Laurent-polynomial submodule `Q` and an `A₀`-submodule `L` both span `V`, then every
-vector lies in `Q + Xⁿ L` for every integer `n`. Neither submodule needs to be finitely
-generated. -/
+/-- If a Laurent-polynomial submodule {lean}`Q` and an $`A_0`-submodule {lean}`L` both span
+{lean}`V`, then every vector lies in $`Q + X^n L` for every integer {lean}`n`. Neither submodule
+needs to be finitely generated. -/
 theorem exists_sub_eq_ratFunc_X_zpow_smul
     (Q : Submodule (laurentToRatFunc K).range V)
     (L : Submodule (regularSubring (0 : K)) V)

@@ -17,110 +17,122 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNatur
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LongExact
 public import TauCeti.RingTheory.Norm.Units
 public import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Kummer map `Kˣ → H¹(G_K, μₙ)` and the Kummer isomorphism
+# The Kummer map $`K^x \to H^1(G_K, \mu_n)` and the Kummer isomorphism
 
-Let `K` be a field, `Kˢ` a separable closure, `G_K = AbsoluteGaloisGroup K`, and `n` a natural
-number invertible in `K`. The Kummer sequence
+Let $`K` be a field, $`K^s` a separable closure, $`G_K = \operatorname{AbsoluteGaloisGroup}(K)`, and
+$`n` a natural number invertible in $`K`. The Kummer sequence
 
-```text
+```
 1 ⟶ μₙ ⟶ (Kˢ)ˣ ⟶ (Kˢ)ˣ ⟶ 1
 ```
 
-of discrete `G_K`-modules is `TauCeti.kummerShortExact`; its degree-zero connecting map, read
-through the identification `TauCeti.baseUnitsEquivInvariants` of `H⁰(G_K, (Kˢ)ˣ)` with `Kˣ`, is
-the **Kummer map** `Kˣ → H¹(G_K, μₙ)`. This file constructs it, computes it on cocycles, identifies
-its kernel, and proves that it induces the Kummer isomorphism `Kˣ ⧸ (Kˣ)ⁿ ≃ H¹(G_K, μₙ)`.
+of discrete $`G_K`-modules is {name}`TauCeti.kummerShortExact`; its degree-zero connecting map, read
+through the identification {name}`TauCeti.baseUnitsEquivInvariants` of $`H^0(G_K, (K^s)^x)` with
+$`K^x`, is the *Kummer map* $`K^x \to H^1(G_K, \mu_n)`. This file constructs it, computes it on
+cocycles, identifies its kernel, and proves that it induces the Kummer isomorphism
+$`K^x / (K^x)^n \simeq H^1(G_K, \mu_n)`.
 
-The computation is the classical one. Choose an `n`th root `α ∈ (Kˢ)ˣ` of `a ∈ Kˣ`; then
-`g ↦ g α / α` takes values in `μₙ`, because raising it to the `n` gives `g a / a = 1`, and it is a
-continuous `1`-cocycle, because its image in `(Kˢ)ˣ` is the coboundary `d⁰ α`. Its class is the
-Kummer class of `a`. The class does not depend on the choice of root: two roots differ by an
-element `ζ` of `μₙ`, and the two cocycles differ by the coboundary `d⁰ ζ`. That independence is
-proved directly, with no hypothesis on `n`, so it is available for any `a` that happens to have a
-root.
+The computation is the classical one. Choose an $`n`th root $`\alpha \in (K^s)^x` of $`a \in K^x`;
+then $`g \mapsto g \alpha / \alpha` takes values in $`\mu_n`, because raising it to the $`n` gives
+$`g a / a = 1`, and it is a continuous $`1`-cocycle, because its image in $`(K^s)^x` is the
+coboundary $`d^0 \alpha`. Its class is the Kummer class of $`a`. The class does not depend on the
+choice of root: two roots differ by an element $`\zeta` of $`\mu_n`, and the two cocycles differ by
+the coboundary $`d^0 \zeta`. That independence is proved directly, with no hypothesis on $`n`, so it
+is available for any $`a` that happens to have a root.
 
-The kernel is `(Kˣ)ⁿ`. This is exactness of the long exact sequence at `H⁰(G_K, (Kˢ)ˣ)` —
-`explicitLongExact_H0C` — together with the commuting square
-`TauCeti.explicitCoeff0_baseUnitsEquivInvariants`, which says that the `n`th power map on the
-invariants of `(Kˢ)ˣ` is the `n`th power map of `Kˣ`. So the Kummer map descends to an
-**injection** of the power-class group `Kˣ ⧸ (Kˣ)ⁿ` into `H¹(G_K, μₙ)`.
+The kernel is $`(K^x)^n`. This is exactness of the long exact sequence at $`H^0(G_K, (K^s)^x)` —
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0C)}`explicitLongExact_H0C`
+— together with the commuting square {forward}`TauCeti.explicitCoeff0_baseUnitsEquivInvariants`,
+which says that the $`n`th power map on the invariants of $`(K^s)^x` is the $`n`th power map of
+$`K^x`. So the Kummer map descends to an *injection* of the power-class group $`K^x / (K^x)^n` into
+$`H^1(G_K, \mu_n)`.
 
-The Kummer map is **surjective**. This is exactness of the same sequence at `H¹(G_K, μₙ)` —
-`explicitLongExact_H1A` — together with Hilbert 90, `H¹(G_K, (Kˢ)ˣ) = 0`
-(`TauCeti.subsingleton_H1_unitsCoeff`): every class of `H¹(G_K, μₙ)` dies in `H¹(G_K, (Kˢ)ˣ)` and so
-is a connecting image. Injectivity on power classes and surjectivity together give the **Kummer
-isomorphism** `TauCeti.kummerIso`.
+The Kummer map is *surjective*. This is exactness of the same sequence at $`H^1(G_K, \mu_n)` —
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1A)}`explicitLongExact_H1A`
+— together with Hilbert 90, $`H^1(G_K, (K^s)^x) = 0` ({name}`TauCeti.subsingleton_H1_unitsCoeff`):
+every class of $`H^1(G_K, \mu_n)` dies in $`H^1(G_K, (K^s)^x)` and so is a connecting image.
+Injectivity on power classes and surjectivity together give the *Kummer isomorphism*
+{forward}`TauCeti.kummerIso`.
 
-The Kummer isomorphism is **natural in the field** for restriction. A `K`-embedding
-`σ : L →ₐ[K] Kˢ` identifies `Lˢ` with `Kˢ` and `G_L` with the subgroup of `G_K` fixing `σ(L)`;
-restricting the Kummer cocycle `g ↦ g α / α` of `a ∈ Kˣ` to that subgroup and transporting it to
-`G_L` gives the Kummer cocycle of the image of `a` in `Lˣ`, with the transported root. So
-restriction on `H¹(·, μₙ)` corresponds to the map `Kˣ ⧸ (Kˣ)ⁿ → Lˣ ⧸ (Lˣ)ⁿ` of power classes. No
-finiteness of `L/K` is used.
+The Kummer isomorphism is *natural in the field* for restriction. A $`K`-embedding
+$`\sigma : L \to K^s` identifies $`L^s` with $`K^s` and $`G_L` with the subgroup of $`G_K` fixing
+$`\sigma(L)`; restricting the Kummer cocycle $`g \mapsto g \alpha / \alpha` of $`a \in K^x` to that
+subgroup and transporting it to $`G_L` gives the Kummer cocycle of the image of $`a` in $`L^x`, with
+the transported root. So restriction on $`H^1(\cdot, \mu_n)` corresponds to the map
+$`K^x / (K^x)^n \to L^x / (L^x)^n` of power classes. No finiteness of $`L/K` is used.
 
-For a **finite** `L/K` the subgroup fixing `σ(L)` is open of index `[L : K]`, so it carries a
+For a *finite* $`L/K` the subgroup fixing $`\sigma(L)` is open of index $`[L : K]`, so it carries a
 corestriction, and the second square of the functoriality says that corestriction
-`H¹(G_L, μₙ) → H¹(G_K, μₙ)` corresponds to the norm `Lˣ ⧸ (Lˣ)ⁿ → Kˣ ⧸ (Kˣ)ⁿ`. In degree zero,
-corestriction on the invariant `σ b` of the fixing subgroup is the product of the conjugates of
-`σ b`, that is `N_{L/K} b`.
+$`H^1(G_L, \mu_n) \to H^1(G_K, \mu_n)` corresponds to the norm $`L^x / (L^x)^n \to K^x / (K^x)^n`.
+In degree zero, corestriction on the invariant $`\sigma b` of the fixing subgroup is the product of
+the conjugates of $`\sigma b`, that is $`N_{L/K} b`.
 
 ## Main definitions
 
-* `TauCeti.kummerCocycle`: the cocycle `g ↦ g α / α` attached to a choice of `n`th root, and
-  `TauCeti.kummerCocycleClass` its class in `H¹(G_K, μₙ)`.
-* `TauCeti.kummerMap`: the multiplicative Kummer map
-  `Kˣ →* Multiplicative (H¹(G_K, μₙ))`.
-* `TauCeti.kummerClassMap`: the induced map on the power classes `Kˣ ⧸ (Kˣ)ⁿ`.
-* `TauCeti.kummerIso`: the Kummer isomorphism `Kˣ ⧸ (Kˣ)ⁿ ≃* H¹(G_K, μₙ)`.
-* `TauCeti.kummerIsoTransport`: the Kummer isomorphism after an equivariant identification of
-  the roots of unity with another discrete coefficient module.
-* `TauCeti.kummerCoeffPow`: the power map `μₙ → μₘ`, `ζ ↦ ζ ^ (n / m)`, for `m ∣ n`.
-* `TauCeti.kummerRes`: restriction `H¹(G_K, μₙ) → H¹(G_L, μₙ)` along a `K`-embedding
-  `σ : L →ₐ[K] Kˢ`, with its coefficient identification `TauCeti.kummerCoeffMap`.
-* `TauCeti.kummerCoeffBaseChange`: transport of roots-of-unity coefficients along an embedding
-  of separable closures over an arbitrary field extension.
-* `TauCeti.kummerCor`: corestriction `H¹(G_L, μₙ) → H¹(G_K, μₙ)` along a `K`-embedding of a
-  finite extension, with its coefficient identifications `TauCeti.kummerCoeffMapSymm` and
-  `TauCeti.unitsCoeffMapSymm` (`TauCeti.FieldTheory.GaloisCohomology.Units.CoeffMap`).
+* {forward}`TauCeti.kummerCocycle`: the cocycle $`g \mapsto g \alpha / \alpha` attached to a choice
+  of $`n`th root, and {forward}`TauCeti.kummerCocycleClass` its class in $`H^1(G_K, \mu_n)`.
+* {forward}`TauCeti.kummerMap`: the multiplicative Kummer map
+  a monoid homomorphism from $`K^x` to $`\operatorname{Multiplicative}(H^1(G_K, \mu_n))`.
+* {forward}`TauCeti.kummerClassMap`: the induced map on the power classes $`K^x / (K^x)^n`.
+* {forward}`TauCeti.kummerIso`: the Kummer isomorphism $`K^x / (K^x)^n \simeq_{*} H^1(G_K, \mu_n)`.
+* {forward}`TauCeti.kummerIsoTransport`: the Kummer isomorphism after an equivariant identification
+  of the roots of unity with another discrete coefficient module.
+* {forward}`TauCeti.kummerCoeffPow`: the power map $`\mu_n \to \mu_m`,
+  $`\zeta \mapsto \zeta^{n / m}`, for $`m \mid n`.
+* {forward}`TauCeti.kummerRes`: restriction $`H^1(G_K, \mu_n) \to H^1(G_L, \mu_n)` along a
+  $`K`-embedding $`\sigma : L \to K^s`, with its coefficient identification
+  {forward}`TauCeti.kummerCoeffMap`.
+* {forward}`TauCeti.kummerCoeffBaseChange`: transport of roots-of-unity coefficients along an
+  embedding of separable closures over an arbitrary field extension.
+* {forward}`TauCeti.kummerCor`: corestriction $`H^1(G_L, \mu_n) \to H^1(G_K, \mu_n)` along a
+  $`K`-embedding of a finite extension, with its coefficient identifications
+  {forward}`TauCeti.kummerCoeffMapSymm` and {name}`TauCeti.unitsCoeffMapSymm`
+  ({module}`TauCeti.FieldTheory.GaloisCohomology.Units.CoeffMap`).
 
 ## Main results
 
-* `TauCeti.kummerCocycle_mem_Z1`: `g ↦ g α / α` is a continuous `1`-cocycle.
-* `TauCeti.kummerCocycleClass_def`: the cocycle class is the class of its named cocycle.
-* `TauCeti.kummerCocycleClass_congr`: independence of the choice of `n`th root.
-* `TauCeti.kummerMap_eq_kummerCocycleClass`: the Kummer class of `a` is the class of
-  `g ↦ g α / α`.
-* `TauCeti.ker_kummerMap`: the kernel of the Kummer map is `(Kˣ)ⁿ`, with
-  `TauCeti.kummerMap_eq_one_iff` the pointwise form.
-* `TauCeti.kummerClassMap_injective`: `Kˣ ⧸ (Kˣ)ⁿ` injects into `H¹(G_K, μₙ)`.
-* `TauCeti.kummerMap_surjective`: every class of `H¹(G_K, μₙ)` is a Kummer class.
-* `TauCeti.finite_H1_kummerCoeff`: `H¹(G_K, μₙ)` is finite when `Kˣ ⧸ (Kˣ)ⁿ` is.
-* `TauCeti.nsmul_H1_kummerCoeff_eq_zero`: `n` kills `H¹(G_K, μₙ)`.
-* `TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_eq`: the same for every cyclic trivial module of
-  order `n` over a group isomorphic to `G_K`, when `K` contains the `n`th roots of unity.
-* `TauCeti.explicitCoeff1_kummerCoeffPow_kummerMap`: the power map `μₙ → μₘ` sends the Kummer
-  class of `a` at level `n` to its Kummer class at level `m`, and
-  `TauCeti.explicitCoeff1_kummerCoeffPow_surjective`: it is surjective on `H¹` when `n` is
-  invertible in `K`.
-* `TauCeti.explicitIso_kummerMap`: the explicit and canonical Kummer maps agree under the
+* {forward}`TauCeti.kummerCocycle_mem_Z1`: $`g \mapsto g \alpha / \alpha` is a continuous
+  $`1`-cocycle.
+* {forward}`TauCeti.kummerCocycleClass_def`: the cocycle class is the class of its named cocycle.
+* {forward}`TauCeti.kummerCocycleClass_congr`: independence of the choice of $`n`th root.
+* {forward}`TauCeti.kummerMap_eq_kummerCocycleClass`: the Kummer class of $`a` is the class of
+  $`g \mapsto g \alpha / \alpha`.
+* {forward}`TauCeti.ker_kummerMap`: the kernel of the Kummer map is $`(K^x)^n`, with
+  {forward}`TauCeti.kummerMap_eq_one_iff` the pointwise form.
+* {forward}`TauCeti.kummerClassMap_injective`: $`K^x / (K^x)^n` injects into $`H^1(G_K, \mu_n)`.
+* {forward}`TauCeti.kummerMap_surjective`: every class of $`H^1(G_K, \mu_n)` is a Kummer class.
+* {forward}`TauCeti.finite_H1_kummerCoeff`: $`H^1(G_K, \mu_n)` is finite when $`K^x / (K^x)^n` is.
+* {forward}`TauCeti.nsmul_H1_kummerCoeff_eq_zero`: $`n` kills $`H^1(G_K, \mu_n)`.
+* {forward}`TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_eq`: the same for every cyclic trivial
+  module of order $`n` over a group isomorphic to $`G_K`, when $`K` contains the $`n`th roots of
+  unity.
+* {forward}`TauCeti.explicitCoeff1_kummerCoeffPow_kummerMap`: the power map $`\mu_n \to \mu_m` sends
+  the Kummer class of $`a` at level $`n` to its Kummer class at level $`m`, and
+  {forward}`TauCeti.explicitCoeff1_kummerCoeffPow_surjective`: it is surjective on $`H^1` when $`n`
+  is invertible in $`K`.
+* {forward}`TauCeti.explicitIso_kummerMap`: the explicit and canonical Kummer maps agree under the
   degree-one comparison isomorphism.
-* `TauCeti.explicitMap1_kummerMap`: pullback along an arbitrary field extension carries the
-  Kummer class of a unit to the Kummer class of its image, and `TauCeti.explicitMap1_kummerIso` is
-  the same statement on power classes.
-* `TauCeti.kummerIso_res`: the Kummer isomorphism is natural for restriction along a field
-  extension, restriction corresponding to the map of power classes `Kˣ ⧸ (Kˣ)ⁿ → Lˣ ⧸ (Lˣ)ⁿ`;
-  `TauCeti.kummerRes_kummerMap` is the same statement on units.
-* `TauCeti.explicitCor0_embeddedUnitsInvariants`: degree-zero corestriction on the invariants of
-  `(Kˢ)ˣ` is the norm of `L/K`.
-* `TauCeti.kummerIso_norm`: for a finite `L/K`, corestriction corresponds to the map of power
-  classes `Lˣ ⧸ (Lˣ)ⁿ → Kˣ ⧸ (Kˣ)ⁿ` induced by the norm; `TauCeti.kummerCor_kummerMap` is the
-  same statement on units.
+* {forward}`TauCeti.explicitMap1_kummerMap`: pullback along an arbitrary field extension carries the
+  Kummer class of a unit to the Kummer class of its image, and
+  {forward}`TauCeti.explicitMap1_kummerIso` is the same statement on power classes.
+* {forward}`TauCeti.kummerIso_res`: the Kummer isomorphism is natural for restriction along a field
+  extension, restriction corresponding to the map of power classes
+  $`K^x / (K^x)^n \to L^x / (L^x)^n`; {forward}`TauCeti.kummerRes_kummerMap` is the same statement
+  on units.
+* {forward}`TauCeti.explicitCor0_embeddedUnitsInvariants`: degree-zero corestriction on the
+  invariants of $`(K^s)^x` is the norm of $`L/K`.
+* {forward}`TauCeti.kummerIso_norm`: for a finite $`L/K`, corestriction corresponds to the map of
+  power classes $`L^x / (L^x)^n \to K^x / (K^x)^n` induced by the norm;
+  {forward}`TauCeti.kummerCor_kummerMap` is the same statement on units.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1) and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1) and the
   display following it.
 -/
 
@@ -134,24 +146,25 @@ open ContCohomology
 
 variable {K : Type*} [Field K] {n : ℕ}
 
-/-! ### The cocycle attached to an `n`th root
+/-! ### The cocycle attached to an $`n`th root
 
-Nothing in this section needs `n` to be invertible in `K`: the input is a chosen `n`th root of the
-given unit, and invertibility of `n` is only what produces one. -/
+Nothing in this section needs $`n` to be invertible in $`K`: the input is a chosen $`n`th root of
+the given unit, and invertibility of $`n` is only what produces one. -/
 
 variable {a : Kˣ} {α β : (SeparableClosure K)ˣ}
 
-/-- **The Kummer ratio is an `n`th root of unity**: if `αⁿ = a` with `a` in the base field, then
-`(g α / α)ⁿ = g a / a = 1`. -/
+/-- *The Kummer ratio is an {lean}`n`th root of unity*: if $`\alpha^n = a` with {lean}`a` in the
+base field, then $`(g \alpha / \alpha)^n = g a / a = 1`. -/
 theorem smul_mul_inv_mem_rootsOfUnity
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (g : AbsoluteGaloisGroup K) : g • α * α⁻¹ ∈ rootsOfUnity n (SeparableClosure K) := by
   rw [mem_rootsOfUnity, mul_pow, ← smul_pow', inv_pow, hα, smul_units_map_algebraMap,
     mul_inv_cancel]
 
-/-- **The Kummer cocycle** `g ↦ g α / α` of a unit `a` of `K` and a choice of `n`th root `α` of
-`a` in `Kˢ`. Its class is the Kummer class of `a` (`TauCeti.kummerMap_eq_kummerCocycleClass`) and
-is independent of the choice of `α` (`TauCeti.kummerCocycleClass_congr`). -/
+/-- *The Kummer cocycle* $`g \mapsto g \alpha / \alpha` of a unit {lean}`a` of {lean}`K` and a
+choice of {lean}`n`th root {lean}`α` of {lean}`a` in $`K^s`. Its class is the Kummer class of
+{lean}`a` ({forward}`TauCeti.kummerMap_eq_kummerCocycleClass`) and is independent of the choice of
+{lean}`α` ({forward}`TauCeti.kummerCocycleClass_congr`). -/
 def kummerCocycle (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     AbsoluteGaloisGroup K → KummerCoeff K n :=
   fun g => Additive.ofMul ⟨g • α * α⁻¹, smul_mul_inv_mem_rootsOfUnity hα g⟩
@@ -163,8 +176,8 @@ theorem toMul_kummerCocycle
     ((kummerCocycle hα g).toMul : (SeparableClosure K)ˣ) = g • α * α⁻¹ :=
   (rfl)
 
-/-- The coefficient inclusion of the Kummer cocycle is the coboundary ratio `g • α - α` in the
-units of `Kˢ`. -/
+/-- The coefficient inclusion of the Kummer cocycle is the coboundary ratio
+$`g \cdot \alpha - \alpha` in the units of $`K^s`. -/
 theorem kummerCoeffIncl_kummerCocycle
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (g : AbsoluteGaloisGroup K) :
@@ -174,29 +187,30 @@ theorem kummerCoeffIncl_kummerCocycle
     rw [toMul_kummerCoeffIncl, toMul_kummerCocycle, toMul_sub, Additive.toMul_smul,
       toMul_ofMul, div_eq_mul_inv]
 
-/-- **The Kummer cocycle vanishes exactly at the automorphisms fixing the chosen root.** -/
+/-- *The Kummer cocycle vanishes exactly at the automorphisms fixing the chosen root.* -/
 @[simp]
 theorem kummerCocycle_eq_zero_iff
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (g : AbsoluteGaloisGroup K) : kummerCocycle hα g = 0 ↔ g • α = α := by
   rw [← toMul_eq_one, ← OneMemClass.coe_eq_one, toMul_kummerCocycle, mul_inv_eq_one]
 
-/-- **The Kummer ratio `g ↦ g α / α` is a continuous `1`-cocycle** with values in `μₙ`. -/
+/-- *The Kummer ratio $`g \mapsto g \alpha / \alpha` is a continuous $`1`-cocycle* with values in
+$`\mu_n`. -/
 theorem kummerCocycle_mem_Z1
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     kummerCocycle hα ∈ Z1 (AbsoluteGaloisGroup K) (KummerCoeff K n) :=
   ContCohomology.mem_Z1_of_injective_comp_eq_d0 (kummerCoeffIncl_injective K n)
     (kummerCoeffIncl_equivariant K n) (kummerCoeffIncl_kummerCocycle hα)
 
-/-- The class in `H¹(G_K, μₙ)` of the Kummer cocycle of a chosen `n`th root. -/
+/-- The class in $`H^1(G_K, \mu_n)` of the Kummer cocycle of a chosen {lean}`n`th root. -/
 def kummerCocycleClass
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     H1 (AbsoluteGaloisGroup K) (KummerCoeff K n) :=
   H1pi (AbsoluteGaloisGroup K) (KummerCoeff K n) ⟨kummerCocycle hα, kummerCocycle_mem_Z1 hα⟩
 
 -- Not `@[simp]`: `kummerCocycleClass` is the intended normal form, and this lemma unfolds it.
-/-- **The defining equation of `TauCeti.kummerCocycleClass`**: it is the class in `H¹`
-represented by the cocycle `TauCeti.kummerCocycle`. -/
+/-- *The defining equation of {name}`TauCeti.kummerCocycleClass`*: it is the class in $`H^1`
+represented by the cocycle {name}`TauCeti.kummerCocycle`. -/
 theorem kummerCocycleClass_def
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     kummerCocycleClass hα =
@@ -204,9 +218,10 @@ theorem kummerCocycleClass_def
         ⟨kummerCocycle hα, kummerCocycle_mem_Z1 hα⟩ :=
   (rfl)
 
-/-- **The Kummer class is independent of the chosen `n`th root.** Two `n`th roots of the same `a`
-differ by an element `ζ` of `μₙ`, and `g (α ζ) / (α ζ) = (g α / α) · (g ζ / ζ)` differs from
-`g α / α` by the coboundary of `ζ`. -/
+/-- *The Kummer class is independent of the chosen {lean}`n`th root.* Two {lean}`n`th roots of the
+same {lean}`a` differ by an element $`\zeta` of $`\mu_n`, and
+$`g (\alpha \zeta) / (\alpha \zeta) = (g \alpha / \alpha) \cdot (g \zeta / \zeta)` differs from
+$`g \alpha / \alpha` by the coboundary of $`\zeta`. -/
 theorem kummerCocycleClass_congr
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (hβ : β ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
@@ -236,27 +251,29 @@ theorem kummerCocycleClass_congr
 
 variable (K n)
 
-/-- The additive shape of the Kummer connecting homomorphism. This is an implementation detail
-of `TauCeti.kummerMap`, whose public evaluation lemma `TauCeti.kummerMap_apply` states the same
-equation in terms of `explicitDelta0`. -/
+/-- The additive shape of the Kummer connecting homomorphism. This is an implementation detail of
+{forward}`TauCeti.kummerMap`, whose public evaluation lemma {forward}`TauCeti.kummerMap_apply`
+states the same equation in terms of
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0)}`explicitDelta0`. -/
 private def kummerMapAdd (hn : IsUnit (n : K)) :
     Additive Kˣ →+ H1 (AbsoluteGaloisGroup K) (KummerCoeff K n) :=
   (kummerShortExact K n hn).explicitDelta0.comp (baseUnitsEquivInvariants K).toAddMonoidHom
 
-/-- The defining equation of the implementation helper `kummerMapAdd`. -/
+/-- The defining equation of the implementation helper {name}`kummerMapAdd`. -/
 private theorem kummerMapAdd_apply (hn : IsUnit (n : K)) (c : Additive Kˣ) :
     kummerMapAdd K n hn c =
       (kummerShortExact K n hn).explicitDelta0 (baseUnitsEquivInvariants K c) :=
   (rfl)
 
-/-- **The Kummer map** `Kˣ →* Multiplicative (H¹(G_K, μₙ))`: the degree-zero connecting
-homomorphism of the Kummer sequence, written multiplicatively on the units of `K`. -/
+/-- *The Kummer map* a monoid homomorphism from $`K^x` to
+$`\operatorname{Multiplicative}(H^1(G_K, \mu_n))`: the degree-zero connecting homomorphism of the
+Kummer sequence, written multiplicatively on the units of {lean}`K`. -/
 def kummerMap (hn : IsUnit (n : K)) :
     Kˣ →* Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
   (kummerMapAdd K n hn).toMultiplicativeRight
 
-/-- **The Kummer map is the degree-zero connecting homomorphism** of the Kummer sequence, read on
-the unit `a` through the identification of `Kˣ` with the invariants of `(Kˢ)ˣ`. -/
+/-- *The Kummer map is the degree-zero connecting homomorphism* of the Kummer sequence, read on
+the unit {lean}`a` through the identification of $`K^x` with the invariants of $`(K^s)^x`. -/
 @[simp]
 theorem kummerMap_apply (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerMap K n hn a =
@@ -266,8 +283,8 @@ theorem kummerMap_apply (hn : IsUnit (n : K)) (a : Kˣ) :
 
 variable {K n}
 
-/-- **Every unit of `K` has an `n`th root in `Kˢ`** when `n` is invertible in `K`; this is
-`TauCeti.unitsCoeffPow_surjective` read on units. -/
+/-- *Every unit of {lean}`K` has an {lean}`n`th root in $`K^s`* when {lean}`n` is invertible in
+{lean}`K`; this is {name}`TauCeti.unitsCoeffPow_surjective` read on units. -/
 theorem exists_pow_eq_units_map (hn : IsUnit (n : K)) (a : Kˣ) :
     ∃ α : (SeparableClosure K)ˣ,
       α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a := by
@@ -276,9 +293,9 @@ theorem exists_pow_eq_units_map (hn : IsUnit (n : K)) (a : Kˣ) :
   refine ⟨x.toMul, ?_⟩
   rw [← toMul_unitsCoeffPow, hx, toMul_ofMul]
 
-/-- **The Kummer class of `a` is represented by `g ↦ g α / α`**, for any `n`th root `α` of `a` in
-`Kˢ` (NSW (6.2.1)). Together with `TauCeti.exists_pow_eq_units_map` this computes the Kummer map
-on every unit. -/
+/-- *The Kummer class of {lean}`a` is represented by $`g \mapsto g \alpha / \alpha`*, for any
+{lean}`n`th root {lean}`α` of {lean}`a` in $`K^s` (NSW (6.2.1)). Together with
+{name}`TauCeti.exists_pow_eq_units_map` this computes the Kummer map on every unit. -/
 theorem kummerMap_eq_kummerCocycleClass (hn : IsUnit (n : K))
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     Multiplicative.toAdd (kummerMap K n hn a) = kummerCocycleClass hα := by
@@ -290,9 +307,9 @@ theorem kummerMap_eq_kummerCocycleClass (hn : IsUnit (n : K))
   · rw [kummerShortExact_incl]
     exact kummerCoeffIncl_kummerCocycle hα g
 
-/-- **The `n`th power map on invariants is the `n`th power map of `Kˣ`.** This is the commuting
-square that turns exactness of the long exact sequence at `H⁰(G_K, (Kˢ)ˣ)` into the computation of
-the kernel of the Kummer map. -/
+/-- *The {lean}`n`th power map on invariants is the {lean}`n`th power map of $`K^x`.* This is the
+commuting square that turns exactness of the long exact sequence at $`H^0(G_K, (K^s)^x)` into the
+computation of the kernel of the Kummer map. -/
 theorem explicitCoeff0_baseUnitsEquivInvariants (hn : IsUnit (n : K)) (c : Additive Kˣ) :
     explicitCoeff0 (AbsoluteGaloisGroup K) (UnitsCoeff K)
         (kummerShortExact K n hn).projDistribMulActionHom (baseUnitsEquivInvariants K c) =
@@ -303,9 +320,9 @@ theorem explicitCoeff0_baseUnitsEquivInvariants (hn : IsUnit (n : K)) (c : Addit
       toMul_unitsCoeffPow, toMul_coe_baseUnitsEquivInvariants,
       toMul_coe_baseUnitsEquivInvariants, toMul_ofMul, map_pow]
 
-/-- The additive form of `TauCeti.ker_kummerMap`. Exactness at `H⁰(G_K, (Kˢ)ˣ)` says the kernel
-of `δ⁰` is the image of the `n`th power map on invariants, and
-`TauCeti.explicitCoeff0_baseUnitsEquivInvariants` reads that image off in `Kˣ`. -/
+/-- The additive form of {forward}`TauCeti.ker_kummerMap`. Exactness at $`H^0(G_K, (K^s)^x)` says
+the kernel of $`\delta^0` is the image of the {lean}`n`th power map on invariants, and
+{name}`TauCeti.explicitCoeff0_baseUnitsEquivInvariants` reads that image off in $`K^x`. -/
 private theorem ker_kummerMapAdd (hn : IsUnit (n : K)) :
     (kummerMapAdd K n hn).ker = (powerSubgroup Kˣ n).toAddSubgroup := by
   have hker : ∀ c : Additive Kˣ, kummerMapAdd K n hn c = 0 ↔
@@ -322,7 +339,7 @@ private theorem ker_kummerMapAdd (hn : IsUnit (n : K)) :
   · rw [explicitCoeff0_baseUnitsEquivInvariants, toMul_ofMul, hv]
     exact congrArg (baseUnitsEquivInvariants K) (Additive.ofMul.apply_symm_apply c)
 
-/-- **The kernel of the multiplicative Kummer map is `(Kˣ)ⁿ`.** -/
+/-- *The kernel of the multiplicative Kummer map is $`(K^x)^n`.* -/
 theorem ker_kummerMap (hn : IsUnit (n : K)) :
     (kummerMap K n hn).ker = powerSubgroup Kˣ n := by
   ext a
@@ -330,7 +347,7 @@ theorem ker_kummerMap (hn : IsUnit (n : K)) :
     ← AddMonoidHom.mem_ker, ker_kummerMapAdd, Additive.mem_toAddSubgroup]
   simp only [toMul_ofMul]
 
-/-- **A unit has trivial Kummer class exactly when it is an `n`th power in `K`.** -/
+/-- *A unit has trivial Kummer class exactly when it is an {lean}`n`th power in {lean}`K`.* -/
 theorem kummerMap_eq_one_iff (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerMap K n hn a = 1 ↔ ∃ b : Kˣ, b ^ n = a := by
   rw [← MonoidHom.mem_ker, ker_kummerMap, mem_powerSubgroup_iff]
@@ -339,28 +356,28 @@ theorem kummerMap_eq_one_iff (hn : IsUnit (n : K)) (a : Kˣ) :
 
 variable (K n)
 
-/-- **The Kummer map on power classes**, `Kˣ ⧸ (Kˣ)ⁿ → H¹(G_K, μₙ)`. It is injective
-(`TauCeti.kummerClassMap_injective`) and surjective, and `TauCeti.kummerIso` is the resulting
-isomorphism. -/
+/-- *The Kummer map on power classes*, $`K^x / (K^x)^n \to H^1(G_K, \mu_n)`. It is injective
+({forward}`TauCeti.kummerClassMap_injective`) and surjective, and {forward}`TauCeti.kummerIso` is
+the resulting isomorphism. -/
 def kummerClassMap (hn : IsUnit (n : K)) :
     powerClassQuotient Kˣ n →*
       Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
   QuotientGroup.lift (powerSubgroup Kˣ n) (kummerMap K n hn) <| by
     rw [ker_kummerMap hn]
 
-/-- The quotient Kummer map agrees with `kummerMap` on representatives. -/
+/-- The quotient Kummer map agrees with {name}`kummerMap` on representatives. -/
 @[simp]
 theorem kummerClassMap_mk (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerClassMap K n hn (QuotientGroup.mk a) = kummerMap K n hn a :=
   QuotientGroup.lift_mk' (powerSubgroup Kˣ n) (by rw [ker_kummerMap hn]) a
 
-/-- The quotient Kummer map sends the named power class of `a` to its Kummer class. -/
+/-- The quotient Kummer map sends the named power class of {lean}`a` to its Kummer class. -/
 theorem kummerClassMap_powerClassHom (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerClassMap K n hn (powerClassHom Kˣ n a) = kummerMap K n hn a := by
   rw [powerClassHom_apply, kummerClassMap_mk]
 
-/-- **`Kˣ ⧸ (Kˣ)ⁿ` injects into `H¹(G_K, μₙ)`**, the kernel of the Kummer map being exactly the
-`n`th powers. -/
+/-- *$`K^x / (K^x)^n` injects into $`H^1(G_K, \mu_n)`*, the kernel of the Kummer map being exactly
+the {lean}`n`th powers. -/
 theorem kummerClassMap_injective (hn : IsUnit (n : K)) :
     Function.Injective (kummerClassMap K n hn) :=
   (QuotientGroup.injective_lift_iff _ _ _).2 (ker_kummerMap hn).symm
@@ -369,8 +386,8 @@ theorem kummerClassMap_injective (hn : IsUnit (n : K)) :
 
 variable {K n}
 
-/-- **Every class of `H¹(G_K, μₙ)` is a Kummer class**, by Hilbert 90: the class dies in
-`H¹(G_K, (Kˢ)ˣ) = 0`, so it is the image of the connecting map of the Kummer sequence. -/
+/-- *Every class of $`H^1(G_K, \mu_n)` is a Kummer class*, by Hilbert 90: the class dies in
+$`H^1(G_K, (K^s)^x) = 0`, so it is the image of the connecting map of the Kummer sequence. -/
 theorem kummerMap_surjective (hn : IsUnit (n : K)) : Function.Surjective (kummerMap K n hn) := by
   intro y
   have hy : Multiplicative.toAdd y ∈ (kummerShortExact K n hn).explicitDelta0.range := by
@@ -382,9 +399,9 @@ theorem kummerMap_surjective (hn : IsUnit (n : K)) : Function.Surjective (kummer
 
 variable (K n)
 
-/-- **The Kummer isomorphism** `Kˣ ⧸ (Kˣ)ⁿ ≃* H¹(G_K, μₙ)` (NSW (6.2.1) and the display following
-it), for `n` invertible in `K`. It is `TauCeti.kummerClassMap`, which is injective since the
-kernel of the Kummer map is `(Kˣ)ⁿ` and surjective by Hilbert 90. -/
+/-- *The Kummer isomorphism* $`K^x / (K^x)^n \simeq_{*} H^1(G_K, \mu_n)` (NSW (6.2.1) and the
+display following it), for {lean}`n` invertible in {lean}`K`. It is {name}`TauCeti.kummerClassMap`,
+which is injective since the kernel of the Kummer map is $`(K^x)^n` and surjective by Hilbert 90. -/
 def kummerIso (hn : IsUnit (n : K)) :
     powerClassQuotient Kˣ n ≃* Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
   MulEquiv.ofBijective (kummerClassMap K n hn)
@@ -398,19 +415,19 @@ theorem kummerIso_apply (hn : IsUnit (n : K)) (x : powerClassQuotient Kˣ n) :
     kummerIso K n hn x = kummerClassMap K n hn x :=
   (rfl)
 
-/-- The Kummer isomorphism sends the power class of `a` to the Kummer class of `a`. -/
+/-- The Kummer isomorphism sends the power class of {lean}`a` to the Kummer class of {lean}`a`. -/
 theorem kummerIso_mk (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerIso K n hn (QuotientGroup.mk a) = kummerMap K n hn a := by
   rw [kummerIso_apply, kummerClassMap_mk]
 
-/-- **`H¹(G_K, μₙ)` is finite as soon as `Kˣ ⧸ (Kˣ)ⁿ` is**, for `n` invertible in `K`: the two
-groups are identified by the Kummer isomorphism. -/
+/-- *$`H^1(G_K, \mu_n)` is finite as soon as $`K^x / (K^x)^n` is*, for {lean}`n` invertible in
+{lean}`K`: the two groups are identified by the Kummer isomorphism. -/
 theorem finite_H1_kummerCoeff (hn : IsUnit (n : K)) [Finite (powerClassQuotient Kˣ n)] :
     Finite (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
   Finite.of_equiv _ ((kummerIso K n hn).toEquiv.trans Multiplicative.toAdd)
 
 variable {K n} in
-/-- **`n` kills `H¹(G_K, μₙ)`**, as it kills the coefficients `μₙ`. -/
+/-- *{lean}`n` kills $`H^1(G_K, \mu_n)`*, as it kills the coefficients $`\mu_n`. -/
 theorem nsmul_H1_kummerCoeff_eq_zero (x : H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :
     n • x = 0 :=
   nsmul_H1_eq_zero (fun c ↦ Additive.toMul.injective <| Subtype.ext <| by
@@ -418,7 +435,7 @@ theorem nsmul_H1_kummerCoeff_eq_zero (x : H1 (AbsoluteGaloisGroup K) (KummerCoef
     exact (mem_rootsOfUnity _ _).1 c.toMul.property) x
 
 variable {K n} in
-/-- `n` kills the discrete first cohomology group with coefficients in `μₙ`. -/
+/-- {lean}`n` kills the discrete first cohomology group with coefficients in $`\mu_n`. -/
 theorem nsmul_discreteH1_kummerCoeff_eq_zero
     (x : DiscreteH1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) : n • x = 0 := by
   apply (discreteH1Equiv _ _).injective
@@ -426,13 +443,13 @@ theorem nsmul_discreteH1_kummerCoeff_eq_zero
   exact nsmul_H1_kummerCoeff_eq_zero _
 
 variable {K n} in
-/-- **`H¹` of a cyclic trivial module over a field containing the roots of unity.** Let `K` be a
-field containing a primitive `n`th root of unity and with `Kˣ ⧸ (Kˣ)ⁿ` finite, and `H` a
-topological group isomorphic to `G_K`. Then `H¹(H, M)` is finite for every cyclic discrete
-`H`-module `M` of order `n` with trivial action: such a module is `μₙ(Kˢ)`
-(`TauCeti.finite_H1_kummerCoeff`). Continuity of the action, needed to state `H¹(H, M)`, holds
-automatically because the action is trivial; the final argument defaults to that proof, so callers
-never need to supply it. -/
+/-- *$`H^1` of a cyclic trivial module over a field containing the roots of unity.* Let {lean}`K` be
+a field containing a primitive {lean}`n`th root of unity and with $`K^x / (K^x)^n` finite, and
+{lean}`H` a topological group isomorphic to $`G_K`. Then $`H^1(H, M)` is finite for every cyclic
+discrete {lean}`H`-module {lean}`M` of order {lean}`n` with trivial action: such a module is
+$`\mu_n(K^s)` ({name}`TauCeti.finite_H1_kummerCoeff`). Continuity of the action, needed to state
+$`H^1(H, M)`, holds automatically because the action is trivial; the final argument defaults to that
+proof, so callers never need to supply it. -/
 theorem finite_H1_of_isPrimitiveRoot_of_natCard_eq [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) [Finite (powerClassQuotient Kˣ n)] {H : Type*} [Group H]
     [TopologicalSpace H] (φ : AbsoluteGaloisGroup K ≃ₜ* H) (M : Type*) [AddCommGroup M]
@@ -451,19 +468,20 @@ theorem finite_H1_of_isPrimitiveRoot_of_natCard_eq [NeZero n] {ζ : K}
 
 /-! ### Changing the level of the roots of unity
 
-For `m ∣ n` with `n ≠ 0`, raising to the power `n / m` maps `μₙ` onto `μₘ` (at `n = 0` it is the
-zero map, since `0 / m = 0`). On Kummer classes it is the change of level: an `n`th root `α` of
-`a` gives the `m`th root `α ^ (n / m)` of the same `a`, and
-`(g α / α) ^ (n / m) = g α ^ (n / m) / α ^ (n / m)`. When `n` is invertible in `K`, every class
-at level `m` is a Kummer class, so the induced map on `H¹` is surjective
-(`TauCeti.explicitCoeff1_kummerCoeffPow_surjective`). -/
+For $`m \mid n` with $`n \ne 0`, raising to the power $`n / m` maps $`\mu_n` onto $`\mu_m` (at
+$`n = 0` it is the zero map, since $`0 / m = 0`). On Kummer classes it is the change of level: an
+$`n`th root $`\alpha` of $`a` gives the $`m`th root $`\alpha^{n / m}` of the same $`a`, and
+$`(g \alpha / \alpha)^{n / m} = g \alpha^{n / m} / \alpha^{n / m}`. When $`n` is invertible in $`K`,
+every class at level $`m` is a Kummer class, so the induced map on $`H^1` is surjective
+({forward}`TauCeti.explicitCoeff1_kummerCoeffPow_surjective`). -/
 
 variable {K n}
 
 variable (K) in
-/-- **The power map `μₙ → μₘ`**, `ζ ↦ ζ ^ (n / m)` for `m ∣ n`, as an equivariant homomorphism
-of Kummer coefficients. It carries the Kummer class of `a` at level `n` to the Kummer class of
-`a` at level `m` (`TauCeti.explicitCoeff1_kummerCoeffPow_kummerMap`). -/
+/-- *The power map $`\mu_n \to \mu_m`*, $`\zeta \mapsto \zeta^{n / m}` for $`m \mid n`, as an
+equivariant homomorphism of Kummer coefficients. It carries the Kummer class of $`a` at level
+{lean}`n` to the Kummer class of $`a` at level {lean}`m`
+({forward}`TauCeti.explicitCoeff1_kummerCoeffPow_kummerMap`). -/
 def kummerCoeffPow {m : ℕ} (h : m ∣ n) :
     KummerCoeff K n →+[AbsoluteGaloisGroup K] KummerCoeff K m where
   toFun x := Additive.ofMul ⟨(x.toMul : (SeparableClosure K)ˣ) ^ (n / m), by
@@ -473,15 +491,16 @@ def kummerCoeffPow {m : ℕ} (h : m ∣ n) :
   map_add' x y := Additive.toMul.injective (Subtype.ext (by simp [mul_pow]))
   map_smul' g x := Additive.toMul.injective (Subtype.ext (by simp [smul_pow']))
 
-/-- The power map `μₙ → μₘ` raises a root of unity to the power `n / m`. -/
+/-- The power map $`\mu_n \to \mu_m` raises a root of unity to the power $`n / m`. -/
 @[simp]
 theorem coe_toMul_kummerCoeffPow {m : ℕ} (h : m ∣ n) (x : KummerCoeff K n) :
     ((kummerCoeffPow K h x).toMul : (SeparableClosure K)ˣ) =
       (x.toMul : (SeparableClosure K)ˣ) ^ (n / m) :=
   (rfl)
 
-/-- **The power map `μₙ → μₘ` changes the level of Kummer classes**: for `m ∣ n`, it sends the
-Kummer class of `a` in `H¹(G_K, μₙ)` to the Kummer class of `a` in `H¹(G_K, μₘ)`. -/
+/-- *The power map $`\mu_n \to \mu_m` changes the level of Kummer classes*: for $`m \mid n`, it
+sends the Kummer class of {lean}`a` in $`H^1(G_K, \mu_n)` to the Kummer class of {lean}`a` in
+$`H^1(G_K, \mu_m)`. -/
 theorem explicitCoeff1_kummerCoeffPow_kummerMap (hn : IsUnit (n : K)) {m : ℕ} (h : m ∣ n)
     (a : Kˣ) :
     explicitCoeff1 (AbsoluteGaloisGroup K) (KummerCoeff K n) (kummerCoeffPow K h)
@@ -496,9 +515,9 @@ theorem explicitCoeff1_kummerCoeffPow_kummerMap (hn : IsUnit (n : K)) {m : ℕ} 
     (fun _ => Additive.toMul.injective (by simp [← pow_mul, Nat.div_mul_cancel h]))
     _ _ rfl
 
-/-- **The power map `μₙ → μₘ` is surjective on `H¹`** for `m ∣ n` and `n` invertible in `K`:
-every class of `H¹(G_K, μₘ)` is the Kummer class of some `a ∈ Kˣ`, which is the image of the
-Kummer class of `a` at level `n`. -/
+/-- *The power map $`\mu_n \to \mu_m` is surjective on $`H^1`* for $`m \mid n` and {lean}`n`
+invertible in {lean}`K`: every class of $`H^1(G_K, \mu_m)` is the Kummer class of some $`a \in K^x`,
+which is the image of the Kummer class of $`a` at level {lean}`n`. -/
 theorem explicitCoeff1_kummerCoeffPow_surjective (hn : IsUnit (n : K)) {m : ℕ} (h : m ∣ n) :
     Function.Surjective (explicitCoeff1 (AbsoluteGaloisGroup K) (KummerCoeff K n)
       (kummerCoeffPow K h) continuous_of_discreteTopology) := by
@@ -512,7 +531,7 @@ variable (K n)
 
 /-! ### The Kummer map against canonical continuous cohomology -/
 
-/-- **The canonical Kummer map** from units of `K` to Mathlib's continuous cohomology of the
+/-- *The canonical Kummer map* from units of {lean}`K` to Mathlib's continuous cohomology of the
 Kummer coefficient module. It is the explicit Kummer map transported through the degree-one
 comparison isomorphism. -/
 def kummerMapCanonical (hn : IsUnit (n : K)) :
@@ -524,7 +543,7 @@ def kummerMapCanonical (hn : IsUnit (n : K)) :
       (KummerCoeff K n)).toAddMonoidHom.comp
         (AddMonoidHom.toMultiplicativeRight.symm (kummerMap K n hn))
 
-/-- **The explicit and canonical Kummer maps agree.** The degree-one comparison sends the
+/-- *The explicit and canonical Kummer maps agree.* The degree-one comparison sends the
 explicit Kummer class of a unit to its canonical continuous-cohomology class. -/
 @[simp]
 theorem explicitIso_kummerMap (hn : IsUnit (n : K)) (a : Kˣ) :
@@ -535,9 +554,10 @@ theorem explicitIso_kummerMap (hn : IsUnit (n : K)) (a : Kˣ) :
   -- comparison isomorphism. Not a `rw` chain: each `rw` step re-checks a large motive.
   (rfl)
 
-/-- **The canonical Kummer map is the connecting map of the Kummer sequence.** The class of a unit
-`a` is the image under the degree-zero connecting map `δ⁰` of `kummerShortExact` of `a`, read in
-`H⁰(G_K, (Kˢ)ˣ)` through `baseUnitsEquivInvariants` and `explicitH0IsoContinuousCohomology`. -/
+/-- *The canonical Kummer map is the connecting map of the Kummer sequence.* The class of a unit
+{lean}`a` is the image under the degree-zero connecting map $`\delta^0` of {name}`kummerShortExact`
+of {lean}`a`, read in $`H^0(G_K, (K^s)^x)` through {name}`baseUnitsEquivInvariants` and
+{name}`explicitH0IsoContinuousCohomology`. -/
 theorem toAdd_kummerMapCanonical (hn : IsUnit (n : K)) (a : Kˣ) :
     Multiplicative.toAdd (kummerMapCanonical K n hn a) =
       (dsimp% only ((kummerShortExact K n hn).delta 0).hom
@@ -561,8 +581,8 @@ theorem continuousSMul_of_kummerCoeff_equiv
   let h : μ ≃ₜ KummerCoeff K n := Homeomorph.ofDiscrete e.symm.toEquiv
   exact h.isInducing.continuousSMul continuous_id fun {g x} => hinv g x
 
-/-- **The Kummer isomorphism transported to another discrete model of `μₙ`.** The identification
-of coefficients must be `G_K`-equivariant; a bare additive equivalence would not determine the
+/-- *The Kummer isomorphism transported to another discrete model of $`\mu_n`.* The identification
+of coefficients must be $`G_K`-equivariant; a bare additive equivalence would not determine the
 same Galois module and hence would not induce an equivalence on cohomology. -/
 def kummerIsoTransport (hn : IsUnit (n : K))
     (μ : Type*) [AddCommGroup μ] [TopologicalSpace μ]
@@ -578,7 +598,7 @@ def kummerIsoTransport (hn : IsUnit (n : K))
       continuous_of_discreteTopology continuous_of_discreteTopology hequiv
 
 /-- Transporting the Kummer isomorphism applies the original Kummer isomorphism and then the
-coefficient equivalence on `H¹`. -/
+coefficient equivalence on $`H^1`. -/
 @[simp]
 theorem kummerIsoTransport_apply (hn : IsUnit (n : K))
     (μ : Type*) [AddCommGroup μ] [TopologicalSpace μ]
@@ -602,15 +622,17 @@ section Restriction
 
 variable (L : Type*) [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The Kummer coefficients of `K` as Kummer coefficients of `L`**, along a `K`-embedding
-`σ : L →ₐ[K] Kˢ`: the chosen identification `separableClosureRingEquiv K L σ : Lˢ ≃+* Kˢ`
-extending `σ`, read backwards on the `n`th roots of unity. It is equivariant for the action of
-`G_L` on `μₙ(Lˢ)` and its action on `μₙ(Kˢ)` through `G_L ≃ₜ* Gal(Kˢ/σ(L)) ≤ G_K`
-(`TauCeti.kummerCoeffMap_smul`). -/
+/-- *The Kummer coefficients of {lean}`K` as Kummer coefficients of {lean}`L`*, along a
+{lean}`K`-embedding $`\sigma : L \to K^s`: the chosen identification
+{lean}`separableClosureRingEquiv K L σ` $`: L^s \simeq_{+*} K^s` extending {lean}`σ`, read
+backwards on the {lean}`n`th roots of unity. It is equivariant for the action of $`G_L` on
+$`\mu_n(L^s)` and its action on
+$`\mu_n(K^s)` through $`G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L)) \le G_K`
+({forward}`TauCeti.kummerCoeffMap_smul`). -/
 def kummerCoeffMap : KummerCoeff K n →+ KummerCoeff L n :=
   (restrictRootsOfUnity (separableClosureRingEquiv K L σ).symm n).toAdditive
 
-/-- `kummerCoeffMap` applies the inverse identification of separable closures to a root of
+/-- {name}`kummerCoeffMap` applies the inverse identification of separable closures to a root of
 unity. -/
 @[simp]
 theorem toMul_kummerCoeffMap (x : KummerCoeff K n) :
@@ -618,10 +640,12 @@ theorem toMul_kummerCoeffMap (x : KummerCoeff K n) :
       Units.map (separableClosureRingEquiv K L σ).symm.toMonoidHom x.toMul :=
   (rfl)
 
-/-- **`kummerCoeffMap` is equivariant** along `G_L ≃ₜ* Gal(Kˢ/σ(L))`: an automorphism `g` of
-`Lˢ` over `L` acts on `μₙ(Kˢ)` through its image in the subgroup of `G_K` fixing `σ(L)`, which is
-`g` conjugated by the identification of separable closures. This is the compatibility making
-`(absoluteGaloisGroupEquivFixingSubgroup K L σ, kummerCoeffMap K n L σ)` a compatible pair. -/
+/-- *{name}`kummerCoeffMap` is equivariant* along
+$`G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L))`: an automorphism {lean}`g` of $`L^s` over
+{lean}`L` acts on $`\mu_n(K^s)` through its image in the subgroup of $`G_K` fixing $`\sigma(L)`,
+which is {lean}`g` conjugated by the identification of separable closures. This is the compatibility
+making {lean}`(absoluteGaloisGroupEquivFixingSubgroup K L σ, kummerCoeffMap K n L σ)` a compatible
+pair. -/
 @[simp↓]
 theorem kummerCoeffMap_smul (g : AbsoluteGaloisGroup L) (x : KummerCoeff K n) :
     kummerCoeffMap K n L σ
@@ -630,20 +654,23 @@ theorem kummerCoeffMap_smul (g : AbsoluteGaloisGroup L) (x : KummerCoeff K n) :
   Additive.toMul.injective <| Subtype.ext <| Units.ext <| by
     simp [Subgroup.smul_def, -map_smul]
 
-/-- The coefficient maps of restriction commute with the inclusion `μₙ ↪ (Kˢ)ˣ` of the Kummer
-sequence. -/
+/-- The coefficient maps of restriction commute with the inclusion $`\mu_n \hookrightarrow (K^s)^x`
+of the Kummer sequence. -/
 @[simp]
 theorem unitsCoeffMap_kummerCoeffIncl (x : KummerCoeff K n) :
     unitsCoeffMap K L σ (kummerCoeffIncl K n x) =
       kummerCoeffIncl L n (kummerCoeffMap K n L σ x) :=
   Additive.toMul.injective <| Units.ext <| by simp
 
-/-- **Restriction on the Kummer `H¹` along a `K`-embedding `σ : L →ₐ[K] Kˢ`**,
-`H¹(G_K, μₙ) → H¹(G_L, μₙ)`: restriction to the subgroup `Gal(Kˢ/σ(L)) ≤ G_K` fixing `σ(L)`,
-followed by the pullback along `absoluteGaloisGroupEquivFixingSubgroup K L σ : G_L ≃ₜ* Gal(Kˢ/σ(L))`
-with the coefficient identification `kummerCoeffMap`. The embedding realises `G_L` as the subgroup
-of `G_K` fixing `σ(L)`, so `L` is algebraic and separable over `K`; pullback along an arbitrary
-extension is `TauCeti.explicitMap1_kummerMap`. Written multiplicatively, like `TauCeti.kummerIso`.
+/-- *Restriction on the Kummer $`H^1` along a {lean}`K`-embedding $`\sigma : L \to K^s`*,
+$`H^1(G_K, \mu_n) \to H^1(G_L, \mu_n)`: restriction to the subgroup
+$`\operatorname{Gal}(K^s/\sigma(L)) \le G_K` fixing $`\sigma(L)`, followed by the pullback along
+{lean}`absoluteGaloisGroupEquivFixingSubgroup K L σ`
+$`: G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L))` with the coefficient identification
+{name}`kummerCoeffMap`. The embedding realises $`G_L` as the subgroup of $`G_K`
+fixing $`\sigma(L)`, so {lean}`L` is algebraic and separable over {lean}`K`; pullback along an
+arbitrary extension is {forward}`TauCeti.explicitMap1_kummerMap`. Written multiplicatively, like
+{name}`TauCeti.kummerIso`.
 -/
 def kummerRes :
     Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) →*
@@ -655,8 +682,8 @@ def kummerRes :
       (kummerCoeffMap K n L σ) continuous_of_discreteTopology (kummerCoeffMap_smul K n L σ)).comp
       (explicitRes1 (AbsoluteGaloisGroup K) (KummerCoeff K n) σ.fieldRange.fixingSubgroup)
 
-/-- `kummerRes` is restriction to the subgroup fixing `σ(L)` followed by the transport to `G_L`
-along `absoluteGaloisGroupEquivFixingSubgroup K L σ` and `kummerCoeffMap`. -/
+/-- {name}`kummerRes` is restriction to the subgroup fixing $`\sigma(L)` followed by the transport
+to $`G_L` along {lean}`absoluteGaloisGroupEquivFixingSubgroup K L σ` and {name}`kummerCoeffMap`. -/
 theorem toAdd_kummerRes (x : Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n))) :
     (kummerRes K n L σ x).toAdd =
       explicitMap1 (↥σ.fieldRange.fixingSubgroup) (KummerCoeff K n) (AbsoluteGaloisGroup L)
@@ -668,9 +695,10 @@ theorem toAdd_kummerRes (x : Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerC
   (rfl)
 
 variable {K n L} in
-/-- **Transporting an `n`th root to `Lˢ`**: if `α ∈ Kˢ` is an `n`th root of `a ∈ Kˣ`, its image
-under the inverse of the identification `separableClosureRingEquiv K L σ : Lˢ ≃+* Kˢ` is an `n`th
-root of the image of `a` in `Lˣ`. -/
+/-- *Transporting an {lean}`n`th root to $`L^s`*: if $`\alpha \in K^s` is an {lean}`n`th root of
+$`a \in K^x`, its image under the inverse of the identification
+{lean}`separableClosureRingEquiv K L σ` $`: L^s \simeq_{+*} K^s` is an {lean}`n`th root of the
+image of {lean}`a` in $`L^x`. -/
 theorem units_map_separableClosureRingEquiv_symm_pow
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
     Units.map (separableClosureRingEquiv K L σ).symm.toMonoidHom α ^ n =
@@ -681,9 +709,10 @@ theorem units_map_separableClosureRingEquiv_symm_pow
   simp [← IsScalarTower.algebraMap_apply]
 
 variable {K n L} in
-/-- **Transporting an `n`th root of a conjugate to `Lˢ`**: if `α ∈ Kˢ` is an `n`th root of `σ b`
-for `b ∈ Lˣ`, its image under the inverse of the identification
-`separableClosureRingEquiv K L σ : Lˢ ≃+* Kˢ` is an `n`th root of `b`. -/
+/-- *Transporting an {lean}`n`th root of a conjugate to $`L^s`*: if $`\alpha \in K^s` is an
+{lean}`n`th root of {lean}`σ b` for $`b \in L^x`, its image under the inverse of the identification
+{lean}`separableClosureRingEquiv K L σ` $`: L^s \simeq_{+*} K^s` is an {lean}`n`th root of
+{lean}`b`. -/
 theorem units_map_separableClosureRingEquiv_symm_pow_eq {b : Lˣ}
     (hα : (α : SeparableClosure K) ^ n = σ b) :
     Units.map (separableClosureRingEquiv K L σ).symm.toMonoidHom α ^ n =
@@ -691,10 +720,11 @@ theorem units_map_separableClosureRingEquiv_symm_pow_eq {b : Lˣ}
   ext
   simp [← map_pow, hα]
 
-/-- **Restriction of a Kummer cocycle class**: restricting the class of `g ↦ g α / α` to `G_L`
-gives the class of `h ↦ h β / β`, where `β ∈ Lˢ`, the image of the root `α` under the
-identification of separable closures, is an `n`th root of the image of `a` in `Lˣ`. The form for
-Kummer classes of units, with `n` invertible in `K`, is `TauCeti.kummerRes_kummerMap`. -/
+/-- *Restriction of a Kummer cocycle class*: restricting the class of $`g \mapsto g \alpha / \alpha`
+to $`G_L` gives the class of $`h \mapsto h \beta / \beta`, where $`\beta \in L^s`, the image of the
+root {lean}`α` under the identification of separable closures, is an {lean}`n`th root of the image
+of {lean}`a` in $`L^x`. The form for Kummer classes of units, with {lean}`n` invertible in
+{lean}`K`, is {forward}`TauCeti.kummerRes_kummerMap`. -/
 @[simp]
 theorem kummerRes_kummerCocycleClass
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
@@ -709,9 +739,9 @@ theorem kummerRes_kummerCocycleClass
   refine Subtype.ext <| funext fun g => Additive.toMul.injective <| Subtype.ext <| Units.ext ?_
   simp [cocyclesMap1_apply]
 
-/-- **Restriction of Kummer classes along a field extension**: for a `K`-embedding
-`σ : L →ₐ[K] Kˢ`, restriction `H¹(G_K, μₙ) → H¹(G_L, μₙ)` sends the Kummer class of `a ∈ Kˣ` to the
-Kummer class of its image in `Lˣ`. -/
+/-- *Restriction of Kummer classes along a field extension*: for a {lean}`K`-embedding
+$`\sigma : L \to K^s`, restriction $`H^1(G_K, \mu_n) \to H^1(G_L, \mu_n)` sends the Kummer class of
+$`a \in K^x` to the Kummer class of its image in $`L^x`. -/
 @[simp↓]
 theorem kummerRes_kummerMap (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerRes K n L σ (kummerMap K n hn a) =
@@ -723,10 +753,10 @@ theorem kummerRes_kummerMap (hn : IsUnit (n : K)) (a : Kˣ) :
     kummerRes_kummerCocycleClass K n L σ hα,
     ← kummerMap_eq_kummerCocycleClass hnL, ofAdd_toAdd]
 
-/-- **The restriction square of the Kummer isomorphism** (NSW, the display after (6.2.1)): for a
-`K`-embedding `σ : L →ₐ[K] Kˢ`, restriction `H¹(G_K, μₙ) → H¹(G_L, μₙ)` corresponds under the
-Kummer isomorphisms to the map of power classes `Kˣ ⧸ (Kˣ)ⁿ → Lˣ ⧸ (Lˣ)ⁿ` induced by `K → L`. No
-finiteness of `L/K` is needed. -/
+/-- *The restriction square of the Kummer isomorphism* (NSW, the display after (6.2.1)): for a
+{lean}`K`-embedding $`\sigma : L \to K^s`, restriction $`H^1(G_K, \mu_n) \to H^1(G_L, \mu_n)`
+corresponds under the Kummer isomorphisms to the map of power classes
+$`K^x / (K^x)^n \to L^x / (L^x)^n` induced by $`K \to L`. No finiteness of $`L/K` is needed. -/
 @[simp↓]
 theorem kummerIso_res (hn : IsUnit (n : K))
     (x : powerClassQuotient Kˣ n) :
@@ -832,9 +862,9 @@ theorem explicitMap1_kummerMap (hn : IsUnit (n : K)) (a : Kˣ) :
   rw [kummerMap_eq_kummerCocycleClass hn hα, explicitMap1_kummerCocycleClass n τ hα,
     ← kummerMap_eq_kummerCocycleClass hnL]
 
-/-- **The Kummer isomorphism is natural for pullback along an arbitrary field extension**:
-pullback along `τ : Kˢ → Lˢ` corresponds under the Kummer isomorphisms to the map of power classes
-`Kˣ ⧸ (Kˣ)ⁿ → Lˣ ⧸ (Lˣ)ⁿ` induced by `K → L`. -/
+/-- *The Kummer isomorphism is natural for pullback along an arbitrary field extension*: pullback
+along $`\tau : K^s \to L^s` corresponds under the Kummer isomorphisms to the map of power classes
+$`K^x / (K^x)^n \to L^x / (L^x)^n` induced by $`K \to L`. -/
 theorem explicitMap1_kummerIso (hn : IsUnit (n : K)) (x : powerClassQuotient Kˣ n) :
     explicitMap1 (AbsoluteGaloisGroup K) (KummerCoeff K n) (AbsoluteGaloisGroup L)
       (KummerCoeff L n) (absoluteGaloisGroupMap τ) (kummerCoeffBaseChange n τ)
@@ -853,38 +883,42 @@ section Corestriction
 
 variable (L : Type*) [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The Kummer coefficients of `L` as Kummer coefficients of `K`**, along a `K`-embedding
-`σ : L →ₐ[K] Kˢ`: the chosen identification `separableClosureRingEquiv K L σ : Lˢ ≃+* Kˢ` read on
-the `n`th roots of unity. It inverts `TauCeti.kummerCoeffMap`
-(`TauCeti.kummerCoeffMapSymm_kummerCoeffMap`) and is the coefficient leg of corestriction, as
-`kummerCoeffMap` is the coefficient leg of restriction. -/
+/-- *The Kummer coefficients of {lean}`L` as Kummer coefficients of {lean}`K`*, along a
+{lean}`K`-embedding $`\sigma : L \to K^s`: the chosen identification
+{lean}`separableClosureRingEquiv K L σ` $`: L^s \simeq_{+*} K^s` read on the {lean}`n`th roots
+of unity. It inverts {name}`TauCeti.kummerCoeffMap`
+({forward}`TauCeti.kummerCoeffMapSymm_kummerCoeffMap`) and is the
+coefficient leg of corestriction, as {name}`kummerCoeffMap` is the coefficient leg of restriction.
+-/
 def kummerCoeffMapSymm : KummerCoeff L n →+ KummerCoeff K n :=
   (restrictRootsOfUnity (separableClosureRingEquiv K L σ) n).toAdditive
 
-/-- `kummerCoeffMapSymm` applies the identification of separable closures to a root of unity. -/
+/-- {name}`kummerCoeffMapSymm` applies the identification of separable closures to a root of unity.
+-/
 @[simp]
 theorem toMul_kummerCoeffMapSymm (y : KummerCoeff L n) :
     ((kummerCoeffMapSymm K n L σ y).toMul : (SeparableClosure K)ˣ) =
       Units.map (separableClosureRingEquiv K L σ).toMonoidHom y.toMul :=
   (rfl)
 
-/-- The two coefficient identifications of `TauCeti.kummerRes` and of `TauCeti.kummerCor` are
-inverse to each other. -/
+/-- The two coefficient identifications of {name}`TauCeti.kummerRes` and of
+{forward}`TauCeti.kummerCor` are inverse to each other. -/
 @[simp]
 theorem kummerCoeffMapSymm_kummerCoeffMap (x : KummerCoeff K n) :
     kummerCoeffMapSymm K n L σ (kummerCoeffMap K n L σ x) = x :=
   Additive.toMul.injective <| Subtype.ext <| Units.ext <| by simp
 
-/-- The two coefficient identifications of `TauCeti.kummerRes` and of `TauCeti.kummerCor` are
-inverse to each other. -/
+/-- The two coefficient identifications of {name}`TauCeti.kummerRes` and of
+{forward}`TauCeti.kummerCor` are inverse to each other. -/
 @[simp]
 theorem kummerCoeffMap_kummerCoeffMapSymm (y : KummerCoeff L n) :
     kummerCoeffMap K n L σ (kummerCoeffMapSymm K n L σ y) = y :=
   Additive.toMul.injective <| Subtype.ext <| Units.ext <| by simp
 
-/-- **`kummerCoeffMapSymm` is equivariant** along the inverse of `G_L ≃ₜ* Gal(Kˢ/σ(L))`: an
-automorphism `h` of `Kˢ` fixing `σ(L)` acts on `μₙ(Lˢ)` through its preimage in `G_L`. This is
-the compatible pair corestriction along `L/K` is assembled from. -/
+/-- *{name}`kummerCoeffMapSymm` is equivariant* along the inverse of
+$`G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L))`: an automorphism {lean}`h` of $`K^s` fixing
+$`\sigma(L)` acts on $`\mu_n(L^s)` through its preimage in $`G_L`. This is the compatible pair
+corestriction along $`L/K` is assembled from. -/
 @[simp↓]
 theorem kummerCoeffMapSymm_smul (h : ↥σ.fieldRange.fixingSubgroup) (y : KummerCoeff L n) :
     kummerCoeffMapSymm K n L σ
@@ -893,7 +927,8 @@ theorem kummerCoeffMapSymm_smul (h : ↥σ.fieldRange.fixingSubgroup) (y : Kumme
   Additive.toMul.injective <| Subtype.ext <| Units.ext <| by
     simp [Subgroup.smul_def]
 
-/-- The coefficient maps commute with the inclusion `μₙ ↪ (Kˢ)ˣ` of the Kummer sequence. -/
+/-- The coefficient maps commute with the inclusion $`\mu_n \hookrightarrow (K^s)^x` of the Kummer
+sequence. -/
 @[simp]
 theorem unitsCoeffMapSymm_kummerCoeffIncl (y : KummerCoeff L n) :
     unitsCoeffMapSymm K L σ (kummerCoeffIncl L n y) =
@@ -902,9 +937,9 @@ theorem unitsCoeffMapSymm_kummerCoeffIncl (y : KummerCoeff L n) :
 
 variable [FiniteDimensional K L]
 
-/-- **Degree-zero corestriction on the invariants of `(Kˢ)ˣ` is the norm of `L/K`** (NSW, Ch. I
-§5): corestriction from `Gal(Kˢ/σ(L))` to `G_K` sends the invariant `σ b` of a unit `b ∈ Lˣ` to the
-image of `N_{L/K} b`. -/
+/-- *Degree-zero corestriction on the invariants of $`(K^s)^x` is the norm of $`L/K`* (NSW, Ch. I
+§5): corestriction from $`\operatorname{Gal}(K^s/\sigma(L))` to $`G_K` sends the invariant
+{lean}`σ b` of a unit $`b \in L^x` to the image of $`N_{L/K} b`. -/
 theorem explicitCor0_embeddedUnitsInvariants (b : Lˣ) :
     explicitCor0 (AbsoluteGaloisGroup K) (UnitsCoeff K) σ.fieldRange.fixingSubgroup
         (embeddedUnitsInvariants K L σ b) =
@@ -915,13 +950,14 @@ theorem explicitCor0_embeddedUnitsInvariants (b : Lˣ) :
   -- and that product is the image of `N_{L/K} b`
   simpa using (algebraMap_norm_eq_prod_transversal K L σ Quotient.out Quotient.out_eq (b : L)).symm
 
-/-- **Corestriction on the Kummer `H¹` along a `K`-embedding `σ : L →ₐ[K] Kˢ` of a finite
-extension**, `H¹(G_L, μₙ) → H¹(G_K, μₙ)`: the transport along
-`absoluteGaloisGroupEquivFixingSubgroup K L σ : G_L ≃ₜ* Gal(Kˢ/σ(L))` with the coefficient
-identification `kummerCoeffMapSymm`, followed by corestriction from the open subgroup
-`Gal(Kˢ/σ(L))`, whose index is `[L : K]`. Finiteness of `L/K` is what makes that corestriction
-exist; restriction (`TauCeti.kummerRes`) needs none. Written multiplicatively, like
-`TauCeti.kummerIso`. -/
+/-- *Corestriction on the Kummer $`H^1` along a {lean}`K`-embedding $`\sigma : L \to K^s` of a
+finite extension*, $`H^1(G_L, \mu_n) \to H^1(G_K, \mu_n)`: the transport along
+{lean}`absoluteGaloisGroupEquivFixingSubgroup K L σ`
+$`: G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L))` with the coefficient identification
+{name}`kummerCoeffMapSymm`, followed by corestriction from the open subgroup
+$`\operatorname{Gal}(K^s/\sigma(L))`, whose index is $`[L : K]`. Finiteness of $`L/K` is what makes
+that corestriction exist; restriction ({name}`TauCeti.kummerRes`) needs none. Written
+multiplicatively, like {name}`TauCeti.kummerIso`. -/
 def kummerCor :
     Multiplicative (H1 (AbsoluteGaloisGroup L) (KummerCoeff L n)) →*
       Multiplicative (H1 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :=
@@ -934,7 +970,8 @@ def kummerCor :
         (kummerCoeffMapSymm K n L σ) continuous_of_discreteTopology
         (kummerCoeffMapSymm_smul K n L σ))
 
-/-- `kummerCor` transports a class to the subgroup fixing `σ(L)` and corestricts it to `G_K`. -/
+/-- {name}`kummerCor` transports a class to the subgroup fixing $`\sigma(L)` and corestricts it to
+$`G_K`. -/
 theorem toAdd_kummerCor (y : Multiplicative (H1 (AbsoluteGaloisGroup L) (KummerCoeff L n))) :
     (kummerCor K n L σ y).toAdd =
       explicitCor1 (AbsoluteGaloisGroup K) (KummerCoeff K n) σ.fieldRange.fixingSubgroup
@@ -946,9 +983,9 @@ theorem toAdd_kummerCor (y : Multiplicative (H1 (AbsoluteGaloisGroup L) (KummerC
           (kummerCoeffMapSymm_smul K n L σ) y.toAdd) :=
   (rfl)
 
-/-- **Corestriction of a Kummer class along a field extension**: for a `K`-embedding
-`σ : L →ₐ[K] Kˢ` of a finite extension, corestriction `H¹(G_L, μₙ) → H¹(G_K, μₙ)` sends the
-Kummer class of `b ∈ Lˣ` to the Kummer class of its norm `N_{L/K} b ∈ Kˣ`. -/
+/-- *Corestriction of a Kummer class along a field extension*: for a {lean}`K`-embedding
+$`\sigma : L \to K^s` of a finite extension, corestriction $`H^1(G_L, \mu_n) \to H^1(G_K, \mu_n)`
+sends the Kummer class of $`b \in L^x` to the Kummer class of its norm $`N_{L/K} b \in K^x`. -/
 @[simp↓]
 theorem kummerCor_kummerMap (hn : IsUnit (n : L)) (b : Lˣ) :
     kummerCor K n L σ (kummerMap L n hn b) =
@@ -967,10 +1004,10 @@ theorem kummerCor_kummerMap (hn : IsUnit (n : L)) (b : Lˣ) :
       (unitsCoeffMapSymm_coe_baseUnitsEquivInvariants K L σ (.ofMul b)).symm,
     explicitCor0_embeddedUnitsInvariants]
 
-/-- **The norm square of the Kummer isomorphism** (NSW, the display after (6.2.1)): for a
-`K`-embedding `σ : L →ₐ[K] Kˢ` of a finite extension, corestriction `H¹(G_L, μₙ) → H¹(G_K, μₙ)`
-corresponds under the Kummer isomorphisms to the map of power classes
-`Lˣ ⧸ (Lˣ)ⁿ → Kˣ ⧸ (Kˣ)ⁿ` induced by the norm `N_{L/K}`. -/
+/-- *The norm square of the Kummer isomorphism* (NSW, the display after (6.2.1)): for a
+{lean}`K`-embedding $`\sigma : L \to K^s` of a finite extension, corestriction
+$`H^1(G_L, \mu_n) \to H^1(G_K, \mu_n)` corresponds under the Kummer isomorphisms to the map of power
+classes $`L^x / (L^x)^n \to K^x / (K^x)^n` induced by the norm $`N_{L/K}`. -/
 @[simp↓]
 theorem kummerIso_norm (hn : IsUnit (n : L)) (x : powerClassQuotient Lˣ n) :
     kummerCor K n L σ (kummerIso L n hn x) =

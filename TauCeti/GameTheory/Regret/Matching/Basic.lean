@@ -10,45 +10,50 @@ import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Algebra.Order.Ring.PosPart.Sq
 import TauCeti.Data.Fin.Extend
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regret matching
 
-`TauCeti.regretMatchingStrategy` normalizes the positive parts of cumulative regrets, with a
-uniform fallback. `TauCeti.regretMatchingRegret` accumulates the instantaneous regrets of these
-plays. `TauCeti.regretMatchingStrategy_of_forall_nonpos` gives uniform play when no regret is
-positive, `TauCeti.regretMatchingStrategy_mem_simplex` verifies that the strategy is a probability
-vector, and `TauCeti.regret_eq_regretMatchingRegret` identifies the recursive state with
-`TauCeti.regret`. The state after `t` rounds depends only on the payoffs before `t`
-(`TauCeti.regretMatchingRegret_congr`), so regret matching is an online algorithm,
-`TauCeti.regretMatching`, which plays `regretMatchingStrategy (regretMatchingRegret u t)` against
-the payoff sequence `u` at time `t` (`TauCeti.regretMatching_play`).
+{forward}`TauCeti.regretMatchingStrategy` normalizes the positive parts of cumulative regrets, with
+a uniform fallback. {forward}`TauCeti.regretMatchingRegret` accumulates the instantaneous regrets of
+these plays. {forward}`TauCeti.regretMatchingStrategy_of_forall_nonpos` gives uniform play when no
+regret is positive, {forward}`TauCeti.regretMatchingStrategy_mem_simplex` verifies that the strategy
+is a probability vector, and {forward}`TauCeti.regret_eq_regretMatchingRegret` identifies the
+recursive state with {name}`TauCeti.regret`. The state after $`t` rounds depends only on the payoffs
+before $`t` ({forward}`TauCeti.regretMatchingRegret_congr`), so regret matching is an online
+algorithm, {forward}`TauCeti.regretMatching`, which plays
+$`\operatorname{regretMatchingStrategy}(\operatorname{regretMatchingRegret}(u, t))` against the
+payoff sequence $`u` at time $`t` ({forward}`TauCeti.regretMatching_play`).
 
-Against every payoff sequence of range `Δ` over `n` actions, the external regret of regret
-matching after `T` rounds is at most `Δ √(n T)`. The proof follows the quadratic potential
-`∑ a, max (R a) 0 ^ 2`. Its key identity is that the positive part of the cumulative regret is
-orthogonal to the next instantaneous regret
-(`TauCeti.sum_max_zero_mul_sub_regretMatchingStrategy_dotProduct_eq_zero`): the strategy is
-proportional to the positive part when that is nonzero, and the identity is trivial when it is
-zero. So the potential grows by at most the squared norm of the instantaneous regret in each round
-(`TauCeti.sum_max_add_sub_regretMatchingStrategy_sq_le`).
+Against every payoff sequence of range $`\Delta` over $`n` actions, the external regret of regret
+matching after $`T` rounds is at most $`\Delta \sqrt{n T}`. The proof follows the quadratic
+potential $`\sum_a \max(R(a), 0)^2`. Its key identity is that the positive part of the cumulative
+regret is orthogonal to the next instantaneous regret
+({forward}`TauCeti.sum_max_zero_mul_sub_regretMatchingStrategy_dotProduct_eq_zero`): the strategy is
+proportional to the positive part when that is nonzero, and the identity is trivial when it is zero.
+So the potential grows by at most the squared norm of the instantaneous regret in each round
+({forward}`TauCeti.sum_max_add_sub_regretMatchingStrategy_sq_le`).
 
 ## Main results
 
-* `TauCeti.sum_max_regretMatchingRegret_zero_sq_le`: the potential after `T` rounds is at most the
-  sum of the squared instantaneous regrets.
-* `TauCeti.regret_regretMatchingStrategy_regretMatchingRegret_le_of_ranges`: if at each time `t`
-  the payoffs lie in an interval of length `Δ t`, the regret of regret matching is at most
-  `√(n ∑_{t<T} Δ t ^ 2)`.
-* `TauCeti.regret_regretMatchingStrategy_regretMatchingRegret_le`: for payoffs of range `Δ`, the
-  regret of regret matching is at most `Δ √(n T)`; `TauCeti.regret_regretMatching_play_le` is the
-  same bound for the online algorithm `TauCeti.regretMatching`.
+* {forward}`TauCeti.sum_max_regretMatchingRegret_zero_sq_le`: the potential after $`T` rounds is at
+  most the sum of the squared instantaneous regrets.
+* {forward}`TauCeti.regret_regretMatchingStrategy_regretMatchingRegret_le_of_ranges`: if at each
+  time $`t` the payoffs lie in an interval of length $`\Delta t`, the regret of regret matching is
+  at most $`\sqrt{n \sum_{t<T} \Delta t^2}`.
+* {forward}`TauCeti.regret_regretMatchingStrategy_regretMatchingRegret_le`: for payoffs of range
+  $`\Delta`, the regret of regret matching is at most $`\Delta \sqrt{n T}`;
+  {forward}`TauCeti.regret_regretMatching_play_le` is the same bound for the online algorithm
+  {forward}`TauCeti.regretMatching`.
 
 ## References
 
-* S. Hart and A. Mas-Colell, *A simple adaptive procedure leading to correlated equilibrium*,
-  Econometrica **68** (2000), 1127–1150, Section 4(c), Theorem B.
-* S. Hart and A. Mas-Colell, *A general class of adaptive strategies*, J. Econom. Theory **98**
+* S. Hart and A. Mas-Colell, _A simple adaptive procedure leading to correlated equilibrium_,
+  Econometrica *68* (2000), 1127–1150, Section 4(c), Theorem B.
+* S. Hart and A. Mas-Colell, _A general class of adaptive strategies_, J. Econom. Theory *98*
   (2001), 26–54, Theorem 3.3.
 -/
 
@@ -60,27 +65,28 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The regret-matching strategy normalizes the positive parts of `R` if their total is positive
-and assigns equal weight to all actions if their total is zero. -/
+/-- The regret-matching strategy normalizes the positive parts of {lean}`R` if their total is
+positive and assigns equal weight to all actions if their total is zero. -/
 noncomputable def regretMatchingStrategy (R : ι → ℝ) : ι → ℝ :=
   if 0 < ∑ a, max (R a) 0 then normalizeWeights (fun a ↦ max (R a) 0)
   else fun _ ↦ 1 / Fintype.card ι
 
-/-- Evaluation of `regretMatchingStrategy` when the positive regrets have positive total. -/
+/-- Evaluation of {name}`regretMatchingStrategy` when the positive regrets have positive total. -/
 @[simp]
 theorem regretMatchingStrategy_apply_of_pos (R : ι → ℝ)
     (h : 0 < ∑ a, max (R a) 0) (a : ι) :
     regretMatchingStrategy R a = max (R a) 0 / ∑ b, max (R b) 0 := by
   rw [regretMatchingStrategy, ite_eq_left h, normalizeWeights_apply]
 
-/-- Pointwise evaluation of `regretMatchingStrategy` when the positive regrets have zero total. -/
+/-- Pointwise evaluation of {name}`regretMatchingStrategy` when the positive regrets have zero
+total. -/
 @[simp]
 theorem regretMatchingStrategy_apply_of_nonpos (R : ι → ℝ)
     (h : ∑ a, max (R a) 0 ≤ 0) (a : ι) :
     regretMatchingStrategy R a = 1 / Fintype.card ι := by
   exact congrFun (ite_eq_right (not_lt.mpr h)) a
 
-/-- When every regret is nonpositive, `regretMatchingStrategy R` assigns equal weight to all
+/-- When every regret is nonpositive, {lean}`regretMatchingStrategy R` assigns equal weight to all
 actions. -/
 @[simp]
 theorem regretMatchingStrategy_of_forall_nonpos {R : ι → ℝ} (h : ∀ a, R a ≤ 0) :
@@ -89,8 +95,8 @@ theorem regretMatchingStrategy_of_forall_nonpos {R : ι → ℝ} (h : ∀ a, R a
   rw [regretMatchingStrategy_apply_of_nonpos R
     (sum_eq_zero fun b _ ↦ max_eq_right (h b)).le a, one_div]
 
-/-- The cumulative regret vector against `u` starts at zero and, after round `t`, adds the payoff
-of each action minus the expected payoff under the strategy for the current regret vector. -/
+/-- The cumulative regret vector against {lean}`u` starts at zero and, after round $`t`, adds the
+payoff of each action minus the expected payoff under the strategy for the current regret vector. -/
 noncomputable def regretMatchingRegret (u : ℕ → ι → ℝ) : ℕ → ι → ℝ
   | 0 => 0
   | t + 1 => fun a ↦
@@ -101,16 +107,16 @@ noncomputable def regretMatchingRegret (u : ℕ → ι → ℝ) : ℕ → ι →
 theorem regretMatchingRegret_zero (u : ℕ → ι → ℝ) : regretMatchingRegret u 0 = 0 := by
   rfl
 
-/-- After round `t`, the cumulative regret of `a` increases by the difference between its payoff
-and the expected payoff of the regret-matching strategy in that round. -/
+/-- After round {lean}`t`, the cumulative regret of {lean}`a` increases by the difference between
+its payoff and the expected payoff of the regret-matching strategy in that round. -/
 theorem regretMatchingRegret_succ (u : ℕ → ι → ℝ) (t : ℕ) (a : ι) :
     regretMatchingRegret u (t + 1) a =
       regretMatchingRegret u t a +
         (u t a - regretMatchingStrategy (regretMatchingRegret u t) ⬝ᵥ u t) := by
   rfl
 
-/-- If there is at least one action, the regret-matching weights for `R` are nonnegative and sum
-to one. -/
+/-- If there is at least one action, the regret-matching weights for {lean}`R` are nonnegative and
+sum to one. -/
 theorem regretMatchingStrategy_mem_simplex [Nonempty ι] (R : ι → ℝ) :
     regretMatchingStrategy R ∈ simplex ι := by
   by_cases h : 0 < ∑ a, max (R a) 0
@@ -120,8 +126,8 @@ theorem regretMatchingStrategy_mem_simplex [Nonempty ι] (R : ι → ℝ) :
       funext fun a ↦ by rw [regretMatchingStrategy_apply_of_nonpos R (le_of_not_gt h), one_div]
     exact huniform ▸ const_inv_card_mem_simplex
 
-/-- The regret after `T` rounds of playing regret matching against `u`, evaluated at action `a`,
-is the recursively accumulated regret at that action. -/
+/-- The regret after {lean}`T` rounds of playing regret matching against {lean}`u`, evaluated at
+action {lean}`a`, is the recursively accumulated regret at that action. -/
 theorem regret_eq_regretMatchingRegret (u : ℕ → ι → ℝ) (T : ℕ) (a : ι) :
     regret (fun t ↦ regretMatchingStrategy (regretMatchingRegret u t)) u T a =
       regretMatchingRegret u T a := by
@@ -129,7 +135,7 @@ theorem regret_eq_regretMatchingRegret (u : ℕ → ι → ℝ) (T : ℕ) (a : �
   | zero => simp only [regret_zero, regretMatchingRegret_zero, Pi.zero_apply]
   | succ t ih => rw [regret_succ, ih, regretMatchingRegret_succ]
 
-/-- The cumulative regret after `t` rounds depends only on the payoffs before `t`. -/
+/-- The cumulative regret after {lean}`t` rounds depends only on the payoffs before {lean}`t`. -/
 theorem regretMatchingRegret_congr {u v : ℕ → ι → ℝ} {t : ℕ} (h : ∀ s < t, u s = v s) :
     regretMatchingRegret u t = regretMatchingRegret v t := by
   induction t with
@@ -141,13 +147,13 @@ theorem regretMatchingRegret_congr {u v : ℕ → ι → ℝ} {t : ℕ} (h : ∀
 
 /-! ### Regret matching as an online algorithm -/
 
-/-- Regret matching as an online algorithm: at time `t` it plays the regret-matching strategy of
-the cumulative regret of the payoffs of the rounds `s < t`. -/
+/-- Regret matching as an online algorithm: at time {lean}`t` it plays the regret-matching strategy
+of the cumulative regret of the payoffs of the rounds $`s < t`. -/
 noncomputable def regretMatching : OnlineAlgorithm ι := fun t history ↦
   regretMatchingStrategy (regretMatchingRegret (Function.extend Fin.val history 0) t)
 
-/-- Against the payoff sequence `u`, regret matching plays at time `t` the regret-matching
-strategy of the cumulative regret `regretMatchingRegret u t`. -/
+/-- Against the payoff sequence {lean}`u`, regret matching plays at time {lean}`t` the
+regret-matching strategy of the cumulative regret {lean}`regretMatchingRegret u t`. -/
 @[simp]
 theorem regretMatching_play (u : ℕ → ι → ℝ) (t : ℕ) :
     regretMatching.play u t = regretMatchingStrategy (regretMatchingRegret u t) := by
@@ -162,9 +168,10 @@ theorem regretMatching_mem_simplex [Nonempty ι] (t : ℕ) (history : Fin t → 
 
 /-! ### The regret bound -/
 
-/-- The positive part of a cumulative regret vector `R` is orthogonal to the instantaneous regret
-`v a - regretMatchingStrategy R ⬝ᵥ v` of the regret-matching strategy against every payoff vector
-`v`: the strategy is proportional to the positive part when this is nonzero. -/
+/-- The positive part of a cumulative regret vector {lean}`R` is orthogonal to the instantaneous
+regret {lean}`fun a => v a - regretMatchingStrategy R ⬝ᵥ v` of the regret-matching strategy against
+every payoff vector {lean}`v`: the strategy is proportional to the positive part when this is
+nonzero. -/
 theorem sum_max_zero_mul_sub_regretMatchingStrategy_dotProduct_eq_zero (R v : ι → ℝ) :
     ∑ a, max (R a) 0 * (v a - regretMatchingStrategy R ⬝ᵥ v) = 0 := by
   by_cases h : 0 < ∑ a, max (R a) 0
@@ -176,10 +183,10 @@ theorem sum_max_zero_mul_sub_regretMatchingStrategy_dotProduct_eq_zero (R v : ι
     rw [sum_eq_zero_iff_of_nonneg fun a _ ↦ le_max_right (R a) 0] at h0
     exact sum_eq_zero fun a ha ↦ by rw [h0 a ha, zero_mul]
 
-/-- One round of regret matching increases the potential `∑ a, max (R a) 0 ^ 2` by at most the
+/-- One round of regret matching increases the potential {lean}`∑ a, max (R a) 0 ^ 2` by at most the
 squared norm of the instantaneous regret: after adding the instantaneous regret
-`v a - regretMatchingStrategy R ⬝ᵥ v` to `R`, the potential is at most its old value plus the sum
-of the squared instantaneous regrets. -/
+{lean}`fun a => v a - regretMatchingStrategy R ⬝ᵥ v` to {lean}`R`, the potential is at most its old
+value plus the sum of the squared instantaneous regrets. -/
 theorem sum_max_add_sub_regretMatchingStrategy_sq_le (R v : ι → ℝ) :
     ∑ a, max (R a + (v a - regretMatchingStrategy R ⬝ᵥ v)) 0 ^ 2 ≤
       ∑ a, max (R a) 0 ^ 2 + ∑ a, (v a - regretMatchingStrategy R ⬝ᵥ v) ^ 2 := by
@@ -192,8 +199,8 @@ theorem sum_max_add_sub_regretMatchingStrategy_sq_le (R v : ι → ℝ) :
         rw [sum_add_distrib, sum_add_distrib, ← mul_sum,
           sum_max_zero_mul_sub_regretMatchingStrategy_dotProduct_eq_zero, mul_zero, add_zero]
 
-/-- The potential `∑ a, max (R T a) 0 ^ 2` of the cumulative regret of regret matching is at most
-the sum over the first `T` rounds of the squared instantaneous regrets. -/
+/-- The potential $`\sum_a \max(R(T, a), 0)^2` of the cumulative regret of regret matching is at
+most the sum over the first {lean}`T` rounds of the squared instantaneous regrets. -/
 theorem sum_max_regretMatchingRegret_zero_sq_le (u : ℕ → ι → ℝ) (T : ℕ) :
     ∑ a, max (regretMatchingRegret u T a) 0 ^ 2 ≤
       ∑ t ∈ range T,
@@ -204,9 +211,10 @@ theorem sum_max_regretMatchingRegret_zero_sq_le (u : ℕ → ι → ℝ) (T : �
     simp only [regretMatchingRegret_succ, sum_range_succ]
     exact (sum_max_add_sub_regretMatchingStrategy_sq_le _ _).trans (by linarith)
 
-/-- If at each time `t < T` any two payoffs differ by at most `Δ t`, that is, all payoffs at time
-`t` lie in an interval of length `Δ t`, the regret of regret matching against every action after
-`T` rounds is at most `√(n ∑_{t<T} Δ t ^ 2)`, where `n` is the number of actions. -/
+/-- If at each time $`t < T` any two payoffs differ by at most $`\Delta t`, that is, all payoffs at
+time $`t` lie in an interval of length $`\Delta t`, the regret of regret matching against every
+action after {lean}`T` rounds is at most $`\sqrt{n \sum_{t<T} \Delta t^2}`, where $`n` is the number
+of actions. -/
 theorem regret_regretMatchingStrategy_regretMatchingRegret_le_of_ranges (u : ℕ → ι → ℝ)
     (Δ : ℕ → ℝ) {T : ℕ} (hu : ∀ t < T, ∀ a b, u t a - u t b ≤ Δ t) (a : ι) :
     regret (fun t ↦ regretMatchingStrategy (regretMatchingRegret u t)) u T a ≤
@@ -218,8 +226,8 @@ theorem regret_regretMatchingStrategy_regretMatchingRegret_le_of_ranges (u : ℕ
     exact le_max_left _ _
   · exact sum_max_regretMatchingRegret_zero_sq_le u T
 
-/-- For payoffs of range `Δ`, the regret of regret matching against every action after `T` rounds
-is at most `Δ √(n T)`, where `n` is the number of actions. -/
+/-- For payoffs of range {lean}`Δ`, the regret of regret matching against every action after
+{lean}`T` rounds is at most $`\Delta \sqrt{n T}`, where $`n` is the number of actions. -/
 theorem regret_regretMatchingStrategy_regretMatchingRegret_le {Δ : ℝ} (u : ℕ → ι → ℝ)
     (hu : HasRange u Δ) (T : ℕ) (a : ι) :
     regret (fun t ↦ regretMatchingStrategy (regretMatchingRegret u t)) u T a ≤
@@ -228,8 +236,9 @@ theorem regret_regretMatchingStrategy_regretMatchingRegret_le {Δ : ℝ} (u : �
   exact (regret_regretMatchingStrategy_regretMatchingRegret_le_of_ranges u (fun _ ↦ Δ)
     (fun t _ ↦ hu.sub_le t) a).trans_eq (sqrt_mul_sum_range_const_sq hu.nonneg _ _)
 
-/-- For payoffs of range `Δ`, the online algorithm `regretMatching` has regret at most `Δ √(n T)`
-against every action after `T` rounds, where `n` is the number of actions. -/
+/-- For payoffs of range {lean}`Δ`, the online algorithm {name}`regretMatching` has regret at most
+$`\Delta \sqrt{n T}` against every action after {lean}`T` rounds, where $`n` is the number of
+actions. -/
 theorem regret_regretMatching_play_le {Δ : ℝ} (u : ℕ → ι → ℝ) (hu : HasRange u Δ) (T : ℕ)
     (a : ι) : regret (regretMatching.play u) u T a ≤ Δ * √(Fintype.card ι * T) := by
   simpa only [← regretMatching_play] using

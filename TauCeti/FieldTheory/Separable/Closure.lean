@@ -7,15 +7,17 @@ module
 
 public import Mathlib.FieldTheory.SeparableClosure
 
+set_option doc.verso true
+
 /-!
-# Roots of `X ^ N - t X - b` lie in the separable closure
+# Roots of $`X^N - t X - b` lie in the separable closure
 
-Let `L / K` be a field extension and `N` a natural number that is zero in `K`, as `N = p ^ n` is
-in characteristic `p`. For `t ∈ K` nonzero and `b ∈ L` separable over `K`, the polynomial
-`X ^ N - t X - b` has derivative `-t`, a unit, so it is separable over the separable closure of
-`K` in `L`. Its roots in `L` are therefore separable over `K`.
+Let $`L / K` be a field extension and $`N` a natural number that is zero in $`K`, as $`N = p^n` is
+in characteristic $`p`. For $`t \in K` nonzero and $`b \in L` separable over $`K`, the polynomial
+$`X^N - t X - b` has derivative $`-t`, a unit, so it is separable over the separable closure of
+$`K` in $`L`. Its roots in $`L` are therefore separable over $`K`.
 
-This is the step that perturbs a purely inseparable element `a`, with `a ^ N` separable, into
+This is the step that perturbs a purely inseparable element $`a`, with $`a^N` separable, into
 nearby separable elements.
 -/
 
@@ -25,8 +27,9 @@ open Polynomial
 
 namespace TauCeti
 
-/-- In an extension `L` of a field `K`, a root of `X ^ N - t X - b`, for `N` zero in `K`, `t ∈ K`
-nonzero and `b` separable over `K`, is separable over `K`. -/
+/-- In an extension {lean}`L` of a field {lean}`K`, a root of $`X^N - t X - b`, for {lean}`N` zero
+in {lean}`K`, $`t \in K` nonzero and {lean}`b` separable over {lean}`K`, is separable over
+{lean}`K`. -/
 theorem mem_separableClosure_of_pow_sub_mul_sub_eq_zero {K L : Type*} [Field K] [Field L]
     [Algebra K L] {N : ℕ} (hN : (N : K) = 0) {t : K} (ht : t ≠ 0) {b y : L}
     (hb : b ∈ separableClosure K L) (hy : y ^ N - algebraMap K L t * y - b = 0) :

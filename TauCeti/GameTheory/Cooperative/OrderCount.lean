@@ -8,18 +8,20 @@ module
 public import TauCeti.GameTheory.Cooperative.MarginalVector
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Counting player orders with prescribed predecessors
 
-For a coalition `S` not containing a player `i`, exactly
-`S.card! * (Fintype.card ι - 1 - S.card)!` orders have `S` as the predecessors of `i`.
-This multiplicity converts uniform averages of marginal vectors into coalition sums.
-It is the `Nat.card` form of `TauCeti.card_filter_predecessors_eq`, which counts the same orders
-as a `Finset` filter.
+For a coalition $`S` not containing a player $`i`, exactly
+$`|S|! \cdot (\operatorname{card}(\iota) - 1 - |S|)!` orders have $`S` as the predecessors of $`i`.
+This multiplicity converts uniform averages of marginal vectors into coalition sums. It is the
+{name}`Nat.card` form of {name}`TauCeti.card_filter_predecessors_eq`, which counts the same orders
+as a {name}`Finset` filter.
 
-The counting convention follows L. S. Shapley, *A value for n-person games*, RAND P-295
+The counting convention follows L. S. Shapley, _A value for n-person games_, RAND P-295
 (1952), Section 6, and the coefficients in formulas (12)–(13).
-See also L. S. Shapley, *Notes on n-person games VII: cores of convex games*,
+See also L. S. Shapley, _Notes on n-person games VII: cores of convex games_,
 RAND RM-4571-PR (1965), Section 2.3, formulas (9)–(10), for the order and marginal-vector
 convention.
 -/

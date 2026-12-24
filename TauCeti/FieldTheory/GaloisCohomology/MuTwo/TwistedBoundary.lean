@@ -8,66 +8,77 @@ module
 public import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.GaloisAction
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.EvensNorm
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.TwistedBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted boundary of the `Pin⁺` lift of a Kummer representation
+# The twisted boundary of the $`\operatorname{Pin}^+` lift of a Kummer representation
 
-Let `K` be a field in which `2 ≠ 0`, let `L/K` be a quadratic extension with an embedding
-`σ : L → Kˢ`, let `a ∈ Lˣ`, and let `ρ_a = Ind α_a : G_K → C₂ ≀ C₂` be the representation induced
-from the Kummer character of `a` on `G_L` (`TauCeti.kummerInd`). Through the signed-permutation
-representation `C₂ ≀ C₂ ⊂ O₂`, it is the action of `G_K` on the roots of `X² − σ a` and of its
-conjugate. For a square root `r2` of `2` in `Kˢ`, composing `ρ_a` with the lift
-`TauCeti.pinLift : C₂ ≀ C₂ → D₁₆ ⊂ M₂(Kˢ)` gives a lift `\tilde{ρ}_a` of `ρ_a` to `Pin⁺`
-(`TauCeti.kummerIndLift`).
+Let $`K` be a field in which $`2 \ne 0`, let $`L/K` be a quadratic extension with an embedding
+$`\sigma : L \to K^s`, let $`a \in L^x`, and let
+$`\rho_a = \operatorname{Ind} \alpha_a : G_K \to C_2 \wr C_2` be the representation induced from the
+Kummer character of $`a` on $`G_L` ({name}`TauCeti.kummerInd`). Through the signed-permutation
+representation $`C_2 \wr C_2 \subset O_2`, it is the action of $`G_K` on the roots of
+$`X^2 - \sigma a` and of its conjugate. For a square root $`r_2` of $`2` in $`K^s`, composing
+$`\rho_a` with the lift $`\operatorname{pinLift} : C_2 \wr C_2 \to D_{16} \subset M_2(K^s)` gives a
+lift $`\tilde{\rho}_a` of $`\rho_a` to $`\operatorname{Pin}^+` ({forward}`TauCeti.kummerIndLift`).
 
-The matrix `\tilde{ρ}_a(g)` has entries in `Kˢ`, on which `G_K` acts, so `\tilde{ρ}_a` has
-a **twisted boundary**
-`δ(\tilde{ρ}_a)(g, h) = \tilde{ρ}_a(g) · g(\tilde{ρ}_a(h)) · \tilde{ρ}_a(g h)⁻¹`
-(`TauCeti.twistedBoundary`). Two signs enter it. The factor set of `pinLift` is the `D₁₆`
-extension cocycle `c_{D₁₆}`; and `g` fixes `e₁` and `e₂` but sends `t = (e₁ − e₂)/√2` to `±t`
-according to the sign `rootSign r2 g` of `√2`, so it multiplies `pinLift w` by
-`(−1)^{rootSign r2 g · c(w)}`, where `c(w)` is the swap coordinate of `w`
-(`TauCeti.map_pinLift_galois`). The swap coordinate of `ρ_a(h)` is the character of `G_K` with
-kernel `G_L`, which is `rootSign (σ x) h` for any `x ∈ L ∖ K`
-(`TauCeti.coordC_kummerInd`, in `TauCeti.FieldTheory.GaloisCohomology.MuTwo.EvensNorm`).
-Hence, as an identity of matrices,
+The matrix $`\tilde{\rho}_a(g)` has entries in $`K^s`, on which $`G_K` acts, so $`\tilde{\rho}_a`
+has a *twisted boundary*
+$`\delta(\tilde{\rho}_a)(g, h) = \tilde{\rho}_a(g) \cdot g(\tilde{\rho}_a(h)) \cdot \tilde{\rho}_a(g h)^{-1}`
+({name}`TauCeti.twistedBoundary`). Two signs enter it. The factor set of
+{name (full := TauCeti.pinLift)}`pinLift` is the $`D_{16}` extension cocycle $`c_{D_{16}}`; and $`g`
+fixes $`e_1` and $`e_2` but sends $`t = (e_1 - e_2)/\sqrt{2}` to $`\pm t` according to the sign
+$`\operatorname{rootSign}(r_2, g)` of $`\sqrt{2}`, so it multiplies $`\operatorname{pinLift}(w)` by
+$`(-1)^{\operatorname{rootSign}(r_2, g) \cdot c(w)}`, where $`c(w)` is the swap coordinate of $`w`
+({forward}`TauCeti.map_pinLift_galois`). The swap coordinate of $`\rho_a(h)` is the character of
+$`G_K` with kernel $`G_L`, which is $`\operatorname{rootSign}(\sigma(x), h)` for any
+$`x \in L \setminus K` ({name}`TauCeti.coordC_kummerInd`, in
+{module}`TauCeti.FieldTheory.GaloisCohomology.MuTwo.EvensNorm`). Hence, as an identity of matrices,
 
-```text
+```
 δ(\tilde{ρ}_a)(g, h) = (−1)^{c_{D₁₆}(ρ_a g, ρ_a h) + rootSign √2 g · rootSign x h}
 ```
 
-(`TauCeti.twistedBoundary_kummerIndLift`): for `x` a square root of the discriminant `d` of
-`L/K`, this is `δ(\tilde{ρ}_a) = ρ_a^* c_{D₁₆} + (2) ∪ (d)` at cochain level. The `𝔽₂`-reading of
-the twisted boundary (`TauCeti.twistedBoundaryF2`) records its exponent
-(`TauCeti.twistedBoundaryF2_kummerIndLift`).
+({forward}`TauCeti.twistedBoundary_kummerIndLift`): for $`x` a square root of the discriminant $`d`
+of $`L/K`, this is $`\delta(\tilde{\rho}_a) = \rho_a^* c_{D_{16}} + (2) \cup (d)` at cochain level.
+The $`\mathbb{F}_2`-reading of the twisted boundary ({name}`TauCeti.twistedBoundaryF2`) records its
+exponent ({forward}`TauCeti.twistedBoundaryF2_kummerIndLift`).
 
-This is the cochain identity by which Serre's second proof of his Théorème 1′ compares the
-Evens norm `N^{Ev}((a))`, the class of `ρ_a^* c_{D₁₆}`, with the second Stiefel–Whitney class of
-the trace form `Tr_*⟨a⟩`: the correction `(2) ∪ (d)` involves the discriminant of `L/K`, and not
-that of `Tr_*⟨a⟩`.
+This is the cochain identity by which Serre's second proof of his Théorème 1′ compares the Evens
+norm $`N^{\mathrm{Ev}}((a))`, the class of $`\rho_a^* c_{D_{16}}`, with the second Stiefel–Whitney
+class of the trace form $`\operatorname{Tr}_*\langle a \rangle`: the correction $`(2) \cup (d)`
+involves the discriminant of $`L/K`, and not that of $`\operatorname{Tr}_*\langle a \rangle`.
 
 ## Main definitions
 
-* `TauCeti.twistedBoundary`: the twisted boundary of a `GL₂(Kˢ)`-valued `1`-cochain of `G_K`.
-* `TauCeti.twistedBoundaryF2`: the twisted boundary read in `𝔽₂`.
-* `TauCeti.kummerIndLift`: the lift `\tilde{ρ}_a = pinLift ∘ ρ_a`.
+* {name}`TauCeti.twistedBoundary`: the twisted boundary of a $`\operatorname{GL}_2(K^s)`-valued
+  $`1`-cochain of $`G_K`.
+* {name}`TauCeti.twistedBoundaryF2`: the twisted boundary read in $`\mathbb{F}_2`.
+* {forward}`TauCeti.kummerIndLift`: the lift
+  $`\tilde{\rho}_a = \operatorname{pinLift} \circ \rho_a`.
 
 ## Main results
 
-* `TauCeti.twistedBoundary_conj`: changing frame by `Q` conjugates the twisted boundary by `Q`.
-* `TauCeti.twistedBoundary_pinDiagonalLift_rootSign`: the boundary of a diagonal root-sign lift.
-* `TauCeti.map_pinLift_galois`: `g(pinLift w) = (−1)^{rootSign √2 g · c(w)} pinLift w`.
-* `TauCeti.twistedBoundary_kummerIndLift`, `TauCeti.twistedBoundaryF2_kummerIndLift`:
-  `δ(\tilde{ρ}_a)(g, h) = (−1)^{c_{D₁₆}(ρ_a g, ρ_a h) + rootSign √2 g · rootSign (σ x) h}` for
-  any `x ∈ L ∖ K`; for `x` a square root of the discriminant `d ∈ K` of `L/K`, this is
-  `δ(\tilde{ρ}_a) = ρ_a^* c_{D₁₆} + (2) ∪ (d)` at cochain level.
+* {name}`TauCeti.twistedBoundary_conj`: changing frame by $`Q` conjugates the twisted boundary by
+  $`Q`.
+* {forward}`TauCeti.twistedBoundary_pinDiagonalLift_rootSign`: the boundary of a diagonal root-sign
+  lift.
+* {forward}`TauCeti.map_pinLift_galois`:
+  $`g(\operatorname{pinLift}(w)) = (-1)^{\operatorname{rootSign}(\sqrt{2}, g) \cdot c(w)} \operatorname{pinLift}(w)`.
+* {forward}`TauCeti.twistedBoundary_kummerIndLift`,
+  {forward}`TauCeti.twistedBoundaryF2_kummerIndLift`:
+  $`\delta(\tilde{\rho}_a)(g, h) = (-1)^{c_{D_{16}}(\rho_a(g), \rho_a(h)) + \operatorname{rootSign}(\sqrt{2}, g) \cdot \operatorname{rootSign}(\sigma(x), h)}`
+  for any $`x \in L \setminus K`; for $`x` a square root of the discriminant $`d \in K` of $`L/K`,
+  this is $`\delta(\tilde{\rho}_a) = \rho_a^* c_{D_{16}} + (2) \cup (d)` at cochain level.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256.
+  réelles*, Invent. Math. *78* (1984), 223–256.
 -/
 
 public section
@@ -88,7 +99,8 @@ section NeZero
 
 variable [NeZero (2 : K)]
 
-/-- `g ∈ G_K` sends a square root `r2` of `2` to `(−1)^{rootSign r2 g} r2`. -/
+/-- $`g \in G_K` sends a square root {lean}`r2` of $`2` to
+$`(-1)^{\operatorname{rootSign}(r_2, g)} r_2`. -/
 private theorem apply_sqrt_two {r2 : SeparableClosure K} (hr2 : r2 ^ 2 = 2)
     (g : AbsoluteGaloisGroup K) :
     (g : SeparableClosure K →+* SeparableClosure K) r2 = (-1) ^ (rootSign r2 g).val * r2 := by
@@ -102,10 +114,11 @@ private theorem apply_sqrt_two {r2 : SeparableClosure K} (hr2 : r2 ^ 2 = 2)
         and_iff_right two_ne_zero]
     simp [rootSign_of_apply_ne hne, h, ZMod.val_one]
 
-/-- **The Galois action on the lift `pinLift`:** `g ∈ G_K` fixes `e₁` and `e₂` and sends
-`t = (e₁ − e₂)/√2` to `(−1)^{rootSign r2 g} t`, since `g r2 = ±r2`; so it multiplies `pinLift w` by
-`(−1)^{rootSign r2 g · c(w)}`, where `c(w)` is the top coordinate of `w`, which counts the
-factors `t`. -/
+/-- *The Galois action on the lift {name}`pinLift`:* $`g \in G_K` fixes $`e_1` and $`e_2` and sends
+$`t = (e_1 - e_2)/\sqrt{2}` to $`(-1)^{\operatorname{rootSign}(r_2, g)} t`, since
+$`g r_2 = \pm r_2`; so it multiplies $`\operatorname{pinLift}(w)` by
+$`(-1)^{\operatorname{rootSign}(r_2, g) \cdot c(w)}`, where $`c(w)` is the top coordinate of
+{lean}`w`, which counts the factors $`t`. -/
 theorem map_pinLift_galois {r2 : SeparableClosure K} (hr2 : r2 ^ 2 = 2)
     (g : AbsoluteGaloisGroup K) (w : WreathC2) :
     (pinLift hr2 w).map g = (-1) ^ (rootSign r2 g * coordC w).val * pinLift hr2 w := by
@@ -117,10 +130,11 @@ end NeZero
 
 /-! ### Frame changes and sign twists -/
 
-/-- **The twisted boundary of a diagonal lift of Kummer characters is a cup product:** if
-`c₀², c₁² ∈ K`, the twisted boundary of `g ↦ e₁^{rootSign c₀ g} e₂^{rootSign c₁ g}` is
-`(g, h) ↦ (−1)^{rootSign c₁ g · rootSign c₀ h}`, the sign of the cup product of the Kummer
-characters of `c₁²` and `c₀²`. -/
+/-- *The twisted boundary of a diagonal lift of Kummer characters is a cup product:* if
+$`c_0^2, c_1^2 \in K`, the twisted boundary of
+$`g \mapsto e_1^{\operatorname{rootSign}(c_0, g)} e_2^{\operatorname{rootSign}(c_1, g)}` is
+$`(g, h) \mapsto (-1)^{\operatorname{rootSign}(c_1, g) \cdot \operatorname{rootSign}(c_0, h)}`, the
+sign of the cup product of the Kummer characters of $`c_1^2` and $`c_0^2`. -/
 theorem twistedBoundary_pinDiagonalLift_rootSign {c : Fin 2 → SeparableClosure K}
     {w : Fin 2 → K} (hc : ∀ i, c i ^ 2 = algebraMap K (SeparableClosure K) (w i))
     (g h : AbsoluteGaloisGroup K) :
@@ -146,15 +160,16 @@ variable {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L]
 
 variable [NeZero (2 : K)]
 
-/-- **The lift `\tilde{ρ}_a = pinLift ∘ ρ_a`** of the representation
-`ρ_a = kummerInd σ hdeg a r hr s hs` into `D₁₆ ⊂ M₂(Kˢ)`, for a square root `r2` of `2` in `Kˢ`. -/
+/-- *The lift $`\tilde{\rho}_a = \operatorname{pinLift} \circ \rho_a`* of the representation
+$`\rho_a` = {lean}`kummerInd σ hdeg a r hr s hs` into $`D_{16} \subset M_2(K^s)`, for a square root
+{lean}`r2` of $`2` in $`K^s`. -/
 def kummerIndLift (σ : L →ₐ[K] SeparableClosure K) (hdeg : Module.finrank K L = 2) (a : Lˣ)
     (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
     (hs : s ∉ galoisSubgroup K L σ) {r2 : SeparableClosure K} (hr2 : r2 ^ 2 = 2)
     (g : AbsoluteGaloisGroup K) : Matrix (Fin 2) (Fin 2) (SeparableClosure K) :=
   pinLift hr2 (kummerInd σ hdeg a r hr s hs g)
 
-/-- `\tilde{ρ}_a(g)` is the `pinLift` of `ρ_a(g)`. -/
+/-- $`\tilde{\rho}_a(g)` is the {name}`pinLift` of $`\rho_a(g)`. -/
 theorem kummerIndLift_def (σ : L →ₐ[K] SeparableClosure K) (hdeg : Module.finrank K L = 2)
     (a : Lˣ) (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
     (hs : s ∉ galoisSubgroup K L σ) {r2 : SeparableClosure K} (hr2 : r2 ^ 2 = 2)
@@ -162,13 +177,16 @@ theorem kummerIndLift_def (σ : L →ₐ[K] SeparableClosure K) (hdeg : Module.f
     kummerIndLift σ hdeg a r hr s hs hr2 g = pinLift hr2 (kummerInd σ hdeg a r hr s hs g) :=
   (rfl)
 
-/-- **`δ(\tilde{ρ}_a) = ρ_a^* c_{D₁₆} + (2) ∪ (d)` at cochain level,** as an identity of matrices:
-`δ(\tilde{ρ}_a)(g, h) = (−1)^{c_{D₁₆}(ρ_a g, ρ_a h) + rootSign √2 g · rootSign x h}` for a generator
-`x` of `L = K(x)`, such as a square root of the discriminant `d`. The factor set of `pinLift` is
-`c_{D₁₆}` (`TauCeti.pinLift_mul_mul_inv`), `g` twists `pinLift w` by the sign
-`(−1)^{rootSign √2 g · c(w)}` (`TauCeti.map_pinLift_galois`), and the top coordinate of `ρ_a h` is
-`rootSign (σ x) h` (`TauCeti.coordC_kummerInd`). This `(2) ∪ (d)` is Serre's `(2)(d_E)`: it is
-the discriminant of `L/K` that enters, and not that of `Tr_*⟨a⟩`. -/
+/-- *$`\delta(\tilde{\rho}_a) = \rho_a^* c_{D_{16}} + (2) \cup (d)` at cochain level,* as an
+identity of matrices:
+$`\delta(\tilde{\rho}_a)(g, h) = (-1)^{c_{D_{16}}(\rho_a(g), \rho_a(h)) + \operatorname{rootSign}(\sqrt{2}, g) \cdot \operatorname{rootSign}(x, h)}`
+for a generator {lean}`x` of $`L = K(x)`, such as a square root of the discriminant $`d`. The factor
+set of {name}`pinLift` is $`c_{D_{16}}` ({name}`TauCeti.pinLift_mul_mul_inv`), {lean}`g` twists
+$`\operatorname{pinLift}(w)` by the sign $`(-1)^{\operatorname{rootSign}(\sqrt{2}, g) \cdot c(w)}`
+({name}`TauCeti.map_pinLift_galois`), and the top coordinate of $`\rho_a h` is
+{lean}`rootSign (σ x) h` ({name}`TauCeti.coordC_kummerInd`). This $`(2) \cup (d)` is Serre's
+$`(2)(d_E)`: it is the discriminant of $`L/K` that enters, and not that of
+$`\operatorname{Tr}_*\langle a \rangle`. -/
 theorem twistedBoundary_kummerIndLift (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) {x : L} (hx : x ∉ Set.range (algebraMap K L)) (a : Lˣ)
     (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
@@ -183,8 +201,10 @@ theorem twistedBoundary_kummerIndLift (σ : L →ₐ[K] SeparableClosure K)
   rw [coordC_kummerInd σ hdeg a r hr s hs hx, Algebra.smul_def, mul_one, map_pow, map_neg,
     map_one]
 
-/-- **`δ(\tilde{ρ}_a) = ρ_a^* c_{D₁₆} + (2) ∪ (d)` at cochain level, in `𝔽₂`:** the twisted boundary
-of `\tilde{ρ}_a`, read in `𝔽₂`, is `c_{D₁₆}(ρ_a g, ρ_a h) + rootSign √2 g · rootSign x h`. -/
+/-- *$`\delta(\tilde{\rho}_a) = \rho_a^* c_{D_{16}} + (2) \cup (d)` at cochain level, in
+$`\mathbb{F}_2`:* the twisted boundary of $`\tilde{\rho}_a`, read in $`\mathbb{F}_2`, is
+$`c_{D_{16}}(\rho_a(g), \rho_a(h)) + \operatorname{rootSign}(\sqrt{2}, g) \cdot \operatorname{rootSign}(x, h)`.
+-/
 theorem twistedBoundaryF2_kummerIndLift (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) {x : L} (hx : x ∉ Set.range (algebraMap K L)) (a : Lˣ)
     (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)

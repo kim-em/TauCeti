@@ -7,27 +7,30 @@ module
 
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 public import TauCeti.FieldTheory.Normal.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute Galois group acting on embeddings into an algebraic closure
 
-For a field `k` and a `k`-algebra `A`, the absolute Galois group `Gal(k^al/k)` acts on the
-embeddings `A →ₐ[k] k^al` by postcomposition. This is the action of `AlgEquiv.mulActionAlgHom` for
-`M = AlgebraicClosure k`, transported across Mathlib's opaque definition
-`Field.absoluteGaloisGroup k`, so that the embeddings of a field form a `Gal(k^al/k)`-set as used
-for Galois lattices.
+For a field $`k` and a $`k`-algebra $`A`, the absolute Galois group $`\operatorname{Gal}(k^{al}/k)`
+acts on the embeddings $`k`-algebra maps from $`A` to $`k^{al}` by postcomposition. This is the
+action of {name}`AlgEquiv.mulActionAlgHom` for $`M` the {name}`AlgebraicClosure` of $`k`,
+transported across Mathlib's opaque definition {name}`Field.absoluteGaloisGroup` of $`k`, so that
+the embeddings of a field form a $`\operatorname{Gal}(k^{al}/k)`-set as used for Galois lattices.
 
-An algebraic `k`-domain has at least one embedding. When `A = L` is a field the action is
-transitive, and when `L` is finite over `k` the stabilizer of an embedding `φ`, the subgroup fixing
-`φ(L)`, is open in the Krull topology.
+An algebraic $`k`-domain has at least one embedding. When $`A = L` is a field the action is
+transitive, and when $`L` is finite over $`k` the stabilizer of an embedding $`\varphi`, the
+subgroup fixing $`\varphi(L)`, is open in the Krull topology.
 
 ## Main results
 
-* `TauCeti.instMulActionAbsoluteGaloisGroupAlgHom`: the postcomposition action, computed by
-  `Field.absoluteGaloisGroup.smul_algHom_apply`.
-* `Field.absoluteGaloisGroup.smul_algHom_comp`: it commutes with precomposition.
-* `AlgHom.isOpen_stabilizer_absoluteGaloisGroup`: stabilizers of embeddings of a finite extension
-  are open.
+* {forward}`TauCeti.instMulActionAbsoluteGaloisGroupAlgHom`: the postcomposition action, computed by
+  {forward}`Field.absoluteGaloisGroup.smul_algHom_apply`.
+* {forward}`Field.absoluteGaloisGroup.smul_algHom_comp`: it commutes with precomposition.
+* {forward}`AlgHom.isOpen_stabilizer_absoluteGaloisGroup`: stabilizers of embeddings of a finite
+  extension are open.
 -/
 
 public section
@@ -39,14 +42,15 @@ variable {k : Type*} [Field k]
 -- `Field.absoluteGaloisGroup k` is by definition `AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k`,
 -- so `AlgEquiv.mulActionAlgHom` is reused through that definitional equality. The lemmas below
 -- about this action, and the transitivity instance, rely on it as well.
-/-- `Gal(k^al/k)` acts on the embeddings `A →ₐ[k] k^al` by postcomposition, `σ • φ = σ ∘ φ`. -/
+/-- $`\operatorname{Gal}(k^{al}/k)` acts on the embeddings $`k`-algebra maps from $`A` to $`k^{al}`
+by postcomposition, $`\sigma \cdot \varphi = \sigma \circ \varphi`. -/
 noncomputable abbrev instMulActionAbsoluteGaloisGroupAlgHom (A : Type*) [Semiring A]
     [Algebra k A] : MulAction (Field.absoluteGaloisGroup k) (A →ₐ[k] AlgebraicClosure k) :=
   inferInstanceAs (MulAction (AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k) _)
 
 attribute [instance] instMulActionAbsoluteGaloisGroupAlgHom
 
-/-- The action is postcomposition: `(σ • φ) x = σ (φ x)`. -/
+/-- The action is postcomposition: $`(\sigma \cdot \varphi)(x) = \sigma(\varphi(x))`. -/
 @[simp]
 theorem _root_.Field.absoluteGaloisGroup.smul_algHom_apply {A : Type*} [Semiring A]
     [Algebra k A] (σ : Field.absoluteGaloisGroup k) (φ : A →ₐ[k] AlgebraicClosure k) (x : A) :
@@ -59,7 +63,7 @@ theorem _root_.Field.absoluteGaloisGroup.smul_algHom_comp {A B : Type*} [Semirin
     (ψ : B →ₐ[k] A) : σ • φ.comp ψ = (σ • φ).comp ψ :=
   (rfl)
 
-/-- An algebraic `k`-algebra embeds into the algebraic closure of `k`. -/
+/-- An algebraic {lean}`k`-algebra embeds into the algebraic closure of {lean}`k`. -/
 instance (A : Type*) [CommRing A] [IsDomain A] [Algebra k A] [Algebra.IsAlgebraic k A] :
     Nonempty (A →ₐ[k] AlgebraicClosure k) :=
   ⟨IsAlgClosed.lift⟩

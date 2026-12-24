@@ -12,16 +12,19 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 import TauCeti.Topology.Algebra.Group.DirectedIntersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups specified at finite Galois levels
 
-Let `L / K` be a normal extension, and choose a subgroup `H M` of `Gal(M/K)` for each finite
-Galois intermediate field `M`. If restriction carries `H N` onto `H M` whenever `M ≤ N`, then
-the subgroup of `Gal(L/K)` cut out by all these conditions maps onto every `H M`.
-Dually, the Krull closure of any subgroup is detected at the finite Galois levels; in particular
-an automorphism that is trivial at every finite Galois level is trivial, and a subgroup cut out by
-conditions in `p`-groups is pro-`p`.
+Let $`L / K` be a normal extension, and choose a subgroup $`H(M)` of $`\operatorname{Gal}(M/K)` for
+each finite Galois intermediate field $`M`. If restriction carries $`H(N)` onto $`H(M)` whenever
+$`M \le N`, then the subgroup of $`\operatorname{Gal}(L/K)` cut out by all these conditions maps
+onto every $`H(M)`. Dually, the Krull closure of any subgroup is detected at the finite Galois
+levels; in particular an automorphism that is trivial at every finite Galois level is trivial, and a
+subgroup cut out by conditions in $`p`-groups is pro-$`p`.
 
 This is the inverse-limit surjectivity argument for upper ramification groups: finite-level
 quotient compatibility supplies the hypothesis, and compactness supplies simultaneous lifts.
@@ -30,27 +33,29 @@ have inseparable elements, so compactness is taken from restriction to the separ
 
 ## Main results
 
-* `TauCeti.map_restrictNormalHom_iInf_comap`: compatible finite-level subgroups are exactly the
-  finite images of the subgroup they cut out.
-* `TauCeti.isClosed_iInf_comap_restrictNormalHom`: the subgroup cut out by any finite-level
+* {forward}`TauCeti.map_restrictNormalHom_iInf_comap`: compatible finite-level subgroups are exactly
+  the finite images of the subgroup they cut out.
+* {forward}`TauCeti.isClosed_iInf_comap_restrictNormalHom`: the subgroup cut out by any finite-level
   conditions is closed.
-* `TauCeti.exists_ker_restrictNormalHom_subset`: every identity neighbourhood contains the
+* {forward}`TauCeti.exists_ker_restrictNormalHom_subset`: every identity neighbourhood contains the
   restriction kernel of a finite Galois level.
-* `TauCeti.mem_topologicalClosure_iff_forall_restrictNormalHom`: the closure of a subgroup consists
-  of the automorphisms whose restriction to every finite Galois level is that of a member.
-* `TauCeti.eq_one_of_forall_restrictNormalHom_eq_one`: an automorphism of a normal extension that
-  is trivial at every finite Galois level is trivial.
-* `TauCeti.isProP_iInf_comap_restrictNormalHom`: conditions in `p`-groups at the finite Galois
-  levels cut out a pro-`p` subgroup.
+* {forward}`TauCeti.mem_topologicalClosure_iff_forall_restrictNormalHom`: the closure of a subgroup
+  consists of the automorphisms whose restriction to every finite Galois level is that of a member.
+* {forward}`TauCeti.eq_one_of_forall_restrictNormalHom_eq_one`: an automorphism of a normal
+  extension that is trivial at every finite Galois level is trivial.
+* {forward}`TauCeti.isProP_iInf_comap_restrictNormalHom`: conditions in $`p`-groups at the finite
+  Galois levels cut out a pro-$`p` subgroup.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §3, Proposition 14, for the passage from finite
+* J.-P. Serre, _Local Fields_, Chapter IV, §3, Proposition 14, for the passage from finite
   quotient compatibility to the upper filtration of an infinite Galois group.
 * The finite-level lifting argument generalizes
-  `TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois`.
-* The pro-`p` argument of `TauCeti.isProP_iInf_comap_restrictNormalHom` generalizes the one first
-  given for local fields in `TauCeti.isProP_wildInertiaSubgroup`, which is deduced from it.
+  {name (scope := "TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration")}`TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_finiteGalois`.
+* The pro-$`p` argument of {forward}`TauCeti.isProP_iInf_comap_restrictNormalHom` generalizes the
+  one first given for local fields in
+  {name (scope := "TauCeti.NumberTheory.LocalField.WildInertia.Basic")}`TauCeti.isProP_wildInertiaSubgroup`,
+  which is deduced from it.
 -/
 
 public section
@@ -79,8 +84,8 @@ theorem isClosed_iInf_comap_restrictNormalHom :
   rw [Subgroup.coe_iInf]
   exact isClosed_iInter fun M ↦ M.isClosed_comap_restrictNormalHom (H M)
 
-/-- If restriction carries each finite-level subgroup into the subgroup below it, their
-pullbacks to `Gal(L/K)` form an antitone family. No surjectivity between subgroups is needed. -/
+/-- If restriction carries each finite-level subgroup into the subgroup below it, their pullbacks to
+$`\operatorname{Gal}(L/K)` form an antitone family. No surjectivity between subgroups is needed. -/
 theorem antitone_comap_restrictNormalHom
     (hH : ∀ ⦃M N : FiniteGaloisIntermediateField K L⦄ (hMN : M ≤ N),
       (H N).map (inclusion ((FiniteGaloisIntermediateField.le_iff M N).mp hMN)).restrictNormalHom ≤
@@ -113,11 +118,11 @@ theorem map_restrictNormalHom_iInf_comap [Normal K L]
   exact MonoidHom.ext fun σ ↦ IntermediateField.restrictNormalHom_inclusion _ σ
 
 omit H in
-/-- **Finite Galois levels give arbitrarily small identity neighbourhoods.** In a normal extension
-`L / K`, every neighbourhood of the identity in the Krull topology contains the kernel of
-restriction to some finite Galois intermediate field `M`, even when `L / K` has inseparable
-elements: it contains the fixing subgroup of a finite normal intermediate field `E`, which is that
-of the separable part `M` of `E`. -/
+/-- *Finite Galois levels give arbitrarily small identity neighbourhoods.* In a normal extension
+$`L / K`, every neighbourhood of the identity in the Krull topology contains the kernel of
+restriction to some finite Galois intermediate field $`M`, even when $`L / K` has inseparable
+elements: it contains the fixing subgroup of a finite normal intermediate field $`E`, which is that
+of the separable part $`M` of $`E`. -/
 theorem exists_ker_restrictNormalHom_subset [Normal K L] {U : Set Gal(L/K)} (hU : U ∈ 𝓝 1) :
     ∃ M : FiniteGaloisIntermediateField K L,
       ((AlgEquiv.restrictNormalHom M : Gal(L/K) →* Gal(M/K)).ker : Set Gal(L/K)) ⊆ U := by
@@ -128,10 +133,10 @@ theorem exists_ker_restrictNormalHom_subset [Normal K L] {U : Set Gal(L/K)} (hU 
   rwa [← fixingSubgroup_inf_separableClosure, ← M.restrictNormalHom_ker]
 
 omit H in
-/-- **The closure of a subgroup is detected at the finite Galois levels.** In a normal extension
-`L / K`, an automorphism lies in the Krull closure of a subgroup `S` exactly when its restriction
-to every finite Galois intermediate field `M` is the restriction of an element of `S`. This applies
-in particular to an algebraic closure over an imperfect field. -/
+/-- *The closure of a subgroup is detected at the finite Galois levels.* In a normal extension
+$`L / K`, an automorphism lies in the Krull closure of a subgroup {lean}`S` exactly when its
+restriction to every finite Galois intermediate field $`M` is the restriction of an element of
+{lean}`S`. This applies in particular to an algebraic closure over an imperfect field. -/
 theorem mem_topologicalClosure_iff_forall_restrictNormalHom [Normal K L] {S : Subgroup Gal(L/K)}
     {σ : Gal(L/K)} :
     σ ∈ S.topologicalClosure ↔ ∀ M : FiniteGaloisIntermediateField K L,
@@ -150,10 +155,10 @@ theorem mem_topologicalClosure_iff_forall_restrictNormalHom [Normal K L] {S : Su
   exact ⟨τ, by simpa using hMt hker, hτ⟩
 
 omit H in
-/-- **An automorphism is detected at the finite Galois levels.** In a normal extension `L / K`, an
-automorphism whose restriction to every finite Galois intermediate field is trivial is trivial,
-even when `L / K` has inseparable elements: the Krull topology is Hausdorff, so the trivial subgroup
-is closed. -/
+/-- *An automorphism is detected at the finite Galois levels.* In a normal extension $`L / K`, an
+automorphism whose restriction to every finite Galois intermediate field is trivial is trivial, even
+when $`L / K` has inseparable elements: the Krull topology is Hausdorff, so the trivial subgroup is
+closed. -/
 theorem eq_one_of_forall_restrictNormalHom_eq_one [Normal K L] {σ : Gal(L/K)}
     (h : ∀ M : FiniteGaloisIntermediateField K L, AlgEquiv.restrictNormalHom M σ = 1) : σ = 1 := by
   have : T2Space Gal(L/K) := krullTopology_t2
@@ -163,10 +168,11 @@ theorem eq_one_of_forall_restrictNormalHom_eq_one [Normal K L] {σ : Gal(L/K)}
       exact h M
   simpa [← SetLike.mem_coe] using hσ
 
-/-- **Finite-level conditions in `p`-groups cut out a pro-`p` subgroup.** In a normal extension
-`L / K`, if the prescribed subgroup of `Gal(M/K)` is a `p`-group for every finite Galois
-intermediate field `M`, then the subgroup of `Gal(L/K)` of automorphisms restricting into them
-at every level is pro-`p` in the Krull topology. No compatibility between the levels is needed. -/
+/-- *Finite-level conditions in {lean}`p`-groups cut out a pro-{lean}`p` subgroup.* In a normal
+extension $`L / K`, if the prescribed subgroup of $`\operatorname{Gal}(M/K)` is a {lean}`p`-group
+for every finite Galois intermediate field $`M`, then the subgroup of $`\operatorname{Gal}(L/K)` of
+automorphisms restricting into them at every level is pro-{lean}`p` in the Krull topology. No
+compatibility between the levels is needed. -/
 theorem isProP_iInf_comap_restrictNormalHom [Normal K L] {p : ℕ} (hH : ∀ M, IsPGroup p (H M)) :
     IsProP p (⨅ M, (H M).comap (AlgEquiv.restrictNormalHom M : Gal(L/K) →* Gal(M/K)) :
       Subgroup Gal(L/K)) := by

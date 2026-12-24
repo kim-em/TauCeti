@@ -6,25 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The leading coefficient of a rational function
 
-Every rational function `f ∈ K(X)` is uniquely `f = p / q` with `p, q ∈ K[X]` coprime and `q` monic
-(`RatFunc.num` and `RatFunc.denom`). Its **leading coefficient** is the leading coefficient of `p`.
-It is multiplicative, so for any representation `f = p / q` with `q ≠ 0` it is the quotient of the
-leading coefficients of `p` and `q`. It is the value at infinity of `f · X ^ (-deg f)`, and it
-describes the specialization of Milnor K-theory at the place at infinity of `K(X)`.
+Every rational function $`f \in K(X)` is uniquely $`f = p / q` with $`p, q \in K[X]` coprime and
+$`q` monic ({name}`RatFunc.num` and {name}`RatFunc.denom`). Its *leading coefficient* is the leading
+coefficient of $`p`. It is multiplicative, so for any representation $`f = p / q` with $`q \ne 0` it
+is the quotient of the leading coefficients of $`p` and $`q`. It is the value at infinity of
+$`f \cdot X^{-\deg f}`, and it describes the specialization of Milnor K-theory at the place at
+infinity of $`K(X)`.
 
 ## Main definitions
 
-* `RatFunc.leadingCoeffHom`: the leading coefficient `K(X) →*₀ K`.
+* {forward}`RatFunc.leadingCoeffHom`: the leading coefficient $`K(X) \to K`, a monoid-with-zero
+  homomorphism.
 
 ## Main results
 
-* `RatFunc.leadingCoeffHom_apply`: the leading coefficient of `f` is that of `f.num`.
-* `RatFunc.leadingCoeffHom_algebraMap`: on polynomials it is `Polynomial.leadingCoeff`.
-* `RatFunc.leadingCoeffHom_div_algebraMap`: `lc(p / q) = lc(p) / lc(q)`.
+* {forward}`RatFunc.leadingCoeffHom_apply`: the leading coefficient of $`f` is that of its
+  numerator {name}`RatFunc.num`.
+* {forward}`RatFunc.leadingCoeffHom_algebraMap`: on polynomials it is
+  {name}`Polynomial.leadingCoeff`.
+* {forward}`RatFunc.leadingCoeffHom_div_algebraMap`:
+  $`\operatorname{lc}(p / q) = \operatorname{lc}(p) / \operatorname{lc}(q)`.
 -/
 
 public section
@@ -35,10 +43,11 @@ open Polynomial
 
 variable {K : Type*} [Field K]
 
-/-- The **leading coefficient** of a rational function, as a multiplicative map `K(X) →*₀ K`: the
-leading coefficient of its numerator `f.num`, the denominator `f.denom` being monic. It is
-multiplicative, so `lc(p / q) = lc(p) / lc(q)` for all polynomials `p` and `q`
-(`RatFunc.leadingCoeffHom_div_algebraMap`). -/
+/-- The *leading coefficient* of a rational function, as a multiplicative map $`K(X) \to K`, a
+monoid-with-zero homomorphism: the leading coefficient of its numerator {name}`RatFunc.num` of $`f`,
+the denominator {name}`RatFunc.denom` of $`f` being monic. It is multiplicative, so
+$`\operatorname{lc}(p / q) = \operatorname{lc}(p) / \operatorname{lc}(q)` for all polynomials $`p`
+and $`q` ({forward}`RatFunc.leadingCoeffHom_div_algebraMap`). -/
 noncomputable def leadingCoeffHom : RatFunc K →*₀ K where
   toFun f := f.num.leadingCoeff
   map_zero' := by simp
@@ -50,7 +59,7 @@ noncomputable def leadingCoeffHom : RatFunc K →*₀ K where
 theorem leadingCoeffHom_apply (f : RatFunc K) : leadingCoeffHom f = f.num.leadingCoeff :=
   (rfl)
 
-/-- On polynomials the leading coefficient is `Polynomial.leadingCoeff`. -/
+/-- On polynomials the leading coefficient is {name}`Polynomial.leadingCoeff`. -/
 @[simp]
 theorem leadingCoeffHom_algebraMap (p : K[X]) :
     leadingCoeffHom (algebraMap K[X] (RatFunc K) p) = p.leadingCoeff := by

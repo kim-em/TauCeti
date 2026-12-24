@@ -6,46 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.Galois.GaloisSet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions and invariant restrictions of labelled Galois sets
 
-Two labelled Galois sets `ρ₁ : TauCeti.GaloisSet K m` and `ρ₂ : TauCeti.GaloisSet K l`, together
-with a bijection `Fin m ⊕ Fin l ≃ Fin n`, assemble into a labelled Galois set `GaloisSet.sum` of
-size `n`: its kernel contains the intersection of the two open kernels and is therefore open.
+Two labelled Galois sets $`\rho_1` and $`\rho_2` over $`K` (terms of {name}`TauCeti.GaloisSet`),
+of sizes $`m` and $`l`, together with a bijection {forward_lean}`Fin m ⊕ Fin l ≃ Fin n`, assemble
+into a labelled Galois set {forward (full := TauCeti.GaloisSet.sum)}`GaloisSet.sum` of size $`n`:
+its kernel contains the intersection of the two open kernels and is therefore open.
 
-In the opposite direction, a Galois-invariant predicate on `Fin n` and a labelling of its support by
-`Fin m` cut out a restricted Galois set `GaloisSet.restrict` of size `m`. Restricting to an
+In the opposite direction, a Galois-invariant predicate on {forward_lean}`Fin n` and a labelling of
+its support by {forward_lean}`Fin m` cut out a restricted Galois set
+{forward (full := TauCeti.GaloisSet.restrict)}`GaloisSet.restrict` of size $`m`. Restricting to an
 invariant predicate is transitive precisely when the ambient action is transitive on that predicate
-(`GaloisSet.isTransitive_restrict_iff`), and in particular restricting to a single orbit yields a
-transitive Galois set (`GaloisSet.isTransitive_restrict_of_orbit`).
+({forward (full := TauCeti.GaloisSet.isTransitive_restrict_iff)}`GaloisSet.isTransitive_restrict_iff`),
+and in particular restricting to a single orbit yields a transitive Galois set
+({forward (full := TauCeti.GaloisSet.isTransitive_restrict_of_orbit)}`GaloisSet.isTransitive_restrict_of_orbit`).
 
-Combining the two operations along `Equiv.sumCompl` gives `GaloisSet.sumComplEquiv`, identifying
-the labelled Galois sets preserving a decidable predicate `p` with pairs of Galois sets on its
-support and complement. Specializing to `p := (· ∈ s)` at a chosen base label `i₀ ∈ s` and
-restricting the first factor to transitive actions gives `GaloisSet.orbitSumEquiv`.
+Combining the two operations along {name}`Equiv.sumCompl` gives
+{forward (full := TauCeti.GaloisSet.sumComplEquiv)}`GaloisSet.sumComplEquiv`, identifying the
+labelled Galois sets preserving a decidable predicate $`p` with pairs of Galois sets on its support
+and complement. Specializing to $`p := (\cdot \in s)` at a chosen base label $`i_0 \in s` and
+restricting the first factor to transitive actions gives
+{forward (full := TauCeti.GaloisSet.orbitSumEquiv)}`GaloisSet.orbitSumEquiv`.
 
-Only a field structure on `K` is needed here.
+Only a field structure on $`K` is needed here.
 
 ## Main definitions and results
 
-* `TauCeti.GaloisSet.sum`: disjoint union of two labelled Galois sets along `Fin m ⊕ Fin l ≃ Fin n`.
-* `TauCeti.GaloisSet.orbit_sum_inl`, `TauCeti.GaloisSet.orbit_sum_inr`,
-  `TauCeti.GaloisSet.stabilizer_sum_inl`, and `TauCeti.GaloisSet.stabilizer_sum_inr`: orbits and
-  point stabilizers in a disjoint union.
-* `TauCeti.GaloisSet.restrict`: restriction of a labelled Galois set to an invariant subset, with
-  `TauCeti.GaloisSet.stabilizer_restrict`, `TauCeti.GaloisSet.orbit_restrict`, and
-  `TauCeti.GaloisSet.isTransitive_restrict_iff`.
-* `TauCeti.GaloisSet.sumComplEquiv`: decomposition of Galois sets preserving a decidable predicate
-  into Galois sets on the predicate and its complement.
-* `TauCeti.GaloisSet.orbitSumEquiv`: decomposition of Galois sets with a prescribed orbit at `i₀`
-  into a transitive Galois set and a complementary Galois set.
+* {forward}`TauCeti.GaloisSet.sum`: disjoint union of two labelled Galois sets along
+  {forward_lean}`Fin m ⊕ Fin l ≃ Fin n`.
+* {forward}`TauCeti.GaloisSet.orbit_sum_inl`, {forward}`TauCeti.GaloisSet.orbit_sum_inr`,
+  {forward}`TauCeti.GaloisSet.stabilizer_sum_inl`, and
+  {forward}`TauCeti.GaloisSet.stabilizer_sum_inr`: orbits and point stabilizers in a disjoint union.
+* {forward}`TauCeti.GaloisSet.restrict`: restriction of a labelled Galois set to an invariant
+  subset, with {forward}`TauCeti.GaloisSet.stabilizer_restrict`,
+  {forward}`TauCeti.GaloisSet.orbit_restrict`, and
+  {forward}`TauCeti.GaloisSet.isTransitive_restrict_iff`.
+* {forward}`TauCeti.GaloisSet.sumComplEquiv`: decomposition of Galois sets preserving a decidable
+  predicate into Galois sets on the predicate and its complement.
+* {forward}`TauCeti.GaloisSet.orbitSumEquiv`: decomposition of Galois sets with a prescribed orbit
+  at $`i_0` into a transitive Galois set and a complementary Galois set.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN **2007**, rnm021.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN *2007*, rnm021.
 -/
 
 public section
@@ -60,8 +70,8 @@ variable {K : Type u} [Field K] {m l n : ℕ}
 
 /-! ### Disjoint unions of Galois sets -/
 
-/-- The disjoint union of two labelled Galois sets along a bijection `Fin m ⊕ Fin l ≃ Fin n`,
-acting through `ρ₁` on the left summand and `ρ₂` on the right summand. -/
+/-- The disjoint union of two labelled Galois sets along a bijection {lean}`Fin m ⊕ Fin l ≃ Fin n`,
+acting through {lean}`ρ₁` on the left summand and {lean}`ρ₂` on the right summand. -/
 def sum (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l) (e : Fin m ⊕ Fin l ≃ Fin n) :
     GaloisSet K n :=
   ⟨e.permCongrHom.toMonoidHom.comp
@@ -71,22 +81,22 @@ def sum (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l) (e : Fin m ⊕ Fin l ≃
       MonoidHom.ker_prod]
     exact ρ₁.property.inter ρ₂.property⟩
 
-/-- On a label coming from the left summand, `sum` acts through `ρ₁`. -/
+/-- On a label coming from the left summand, {name}`sum` acts through {lean}`ρ₁`. -/
 @[simp]
 theorem sum_val_apply_inl (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (σ : Gal(SeparableClosure K/K)) (i : Fin m) :
     (sum ρ₁ ρ₂ e).val σ (e (Sum.inl i)) = e (Sum.inl (ρ₁.val σ i)) := by
   simp [sum]
 
-/-- On a label coming from the right summand, `sum` acts through `ρ₂`. -/
+/-- On a label coming from the right summand, {name}`sum` acts through {lean}`ρ₂`. -/
 @[simp]
 theorem sum_val_apply_inr (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (σ : Gal(SeparableClosure K/K)) (j : Fin l) :
     (sum ρ₁ ρ₂ e).val σ (e (Sum.inr j)) = e (Sum.inr (ρ₂.val σ j)) := by
   simp [sum]
 
-/-- The orbit in `sum ρ₁ ρ₂ e` of a left-summand label `e (Sum.inl i)` is the image under
-`e ∘ Sum.inl` of its orbit in `ρ₁`. -/
+/-- The orbit in {lean}`sum ρ₁ ρ₂ e` of a left-summand label {lean}`e (Sum.inl i)` is the image
+under {lean}`e ∘ Sum.inl` of its orbit in {lean}`ρ₁`. -/
 @[simp]
 theorem orbit_sum_inl (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (i : Fin m) :
@@ -104,8 +114,8 @@ theorem orbit_sum_inl (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
   · rintro ⟨j, ⟨σ, rfl⟩, rfl⟩
     exact ⟨σ, sum_val_apply_inl ρ₁ ρ₂ e σ i⟩
 
-/-- The orbit in `sum ρ₁ ρ₂ e` of a right-summand label `e (Sum.inr j)` is the image under
-`e ∘ Sum.inr` of its orbit in `ρ₂`. -/
+/-- The orbit in {lean}`sum ρ₁ ρ₂ e` of a right-summand label {lean}`e (Sum.inr j)` is the image
+under {lean}`e ∘ Sum.inr` of its orbit in {lean}`ρ₂`. -/
 @[simp]
 theorem orbit_sum_inr (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (j : Fin l) :
@@ -123,8 +133,8 @@ theorem orbit_sum_inr (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
   · rintro ⟨j', ⟨σ, rfl⟩, rfl⟩
     exact ⟨σ, sum_val_apply_inr ρ₁ ρ₂ e σ j⟩
 
-/-- If `ρ₁` is transitive, the orbit of any left-summand label `e (Sum.inl i)` in `sum ρ₁ ρ₂ e` is
-precisely the image of the left summand. -/
+/-- If {lean}`ρ₁` is transitive, the orbit of any left-summand label {lean}`e (Sum.inl i)` in
+{lean}`sum ρ₁ ρ₂ e` is precisely the image of the left summand. -/
 theorem orbit_sum_inl_of_isTransitive {ρ₁ : GaloisSet K m} (h₁ : ρ₁.IsTransitive)
     (ρ₂ : GaloisSet K l) (e : Fin m ⊕ Fin l ≃ Fin n) (i : Fin m) :
     letI := (sum ρ₁ ρ₂ e).mulAction
@@ -134,8 +144,8 @@ theorem orbit_sum_inl_of_isTransitive {ρ₁ : GaloisSet K m} (h₁ : ρ₁.IsTr
   have : MulAction.IsPretransitive Gal(SeparableClosure K/K) (Fin m) := ρ₁.isTransitive_def.1 h₁
   rw [orbit_sum_inl, MulAction.orbit_eq_univ, Set.image_univ]
 
-/-- If `ρ₂` is transitive, the orbit of any right-summand label `e (Sum.inr j)` in `sum ρ₁ ρ₂ e` is
-precisely the image of the right summand. -/
+/-- If {lean}`ρ₂` is transitive, the orbit of any right-summand label {lean}`e (Sum.inr j)` in
+{lean}`sum ρ₁ ρ₂ e` is precisely the image of the right summand. -/
 theorem orbit_sum_inr_of_isTransitive (ρ₁ : GaloisSet K m) {ρ₂ : GaloisSet K l}
     (h₂ : ρ₂.IsTransitive) (e : Fin m ⊕ Fin l ≃ Fin n) (j : Fin l) :
     letI := (sum ρ₁ ρ₂ e).mulAction
@@ -145,8 +155,8 @@ theorem orbit_sum_inr_of_isTransitive (ρ₁ : GaloisSet K m) {ρ₂ : GaloisSet
   have : MulAction.IsPretransitive Gal(SeparableClosure K/K) (Fin l) := ρ₂.isTransitive_def.1 h₂
   rw [orbit_sum_inr, MulAction.orbit_eq_univ, Set.image_univ]
 
-/-- The stabilizer in `sum ρ₁ ρ₂ e` of a left-summand label `e (Sum.inl i)` is its stabilizer in
-`ρ₁`. -/
+/-- The stabilizer in {lean}`sum ρ₁ ρ₂ e` of a left-summand label {lean}`e (Sum.inl i)` is its
+stabilizer in {lean}`ρ₁`. -/
 @[simp]
 theorem stabilizer_sum_inl (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (i : Fin m) :
@@ -159,8 +169,8 @@ theorem stabilizer_sum_inl (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
   ext σ
   simp [MulAction.mem_stabilizer_iff, e.injective.eq_iff]
 
-/-- The stabilizer in `sum ρ₁ ρ₂ e` of a right-summand label `e (Sum.inr j)` is its stabilizer in
-`ρ₂`. -/
+/-- The stabilizer in {lean}`sum ρ₁ ρ₂ e` of a right-summand label {lean}`e (Sum.inr j)` is its
+stabilizer in {lean}`ρ₂`. -/
 @[simp]
 theorem stabilizer_sum_inr (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
     (e : Fin m ⊕ Fin l ≃ Fin n) (j : Fin l) :
@@ -175,8 +185,8 @@ theorem stabilizer_sum_inr (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l)
 
 /-! ### Restriction to an invariant subset -/
 
-/-- Restrict a labelled Galois set to an invariant predicate `p` on `Fin n`, transported to `Fin m`
-along a bijection `e`. -/
+/-- Restrict a labelled Galois set to an invariant predicate {lean}`p` on {lean}`Fin n`, transported
+to {lean}`Fin m` along a bijection {lean}`e`. -/
 def restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
     (hp : ∀ σ i, p (ρ.val σ i) ↔ p i) (e : Fin m ≃ {i : Fin n // p i}) : GaloisSet K m :=
   ⟨e.symm.permCongrHom.toMonoidHom.comp
@@ -192,7 +202,8 @@ def restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
     ext i
     simp [hσ]⟩
 
-/-- The permutation of a restricted Galois set transports the subtype permutation along `e`. -/
+/-- The permutation of a restricted Galois set transports the subtype permutation along {lean}`e`.
+-/
 @[simp]
 theorem restrict_val_apply (ρ : GaloisSet K n) {p : Fin n → Prop}
     (hp : ∀ σ i, p (ρ.val σ i) ↔ p i) (e : Fin m ≃ {i : Fin n // p i})
@@ -200,14 +211,16 @@ theorem restrict_val_apply (ρ : GaloisSet K n) {p : Fin n → Prop}
     (ρ.restrict hp e).val σ i = e.symm ⟨ρ.val σ (e i).val, (hp σ (e i).val).2 (e i).property⟩ := by
   simp [restrict]
 
-/-- Embedding a restricted Galois set back into `Fin n` along `e` intertwines the actions. -/
+/-- Embedding a restricted Galois set back into {lean}`Fin n` along {lean}`e` intertwines the
+actions. -/
 theorem coe_apply_restrict_val_apply (ρ : GaloisSet K n) {p : Fin n → Prop}
     (hp : ∀ σ i, p (ρ.val σ i) ↔ p i) (e : Fin m ≃ {i : Fin n // p i})
     (σ : Gal(SeparableClosure K/K)) (i : Fin m) :
     (e ((ρ.restrict hp e).val σ i) : Fin n) = ρ.val σ (e i) := by
   simp
 
-/-- The stabilizer in `ρ.restrict hp e` of a label `i` is the stabilizer in `ρ` of `(e i : Fin n)`.
+/-- The stabilizer in {lean}`ρ.restrict hp e` of a label {lean}`i` is the stabilizer in {lean}`ρ` of
+{lean}`(e i : Fin n)`.
 -/
 @[simp]
 theorem stabilizer_restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
@@ -222,8 +235,8 @@ theorem stabilizer_restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
   simp only [MulAction.mem_stabilizer_iff, smul_def, restrict_val_apply, Equiv.symm_apply_eq,
     Subtype.ext_iff]
 
-/-- The orbit in `ρ.restrict hp e` of a label `i` is the preimage under `Subtype.val ∘ e` of the
-orbit in `ρ` of `(e i : Fin n)`. -/
+/-- The orbit in {lean}`ρ.restrict hp e` of a label {lean}`i` is the preimage under
+{lean}`Subtype.val ∘ e` of the orbit in {lean}`ρ` of {lean}`(e i : Fin n)`. -/
 @[simp]
 theorem orbit_restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
     (hp : ∀ σ i, p (ρ.val σ i) ↔ p i) (e : Fin m ≃ {i : Fin n // p i}) (i : Fin m) :
@@ -237,8 +250,8 @@ theorem orbit_restrict (ρ : GaloisSet K n) {p : Fin n → Prop}
   simp only [MulAction.mem_orbit_iff, Set.mem_preimage, smul_def, restrict_val_apply,
     Equiv.symm_apply_eq, Subtype.ext_iff]
 
-/-- A restricted Galois set `ρ.restrict hp e` is transitive if and only if `ρ` acts transitively on
-the support of `p`. -/
+/-- A restricted Galois set {lean}`ρ.restrict hp e` is transitive if and only if {lean}`ρ` acts
+transitively on the support of {lean}`p`. -/
 theorem isTransitive_restrict_iff (ρ : GaloisSet K n) {p : Fin n → Prop}
     (hp : ∀ σ i, p (ρ.val σ i) ↔ p i) (e : Fin m ≃ {i : Fin n // p i}) :
     (ρ.restrict hp e).IsTransitive ↔
@@ -270,9 +283,9 @@ theorem isTransitive_restrict_of_orbit (ρ : GaloisSet K n) {i₀ : Fin n} {s : 
 
 /-! ### Decomposition along an invariant predicate and a chosen orbit -/
 
-/-- Decompose the labelled Galois sets of size `n` preserving a decidable predicate `p` into a
-Galois set on `Fin m` (labelling `{i // p i}` via `e₁`) and a Galois set on `Fin l` (labelling
-`{j // ¬ p j}` via `e₂`). -/
+/-- Decompose the labelled Galois sets of size {lean}`n` preserving a decidable predicate {lean}`p`
+into a Galois set on {lean}`Fin m` (labelling {lean}`{i // p i}` via {lean}`e₁`) and a Galois set on
+{lean}`Fin l` (labelling {lean}`{j // ¬ p j}` via {lean}`e₂`). -/
 def sumComplEquiv {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin m ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {j : Fin n // ¬ p j}) :
     GaloisSet K m × GaloisSet K l ≃
@@ -314,7 +327,8 @@ def sumComplEquiv {p : Fin n → Prop} [DecidablePred p]
     · rw [sum_val_apply_inr]
       simp [e]
 
-/-- The forward direction of `sumComplEquiv` is `GaloisSet.sum` along `Equiv.sumCompl p`. -/
+/-- The forward direction of {name}`sumComplEquiv` is {name}`GaloisSet.sum` along
+{lean}`Equiv.sumCompl p`. -/
 @[simp]
 theorem coe_sumComplEquiv_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin m ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {j : Fin n // ¬ p j})
@@ -323,7 +337,8 @@ theorem coe_sumComplEquiv_apply {p : Fin n → Prop} [DecidablePred p]
       sum q.1 q.2 ((Equiv.sumCongr e₁ e₂).trans (Equiv.sumCompl p)) :=
   (rfl)
 
-/-- The first component of `sumComplEquiv.symm` restricts along `e₁`. -/
+/-- The first component of {lean}`(sumComplEquiv (K := K) e₁ e₂).symm` restricts along {lean}`e₁`.
+-/
 @[simp]
 theorem fst_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin m ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {j : Fin n // ¬ p j})
@@ -331,7 +346,8 @@ theorem fst_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     ((sumComplEquiv e₁ e₂).symm ρ).1 = ρ.val.restrict ρ.property e₁ :=
   (rfl)
 
-/-- The second component of `sumComplEquiv.symm` restricts along `e₂`. -/
+/-- The second component of {lean}`(sumComplEquiv (K := K) e₁ e₂).symm` restricts along {lean}`e₂`.
+-/
 @[simp]
 theorem snd_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
     (e₁ : Fin m ≃ {i : Fin n // p i}) (e₂ : Fin l ≃ {j : Fin n // ¬ p j})
@@ -340,7 +356,7 @@ theorem snd_sumComplEquiv_symm_apply {p : Fin n → Prop} [DecidablePred p]
       ρ.val.restrict (fun σ j ↦ not_congr (ρ.property σ j)) e₂ :=
   (rfl)
 
-/-- Any set equal to an orbit of `ρ` is invariant under the permutations of `ρ`. -/
+/-- Any set equal to an orbit of {lean}`ρ` is invariant under the permutations of {lean}`ρ`. -/
 theorem val_apply_mem_iff_of_orbit_eq {ρ : GaloisSet K n} {i₀ : Fin n} {s : Set (Fin n)}
     (hs : letI := ρ.mulAction; MulAction.orbit Gal(SeparableClosure K/K) i₀ = s)
     (σ : Gal(SeparableClosure K/K)) (j : Fin n) :
@@ -348,9 +364,9 @@ theorem val_apply_mem_iff_of_orbit_eq {ρ : GaloisSet K n} {i₀ : Fin n} {s : S
   let := ρ.mulAction
   rw [← hs, ← smul_def, ← MulAction.orbit_eq_iff, MulAction.orbit_smul, MulAction.orbit_eq_iff]
 
-/-- Along the bijection `Fin m ⊕ Fin l ≃ Fin n` induced by `e₁ : Fin m ≃ s` and `e₂`, a disjoint
-union of labelled Galois sets has orbit `s` at a label `i₀ ∈ s` exactly when its left summand is
-transitive. -/
+/-- Along the bijection {lean}`Fin m ⊕ Fin l ≃ Fin n` induced by {lean}`e₁ : Fin m ≃ s` and
+{lean}`e₂`, a disjoint union of labelled Galois sets has orbit {lean}`s` at a label $`i_0 \in s`
+exactly when its left summand is transitive. -/
 theorem isTransitive_iff_orbit_sum_sumCompl_eq {i₀ : Fin n} {s : Set (Fin n)}
     [DecidablePred (· ∈ s)] (hi₀ : i₀ ∈ s) (e₁ : Fin m ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})
     (ρ₁ : GaloisSet K m) (ρ₂ : GaloisSet K l) :
@@ -369,9 +385,9 @@ theorem isTransitive_iff_orbit_sum_sumCompl_eq {i₀ : Fin n} {s : Set (Fin n)}
     ← hrange]
   exact (Set.image_eq_image (e.injective.comp Sum.inl_injective)).symm
 
-/-- Decompose the labelled Galois sets of size `n` in which a base label `i₀` has orbit `s` into a
-transitive Galois set on `Fin m` (labelling `s` via `e₁`) and a Galois set on `Fin l` (labelling the
-complement via `e₂`). -/
+/-- Decompose the labelled Galois sets of size {lean}`n` in which a base label {lean}`i₀` has orbit
+{lean}`s` into a transitive Galois set on {lean}`Fin m` (labelling {lean}`s` via {lean}`e₁`) and a
+Galois set on {lean}`Fin l` (labelling the complement via {lean}`e₂`). -/
 def orbitSumEquiv {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin m ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s}) :
     {ρ₁ : GaloisSet K m // ρ₁.IsTransitive} × GaloisSet K l ≃
@@ -384,8 +400,8 @@ def orbitSumEquiv {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
       exact isTransitive_iff_orbit_sum_sumCompl_eq hi₀ e₁ e₂ q.1 q.2)).trans
     (Equiv.subtypeSubtypeEquivSubtype fun {_} horb ↦ val_apply_mem_iff_of_orbit_eq horb)
 
-/-- The forward direction of `orbitSumEquiv` is `GaloisSet.sum` along the induced bijection
-`Fin m ⊕ Fin l ≃ Fin n`. -/
+/-- The forward direction of {name}`orbitSumEquiv` is {name}`GaloisSet.sum` along the induced
+bijection {lean}`Fin m ⊕ Fin l ≃ Fin n`. -/
 @[simp]
 theorem coe_orbitSumEquiv_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin m ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})
@@ -394,7 +410,8 @@ theorem coe_orbitSumEquiv_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred 
       sum p.1.val p.2 ((Equiv.sumCongr e₁ e₂).trans (Equiv.sumCompl (· ∈ s))) := by
   simp [orbitSumEquiv, Equiv.prodSubtypeFstEquivSubtypeProd]
 
-/-- The first component of `orbitSumEquiv.symm` restricts to `s` along `e₁`. -/
+/-- The first component of {lean}`(orbitSumEquiv (K := K) hi₀ e₁ e₂).symm` restricts to {lean}`s`
+along {lean}`e₁`. -/
 @[simp]
 theorem coe_fst_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin m ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})
@@ -404,7 +421,8 @@ theorem coe_fst_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [Decid
       ρ.val.restrict (val_apply_mem_iff_of_orbit_eq ρ.property) e₁ := by
   simp [orbitSumEquiv, Equiv.prodSubtypeFstEquivSubtypeProd]
 
-/-- The second component of `orbitSumEquiv.symm` restricts to `sᶜ` along `e₂`. -/
+/-- The second component of {lean}`(orbitSumEquiv (K := K) hi₀ e₁ e₂).symm` restricts to $`s^c`
+along {lean}`e₂`. -/
 @[simp]
 theorem snd_orbitSumEquiv_symm_apply {i₀ : Fin n} {s : Set (Fin n)} [DecidablePred (· ∈ s)]
     (hi₀ : i₀ ∈ s) (e₁ : Fin m ≃ s) (e₂ : Fin l ≃ {j : Fin n // j ∉ s})

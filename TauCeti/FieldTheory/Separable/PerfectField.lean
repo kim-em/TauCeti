@@ -8,22 +8,26 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite extensions with a perfect top field are separable
 
-A finite extension `L / K` whose top field `L` is perfect is separable. Over the separable closure
-`S` of `K` in `L`, the field `L` is finite and purely inseparable, so it has an exponent `e`: every
-`q ^ e`-th power of `L` lies in `S`, where `q` is the exponential characteristic. When `L` is
-perfect every element of `L` is such a power, so `S = L`.
+A finite extension $`L / K` whose top field $`L` is perfect is separable. Over the separable closure
+$`S` of $`K` in $`L`, the field $`L` is finite and purely inseparable, so it has an exponent $`e`:
+every $`q^e`-th power of $`L` lies in $`S`, where $`q` is the exponential characteristic. When $`L`
+is perfect every element of $`L` is such a power, so $`S = L`.
 
-Finiteness cannot be dropped: the perfect closure of `𝔽_p(t)` is perfect but purely inseparable
-over `𝔽_p(t)`. Mathlib's `Algebra.IsAlgebraic.isSeparable_of_perfectField` is the statement for a
-perfect base field; here only the top field is perfect.
+Finiteness cannot be dropped: the perfect closure of $`\mathbb{F}_p(t)` is perfect but purely
+inseparable over $`\mathbb{F}_p(t)`. Mathlib's
+{name}`Algebra.IsAlgebraic.isSeparable_of_perfectField` is the statement for a perfect base field;
+here only the top field is perfect.
 
 In particular a finite extension whose top field is algebraically closed is Galois
-(`IsGalois.of_isAlgClosed_top`): it is separable, and normal because every polynomial splits in an
-algebraically closed field.
+({forward}`IsGalois.of_isAlgClosed_top`): it is separable, and normal because every polynomial
+splits in an algebraically closed field.
 -/
 
 public section

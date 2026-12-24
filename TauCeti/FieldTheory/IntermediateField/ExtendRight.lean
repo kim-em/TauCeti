@@ -7,25 +7,29 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.FieldTheory.IntermediateField.ExtendRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Membership and order for `IntermediateField.extendRight`
+# Membership and order for {name}`IntermediateField.extendRight`
 
-For a tower `K ⊆ L ⊆ M`, `IntermediateField.extendRight F M` is the copy of an intermediate
-field `F` of `L / K` inside `M`. Mathlib defines it and transfers algebra structure along it,
-but records nothing about how it sits in the order on intermediate fields of `M / K`. This file
-adds that, together with the universal property of the copy of an adjoin `K⟮s⟯`: it is the
-smallest intermediate field of `M / K` containing the image of `s`.
+For a tower $`K \subseteq L \subseteq M`, {name}`IntermediateField.extendRight` applied to $`F` and
+$`M` is the copy of an intermediate field $`F` of $`L / K` inside $`M`. Mathlib defines it and
+transfers algebra structure along it, but records nothing about how it sits in the order on
+intermediate fields of $`M / K`. This file adds that, together with the universal property of the
+copy of an adjoin $`K(s)`: it is the smallest intermediate field of $`M / K` containing the image of
+$`s`.
 
 ## Main results
 
-* `IntermediateField.extendRight_eq_map`: the copy, as an `IntermediateField.map`.
-* `IntermediateField.extendRight_le_iff`: the copy of `F` lies below an intermediate
-  field exactly when that field contains every image from `F`.
-* `IntermediateField.extendRight_adjoin_le_iff`: the copy of `K⟮s⟯` lies inside an
-  intermediate field exactly when that field contains the image of every element of `s`.
-* `IntermediateField.extendRight_adjoin_simple_le_iff`: the copy of `K⟮g⟯` lies inside an
-  intermediate field exactly when that field contains the image of `g`.
+* {forward}`IntermediateField.extendRight_eq_map`: the copy, as an {name}`IntermediateField.map`.
+* {forward}`IntermediateField.extendRight_le_iff`: the copy of $`F` lies below an intermediate
+  field exactly when that field contains every image from $`F`.
+* {forward}`IntermediateField.extendRight_adjoin_le_iff`: the copy of $`K(s)` lies inside an
+  intermediate field exactly when that field contains the image of every element of $`s`.
+* {forward}`IntermediateField.extendRight_adjoin_simple_le_iff`: the copy of $`K(g)` lies inside an
+  intermediate field exactly when that field contains the image of $`g`.
 -/
 
 public section
@@ -35,7 +39,8 @@ namespace IntermediateField
 variable {K L M : Type*} [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M] [Algebra L M]
   [IsScalarTower K L M]
 
-/-- `F.extendRight M` as an `IntermediateField.map`, spelled with `IsScalarTower.toAlgHom`. -/
+/-- {lean}`F.extendRight M` as an {name}`IntermediateField.map`, spelled with
+{name}`IsScalarTower.toAlgHom`. -/
 -- Load-bearing rather than a cosmetic unfolding: `extendRight` is defined through
 -- `Algebra.algHom`, while the `map` lemmas that meet it here are stated with
 -- `IsScalarTower.toAlgHom`. The two are one term but not one piece of syntax, and
@@ -43,8 +48,8 @@ variable {K L M : Type*} [Field K] [Field L] [Field M] [Algebra K L] [Algebra K 
 theorem extendRight_eq_map (F : IntermediateField K L) :
     F.extendRight M = F.map (IsScalarTower.toAlgHom K L M) := rfl
 
-/-- **The copy of `F` is below an intermediate field exactly when that field contains every
-image from `F`.** This decides an inclusion pointwise, with no `comap`. -/
+/-- *The copy of {lean}`F` is below an intermediate field exactly when that field contains every
+image from {lean}`F`.* This decides an inclusion pointwise, with no {name}`comap`. -/
 -- Not `@[simp]`: it and `extendRight_adjoin_simple_le_iff` below cannot both be, since this
 -- rewrites that one's left-hand side and `simpNF` rejects the pair. The simple-extension form
 -- is the one worth reaching automatically, so it keeps the attribute and this is used by name.
@@ -53,14 +58,14 @@ theorem extendRight_le_iff {F : IntermediateField K L} {E : IntermediateField K 
   rw [extendRight_eq_map]
   exact IntermediateField.map_le_iff_le_comap
 
-/-- **The universal property of the copy of an adjoin**: the copy of `K⟮s⟯` inside `M` lies in an
-intermediate field exactly when that field contains the image of every element of `s`. -/
+/-- *The universal property of the copy of an adjoin*: the copy of $`K(s)` inside {lean}`M` lies in
+an intermediate field exactly when that field contains the image of every element of {lean}`s`. -/
 theorem extendRight_adjoin_le_iff {s : Set L} {E : IntermediateField K M} :
     (adjoin K s).extendRight M ≤ E ↔ ∀ x ∈ s, algebraMap L M x ∈ E := by
   simp [extendRight_eq_map, adjoin_map, adjoin_le_iff, Set.subset_def]
 
-/-- **The universal property of the copy of a simple extension**: the copy of `K⟮g⟯` inside `M`
-lies in an intermediate field exactly when that field contains the image of `g`. -/
+/-- *The universal property of the copy of a simple extension*: the copy of {lean}`K⟮g⟯` inside
+{lean}`M` lies in an intermediate field exactly when that field contains the image of {lean}`g`. -/
 @[simp]
 theorem extendRight_adjoin_simple_le_iff {g : L} {E : IntermediateField K M} :
     (adjoin K {g}).extendRight M ≤ E ↔ algebraMap L M g ∈ E := by

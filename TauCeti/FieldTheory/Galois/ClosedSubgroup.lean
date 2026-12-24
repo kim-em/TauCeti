@@ -6,43 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.Normal.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A criterion for a group of automorphisms to be closed
 
-A subgroup `U` of the automorphism group `M ≃ₐ[K] M` of a field extension is *closed* when it is
-recovered from its fixed field, `(fixedField U).fixingSubgroup = U`: every automorphism fixing
-`M ^ U` pointwise already lies in `U`. For a finite extension every subgroup is closed (Mathlib's
-`IntermediateField.fixingSubgroup_fixedField`), and so is every finite subgroup of an arbitrary
-extension (`IntermediateField.fixingSubgroup_fixedField_of_finite`). For a normal extension the
-subgroups closed in the Krull topology are closed (`TauCeti.fixingSubgroup_fixedField`), but
-`ℂ / ℚ` is not normal, and in general not every subgroup of finite index in `ℂ ≃ₐ[ℚ] ℂ` is closed.
+A subgroup $`U` of the group of $`K`-algebra automorphisms of $`M`, for a field extension
+$`M / K`, is _closed_ when it is recovered from its fixed field,
+$`\operatorname{fixingSubgroup}(\operatorname{fixedField}(U)) = U`: every
+automorphism fixing $`M^U` pointwise already lies in $`U`. For a finite extension every subgroup
+is closed (Mathlib's {name}`IntermediateField.fixingSubgroup_fixedField`), and so is every finite
+subgroup of an arbitrary extension
+({name (scope := "TauCeti.FieldTheory.Galois.FixedField")}`IntermediateField.fixingSubgroup_fixedField_of_finite`).
+For a normal extension the subgroups closed in the Krull topology are closed
+({name (scope := "TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic")}`TauCeti.fixingSubgroup_fixedField`),
+but $`\mathbb{C} / \mathbb{Q}` is not normal, and in general not every subgroup of finite index in
+the group of $`\mathbb{Q}`-algebra automorphisms of $`\mathbb{C}` is closed.
 
-This file proves that `U` is closed as soon as it contains the fixing subgroup of some field `E`
-that is a *finite* extension of `M ^ U`. For `M = ℂ`, a subgroup of `Aut(ℂ)` containing
-`Aut(ℂ / E)` for a finite extension `E` of `ℂ ^ U` is `Aut(ℂ / ℂ ^ U)`. In particular a subgroup
-containing the automorphisms that fix a number field pointwise is closed. Closedness is what lets
-statements about the degree `[M ^ V : M ^ U]` for subgroups `V ≤ U` be read off from the index
-`[U : V]`, as in the descent arguments for fields of moduli.
+This file proves that $`U` is closed as soon as it contains the fixing subgroup of some field $`E`
+that is a _finite_ extension of $`M^U`. For $`M = \mathbb{C}`, a subgroup of
+$`\operatorname{Aut}(\mathbb{C})` containing $`\operatorname{Aut}(\mathbb{C} / E)` for a finite
+extension $`E` of $`\mathbb{C}^U` is $`\operatorname{Aut}(\mathbb{C} / \mathbb{C}^U)`. In particular
+a subgroup containing the automorphisms that fix a number field pointwise is closed. Closedness is
+what lets statements about the degree $`[M^V : M^U]` for subgroups $`V \le U` be read off from the
+index $`[U : V]`, as in the descent arguments for fields of moduli.
 
-The proof passes to the normal closure `N` of `E / M ^ U` inside `M`. It is finite over `M ^ U`
-and stable under every automorphism of `M` over `M ^ U` (`AlgHom.map_normalClosure_le`), so
-restriction to `N` sends `U` to a subgroup of `N ≃ₐ[M ^ U] N` with fixed field `M ^ U`. By
-Artin's theorem that subgroup is the whole group, so every `σ` fixing `M ^ U` agrees on `N` with
-some `u ∈ U`. Then `u⁻¹ * σ` fixes `E`, so it lies in `U`, and so does `σ`. No normality,
-separability or algebraic closedness is needed.
+The proof passes to the normal closure $`N` of $`E / M^U` inside $`M`. It is finite over $`M^U` and
+stable under every automorphism of $`M` over $`M^U` ({name}`AlgHom.map_normalClosure_le`), so
+restriction to $`N` sends $`U` to a subgroup of the group of $`M^U`-algebra automorphisms of $`N`
+with fixed field $`M^U`. By Artin's
+theorem that subgroup is the whole group, so every $`\sigma` fixing $`M^U` agrees on $`N` with some
+$`u \in U`. Then $`u^{-1} \cdot \sigma` fixes $`E`, so it lies in $`U`, and so does $`\sigma`. No
+normality, separability or algebraic closedness is needed.
 
 ## Main results
 
-* `IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le`: if the fixing subgroup of an
-  extension `E` of finite degree over `M ^ U` lies in `U`, then `U` is closed.
-* `IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le_of_finiteDimensional`: the
-  same conclusion for an intermediate field `E` of finite degree over the base field `K`.
+* {forward}`IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le`: if the fixing
+  subgroup of an extension $`E` of finite degree over $`M^U` lies in $`U`, then $`U` is closed.
+* {forward}`IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le_of_finiteDimensional`:
+  the same conclusion for an intermediate field $`E` of finite degree over the base field $`K`.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
-  (1.5), where the statement is made for subgroups of `Aut(ℂ)`.
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+  (1.5), where the statement is made for subgroups of $`\operatorname{Aut}(\mathbb{C})`.
 -/
 
 public section
@@ -51,11 +60,12 @@ namespace IntermediateField
 
 variable {K M : Type*} [Field K] [Field M] [Algebra K M] {U : Subgroup (M ≃ₐ[K] M)}
 
-/-- **A subgroup containing the automorphisms over a finite extension of its fixed field is
-closed.** If `E` is an extension of finite degree of the fixed field `M ^ U` inside `M` and every
-automorphism fixing `E` pointwise lies in `U`, then `U` is the whole fixing subgroup of `M ^ U`.
+/-- *A subgroup containing the automorphisms over a finite extension of its fixed field is closed.*
+If {lean}`E` is an extension of finite degree of the fixed field $`M^U` inside {lean}`M` and every
+automorphism fixing {lean}`E` pointwise lies in {lean}`U`, then {lean}`U` is the whole fixing
+subgroup of $`M^U`.
 
-No hypothesis on `M / K` is needed; in particular `M` need not be algebraic over `M ^ U`. -/
+No hypothesis on $`M / K` is needed; in particular {lean}`M` need not be algebraic over $`M^U`. -/
 theorem fixingSubgroup_fixedField_of_fixingSubgroup_le (E : IntermediateField (fixedField U) M)
     [FiniteDimensional (fixedField U) E] (hE : (E.restrictScalars K).fixingSubgroup ≤ U) :
     (fixedField U).fixingSubgroup = U := by
@@ -103,10 +113,11 @@ theorem fixingSubgroup_fixedField_of_fixingSubgroup_le (E : IntermediateField (f
     exact (u : M ≃ₐ[K] M).symm_apply_apply x
   simpa using U.mul_mem hu hfix
 
-/-- **A subgroup containing the automorphisms over a field of finite degree is closed.** If `E`
-is an intermediate field of finite degree over `K` and every automorphism fixing `E` pointwise
-lies in `U`, then `U` is the whole fixing subgroup of its fixed field. For example, a subgroup of
-`ℂ ≃ₐ[ℚ] ℂ` containing all automorphisms that fix a number field pointwise is closed. -/
+/-- *A subgroup containing the automorphisms over a field of finite degree is closed.* If {lean}`E`
+is an intermediate field of finite degree over {lean}`K` and every automorphism fixing {lean}`E`
+pointwise lies in {lean}`U`, then {lean}`U` is the whole fixing subgroup of its fixed field. For
+example, a subgroup of the group of $`\mathbb{Q}`-algebra automorphisms of $`\mathbb{C}` containing
+all automorphisms that fix a number field pointwise is closed. -/
 theorem fixingSubgroup_fixedField_of_fixingSubgroup_le_of_finiteDimensional
     (E : IntermediateField K M) [FiniteDimensional K E] (hE : E.fixingSubgroup ≤ U) :
     (fixedField U).fixingSubgroup = U := by

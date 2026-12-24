@@ -13,35 +13,39 @@ import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import TauCeti.FieldTheory.SquareClassGroup.Height.Map
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights of rational square classes and of their images in a number field
 
-Over `ℚ`, with the ring of integers `𝓞 ℚ`, every square class is the class of a unique squarefree
-integer `n`, and its height is `|n|` (`TauCeti.SquareClassGroup.height_squareClass_intCast`). So
-the square classes of `ℚ` of height at most `N` are counted by the squarefree integers in
-`[-N, N]`: there are at most `2N + 1` of them.
+Over $`\mathbb{Q}`, with the ring of integers $`\mathcal{O} \mathbb{Q}`, every square class is the
+class of a unique squarefree integer $`n`, and its height is $`|n|`
+({forward}`TauCeti.SquareClassGroup.height_squareClass_intCast`). So the square classes of
+$`\mathbb{Q}` of height at most $`N` are counted by the squarefree integers in $`[-N, N]`: there are
+at most $`2N + 1` of them.
 
-Let `K` be a number field of degree `d`. A rational prime `p` that is unramified in `K` and has odd
-valuation in a rational number `q` splits into primes of `K` whose norms multiply to `p ^ d`, all
-of which have odd valuation in `q`; only the finitely many ramified primes can be lost
-(`TauCeti.SquareClassGroup.height_pow_finrank_le_mul_height_squareClassMap`). So the height over
-`K` of the image of a rational class `q` is at least a constant multiple of `H(q) ^ d`, and a
-coset `a + q_K` of the image of `ℚˣ / ℚˣ²` in `Kˣ / Kˣ²` contains only `O(X ^ (1 / d))` classes of
-height at most `X`. For an imaginary quadratic field this is the `O(√X)` bound on each coset of
-descending quadratic twists of an elliptic curve.
+Let $`K` be a number field of degree $`d`. A rational prime $`p` that is unramified in $`K` and has
+odd valuation in a rational number $`q` splits into primes of $`K` whose norms multiply to $`p^d`,
+all of which have odd valuation in $`q`; only the finitely many ramified primes can be lost
+({name}`TauCeti.SquareClassGroup.height_pow_finrank_le_mul_height_squareClassMap`). So the height
+over $`K` of the image of a rational class $`q` is at least a constant multiple of $`H(q)^d`, and a
+coset $`a + q_K` of the image of $`\mathbb{Q}^x / \mathbb{Q}^{x2}` in $`K^x / K^{x2}` contains only
+$`O(X^{1 / d})` classes of height at most $`X`. For an imaginary quadratic field this is the
+$`O(\sqrt{X})` bound on each coset of descending quadratic twists of an elliptic curve.
 
 ## Main results
 
-* `TauCeti.SquareClassGroup.height_squareClass_intCast`: the class of a squarefree integer `n`
-  has height `|n|`.
-* `TauCeti.SquareClassGroup.exists_squarefree_squareClass_intCast_eq`: every square class of `ℚ`
-  is the class of a squarefree integer.
-* `TauCeti.SquareClassGroup.ncard_setOf_height_le_rat_le`: at most `2N + 1` square classes of `ℚ`
-  have height at most `N`.
-* `TauCeti.SquareClassGroup.exists_ncard_setOf_height_le_rpow`: in a number field of degree `d`,
-  a coset of the image of the rational square classes has `O(X ^ (1 / d))` classes of height at
-  most `X`.
+* {forward}`TauCeti.SquareClassGroup.height_squareClass_intCast`: the class of a squarefree integer
+  $`n` has height $`|n|`.
+* {forward}`TauCeti.SquareClassGroup.exists_squarefree_squareClass_intCast_eq`: every square class
+  of $`\mathbb{Q}` is the class of a squarefree integer.
+* {forward}`TauCeti.SquareClassGroup.ncard_setOf_height_le_rat_le`: at most $`2N + 1` square classes
+  of $`\mathbb{Q}` have height at most $`N`.
+* {forward}`TauCeti.SquareClassGroup.exists_ncard_setOf_height_le_rpow`: in a number field of degree
+  $`d`, a coset of the image of the rational square classes has $`O(X^{1 / d})` classes of height at
+  most $`X`.
 
 ## References
 
@@ -58,8 +62,8 @@ namespace TauCeti.SquareClassGroup
 
 open IsDedekindDomain NumberField Module Rat.HeightOneSpectrum
 
-/-- A height-one prime of `𝓞 ℚ` lies in the odd support of the class of a squarefree integer `n`
-exactly when its rational prime divides `n`. -/
+/-- A height-one prime of $`\mathcal{O} \mathbb{Q}` lies in the odd support of the class of a
+squarefree integer {lean}`n` exactly when its rational prime divides {lean}`n`. -/
 theorem mem_oddSupport_squareClass_intCast {n : ℤ} (hn : Squarefree n)
     (v : HeightOneSpectrum (𝓞 ℚ)) :
     v ∈ (squareClass (Units.mk0 (n : ℚ) (Int.cast_ne_zero.mpr hn.ne_zero))).oddSupport (𝓞 ℚ) ↔
@@ -85,8 +89,8 @@ theorem mem_oddSupport_squareClass_intCast {n : ℤ} (hn : Squarefree n)
   rw [Int.odd_iff, ← not_iff_not, ← h3]
   constructor <;> intro <;> omega
 
-/-- **The height of a squarefree integer.** Over `ℚ`, the class of a squarefree integer `n` has
-height `|n|`. -/
+/-- *The height of a squarefree integer.* Over $`\mathbb{Q}`, the class of a squarefree integer
+{lean}`n` has height $`|n|`. -/
 @[simp]
 theorem height_squareClass_intCast {n : ℤ} (hn : Squarefree n) :
     height (𝓞 ℚ) (squareClass (Units.mk0 (n : ℚ) (Int.cast_ne_zero.mpr hn.ne_zero))) =
@@ -109,7 +113,7 @@ theorem height_squareClass_intCast {n : ℤ} (hn : Squarefree n) :
   rw [← Nat.prod_primeFactors_of_squarefree (Int.squarefree_natAbs.mpr hn), ← himage,
     Finset.prod_image fun v _ w _ h ↦ absNorm_asIdeal_injective h]
 
-/-- Every square class of `ℚ` is the class of a squarefree integer. -/
+/-- Every square class of $`\mathbb{Q}` is the class of a squarefree integer. -/
 theorem exists_squarefree_squareClass_intCast_eq (s : SquareClassGroup ℚ) :
     ∃ (n : ℤ) (hn : Squarefree n),
       squareClass (Units.mk0 (n : ℚ) (Int.cast_ne_zero.mpr hn.ne_zero)) = s := by
@@ -124,8 +128,9 @@ theorem exists_squarefree_squareClass_intCast_eq (s : SquareClassGroup ℚ) :
   ext
   simp [← hrd]
 
-/-- **Linear count of the square classes of `ℚ`.** At most `2N + 1` square classes of `ℚ` have
-height at most `N`: each is the class of a squarefree integer `n` with `|n| ≤ N`. -/
+/-- *Linear count of the square classes of $`\mathbb{Q}`.* At most $`2N + 1` square classes of
+$`\mathbb{Q}` have height at most {lean}`N`: each is the class of a squarefree integer $`n` with
+$`|n| \le N`. -/
 theorem ncard_setOf_height_le_rat_le (N : ℕ) :
     {s : SquareClassGroup ℚ | height (𝓞 ℚ) s ≤ N}.ncard ≤ 2 * N + 1 := by
   choose n hn hns using exists_squarefree_squareClass_intCast_eq
@@ -143,9 +148,10 @@ theorem ncard_setOf_height_le_rat_le (N : ℕ) :
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The height of the image of a rational square class in a number field.** For a number field
-`K` of degree `d` there is `c ≥ 1` with `H(q) ^ d ≤ c ^ d · H_K(q_K)` for every square class `q`
-of `ℚ`, where `q_K` is its image in `K`; `c` is the product of the primes ramified in `K`. -/
+/-- *The height of the image of a rational square class in a number field.* For a number field
+{lean}`K` of degree $`d` there is $`c \ge 1` with $`H(q)^d \le c^d \cdot H_K(q_K)` for every square
+class $`q` of $`\mathbb{Q}`, where $`q_K` is its image in {lean}`K`; $`c` is the product of the
+primes ramified in {lean}`K`. -/
 theorem exists_height_pow_finrank_le :
     ∃ c : ℕ, 1 ≤ c ∧ ∀ q : SquareClassGroup ℚ, height (𝓞 ℚ) q ^ finrank ℚ K ≤
       c ^ finrank ℚ K * height (𝓞 K) ((algebraMap ℚ K).squareClassMap q) := by
@@ -159,10 +165,10 @@ theorem exists_height_pow_finrank_le :
 
 variable {K}
 
-/-- **The square classes of a number field in a rational coset have few small heights.** Let `K`
-be a number field of degree `d` and `a` a square class of `K`. The classes of `K` of the form
-`a + q_K`, with `q_K` the image of a square class `q` of `ℚ`, number `O(X ^ (1 / d))` among those
-of height at most `X`. -/
+/-- *The square classes of a number field in a rational coset have few small heights.* Let {lean}`K`
+be a number field of degree $`d` and {lean}`a` a square class of {lean}`K`. The classes of {lean}`K`
+of the form $`a + q_K`, with $`q_K` the image of a square class $`q` of $`\mathbb{Q}`, number
+$`O(X^{1 / d})` among those of height at most $`X`. -/
 theorem exists_ncard_setOf_height_le_rpow (a : SquareClassGroup K) :
     ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 1 ≤ X →
       ({t : SquareClassGroup K | (∃ q : SquareClassGroup ℚ,

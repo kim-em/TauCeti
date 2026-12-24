@@ -9,13 +9,15 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 
-/-!
-# The maximal pro-`p` quotient of an absolute Galois group
+set_option doc.verso true
 
-For a field `K`, `absoluteGaloisGroupProP p K` is the maximal pro-`p` quotient of
-Mathlib's `Field.absoluteGaloisGroup K`. Its topology is the quotient topology. The
-quotient is again profinite and is pro-`p`, so it is the group on which local
-pro-`p` Galois cohomology and presentations are formulated.
+/-!
+# The maximal pro-$`p` quotient of an absolute Galois group
+
+For a field $`K`, {forward}`absoluteGaloisGroupProP` of $`p` and $`K` is the maximal pro-$`p`
+quotient of Mathlib's {name}`Field.absoluteGaloisGroup` of $`K`. Its topology is the quotient
+topology. The quotient is again profinite and is pro-$`p`, so it is the group on which local
+pro-$`p` Galois cohomology and presentations are formulated.
 -/
 
 public section
@@ -24,17 +26,17 @@ namespace TauCeti
 
 variable (p : ℕ) (K : Type*) [Field K]
 
-/-- The maximal pro-`p` quotient of the absolute Galois group of `K`. -/
+/-- The maximal pro-{lean}`p` quotient of the absolute Galois group of {lean}`K`. -/
 abbrev absoluteGaloisGroupProP : Type _ :=
   maximalProPQuotient p (Field.absoluteGaloisGroup K)
 
-/-- The canonical continuous quotient map from an absolute Galois group to its maximal pro-`p`
+/-- The canonical continuous quotient map from an absolute Galois group to its maximal pro-{lean}`p`
 quotient. -/
 noncomputable abbrev absoluteGaloisGroupProPQuotientMap :
     Field.absoluteGaloisGroup K →ₜ* absoluteGaloisGroupProP p K :=
   Subgroup.quotientMkContinuousMonoidHom (proPKernel p (Field.absoluteGaloisGroup K))
 
-/-- The maximal pro-`p` quotient of an absolute Galois group is pro-`p`. -/
+/-- The maximal pro-{lean}`p` quotient of an absolute Galois group is pro-{lean}`p`. -/
 theorem isProP_absoluteGaloisGroupProP : IsProP p (absoluteGaloisGroupProP p K) :=
   isProP_maximalProPQuotient
 

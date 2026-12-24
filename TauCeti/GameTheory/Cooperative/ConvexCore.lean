@@ -11,6 +11,8 @@ public import TauCeti.Order.Lattice.Submodular
 import TauCeti.Data.Fintype.Sort
 import Mathlib.Order.Prod.Lex.Basic
 
+set_option doc.verso true
+
 /-!
 # Marginal vectors in the core of a convex game
 
@@ -26,7 +28,7 @@ payoffs telescope to their worths, and the core inequality for the second coalit
 supermodularity.
 
 The coalition inequality follows the increasing-marginal argument of L. S. Shapley,
-*Notes on n-person games VII: cores of convex games*, RAND RM-4571-PR (1965), Lemma 3.
+_Notes on n-person games VII: cores of convex games_, RAND RM-4571-PR (1965), Lemma 3.
 -/
 
 public section

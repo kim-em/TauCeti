@@ -13,60 +13,68 @@ public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 public import Mathlib.RingTheory.TensorProduct.Nontrivial
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a purely inseparable extension and its units
 
-Let `K / k` be a purely inseparable extension and `L` a field over `k`. Since `Spec K → Spec k`
-is a universal homeomorphism, `L ⊗[k] K` has exactly one prime ideal: it is a local ring whose
-maximal ideal `𝔪` is its nilradical. When `K / k` is finite, `L ⊗[k] K` is finite-dimensional
-over `L`, so `𝔪` is nilpotent.
+Let $`K / k` be a purely inseparable extension and $`L` a field over $`k`. Since
+$`\operatorname{Spec} K \to \operatorname{Spec} k` is a universal homeomorphism, $`L \otimes_{k} K`
+has exactly one prime ideal: it is a local ring whose maximal ideal $`\mathfrak{m}` is its
+nilradical. When $`K / k` is finite, $`L \otimes_{k} K` is finite-dimensional over $`L`, so
+$`\mathfrak{m}` is nilpotent.
 
-Given a `k`-embedding `ι : K → L`, which exists for instance when `L` is algebraically closed and
-is then unique, multiplication `a ⊗ x ↦ a ι(x)` is a surjection `L ⊗[k] K → L` of `L`-algebras.
-Its kernel is `𝔪`, so the residue field of `L ⊗[k] K` is `L` and `L ⊗[k] K = L ⊕ 𝔪`; hence, when
-`K / k` is finite, `dim_L 𝔪 = [K : k] - 1`. On units, the multiplication map is surjective with
-kernel the principal unit group `1 + 𝔪`:
+Given a $`k`-embedding $`\iota : K \to L`, which exists for instance when $`L` is algebraically
+closed and is then unique, multiplication $`a \otimes x \mapsto a \iota(x)` is a surjection
+$`L \otimes_{k} K \to L` of $`L`-algebras. Its kernel is $`\mathfrak{m}`, so the residue field of
+$`L \otimes_{k} K` is $`L` and $`L \otimes_{k} K = L \oplus \mathfrak{m}`; hence, when $`K / k` is
+finite, $`\dim_L \mathfrak{m} = [K : k] - 1`. On units, the multiplication map is surjective with
+kernel the principal unit group $`1 + \mathfrak{m}`:
 
-```text
+```
 1 → 1 + 𝔪 → (L ⊗[k] K)ˣ → Lˣ → 1.
 ```
 
-The subgroup `1 + 𝔪` is filtered by the principal unit groups `1 + 𝔪 ^ n`, whose successive
-quotients are the additive groups `𝔪 ^ n ⧸ 𝔪 ^ (n + 1)`
-(`Ideal.principalUnitGroupPowQuotientEquiv`). When `K / k` is finite, `𝔪` is nilpotent, so this
-filtration reaches the trivial group. For finite `K / k` and `L` an algebraic closure of `k`,
-`(L ⊗[k] K)ˣ` is the group of `L`-points of the Weil restriction `R_{K/k} 𝔾ₘ`, and the
-exact sequence above is the rational-point form of its extension of `𝔾ₘ` by a unipotent group of
-dimension `[K : k] - 1`, the reason `R_{K/k} 𝔾ₘ` is not reductive when `K ≠ k`. This file treats
-only the ring and its units, not the group scheme.
+The subgroup $`1 + \mathfrak{m}` is filtered by the principal unit groups $`1 + \mathfrak{m}^n`,
+whose successive quotients are the additive groups $`\mathfrak{m}^n / \mathfrak{m}^{n + 1}`
+({name}`Ideal.principalUnitGroupPowQuotientEquiv`). When $`K / k` is finite, $`\mathfrak{m}` is
+nilpotent, so this filtration reaches the trivial group. For finite $`K / k` and $`L` an algebraic
+closure of $`k`, $`(L \otimes_{k} K)^x` is the group of $`L`-points of the Weil restriction
+$`R_{K/k} \mathbb{G}_m`, and the exact sequence above is the rational-point form of its extension of
+$`\mathbb{G}_m` by a unipotent group of dimension $`[K : k] - 1`, the reason $`R_{K/k} \mathbb{G}_m`
+is not reductive when $`K \ne k`. This file treats only the ring and its units, not the group
+scheme.
 
 ## Main results
 
-* `TauCeti.IsPurelyInseparable.subsingleton_primeSpectrum_tensorProduct` and
-  `TauCeti.IsPurelyInseparable.isLocalRing_tensorProduct`: `L ⊗[k] K` has a unique prime ideal,
-  and is a local ring.
-* `TauCeti.IsPurelyInseparable.nilradical_tensorProduct`: its maximal ideal is its nilradical.
-* `TauCeti.IsPurelyInseparable.isNilpotent_maximalIdeal_tensorProduct`: for finite `K / k` the
-  maximal ideal is nilpotent.
-* `TauCeti.IsPurelyInseparable.ker_productLeftAlgHom`: the kernel of multiplication
-  `L ⊗[k] K → L` along a `k`-embedding `K → L` is the maximal ideal.
-* `TauCeti.IsPurelyInseparable.finrank_maximalIdeal_tensorProduct_add_one`: for finite `K / k`
-  admitting a `k`-embedding `K → L`, the maximal ideal has dimension `[K : k] - 1` over `L`.
-* `TauCeti.IsPurelyInseparable.not_isReduced_tensorProduct`: hence, when moreover `K ≠ k`, the ring
-  `L ⊗[k] K` is not reduced.
-* `TauCeti.IsPurelyInseparable.ker_unitsMap_productLeftAlgHom`: on units, multiplication along a
-  `k`-embedding `K → L` has kernel `1 + 𝔪`.
-* `TauCeti.IsPurelyInseparable.unitsTensorProductQuotientEquiv`: for a `k`-embedding `K → L`,
-  `(L ⊗[k] K)ˣ ⧸ (1 + 𝔪) ≃* Lˣ`.
-* `TauCeti.IsPurelyInseparable.exists_principalUnitGroup_pow_maximalIdeal_tensorProduct_eq_bot`:
-  for finite `K / k`, the filtration of `1 + 𝔪` by the subgroups `1 + 𝔪 ^ n` reaches the trivial
-  group.
+* {forward}`TauCeti.IsPurelyInseparable.subsingleton_primeSpectrum_tensorProduct` and
+  {forward}`TauCeti.IsPurelyInseparable.isLocalRing_tensorProduct`: $`L \otimes_{k} K` has a unique
+  prime ideal, and is a local ring.
+* {forward}`TauCeti.IsPurelyInseparable.nilradical_tensorProduct`: its maximal ideal is its
+  nilradical.
+* {forward}`TauCeti.IsPurelyInseparable.isNilpotent_maximalIdeal_tensorProduct`: for finite $`K / k`
+  the maximal ideal is nilpotent.
+* {forward}`TauCeti.IsPurelyInseparable.ker_productLeftAlgHom`: the kernel of multiplication
+  $`L \otimes_{k} K \to L` along a $`k`-embedding $`K \to L` is the maximal ideal.
+* {forward}`TauCeti.IsPurelyInseparable.finrank_maximalIdeal_tensorProduct_add_one`: for finite
+  $`K / k` admitting a $`k`-embedding $`K \to L`, the maximal ideal has dimension $`[K : k] - 1`
+  over $`L`.
+* {forward}`TauCeti.IsPurelyInseparable.not_isReduced_tensorProduct`: hence, when moreover
+  $`K \ne k`, the ring $`L \otimes_{k} K` is not reduced.
+* {forward}`TauCeti.IsPurelyInseparable.ker_unitsMap_productLeftAlgHom`: on units, multiplication
+  along a $`k`-embedding $`K \to L` has kernel $`1 + \mathfrak{m}`.
+* {forward}`TauCeti.IsPurelyInseparable.unitsTensorProductQuotientEquiv`: for a $`k`-embedding
+  $`K \to L`, $`(L \otimes_{k} K)^{\times} / (1 + \mathfrak{m}) \simeq_{*} L^{\times}`.
+* {forward}`TauCeti.IsPurelyInseparable.exists_principalUnitGroup_pow_maximalIdeal_tensorProduct_eq_bot`:
+  for finite $`K / k`, the filtration of $`1 + \mathfrak{m}` by the subgroups $`1 + \mathfrak{m}^n`
+  reaches the trivial group.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1.
-* J. S. Milne, *Algebraic Groups* (2017), §2.i, for Weil restriction.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1.
+* J. S. Milne, _Algebraic Groups_ (2017), §2.i, for Weil restriction.
 -/
 
 public section
@@ -103,8 +111,9 @@ theorem isNilpotent_maximalIdeal_tensorProduct [IsPurelyInseparable k K] [Finite
   rw [← nilradical_tensorProduct]
   exact IsArtinianRing.isNilpotent_nilradical (L ⊗[k] K)
 
-/-- The filtration of `1 + 𝔪` by the principal unit groups of the powers of the maximal ideal `𝔪`
-of `L ⊗[k] K` reaches the trivial group, for a finite purely inseparable extension `K / k`. -/
+/-- The filtration of $`1 + \mathfrak{m}` by the principal unit groups of the powers of the maximal
+ideal $`\mathfrak{m}` of $`L \otimes_{k} K` reaches the trivial group, for a finite purely
+inseparable extension $`K / k`. -/
 theorem exists_principalUnitGroup_pow_maximalIdeal_tensorProduct_eq_bot [IsPurelyInseparable k K]
     [FiniteDimensional k K] :
     ∃ n : ℕ, (maximalIdeal (L ⊗[k] K) ^ n).principalUnitGroup = ⊥ := by
@@ -113,17 +122,17 @@ theorem exists_principalUnitGroup_pow_maximalIdeal_tensorProduct_eq_bot [IsPurel
 
 variable {k K L}
 
-/-- For a purely inseparable extension `K / k` and a `k`-embedding `ι : K → L`, the kernel of
-multiplication `L ⊗[k] K → L`, `a ⊗ x ↦ a ι(x)`, is the maximal ideal. In particular the residue
-field of `L ⊗[k] K` is `L`. -/
+/-- For a purely inseparable extension $`K / k` and a {lean}`k`-embedding $`\iota : K \to L`, the
+kernel of multiplication $`L \otimes_{k} K \to L`, $`a \otimes x \mapsto a \iota(x)`, is the maximal
+ideal. In particular the residue field of $`L \otimes_{k} K` is {lean}`L`. -/
 theorem ker_productLeftAlgHom [IsPurelyInseparable k K] (ι : K →ₐ[k] L) :
     RingHom.ker (Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId L L) ι : L ⊗[k] K →+* L) =
       maximalIdeal (L ⊗[k] K) :=
   eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ fun a ↦ ⟨a ⊗ₜ 1, by simp⟩)
 
 variable (k K L) in
-/-- The maximal ideal of `L ⊗[k] K` has dimension `[K : k] - 1` over `L`, for a finite purely
-inseparable extension `K / k` that embeds into `L`. -/
+/-- The maximal ideal of $`L \otimes_{k} K` has dimension $`[K : k] - 1` over {lean}`L`, for a
+finite purely inseparable extension $`K / k` that embeds into {lean}`L`. -/
 theorem finrank_maximalIdeal_tensorProduct_add_one [IsPurelyInseparable k K]
     [FiniteDimensional k K] [Nonempty (K →ₐ[k] L)] :
     Module.finrank L ((maximalIdeal (L ⊗[k] K)).restrictScalars L) + 1 = Module.finrank k K := by
@@ -141,8 +150,9 @@ theorem finrank_maximalIdeal_tensorProduct_add_one [IsPurelyInseparable k K]
   omega
 
 variable (k K L) in
-/-- For a nontrivial finite purely inseparable extension `K / k` that embeds into a field `L`, the
-ring `L ⊗[k] K` is not reduced: its maximal ideal is nonzero, and consists of nilpotents. -/
+/-- For a nontrivial finite purely inseparable extension $`K / k` that embeds into a field
+{lean}`L`, the ring $`L \otimes_{k} K` is not reduced: its maximal ideal is nonzero, and consists of
+nilpotents. -/
 theorem not_isReduced_tensorProduct [IsPurelyInseparable k K] [FiniteDimensional k K]
     [Nonempty (K →ₐ[k] L)] (hK : 1 < Module.finrank k K) : ¬ IsReduced (L ⊗[k] K) := by
   have hfin := finrank_maximalIdeal_tensorProduct_add_one k K L
@@ -153,9 +163,9 @@ theorem not_isReduced_tensorProduct [IsPurelyInseparable k K] [FiniteDimensional
   rw [Submodule.restrictScalars_mem, ← nilradical_tensorProduct, mem_nilradical] at hx
   exact fun h ↦ hx0 (h.eq_zero x hx)
 
-/-- For a purely inseparable extension `K / k` and a `k`-embedding `ι : K → L`, the kernel of
-multiplication `(L ⊗[k] K)ˣ → Lˣ` on units is the principal unit group `1 + 𝔪` of the maximal
-ideal. -/
+/-- For a purely inseparable extension $`K / k` and a {lean}`k`-embedding $`\iota : K \to L`, the
+kernel of multiplication $`(L \otimes_{k} K)^x \to L^x` on units is the principal unit group
+$`1 + \mathfrak{m}` of the maximal ideal. -/
 theorem ker_unitsMap_productLeftAlgHom [IsPurelyInseparable k K] (ι : K →ₐ[k] L) :
     (Units.map ((Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId L L) ι :
         L ⊗[k] K →+* L)).toMonoidHom).ker =
@@ -163,9 +173,10 @@ theorem ker_unitsMap_productLeftAlgHom [IsPurelyInseparable k K] (ι : K →ₐ[
   rw [← ker_productLeftAlgHom ι]
   exact (Ideal.principalUnitGroup_ker _).symm
 
-/-- For a purely inseparable extension `K / k` and a `k`-embedding `ι : K → L`, the units of
-`L ⊗[k] K` modulo the principal unit group `1 + 𝔪` of the maximal ideal are `Lˣ`, through
-multiplication `a ⊗ x ↦ a ι(x)`, which on units is split by the inclusion of `L`. -/
+/-- For a purely inseparable extension $`K / k` and a {lean}`k`-embedding $`\iota : K \to L`, the
+units of $`L \otimes_{k} K` modulo the principal unit group $`1 + \mathfrak{m}` of the maximal ideal
+are $`L^x`, through multiplication $`a \otimes x \mapsto a \iota(x)`, which on units is split by the
+inclusion of {lean}`L`. -/
 noncomputable def unitsTensorProductQuotientEquiv [IsPurelyInseparable k K] (ι : K →ₐ[k] L) :
     (L ⊗[k] K)ˣ ⧸ (maximalIdeal (L ⊗[k] K)).principalUnitGroup ≃* Lˣ :=
   (QuotientGroup.quotientMulEquivOfEq (ker_unitsMap_productLeftAlgHom ι).symm).trans

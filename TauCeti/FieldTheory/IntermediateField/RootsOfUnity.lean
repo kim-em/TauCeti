@@ -7,17 +7,20 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
 public import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity in an intermediate field
 
-An intermediate field `L` of a field extension `E/K` contains `K`, so it contains every `n`-th
-root of unity of `K`. In particular `L` has enough `n`-th roots of unity whenever `K` does.
+An intermediate field $`L` of a field extension $`E/K` contains $`K`, so it contains every $`n`-th
+root of unity of $`K`. In particular $`L` has enough $`n`-th roots of unity whenever $`K` does.
 
 ## Main results
 
-* `IntermediateField.hasEnoughRootsOfUnity`: an intermediate field of `E/K` has enough `n`-th
-  roots of unity when `K` does.
+* {forward}`IntermediateField.hasEnoughRootsOfUnity`: an intermediate field of $`E/K` has enough
+  $`n`-th roots of unity when $`K` does.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace IntermediateField
 variable {K : Type*} [Field K] {E : Type*} [Field E] [Algebra K E] (L : IntermediateField K E)
   {n : ℕ} [NeZero n]
 
-/-- An intermediate field of `E/K` contains the `n`-th roots of unity of `K`. -/
+/-- An intermediate field of $`E/K` contains the {lean}`n`-th roots of unity of {lean}`K`. -/
 instance hasEnoughRootsOfUnity [HasEnoughRootsOfUnity K n] : HasEnoughRootsOfUnity L n :=
   .of_injective (algebraMap K L).injective
 

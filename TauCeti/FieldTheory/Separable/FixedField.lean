@@ -9,39 +9,44 @@ public import Mathlib.FieldTheory.Fixed
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.SeparablyGenerated
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed fields and separable generation
 
-Let `E` be a field of exponential characteristic `p` and `M` a monoid acting on `E` by ring
-automorphisms, with fixed field `K`. Rosenlicht's lemma says that the `p`-th powers of
-`K`-linearly independent elements of `E` are again `K`-linearly independent. The conclusion is
-MacLane's criterion for `E / K` to be separable, and for a finitely generated extension it produces
-a separating transcendence basis: an extension `E / k` with finitely many generators, on which the
-`k`-automorphisms of `E` fix nothing outside `k`, is separably generated.
+Let $`E` be a field of exponential characteristic $`p` and $`M` a monoid acting on $`E` by ring
+automorphisms, with fixed field $`K`. Rosenlicht's lemma says that the $`p`-th powers of
+$`K`-linearly independent elements of $`E` are again $`K`-linearly independent. The conclusion is
+MacLane's criterion for $`E / K` to be separable, and for a finitely generated extension it produces
+a separating transcendence basis: an extension $`E / k` with finitely many generators, on which the
+$`k`-automorphisms of $`E` fix nothing outside $`k`, is separably generated.
 
-Over a base field `k`, the hypothesis that the `k`-automorphisms fix only `k` cannot be dropped:
-`𝔽_p(t ^ (1 / p))` over `𝔽_p(t)` has no nontrivial automorphisms, and `t ^ (1 / p)`, which is
-linearly independent from `1` over `𝔽_p(t)`, has `p`-th power `t`, which is not. Finite generation
-cannot be dropped from the separable generation statement either: for an algebraic closure `K` of
-`𝔽_p`, the translations `t ↦ t + a`, `a ∈ K`, of the perfect closure of `K(t)` fix only `K`, but
-this perfect closure has no separating transcendence basis over `K`.
+Over a base field $`k`, the hypothesis that the $`k`-automorphisms fix only $`k` cannot be dropped:
+$`\mathbb{F}_p(t^{1 / p})` over $`\mathbb{F}_p(t)` has no nontrivial automorphisms, and
+$`t^{1 / p}`, which is linearly independent from $`1` over $`\mathbb{F}_p(t)`, has $`p`-th power
+$`t`, which is not. Finite generation cannot be dropped from the separable generation statement
+either: for an algebraic closure $`K` of $`\mathbb{F}_p`, the translations $`t \mapsto t + a`,
+$`a \in K`, of the perfect closure of $`K(t)` fix only $`K`, but this perfect closure has no
+separating transcendence basis over $`K`.
 
 ## Main results
 
-* `FixedPoints.linearIndependent_pow_of_linearIndependent`: **Rosenlicht's lemma**, the `p`-th
-  powers of linearly independent elements over the fixed field are linearly independent over it.
-* `TauCeti.linearIndependent_pow_of_fixedField_eq_bot`: the same over `k`, when the fixed field of
-  all `k`-automorphisms of `E` is `k`.
-* `TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`: a finitely generated
-  extension whose `k`-automorphisms have fixed field `k` has a finite separating transcendence
-  basis.
+* {forward}`FixedPoints.linearIndependent_pow_of_linearIndependent`: *Rosenlicht's lemma*, the
+  $`p`-th powers of linearly independent elements over the fixed field are linearly independent over
+  it.
+* {forward}`TauCeti.linearIndependent_pow_of_fixedField_eq_bot`: the same over $`k`, when the fixed
+  field of all $`k`-automorphisms of $`E` is $`k`.
+* {forward}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`: a finitely
+  generated extension whose $`k`-automorphisms have fixed field $`k` has a finite separating
+  transcendence basis.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955), 1–11,
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955), 1–11,
   §3, Lemma and Corollary, pp. 4–5.
-* S. MacLane, *Modular fields. I. Separating transcendence bases*, Duke Math. J. 5 (1939),
+* S. MacLane, _Modular fields. I. Separating transcendence bases_, Duke Math. J. 5 (1939),
   372–393.
 -/
 
@@ -54,10 +59,10 @@ namespace FixedPoints
 variable {E : Type*} [Field E] (M : Type*) [Monoid M] [MulSemiringAction M E] (p : ℕ)
   [ExpChar E p]
 
-/-- If elements `c i` of the fixed field are linearly independent over its `p`-th powers, they are
-linearly independent over the `p`-th powers of `E`. The `m` with `∑ m i ^ p * c i = 0` form an
-`E`-subspace stable under `M`, so an element of minimal support, normalized to have a coordinate
-`1`, is fixed by `M`. -/
+/-- If elements {lean}`c i` of the fixed field are linearly independent over its {lean}`p`-th
+powers, they are linearly independent over the {lean}`p`-th powers of {lean}`E`. The {lean}`m` with
+{lean}`∑ i ∈ s, m i ^ p * c i = 0` form an {lean}`E`-subspace stable under {lean}`M`, so an element
+of minimal support, normalized to have a coordinate $`1`, is fixed by {lean}`M`. -/
 private theorem eq_zero_of_sum_pow_mul_eq_zero {ι : Type*} (s : Finset ι)
     (c : ι → subfield M E)
     (hc : ∀ a : ι → subfield M E, ∑ i ∈ s, a i ^ p * c i = 0 → ∀ i ∈ s, a i = 0)
@@ -107,8 +112,8 @@ private theorem eq_zero_of_sum_pow_mul_eq_zero {ι : Type*} (s : Finset ι)
   rw [hc a hsum j hj, hm'j] at this
   exact zero_ne_one this
 
-/-- The finite case of `FixedPoints.linearIndependent_pow_of_linearIndependent`, by induction on
-the index set. -/
+/-- The finite case of {forward}`FixedPoints.linearIndependent_pow_of_linearIndependent`, by
+induction on the index set. -/
 private theorem eq_zero_of_sum_smul_pow_eq_zero {ι : Type*} (s : Finset ι) (v : ι → E)
     (hv : LinearIndepOn (subfield M E) v s) (g : ι → subfield M E)
     (hg : ∑ i ∈ s, g i • v i ^ p = 0) : ∀ i ∈ s, g i = 0 := by
@@ -153,9 +158,9 @@ private theorem eq_zero_of_sum_smul_pow_eq_zero {ι : Type*} (s : Finset ι) (v 
     · rwa [Finset.sum_eq_zero fun i hi ↦ by rw [hrest i hi, mul_zero], add_zero] at hg_j
     · exact hrest i (Finset.mem_erase.2 ⟨hij, hi⟩)
 
-/-- **Rosenlicht's lemma**: if a monoid acts on a field `E` of exponential characteristic `p` by
-ring automorphisms, the `p`-th powers of elements of `E` that are linearly independent over the
-fixed field are again linearly independent over it. -/
+/-- *Rosenlicht's lemma*: if a monoid acts on a field {lean}`E` of exponential characteristic
+{lean}`p` by ring automorphisms, the {lean}`p`-th powers of elements of {lean}`E` that are linearly
+independent over the fixed field are again linearly independent over it. -/
 theorem linearIndependent_pow_of_linearIndependent {ι : Type*} {v : ι → E}
     (hv : LinearIndependent (subfield M E) v) :
     LinearIndependent (subfield M E) fun i ↦ v i ^ p := by
@@ -168,9 +173,9 @@ namespace TauCeti
 
 variable {k E : Type*} [Field k] [Field E] [Algebra k E]
 
-/-- **Rosenlicht's lemma over the base field**: if the fixed field of all `k`-automorphisms of `E`
-is `k`, the `p`-th powers of `k`-linearly independent elements of `E` are `k`-linearly
-independent. -/
+/-- *Rosenlicht's lemma over the base field*: if the fixed field of all {lean}`k`-automorphisms of
+{lean}`E` is {lean}`k`, the {lean}`p`-th powers of {lean}`k`-linearly independent elements of
+{lean}`E` are {lean}`k`-linearly independent. -/
 theorem linearIndependent_pow_of_fixedField_eq_bot (p : ℕ) [ExpChar E p]
     (h : IntermediateField.fixedField (⊤ : Subgroup (E ≃ₐ[k] E)) = ⊥) {ι : Type*} {v : ι → E}
     (hv : LinearIndependent k v) : LinearIndependent k fun i ↦ v i ^ p := by
@@ -198,10 +203,10 @@ theorem linearIndependent_pow_of_fixedField_eq_bot (p : ℕ) [ExpChar E p]
     hv₂.map_of_injective_injective i (AddMonoidHom.id E)
       (fun r hr ↦ by simpa [i] using congrArg Subtype.val hr) hj fun r m ↦ (hc r m).symm
 
-/-- **A finitely generated extension whose automorphisms fix only the base field is separably
-generated** (Rosenlicht): if `E / k` is finitely generated and the fixed field of all
-`k`-automorphisms of `E` is `k`, then `E` has a finite transcendence basis `s` over `k` with `E`
-separable over `k(s)`. -/
+/-- *A finitely generated extension whose automorphisms fix only the base field is separably
+generated* (Rosenlicht): if $`E / k` is finitely generated and the fixed field of all
+{lean}`k`-automorphisms of {lean}`E` is {lean}`k`, then {lean}`E` has a finite transcendence basis
+$`s` over {lean}`k` with {lean}`E` separable over $`k(s)`. -/
 theorem exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot
     [Algebra.EssFiniteType k E]
     (h : IntermediateField.fixedField (⊤ : Subgroup (E ≃ₐ[k] E)) = ⊥) :

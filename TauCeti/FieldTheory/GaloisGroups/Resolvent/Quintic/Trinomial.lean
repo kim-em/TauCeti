@@ -13,46 +13,51 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent sextic of a quintic trinomial
 
-For a quintic `X⁵ + aX + b` over any commutative ring, the specialization of Dummit's `F₂₀`
+For a quintic $`X^5 + aX + b` over any commutative ring, the specialization of Dummit's $`F_{20}`
 resolvent specification is
 
-`X⁶ + 8aX⁵ + 40a²X⁴ + 160a³X³ + 400a⁴X² + (512a⁵ - 3125b⁴)X + (256a⁶ - 9375ab⁴)`.
+$`X^6 + 8aX^5 + 40a^2X^4 + 160a^3X^3 + 400a^4X^2 + (512a^5 - 3125b^4)X + (256a^6 - 9375ab^4)`.
 
-This is formula (2′) of Dummit's *Solving solvable quintics*. Here it is a theorem about the
-orbit-product definition of `TauCeti.resolventSextic`, not a definition: it checks the
+This is formula (2′) of Dummit's _Solving solvable quintics_. Here it is a theorem about the
+orbit-product definition of {name}`TauCeti.resolventSextic`, not a definition: it checks the
 specification, the symmetric descent and the Vieta substitution against the source. Its
 instances give the resolvent sextics of the trinomials used as worked examples, such as
-`X⁵ - 5X - 12`, whose sextic has the integral root `40`.
+$`X^5 - 5X - 12`, whose sextic has the integral root $`40`.
 
 The proof does not expand the orbit product. Dummit's invariant is homogeneous of degree four,
-so the coefficient of `X ^ k` in its integral orbit product is weighted homogeneous of weight
-`4 (6 - k)` when the variable standing for `eᵢ₊₁` has weight `i + 1`. At `X⁵ + aX + b` the
-elementary symmetric polynomials `e₁, e₂, e₃` vanish and `e₄ = a`, `e₅ = -b`, so only the
-monomials `e₄ⁱ e₅ʲ` with `4i + 5j = 4 (6 - k)` survive. This leaves eight integral constants,
-independent of `a` and `b`. They are read off from two quintics whose roots are explicit complex
-numbers: `X⁵ - X`, whose sextic is `(X - 2)⁴ (X² + 16)`, fixes the six constants in front of
-powers of `a`, and the two real orbit values `190 ± 12√31` at the roots of
-`X⁵ - 41X + 120 = (X + 3)(X² - 4X + 5)(X² + X + 8)` fix the two constants in front of `b⁴`.
+so the coefficient of $`X^k` in its integral orbit product is weighted homogeneous of weight
+$`4 (6 - k)` when the variable standing for $`e_{i+1}` has weight $`i + 1`. At $`X^5 + aX + b` the
+elementary symmetric polynomials $`e_1, e_2, e_3` vanish and $`e_4 = a`, $`e_5 = -b`, so only the
+monomials $`e_4^i e_5^j` with $`4i + 5j = 4 (6 - k)` survive. This leaves eight integral constants,
+independent of $`a` and $`b`. They are read off from two quintics whose roots are explicit complex
+numbers: $`X^5 - X`, whose sextic is $`(X - 2)^4 (X^2 + 16)`, fixes the six constants in front of
+powers of $`a`, and the two real orbit values $`190 \pm 12\sqrt{31}` at the roots of
+$`X^5 - 41X + 120 = (X + 3)(X^2 - 4X + 5)(X^2 + X + 8)` fix the two constants in front of $`b^4`.
 
 ## Main results
 
-* `TauCeti.rootsXPowFiveSubX`: an explicit root enumeration of `X⁵ - X` over `ℂ`.
-* `TauCeti.X_pow_five_sub_X_eq_prod_X_sub_C_rootsXPowFiveSubX`: its factorization over `ℂ`.
-* `TauCeti.quinticF20Spec_specialize_X_pow_five_add_C_mul_X_add_C`: Dummit's formula for the
-  specialization at `X⁵ + aX + b` over any commutative ring.
-* `TauCeti.resolventSextic_X_pow_five_add_C_mul_X_add_C`: the resolvent sextic of the integral
-  quintic `X⁵ + aX + b`.
-* `TauCeti.resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve` and
-  `TauCeti.isRoot_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve`: the resolvent sextic of
-  `X⁵ - 5X - 12`, and its root `40`.
+* {forward}`TauCeti.rootsXPowFiveSubX`: an explicit root enumeration of $`X^5 - X` over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.X_pow_five_sub_X_eq_prod_X_sub_C_rootsXPowFiveSubX`: its factorization over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.quinticF20Spec_specialize_X_pow_five_add_C_mul_X_add_C`: Dummit's formula for
+  the specialization at $`X^5 + aX + b` over any commutative ring.
+* {forward}`TauCeti.resolventSextic_X_pow_five_add_C_mul_X_add_C`: the resolvent sextic of the
+  integral quintic $`X^5 + aX + b`.
+* {forward}`TauCeti.resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve` and
+  {forward}`TauCeti.isRoot_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve`: the resolvent
+  sextic of $`X^5 - 5X - 12`, and its root $`40`.
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991), 387–401,
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991), 387–401,
   equations (2) and (2′).
 -/
 
@@ -64,8 +69,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- At a quintic `X⁵ + aX + b` the Vieta substitution kills the slots of `e₁`, `e₂`, `e₃` and
-sends those of `e₄` and `e₅` to `a` and `-b`. -/
+/-- At a quintic $`X^5 + aX + b` the Vieta substitution kills the slots of $`e_1`, $`e_2`, $`e_3`
+and sends those of $`e_4` and $`e_5` to {lean}`a` and $`-b`. -/
 private theorem vietaHom_X_pow_five_add_C_mul_X_add_C (a b : R) :
     vietaHom 5 (X ^ 5 + C a * X + C b) =
       MvPolynomial.eval₂Hom (Int.castRingHom R) ![0, 0, 0, a, -b] := by
@@ -73,9 +78,9 @@ private theorem vietaHom_X_pow_five_add_C_mul_X_add_C (a b : R) :
   rw [vietaHom_X, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
   fin_cases i <;> simp [coeff_X, coeff_C, coeff_X_pow] <;> ring
 
-/-- A weighted homogeneous polynomial of weight `w` for the weights `i + 1`, specialized at
-`X⁵ + aX + b`: only the monomials in the last two slots survive, and their exponents solve
-`4 i + 5 j = w`. -/
+/-- A weighted homogeneous polynomial of weight {lean}`w` for the weights $`i + 1`, specialized at
+$`X^5 + aX + b`: only the monomials in the last two slots survive, and their exponents solve
+$`4 i + 5 j = w`. -/
 private theorem vietaHom_X_pow_five_add_C_mul_X_add_C_apply (a b : R)
     {P : MvPolynomial (Fin 5) ℤ} {w : ℕ}
     (hP : P.IsWeightedHomogeneous (fun i : Fin 5 => (i : ℕ) + 1) w) (S : Finset (ℕ × ℕ))
@@ -126,12 +131,12 @@ private theorem vietaHom_X_pow_five_add_C_mul_X_add_C_apply (a b : R)
         rw [Finset.sum_image hg.injOn]
         exact Finset.sum_congr rfl fun ij _ => hFg ij
 
-/-- The integral constant of the orbit product of `quinticF20Spec` in front of `e₄ⁱ e₅ʲ` in the
-coefficient of `X ^ k`. -/
+/-- The integral constant of the orbit product of {name}`quinticF20Spec` in front of $`e_4^i e_5^j`
+in the coefficient of $`X^k`. -/
 private noncomputable def c (k i j : ℕ) : ℤ :=
   (quinticF20Spec.orbitProduct.coeff k).coeff (Finsupp.single 3 i + Finsupp.single 4 j)
 
-/-- The shape of the resolvent sextic of `X⁵ + aX + b` forced by the grading, with eight
+/-- The shape of the resolvent sextic of $`X^5 + aX + b` forced by the grading, with eight
 undetermined integral constants. -/
 private theorem specialize_X_pow_five_add_C_mul_X_add_C_eq (a b : R) :
     quinticF20Spec.specialize R (X ^ 5 + C a * X + C b) =
@@ -185,18 +190,18 @@ private theorem specialize_X_pow_five_add_C_mul_X_add_C_eq (a b : R) :
       omega
     simp [hk]
 
-/-- The roots `0, 1, -1, i, -i` of `X⁵ - X`, in a fixed order. -/
+/-- The roots $`0, 1, -1, i, -i` of $`X^5 - X`, in a fixed order. -/
 noncomputable def rootsXPowFiveSubX : Fin 5 → ℂ := ![0, 1, -1, Complex.I, -Complex.I]
 
-/-- The explicit entries of `rootsXPowFiveSubX`. -/
+/-- The explicit entries of {name}`rootsXPowFiveSubX`. -/
 @[simp]
 theorem rootsXPowFiveSubX_def : rootsXPowFiveSubX = ![0, 1, -1, Complex.I, -Complex.I] := (rfl)
 
-/-- `C i` squares to `-1` in `ℂ[X]`. -/
+/-- $`C(i)` squares to $`-1` in $`\mathbb{C}[X]`. -/
 private theorem C_I_sq : (C Complex.I : ℂ[X]) ^ 2 = -1 := by
   rw [← C_pow, Complex.I_sq, C_neg, C_1]
 
-/-- The factorization of `X⁵ - X` over `ℂ` using `rootsXPowFiveSubX`. -/
+/-- The factorization of $`X^5 - X` over $`\mathbb{C}` using {name}`rootsXPowFiveSubX`. -/
 theorem X_pow_five_sub_X_eq_prod_X_sub_C_rootsXPowFiveSubX :
     (X ^ 5 - X : ℂ[X]) = ∏ i, (X - C (rootsXPowFiveSubX i)) := by
   simp only [Fin.prod_univ_five, rootsXPowFiveSubX]
@@ -204,7 +209,7 @@ theorem X_pow_five_sub_X_eq_prod_X_sub_C_rootsXPowFiveSubX :
   linear_combination (X ^ 3 - X) * C_I_sq
 
 open Equiv in
-/-- At `X⁵ - X` the six orbit values are `2`, four times, and `± 4i`. -/
+/-- At $`X^5 - X` the six orbit values are $`2`, four times, and $`\pm 4i`. -/
 private theorem specialize_X_pow_five_sub_X :
     quinticF20Spec.specialize ℂ (X ^ 5 + C (-1) * X + C 0) = (X - 2) ^ 4 * (X ^ 2 + 16) := by
   have hroots : (X ^ 5 + C (-1) * X + C 0 : ℂ[X]) =
@@ -221,7 +226,7 @@ private theorem specialize_X_pow_five_sub_X :
   simp [rootsXPowFiveSubX, swap_apply_def]
   linear_combination (-16 * (X - 2) ^ 4) * C_I_sq
 
-/-- A root of `X⁵ + aX + b` given by an orbit value: the shape of the sextic evaluated there. -/
+/-- A root of $`X^5 + aX + b` given by an orbit value: the shape of the sextic evaluated there. -/
 private theorem eval_eq_zero_of_eq_prod {a b : R} {x : Fin 5 → R}
     (hf : X ^ 5 + C a * X + C b = ∏ i, (X - C (x i))) {σ : Equiv.Perm (Fin 5)} {v : R}
     (hv : MvPolynomial.eval₂ (Int.castRingHom R) x
@@ -233,15 +238,15 @@ private theorem eval_eq_zero_of_eq_prod {a b : R} {x : Fin 5 → R}
   rw [quinticF20Spec_Φ, hv, specialize_X_pow_five_add_C_mul_X_add_C_eq] at h
   simpa using h
 
-/-- `√31`, as a complex number. -/
+/-- $`\sqrt{31}`, as a complex number. -/
 private noncomputable def sqrt31 : ℂ := (Real.sqrt 31 : ℂ)
 
 private theorem sqrt31_sq : sqrt31 ^ 2 = 31 := by
   rw [sqrt31, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]
   norm_num
 
-/-- The roots `-3, 2 ± i, (-1 ± i√31) / 2` of
-`X⁵ - 41X + 120 = (X + 3)(X² - 4X + 5)(X² + X + 8)`. -/
+/-- The roots $`-3, 2 \pm i, (-1 \pm i\sqrt{31}) / 2` of
+$`X^5 - 41X + 120 = (X + 3)(X^2 - 4X + 5)(X^2 + X + 8)`. -/
 private noncomputable def x₂ : Fin 5 → ℂ :=
   ![-3, 2 + Complex.I, 2 - Complex.I, (-1 + Complex.I * sqrt31) / 2,
     (-1 - Complex.I * sqrt31) / 2]
@@ -288,9 +293,9 @@ private theorem eval₂_rename_x₂_swap_two_three_mul_swap_three_four :
   linear_combination (-Complex.I ^ 2 * sqrt31 ^ 3 / 4 + Complex.I ^ 2 * sqrt31 + sqrt31 ^ 3 / 4 -
     19 * sqrt31 ^ 2 / 4 - 79 * sqrt31 / 4 - 4) * Complex.I_sq + (19 / 4 - sqrt31 / 4) * sqrt31_sq
 
-/-- **The eight constants.** At `X⁵ - X` the full sextic `(X - 2)⁴ (X² + 16)` fixes the six
-constants in front of powers of `a`; at `X⁵ - 41X + 120` the two real orbit values `190 ± 12√31`
-fix the two constants in front of `b⁴`. -/
+/-- *The eight constants.* At $`X^5 - X` the full sextic $`(X - 2)^4 (X^2 + 16)` fixes the six
+constants in front of powers of $`a`; at $`X^5 - 41X + 120` the two real orbit values
+$`190 \pm 12\sqrt{31}` fix the two constants in front of $`b^4`. -/
 private theorem c_values : c 5 1 0 = 8 ∧ c 4 2 0 = 40 ∧ c 3 3 0 = 160 ∧ c 2 4 0 = 400 ∧
     c 1 5 0 = 512 ∧ c 1 0 4 = -3125 ∧ c 0 6 0 = 256 ∧ c 0 1 4 = -9375 := by
   have hP1 (t : ℂ) := congrArg (eval t) specialize_X_pow_five_sub_X
@@ -344,9 +349,9 @@ private theorem c_values : c 5 1 0 = 8 ∧ c 4 2 0 = 40 ∧ c 3 3 0 = 160 ∧ c 
       75401 * sqrt31 ^ 2 / 102500 - 13551881 / 102500) * sqrt31_sq
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Dummit's formula for the resolvent of a quintic trinomial.** Over every commutative ring,
-the specialization of the quintic `F₂₀` specification at `X⁵ + aX + b` is
-`X⁶ + 8aX⁵ + 40a²X⁴ + 160a³X³ + 400a⁴X² + (512a⁵ - 3125b⁴)X + (256a⁶ - 9375ab⁴)`. -/
+/-- *Dummit's formula for the resolvent of a quintic trinomial.* Over every commutative ring,
+the specialization of the quintic $`F_{20}` specification at $`X^5 + aX + b` is
+$`X^6 + 8aX^5 + 40a^2X^4 + 160a^3X^3 + 400a^4X^2 + (512a^5 - 3125b^4)X + (256a^6 - 9375ab^4)`. -/
 theorem quinticF20Spec_specialize_X_pow_five_add_C_mul_X_add_C (a b : R) :
     quinticF20Spec.specialize R (X ^ 5 + C a * X + C b) =
       X ^ 6 + C (8 * a) * X ^ 5 + C (40 * a ^ 2) * X ^ 4 + C (160 * a ^ 3) * X ^ 3 +
@@ -357,7 +362,7 @@ theorem quinticF20Spec_specialize_X_pow_five_add_C_mul_X_add_C (a b : R) :
   push_cast
   ring_nf
 
-/-- **Dummit's formula (2′) for the resolvent sextic** of the integral quintic `X⁵ + aX + b`. -/
+/-- *Dummit's formula (2′) for the resolvent sextic* of the integral quintic $`X^5 + aX + b`. -/
 theorem resolventSextic_X_pow_five_add_C_mul_X_add_C (a b : ℤ) :
     resolventSextic (X ^ 5 + C a * X + C b) =
       X ^ 6 + C (8 * a) * X ^ 5 + C (40 * a ^ 2) * X ^ 4 + C (160 * a ^ 3) * X ^ 3 +
@@ -365,7 +370,7 @@ theorem resolventSextic_X_pow_five_add_C_mul_X_add_C (a b : ℤ) :
         C (256 * a ^ 6 - 9375 * a * b ^ 4) := by
   rw [resolventSextic_def, quinticF20Spec_specialize_X_pow_five_add_C_mul_X_add_C]
 
-/-- The resolvent sextic of `X⁵ - 5X - 12`, from Dummit's formula for a quintic trinomial. -/
+/-- The resolvent sextic of $`X^5 - 5X - 12`, from Dummit's formula for a quintic trinomial. -/
 @[simp] theorem resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve :
     resolventSextic (X ^ 5 - 5 * X - 12) =
       X ^ 6 - 40 * X ^ 5 + 1000 * X ^ 4 - 20000 * X ^ 3 + 250000 * X ^ 2 - 66400000 * X +
@@ -377,7 +382,7 @@ theorem resolventSextic_X_pow_five_add_C_mul_X_add_C (a b : ℤ) :
   norm_num [C_ofNat]
   ring
 
-/-- The resolvent sextic of `X⁵ - 5X - 12` has the integral root `40`. -/
+/-- The resolvent sextic of $`X^5 - 5X - 12` has the integral root $`40`. -/
 theorem isRoot_resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve :
     (resolventSextic (X ^ 5 - 5 * X - 12)).IsRoot 40 := by
   rw [resolventSextic_X_pow_five_sub_five_mul_X_sub_twelve]

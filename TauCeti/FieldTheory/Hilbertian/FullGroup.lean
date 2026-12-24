@@ -10,42 +10,46 @@ public import TauCeti.FieldTheory.Hilbertian.Basic
 import Mathlib.FieldTheory.PrimitiveElement
 import TauCeti.FieldTheory.Separable.OfRootCount
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full-group specialization over Hilbertian fields
 
-Let `f ∈ K(T)[Y]` be separable, with splitting field `L` and Galois group `G = Gal(L/K(T))`. This
-file shows that the specialization `f(t, Y) ∈ K[Y]` has Galois group isomorphic to `G` at every
-parameter `t` of the Hilbert set of a single irreducible separable polynomial, outside a finite set
-of exceptions. Over a Hilbertian field this Hilbert set is infinite, so the Galois group of `f` is
-preserved at infinitely many parameters. Preservation of the degree is not enough: `Y² - T` keeps
-degree two at `t = 4`, where it splits.
+Let $`f \in K(T)[Y]` be separable, with splitting field $`L` and Galois group
+$`G = \operatorname{Gal}(L/K(T))`. This file shows that the specialization $`f(t, Y) \in K[Y]` has
+Galois group isomorphic to $`G` at every parameter $`t` of the Hilbert set of a single irreducible
+separable polynomial, outside a finite set of exceptions. Over a Hilbertian field this Hilbert set
+is infinite, so the Galois group of $`f` is preserved at infinitely many parameters. Preservation of
+the degree is not enough: $`Y^2 - T` keeps degree two at $`t = 4`, where it splits.
 
 ## Main results
 
-* `TauCeti.RationalSpecialization.exists_hilbertSet_diff_subset_full_group`: for separable `f`
-  there are an irreducible separable `g ∈ K(T)[Y]` and a finite set `A ⊆ K` such that at every
-  `t` in the Hilbert set of `g` outside `A`, the coefficients of `f` are regular, `f(t, Y)` is
-  separable of the same degree, and its Galois group is isomorphic to that of `f`. No Hilbertian
-  hypothesis is needed.
-* `TauCeti.IsHilbertian.infinite_full_group`: over a Hilbertian field, the set of such parameters
-  is infinite.
+* {forward}`TauCeti.RationalSpecialization.exists_hilbertSet_diff_subset_full_group`: for separable
+  $`f` there are an irreducible separable $`g \in K(T)[Y]` and a finite set $`A \subseteq K` such
+  that at every $`t` in the Hilbert set of $`g` outside $`A`, the coefficients of $`f` are regular,
+  $`f(t, Y)` is separable of the same degree, and its Galois group is isomorphic to that of $`f`. No
+  Hilbertian hypothesis is needed.
+* {forward}`TauCeti.IsHilbertian.infinite_full_group`: over a Hilbertian field, the set of such
+  parameters is infinite.
 
 ## Implementation notes
 
-The irreducible polynomial is the minimal polynomial `g` of a primitive element `θ` of `L/K(T)`.
-Every `σ ∈ G` sends `θ` to `H_σ(θ)` for a polynomial `H_σ ∈ K(T)[Y]`, and every root `α` of `f` is
-`P_α(θ)`. At a parameter `t` where all these polynomials have regular coefficients and `g(t, Y)` is
-irreducible, the field `L_t = K[Y]/(g(t, Y))` carries the automorphisms `Y ↦ H_σ(t, Y)`, and
-`σ ↦ (Y ↦ H_σ(t, Y))` is a homomorphism `G → Aut(L_t/K)`: every polynomial identity modulo `g` with
-regular coefficients survives specialization, because `g` is monic. The specialized roots
-`P_α(t, θ_t)` are roots of `f(t, Y)`; when they are distinct, this homomorphism is injective, so
-`L_t/K` is Galois with group `G` since `[L_t : K] = deg g = |G|`, and `L_t` is the splitting field
-of `f(t, Y)`.
+The irreducible polynomial is the minimal polynomial $`g` of a primitive element $`\theta` of
+$`L/K(T)`. Every $`\sigma \in G` sends $`\theta` to $`H_{\sigma}(\theta)` for a polynomial
+$`H_{\sigma} \in K(T)[Y]`, and every root $`\alpha` of $`f` is $`P_{\alpha}(\theta)`. At a parameter
+$`t` where all these polynomials have regular coefficients and $`g(t, Y)` is irreducible, the field
+$`L_t = K[Y]/(g(t, Y))` carries the automorphisms $`Y \mapsto H_{\sigma}(t, Y)`, and
+$`\sigma \mapsto (Y \mapsto H_{\sigma}(t, Y))` is a homomorphism $`G \to \operatorname{Aut}(L_t/K)`:
+every polynomial identity modulo $`g` with regular coefficients survives specialization, because
+$`g` is monic. The specialized roots $`P_{\alpha}(t, \theta_t)` are roots of $`f(t, Y)`; when they
+are distinct, this homomorphism is injective, so $`L_t/K` is Galois with group $`G` since
+$`[L_t : K] = \deg g = |G|`, and $`L_t` is the splitting field of $`f(t, Y)`.
 
 ## References
 
-* J.-P. Serre, *Topics in Galois Theory*, §3.3, Proposition 3.3.1.
+* J.-P. Serre, _Topics in Galois Theory_, §3.3, Proposition 3.3.1.
 -/
 
 public section
@@ -66,9 +70,9 @@ section Specialize
 
 variable {L : Type*} [Field L] [Algebra (RatFunc K) L] {θ : L} {g : (regularSubring t)[X]}
 
-/-- Polynomials with coefficients regular at `t` that agree at `θ` have the same specialization
-modulo the specialized minimal polynomial of `θ`, provided that the minimal polynomial has
-coefficients regular at `t`. -/
+/-- Polynomials with coefficients regular at {lean}`t` that agree at {lean}`θ` have the same
+specialization modulo the specialized minimal polynomial of {lean}`θ`, provided that the minimal
+polynomial has coefficients regular at {lean}`t`. -/
 private theorem mk_map_eq_of_aeval_eq (hθ : IsIntegral (RatFunc K) θ)
     (hg : g.map (regularSubring t).subtype = minpoly (RatFunc K) θ) {p q : (regularSubring t)[X]}
     (h : aeval θ (p.map (regularSubring t).subtype) = aeval θ (q.map (regularSubring t).subtype)) :
@@ -93,8 +97,8 @@ private theorem mk_map_X : AdjoinRoot.mk (g.map (regularEval t)) ((X : (regularS
     (regularEval t)) = AdjoinRoot.root _ := by
   rw [Polynomial.map_X, AdjoinRoot.mk_X]
 
-/-- The specialization of `p` vanishes at the specialization of `q` modulo the specialized minimal
-polynomial of `θ` whenever `p(q(θ)) = 0`. -/
+/-- The specialization of {lean}`p` vanishes at the specialization of {lean}`q` modulo the
+specialized minimal polynomial of {lean}`θ` whenever $`p(q(\theta)) = 0`. -/
 private theorem aeval_mk_map_eq_zero (hθ : IsIntegral (RatFunc K) θ)
     (hg : g.map (regularSubring t).subtype = minpoly (RatFunc K) θ) {p q : (regularSubring t)[X]}
     (h : aeval θ ((p.comp q).map (regularSubring t).subtype) = 0) :
@@ -103,7 +107,8 @@ private theorem aeval_mk_map_eq_zero (hθ : IsIntegral (RatFunc K) θ)
   rw [aeval_mk_map, mk_map_eq_of_aeval_eq hθ hg (q := 0) (by rw [h, Polynomial.map_zero, map_zero]),
     Polynomial.map_zero, map_zero]
 
-/-- The endomorphism `Y ↦ H(t, Y)` of `K[Y]/(g(t, Y))` specializing a conjugation `θ ↦ σ θ`. -/
+/-- The endomorphism $`Y \mapsto H(t, Y)` of $`K[Y]/(g(t, Y))` specializing a conjugation
+$`\theta \mapsto \sigma \theta`. -/
 private def specAlgHom (hθ : IsIntegral (RatFunc K) θ)
     (hg : g.map (regularSubring t).subtype = minpoly (RatFunc K) θ) (σ : L ≃ₐ[RatFunc K] L)
     (H : (regularSubring t)[X]) (hH : aeval θ (H.map (regularSubring t).subtype) = σ θ) :
@@ -114,7 +119,8 @@ private def specAlgHom (hθ : IsIntegral (RatFunc K) θ)
     rw [Polynomial.map_comp, aeval_comp, hH, hg, aeval_algEquiv, AlgHom.comp_apply, minpoly.aeval,
       map_zero])
 
-/-- The specialized endomorphism acts on specializations as `σ` acts on values at `θ`. -/
+/-- The specialized endomorphism acts on specializations as {lean}`σ` acts on values at {lean}`θ`.
+-/
 private theorem specAlgHom_mk (hθ : IsIntegral (RatFunc K) θ)
     (hg : g.map (regularSubring t).subtype = minpoly (RatFunc K) θ) (σ : L ≃ₐ[RatFunc K] L)
     {H : (regularSubring t)[X]} (hH : aeval θ (H.map (regularSubring t).subtype) = σ θ)
@@ -129,7 +135,7 @@ private theorem specAlgHom_mk (hθ : IsIntegral (RatFunc K) θ)
   rw [hpq, Polynomial.map_comp, aeval_comp, hH, aeval_algEquiv, AlgHom.comp_apply,
     AlgEquiv.coe_toAlgHom]
 
-/-- The specialized endomorphism sends the root `θ_t` to the specialization of `H`. -/
+/-- The specialized endomorphism sends the root $`\theta_t` to the specialization of {lean}`H`. -/
 private theorem specAlgHom_root (hθ : IsIntegral (RatFunc K) θ)
     (hg : g.map (regularSubring t).subtype = minpoly (RatFunc K) θ) (σ : L ≃ₐ[RatFunc K] L)
     {H : (regularSubring t)[X]} (hH : aeval θ (H.map (regularSubring t).subtype) = σ θ) :
@@ -149,8 +155,8 @@ private theorem specAlgHom_comp_inv (σ τ : L ≃ₐ[RatFunc K] L) (hστ : σ 
     specAlgHom_mk (q := X)]
   all_goals simp [hH, ← AlgEquiv.mul_apply, hστ]
 
-/-- The specialization `σ ↦ (Y ↦ H_σ(t, Y))` of the Galois action, as a group homomorphism into
-the automorphisms of `K[Y]/(g(t, Y))`. -/
+/-- The specialization $`\sigma \mapsto (Y \mapsto H_{\sigma}(t, Y))` of the Galois action, as a
+group homomorphism into the automorphisms of $`K[Y]/(g(t, Y))`. -/
 private def specAut : (L ≃ₐ[RatFunc K] L) →* (AdjoinRoot (g.map (regularEval t)) ≃ₐ[K]
     AdjoinRoot (g.map (regularEval t))) where
   toFun σ := AlgEquiv.ofAlgHom (specAlgHom hθ hg σ (H σ) (hH σ))
@@ -168,7 +174,8 @@ private def specAut : (L ≃ₐ[RatFunc K] L) →* (AdjoinRoot (g.map (regularEv
     exact (specAlgHom_mk hθ hg σ (hH σ) (by simp [hH, AlgEquiv.mul_apply])).symm
 
 include hH in
-/-- The specialized automorphism of `σ` acts on specializations as `σ` acts on values at `θ`. -/
+/-- The specialized automorphism of {lean}`σ` acts on specializations as {lean}`σ` acts on values at
+{lean}`θ`. -/
 private theorem specAut_mk (σ : L ≃ₐ[RatFunc K] L) {p q : (regularSubring t)[X]}
     (hpq : aeval θ (q.map (regularSubring t).subtype) =
       σ (aeval θ (p.map (regularSubring t).subtype))) :
@@ -194,8 +201,8 @@ variable {f : (RatFunc K)[X]} {θ : f.SplittingField} {g fl : (regularSubring t)
       AdjoinRoot.mk (g.map (regularEval t)) ((P β).map (regularEval t)) → α = β)
 
 include hP hD in
-/-- An element of `Gal(f)` whose specialization fixes every specialized root of `f` is trivial,
-provided the specialized roots are distinct. -/
+/-- An element of $`\operatorname{Gal}(f)` whose specialization fixes every specialized root of
+{lean}`f` is trivial, provided the specialized roots are distinct. -/
 private theorem eq_one_of_forall_specAut_mk_eq (σ : f.SplittingField ≃ₐ[RatFunc K] f.SplittingField)
     (hσ : ∀ α ∈ f.rootSet f.SplittingField,
       specAut hθ hg H hH σ (AdjoinRoot.mk _ ((P α).map (regularEval t))) =
@@ -227,7 +234,8 @@ private theorem finrank_adjoinRoot :
     natDegree_map_eq_of_injective Subtype.val_injective]
 
 include hP hD hdim in
-/-- The specialized Galois action is a bijection onto `Aut(L_t/K)`, and `L_t/K` is Galois. -/
+/-- The specialized Galois action is a bijection onto $`\operatorname{Aut}(L_t/K)`, and $`L_t/K` is
+Galois. -/
 private theorem bijective_specAut (hf : f.Separable) :
     Function.Bijective (specAut hθ hg H hH) ∧
       IsGalois K (AdjoinRoot (g.map (regularEval t))) := by
@@ -246,8 +254,8 @@ private theorem bijective_specAut (hf : f.Separable) :
   exact hG ▸ Nat.card_le_card_of_injective _ hinj
 
 include hθ hg hH hP hD hdim in
-/-- The specialized roots of `f` generate `L_t`: an automorphism of `L_t` fixing them comes from
-an element of `Gal(f)` fixing every root of `f`. -/
+/-- The specialized roots of {lean}`f` generate $`L_t`: an automorphism of $`L_t` fixing them comes
+from an element of $`\operatorname{Gal}(f)` fixing every root of {lean}`f`. -/
 private theorem adjoin_rootSet_eq_top (hf : f.Separable) (ft : K[X])
     (hroot : ∀ α ∈ f.rootSet f.SplittingField,
       AdjoinRoot.mk (g.map (regularEval t)) ((P α).map (regularEval t)) ∈
@@ -266,8 +274,8 @@ private theorem adjoin_rootSet_eq_top (hf : f.Separable) (ft : K[X])
 variable (hfl : fl.map (regularSubring t).subtype = f)
 
 include hθ hg hH hP hD hdim hfl in
-/-- The specialization `f(t, Y)`, if nonzero of the same degree as `f`, is separable, and `L_t` is
-its splitting field. -/
+/-- The specialization $`f(t, Y)`, if nonzero of the same degree as {lean}`f`, is separable, and
+$`L_t` is its splitting field. -/
 private theorem separable_and_isSplittingField (hf : f.Separable)
     (hne : fl.map (regularEval t) ≠ 0) (hdeg : (fl.map (regularEval t)).natDegree = f.natDegree) :
     (fl.map (regularEval t)).Separable ∧
@@ -315,10 +323,11 @@ section FullGroup
 
 variable {f : (RatFunc K)[X]}
 
-/-- The parameters `t` at which the full-group condition holds: the minimal polynomial `g` of a
-primitive element `θ` of the splitting field is in the Hilbert set at `t`, the guard of `f` does not
-vanish, the polynomials expressing the conjugates of `θ` and the roots of `f` in terms of `θ` have
-regular coefficients, and the specialized roots are distinct. -/
+/-- The parameters {lean}`t` at which the full-group condition holds: the minimal polynomial $`g` of
+a primitive element {lean}`θ` of the splitting field is in the Hilbert set at {lean}`t`, the guard
+of {lean}`f` does not vanish, the polynomials expressing the conjugates of {lean}`θ` and the roots
+of {lean}`f` in terms of {lean}`θ` have regular coefficients, and the specialized roots are
+distinct. -/
 private theorem full_group_of_mem_hilbertSet (hf : f.Separable) {θ : f.SplittingField}
     (hdim : (minpoly (RatFunc K) θ).natDegree = Module.finrank (RatFunc K) f.SplittingField)
     {H : (f.SplittingField ≃ₐ[RatFunc K] f.SplittingField) → (RatFunc K)[X]}
@@ -375,12 +384,12 @@ private theorem full_group_of_mem_hilbertSet (hf : f.Separable) {θ : f.Splittin
   exact ⟨hsep, ⟨(AlgEquiv.autCongr (IsSplittingField.algEquiv _ _)).symm.trans
     (MulEquiv.ofBijective (specAut hθ hg H' hH'') hbij).symm⟩⟩
 
-/-- **Full-group specialization without a Hilbertian hypothesis.** For a separable `f ∈ K(T)[Y]`
-there are an irreducible separable `g ∈ K(T)[Y]` and a finite set `A ⊆ K` such that at every
-parameter `t` in the Hilbert set of `g` and outside `A`, the coefficients of `f` are regular at `t`,
-the specialization `f(t, Y)` is separable of the same degree as `f`, and its Galois group over `K`
-is isomorphic to the Galois group of `f` over `K(T)`. One can take for `g` the minimal polynomial
-of a primitive element of the splitting field of `f`. -/
+/-- *Full-group specialization without a Hilbertian hypothesis.* For a separable $`f \in K(T)[Y]`
+there are an irreducible separable $`g \in K(T)[Y]` and a finite set $`A \subseteq K` such that at
+every parameter $`t` in the Hilbert set of $`g` and outside $`A`, the coefficients of {lean}`f` are
+regular at $`t`, the specialization $`f(t, Y)` is separable of the same degree as {lean}`f`, and its
+Galois group over {lean}`K` is isomorphic to the Galois group of {lean}`f` over $`K(T)`. One can
+take for $`g` the minimal polynomial of a primitive element of the splitting field of {lean}`f`. -/
 theorem exists_hilbertSet_diff_subset_full_group (hf : f.Separable) :
     ∃ (g : (RatFunc K)[X]) (A : Set K), Irreducible g ∧ g.Separable ∧ A.Finite ∧
       hilbertSet {g} \ A ⊆ {t | (∀ n, (f.coeff n).denom.eval t ≠ 0) ∧
@@ -428,10 +437,11 @@ open RationalSpecialization
 
 variable {K : Type*} [Field K]
 
-/-- **Hilbert specialization preserves the Galois group.** Over a Hilbertian field `K`, for every
-separable `f ∈ K(T)[Y]` there are infinitely many parameters `t ∈ K` at which every coefficient of
-`f` is regular, the specialization `f(t, Y)` is separable of the same degree as `f`, and the Galois
-group of `f(t, Y)` over `K` is isomorphic to the Galois group of `f` over `K(T)`. -/
+/-- *Hilbert specialization preserves the Galois group.* Over a Hilbertian field {lean}`K`, for
+every separable $`f \in K(T)[Y]` there are infinitely many parameters $`t \in K` at which every
+coefficient of {lean}`f` is regular, the specialization $`f(t, Y)` is separable of the same degree
+as {lean}`f`, and the Galois group of $`f(t, Y)` over {lean}`K` is isomorphic to the Galois group of
+{lean}`f` over $`K(T)`. -/
 theorem IsHilbertian.infinite_full_group (hK : IsHilbertian K) {f : (RatFunc K)[X]}
     (hf : f.Separable) :
     {t : K | (∀ n, (f.coeff n).denom.eval t ≠ 0) ∧ (specialize t f).natDegree = f.natDegree ∧

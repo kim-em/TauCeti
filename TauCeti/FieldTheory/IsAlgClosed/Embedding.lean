@@ -6,66 +6,74 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings into an algebraically closed field of large transcendence degree
 
-Let `E` be a domain containing `R`, with transcendence basis `v`, and let `Ω` be an
-algebraically closed `R`-algebra. Any algebraically independent family `w` in `Ω`, indexed like
-`v`, is the image of `v` under an injective `R`-algebra homomorphism `E →ₐ[R] Ω`: first send the
-polynomial ring on `v` to the polynomial ring on `w`, then extend along the algebraic extension
-`E / R[v]` to the algebraically closed field `Ω`.
+Let $`E` be a domain containing $`R`, with transcendence basis $`v`, and let $`\Omega` be an
+algebraically closed $`R`-algebra. Any algebraically independent family $`w` in $`\Omega`, indexed
+like $`v`, is the image of $`v` under an injective $`R`-algebra homomorphism from $`E` to $`\Omega`:
+first send the polynomial ring on $`v` to the polynomial ring on $`w`, then extend along the
+algebraic extension $`E / R[v]` to the algebraically closed field $`\Omega`.
 
-Over a commutative ring `R` acting faithfully on `E` and `Ω`, comparing transcendence degrees
-gives the existence results:
+Over a commutative ring $`R` acting faithfully on $`E` and $`\Omega`, comparing transcendence
+degrees gives the existence results:
 
-* a domain `E` containing `R` embeds into `Ω` over `R` as soon as `trdeg R E ≤ trdeg R Ω`;
-* two algebraically closed fields of the same transcendence degree over `R` are isomorphic over
-  `R`.
+* a domain $`E` containing $`R` embeds into $`\Omega` over $`R` as soon as
+  $`\operatorname{trdeg}(R, E) \le \operatorname{trdeg}(R, \Omega)`;
+* two algebraically closed fields of the same transcendence degree over $`R` are isomorphic over
+  $`R`.
 
-Either construction can send a prescribed element `α ∈ E` transcendental over the commutative
-base ring to any prescribed element `z ∈ Ω` transcendental over that ring.
+Either construction can send a prescribed element $`\alpha \in E` transcendental over the
+commutative base ring to any prescribed element $`z \in \Omega` transcendental over that ring.
 
 The cardinality result imported from
-`TauCeti.RingTheory.AlgebraicIndependent.TranscendenceBasis` says that over a countable
-commutative ring acting faithfully, an uncountable integral domain has transcendence degree
-equal to its cardinality. Applied to `Ω = ℂ`, these statements extend a given injective
-homomorphism from a countable commutative ring into `ℂ` to any domain containing that ring
+{module}`TauCeti.RingTheory.AlgebraicIndependent.TranscendenceBasis` says that over a countable
+commutative ring acting faithfully, an uncountable integral domain has transcendence degree equal to
+its cardinality. Applied to $`\Omega = \mathbb{C}`, these statements extend a given injective
+homomorphism from a countable commutative ring into $`\mathbb{C}` to any domain containing that ring
 of cardinality at most the continuum.
 
 ## Main results
 
-* `IsTranscendenceBasis.exists_algHom_apply_eq`: an injective algebra homomorphism sending a
-  transcendence basis to a given algebraically independent family.
-* `IsTranscendenceBasis.exists_algEquiv_apply_eq`: between algebraically closed fields, an
+* {forward}`IsTranscendenceBasis.exists_algHom_apply_eq`: an injective algebra homomorphism sending
+  a transcendence basis to a given algebraically independent family.
+* {forward}`IsTranscendenceBasis.exists_algEquiv_apply_eq`: between algebraically closed fields, an
   isomorphism realising a bijection of transcendence bases.
-* `TauCeti.IsAlgClosed.exists_algHom_injective_of_lift_trdeg_le`,
-  `TauCeti.IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq`: injective homomorphisms and
+* {forward}`TauCeti.IsAlgClosed.exists_algHom_injective_of_lift_trdeg_le`,
+  {forward}`TauCeti.IsAlgClosed.nonempty_algEquiv_of_lift_trdeg_eq`: injective homomorphisms and
   isomorphisms from transcendence degrees over a commutative ring with faithful actions.
-* `Transcendental.exists_algHom_apply_eq`, `Transcendental.exists_algEquiv_apply_eq`: the same,
-  sending a transcendental element to a prescribed transcendental element.
-* `TauCeti.IsAlgClosed.exists_ringEquiv_extend`: Steinitz extension of injective embeddings of a
-  countable commutative ring into two uncountable algebraically closed fields of the same
+* {forward}`Transcendental.exists_algHom_apply_eq`,
+  {forward}`Transcendental.exists_algEquiv_apply_eq`: the same, sending a transcendental element to
+  a prescribed transcendental element.
+* {forward}`TauCeti.IsAlgClosed.exists_ringEquiv_extend`: Steinitz extension of injective embeddings
+  of a countable commutative ring into two uncountable algebraically closed fields of the same
   cardinality.
-* `TauCeti.IsAlgClosed.exists_ringHom_extend_of_cardinal_le`: extension of an embedding of a
-  countable commutative ring into an uncountable algebraically closed field `E` along an embedding
-  into an integral domain `K` with `#K ≤ #E`, yielding an injective ring homomorphism `K →+* E`.
+* {forward}`TauCeti.IsAlgClosed.exists_ringHom_extend_of_cardinal_le`: extension of an embedding of
+  a countable commutative ring into an uncountable algebraically closed field $`E` along an
+  embedding into an integral domain $`K` with $`\#K \le \#E`, yielding an injective ring
+  homomorphism from $`K` to $`E`.
 
-The isomorphism statements specialise `IsTranscendenceBasis.exists_ringEquiv_comp_algebraMap`,
-which follows Mathlib's `IsAlgClosed.equivOfTranscendenceBasis`; the homomorphism statements
-replace its use of algebraic closures by Mathlib's `IsAlgClosed.lift`.
+The isomorphism statements specialise {name}`IsTranscendenceBasis.exists_ringEquiv_comp_algebraMap`,
+which follows Mathlib's {name}`IsAlgClosed.equivOfTranscendenceBasis`; the homomorphism statements
+replace its use of algebraic closures by Mathlib's {name}`IsAlgClosed.lift`.
 
 ## References
 
-* E. Steinitz, *Algebraische Theorie der Körper*, J. Reine Angew. Math. **137** (1910), 167–309.
-* Serge Lang, *Algebra*, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002,
+* E. Steinitz, _Algebraische Theorie der Körper_, J. Reine Angew. Math. *137* (1910), 167–309.
+* Serge Lang, _Algebra_, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002,
   Chapter VIII, §1 (transcendence bases).
-* Pierre Deligne, *La conjecture de Weil. II*, Publications Mathématiques de l'IHÉS 52 (1980),
+* Pierre Deligne, _La conjecture de Weil. II_, Publications Mathématiques de l'IHÉS 52 (1980),
   Remarque (1.2.11).
-* `exists_ringEquiv_extend` and `exists_ringHom_extend_of_cardinal_le` adapted from
-  `New.exists_ringEquiv_extend` and `New.exists_ringHom_complex_extend` in
-  `src/Lib/General/Geometry/GaloisCovers.lean` of `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* {forward (full := TauCeti.IsAlgClosed.exists_ringEquiv_extend)}`exists_ringEquiv_extend` and
+  {forward (full := TauCeti.IsAlgClosed.exists_ringHom_extend_of_cardinal_le)}`exists_ringHom_extend_of_cardinal_le`
+  adapted from the source's Steinitz extension lemma and the source's extension lemma into the
+  complex numbers in the source's file on Galois covers of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -78,9 +86,10 @@ namespace IsTranscendenceBasis
 
 variable {R Ω : Type*} [CommRing R] [Field Ω] [Algebra R Ω] [IsAlgClosed Ω]
 
-/-- If `v` is a transcendence basis of a domain `E` over `R` and `w` is an algebraically
-independent family, indexed like `v`, in an algebraically closed `R`-algebra `Ω`, then some
-injective `R`-algebra homomorphism `E →ₐ[R] Ω` sends each `v i` to `w i`. -/
+/-- If {lean}`v` is a transcendence basis of a domain {lean}`E` over {lean}`R` and {lean}`w` is an
+algebraically independent family, indexed like {lean}`v`, in an algebraically closed
+{lean}`R`-algebra {lean}`Ω`, then some injective {lean}`R`-algebra homomorphism {lean}`E →ₐ[R] Ω`
+sends each $`v(i)` to $`w(i)`. -/
 theorem exists_algHom_apply_eq {E : Type*} [CommRing E] [IsDomain E] [Algebra R E] {ι : Type*}
     {v : ι → E} {w : ι → Ω} (hv : IsTranscendenceBasis R v) (hw : AlgebraicIndependent R w) :
     ∃ φ : E →ₐ[R] Ω, Function.Injective φ ∧ ∀ i, φ (v i) = w i := by
@@ -109,9 +118,9 @@ theorem exists_algHom_apply_eq {E : Type*} [CommRing E] [IsDomain E] [Algebra R 
     algebraicIndependent_iff_injective_aeval.1 hv.1 (by simp)
   simpa [ψ, hrepr] using hf ⟨v i, hvi⟩
 
-/-- If `v` and `w` are transcendence bases over `R` of the algebraically closed `R`-algebras `E`
-and `Ω`, then each bijection `e` of their index types is realised by an `R`-algebra isomorphism
-`E ≃ₐ[R] Ω` sending `v i` to `w (e i)`. -/
+/-- If {lean}`v` and {lean}`w` are transcendence bases over {lean}`R` of the algebraically closed
+{lean}`R`-algebras {lean}`E` and {lean}`Ω`, then each bijection {lean}`e` of their index types is
+realised by an {lean}`R`-algebra isomorphism {lean}`E ≃ₐ[R] Ω` sending $`v(i)` to $`w(e(i))`. -/
 theorem exists_algEquiv_apply_eq {E : Type*} [Field E] [Algebra R E] [IsAlgClosed E]
     {ι κ : Type*} {v : ι → E} {w : κ → Ω} (hv : IsTranscendenceBasis R v)
     (hw : IsTranscendenceBasis R w) (e : ι ≃ κ) :
@@ -123,8 +132,9 @@ end IsTranscendenceBasis
 
 namespace TauCeti.IsAlgClosed
 
-/-- A domain `E` over a commutative ring `R` acting faithfully on `E` and an algebraically closed
-field `Ω` embeds over `R` into `Ω` whenever `trdeg R E ≤ trdeg R Ω`. -/
+/-- A domain {lean}`E` over a commutative ring {lean}`R` acting faithfully on {lean}`E` and an
+algebraically closed field {lean}`Ω` embeds over {lean}`R` into {lean}`Ω` whenever
+$`\operatorname{trdeg}(R, E) \le \operatorname{trdeg}(R, \Omega)`. -/
 theorem exists_algHom_injective_of_lift_trdeg_le {R : Type*} {E : Type u} {Ω : Type v}
     [CommRing R] [CommRing E] [IsDomain E] [Algebra R E] [FaithfulSMul R E]
     [Field Ω] [Algebra R Ω] [IsAlgClosed Ω] [FaithfulSMul R Ω]
@@ -138,8 +148,8 @@ theorem exists_algHom_injective_of_lift_trdeg_le {R : Type*} {E : Type u} {Ω : 
   obtain ⟨φ, hφ, -⟩ := hs.exists_algHom_apply_eq hw
   exact ⟨φ, hφ⟩
 
-/-- Two algebraically closed fields over a commutative ring `R` acting faithfully on both with the
-same transcendence degree over `R` are isomorphic over `R`. -/
+/-- Two algebraically closed fields over a commutative ring {lean}`R` acting faithfully on both with
+the same transcendence degree over {lean}`R` are isomorphic over {lean}`R`. -/
 theorem nonempty_algEquiv_of_lift_trdeg_eq {R : Type*} {E : Type u} {Ω : Type v}
     [CommRing R] [Field E] [Algebra R E] [IsAlgClosed E] [FaithfulSMul R E]
     [Field Ω] [Algebra R Ω] [IsAlgClosed Ω] [FaithfulSMul R Ω]
@@ -152,10 +162,10 @@ theorem nonempty_algEquiv_of_lift_trdeg_eq {R : Type*} {E : Type u} {Ω : Type v
   obtain ⟨φ, -⟩ := hs.exists_algEquiv_apply_eq ht e
   exact ⟨φ⟩
 
-/-- **Steinitz extension for countable subrings.** Let `K` be a countable commutative ring, `E` and
-`L` uncountable algebraically closed fields of the same cardinality, and `f : K →+* E`,
-`g : K →+* L` injective ring homomorphisms. Then there is a ring isomorphism `σ : E ≃+* L`
-satisfying `σ (f a) = g a` for every `a : K`. -/
+/-- *Steinitz extension for countable subrings.* Let {lean}`K` be a countable commutative ring,
+{lean}`E` and {lean}`L` uncountable algebraically closed fields of the same cardinality, and
+{lean}`f : K →+* E`, {lean}`g : K →+* L` injective ring homomorphisms. Then there is a ring
+isomorphism $`\sigma` from $`E` to $`L` satisfying $`\sigma(f(a)) = g(a)` for every $`a : K`. -/
 theorem exists_ringEquiv_extend {E : Type u} {L : Type v} {K : Type*} [Field E] [IsAlgClosed E]
     [Field L] [IsAlgClosed L] [CommRing K] [Countable K]
     (hE : ℵ₀ < #E) (h_mk : Cardinal.lift.{v} #E = Cardinal.lift.{u} #L)
@@ -172,9 +182,10 @@ theorem exists_ringEquiv_extend {E : Type u} {L : Type v} {K : Type*} [Field E] 
   exact ⟨φ.toRingEquiv, fun a ↦ by
     simpa only [AlgEquiv.coe_toRingEquiv, RingHom.algebraMap_toAlgebra] using φ.commutes a⟩
 
-/-- Let `D` be a countable commutative ring, `E` an uncountable algebraically closed field, `K` an
-integral domain with `#K ≤ #E`, and `f : D →+* K`, `φ : D →+* E` injective ring homomorphisms.
-Then `φ` extends along `f` to an injective ring homomorphism `ψ : K →+* E`. -/
+/-- Let {lean}`D` be a countable commutative ring, {lean}`E` an uncountable algebraically closed
+field, {lean}`K` an integral domain with {forward_lean}`#K ≤ #E`, and {lean}`f : D →+* K`,
+{lean}`φ : D →+* E` injective ring homomorphisms. Then {lean}`φ` extends along {lean}`f` to an
+injective ring homomorphism $`\psi` from $`K` to $`E`. -/
 theorem exists_ringHom_extend_of_cardinal_le {D : Type*} {K : Type u} {E : Type v} [CommRing D]
     [Countable D] [CommRing K] [IsDomain K] [Field E] [IsAlgClosed E] (hE : ℵ₀ < #E)
     {f : D →+* K} {φ : D →+* E} (hf : Function.Injective f) (hφ : Function.Injective φ)
@@ -199,9 +210,10 @@ namespace Transcendental
 
 variable {k : Type*} {Ω : Type v} [CommRing k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
 
-/-- If `trdeg k E ≤ trdeg k Ω` for a domain `E` containing `k`, then for elements `α ∈ E` and
-`z ∈ Ω` transcendental over `k`, some injective `k`-algebra homomorphism `E →ₐ[k] Ω` sends `α` to
-`z`. -/
+/-- If $`\operatorname{trdeg}(k, E) \le \operatorname{trdeg}(k, \Omega)` for a domain {lean}`E`
+containing {lean}`k`, then for elements $`\alpha \in E` and $`z \in \Omega` transcendental over
+{lean}`k`, some injective {lean}`k`-algebra homomorphism {lean}`E →ₐ[k] Ω` sends {lean}`α` to
+{lean}`z`. -/
 theorem exists_algHom_apply_eq {E : Type u} [CommRing E] [IsDomain E] [Algebra k E] {α : E}
     {z : Ω} (hα : Transcendental k α) (hz : Transcendental k z)
     (h : Cardinal.lift.{v} (trdeg k E) ≤ Cardinal.lift.{u} (trdeg k Ω)) :
@@ -216,9 +228,9 @@ theorem exists_algHom_apply_eq {E : Type u} [CommRing E] [IsDomain E] [Algebra k
   obtain ⟨φ, hφ_inj, hφ⟩ := hs.exists_algHom_apply_eq (ht.1.comp g g.injective)
   exact ⟨φ, hφ_inj, (hφ ⟨α, hαs⟩).trans (congrArg Subtype.val (f.setValue_eq _ _))⟩
 
-/-- If the algebraically closed extensions `E` and `Ω` of `k` have the same transcendence degree
-over `k`, then for elements `α ∈ E` and `z ∈ Ω` transcendental over `k`, some isomorphism
-`E ≃ₐ[k] Ω` sends `α` to `z`. -/
+/-- If the algebraically closed extensions {lean}`E` and {lean}`Ω` of {lean}`k` have the same
+transcendence degree over {lean}`k`, then for elements $`\alpha \in E` and $`z \in \Omega`
+transcendental over {lean}`k`, some isomorphism {lean}`E ≃ₐ[k] Ω` sends {lean}`α` to {lean}`z`. -/
 theorem exists_algEquiv_apply_eq {E : Type u} [Field E] [Algebra k E] [IsAlgClosed E] {α : E}
     {z : Ω} (hα : Transcendental k α) (hz : Transcendental k z)
     (h : Cardinal.lift.{v} (trdeg k E) = Cardinal.lift.{u} (trdeg k Ω)) :

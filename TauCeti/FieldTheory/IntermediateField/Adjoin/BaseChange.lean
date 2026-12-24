@@ -10,25 +10,30 @@ public import Mathlib.Algebra.Polynomial.Lifts
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.IntermediateField.LinearDisjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of a generated field extension
 
-For a tower `K → K₁ → E` and `K → L → E`, if `E` is generated over `L` by the image of a set
-`s ⊆ K₁` of elements algebraic over `L`, then the canonical multiplication homomorphism
-`K₁ ⊗[K] L →ₐ[K₁] E` is surjective
-(`TauCeti.IntermediateField.surjective_productLeftAlgHom_of_adjoin_image_eq_top`). Conversely,
-if a surjective `K₁`-algebra homomorphism `K₁ ⊗[K] L →ₐ[K₁] E` restricts to `algebraMap L E` on
-`1 ⊗ l` and `s` generates `K₁` over `K`, then the image of `s` generates `E` over `L`
-(`TauCeti.IntermediateField.adjoin_image_eq_top_of_surjective_tensorProduct`).
+For a tower $`K \to K_1 \to E` and $`K \to L \to E`, if $`E` is generated over $`L` by the image of
+a set $`s \subseteq K_1` of elements algebraic over $`L`, then the canonical multiplication
+homomorphism from $`K_1 \otimes_K L` to $`E` is surjective
+({forward}`TauCeti.IntermediateField.surjective_productLeftAlgHom_of_adjoin_image_eq_top`).
+Conversely, if a surjective $`K_1`-algebra homomorphism from $`K_1 \otimes_K L` to $`E` restricts to
+the algebra map $`L \to E` on $`1 \otimes l` and $`s` generates $`K_1` over $`K`, then the image of
+$`s` generates $`E` over $`L`
+({forward}`TauCeti.IntermediateField.adjoin_image_eq_top_of_surjective_tensorProduct`).
 
-In particular, for fields `K ⊆ L ⊆ Ω`, the canonical inclusion `K(α) → L(α)` makes `L(α)` a field
-quotient of `K(α) ⊗[K] L` whenever `α` is algebraic over `L`
-(`TauCeti.IntermediateField.surjective_adjoinBaseChange_tensorProduct`).
+In particular, for fields $`K \subseteq L \subseteq \Omega`, the canonical inclusion
+$`K(\alpha) \to L(\alpha)` makes $`L(\alpha)` a field quotient of $`K(\alpha) \otimes_{K} L`
+whenever $`\alpha` is algebraic over $`L`
+({forward}`TauCeti.IntermediateField.surjective_adjoinBaseChange_tensorProduct`).
 
-If `E = F(x)` and the minimal polynomial of an integral generator `x` over `F` lifts to `k`,
-then the multiplication map `F ⊗[k] k(x) → E` is an algebra equivalence
-(`TauCeti.adjoinSimpleBaseChangeEquiv`). Its simp lemmas identify pure tensors and the
+If $`E = F(x)` and the minimal polynomial of an integral generator $`x` over $`F` lifts to $`k`,
+then the multiplication map $`F \otimes_{k} k(x) \to E` is an algebra equivalence
+({forward}`TauCeti.adjoinSimpleBaseChangeEquiv`). Its simp lemmas identify pure tensors and the
 images of the two scalar factors and the primitive generator under the inverse.
 -/
 
@@ -40,8 +45,9 @@ namespace TauCeti.IntermediateField
 
 open _root_.IntermediateField
 
-/-- If `E` is generated over `L` by the image of a set `s ⊆ K₁` whose elements are algebraic over
-`L`, then the canonical multiplication homomorphism `K₁ ⊗[K] L →ₐ[K₁] E` is surjective. -/
+/-- If {lean}`E` is generated over {lean}`L` by the image of a set $`s \subseteq K_1` whose elements
+are algebraic over {lean}`L`, then the canonical multiplication homomorphism
+{lean}`K₁ ⊗[K] L →ₐ[K₁] E` is surjective. -/
 theorem surjective_productLeftAlgHom_of_adjoin_image_eq_top (K : Type*) {K₁ L E : Type*}
     [CommSemiring K] [CommSemiring K₁] [Field L] [Field E]
     [Algebra K K₁] [Algebra K L] [Algebra K E] [Algebra K₁ E] [Algebra L E]
@@ -69,9 +75,9 @@ theorem surjective_productLeftAlgHom_of_adjoin_image_eq_top (K : Type*) {K₁ L 
   have hx : x ∈ S := htop ▸ Algebra.mem_top
   exact (AlgHom.mem_range ψ).mp hx
 
-/-- If `φ : K₁ ⊗[K] L →ₐ[K₁] E` is a surjective `K₁`-algebra homomorphism sending `1 ⊗ l` to
-`algebraMap L E l`, and `s` generates `K₁` over `K`, then the image of `s` generates `E` over
-`L`. -/
+/-- If {lean}`φ : K₁ ⊗[K] L →ₐ[K₁] E` is a surjective {lean}`K₁`-algebra homomorphism sending
+$`1 \otimes l` to $`\operatorname{algebraMap}(l)`, and {lean}`s` generates {lean}`K₁` over
+{lean}`K`, then the image of {lean}`s` generates {lean}`E` over {lean}`L`. -/
 theorem adjoin_image_eq_top_of_surjective_tensorProduct {K K₁ L E : Type*}
     [Field K] [Field K₁] [Field L] [Field E]
     [Algebra K K₁] [Algebra K L] [Algebra K E] [Algebra K₁ E] [Algebra L E]
@@ -95,7 +101,8 @@ section AdjoinBaseChange
 variable (K L : Type*) [Field K] [Field L] [Algebra K L]
   {Ω : Type*} [Field Ω] [Algebra K Ω] [Algebra L Ω] [IsScalarTower K L Ω]
 
-/-- The canonical inclusion `K(α) → L(α)` induced by extending the coefficient field. -/
+/-- The canonical inclusion $`K(\alpha) \to L(\alpha)` induced by extending the coefficient field.
+-/
 def adjoinBaseChange (α : Ω) : K⟮α⟯ →ₐ[K] L⟮α⟯ :=
   inclusion (adjoin_simple_le_iff.mpr (mem_adjoin_simple_self L α) :
     K⟮α⟯ ≤ (L⟮α⟯).restrictScalars K)
@@ -112,8 +119,8 @@ theorem adjoinBaseChange_gen (α : Ω) :
     adjoinBaseChange K L α (AdjoinSimple.gen K α) = AdjoinSimple.gen L α :=
   (rfl)
 
-/-- The `K(α)`-algebra structure on `L(α)` induced by `adjoinBaseChange` is compatible with the
-inclusions into `Ω`. -/
+/-- The $`K(\alpha)`-algebra structure on $`L(\alpha)` induced by {name}`adjoinBaseChange` is
+compatible with the inclusions into {lean}`Ω`. -/
 theorem isScalarTower_adjoinBaseChange (α : Ω) :
     letI := (adjoinBaseChange K L α).toAlgebra
     IsScalarTower K⟮α⟯ L⟮α⟯ Ω :=
@@ -121,7 +128,7 @@ theorem isScalarTower_adjoinBaseChange (α : Ω) :
   .of_algebraMap_eq fun _ ↦ by
     simp [RingHom.algebraMap_toAlgebra]
 
-/-- Multiplication into the compositum, with its `K(α)`-algebra structure induced by the
+/-- Multiplication into the compositum, with its $`K(\alpha)`-algebra structure induced by the
 canonical inclusion. -/
 def adjoinBaseChangeTensorLift (α : Ω) :
     letI := (adjoinBaseChange K L α).toAlgebra
@@ -138,7 +145,8 @@ theorem adjoinBaseChangeTensorLift_tmul (α : Ω) (x : K⟮α⟯) (l : L) :
   let := (adjoinBaseChange K L α).toAlgebra
   exact Algebra.TensorProduct.lift_tmul _ _ (fun _ _ ↦ .all _ _) x l
 
-/-- If `α` is algebraic over `L`, multiplication maps `K(α) ⊗[K] L` onto `L(α)`. -/
+/-- If {lean}`α` is algebraic over {lean}`L`, multiplication maps $`K(\alpha) \otimes_{K} L` onto
+$`L(\alpha)`. -/
 theorem surjective_adjoinBaseChange_tensorProduct {α : Ω} (hα : IsAlgebraic L α) :
     Function.Surjective (adjoinBaseChangeTensorLift K L α) := by
   let := (adjoinBaseChange K L α).toAlgebra

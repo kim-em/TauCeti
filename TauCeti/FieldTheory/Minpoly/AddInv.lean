@@ -10,23 +10,30 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.IntermediateField.Algebraic
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.FieldTheory.IntermediateField.Adjoin.AddInv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugates of `x + x⁻¹`
+# Conjugates of $`x + x^{-1}`
 
-For an element `x` of a field extension `E` of `F`, the element `x + x⁻¹` is algebraic over `F`
-exactly when `x` is, and every root of the minimal polynomial of `x + x⁻¹` in an algebraically
-closed field `A` is `ω + ω⁻¹` for a root `ω` of the minimal polynomial of `x`. In words: every
-conjugate of `x + x⁻¹` is a sum `ω + ω⁻¹` for some conjugate `ω` of `x`.
+For an element $`x` of a field extension $`E` of $`F`, the element $`x + x^{-1}` is algebraic over
+$`F` exactly when $`x` is, and every root of the minimal polynomial of $`x + x^{-1}` in an
+algebraically closed field $`A` is $`\omega + \omega^{-1}` for a root $`\omega` of the minimal
+polynomial of $`x`. In words: every conjugate of $`x + x^{-1}` is a sum $`\omega + \omega^{-1}` for
+some conjugate $`\omega` of $`x`.
 
-For a root of unity `x = ζ` this describes the conjugates of the generators `ζ + ζ⁻¹` of the real
-subfields of cyclotomic fields, for instance those of `2 cos(rπ)` with `r` rational.
+For a root of unity $`x = \zeta` this describes the conjugates of the generators
+$`\zeta + \zeta^{-1}` of the real subfields of cyclotomic fields, for instance those of
+$`2 \cos(r\pi)` with $`r` rational.
 
 ## Main results
 
-* `TauCeti.isIntegral_add_inv_iff`: `x + x⁻¹` is integral over `F` if and only if `x` is.
-* `TauCeti.exists_mem_aroots_minpoly_eq_add_inv`: every root in `A` of `minpoly F (x + x⁻¹)` is
-  `ω + ω⁻¹` for a root `ω` in `A` of `minpoly F x`.
+* {forward}`TauCeti.isIntegral_add_inv_iff`: $`x + x^{-1}` is integral over $`F` if and only if $`x`
+  is.
+* {forward}`TauCeti.exists_mem_aroots_minpoly_eq_add_inv`: every root in $`A` of
+  $`\operatorname{minpoly}(F, x + x^{-1})` is $`\omega + \omega^{-1}` for a root $`\omega` in $`A`
+  of $`\operatorname{minpoly}(F, x)`.
 -/
 
 public section
@@ -37,8 +44,8 @@ namespace TauCeti
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E] {x : E}
 
-/-- An element `x` of a field extension is algebraic exactly when `x + x⁻¹` is: for `x ≠ 0`, `x`
-is a root of `X ^ 2 - (x + x⁻¹) X + 1`. -/
+/-- An element {lean}`x` of a field extension is algebraic exactly when $`x + x^{-1}` is: for
+$`x \ne 0`, {lean}`x` is a root of $`X^2 - (x + x^{-1}) X + 1`. -/
 theorem isIntegral_add_inv_iff : IsIntegral F (x + x⁻¹) ↔ IsIntegral F x := by
   refine ⟨fun hβ ↦ ?_, fun hx ↦ hx.add hx.inv⟩
   rcases eq_or_ne x 0 with rfl | hx0
@@ -50,9 +57,10 @@ theorem isIntegral_add_inv_iff : IsIntegral F (x + x⁻¹) ↔ IsIntegral F x :=
   rw [← aeval_def, IntermediateField.aeval_sq_sub_add_inv_mul_add_one_eq_zero_iff F hx0]
   exact .inl rfl
 
-/-- **Conjugates of `x + x⁻¹`.** Every root in an algebraically closed field `A` of the minimal
-polynomial of `x + x⁻¹` over `F` is `ω + ω⁻¹` for a root `ω` in `A` of the minimal polynomial
-of `x`. When `x` is transcendental, both minimal polynomials are `0` and have no roots. -/
+/-- *Conjugates of $`x + x^{-1}`.* Every root in an algebraically closed field {lean}`A` of the
+minimal polynomial of $`x + x^{-1}` over {lean}`F` is $`\omega + \omega^{-1}` for a root $`\omega`
+in {lean}`A` of the minimal polynomial of {lean}`x`. When {lean}`x` is transcendental, both minimal
+polynomials are $`0` and have no roots. -/
 theorem exists_mem_aroots_minpoly_eq_add_inv {A : Type*} [Field A] [Algebra F A] [IsAlgClosed A]
     {z : A} (hz : z ∈ (minpoly F (x + x⁻¹)).aroots A) :
     ∃ ω ∈ (minpoly F x).aroots A, z = ω + ω⁻¹ := by

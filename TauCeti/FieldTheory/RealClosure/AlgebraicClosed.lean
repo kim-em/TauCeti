@@ -9,25 +9,32 @@ public import TauCeti.FieldTheory.RealClosure.Galois
 public import TauCeti.FieldTheory.RealClosure.Complexification
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Minpoly.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Algebraic closedness of the complexification
 
-`finrank_eq_one_of_forall_isSquare` proves that a finite extension of a finite
-square-closed extension of a real closed field is trivial. `isAlgClosed_of_forall_isSquare`
+{forward (full := TauCeti.RealClosure.finrank_eq_one_of_forall_isSquare)}`finrank_eq_one_of_forall_isSquare`
+proves that a finite extension of a finite square-closed extension of a real closed field is
+trivial.
+{forward (full := TauCeti.RealClosure.isAlgClosed_of_forall_isSquare)}`isAlgClosed_of_forall_isSquare`
 then proves algebraic closedness of that square-closed field. In particular,
-`isAlgClosed_quadraticAlgebra` proves that `R[i] = QuadraticAlgebra R (-1) 0` is
-algebraically closed, and `nonempty_algEquiv_or` deduces that an algebraic extension of `R` is
-`R` or `R[i]`. `Polynomial.natDegree_le_two_of_irreducible` bounds irreducible degrees by two;
-the polynomial IVT development uses this bound.
-Open `scoped TauCeti.RealClosure` to enable the algebraic-closedness instance on this
-quadratic algebra.
+{forward (full := TauCeti.RealClosure.isAlgClosed_quadraticAlgebra)}`isAlgClosed_quadraticAlgebra`
+proves that $`R[i] = \operatorname{QuadraticAlgebra}(R, -1, 0)` is algebraically closed, and
+{forward (full := TauCeti.RealClosure.nonempty_algEquiv_or)}`nonempty_algEquiv_or` deduces that an
+algebraic extension of $`R` is $`R` or $`R[i]`.
+{forward}`Polynomial.natDegree_le_two_of_irreducible` bounds irreducible degrees by two; the
+polynomial IVT development uses this bound. Run {lit}`open scoped TauCeti.RealClosure` to enable
+the algebraic-closedness instance on this quadratic algebra.
 
 The proof puts finite extensions inside a finite normal closure. The 2-group argument
 then applies to the Galois group over a square-closed intermediate field.
 
-The degree bound generalizes Mathlib's `Irreducible.natDegree_le_two` from
-`Mathlib.Analysis.Complex.Polynomial.Basic`, following its root, minimal polynomial,
-and finite-dimension proof over an arbitrary real closed field.
+The degree bound generalizes Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Polynomial.Basic")}`Irreducible.natDegree_le_two` from
+{module -checked}`Mathlib.Analysis.Complex.Polynomial.Basic`, following its root, minimal
+polynomial, and finite-dimension proof over an arbitrary real closed field.
 
 ## References
 
@@ -79,12 +86,13 @@ theorem isAlgClosed_of_forall_isSquare (hsq : ∀ x : C, IsSquare x) : IsAlgClos
   exact Polynomial.exists_root_of_degree_eq_one
     ((Polynomial.degree_eq_iff_natDegree_eq_of_pos one_pos).mpr hdeg)
 
-/-- The complexification `R[i]` of a real closed field is algebraically closed. -/
+/-- The complexification $`R[i]` of a real closed field is algebraically closed. -/
 scoped instance isAlgClosed_quadraticAlgebra : IsAlgClosed (QuadraticAlgebra R (-1) 0) :=
   isAlgClosed_of_forall_isSquare (R := R) QuadraticAlgebra.isSquare
 
-/-- An algebraic field extension of a real closed field `R` is isomorphic to `R` or to its
-complexification `R[i]`. This generalizes Mathlib's `Real.nonempty_algEquiv_or`. -/
+/-- An algebraic field extension of a real closed field {lean}`R` is isomorphic to {lean}`R` or to
+its complexification $`R[i]`. This generalizes Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.Polynomial.Basic")}`Real.nonempty_algEquiv_or`. -/
 theorem nonempty_algEquiv_or (E : Type*) [Field E] [Algebra R E] [Algebra.IsAlgebraic R E] :
     Nonempty (E ≃ₐ[R] R) ∨ Nonempty (E ≃ₐ[R] QuadraticAlgebra R (-1) 0) :=
   IsAlgClosed.nonempty_algEquiv_or_of_finrank_eq_two E (QuadraticAlgebra.finrank_eq_two _ _)

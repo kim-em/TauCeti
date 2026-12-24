@@ -9,23 +9,27 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.FieldTheory.IsRealClosed.Basic
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.Algebra.Ring.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The relative algebraic closure in a real closed field
 
-For a field extension `E / F` with `E` real closed, the elements of `E` that are algebraic over
-`F` form a real closed field, Mathlib's relative algebraic closure `algebraicClosure F E`. This is
-the real counterpart of `algebraicClosure.isAlgClosure`, and it is how an embedding of `F` into an
-arbitrary real closed field is cut down to a real closed field algebraic over `F`.
+For a field extension $`E / F` with $`E` real closed, the elements of $`E` that are algebraic over
+$`F` form a real closed field, Mathlib's relative algebraic closure
+$`\operatorname{algebraicClosure}(F, E)`. This is the real counterpart of
+{name}`algebraicClosure.isAlgClosure`, and it is how an embedding of $`F` into an arbitrary real
+closed field is cut down to a real closed field algebraic over $`F`.
 
 ## Main results
 
-* `algebraicClosure.isRealClosed`: the relative algebraic closure of `F` in a real closed field
-  is real closed.
+* {forward}`algebraicClosure.isRealClosed`: the relative algebraic closure of $`F` in a real closed
+  field is real closed.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer (1998), §1.3.
-* S. Kuhlmann, *Real Algebraic Geometry, Lecture 8*, Corollary 2.5.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer (1998), §1.3.
+* S. Kuhlmann, _Real Algebraic Geometry, Lecture 8_, Corollary 2.5.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace algebraicClosure
 
 variable (F E : Type*) [Field F] [Field E] [Algebra F E] [IsRealClosed E]
 
-/-- **The relative algebraic closure in a real closed field is real closed.** -/
+/-- *The relative algebraic closure in a real closed field is real closed.* -/
 instance isRealClosed : IsRealClosed (algebraicClosure F E) where
   toIsSemireal := IsSemireal.of_ringHom (algebraMap (algebraicClosure F E) E)
   isSquare_or_isSquare_neg a := by

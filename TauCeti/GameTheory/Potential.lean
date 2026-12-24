@@ -11,47 +11,52 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.GameTheory.PureNash
 import Mathlib.Data.Set.Card
 import TauCeti.Data.Finset.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential games
 
-A cost game assigns to each player `i` and each pure profile `a : ∀ i, A i` the cost `C i a`,
-which player `i` minimizes. A unilateral deviation of player `i` to `b` is
-`Function.update a i b`. A potential is one function on profiles that follows the cost changes
-of unilateral deviations, exactly or in sign. Pure Nash equilibria of a cost game are the pure
-Nash equilibria `TauCeti.IsPureNashEquilibrium` of the payoffs `OrderDual.toDual (C i a)` with
-unrestricted strategy sets: a lower cost is a higher payoff.
+A cost game assigns to each player $`i` and each pure profile $`a : \forall i,\ A(i)` the cost
+$`C(i, a)`, which player $`i` minimizes. A unilateral deviation of player $`i` to $`b` is
+{name}`Function.update` applied to $`a`, $`i` and $`b`. A potential is one function on profiles that
+follows the cost changes of unilateral deviations, exactly or in sign. Pure Nash equilibria of a
+cost game are the pure Nash equilibria {name}`TauCeti.IsPureNashEquilibrium` of the payoffs
+{name}`OrderDual.toDual` of $`C(i, a)` with unrestricted strategy sets: a lower cost is a higher
+payoff.
 
 ## Main definitions
 
-* `TauCeti.IsExactPotential C Φ`: each unilateral deviation changes the cost of the deviator and
-  `Φ` by the same amount.
-* `TauCeti.IsOrdinalPotential C Φ`: a unilateral deviation strictly lowers the cost of the
-  deviator exactly when it strictly lowers `Φ`.
-* `TauCeti.IsGeneralizedOrdinalPotential C Φ`: a unilateral deviation that strictly lowers the
-  cost of the deviator strictly lowers `Φ`.
-* `TauCeti.IsImprovementStep C a a'`: one player changes its own strategy and strictly lowers
-  its cost.
-* `TauCeti.HasFiniteImprovementProperty C`: no infinite sequence of improvement steps exists.
+* {forward}`TauCeti.IsExactPotential` of $`C` and $`\Phi`: each unilateral deviation changes the
+  cost of the deviator and $`\Phi` by the same amount.
+* {forward}`TauCeti.IsOrdinalPotential` of $`C` and $`\Phi`: a unilateral deviation strictly lowers
+  the cost of the deviator exactly when it strictly lowers $`\Phi`.
+* {forward}`TauCeti.IsGeneralizedOrdinalPotential` of $`C` and $`\Phi`: a unilateral deviation that
+  strictly lowers the cost of the deviator strictly lowers $`\Phi`.
+* {forward}`TauCeti.IsImprovementStep` of $`C`, $`a` and $`a'`: one player changes its own strategy
+  and strictly lowers its cost.
+* {forward}`TauCeti.HasFiniteImprovementProperty` of $`C`: no infinite sequence of improvement steps
+  exists.
 
 ## Main statements
 
-* `TauCeti.IsExactPotential.isOrdinalPotential` and
-  `TauCeti.IsOrdinalPotential.isGeneralizedOrdinalPotential`.
-* `TauCeti.IsExactPotential.isPureNashEquilibrium_iff`: with an exact potential `Φ`, a profile
-  is a pure Nash equilibrium exactly when no unilateral deviation lowers `Φ`.
-* `TauCeti.isExactPotential_iff_sub_update_eq`: `Φ` is an exact potential exactly when no
-  `C i - Φ` changes under a deviation of player `i`.
-* `TauCeti.IsExactPotential.exists_eq_add_const`: with finitely many players, two exact
+* {forward}`TauCeti.IsExactPotential.isOrdinalPotential` and
+  {forward}`TauCeti.IsOrdinalPotential.isGeneralizedOrdinalPotential`.
+* {forward}`TauCeti.IsExactPotential.isPureNashEquilibrium_iff`: with an exact potential $`\Phi`, a
+  profile is a pure Nash equilibrium exactly when no unilateral deviation lowers $`\Phi`.
+* {forward}`TauCeti.isExactPotential_iff_sub_update_eq`: $`\Phi` is an exact potential exactly when
+  no $`C i - \Phi` changes under a deviation of player $`i`.
+* {forward}`TauCeti.IsExactPotential.exists_eq_add_const`: with finitely many players, two exact
   potentials of one game differ by a constant.
-* `TauCeti.exists_isPureNashEquilibrium_of_isGeneralizedOrdinalPotential`: a game with finitely
-  many profiles, at least one profile and a generalized ordinal potential has a pure Nash
+* {forward}`TauCeti.exists_isPureNashEquilibrium_of_isGeneralizedOrdinalPotential`: a game with
+  finitely many profiles, at least one profile and a generalized ordinal potential has a pure Nash
   equilibrium.
-* `TauCeti.hasFiniteImprovementProperty_iff`: with finitely many profiles, a game has the finite
-  improvement property exactly when it has a real-valued generalized ordinal potential.
+* {forward}`TauCeti.hasFiniteImprovementProperty_iff`: with finitely many profiles, a game has the
+  finite improvement property exactly when it has a real-valued generalized ordinal potential.
 
-Finitely many profiles is `[Finite (∀ i, A i)]`, which the instance `Pi.finite` derives from
-finitely many players with finite strategy sets.
+Finitely many profiles is an instance {forward_lean (ns := TauCeti)}`Finite (∀ i, A i)`, which the
+instance {name}`Pi.finite` derives from finitely many players with finite strategy sets.
 
 ## References
 
@@ -69,28 +74,28 @@ variable {N : Type*} [DecidableEq N] {A : N → Type*} {R T : Type*}
 
 section Definitions
 
-/-- `Φ` is an exact potential of the cost game `C`: each unilateral deviation changes the cost
-of the deviating player and `Φ` by the same amount. -/
+/-- {lean}`Φ` is an exact potential of the cost game {lean}`C`: each unilateral deviation changes
+the cost of the deviating player and {lean}`Φ` by the same amount. -/
 def IsExactPotential [Sub R] (C : N → (∀ i, A i) → R) (Φ : (∀ i, A i) → R) : Prop :=
   ∀ a i (b : A i), C i (update a i b) - C i a = Φ (update a i b) - Φ a
 
-/-- `Φ` is an ordinal potential of the cost game `C`: a unilateral deviation strictly lowers the
-cost of the deviating player exactly when it strictly lowers `Φ`. -/
+/-- {lean}`Φ` is an ordinal potential of the cost game {lean}`C`: a unilateral deviation strictly
+lowers the cost of the deviating player exactly when it strictly lowers {lean}`Φ`. -/
 def IsOrdinalPotential [LT R] [LT T] (C : N → (∀ i, A i) → R) (Φ : (∀ i, A i) → T) : Prop :=
   ∀ a i (b : A i), C i (update a i b) < C i a ↔ Φ (update a i b) < Φ a
 
-/-- `Φ` is a generalized ordinal potential of the cost game `C`: a unilateral deviation that
-strictly lowers the cost of the deviating player strictly lowers `Φ`. -/
+/-- {lean}`Φ` is a generalized ordinal potential of the cost game {lean}`C`: a unilateral deviation
+that strictly lowers the cost of the deviating player strictly lowers {lean}`Φ`. -/
 def IsGeneralizedOrdinalPotential [LT R] [LT T] (C : N → (∀ i, A i) → R)
     (Φ : (∀ i, A i) → T) : Prop :=
   ∀ a i (b : A i), C i (update a i b) < C i a → Φ (update a i b) < Φ a
 
-/-- An improvement step of the cost game `C` from `a` to `a'`: one player changes only its own
-strategy and strictly lowers its cost. -/
+/-- An improvement step of the cost game {lean}`C` from {lean}`a` to {lean}`a'`: one player changes
+only its own strategy and strictly lowers its cost. -/
 def IsImprovementStep [LT R] (C : N → (∀ i, A i) → R) (a a' : ∀ i, A i) : Prop :=
   ∃ i, ∃ b : A i, a' = update a i b ∧ C i a' < C i a
 
-/-- The cost game `C` has the finite improvement property: no infinite sequence of profiles
+/-- The cost game {lean}`C` has the finite improvement property: no infinite sequence of profiles
 has an improvement step from each term to the next. -/
 def HasFiniteImprovementProperty [LT R] (C : N → (∀ i, A i) → R) : Prop :=
   ¬ ∃ s : ℕ → ∀ i, A i, ∀ k, IsImprovementStep C (s k) (s (k + 1))
@@ -101,7 +106,7 @@ variable {C : N → (∀ i, A i) → R}
 
 section Characterizations
 
-/-- Unfolding lemma for `IsExactPotential`. -/
+/-- Unfolding lemma for {name}`IsExactPotential`. -/
 theorem isExactPotential_iff [Sub R] {Φ : (∀ i, A i) → R} :
     IsExactPotential C Φ ↔
       ∀ a i (b : A i), C i (update a i b) - C i a = Φ (update a i b) - Φ a :=
@@ -114,7 +119,7 @@ theorem IsExactPotential.sub_eq [Sub R] {Φ : (∀ i, A i) → R} (h : IsExactPo
     C i (update a i b) - C i a = Φ (update a i b) - Φ a :=
   h a i b
 
-/-- Unfolding lemma for `IsOrdinalPotential`. -/
+/-- Unfolding lemma for {name}`IsOrdinalPotential`. -/
 theorem isOrdinalPotential_iff [LT R] [LT T] {Φ : (∀ i, A i) → T} :
     IsOrdinalPotential C Φ ↔
       ∀ a i (b : A i), C i (update a i b) < C i a ↔ Φ (update a i b) < Φ a :=
@@ -127,7 +132,7 @@ theorem IsOrdinalPotential.lt_iff [LT R] [LT T] {Φ : (∀ i, A i) → T}
     C i (update a i b) < C i a ↔ Φ (update a i b) < Φ a :=
   h a i b
 
-/-- Unfolding lemma for `IsGeneralizedOrdinalPotential`. -/
+/-- Unfolding lemma for {name}`IsGeneralizedOrdinalPotential`. -/
 theorem isGeneralizedOrdinalPotential_iff [LT R] [LT T] {Φ : (∀ i, A i) → T} :
     IsGeneralizedOrdinalPotential C Φ ↔
       ∀ a i (b : A i), C i (update a i b) < C i a → Φ (update a i b) < Φ a :=
@@ -140,7 +145,7 @@ theorem IsGeneralizedOrdinalPotential.lt_of_lt [LT R] [LT T] {Φ : (∀ i, A i) 
     (hlt : C i (update a i b) < C i a) : Φ (update a i b) < Φ a :=
   h a i b hlt
 
-/-- Unfolding lemma for `IsImprovementStep`. -/
+/-- Unfolding lemma for {name}`IsImprovementStep`. -/
 theorem isImprovementStep_iff [LT R] {a a' : ∀ i, A i} :
     IsImprovementStep C a a' ↔ ∃ i, ∃ b : A i, a' = update a i b ∧ C i a' < C i a :=
   Iff.rfl
@@ -151,7 +156,7 @@ theorem isImprovementStep_update [LT R] {a : ∀ i, A i} {i : N} {b : A i}
     (h : C i (update a i b) < C i a) : IsImprovementStep C a (update a i b) :=
   ⟨i, b, rfl, h⟩
 
-/-- Unfolding lemma for `HasFiniteImprovementProperty`. -/
+/-- Unfolding lemma for {name}`HasFiniteImprovementProperty`. -/
 theorem hasFiniteImprovementProperty_iff_not_exists [LT R] :
     HasFiniteImprovementProperty C ↔
       ¬ ∃ s : ℕ → ∀ i, A i, ∀ k, IsImprovementStep C (s k) (s (k + 1)) :=
@@ -180,8 +185,8 @@ theorem IsOrdinalPotential.isGeneralizedOrdinalPotential [LT R] [LT T] {Φ : (�
     (h : IsOrdinalPotential C Φ) : IsGeneralizedOrdinalPotential C Φ :=
   isGeneralizedOrdinalPotential_iff.2 fun a i b ↦ (h.lt_iff a i b).1
 
-/-- With an exact potential `Φ`, a profile is a pure Nash equilibrium of the cost game `C`
-exactly when no unilateral deviation lowers `Φ`. -/
+/-- With an exact potential {lean}`Φ`, a profile is a pure Nash equilibrium of the cost game
+{lean}`C` exactly when no unilateral deviation lowers {lean}`Φ`. -/
 theorem IsExactPotential.isPureNashEquilibrium_iff [AddGroup R] [LE R] [AddRightMono R]
     (h : IsExactPotential C Φ) {a : ∀ i, A i} :
     IsPureNashEquilibrium (fun _ ↦ Set.univ) (fun i x ↦ OrderDual.toDual (C i x)) a ↔
@@ -190,10 +195,10 @@ theorem IsExactPotential.isPureNashEquilibrium_iff [AddGroup R] [LE R] [AddRight
   refine forall_congr' fun i ↦ forall_congr' fun b ↦ ?_
   rw [OrderDual.toDual_le_toDual, ← sub_nonneg, h.sub_eq, sub_nonneg]
 
-/-- `Φ` is an exact potential of `C` exactly when, for each player `i`, the function `C i - Φ`
-does not change under a deviation of player `i`: the game is the sum of the coordination game
-with cost `Φ` for all players and a game in which no cost depends on the strategy of its own
-player. -/
+/-- {lean}`Φ` is an exact potential of {lean}`C` exactly when, for each player $`i`, the function
+$`C i - \Phi` does not change under a deviation of player $`i`: the game is the sum of the
+coordination game with cost {lean}`Φ` for all players and a game in which no cost depends on the
+strategy of its own player. -/
 theorem isExactPotential_iff_sub_update_eq [AddCommGroup R] :
     IsExactPotential C Φ ↔
       ∀ a i (b : A i), C i (update a i b) - Φ (update a i b) = C i a - Φ a := by
@@ -266,7 +271,7 @@ theorem exists_isPureNashEquilibrium_of_isGeneralizedOrdinalPotential [Finite (�
   hΦ.hasFiniteImprovementProperty.exists_isPureNashEquilibrium
 
 /-- With finitely many profiles, a game with the finite improvement property has a generalized
-ordinal potential with values in `ℕ`. -/
+ordinal potential with values in $`\mathbb{N}`. -/
 theorem HasFiniteImprovementProperty.exists_isGeneralizedOrdinalPotential [Finite (∀ i, A i)]
     [LT R] (h : HasFiniteImprovementProperty C) :
     ∃ Φ : (∀ i, A i) → ℕ, IsGeneralizedOrdinalPotential C Φ := by

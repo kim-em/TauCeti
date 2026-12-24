@@ -10,44 +10,47 @@ public import TauCeti.FieldTheory.PExtension.Basic
 import Mathlib.FieldTheory.Galois.Sylow
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import TauCeti.FieldTheory.Normal.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Prime-to-`p` closures of a field
+# Prime-to-$`p` closures of a field
 
-Fix a field extension `E / F` and a set `P` of natural numbers. By Zorn's lemma, every
-`P`-subextension of `E / F` (`TauCeti.IsPExtension`: algebraic, and every finite subextension has
-a `P`-number as its degree) lies in a maximal one (`TauCeti.exists_le_maximal_isPExtension`), and
-a maximal `P`-subextension `K` has no proper `P`-extension inside `E`
-(`TauCeti.eq_bot_of_maximal_isPExtension`).
+Fix a field extension $`E / F` and a set $`P` of natural numbers. By Zorn's lemma, every
+$`P`-subextension of $`E / F` ({name}`TauCeti.IsPExtension`: algebraic, and every finite
+subextension has a $`P`-number as its degree) lies in a maximal one
+({name}`TauCeti.exists_le_maximal_isPExtension`), and a maximal $`P`-subextension $`K` has no proper
+$`P`-extension inside $`E` ({name}`TauCeti.eq_bot_of_maximal_isPExtension`).
 
-For a prime `p` and `P = {p}ᶜ`, the `P`-numbers are the positive numbers prime to `p`, and a
-maximal `{p}ᶜ`-subextension of `E / F` is a *prime-to-`p` closure* of `F` in `E`: a maximal
-algebraic extension of `F` inside `E` whose finite subextensions all have degree prime to `p`. The
-main theorem is that, when `E / F` is normal, every finite extension of a prime-to-`p` closure `K`
-inside `E` has `p`-power degree; when `E` is an algebraic closure of `F` this holds for every
-finite field extension of `K`. Together with prime-to-`p` degree this characterizes the
-prime-to-`p` closures. Transfer arguments use these fields to reduce statements about
-`p`-primary phenomena over `F` to extensions of `p`-power degree, since every finite
-subextension of a prime-to-`p` closure has degree prime to `p` over `F`.
+For a prime $`p` and $`P = \{p\}^c`, the $`P`-numbers are the positive numbers prime to $`p`, and a
+maximal $`\{p\}^c`-subextension of $`E / F` is a _prime-to-$`p` closure_ of $`F` in $`E`: a maximal
+algebraic extension of $`F` inside $`E` whose finite subextensions all have degree prime to $`p`.
+The main theorem is that, when $`E / F` is normal, every finite extension of a prime-to-$`p` closure
+$`K` inside $`E` has $`p`-power degree; when $`E` is an algebraic closure of $`F` this holds for
+every finite field extension of $`K`. Together with prime-to-$`p` degree this characterizes the
+prime-to-$`p` closures. Transfer arguments use these fields to reduce statements about $`p`-primary
+phenomena over $`F` to extensions of $`p`-power degree, since every finite subextension of a
+prime-to-$`p` closure has degree prime to $`p` over $`F`.
 
 ## Main results
 
-* `TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension`: if `E / F` is normal, every
-  finite extension of a prime-to-`p` closure inside `E` has `p`-power degree.
-* `TauCeti.maximal_isPExtension_compl_singleton_iff`: for a prime `p` and `E / F` normal, the
-  prime-to-`p` closures are exactly the `{p}ᶜ`-subextensions all of whose finite extensions in `E`
-  have `p`-power degree.
-* `TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure`: inside an
-  algebraic closure, every finite field extension of a prime-to-`p` closure has `p`-power degree.
-* `TauCeti.exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure`: equivalently, every
-  irreducible polynomial over such a closure has `p`-power degree.
-* `TauCeti.irreducible_map_of_isPExtension_compl_singleton`: an irreducible polynomial of degree
-  `p` stays irreducible over a `{p}ᶜ`-extension whose irreducible polynomials have `p`-power
-  degree, such as a prime-to-`p` closure.
+* {forward}`TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension`: if $`E / F` is normal, every
+  finite extension of a prime-to-$`p` closure inside $`E` has $`p`-power degree.
+* {forward}`TauCeti.maximal_isPExtension_compl_singleton_iff`: for a prime $`p` and $`E / F` normal,
+  the prime-to-$`p` closures are exactly the $`\{p\}^c`-subextensions all of whose finite extensions
+  in $`E` have $`p`-power degree.
+* {forward}`TauCeti.exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure`: inside an
+  algebraic closure, every finite field extension of a prime-to-$`p` closure has $`p`-power degree.
+* {forward}`TauCeti.exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure`: equivalently,
+  every irreducible polynomial over such a closure has $`p`-power degree.
+* {forward}`TauCeti.irreducible_map_of_isPExtension_compl_singleton`: an irreducible polynomial of
+  degree $`p` stays irreducible over a $`\{p\}^c`-extension whose irreducible polynomials have
+  $`p`-power degree, such as a prime-to-$`p` closure.
 
 ## References
 
-* C. Weibel, *The K-book: an introduction to algebraic K-theory*, Chapter III, the paragraph
+* C. Weibel, _The K-book: an introduction to algebraic K-theory_, Chapter III, the paragraph
   after Theorem 7.6.1 (p. 249), where these fields are used for Milnor K-theory.
 -/
 
@@ -63,8 +66,8 @@ section Maximal
 
 variable {P : Set ℕ} {K : IntermediateField F E}
 
-/-- Over a maximal `P`-subextension `K`, a subextension `H` of an extension `M / K` inside `E`
-whose degree is a `P`-number is trivial. -/
+/-- Over a maximal {lean}`P`-subextension {lean}`K`, a subextension {lean}`H` of an extension
+$`M / K` inside {lean}`E` whose degree is a {lean}`P`-number is trivial. -/
 private theorem finrank_eq_one_of_maximal_isPExtension
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension P F M) K)
     {M : IntermediateField K E} (H : IntermediateField K M) (hH : IsPNumber P (finrank K H)) :
@@ -80,9 +83,9 @@ section Normal
 
 variable [Normal F E] {p : ℕ} {K : IntermediateField F E}
 
-/-- The Sylow step: a finite separable extension of a prime-to-`p` closure inside a normal
-extension has `p`-power degree. In the Galois closure `M`, a field `O` with `[M : O]` the
-`p`-part of `[M : K]` has degree prime to `p` over `K`, so it is `K`. -/
+/-- The Sylow step: a finite separable extension of a prime-to-{lean}`p` closure inside a normal
+extension has {lean}`p`-power degree. In the Galois closure $`M`, a field $`O` with $`[M : O]` the
+{lean}`p`-part of $`[M : K]` has degree prime to {lean}`p` over {lean}`K`, so it is {lean}`K`. -/
 private theorem exists_finrank_eq_pow_of_isSeparable (hp : p.Prime)
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K)
     (N : IntermediateField K E) [FiniteDimensional K N] [Algebra.IsSeparable K N] :
@@ -102,9 +105,9 @@ private theorem exists_finrank_eq_pow_of_isSeparable (hp : p.Prime)
     hmul ▸ finrank_dvd_of_le_right (le_normalClosure N)
   exact ⟨m, hm⟩
 
-/-- If the exponential characteristic of a prime-to-`p` closure `K` is not `p`, every finite
-extension of `K` inside a normal extension is separable: the purely inseparable part of its
-normal closure has degree prime to `p`, so it is trivial. -/
+/-- If the exponential characteristic of a prime-to-{lean}`p` closure {lean}`K` is not {lean}`p`,
+every finite extension of {lean}`K` inside a normal extension is separable: the purely inseparable
+part of its normal closure has degree prime to {lean}`p`, so it is trivial. -/
 private theorem isSeparable_of_maximal_isPExtension
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K) (q : ℕ) [ExpChar K q]
     (hqp : q ≠ p) (L : IntermediateField K E) [FiniteDimensional K L] :
@@ -122,10 +125,11 @@ private theorem isSeparable_of_maximal_isPExtension
   have := IsGalois.of_fixedField_eq_bot K M hI
   exact Algebra.IsSeparable.of_algHom K M (inclusion (le_normalClosure L))
 
-/-- **Finite extensions of a prime-to-`p` closure have `p`-power degree.** If `E / F` is normal
-and `K` is a prime-to-`p` closure of `F` in `E`, then every finite extension of `K` inside `E` has
-degree a power of `p`. For `p` not prime, `{p}ᶜ` contains every prime, so `K` has no proper finite
-extension inside `E` at all. -/
+/-- *Finite extensions of a prime-to-{lean}`p` closure have {lean}`p`-power degree.* If $`E / F` is
+normal and {lean}`K` is a prime-to-{lean}`p` closure of {lean}`F` in {lean}`E`, then every finite
+extension of {lean}`K` inside {lean}`E` has degree a power of {lean}`p`. For {lean}`p` not prime,
+$`\{p\}^c` contains every prime, so {lean}`K` has no proper finite extension inside {lean}`E` at
+all. -/
 theorem exists_finrank_eq_pow_of_maximal_isPExtension
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K)
     (L : IntermediateField K E) [FiniteDimensional K L] : ∃ n, finrank K L = p ^ n := by
@@ -152,9 +156,10 @@ theorem exists_finrank_eq_pow_of_maximal_isPExtension
   · have := isSeparable_of_maximal_isPExtension hK q hqp L
     exact exists_finrank_eq_pow_of_isSeparable hp hK L
 
-/-- **Characterization of prime-to-`p` closures.** In a normal extension `E / F`, an
-intermediate field is a prime-to-`p` closure of `F` exactly when it is a `{p}ᶜ`-extension of `F`
-each of whose finite extensions inside `E` has `p`-power degree. -/
+/-- *Characterization of prime-to-{lean}`p` closures.* In a normal extension $`E / F`, an
+intermediate field is a prime-to-{lean}`p` closure of {lean}`F` exactly when it is a
+$`\{p\}^c`-extension of {lean}`F` each of whose finite extensions inside {lean}`E` has
+{lean}`p`-power degree. -/
 theorem maximal_isPExtension_compl_singleton_iff (hp : p.Prime) :
     Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K ↔ IsPExtension {p}ᶜ F K ∧
       ∀ L : IntermediateField K E, FiniteDimensional K L → ∃ n, finrank K L = p ^ n := by
@@ -181,9 +186,9 @@ end Normal
 
 variable {p : ℕ} {K : IntermediateField F E}
 
-/-- **Finite extensions of a prime-to-`p` closure in an algebraic closure.** If `E` is an
-algebraic closure of `F` and `K` is a prime-to-`p` closure of `F` in `E`, then every finite field
-extension of `K` has degree a power of `p`. -/
+/-- *Finite extensions of a prime-to-{lean}`p` closure in an algebraic closure.* If {lean}`E` is an
+algebraic closure of {lean}`F` and {lean}`K` is a prime-to-{lean}`p` closure of {lean}`F` in
+{lean}`E`, then every finite field extension of {lean}`K` has degree a power of {lean}`p`. -/
 theorem exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure [IsAlgClosure F E]
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K)
     (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L] : ∃ n, finrank K L = p ^ n := by
@@ -195,8 +200,8 @@ theorem exists_finrank_eq_pow_of_maximal_isPExtension_of_isAlgClosure [IsAlgClos
   exact ⟨n, e.toLinearEquiv.finrank_eq.trans hn⟩
 
 open Polynomial in
-/-- **Irreducible polynomials over a prime-to-`p` closure in an algebraic closure** have `p`-power
-degree. -/
+/-- *Irreducible polynomials over a prime-to-{lean}`p` closure in an algebraic closure* have
+{lean}`p`-power degree. -/
 theorem exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure [IsAlgClosure F E]
     (hK : Maximal (fun M : IntermediateField F E ↦ IsPExtension {p}ᶜ F M) K) {f : K[X]}
     (hf : Irreducible f) : ∃ n, f.natDegree = p ^ n := by
@@ -207,11 +212,13 @@ theorem exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure [IsAlgCl
   exact ⟨n, hn⟩
 
 open Polynomial in
-/-- **Irreducible polynomials of degree `p` stay irreducible over a prime-to-`p` extension.** Let
-`L / F` be a `{p}ᶜ`-extension for a prime `p`, over which every irreducible polynomial has
-`p`-power degree, as over a prime-to-`p` closure of `F` in an algebraic closure
-(`TauCeti.exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure`). Then an irreducible
-polynomial over `F` of degree `p` stays irreducible over `L`. -/
+/-- *Irreducible polynomials of degree {lean}`p` stay irreducible over a prime-to-{lean}`p`
+extension.* Let $`L / F` be a $`\{p\}^c`-extension for a prime {lean}`p`, over which every
+irreducible polynomial has {lean}`p`-power degree, as over a prime-to-{lean}`p` closure of {lean}`F`
+in an algebraic closure
+({name}`TauCeti.exists_natDegree_eq_pow_of_maximal_isPExtension_of_isAlgClosure`). Then an
+irreducible polynomial over {lean}`F` of degree {lean}`p` stays irreducible over {lean}`L`.
+-/
 theorem irreducible_map_of_isPExtension_compl_singleton {L : Type*} [Field L] [Algebra F L]
     (hp : p.Prime) (hL : IsPExtension {p}ᶜ F L)
     (hpow : ∀ g : L[X], Irreducible g → ∃ k, g.natDegree = p ^ k) {f : F[X]} (hf : Irreducible f)

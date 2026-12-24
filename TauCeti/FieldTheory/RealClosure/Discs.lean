@@ -14,42 +14,48 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.Interval.Set.Ring
 import TauCeti.FieldTheory.RealClosure.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discs of the theorem of three circles
 
-For `a, b` in an ordered field `R`, this file defines two closed regions of
-`R[i] = QuadraticAlgebra R (-1) 0`:
+For $`a, b` in an ordered field $`R`, this file defines two closed regions of
+$`R[i]`, that is {name}`QuadraticAlgebra` with parameters $`R`, $`-1` and $`0`:
 
-* `TauCeti.diameterDisc a b`, the closed disc with diameter the segment between `a` and `b`;
-* `TauCeti.circumscribedDiscs a b`, the union of the two closed discs whose boundary circles
-  pass through `a`, `b` and the apex of one of the two equilateral triangles on that segment.
+* {forward}`TauCeti.diameterDisc` of $`a` and $`b`, the closed disc with diameter the segment
+  between $`a` and $`b`;
+* {forward}`TauCeti.circumscribedDiscs` of $`a` and $`b`, the union of the two closed discs whose
+  boundary circles pass through $`a`, $`b` and the apex of one of the two equilateral triangles on
+  that segment.
 
-These are the regions of the theorem of three circles (Basu–Pollack–Roy, Theorem 10.44), which
-reads the sign variations of `(1 + y)ⁿ f((a + by)/(1 + y))` off the roots of `f` in them. The
-roots of that transform are the images of the roots `z ≠ b` of `f` under the Möbius map
-`z ↦ (z - a)/(b - z)`, and the main results locate these images:
+These are the regions of the theorem of three circles (Basu–Pollack–Roy, Theorem 10.44), which reads
+the sign variations of $`(1 + y)^n f\left(\frac{a + by}{1 + y}\right)` off the roots of $`f` in
+them. The roots of that transform are the images of the roots $`z \ne b` of $`f` under the Möbius
+map $`z \mapsto (z - a)/(b - z)`, and the main results locate these images:
 
-* `TauCeti.notMem_diameterDisc_iff_re_div_neg`: `z` lies outside the diameter disc exactly when
-  its image has negative real part;
-* `TauCeti.notMem_circumscribedDiscs_iff`: over a real closed field, `z` lies outside the
-  circumscribed discs exactly when its image `w` satisfies `Re w < 0` and `(Im w)² < 3 (Re w)²`,
-  that is, lies in the interior of the sector of half-angle `π/3` about the negative real axis.
+* {forward}`TauCeti.notMem_diameterDisc_iff_re_div_neg`: $`z` lies outside the diameter disc exactly
+  when its image has negative real part;
+* {forward}`TauCeti.notMem_circumscribedDiscs_iff`: over a real closed field, $`z` lies outside the
+  circumscribed discs exactly when its image $`w` satisfies $`\operatorname{Re} w < 0` and
+  $`(\operatorname{Im} w)^2 < 3 (\operatorname{Re} w)^2`, that is, lies in the interior of the
+  sector of half-angle $`\pi/3` about the negative real axis.
 
 Both regions are described without square roots through the power
-`D(z) = (Re z - a)(Re z - b) + (Im z)²` of `z` with respect to the circle on the diameter:
-`z` is in the diameter disc exactly when `D(z) ≤ 0`
-(`TauCeti.mem_diameterDisc_iff_mul_add_sq_nonpos`), and in the circumscribed discs exactly when
-`D(z) ≤ 0` or `3 D(z)² ≤ ((b - a) Im z)²`
-(`TauCeti.mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le`). The file also shows that both
-regions are symmetric in `a, b` and under conjugation, that they meet the real line in the
-segment between `a` and `b`, and that the circumscribed discs lie in the disc of radius
-`(√3/2)|b - a|` about the midpoint, so that two of their points are at distance at most
-`√3 |b - a|`.
+$`D(z) = (\operatorname{Re} z - a)(\operatorname{Re} z - b) + (\operatorname{Im} z)^2` of $`z` with
+respect to the circle on the diameter: $`z` is in the diameter disc exactly when $`D(z) \le 0`
+({forward}`TauCeti.mem_diameterDisc_iff_mul_add_sq_nonpos`), and in the circumscribed discs exactly
+when $`D(z) \le 0` or $`3 D(z)^2 \le ((b - a) \operatorname{Im} z)^2`
+({forward}`TauCeti.mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le`). The file also shows that
+both regions are symmetric in $`a, b` and under conjugation, that they meet the real line in the
+segment between $`a` and $`b`, and that the circumscribed discs lie in the disc of radius
+$`(\sqrt{3}/2)|b - a|` about the midpoint, so that two of their points are at distance at most
+$`\sqrt{3} |b - a|`.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
   2006, Theorem 10.44 and its proof, pp. 371–372, and Remark 10.46, p. 372.
 -/
 
@@ -63,15 +69,16 @@ section Defs
 
 variable {R : Type*} [Field R] [LinearOrder R]
 
-/-- The closed disc of `R[i]` with diameter the segment between `a` and `b`: its centre is
-`(a + b)/2` and its radius `|b - a|/2`. -/
+/-- The closed disc of $`R[i]` with diameter the segment between {lean}`a` and {lean}`b`: its centre
+is $`(a + b)/2` and its radius $`|b - a|/2`. -/
 def diameterDisc (a b : R) : Set (QuadraticAlgebra R (-1) 0) :=
   {z | (z.re - (a + b) / 2) ^ 2 + z.im ^ 2 ≤ ((b - a) / 2) ^ 2}
 
-/-- The union of the two closed discs of `R[i]` of radius `|b - a|/√3` centred at
-`(a + b)/2 ± (b - a)/(2√3) i`. Their boundary circles pass through `a`, `b` and the apex of one of
-the two equilateral triangles on the segment between `a` and `b`. Here `√3` is the positive square
-root of `3` in `R`; the set is empty when `R` has none. -/
+/-- The union of the two closed discs of $`R[i]` of radius $`|b - a|/\sqrt{3}` centred at
+$`(a + b)/2 \pm (b - a)/(2\sqrt{3}) i`. Their boundary circles pass through {lean}`a`, {lean}`b` and
+the apex of one of the two equilateral triangles on the segment between {lean}`a` and {lean}`b`.
+Here $`\sqrt{3}` is the positive square root of $`3` in {lean}`R`; the set is empty when {lean}`R`
+has none. -/
 def circumscribedDiscs (a b : R) : Set (QuadraticAlgebra R (-1) 0) :=
   {z | ∃ s : R, 0 < s ∧ s ^ 2 = 3 ∧
     ((z.re - (a + b) / 2) ^ 2 + (z.im - (b - a) / (2 * s)) ^ 2 ≤ (b - a) ^ 2 / 3 ∨
@@ -120,8 +127,8 @@ theorem star_mem_circumscribedDiscs_iff :
   exact or_comm
 
 omit [LinearOrder R] in
-/-- The real part of the image of `z` under the Möbius map `z ↦ (z - a)/(b - z)`, in
-coordinates. Both sides are `0` at `z = b`. -/
+/-- The real part of the image of {lean}`z` under the Möbius map $`z \mapsto (z - a)/(b - z)`, in
+coordinates. Both sides are $`0` at $`z = b`. -/
 private theorem re_div_sub (a b : R) (z : QuadraticAlgebra R (-1) 0) :
     ((z - algebraMap R _ a) / (algebraMap R _ b - z)).re =
       -((z.re - a) * (z.re - b) + z.im ^ 2) / ((b - z.re) ^ 2 + z.im ^ 2) := by
@@ -129,8 +136,8 @@ private theorem re_div_sub (a b : R) (z : QuadraticAlgebra R (-1) 0) :
   ring
 
 omit [LinearOrder R] in
-/-- The imaginary part of the image of `z` under the Möbius map `z ↦ (z - a)/(b - z)`, in
-coordinates. Both sides are `0` at `z = b`. -/
+/-- The imaginary part of the image of {lean}`z` under the Möbius map $`z \mapsto (z - a)/(b - z)`,
+in coordinates. Both sides are $`0` at $`z = b`. -/
 private theorem im_div_sub (a b : R) (z : QuadraticAlgebra R (-1) 0) :
     ((z - algebraMap R _ a) / (algebraMap R _ b - z)).im =
       z.im * (b - a) / ((b - z.re) ^ 2 + z.im ^ 2) := by
@@ -144,23 +151,24 @@ section OrderedField
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {a b : R} {z : QuadraticAlgebra R (-1) 0}
 
-/-- A point is in the diameter disc exactly when its power `(Re z - a)(Re z - b) + (Im z)²` with
-respect to the boundary circle is nonpositive. -/
+/-- A point is in the diameter disc exactly when its power
+$`(\operatorname{Re} z - a)(\operatorname{Re} z - b) + (\operatorname{Im} z)^2` with respect to the
+boundary circle is nonpositive. -/
 theorem mem_diameterDisc_iff_mul_add_sq_nonpos :
     z ∈ diameterDisc a b ↔ (z.re - a) * (z.re - b) + z.im ^ 2 ≤ 0 := by
   have h : (z.re - (a + b) / 2) ^ 2 + z.im ^ 2 - ((b - a) / 2) ^ 2 =
       (z.re - a) * (z.re - b) + z.im ^ 2 := by ring
   rw [mem_diameterDisc, ← sub_nonpos, h]
 
-/-- The diameter disc meets the real line in the segment between `a` and `b`. -/
+/-- The diameter disc meets the real line in the segment between {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem algebraMap_mem_diameterDisc_iff {x : R} :
     algebraMap R (QuadraticAlgebra R (-1) 0) x ∈ diameterDisc a b ↔ x ∈ Set.uIcc a b := by
   rw [mem_diameterDisc_iff_mul_add_sq_nonpos, algebraMap_re, algebraMap_im, sq, mul_zero,
     add_zero, sub_mul_sub_nonpos_iff_mem_uIcc]
 
-/-- A point of positive power with respect to the circle on the diameter is not `b`, so its
-distance to `b` is positive. -/
+/-- A point of positive power with respect to the circle on the diameter is not {lean}`b`, so its
+distance to {lean}`b` is positive. -/
 private theorem sq_add_sq_pos_of_pos (h : 0 < (z.re - a) * (z.re - b) + z.im ^ 2) :
     0 < (b - z.re) ^ 2 + z.im ^ 2 := by
   refine lt_of_le_of_ne (by positivity) fun h0 => h.ne' ?_
@@ -171,8 +179,8 @@ private theorem sq_add_sq_pos_of_pos (h : 0 < (z.re - a) * (z.re - b) + z.im ^ 2
   rw [show z.re - b = 0 by linarith, hy]
   ring
 
-/-- The image of `z` under the Möbius map `z ↦ (z - a)/(b - z)` has negative real part exactly
-when the power of `z` with respect to the circle on the diameter is positive. -/
+/-- The image of {lean}`z` under the Möbius map $`z \mapsto (z - a)/(b - z)` has negative real part
+exactly when the power of {lean}`z` with respect to the circle on the diameter is positive. -/
 private theorem re_div_sub_neg_iff :
     ((z - algebraMap R _ a) / (algebraMap R _ b - z)).re < 0 ↔
       0 < (z.re - a) * (z.re - b) + z.im ^ 2 := by
@@ -180,16 +188,17 @@ private theorem re_div_sub_neg_iff :
   refine ⟨fun h => ?_, fun h => div_pos h (sq_add_sq_pos_of_pos h)⟩
   exact (div_pos_iff.mp h).elim And.left fun h' => absurd h'.2 (not_lt.mpr (by positivity))
 
-/-- **The diameter disc under the Möbius map.** A point `z` of `R[i]` lies outside the closed
-disc with diameter the segment between `a` and `b` exactly when its image under the Möbius map
-`z ↦ (z - a)/(b - z)` has negative real part. -/
+/-- *The diameter disc under the Möbius map.* A point {lean}`z` of $`R[i]` lies outside the closed
+disc with diameter the segment between {lean}`a` and {lean}`b` exactly when its image under the
+Möbius map $`z \mapsto (z - a)/(b - z)` has negative real part. -/
 theorem notMem_diameterDisc_iff_re_div_neg :
     z ∉ diameterDisc a b ↔ ((z - algebraMap R _ a) / (algebraMap R _ b - z)).re < 0 := by
   rw [mem_diameterDisc_iff_mul_add_sq_nonpos, not_le, re_div_sub_neg_iff]
 
-/-- The image `w` of `z` under the Möbius map `z ↦ (z - a)/(b - z)` satisfies `Re w < 0` and
-`(Im w)² < 3 (Re w)²` exactly when the power `D` of `z` with respect to the circle on the diameter
-is positive and `((b - a) Im z)² < 3 D²`. -/
+/-- The image $`w` of {lean}`z` under the Möbius map $`z \mapsto (z - a)/(b - z)` satisfies
+$`\operatorname{Re} w < 0` and $`(\operatorname{Im} w)^2 < 3 (\operatorname{Re} w)^2` exactly when
+the power $`D` of {lean}`z` with respect to the circle on the diameter is positive and
+$`((b - a) \operatorname{Im} z)^2 < 3 D^2`. -/
 private theorem div_sub_mem_sector_iff :
     (((z - algebraMap R _ a) / (algebraMap R _ b - z)).re < 0 ∧
       ((z - algebraMap R _ a) / (algebraMap R _ b - z)).im ^ 2 <
@@ -201,9 +210,9 @@ private theorem div_sub_mem_sector_iff :
   rw [re_div_sub, im_div_sub, div_pow, div_pow, neg_sq, mul_div_assoc',
     div_lt_div_iff_of_pos_right (pow_pos (sq_add_sq_pos_of_pos hD) 2)]
 
-/-- For a positive square root `s` of `3`, a point lies in one of the two discs of radius
-`|b - a|/s` centred at `(a + b)/2 ± (b - a)/(2s) i` exactly when its power `D` with respect to the
-circle on the diameter satisfies `D ≤ 0` or `3 D² ≤ ((b - a) Im z)²`. -/
+/-- For a positive square root {lean}`s` of $`3`, a point lies in one of the two discs of radius
+$`|b - a|/s` centred at $`(a + b)/2 \pm (b - a)/(2s) i` exactly when its power $`D` with respect to
+the circle on the diameter satisfies $`D \le 0` or $`3 D^2 \le ((b - a) \operatorname{Im} z)^2`. -/
 private theorem circumscribed_or_iff {s : R} (hs : 0 < s) (hs3 : s ^ 2 = 3) :
     ((z.re - (a + b) / 2) ^ 2 + (z.im - (b - a) / (2 * s)) ^ 2 ≤ (b - a) ^ 2 / 3 ∨
       (z.re - (a + b) / 2) ^ 2 + (z.im + (b - a) / (2 * s)) ^ 2 ≤ (b - a) ^ 2 / 3) ↔
@@ -239,19 +248,20 @@ private theorem circumscribed_or_iff {s : R} (hs : 0 < s) (hs3 : s ^ 2 = 3) :
   · rw [or_iff_right (not_le.mpr hD), ← sq_le_sq₀ (by positivity) (abs_nonneg _), sq_abs,
       mul_pow, hs3, mul_comm]
 
-/-- A point `z` of the circumscribed discs has power `D = (Re z - a)(Re z - b) + (Im z)²` with
-respect to the circle on the diameter satisfying `D ≤ 0` or `3 D² ≤ ((b - a) Im z)²`. Over a real
-closed field this characterizes the circumscribed discs
-(`mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le`). -/
+/-- A point {lean}`z` of the circumscribed discs has power
+$`D = (\operatorname{Re} z - a)(\operatorname{Re} z - b) + (\operatorname{Im} z)^2` with respect to
+the circle on the diameter satisfying $`D \le 0` or $`3 D^2 \le ((b - a) \operatorname{Im} z)^2`.
+Over a real closed field this characterizes the circumscribed discs
+({forward}`mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le`). -/
 theorem nonpos_or_three_mul_sq_le_of_mem_circumscribedDiscs (hz : z ∈ circumscribedDiscs a b) :
     (z.re - a) * (z.re - b) + z.im ^ 2 ≤ 0 ∨
       3 * ((z.re - a) * (z.re - b) + z.im ^ 2) ^ 2 ≤ (z.im * (b - a)) ^ 2 :=
   let ⟨_, hs, hs3, h⟩ := hz
   (circumscribed_or_iff hs hs3).mp h
 
-/-- The circumscribed discs lie in the closed disc of radius `(√3/2)|b - a|` about the midpoint
-`(a + b)/2`, the distance from the midpoint to the apices of the equilateral triangles on the
-segment between `a` and `b`. -/
+/-- The circumscribed discs lie in the closed disc of radius $`(\sqrt{3}/2)|b - a|` about the
+midpoint $`(a + b)/2`, the distance from the midpoint to the apices of the equilateral triangles on
+the segment between {lean}`a` and {lean}`b`. -/
 theorem sq_add_sq_le_of_mem_circumscribedDiscs (hz : z ∈ circumscribedDiscs a b) :
     (z.re - (a + b) / 2) ^ 2 + z.im ^ 2 ≤ 3 * ((b - a) / 2) ^ 2 := by
   have e : (z.re - (a + b) / 2) ^ 2 + z.im ^ 2 =
@@ -265,8 +275,8 @@ theorem sq_add_sq_le_of_mem_circumscribedDiscs (hz : z ∈ circumscribedDiscs a 
     nlinarith [sq_nonneg ((b - a) / 2), sq_nonneg (z.re - (a + b) / 2),
       mul_le_mul_of_nonneg_left hy (sq_nonneg (b - a))]
 
-/-- Two points of the circumscribed discs on the segment between `a` and `b` are at distance at
-most `√3 |b - a|`. -/
+/-- Two points of the circumscribed discs on the segment between {lean}`a` and {lean}`b` are at
+distance at most $`\sqrt{3} |b - a|`. -/
 theorem sub_sq_add_sub_sq_le_of_mem_circumscribedDiscs {w : QuadraticAlgebra R (-1) 0}
     (hz : z ∈ circumscribedDiscs a b) (hw : w ∈ circumscribedDiscs a b) :
     (z.re - w.re) ^ 2 + (z.im - w.im) ^ 2 ≤ 3 * (b - a) ^ 2 := by
@@ -281,9 +291,10 @@ section RealClosed
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 variable {a b : R} {z : QuadraticAlgebra R (-1) 0}
 
-/-- **Circumscribed discs without square roots.** Over a real closed field, a point `z` lies in
-the circumscribed discs exactly when its power `D = (Re z - a)(Re z - b) + (Im z)²` with respect
-to the circle on the diameter satisfies `D ≤ 0` or `3 D² ≤ ((b - a) Im z)²`. -/
+/-- *Circumscribed discs without square roots.* Over a real closed field, a point {lean}`z` lies in
+the circumscribed discs exactly when its power
+$`D = (\operatorname{Re} z - a)(\operatorname{Re} z - b) + (\operatorname{Im} z)^2` with respect to
+the circle on the diameter satisfies $`D \le 0` or $`3 D^2 \le ((b - a) \operatorname{Im} z)^2`. -/
 theorem mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le :
     z ∈ circumscribedDiscs a b ↔ (z.re - a) * (z.re - b) + z.im ^ 2 ≤ 0 ∨
       3 * ((z.re - a) * (z.re - b) + z.im ^ 2) ^ 2 ≤ (z.im * (b - a)) ^ 2 := by
@@ -296,11 +307,11 @@ theorem mem_circumscribedDiscs_iff_nonpos_or_three_mul_sq_le :
       norm_num at hs3
   exact ⟨_, hs, hs3, (circumscribed_or_iff hs hs3).mpr h⟩
 
-/-- **The circumscribed discs under the Möbius map.** Over a real closed field, a point `z` of
-`R[i]` lies outside the circumscribed discs on the segment between `a` and `b` exactly when its
-image `w` under the Möbius map `z ↦ (z - a)/(b - z)` satisfies `Re w < 0` and
-`(Im w)² < 3 (Re w)²`, that is, lies in the interior of the closed sector of half-angle `π/3`
-about the negative real axis. -/
+/-- *The circumscribed discs under the Möbius map.* Over a real closed field, a point {lean}`z` of
+$`R[i]` lies outside the circumscribed discs on the segment between {lean}`a` and {lean}`b` exactly
+when its image $`w` under the Möbius map $`z \mapsto (z - a)/(b - z)` satisfies
+$`\operatorname{Re} w < 0` and $`(\operatorname{Im} w)^2 < 3 (\operatorname{Re} w)^2`, that is, lies
+in the interior of the closed sector of half-angle $`\pi/3` about the negative real axis. -/
 theorem notMem_circumscribedDiscs_iff :
     z ∉ circumscribedDiscs a b ↔
       ((z - algebraMap R _ a) / (algebraMap R _ b - z)).re < 0 ∧
@@ -315,7 +326,7 @@ theorem diameterDisc_subset_circumscribedDiscs : diameterDisc a b ⊆ circumscri
     (Or.inl (mem_diameterDisc_iff_mul_add_sq_nonpos.mp hz))
 
 /-- Over a real closed field, the circumscribed discs meet the real line in the segment between
-`a` and `b`. -/
+{lean}`a` and {lean}`b`. -/
 @[simp]
 theorem algebraMap_mem_circumscribedDiscs_iff {x : R} :
     algebraMap R (QuadraticAlgebra R (-1) 0) x ∈ circumscribedDiscs a b ↔ x ∈ Set.uIcc a b := by

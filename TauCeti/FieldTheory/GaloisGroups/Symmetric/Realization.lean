@@ -11,24 +11,26 @@ import TauCeti.Algebra.Polynomial.ChineseRemainder
 import TauCeti.FieldTheory.Finite.FactorizationPattern
 import TauCeti.FieldTheory.GaloisGroups.Reduction
 
+set_option doc.verso true
+
 /-!
 # Symmetric groups as Galois groups over the rationals
 
-For every positive degree `n`, there is a monic integral polynomial of degree `n`, irreducible
-over `ℚ`, with full symmetric Galois group. For `n ≥ 2`, choose an irreducible reduction
-modulo `2`, factor degrees `(1, n - 1)` modulo `3`, and exactly one quadratic factor with
-all other degrees odd modulo `5`. The coefficientwise Chinese remainder theorem produces
-one polynomial with all three reductions. The reduction criterion then gives every
-permutation of its roots. Degree one is witnessed by `X`.
+For every positive degree $`n`, there is a monic integral polynomial of degree $`n`, irreducible
+over $`\mathbb{Q}`, with full symmetric Galois group. For $`n \ge 2`, choose an irreducible
+reduction modulo $`2`, factor degrees $`(1, n - 1)` modulo $`3`, and exactly one quadratic factor
+with all other degrees odd modulo $`5`. The coefficientwise Chinese remainder theorem produces one
+polynomial with all three reductions. The reduction criterion then gives every permutation of its
+roots. Degree one is witnessed by $`X`.
 
 The construction uses the finite-field factorization patterns and monic Chinese remainder
 lifting already provided by Tau Ceti, and the criterion
-`TauCeti.surjective_galActionHom_of_factorDegrees`.
+{name}`TauCeti.surjective_galActionHom_of_factorDegrees`.
 
 ## References
 
-* B. L. van der Waerden, *Algebra* I, §61.
-* J.-P. Serre, *Topics in Galois Theory*, second edition, §4.4.
+* B. L. van der Waerden, _Algebra_ I, §61.
+* J.-P. Serre, _Topics in Galois Theory_, second edition, §4.4.
 -/
 
 public section
@@ -39,7 +41,7 @@ namespace TauCeti
 
 attribute [local instance] Gal.splits_ℚ_ℂ
 
-/-- Every positive degree occurs for a monic integral polynomial irreducible over `ℚ`
+/-- Every positive degree occurs for a monic integral polynomial irreducible over $`\mathbb{Q}`
 with full symmetric Galois group. -/
 theorem exists_monic_int_polynomial_hasFullSymmetricGaloisGroup (n : ℕ) (hn : 1 ≤ n) :
     ∃ f : ℤ[X], f.Monic ∧ f.natDegree = n ∧

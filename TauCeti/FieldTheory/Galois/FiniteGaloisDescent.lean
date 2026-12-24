@@ -14,6 +14,9 @@ import TauCeti.FieldTheory.Normal.Closure
 import Mathlib.FieldTheory.SplittingField.IsSplittingField
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Galois descent along a directed union of fields
@@ -29,19 +32,19 @@ from the union over the chosen stage. The canonical multiplication map after bas
 an algebra equivalence, and field trace commutes with the inclusion of that stage.
 
 This is the finite-stage algebraic descent needed before taking trace-ideal estimates along
-an infinite cyclotomic tower; see Brinon–Conrad, *CMI summer school notes on p-adic Hodge theory*,
+an infinite cyclotomic tower; see Brinon–Conrad, _CMI summer school notes on p-adic Hodge theory_,
 §13.1 and Exercise 13.7.2.
 
 ## Main results
 
-* `TauCeti.isGalois_adjoin_simple_of_minpoly_mem_lifts`: Galois descent in a general tower.
-* `TauCeti.exists_isGalois_adjoin_simple_of_iSup_eq_top`: finite Galois descent with degree
+* {forward}`TauCeti.isGalois_adjoin_simple_of_minpoly_mem_lifts`: Galois descent in a general tower.
+* {forward}`TauCeti.exists_isGalois_adjoin_simple_of_iSup_eq_top`: finite Galois descent with degree
   preservation at all containing stages.
 
-The proofs use finite polynomial coefficient descent and linear disjointness from the
-corresponding intermediate-field modules. The associated scalar extension isomorphism is in
-`TauCeti.FieldTheory.IntermediateField.Adjoin.BaseChange`, and trace compatibility is in
-`TauCeti.FieldTheory.Trace`.
+The proofs use finite polynomial coefficient descent and linear disjointness from the corresponding
+intermediate-field modules. The associated scalar extension isomorphism is in
+{module -checked}`TauCeti.FieldTheory.IntermediateField.Adjoin.BaseChange`, and trace compatibility
+is in {module -checked}`TauCeti.FieldTheory.Trace`.
 -/
 
 public section

@@ -9,25 +9,32 @@ public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.FieldTheory.GaloisCohomology.Coefficients
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-`ℓ` subgroups of the absolute Galois group fix the `ℓ`-th roots of unity
+# Pro-$`\mathcal{l}` subgroups of the absolute Galois group fix the $`\mathcal{l}`-th roots of unity
 
-Let `K` be a field and `ℓ` a prime invertible in `K`. The absolute Galois group `G_K = Gal(Kˢ/K)`
-acts on the `ℓ`-th roots of unity `μ_ℓ(Kˢ)`, a group of order `ℓ`, through the cyclotomic
-character `G_K → (ℤ/ℓ)ˣ`. A pro-`ℓ` subgroup `P` of `G_K` has an `ℓ`-group as image in the group
-`(ℤ/ℓ)ˣ` of order `ℓ - 1`, so `P` acts trivially on `μ_ℓ`
-(`TauCeti.smul_kummerCoeff_eq_self_of_isProP`). In particular a Sylow pro-`ℓ` subgroup of `G_K`
-fixes `μ_ℓ`, so `μ_ℓ` is a trivial coefficient module of order `ℓ` for it; this is how the
-`ℓ`-cohomological dimension of `G_K` is computed on `μ_ℓ`.
+Let $`K` be a field and $`\mathcal{l}` a prime invertible in $`K`. The absolute Galois group
+$`G_K = \operatorname{Gal}(K^s/K)` acts on the $`\mathcal{l}`-th roots of unity
+$`\mu_{\mathcal{l}}(K^s)`, a group of order $`\mathcal{l}`, through the cyclotomic character
+$`G_K \to (\mathbb{Z}/\mathcal{l})^x`. A pro-$`\mathcal{l}` subgroup $`P` of $`G_K` has an
+$`\mathcal{l}`-group as image in the group $`(\mathbb{Z}/\mathcal{l})^x` of order
+$`\mathcal{l} - 1`, so $`P` acts trivially on $`\mu_{\mathcal{l}}`
+({forward}`TauCeti.smul_kummerCoeff_eq_self_of_isProP`). In particular a Sylow pro-$`\mathcal{l}`
+subgroup of $`G_K` fixes $`\mu_{\mathcal{l}}`, so $`\mu_{\mathcal{l}}` is a trivial coefficient
+module of order $`\mathcal{l}` for it; this is how the $`\mathcal{l}`-cohomological dimension of
+$`G_K` is computed on $`\mu_{\mathcal{l}}`.
 
 ## Main results
 
-* `TauCeti.smul_kummerCoeff_eq_self_of_isProP`: a pro-`ℓ` subgroup of `G_K` fixes `μ_ℓ(Kˢ)`.
+* {forward}`TauCeti.smul_kummerCoeff_eq_self_of_isProP`: a pro-$`\mathcal{l}` subgroup of $`G_K`
+  fixes $`\mu_{\mathcal{l}}(K^s)`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.3, proof of Prop. 12.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.3, proof of Prop. 12.
 -/
 
 public section
@@ -36,9 +43,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {ℓ : ℕ} [Fact ℓ.Prime]
 
-/-- **A pro-`ℓ` subgroup of `G_K` fixes the `ℓ`-th roots of unity**, for a prime `ℓ` invertible in
-`K`: its image under the cyclotomic character `G_K → (ℤ/ℓ)ˣ` is an `ℓ`-group in a group of order
-`ℓ - 1`, hence trivial. -/
+/-- *A pro-{lean}`ℓ` subgroup of $`G_K` fixes the {lean}`ℓ`-th roots of unity*, for a prime
+{lean}`ℓ` invertible in {lean}`K`: its image under the cyclotomic character
+$`G_K \to (\mathbb{Z}/\mathcal{l})^x` is an {lean}`ℓ`-group in a group of order $`\mathcal{l} - 1`,
+hence trivial. -/
 theorem smul_kummerCoeff_eq_self_of_isProP (hℓ : IsUnit (ℓ : K))
     {P : Subgroup (AbsoluteGaloisGroup K)} (hP : IsProP ℓ P) (g : P) (x : KummerCoeff K ℓ) :
     g • x = x := by

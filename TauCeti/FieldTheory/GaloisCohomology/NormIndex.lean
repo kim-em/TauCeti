@@ -8,19 +8,21 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.Cyclic
 public import TauCeti.RingTheory.Norm.Equiv
 
+set_option doc.verso true
+
 /-!
 # The Herbrand quotient as a norm index
 
-For a finite cyclic Galois extension `L/K`, Hilbert 90 and two-periodicity identify the
-Herbrand quotient of `Lˣ` with the index of `N(Lˣ)` in `Kˣ`. This is a numerical consequence
-of `TauCeti.cyclicNormQuotientEquiv` and `TauCeti.natCard_H2_units_eq_herbrandQuotient`;
+For a finite cyclic Galois extension $`L/K`, Hilbert 90 and two-periodicity identify the
+Herbrand quotient of $`L^x` with the index of $`N(L^x)` in $`K^x`. This is a numerical consequence
+of {name}`TauCeti.cyclicNormQuotientEquiv` and {name}`TauCeti.natCard_H2_units_eq_herbrandQuotient`;
 it does not use reciprocity or assume that the index equals the extension degree.
 For finite extensions of an algebraically closed field the quotient is one, since
 such an extension is isomorphic to the identity extension.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VIII, §4.
+* J.-P. Serre, _Local Fields_, Chapter VIII, §4.
 -/
 
 public noncomputable section

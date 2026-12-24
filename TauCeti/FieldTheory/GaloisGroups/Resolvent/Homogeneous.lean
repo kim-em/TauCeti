@@ -9,35 +9,38 @@ public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Spec
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of a resolvent with a homogeneous invariant
 
-If the invariant `Φ` of a resolvent specification is homogeneous of degree `m`, so is every
-element of its rename-orbit, and the coefficient of `X ^ k` in the universal resolvent is
-homogeneous of degree `m * ([Sₙ : H] - k)`. The integral orbit product rewrites that coefficient
-in the elementary symmetric polynomials, and it is therefore weighted homogeneous of the same
-weight once the variable `i`, which stands for `eᵢ₊₁`, is given the weight `i + 1`.
+If the invariant $`\Phi` of a resolvent specification is homogeneous of degree $`m`, so is every
+element of its rename-orbit, and the coefficient of $`X^k` in the universal resolvent is homogeneous
+of degree $`m \cdot ([S_n : H] - k)`. The integral orbit product rewrites that coefficient in the
+elementary symmetric polynomials, and it is therefore weighted homogeneous of the same weight once
+the variable $`i`, which stands for $`e_{i+1}`, is given the weight $`i + 1`.
 
 This grading is what makes a specialization at a sparse polynomial computable. Specializing at
-`f` substitutes the signed coefficients of `f` for the variables, so a variable whose coefficient
+$`f` substitutes the signed coefficients of $`f` for the variables, so a variable whose coefficient
 vanishes kills every monomial containing it, and the weight leaves only finitely many exponents
-of the surviving variables, each with an integral coefficient independent of `f`.
+of the surviving variables, each with an integral coefficient independent of $`f`.
 
 ## Main results
 
-* `MvPolynomial.isHomogeneous_universalResolvent_coeff`: the coefficients of the universal
+* {forward}`MvPolynomial.isHomogeneous_universalResolvent_coeff`: the coefficients of the universal
   resolvent of a homogeneous invariant are homogeneous.
-* `TauCeti.ResolventSpec.isWeightedHomogeneous_orbitProduct_coeff`: the coefficients of the
-  integral orbit product are weighted homogeneous for the weights `i + 1`.
+* {forward}`TauCeti.ResolventSpec.isWeightedHomogeneous_orbitProduct_coeff`: the coefficients of the
+  integral orbit product are weighted homogeneous for the weights $`i + 1`.
 -/
 
 public section
 
 namespace MvPolynomial
 
-/-- If `Φ` is homogeneous of degree `m`, the coefficient of `X ^ k` in its universal resolvent is
-homogeneous of degree `m` times the number of orbit elements left over. -/
+/-- If {lean}`Φ` is homogeneous of degree {lean}`m`, the coefficient of $`X^k` in its universal
+resolvent is homogeneous of degree {lean}`m` times the number of orbit elements left over. -/
 theorem isHomogeneous_universalResolvent_coeff {n : ℕ} {Φ : MvPolynomial (Fin n) ℤ} {m : ℕ}
     (hΦ : Φ.IsHomogeneous m) (k : ℕ) :
     ((universalResolvent Φ).coeff k).IsHomogeneous (m * ((renameOrbit Φ).card - k)) := by
@@ -52,10 +55,10 @@ namespace TauCeti.ResolventSpec
 
 open MvPolynomial
 
-/-- **The grading of the orbit product.** If the invariant of a specification is homogeneous of
-degree `m`, the coefficient of `X ^ k` in its integral orbit product is weighted homogeneous of
-weight `m * ([Sₙ : H] - k)`, the variable `i` having the weight `i + 1` of the elementary
-symmetric polynomial `eᵢ₊₁` it stands for. -/
+/-- *The grading of the orbit product.* If the invariant of a specification is homogeneous of
+degree {lean}`m`, the coefficient of $`X^k` in its integral orbit product is weighted homogeneous of
+weight $`m \cdot ([S_n : H] - k)`, the variable $`i` having the weight $`i + 1` of the elementary
+symmetric polynomial $`e_{i+1}` it stands for. -/
 theorem isWeightedHomogeneous_orbitProduct_coeff {n : ℕ} (spec : ResolventSpec n) {m : ℕ}
     (hΦ : spec.Φ.IsHomogeneous m) (k : ℕ) :
     (spec.orbitProduct.coeff k).IsWeightedHomogeneous (fun i : Fin n => (i : ℕ) + 1)

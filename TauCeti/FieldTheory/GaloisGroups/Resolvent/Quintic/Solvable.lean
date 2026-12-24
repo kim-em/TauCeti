@@ -9,18 +9,21 @@ public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Basic
 public import TauCeti.FieldTheory.GaloisGroups.Resolvent.Root
 
 import TauCeti.FieldTheory.GaloisGroups.Label
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of a quintic from its resolvent sextic
 
-Let `f` be a monic irreducible separable quintic over a field `F`.  The Galois group of `f` is
-solvable exactly when its permutation image on the five roots lies in a conjugate of the
-Frobenius group `F₂₀ = 5T3`.  The resolvent attached to
-`TauCeti.quinticF20Spec` detects exactly that containment: provided the specialized resolvent is
-separable, it has a root in `F` if and only if the image lies in a conjugate of `F₂₀`.
+Let $`f` be a monic irreducible separable quintic over a field $`F`. The Galois group of $`f` is
+solvable exactly when its permutation image on the five roots lies in a conjugate of the Frobenius
+group $`F_{20} = 5T_3`. The resolvent attached to {name}`TauCeti.quinticF20Spec` detects exactly
+that containment: provided the specialized resolvent is separable, it has a root in $`F` if and only
+if the image lies in a conjugate of $`F_{20}`.
 
 Thus a separable specialized resolvent has a root in the base field exactly when the polynomial
-Galois group is solvable.  Separability of `f` does not imply separability of the resolvent and
+Galois group is solvable.  Separability of $`f` does not imply separability of the resolvent and
 cannot replace that hypothesis: specialization can make distinct values of the six universal
 orbit elements collide.
 
@@ -30,15 +33,15 @@ the exact-stabilizer criterion used here.
 
 ## Main results
 
-* `TauCeti.exists_isRoot_specialize_quinticF20Spec_of_isSolvable`: a solvable Galois group gives
-  the `F₂₀` resolvent a root in the base field, with no hypothesis on the resolvent.
-* `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`: the Galois group of an
-  irreducible separable quintic is solvable exactly when its separable `F₂₀` resolvent has a
+* {forward}`TauCeti.exists_isRoot_specialize_quinticF20Spec_of_isSolvable`: a solvable Galois group
+  gives the $`F_{20}` resolvent a root in the base field, with no hypothesis on the resolvent.
+* {forward}`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`: the Galois group of
+  an irreducible separable quintic is solvable exactly when its separable $`F_{20}` resolvent has a
   root in the base field.
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991), Theorem 1.
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991), Theorem 1.
   The separability hypothesis here makes explicit the distinct-value condition used when a
   resolvent root is read as containment in an invariant's stabilizer.
 -/
@@ -53,12 +56,12 @@ universe u
 
 variable {F : Type u} [Field F] {f : F[X]}
 
-/-- **A solvable quintic Galois group gives the resolvent a root.** Let `f` be a monic irreducible
-separable quintic over a field. If the polynomial Galois group is solvable, then the
-specialization of Dummit's `F₂₀` resolvent has a root in the base field.
+/-- *A solvable quintic Galois group gives the resolvent a root.* Let {lean}`f` be a monic
+irreducible separable quintic over a field. If the polynomial Galois group is solvable, then the
+specialization of Dummit's $`F_{20}` resolvent has a root in the base field.
 
 Nothing is assumed about the resolvent here; the converse direction, in
-`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`, does assume its
+{forward}`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`, does assume its
 separability. -/
 theorem exists_isRoot_specialize_quinticF20Spec_of_isSolvable (hf : f.Monic) (hsep : f.Separable)
     (hirr : Irreducible f) (hdeg : f.natDegree = 5) (hsol : Group.IsSolvable f.Gal) :
@@ -72,8 +75,8 @@ theorem exists_isRoot_specialize_quinticF20Spec_of_isSolvable (hf : f.Monic) (hs
   exact quinticF20Spec.exists_isRoot_specialize_of_le_map_conj hf hdeg _ τ
     (by rwa [quinticF20Spec_H])
 
-/-- **The quintic resolvent solvability criterion.** Let `f` be a monic irreducible separable
-quintic over a field.  If the specialization of Dummit's `F₂₀` resolvent is separable, then
+/-- *The quintic resolvent solvability criterion.* Let {lean}`f` be a monic irreducible separable
+quintic over a field.  If the specialization of Dummit's $`F_{20}` resolvent is separable, then
 the polynomial Galois group is solvable if and only if that resolvent has a root in the base
 field. -/
 theorem isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec (hf : f.Monic)

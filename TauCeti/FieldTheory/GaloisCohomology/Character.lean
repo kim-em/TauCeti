@@ -7,29 +7,32 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.ConjugateSubgroups
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character of a quadratic field extension
 
-A quadratic extension `L/K`, together with an embedding `σ : L →ₐ[K] Kˢ`, cuts out an
-index-two open subgroup of `G_K`. Its index-two character gives a class
-`χ_{L/K} ∈ H¹(G_K, 𝔽₂)`. Although the subgroup is initially described using `σ`, quadratic
-fixing subgroups are normal and therefore independent of the embedding, so the resulting class is
-attached to the extension alone.
+A quadratic extension $`L/K`, together with an embedding $`\sigma` from $`L` to $`K^{s}` as
+$`K`-algebras, cuts out an index-two open subgroup of $`G_K`. Its index-two character gives a class
+$`\chi_{L/K} \in H^1(G_K, \mathbb{F}_2)`. Although the subgroup is initially described using
+$`\sigma`, quadratic fixing subgroups are normal and therefore independent of the embedding, so the
+resulting class is attached to the extension alone.
 
 This is the field-extension form of
-`OpenSubgroup.indexTwoCharacterClass`. It is the character used by the index-two exact
+{name}`OpenSubgroup.indexTwoCharacterClass`. It is the character used by the index-two exact
 sequence and by the norm-of-restriction formula for the Evens norm.
 
 ## Main definitions and results
 
-* `TauCeti.galoisCharacter`: the class `χ_{L/K} ∈ H¹(G_K, 𝔽₂)`.
-* `TauCeti.galoisCharacter_embedding_independent`: the class does not depend on the embedding of
-  `L` into `Kˢ`.
+* {forward}`TauCeti.galoisCharacter`: the class $`\chi_{L/K} \in H^1(G_K, \mathbb{F}_2)`.
+* {forward}`TauCeti.galoisCharacter_embedding_independent`: the class does not depend on the
+  embedding of $`L` into $`K^s`.
 
 ## Reference
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I,
   §§5–6.
 -/
 
@@ -44,8 +47,8 @@ universe u v
 variable (K : Type u) [Field K] (L : Type v) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K) [FiniteDimensional K L]
 
-/-- **The quadratic character `χ_{L/K}`.** It is the class in `H¹(G_K, 𝔽₂)` of the
-index-two character whose kernel is the subgroup fixing the embedded copy `σ(L)`. -/
+/-- *The quadratic character $`\chi_{L/K}`.* It is the class in $`H^1(G_K, \mathbb{F}_2)` of the
+index-two character whose kernel is the subgroup fixing the embedded copy $`\sigma(L)`. -/
 def galoisCharacter (hL : Module.finrank K L = 2) :
     continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)) :=
   (galoisSubgroup K L σ).indexTwoCharacterClass
@@ -59,7 +62,8 @@ theorem galoisCharacter_def (hL : Module.finrank K L = 2) :
         ((galoisSubgroup_index K L σ).trans hL) :=
   (rfl)
 
-/-- **The quadratic character is independent of the embedding** `L →ₐ[K] Kˢ`. -/
+/-- *The quadratic character is independent of the embedding* of $`L` into $`K^{s}` as
+$`K`-algebras. -/
 theorem galoisCharacter_embedding_independent
     (τ : L →ₐ[K] SeparableClosure K) (hL : Module.finrank K L = 2) :
     galoisCharacter K L σ hL = galoisCharacter K L τ hL := by

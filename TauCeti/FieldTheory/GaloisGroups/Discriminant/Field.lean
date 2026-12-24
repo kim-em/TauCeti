@@ -11,78 +11,88 @@ import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.FieldTheory.GaloisGroups.Orbits
 import TauCeti.FieldTheory.Kummer.Extension
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discriminant field `F(√disc f)`
+# The discriminant field $`F(\sqrt{\operatorname{disc}(f)})`
 
-Let `f` be a polynomial over a field `F` and let `E` be an extension of `F`. The **discriminant
-field** of `f` in `E` is the subfield of `E` generated over `F` by the square roots of
-`Polynomial.discr f` that lie in `E`. It is `TauCeti.discrField f E`, defined as the adjunction to
-`F` of the root set of `X ^ 2 - C f.discr` in `E`.
+Let $`f` be a polynomial over a field $`F` and let $`E` be an extension of $`F`. The *discriminant
+field* of $`f` in $`E` is the subfield of $`E` generated over $`F` by the square roots of
+$`\operatorname{discr}(f)` that lie in $`E`. It is {forward}`TauCeti.discrField` applied to $`f` and
+$`E`, defined as the adjunction to $`F` of the root set of $`X^2 - C(\operatorname{discr}(f))` in
+$`E`.
 
-Whenever `E` contains an element `δ` with `δ ^ 2 = discr f`, the definition collapses to the
-simple extension `F⟮δ⟯`, because the only other square root of the discriminant is `-δ`, and it
-is then a splitting field of `X ^ 2 - C f.discr` over `F`. A degree-sized root numbering provides
-such a square root through `TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`, with no monicity
-assumption. (When `E` contains no square root at all
-the root set is empty and the discriminant field is just `F`.) In particular the discriminant field
-does not depend on the numbering of the roots that `discrSqrt` is computed from, even though
-`discrSqrt` itself changes sign with it. From that description one reads off the two
-possibilities: `F⟮δ⟯` is `F` when `discr f` is a square in `F`, and a quadratic extension of `F`
-otherwise. Away from characteristic `2` it is moreover a Galois extension of `F`: when the
-discriminant is nonzero, `X ^ 2 - C f.discr` is separable, and when it is zero the discriminant
-field is `F`.
+Whenever $`E` contains an element $`\delta` with $`\delta^2 = \operatorname{discr}(f)`, the
+definition collapses to the simple extension $`F(\delta)`, because the only other square root of the
+discriminant is $`-\delta`, and it is then a splitting field of $`X^2 - C(\operatorname{discr}(f))`
+over $`F`. A degree-sized root numbering provides such a square root through
+{name}`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`, with no monicity assumption. (When $`E` contains
+no square root at all the root set is empty and the discriminant field is just $`F`.) In particular
+the discriminant field does not depend on the numbering of the roots that
+{name (full := TauCeti.discrSqrt)}`discrSqrt` is computed from, even though
+{name (full := TauCeti.discrSqrt)}`discrSqrt` itself changes sign with it. From that description one
+reads off the two possibilities: $`F(\delta)` is $`F` when $`\operatorname{discr}(f)` is a square in
+$`F`, and a quadratic extension of $`F` otherwise. Away from characteristic $`2` it is moreover a
+Galois extension of $`F`: when the discriminant is nonzero, $`X^2 - C(\operatorname{discr}(f))` is
+separable, and when it is zero the discriminant field is $`F`.
 
 The discriminant field is determined by the discriminant alone. The comparison theorem
-`TauCeti.fixedField_evenAutSubgroup` characterizes it additionally through the action on the roots
-of `f`: in a Galois splitting extension and away from characteristic `2`, the discriminant field is
-exactly the field fixed by the automorphisms that permute the roots of `f` evenly. That subgroup is
-`TauCeti.evenAutSubgroup f E`. The transformation law `AlgEquiv.map_discrSqrt` makes both
-inclusions short: an even automorphism fixes `δ`, and an odd one negates it, which is a genuine move
-because `δ ≠ 0` and `2 ≠ 0`.
+{forward}`TauCeti.fixedField_evenAutSubgroup` characterizes it additionally through the action on
+the roots of $`f`: in a Galois splitting extension and away from characteristic $`2`, the
+discriminant field is exactly the field fixed by the automorphisms that permute the roots of $`f`
+evenly. That subgroup is {forward}`TauCeti.evenAutSubgroup` of $`f` and $`E`. The transformation law
+{name}`AlgEquiv.map_discrSqrt` makes both inclusions short: an even automorphism fixes $`\delta`,
+and an odd one negates it, which is a genuine move because $`\delta \ne 0` and $`2 \ne 0`.
 
-For separable `f` of positive degree and away from characteristic `2`, the comparison reads
-factorizations over the discriminant field on the Galois image: in a splitting extension, `f`
-stays irreducible over its discriminant field exactly when the even permutations in the Galois
-image act transitively on the roots
-(`TauCeti.irreducible_map_discrField_iff`). Since all discriminant fields are splitting fields of
-`X ^ 2 - C f.discr`, whether `f` stays irreducible over one does not depend on the extension `E` in
-which it is taken (`TauCeti.irreducible_map_discrField_congr`). This is the datum that separates the
-cyclic quartic group from the dihedral one, whose even parts are respectively intransitive and
-transitive. The discriminant test of the previous file is recovered here as the statement that the
-discriminant field is trivial exactly when the Galois image is contained in the alternating group.
+For separable $`f` of positive degree and away from characteristic $`2`, the comparison reads
+factorizations over the discriminant field on the Galois image: in a splitting extension, $`f` stays
+irreducible over its discriminant field exactly when the even permutations in the Galois image act
+transitively on the roots ({forward}`TauCeti.irreducible_map_discrField_iff`). Since all
+discriminant fields are splitting fields of $`X^2 - C(\operatorname{discr}(f))`, whether $`f` stays
+irreducible over one does not depend on the extension $`E` in which it is taken
+({forward}`TauCeti.irreducible_map_discrField_congr`). This is the datum that separates the cyclic
+quartic group from the dihedral one, whose even parts are respectively intransitive and transitive.
+The discriminant test of the previous file is recovered here as the statement that the discriminant
+field is trivial exactly when the Galois image is contained in the alternating group.
 
 ## Main definitions
 
-* `TauCeti.discrField`: the subfield of `E` generated over `F` by the square roots of `discr f`.
-* `TauCeti.evenAutSubgroup`: the automorphisms of a splitting extension `E` over `F` that induce an
-  even permutation of the roots of `f`.
+* {forward}`TauCeti.discrField`: the subfield of $`E` generated over $`F` by the square roots of
+  $`\operatorname{discr}(f)`.
+* {forward}`TauCeti.evenAutSubgroup`: the automorphisms of a splitting extension $`E` over $`F` that
+  induce an even permutation of the roots of $`f`.
 
 ## Main results
 
-* `TauCeti.discrField_eq_adjoin_simple`: a square root `δ` of the discriminant generates the
-  discriminant field.
-* `TauCeti.isSplittingField_discrField`: if `E` contains a square root of the discriminant, the
-  discriminant field is a splitting field of `X ^ 2 - C f.discr`.
-* `TauCeti.discrField_map`: it is natural in the extension.
-* `TauCeti.discrField_baseChange`: after extending the base field, it is the compositum of the
-  new base field with the original discriminant field.
-* `TauCeti.discrField_eq_bot_iff`, `TauCeti.finrank_discrField_eq_two`: the discriminant field is
-  `F` exactly when the discriminant is a square, and has degree `2` otherwise.
-* `TauCeti.isGalois_discrField`: away from characteristic `2`, it is a Galois extension of `F`.
-* `TauCeti.irreducible_map_discrField_congr`: irreducibility over the discriminant field does not
-  depend on the extension in which the discriminant field is taken.
-* `TauCeti.fixedField_evenAutSubgroup`: **the comparison theorem**, that the discriminant field is
-  the fixed field of the even part of the Galois group, and `TauCeti.fixingSubgroup_discrField`:
-  conversely, the even part of the Galois group is the subgroup fixing the discriminant field.
-* `TauCeti.irreducible_map_discrField_iff`: `f` stays irreducible over the discriminant field
-  exactly when the even part of its Galois image is transitive on the roots.
-* `TauCeti.discrField_eq_bot_iff_range_le_alternatingGroup`,
-  `TauCeti.finrank_discrField_eq_two_iff`: the discriminant test, read on the discriminant field.
+* {forward}`TauCeti.discrField_eq_adjoin_simple`: a square root $`\delta` of the discriminant
+  generates the discriminant field.
+* {forward}`TauCeti.isSplittingField_discrField`: if $`E` contains a square root of the
+  discriminant, the discriminant field is a splitting field of $`X^2 - C(\operatorname{discr}(f))`.
+* {forward}`TauCeti.discrField_map`: it is natural in the extension.
+* {forward}`TauCeti.discrField_baseChange`: after extending the base field, it is the compositum of
+  the new base field with the original discriminant field.
+* {forward}`TauCeti.discrField_eq_bot_iff`, {forward}`TauCeti.finrank_discrField_eq_two`: the
+  discriminant field is $`F` exactly when the discriminant is a square, and has degree $`2`
+  otherwise.
+* {forward}`TauCeti.isGalois_discrField`: away from characteristic $`2`, it is a Galois extension of
+  $`F`.
+* {forward}`TauCeti.irreducible_map_discrField_congr`: irreducibility over the discriminant field
+  does not depend on the extension in which the discriminant field is taken.
+* {forward}`TauCeti.fixedField_evenAutSubgroup`: *the comparison theorem*, that the discriminant
+  field is the fixed field of the even part of the Galois group, and
+  {forward}`TauCeti.fixingSubgroup_discrField`: conversely, the even part of the Galois group is the
+  subgroup fixing the discriminant field.
+* {forward}`TauCeti.irreducible_map_discrField_iff`: $`f` stays irreducible over the discriminant
+  field exactly when the even part of its Galois image is transitive on the roots.
+* {forward}`TauCeti.discrField_eq_bot_iff_range_le_alternatingGroup`,
+  {forward}`TauCeti.finrank_discrField_eq_two_iff`: the discriminant test, read on the discriminant
+  field.
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], §6.3.
+* {cite "cohen1993"}[H. Cohen, _A Course in Computational Algebraic Number Theory_], §6.3.
 -/
 
 public section
@@ -101,15 +111,16 @@ variable {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
 
 variable {f : F[X]}
 
-/-- **The discriminant field of `f` in `E`**: the subfield of `E` generated over `F` by the square
-roots of `Polynomial.discr f` that lie in `E`. If `E` contains such a square root this is a
-splitting field of `X ^ 2 - C f.discr` over `F` (`TauCeti.isSplittingField_discrField`); if it
-contains none, the root set is empty and the discriminant field is `F` itself.
+/-- *The discriminant field of {lean}`f` in {lean}`E`*: the subfield of {lean}`E` generated over
+{lean}`F` by the square roots of {lean}`Polynomial.discr f` that lie in {lean}`E`. If {lean}`E`
+contains such a square root this is a splitting field of {lean}`X ^ 2 - C f.discr` over {lean}`F`
+({forward}`TauCeti.isSplittingField_discrField`); if it contains none, the root set is empty and the
+discriminant field is {lean}`F` itself.
 
-`TauCeti.discrField_eq_adjoin_simple` describes it as `F⟮δ⟯` for any square root `δ` of the
-discriminant in `E`. Stating it as an adjunction of the whole root set instead of a simple
-extension keeps it independent of the choice of square root, hence of the numbering of the roots of
-`f` that `TauCeti.discrSqrt` is computed from. -/
+{forward}`TauCeti.discrField_eq_adjoin_simple` describes it as $`F(\delta)` for any square root
+$`\delta` of the discriminant in {lean}`E`. Stating it as an adjunction of the whole root set
+instead of a simple extension keeps it independent of the choice of square root, hence of the
+numbering of the roots of {lean}`f` that {name}`TauCeti.discrSqrt` is computed from. -/
 noncomputable def discrField (f : F[X]) (E : Type v) [Field E] [Algebra F E] :
     IntermediateField F E :=
   IntermediateField.adjoin F ((X ^ 2 - C f.discr).rootSet E)
@@ -119,21 +130,22 @@ theorem discrField_def :
     discrField f E = IntermediateField.adjoin F ((X ^ 2 - C f.discr).rootSet E) :=
   (rfl)
 
-/-- Any square root of the discriminant in `E` generates the discriminant field. -/
+/-- Any square root of the discriminant in {lean}`E` generates the discriminant field. -/
 theorem discrField_eq_adjoin_simple {δ : E} (hδ : δ ^ 2 = algebraMap F E f.discr) :
     discrField f E = F⟮δ⟯ :=
   IntermediateField.adjoin_rootSet_X_pow_two_sub_C hδ
 
-/-- If `E` contains a square root of the discriminant, then the discriminant field is a splitting
-field of `X ^ 2 - C f.discr` over `F`; `Polynomial.IsSplittingField.algEquiv` therefore identifies
-it with the abstract splitting field of that polynomial. -/
+/-- If {lean}`E` contains a square root of the discriminant, then the discriminant field is a
+splitting field of {lean}`X ^ 2 - C f.discr` over {lean}`F`;
+{name}`Polynomial.IsSplittingField.algEquiv` therefore identifies it with the abstract splitting
+field of that polynomial. -/
 theorem isSplittingField_discrField {δ : E} (hδ : δ ^ 2 = algebraMap F E f.discr) :
     IsSplittingField F (discrField f E) (X ^ 2 - C f.discr) :=
   IntermediateField.adjoin_rootSet_isSplittingField (Polynomial.splits_map_X_pow_two_sub_C hδ)
 
-/-- **Naturality in the extension.** An `F`-isomorphism of extensions carries the discriminant
-field of `f` in one to the discriminant field of `f` in the other. Taking `E' = E` it says that
-every `F`-automorphism of `E` maps the discriminant field onto itself. -/
+/-- *Naturality in the extension.* An {lean}`F`-isomorphism of extensions carries the discriminant
+field of {lean}`f` in one to the discriminant field of {lean}`f` in the other. Taking $`E' = E` it
+says that every {lean}`F`-automorphism of {lean}`E` maps the discriminant field onto itself. -/
 @[simp]
 theorem discrField_map {E' : Type w} [Field E'] [Algebra F E'] (ψ : E ≃ₐ[F] E') :
     (discrField f E).map ψ.toAlgHom = discrField f E' := by
@@ -144,12 +156,12 @@ theorem discrField_map {E' : Type w} [Field E'] [Algebra F E'] (ψ : E ≃ₐ[F]
     exact Polynomial.rootSet_mapsTo ψ.toAlgHom hx
   · exact ⟨ψ.symm y, Polynomial.rootSet_mapsTo ψ.symm.toAlgHom hy, ψ.apply_symm_apply y⟩
 
-/-- **Base change of the discriminant field.** In a tower `E / K / F`, the discriminant field of
-`f` after extending scalars from `F` to `K` is the compositum in `E` of `K` with the original
-discriminant field. Since a field extension preserves polynomial degree, no hypothesis on `f` is
-needed. When `E` contains a square root of `f.discr` and the image of `f.discr` remains a
-nonsquare in `K`, the base-changed field is still quadratic over `K` by
-`TauCeti.finrank_discrField_baseChange_eq_two`. -/
+/-- *Base change of the discriminant field.* In a tower $`E / K / F`, the discriminant field of
+{lean}`f` after extending scalars from {lean}`F` to {lean}`K` is the compositum in {lean}`E` of
+{lean}`K` with the original discriminant field. Since a field extension preserves polynomial degree,
+no hypothesis on {lean}`f` is needed. When {lean}`E` contains a square root of {lean}`f.discr` and
+the image of {lean}`f.discr` remains a nonsquare in {lean}`K`, the base-changed field is still
+quadratic over {lean}`K` by {forward}`TauCeti.finrank_discrField_baseChange_eq_two`. -/
 theorem discrField_baseChange {K : Type w} [Field K] [Algebra F K] [Algebra K E]
     [IsScalarTower F K E] :
     discrField (f.map (algebraMap F K)) E =
@@ -166,7 +178,7 @@ theorem discrField_baseChange {K : Type w} [Field K] [Algebra F K] [Algebra K E]
   rw [discrField, discrField, Polynomial.discr_map_of_natDegree_eq _ hdeg, hroots,
     IntermediateField.adjoin_adjoin_right]
 
-/-- **The trivial case.** Once `E` contains a square root of the discriminant, the discriminant
+/-- *The trivial case.* Once {lean}`E` contains a square root of the discriminant, the discriminant
 field is the base field exactly when the discriminant is a square in the base field. -/
 theorem discrField_eq_bot_iff {δ : E} (hδ : δ ^ 2 = algebraMap F E f.discr) :
     discrField f E = ⊥ ↔ IsSquare f.discr := by
@@ -189,7 +201,7 @@ theorem finrank_discrField_eq_one_iff {δ : E} (hδ : δ ^ 2 = algebraMap F E f.
     Module.finrank F (discrField f E) = 1 ↔ IsSquare f.discr :=
   IntermediateField.finrank_eq_one_iff.trans (discrField_eq_bot_iff hδ)
 
-/-- **The quadratic case.** When the discriminant is not a square in the base field, the
+/-- *The quadratic case.* When the discriminant is not a square in the base field, the
 discriminant field is a quadratic extension of it. -/
 theorem finrank_discrField_eq_two {δ : E} (hδ : δ ^ 2 = algebraMap F E f.discr)
     (hsq : ¬ IsSquare f.discr) : Module.finrank F (discrField f E) = 2 := by
@@ -208,10 +220,10 @@ theorem finrank_discrField_eq_two {δ : E} (hδ : δ ^ 2 = algebraMap F E f.disc
   rw [hrank]
   omega
 
-/-- If `E` contains a square root of the discriminant and the discriminant remains a nonsquare
-after extending scalars from `F` to `K`, then the compositum of `K` with the original
-discriminant field is quadratic over `K`. This is the quadratic, nonsplit case of
-`TauCeti.discrField_baseChange`. -/
+/-- If {lean}`E` contains a square root of the discriminant and the discriminant remains a nonsquare
+after extending scalars from {lean}`F` to {lean}`K`, then the compositum of {lean}`K` with the
+original discriminant field is quadratic over {lean}`K`. This is the quadratic, nonsplit case of
+{name}`TauCeti.discrField_baseChange`. -/
 theorem finrank_discrField_baseChange_eq_two {K : Type w} [Field K] [Algebra F K] [Algebra K E]
     [IsScalarTower F K E] {δ : E} (hδ : δ ^ 2 = algebraMap F E f.discr)
     (hsq : ¬ IsSquare ((algebraMap F K) f.discr)) :
@@ -225,13 +237,13 @@ theorem finrank_discrField_baseChange_eq_two {K : Type w} [Field K] [Algebra F K
     exact hδ
   · rwa [Polynomial.discr_map_of_natDegree_eq _ hdeg]
 
-/-- Away from characteristic `2`, the discriminant field of a polynomial is a Galois extension of
-the base field. When `E` contains a square root of a nonzero discriminant, the discriminant field
-is the splitting field of `X ^ 2 - C f.discr`, which is separable because the discriminant is
-nonzero and `2` is invertible. For zero discriminant it is the base field itself, and so it is when
-the ambient extension contains no square root of the discriminant, since the root set is then
-empty. For a monic polynomial, `Polynomial.Monic.discr_ne_zero_iff` reads the nonvanishing of the
-discriminant as separability of `f`. -/
+/-- Away from characteristic $`2`, the discriminant field of a polynomial is a Galois extension of
+the base field. When {lean}`E` contains a square root of a nonzero discriminant, the discriminant
+field is the splitting field of {lean}`X ^ 2 - C f.discr`, which is separable because the
+discriminant is nonzero and $`2` is invertible. For zero discriminant it is the base field itself,
+and so it is when the ambient extension contains no square root of the discriminant, since the root
+set is then empty. For a monic polynomial, {name}`Polynomial.Monic.discr_ne_zero_iff` reads the
+nonvanishing of the discriminant as separability of {lean}`f`. -/
 theorem isGalois_discrField (hchar : ringChar F ≠ 2) : IsGalois F (discrField f E) := by
   by_cases hδ : ∃ δ : E, δ ^ 2 = algebraMap F E f.discr
   · obtain ⟨δ, hδ⟩ := hδ
@@ -249,11 +261,11 @@ theorem isGalois_discrField (hchar : ringChar F ≠ 2) : IsGalois F (discrField 
     rw [discrField_def, hempty, IntermediateField.adjoin_empty]
     infer_instance
 
-/-- **Irreducibility over the discriminant field does not depend on the ambient extension.** If
-`E` and `E'` both contain a square root of the discriminant of `f`, then a polynomial `g` is
-irreducible over the discriminant field of `f` in `E` exactly when it is irreducible over the
-discriminant field of `f` in `E'`: both are splitting fields of `X ^ 2 - C f.discr`, hence
-isomorphic over `F`. -/
+/-- *Irreducibility over the discriminant field does not depend on the ambient extension.* If
+{lean}`E` and {lean}`E'` both contain a square root of the discriminant of {lean}`f`, then a
+polynomial {lean}`g` is irreducible over the discriminant field of {lean}`f` in {lean}`E` exactly
+when it is irreducible over the discriminant field of {lean}`f` in {lean}`E'`: both are splitting
+fields of {lean}`X ^ 2 - C f.discr`, hence isomorphic over {lean}`F`. -/
 theorem irreducible_map_discrField_congr {E' : Type w} [Field E'] [Algebra F E'] {δ : E}
     {δ' : E'} (hδ : δ ^ 2 = algebraMap F E f.discr) (hδ' : δ' ^ 2 = algebraMap F E' f.discr)
     (g : F[X]) :
@@ -272,9 +284,10 @@ section Galois
 variable [Fact ((f.map (algebraMap F E)).Splits)]
 
 open scoped Classical in
-/-- **The even part of the Galois group.** For a splitting extension `E` of `f` over `F`, this is
-the subgroup of automorphisms of `E` over `F` that permute the roots of `f` evenly. It is the
-kernel of the sign of the root action, hence a normal subgroup of index at most two. -/
+/-- *The even part of the Galois group.* For a splitting extension {lean}`E` of {lean}`f` over
+{lean}`F`, this is the subgroup of automorphisms of {lean}`E` over {lean}`F` that permute the roots
+of {lean}`f` evenly. It is the kernel of the sign of the root action, hence a normal subgroup of
+index at most two. -/
 noncomputable def evenAutSubgroup (f : F[X]) (E : Type v) [Field E] [Algebra F E]
     [Fact ((f.map (algebraMap F E)).Splits)] : Subgroup (E ≃ₐ[F] E) :=
   ((alternatingGroup (f.rootSet E)).comap (Gal.galActionHom f E)).comap (Gal.restrict f E)
@@ -288,9 +301,9 @@ theorem mem_evenAutSubgroup {ϕ : E ≃ₐ[F] E} :
     Gal.sign_galActionHom]
 
 open scoped Classical in
-/-- The even part of the Galois group is the subgroup fixing the root-difference product.
-Both inclusions are the transformation law `AlgEquiv.map_discrSqrt`: an even automorphism fixes the
-product, and an odd one negates it, which moves it because it is nonzero and `2 ≠ 0`. -/
+/-- The even part of the Galois group is the subgroup fixing the root-difference product. Both
+inclusions are the transformation law {name}`AlgEquiv.map_discrSqrt`: an even automorphism fixes the
+product, and an odd one negates it, which moves it because it is nonzero and $`2 \ne 0`. -/
 theorem evenAutSubgroup_eq_fixingSubgroup (hchar : ringChar F ≠ 2)
     (e : Fin f.natDegree ≃ f.rootSet E) :
     evenAutSubgroup f E = IntermediateField.fixingSubgroup F⟮discrSqrt e⟯ := by
@@ -321,10 +334,10 @@ theorem evenAutSubgroup_eq_fixingSubgroup (hchar : ringChar F ≠ 2)
         linear_combination -hfix
       exact (mul_eq_zero.mp hdouble).resolve_left h2
 
-/-- **The comparison theorem, from the other side.** Away from characteristic `2`, the
+/-- *The comparison theorem, from the other side.* Away from characteristic $`2`, the
 automorphisms of a splitting extension that fix the discriminant field of a separable
 polynomial are exactly those acting on its roots by an even permutation. Unlike
-`TauCeti.fixedField_evenAutSubgroup`, this needs no normality of the extension. -/
+{forward}`TauCeti.fixedField_evenAutSubgroup`, this needs no normality of the extension. -/
 theorem fixingSubgroup_discrField (hsep : f.Separable) (hchar : ringChar F ≠ 2) :
     (discrField f E).fixingSubgroup = evenAutSubgroup f E := by
   obtain ⟨e⟩ : Nonempty (Fin f.natDegree ≃ f.rootSet E) :=
@@ -338,7 +351,7 @@ theorem fixingSubgroup_discrField (hsep : f.Separable) (hchar : ringChar F ≠ 2
     evenAutSubgroup_eq_fixingSubgroup hchar e]
 
 open scoped Classical in
-/-- **The comparison theorem.** In a Galois splitting extension, and away from characteristic `2`,
+/-- *The comparison theorem.* In a Galois splitting extension, and away from characteristic $`2`,
 the discriminant field of a separable polynomial is the field fixed by the automorphisms
 acting on the roots by an even permutation. -/
 theorem fixedField_evenAutSubgroup [IsGalois F E] (hsep : f.Separable)
@@ -348,8 +361,8 @@ theorem fixedField_evenAutSubgroup [IsGalois F E] (hsep : f.Separable)
 
 open scoped Classical in
 /-- In a normal splitting extension, the even part of the automorphism group acts transitively on
-the roots exactly when the even permutations in the Galois image do. The root action maps the
-former onto the latter, because every element of `f.Gal` lifts to an automorphism of `E`. -/
+the roots exactly when the even permutations in the Galois image do. The root action maps the former
+onto the latter, because every element of {lean}`f.Gal` lifts to an automorphism of {lean}`E`. -/
 theorem isPretransitive_evenAutSubgroup_iff [Normal F E] :
     MulAction.IsPretransitive (evenAutSubgroup f E) (f.rootSet E) ↔
       MulAction.IsPretransitive
@@ -367,13 +380,13 @@ theorem isPretransitive_evenAutSubgroup_iff [Normal F E] :
     exact ⟨⟨σ, hπ⟩, rfl⟩
 
 open scoped Classical in
-/-- **Irreducibility over the discriminant field.** In a splitting extension, and away from
-characteristic `2`, a separable polynomial of positive degree stays irreducible over its
+/-- *Irreducibility over the discriminant field.* In a splitting extension, and away from
+characteristic $`2`, a separable polynomial of positive degree stays irreducible over its
 discriminant field exactly when the even permutations in its Galois image act transitively on its
 roots.
 
-By `TauCeti.irreducible_map_discrField_congr`, the left-hand side is the same for the discriminant
-field taken in any extension containing a square root of the discriminant. -/
+By {name}`TauCeti.irreducible_map_discrField_congr`, the left-hand side is the same for the
+discriminant field taken in any extension containing a square root of the discriminant. -/
 theorem irreducible_map_discrField_iff (hsep : f.Separable)
     (hchar : ringChar F ≠ 2) (hdeg : 0 < f.natDegree) :
     Irreducible (f.map (algebraMap F (discrField f E))) ↔
@@ -395,7 +408,7 @@ theorem irreducible_map_discrField_iff (hsep : f.Separable)
     Equiv.isPretransitive_inf_alternatingGroup_map_permCongrHom_iff]
 
 open scoped Classical in
-/-- **The discriminant test, read on the discriminant field.** The discriminant field is trivial
+/-- *The discriminant test, read on the discriminant field.* The discriminant field is trivial
 exactly when the Galois image consists of even permutations of the roots. -/
 theorem discrField_eq_bot_iff_range_le_alternatingGroup
     (hsep : f.Separable) (hchar : ringChar F ≠ 2) :

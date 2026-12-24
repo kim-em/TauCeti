@@ -16,47 +16,53 @@ import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.Logic.Equiv.Basic
 import TauCeti.Logic.Equiv.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled finite Galois sets
 
-`TauCeti.GaloisSet K n` is an action of the Galois group of `SeparableClosure K` on
-`Fin n`, specified by a permutation representation with open kernel. The labels retain
-the multiplicities needed when counting étale algebras by their Galois actions.
+{forward}`TauCeti.GaloisSet` applied to $`K` and $`n` is an action of the Galois group of
+the separable closure {name}`SeparableClosure` of $`K` on {forward_lean}`Fin n`, specified by a
+permutation representation with open kernel. The labels retain the multiplicities needed when
+counting étale algebras by their Galois actions.
 
-The stabilizer of each point is open, its fixed field is finite over `K`, and its degree
-is the orbit size. In particular, a nonempty labelled action is transitive exactly when
-the fixed field of a point stabilizer has degree `n`; one of size two is transitive unless it is
-trivial (`TauCeti.GaloisSet.isTransitive_or_eq_trivial`). These results use Mathlib's infinite
-Galois correspondence and orbit–stabilizer theorem. The conversion from continuous finite
-actions uses `TauCeti.isOpen_ker_toPermHom`.
+The stabilizer of each point is open, its fixed field is finite over $`K`, and its degree is the
+orbit size. In particular, a nonempty labelled action is transitive exactly when the fixed field of
+a point stabilizer has degree $`n`; one of size two is transitive unless it is trivial
+({forward}`TauCeti.GaloisSet.isTransitive_or_eq_trivial`). These results use Mathlib's infinite
+Galois correspondence and orbit–stabilizer theorem. The conversion from continuous finite actions
+uses {name}`TauCeti.isOpen_ker_toPermHom`.
 
-A family of Galois sets combines along a block labelling `Fin n ≃ Σ i, Fin (d i)` into a
-disjoint-union Galois set (`TauCeti.GaloisSet.sigma`) preserving point stabilizers on each block
-(`TauCeti.GaloisSet.stabilizer_sigma_symm_apply`); conversely, an action preserving the blocks
-restricts to each block (`TauCeti.GaloisSet.restrictBlock`,
-`TauCeti.GaloisSet.sigma_restrictBlock`, `TauCeti.GaloisSet.restrictBlock_sigma`,
-`TauCeti.GaloisSet.stabilizer_restrictBlock`,
-`TauCeti.GaloisSet.isTransitive_restrictBlock_iff`,
-`TauCeti.GaloisSet.isTransitive_restrictBlock_of_injective`).
+A family of Galois sets combines along a block labelling
+$`\operatorname{Fin}(n) \simeq \Sigma_i \operatorname{Fin}(d(i))` into a disjoint-union Galois set
+({forward}`TauCeti.GaloisSet.sigma`) preserving point stabilizers on each block
+({forward}`TauCeti.GaloisSet.stabilizer_sigma_symm_apply`); conversely, an action preserving the
+blocks restricts to each block ({forward}`TauCeti.GaloisSet.restrictBlock`,
+{forward}`TauCeti.GaloisSet.sigma_restrictBlock`, {forward}`TauCeti.GaloisSet.restrictBlock_sigma`,
+{forward}`TauCeti.GaloisSet.stabilizer_restrictBlock`,
+{forward}`TauCeti.GaloisSet.isTransitive_restrictBlock_iff`,
+{forward}`TauCeti.GaloisSet.isTransitive_restrictBlock_of_injective`).
 
-Conversely, an open subgroup `H` of index `n` and a labelling `Fin n ≃ G ⧸ H` of its cosets
-give a transitive Galois set (`TauCeti.GaloisSet.ofQuotient`). For a subextension `L` of degree
-`n` and a label `i`, the transitive Galois sets in which `i` has stabilizer fixed field `L` are
-the labellings sending `i` to the trivial coset of the fixing subgroup of `L`, so there are
-`(n - 1)!` of them (`TauCeti.GaloisSet.natCard_isTransitive_fixedField_stabilizer_eq`). Summing
-over `L`, any weight of the fixed field of `i`, summed over transitive Galois sets of size `n`, is
-`(n - 1)!` times its sum over the subextensions of degree `n`
-(`TauCeti.GaloisSet.tsum_isTransitive`).
+Conversely, an open subgroup $`H` of index $`n` and a labelling
+$`\operatorname{Fin}(n) \simeq G / H` of its cosets give a transitive Galois set
+({forward}`TauCeti.GaloisSet.ofQuotient`). For a subextension $`L` of degree $`n` and a label $`i`,
+the transitive Galois sets in which $`i` has stabilizer fixed field $`L` are the labellings sending
+$`i` to the trivial coset of the fixing subgroup of $`L`, so there are $`(n - 1)!` of them
+({forward}`TauCeti.GaloisSet.natCard_isTransitive_fixedField_stabilizer_eq`). Summing over $`L`, any
+weight of the fixed field of $`i`, summed over transitive Galois sets of size $`n`, is $`(n - 1)!`
+times its sum over the subextensions of degree $`n`
+({forward}`TauCeti.GaloisSet.tsum_isTransitive`).
 
-Only a field structure on `K` is needed here; valuations enter when assigning discriminant
+Only a field structure on $`K` is needed here; valuations enter when assigning discriminant
 weights to these actions.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density
   of number field discriminants*, IMRN 2007, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021.
 -/
 
 public section
@@ -67,7 +73,7 @@ namespace TauCeti
 
 universe u
 
-/-- A labelled Galois set of size `n` is a permutation representation of the Galois group
+/-- A labelled Galois set of size {lean}`n` is a permutation representation of the Galois group
 of the separable closure with open kernel in the Krull topology. -/
 abbrev GaloisSet (K : Type u) [Field K] (n : ℕ) : Type u :=
   {ρ : (SeparableClosure K ≃ₐ[K] SeparableClosure K) →* Equiv.Perm (Fin n) //
@@ -84,7 +90,7 @@ theorem ext {ρ τ : GaloisSet K n}
   Subtype.ext <| MonoidHom.ext fun σ ↦ Equiv.ext (h σ)
 
 /-- The action associated to a labelled Galois set. Install it locally with
-`letI := ρ.mulAction` to use the group-action API. -/
+{tactic}`letI := ρ.mulAction` to use the group-action API. -/
 abbrev mulAction (ρ : GaloisSet K n) :
     MulAction (SeparableClosure K ≃ₐ[K] SeparableClosure K) (Fin n) :=
   MulAction.compHom (Fin n) ρ.val
@@ -111,7 +117,7 @@ theorem continuousSMul (ρ : GaloisSet K n) :
   let := ρ.mulAction
   exact continuousSMul_iff_stabilizer_isOpen.mpr ρ.isOpen_stabilizer
 
-/-- Construct a labelled Galois set from a continuous action on `Fin n` with its discrete
+/-- Construct a labelled Galois set from a continuous action on {lean}`Fin n` with its discrete
 topology. -/
 def ofMulAction [MulAction (SeparableClosure K ≃ₐ[K] SeparableClosure K) (Fin n)]
     [ContinuousSMul (SeparableClosure K ≃ₐ[K] SeparableClosure K) (Fin n)] :
@@ -148,7 +154,7 @@ theorem fixingSubgroup_fixedField_stabilizer (ρ : GaloisSet K n) (i : Fin n) :
   let := ρ.mulAction
   exact IntermediateField.fixingSubgroup_fixedField_of_isOpen (ρ.isOpen_stabilizer i)
 
-/-- The field fixed by a point stabilizer is a finite extension of `K`. -/
+/-- The field fixed by a point stabilizer is a finite extension of {lean}`K`. -/
 theorem finiteDimensional_fixedField_stabilizer (ρ : GaloisSet K n) (i : Fin n) :
     letI := ρ.mulAction
     FiniteDimensional K (IntermediateField.fixedField
@@ -184,7 +190,7 @@ theorem finrank_fixedField_stabilizer_eq_card_fiber (ρ : GaloisSet K n)
   rw [Quotient.eq'', MulAction.orbitRel_apply]
 
 /-- Transitivity of a labelled Galois set means pretransitivity of its associated action.
-As with `MulAction.IsPretransitive`, this holds vacuously for the empty set. -/
+As with {name}`MulAction.IsPretransitive`, this holds vacuously for the empty set. -/
 def IsTransitive (ρ : GaloisSet K n) : Prop :=
   letI := ρ.mulAction
   MulAction.IsPretransitive (SeparableClosure K ≃ₐ[K] SeparableClosure K) (Fin n)
@@ -203,7 +209,7 @@ theorem isTransitive_iff (ρ : GaloisSet K n) :
   let := ρ.mulAction
   exact MulAction.isPretransitive_iff _ _
 
-/-- A transitive Galois set has a degree-`n` fixed field at every point stabilizer. -/
+/-- A transitive Galois set has a degree-{lean}`n` fixed field at every point stabilizer. -/
 theorem finrank_fixedField_stabilizer_of_isTransitive (ρ : GaloisSet K n)
     (hρ : ρ.IsTransitive) (i : Fin n) :
     letI := ρ.mulAction
@@ -258,8 +264,8 @@ theorem fixedField_stabilizer_trivial (i : Fin n) :
     simp [MulAction.mem_stabilizer_iff]
   rw [hstab, InfiniteGalois.fixedField_bot]
 
-/-- A labelled Galois set of size two is either transitive or trivial: a permutation of `Fin 2`
-that moves one label exchanges the two. -/
+/-- A labelled Galois set of size two is either transitive or trivial: a permutation of
+{lean}`Fin 2` that moves one label exchanges the two. -/
 theorem isTransitive_or_eq_trivial (ρ : GaloisSet K 2) : ρ.IsTransitive ∨ ρ = trivial K 2 := by
   have key : ∀ (e : Equiv.Perm (Fin 2)) (i a b : Fin 2), e i ≠ i → a ≠ b → e a = b := by decide
   refine or_iff_not_imp_left.2 fun hρ ↦ ext fun σ i ↦ by_contra fun h ↦ hρ ?_
@@ -268,7 +274,7 @@ theorem isTransitive_or_eq_trivial (ρ : GaloisSet K 2) : ρ.IsTransitive ∨ ρ
   · exact ⟨1, by simp [hab]⟩
   · exact ⟨σ, key _ i a b h hab⟩
 
-/-- Disjoint union of a family of Galois sets, labelled along `b : Fin n ≃ Σ i, Fin (d i)`. -/
+/-- Disjoint union of a family of Galois sets, labelled along {lean}`b : Fin n ≃ Σ i, Fin (d i)`. -/
 def sigma {ι : Type*} {d : ι → ℕ} (b : Fin n ≃ Σ i, Fin (d i))
     (ρ : ∀ i, GaloisSet K (d i)) : GaloisSet K n :=
   ⟨b.symm.permCongrHom.toMonoidHom.comp
@@ -290,8 +296,8 @@ theorem sigma_val_apply {ι : Type*} {d : ι → ℕ} (b : Fin n ≃ Σ i, Fin (
     (sigma b ρ).val σ j = b.symm ⟨(b j).1, (ρ (b j).1).val σ (b j).2⟩ :=
   (rfl)
 
-/-- Labelling a disjoint union of Galois sets along `b` is equivariant with respect to the sigma
-action on the blocks. -/
+/-- Labelling a disjoint union of Galois sets along {lean}`b` is equivariant with respect to the
+sigma action on the blocks. -/
 theorem apply_smul_sigma {ι : Type*} {d : ι → ℕ} (b : Fin n ≃ Σ i, Fin (d i))
     (ρ : ∀ i, GaloisSet K (d i))
     (σ : SeparableClosure K ≃ₐ[K] SeparableClosure K) (j : Fin n) :
@@ -305,8 +311,8 @@ theorem apply_smul_sigma {ι : Type*} {d : ι → ℕ} (b : Fin n ≃ Σ i, Fin 
   rw [smul_def, sigma_val_apply, b.apply_symm_apply, ← (ρ (b j).1).smul_def,
     ← Sigma.smul_mk, Sigma.eta]
 
-/-- In a disjoint union of Galois sets, the stabilizer of `b.symm ⟨i, x⟩` is the stabilizer of `x`
-in the `i`-th block. -/
+/-- In a disjoint union of Galois sets, the stabilizer of {lean}`b.symm ⟨i, x⟩` is the stabilizer of
+{lean}`x` in the {lean}`i`-th block. -/
 @[simp]
 theorem stabilizer_sigma_symm_apply {ι : Type*} {d : ι → ℕ}
     (b : Fin n ≃ Σ i, Fin (d i)) (ρ : ∀ i, GaloisSet K (d i)) (i : ι) (x : Fin (d i)) :
@@ -322,8 +328,8 @@ theorem stabilizer_sigma_symm_apply {ι : Type*} {d : ι → ℕ}
   rw [← b.apply_eq_iff_eq, apply_smul_sigma, b.apply_symm_apply, Sigma.smul_mk,
     Sigma.mk.inj_iff, heq_eq_eq, and_iff_right rfl]
 
-/-- Restricting a labelled Galois set to the `i`-th block of an invariant decomposition
-`b : Fin n ≃ Σ i, Fin (d i)`. -/
+/-- Restricting a labelled Galois set to the {lean}`i`-th block of an invariant decomposition
+{lean}`b : Fin n ≃ Σ i, Fin (d i)`. -/
 def restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
     (hb : ∀ (σ : SeparableClosure K ≃ₐ[K] SeparableClosure K) (j : Fin n),
@@ -345,8 +351,8 @@ def restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
         simp [hcod])
       ρ.property⟩
 
-/-- The permutation on the `i`-th block induced by `restrictBlock` reads the action of `ρ` on
-`b.symm ⟨i, x⟩` inside the fiber over `i`. -/
+/-- The permutation on the {lean}`i`-th block induced by {name}`restrictBlock` reads the action of
+{lean}`ρ` on {lean}`b.symm ⟨i, x⟩` inside the fiber over {lean}`i`. -/
 @[simp]
 theorem restrictBlock_val_apply {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
@@ -359,7 +365,7 @@ theorem restrictBlock_val_apply {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K 
           (hb σ (b.symm ⟨i, x⟩)).trans (by rw [b.apply_symm_apply])⟩ := by
   simp [restrictBlock]
 
-/-- Reassembling the block restrictions of `ρ` along `b` recovers `ρ`. -/
+/-- Reassembling the block restrictions of {lean}`ρ` along {lean}`b` recovers {lean}`ρ`. -/
 @[simp]
 theorem sigma_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
@@ -370,7 +376,7 @@ theorem sigma_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
   rw [sigma_val_apply, restrictBlock_val_apply, Equiv.sigma_mk_sigmaSubtype]
   simp [Sigma.eta]
 
-/-- Restricting a disjoint union of Galois sets to its `i`-th block recovers the `i`-th
+/-- Restricting a disjoint union of Galois sets to its {lean}`i`-th block recovers the {lean}`i`-th
 Galois set. -/
 @[simp]
 theorem restrictBlock_sigma {ι : Type*} {d : ι → ℕ}
@@ -385,7 +391,8 @@ theorem restrictBlock_sigma {ι : Type*} {d : ι → ℕ}
   dsimp only
   rw [sigma_val_apply, b.apply_symm_apply, b.apply_symm_apply, Equiv.sigmaSubtype_symm_apply]
 
-/-- Embedding the `i`-th block along `b.symm` is equivariant for `restrictBlock`. -/
+/-- Embedding the {lean}`i`-th block along {lean}`b.symm` is equivariant for {name}`restrictBlock`.
+-/
 theorem symm_apply_smul_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
     (hb : ∀ (σ : SeparableClosure K ≃ₐ[K] SeparableClosure K) (j : Fin n),
@@ -401,8 +408,8 @@ theorem symm_apply_smul_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : Galois
         rw [sigma_val_apply, b.apply_symm_apply, smul_def]
     _ = σ • b.symm ⟨i, x⟩ := by rw [sigma_restrictBlock, smul_def]
 
-/-- The stabilizer of `x` in the `i`-th block restriction of `ρ` is the stabilizer of
-`b.symm ⟨i, x⟩` in `ρ`. -/
+/-- The stabilizer of {lean}`x` in the {lean}`i`-th block restriction of {lean}`ρ` is the stabilizer
+of {lean}`b.symm ⟨i, x⟩` in {lean}`ρ`. -/
 @[simp]
 theorem stabilizer_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
@@ -417,8 +424,8 @@ theorem stabilizer_restrictBlock {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K
   rw [sigma_restrictBlock] at hstab
   exact hstab.symm
 
-/-- The `i`-th block restriction of `ρ` along an invariant decomposition `b` is transitive if and
-only if every two labels in block `i` lie in the same orbit of `ρ`. -/
+/-- The {lean}`i`-th block restriction of {lean}`ρ` along an invariant decomposition {lean}`b` is
+transitive if and only if every two labels in block {lean}`i` lie in the same orbit of {lean}`ρ`. -/
 theorem isTransitive_restrictBlock_iff {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
     (hb : ∀ (σ : SeparableClosure K ≃ₐ[K] SeparableClosure K) (j : Fin n),
@@ -449,8 +456,8 @@ theorem isTransitive_restrictBlock_iff {ι : Type*} {d : ι → ℕ} (ρ : Galoi
     rw [smul_def, smul_def, hσ] at hsmul
     exact eq_of_heq (Sigma.mk.inj_iff.mp (b.symm.injective hsmul)).2
 
-/-- If the block projection `(b j).1` factors injectively through the orbit quotient of `ρ`, then
-every block restriction `ρ.restrictBlock b hb i` is transitive. -/
+/-- If the block projection {lean}`fun j => (b j).1` factors injectively through the orbit quotient
+of {lean}`ρ`, then every block restriction {lean}`ρ.restrictBlock b hb i` is transitive. -/
 theorem isTransitive_restrictBlock_of_injective {ι : Type*} {d : ι → ℕ} (ρ : GaloisSet K n)
     (b : Fin n ≃ Σ i, Fin (d i))
     (hb : ∀ (σ : SeparableClosure K ≃ₐ[K] SeparableClosure K) (j : Fin n),
@@ -472,8 +479,8 @@ theorem isTransitive_restrictBlock_of_injective {ι : Type*} {d : ι → ℕ} (�
 
 /-! ### Transitive Galois sets from open subgroups -/
 
-/-- The labelled Galois set given by the coset action on `G ⧸ H` for an open subgroup `H`,
-transported to `Fin n` along a labelling `e` of the cosets. -/
+/-- The labelled Galois set given by the coset action on $`G / H` for an open subgroup {lean}`H`,
+transported to {lean}`Fin n` along a labelling {lean}`e` of the cosets. -/
 def ofQuotient (H : Subgroup (SeparableClosure K ≃ₐ[K] SeparableClosure K))
     (hH : IsOpen (H : Set (SeparableClosure K ≃ₐ[K] SeparableClosure K)))
     (e : Fin n ≃ (SeparableClosure K ≃ₐ[K] SeparableClosure K) ⧸ H) : GaloisSet K n :=
@@ -508,7 +515,7 @@ theorem isTransitive_ofQuotient (e : Fin n ≃ (SeparableClosure K ≃ₐ[K] Sep
     (e i) (e j)
   exact ⟨σ, by rw [ofQuotient_val_apply, hσ, Equiv.symm_apply_apply]⟩
 
-/-- The label of the trivial coset has stabilizer `H`. -/
+/-- The label of the trivial coset has stabilizer {lean}`H`. -/
 theorem stabilizer_ofQuotient (e : Fin n ≃ (SeparableClosure K ≃ₐ[K] SeparableClosure K) ⧸ H)
     {i : Fin n} (hi : e i = ((1 : SeparableClosure K ≃ₐ[K] SeparableClosure K) : _ ⧸ H)) :
     letI := (ofQuotient H hH e).mulAction
@@ -519,9 +526,9 @@ theorem stabilizer_ofQuotient (e : Fin n ≃ (SeparableClosure K ≃ₐ[K] Separ
     ← MulAction.mem_stabilizer_iff, MulAction.stabilizer_quotient]
 
 include hH in
-/-- For an open subgroup `H` with `n` cosets, exactly `(n - 1)!` labelled Galois sets of size `n`
-are transitive with stabilizer `H` at a given label `i`: they are the labellings of the cosets
-sending `i` to the trivial coset. -/
+/-- For an open subgroup {lean}`H` with {lean}`n` cosets, exactly $`(n - 1)!` labelled Galois sets
+of size {lean}`n` are transitive with stabilizer {lean}`H` at a given label {lean}`i`: they are the
+labellings of the cosets sending {lean}`i` to the trivial coset. -/
 theorem natCard_isTransitive_stabilizer_eq
     (hn : Nat.card ((SeparableClosure K ≃ₐ[K] SeparableClosure K) ⧸ H) = n) (i : Fin n) :
     Nat.card {ρ : GaloisSet K n // ρ.IsTransitive ∧
@@ -571,8 +578,9 @@ theorem natCard_isTransitive_stabilizer_eq
 
 end ofQuotient
 
-/-- For a subextension `L` of degree `n`, exactly `(n - 1)!` labelled Galois sets of size `n` are
-transitive with `L` as the fixed field of the stabilizer of a given label. -/
+/-- For a subextension {lean}`L` of degree {lean}`n`, exactly $`(n - 1)!` labelled Galois sets of
+size {lean}`n` are transitive with {lean}`L` as the fixed field of the stabilizer of a given label.
+-/
 theorem natCard_isTransitive_fixedField_stabilizer_eq
     (L : IntermediateField K (SeparableClosure K)) (hL : Module.finrank K L = n) (i : Fin n) :
     Nat.card {ρ : GaloisSet K n // ρ.IsTransitive ∧
@@ -592,10 +600,10 @@ theorem natCard_isTransitive_fixedField_stabilizer_eq
     rw [h, InfiniteGalois.fixedField_fixingSubgroup]
 
 open scoped ENNReal in
-/-- **Transitive Galois sets and subextensions.** Summed over the transitive labelled Galois sets
-of size `n`, any weight `g` of the fixed field of the stabilizer of a label `i` is `(n - 1)!`
-times the sum of `g` over the subextensions of `SeparableClosure K` of degree `n`: each such
-subextension is the fixed field for exactly `(n - 1)!` of them. -/
+/-- *Transitive Galois sets and subextensions.* Summed over the transitive labelled Galois sets of
+size {lean}`n`, any weight {lean}`g` of the fixed field of the stabilizer of a label {lean}`i` is
+$`(n - 1)!` times the sum of {lean}`g` over the subextensions of {lean}`SeparableClosure K` of
+degree {lean}`n`: each such subextension is the fixed field for exactly $`(n - 1)!` of them. -/
 theorem tsum_isTransitive (i : Fin n) (g : IntermediateField K (SeparableClosure K) → ℝ≥0∞) :
     ∑' ρ : {ρ : GaloisSet K n // ρ.IsTransitive},
         (letI := ρ.val.mulAction

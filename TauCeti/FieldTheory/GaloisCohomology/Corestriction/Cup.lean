@@ -7,29 +7,31 @@ module
 
 public import TauCeti.FieldTheory.GaloisCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction and cup products across a finite field extension
 
-For a finite extension `L/K` embedded in a separable closure of `K`, restriction and
-corestriction on continuous cohomology with trivial `𝔽₂` coefficients satisfy the projection
-formula
+For a finite extension $`L/K` embedded in a separable closure of $`K`, restriction and corestriction
+on continuous cohomology with trivial $`\mathbb{F}_2` coefficients satisfy the projection formula
 
-```text
+```
 cor (res x ⌣ y) = x ⌣ cor y.
 ```
 
 The formula computes the corestriction of a degree-two cup product in which one factor is the
-restriction of a degree-one class on `G_K`: that ambient class can be pulled outside the
+restriction of a degree-one class on $`G_K`: that ambient class can be pulled outside the
 corestriction, so only the degree-one corestriction of the other factor remains to be computed.
 
 ## Main result
 
-* `TauCeti.galoisCor_cup`: the degree-`(1,1)` projection formula.
+* {forward}`TauCeti.galoisCor_cup`: the degree-$`(1,1)` projection formula.
 
 ## Reference
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.5.3)(iv).
 -/
 
@@ -46,9 +48,9 @@ universe u
 variable (K : Type u) [Field K] (L : Type u) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K) [FiniteDimensional K L]
 
-/-- **The degree-`(1,1)` projection formula for a finite field extension**:
-`cor (res x ⌣ y) = x ⌣ cor y` on continuous cohomology with trivial `𝔽₂` coefficients
-(NSW (1.5.3)(iv)). -/
+/-- *The degree-$`(1,1)` projection formula for a finite field extension*:
+$`\operatorname{cor}(\operatorname{res}(x) \smile y) = x \smile \operatorname{cor}(y)` on continuous
+cohomology with trivial $`\mathbb{F}_2` coefficients (NSW (1.5.3)(iv)). -/
 theorem galoisCor_cup
     (x : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup K)))
     (y : continuousCohomology 1 (trivialF2 (AbsoluteGaloisGroup L))) :

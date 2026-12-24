@@ -8,24 +8,28 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.Algebra.Polynomial.OddDegreeFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of odd-degree polynomials below an algebraically closed extension
 
-If a field `R` has an algebraically closed extension `K` of degree a power of two, then every
-polynomial of odd degree over `R` has a root in `R`: it has an irreducible factor of odd degree,
-and that degree divides `[K : R]`, so it is one.
+If a field $`R` has an algebraically closed extension $`K` of degree a power of two, then every
+polynomial of odd degree over $`R` has a root in $`R`: it has an irreducible factor of odd degree,
+and that degree divides $`[K : R]`, so it is one.
 
 ## Main results
 
-* `Polynomial.exists_isRoot_of_odd_natDegree_of_finrank_eq_two_pow`: an odd-degree polynomial
-  over `R` has a root in `R` when `R` has an algebraically closed extension of degree `2 ^ k`.
+* {forward}`Polynomial.exists_isRoot_of_odd_natDegree_of_finrank_eq_two_pow`: an odd-degree
+  polynomial over $`R` has a root in $`R` when $`R` has an algebraically closed extension of degree
+  $`2^k`.
 
 ## References
 
 * The degree bound on irreducible factors is adapted from the proof of
-  `isRealClosed_of_isAlgClosed_adjoin` by Kiran S. Kedlaya in Mathlib pull request 41911
-  (the Artin–Schreier theorem).
+  {name (scope := "TauCeti.FieldTheory.RealClosure.QuadraticExtension")}`isRealClosed_of_isAlgClosed_adjoin`
+  by Kiran S. Kedlaya in Mathlib pull request 41911 (the Artin–Schreier theorem).
 -/
 
 public section
@@ -36,7 +40,7 @@ open Module
 
 variable {R K : Type*} [Field R] [Field K] [Algebra R K] [IsAlgClosed K]
 
-/-- Over a field with an algebraically closed extension of degree `2 ^ k`, every polynomial of
+/-- Over a field with an algebraically closed extension of degree $`2^k`, every polynomial of
 odd degree has a root. -/
 theorem exists_isRoot_of_odd_natDegree_of_finrank_eq_two_pow (p : R[X]) (hp : Odd p.natDegree)
     {k : ℕ} (hK : finrank R K = 2 ^ k) : ∃ x, p.IsRoot x := by

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.Separable
 
+set_option doc.verso true
+
 /-!
 # Separability after polynomial substitution
 
@@ -26,7 +28,7 @@ theorem Separable.comp_iff_isCoprime_derivative {R : Type*} [CommSemiring R]
   rw [Separable, derivative_comp, IsCoprime.mul_right_iff]
   exact and_iff_left (IsCoprime.map hf (compRingHom g))
 
-/-- In characteristic dividing `q`, the Artin–Schreier substitution `X^q - X`
+/-- In characteristic dividing {lean}`q`, the Artin–Schreier substitution $`X^q - X`
 preserves separability. -/
 theorem Separable.comp_X_pow_sub_X_of_natCast_eq_zero {R : Type*} [CommRing R]
     {f : R[X]} (hf : f.Separable) {q : ℕ} (hq : (q : R) = 0) :
@@ -34,8 +36,8 @@ theorem Separable.comp_X_pow_sub_X_of_natCast_eq_zero {R : Type*} [CommRing R]
   rw [hf.comp_iff_isCoprime_derivative]
   simpa [derivative_X_pow, hq] using (isCoprime_one_right (x := f.comp (X ^ q - X))).neg_right
 
-/-- In characteristic dividing `q`, the equation `(X^q - X)^n = c` is separable whenever
-`c` and the image of `n` in the field are nonzero. -/
+/-- In characteristic dividing {lean}`q`, the equation $`(X^q - X)^n = c` is separable whenever
+{lean}`c` and the image of {lean}`n` in the field are nonzero. -/
 theorem separable_X_pow_sub_X_pow_sub_C {F : Type*} [Field F] {n q : ℕ} (hn : (n : F) ≠ 0)
     (hq : (q : F) = 0) {c : F} (hc : c ≠ 0) : (((X ^ q - X) ^ n - C c) : F[X]).Separable := by
   simpa using (separable_X_pow_sub_C c hn hc).comp_X_pow_sub_X_of_natCast_eq_zero hq

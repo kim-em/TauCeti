@@ -7,26 +7,30 @@ module
 
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.GroupTheory.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting fields: subfields containing the roots and solvable automorphism groups
 
-A splitting field `L` of `f` over `K` is generated over `K` by the roots of `f`
-(Mathlib's `Polynomial.IsSplittingField.adjoin_rootSet`), so a subfield of `L` that contains the
-image of `K` and all roots of `f` is all of `L`.
+A splitting field $`L` of $`f` over $`K` is generated over $`K` by the roots of $`f` (Mathlib's
+{name}`Polynomial.IsSplittingField.adjoin_rootSet`), so a subfield of $`L` that contains the image
+of $`K` and all roots of $`f` is all of $`L`.
 
-Mathlib states solvability of Galois groups for the chosen splitting field, through `p.Gal`. Any
-other splitting field `L` of `p` is isomorphic to it over `K`, so `L ≃ₐ[K] L` is solvable as
-soon as `p.Gal` is.
+Mathlib states solvability of Galois groups for the chosen splitting field, through
+{name}`Polynomial.Gal` of $`p`. Any other splitting field $`L` of $`p` is isomorphic to it over
+$`K`, so the group of $`K`-algebra automorphisms of $`L` ({name}`AlgEquiv`) is solvable as soon as
+{name}`Polynomial.Gal` of $`p` is.
 
 ## Main results
 
-* `Polynomial.IsSplittingField.subfield_eq_top`: a subfield of a splitting field containing the
-  base field and the roots is everything.
-* `Polynomial.IsSplittingField.ringHom_ext`: ring homomorphisms out of a splitting field are
-  determined by their values on the base field and on the roots.
-* `Polynomial.isSolvable_of_isSplittingField`: the automorphism group of a splitting field of `p` is
-  solvable when `p.Gal` is.
+* {forward}`Polynomial.IsSplittingField.subfield_eq_top`: a subfield of a splitting field containing
+  the base field and the roots is everything.
+* {forward}`Polynomial.IsSplittingField.ringHom_ext`: ring homomorphisms out of a splitting field
+  are determined by their values on the base field and on the roots.
+* {forward}`Polynomial.isSolvable_of_isSplittingField`: the automorphism group of a splitting field
+  of $`p` is solvable when {name}`Polynomial.Gal` of $`p` is.
 -/
 
 public section
@@ -63,7 +67,7 @@ end Polynomial.IsSplittingField
 
 namespace Polynomial
 
-/-- The automorphism group of a splitting field of `p` is solvable if `p.Gal` is. -/
+/-- The automorphism group of a splitting field of {lean}`p` is solvable if {lean}`p.Gal` is. -/
 theorem isSolvable_of_isSplittingField {F L : Type*} [Field F] [Field L] [Algebra F L]
     (p : F[X]) [IsSplittingField F L p] (h : Group.IsSolvable p.Gal) :
     Group.IsSolvable (L ≃ₐ[F] L) :=

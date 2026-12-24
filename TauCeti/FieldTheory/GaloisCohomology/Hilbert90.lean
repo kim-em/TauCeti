@@ -13,56 +13,63 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuot
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert 90 for infinite Galois extensions
 
-For a Galois extension `L/K`, finite or infinite, the first continuous cohomology of `Gal(L/K)`
-with coefficients in the discrete module `Lˣ` vanishes:
+For a Galois extension $`L/K`, finite or infinite, the first continuous cohomology of
+$`\operatorname{Gal}(L/K)` with coefficients in the discrete module $`L^x` vanishes:
 
-```text
+```
 H¹(Gal(L/K), Lˣ) = 0.
 ```
 
 Specialised to a separable closure this is Hilbert 90 for the absolute Galois group,
-`H¹(G_K, (Kˢ)ˣ) = 0`, which is what makes the Kummer map `Kˣ → H¹(G_K, μₙ)` surjective for
-`n` positive and invertible in `K`.
+$`H^1(G_K, (K^s)^x) = 0`, which is what makes the Kummer map $`K^x \to H^1(G_K, \mu_n)` surjective
+for $`n` positive and invertible in $`K`.
 
-The proof passes to finite layers. An open normal subgroup `U` of `Gal(L/K)` has a fixed field `F`
-that is finite Galois over `K`; the infinite Galois correspondence identifies `Gal(L/K) ⧸ U` with
-`Gal(F/K)` (`InfiniteGalois.normalAutEquivQuotient`), and the units of `L` fixed by `U` are the
-units of `F`. Through these two identifications a `1`-cocycle of the finite layer becomes a
-multiplicative `1`-cocycle `Gal(F/K) → Fˣ`, which is a coboundary by Noether's form of Hilbert 90,
-`groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`. The vanishing then passes to
-`Gal(L/K)` because every continuous class is inflated from a finite layer,
-`TauCeti.ContCohomology.subsingleton_H1_of_forall_openNormalSubgroup`.
+The proof passes to finite layers. An open normal subgroup $`U` of $`\operatorname{Gal}(L/K)` has a
+fixed field $`F` that is finite Galois over $`K`; the infinite Galois correspondence identifies
+$`\operatorname{Gal}(L/K) / U` with $`\operatorname{Gal}(F/K)`
+({name}`InfiniteGalois.normalAutEquivQuotient`), and the units of $`L` fixed by $`U` are the units
+of $`F`. Through these two identifications a $`1`-cocycle of the finite layer becomes a
+multiplicative $`1`-cocycle $`\operatorname{Gal}(F/K) \to F^x`, which is a coboundary by Noether's
+form of Hilbert 90, {name}`groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`. The
+vanishing then passes to $`\operatorname{Gal}(L/K)` because every continuous class is inflated from
+a finite layer, {name}`TauCeti.ContCohomology.subsingleton_H1_of_forall_openNormalSubgroup`.
 
-For a finite group `H` of automorphisms of `L`, embedded in `Gal(L/K)` by `f`, Artin's theorem
-identifies `H` with the Galois group of `L` over the fixed field of the image of `f`, so Noether's
-Hilbert 90 gives `H¹(H, Lˣ) = 0` without any finiteness assumption on `L/K`.
+For a finite group $`H` of automorphisms of $`L`, embedded in $`\operatorname{Gal}(L/K)` by $`f`,
+Artin's theorem identifies $`H` with the Galois group of $`L` over the fixed field of the image of
+$`f`, so Noether's Hilbert 90 gives $`H^1(H, L^x) = 0` without any finiteness assumption on $`L/K`.
 
 ## Main results
 
-* `TauCeti.galEquivOfInjective`: a finite group `H` embedded in `Gal(L/K)` is the Galois group of
-  `L` over the fixed field of its image.
-* `TauCeti.groupCohomologyResUnitsIso`: the induced isomorphism of the cohomology of `Lˣ`.
-* `TauCeti.isZero_groupCohomology_one_res_units`: `H¹(H, Lˣ) = 0` for such `H`.
-* `TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`: Hilbert 90 at a finite layer
-  `Gal(L/K) ⧸ U` with coefficients `(Lˣ)^U`.
-* `TauCeti.subsingleton_H1_additive_units`: `H¹(Gal(L/K), Lˣ) = 0` for any Galois `L/K`.
-* `TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`: the same for an explicit
-  locally constant multiplicative cocycle `Gal(L/K) → Lˣ`.
-* `TauCeti.subsingleton_H1_unitsCoeff`: `H¹(G_K, (Kˢ)ˣ) = 0`.
-* `TauCeti.subsingleton_H1_unitsCoeff_fixingSubgroup`,
-  `TauCeti.subsingleton_H1_unitsCoeff_of_isClosed`: `H¹(N, (Kˢ)ˣ) = 0` for the subgroup `N` fixing
-  a subextension, equivalently for every closed subgroup `N` of `G_K`.
-* `TauCeti.explicitInfl2_unitsCoeff_injective`: consequently inflation from `G_K ⧸ N` into
-  `H²(G_K, (Kˢ)ˣ)` is injective for every closed normal subgroup `N`.
-* `TauCeti.hilbert90`: the preceding vanishing for Mathlib's canonical continuous cohomology.
+* {forward}`TauCeti.galEquivOfInjective`: a finite group $`H` embedded in $`\operatorname{Gal}(L/K)`
+  is the Galois group of $`L` over the fixed field of its image.
+* {forward}`TauCeti.groupCohomologyResUnitsIso`: the induced isomorphism of the cohomology of
+  $`L^x`.
+* {forward}`TauCeti.isZero_groupCohomology_one_res_units`: $`H^1(H, L^x) = 0` for such $`H`.
+* {forward}`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`: Hilbert 90 at a finite
+  layer $`\operatorname{Gal}(L/K) / U` with coefficients $`(L^x)^U`.
+* {forward}`TauCeti.subsingleton_H1_additive_units`: $`H^1(\operatorname{Gal}(L/K), L^x) = 0` for
+  any Galois $`L/K`.
+* {forward}`TauCeti.isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant`: the same for an
+  explicit locally constant multiplicative cocycle $`\operatorname{Gal}(L/K) \to L^x`.
+* {forward}`TauCeti.subsingleton_H1_unitsCoeff`: $`H^1(G_K, (K^s)^x) = 0`.
+* {forward}`TauCeti.subsingleton_H1_unitsCoeff_fixingSubgroup`,
+  {forward}`TauCeti.subsingleton_H1_unitsCoeff_of_isClosed`: $`H^1(N, (K^s)^x) = 0` for the subgroup
+  $`N` fixing a subextension, equivalently for every closed subgroup $`N` of $`G_K`.
+* {forward}`TauCeti.explicitInfl2_unitsCoeff_injective`: consequently inflation from $`G_K / N` into
+  $`H^2(G_K, (K^s)^x)` is injective for every closed normal subgroup $`N`.
+* {forward}`TauCeti.hilbert90`: the preceding vanishing for Mathlib's canonical continuous
+  cohomology.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1).
 -/
 
 public section
@@ -76,10 +83,11 @@ section FiniteLevel
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
 
-/-- **Hilbert 90 at a finite layer of a Galois extension.** For an open normal subgroup `U` of
-`Gal(L/K)`, every `1`-cocycle of the finite group `Gal(L/K) ⧸ U` with values in the invariant
-units `(Lˣ)^U`, written additively, is a coboundary. No continuity is assumed: the quotient is
-finite, and this is the finite-level vanishing of `H¹(Gal(L/K) ⧸ U, (Lˣ)^U)`. -/
+/-- *Hilbert 90 at a finite layer of a Galois extension.* For an open normal subgroup {lean}`U` of
+$`\operatorname{Gal}(L/K)`, every $`1`-cocycle of the finite group $`\operatorname{Gal}(L/K) / U`
+with values in the invariant units $`(L^x)^U`, written additively, is a coboundary. No continuity is
+assumed: the quotient is finite, and this is the finite-level vanishing of
+$`H^1(\operatorname{Gal}(L/K) / U, (L^x)^U)`. -/
 theorem isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints (U : OpenNormalSubgroup Gal(L/K))
     {f : Gal(L/K) ⧸ U.toSubgroup → FixedPoints.addSubgroup U.toSubgroup (Additive Lˣ)}
     (hf : IsCocycle₁ f) : IsCoboundary₁ f := by
@@ -135,9 +143,10 @@ open Limits IntermediateField
 variable {K L : Type} [Field K] [Field L] [Algebra K L]
   {H : Type} [Group H] [Finite H] {f : H →* Gal(L/K)} (hf : Function.Injective f)
 
-/-- **Artin's theorem for a finite group of automorphisms.** An injective homomorphism
-`f : H →* Gal(L/K)` from a finite group identifies `H` with the Galois group of `L` over the fixed
-field of the image of `f` (`FixedPoints.toAlgAutMulEquiv`). No finiteness of `L/K` is needed. -/
+/-- *Artin's theorem for a finite group of automorphisms.* An injective homomorphism
+{lean}`f : H →* Gal(L/K)` from a finite group identifies {lean}`H` with the Galois group of
+{lean}`L` over the fixed field of the image of {lean}`f` ({name}`FixedPoints.toAlgAutMulEquiv`). No
+finiteness of $`L/K` is needed. -/
 noncomputable def galEquivOfInjective : H ≃* Gal(L/fixedField f.range) :=
   have : Finite f.range := Finite.of_surjective _ f.rangeRestrict_surjective
   (MonoidHom.ofInjective hf).trans (FixedPoints.toAlgAutMulEquiv f.range L)
@@ -147,9 +156,9 @@ theorem galEquivOfInjective_apply (h : H) (x : L) :
     galEquivOfInjective hf h x = f h x :=
   (rfl)
 
-/-- The cohomology of a finite group `H` acting on `Lˣ` through an injective
-`f : H →* Gal(L/K)` is the cohomology of `Gal(L/E)` acting on `Lˣ`, for `E` the fixed field of the
-image of `f`. -/
+/-- The cohomology of a finite group {lean}`H` acting on $`L^x` through an injective
+{lean}`f : H →* Gal(L/K)` is the cohomology of $`\operatorname{Gal}(L/E)` acting on $`L^x`, for $`E`
+the fixed field of the image of {lean}`f`. -/
 noncomputable def groupCohomologyResUnitsIso (n : ℕ) :
     groupCohomology (Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) n ≅
       groupCohomology (Rep.ofMulDistribMulAction Gal(L/fixedField f.range) Lˣ) n :=
@@ -158,10 +167,10 @@ noncomputable def groupCohomologyResUnitsIso (n : ℕ) :
     exact Additive.toMul.injective (Units.ext (galEquivOfInjective_apply hf h _).symm)) n
 
 include hf in
-/-- **Hilbert 90 for a finite group of automorphisms.** If `H` is finite and
-`f : H →* Gal(L/K)` is injective, then `H¹(H, Lˣ) = 0` for the action of `H` on `Lˣ` through
-`f`: the group `H` is the Galois group of `L` over the fixed field of its image, and Noether's
-Hilbert 90 applies to that finite extension. -/
+/-- *Hilbert 90 for a finite group of automorphisms.* If {lean}`H` is finite and
+{lean}`f : H →* Gal(L/K)` is injective, then $`H^1(H, L^x) = 0` for the action of {lean}`H` on
+$`L^x` through {lean}`f`: the group {lean}`H` is the Galois group of {lean}`L` over the fixed field
+of its image, and Noether's Hilbert 90 applies to that finite extension. -/
 theorem isZero_groupCohomology_one_res_units :
     IsZero (groupCohomology (Rep.res f (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) 1) := by
   refine IsZero.of_iso ?_ (groupCohomologyResUnitsIso hf 1)
@@ -177,14 +186,14 @@ theorem isZero_groupCohomology_one_res_units :
 
 end FiniteGroup
 
-/-- **Hilbert 90 for a Galois extension** `L/K`, finite or not: the continuous `H¹(Gal(L/K), Lˣ)`
-vanishes, the units of `L` being written additively and carrying the discrete topology
-(NSW (6.2.1)). Every class is inflated from a finite layer, where it vanishes by
-`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`.
+/-- *Hilbert 90 for a Galois extension* $`L/K`, finite or not: the continuous
+$`H^1(\operatorname{Gal}(L/K), L^x)` vanishes, the units of {lean}`L` being written additively and
+carrying the discrete topology (NSW (6.2.1)). Every class is inflated from a finite layer, where it
+vanishes by {name}`TauCeti.isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints`.
 
 The continuity of the action is automatic for the discrete topology
-(`Units.stabilizer_isOpen_of_isIntegral`) and is an instance argument only because `H¹` is formed
-under it. -/
+({name}`Units.stabilizer_isOpen_of_isIntegral`) and is an instance argument only because $`H^1` is
+formed under it. -/
 theorem subsingleton_H1_additive_units {K L : Type*} [Field K] [Field L] [Algebra K L]
     [IsGalois K L] [TopologicalSpace (Additive Lˣ)] [DiscreteTopology (Additive Lˣ)]
     [ContinuousSMul Gal(L/K) (Additive Lˣ)] :
@@ -195,9 +204,10 @@ theorem subsingleton_H1_additive_units {K L : Type*} [Field K] [Field L] [Algebr
       exact H1pi_eq_zero_iff.2 (mem_B1_iff.2
         (isCoboundary₁_of_isCocycle₁_of_quotient_to_fixedPoints U (mem_Z1_iff.1 z.property).2))
 
-/-- **Hilbert 90 for explicit cocycles.** For a Galois extension `L/K`, finite or not, every
-locally constant multiplicative `1`-cocycle `f : Gal(L/K) → Lˣ`, that is
-`f (σ * τ) = σ (f τ) * f σ`, is a coboundary: `f σ = σ x / x` for some `x : Lˣ`. -/
+/-- *Hilbert 90 for explicit cocycles.* For a Galois extension $`L/K`, finite or not, every locally
+constant multiplicative $`1`-cocycle $`f : \operatorname{Gal}(L/K) \to L^x`, that is
+$`f(\sigma \cdot \tau) = \sigma(f(\tau)) \cdot f(\sigma)`, is a coboundary:
+$`f \sigma = \sigma x / x` for some $`x : L^x`. -/
 theorem isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant {K L : Type*} [Field K]
     [Field L] [Algebra K L] [IsGalois K L] {f : Gal(L/K) → Lˣ} (hf : IsMulCocycle₁ f)
     (hc : IsLocallyConstant f) : IsMulCoboundary₁ f := by
@@ -217,15 +227,17 @@ theorem isMulCoboundary₁_of_isMulCocycle₁_of_isLocallyConstant {K L : Type*}
 
 variable (K : Type*) [Field K]
 
-/-- **Hilbert 90 for the absolute Galois group**: `H¹(G_K, (Kˢ)ˣ) = 0`. -/
+/-- *Hilbert 90 for the absolute Galois group*: $`H^1(G_K, (K^s)^x) = 0`. -/
 instance subsingleton_H1_unitsCoeff :
     Subsingleton (H1 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :=
   subsingleton_H1_additive_units
 
-/-- **Hilbert 90 for the subgroup of `G_K` fixing a subextension**: for a `K`-embedding
-`σ : L →ₐ[K] Kˢ`, the continuous `H¹(Gal(Kˢ/σ(L)), (Kˢ)ˣ)` vanishes. The isomorphism
-`G_L ≃ₜ* Gal(Kˢ/σ(L))` of `TauCeti.absoluteGaloisGroupEquivFixingSubgroup`, together with the
-matching identification `(Kˢ)ˣ ≃ (Lˢ)ˣ` of coefficients, carries it to Hilbert 90 for `G_L`. -/
+/-- *Hilbert 90 for the subgroup of $`G_K` fixing a subextension*: for a {lean}`K`-embedding
+$`\sigma \colon L \to_{K\text{-alg}} K^s`, the continuous
+$`H^1(\operatorname{Gal}(K^s/\sigma(L)), (K^s)^x)` vanishes. The isomorphism
+$`G_L \simeq_{t*} \operatorname{Gal}(K^s/\sigma(L))` of
+{name}`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`, together with the matching
+identification $`(K^s)^x \simeq (L^s)^x` of coefficients, carries it to Hilbert 90 for $`G_L`. -/
 theorem subsingleton_H1_unitsCoeff_fixingSubgroup {L : Type*} [Field L] [Algebra K L]
     (σ : L →ₐ[K] SeparableClosure K) :
     Subsingleton (H1 ↥σ.fieldRange.fixingSubgroup (UnitsCoeff K)) :=
@@ -238,8 +250,9 @@ theorem subsingleton_H1_unitsCoeff_fixingSubgroup {L : Type*} [Field L] [Algebra
       simp only [MulEquiv.toAdditive_apply_apply, toMul_ofMul, Additive.toMul_smul]
       simp [AlgEquiv.smul_units_def]).toEquiv.subsingleton_congr.2 inferInstance
 
-/-- **Hilbert 90 for a closed subgroup of `G_K`**: `H¹(N, (Kˢ)ˣ) = 0` for every closed subgroup
-`N`, which is the subgroup fixing its fixed field (`InfiniteGalois.fixingSubgroup_fixedField`). -/
+/-- *Hilbert 90 for a closed subgroup of $`G_K`*: $`H^1(N, (K^s)^x) = 0` for every closed subgroup
+{lean}`N`, which is the subgroup fixing its fixed field
+({name}`InfiniteGalois.fixingSubgroup_fixedField`). -/
 theorem subsingleton_H1_unitsCoeff_of_isClosed (N : Subgroup (AbsoluteGaloisGroup K))
     (hN : IsClosed (N : Set (AbsoluteGaloisGroup K))) :
     Subsingleton (H1 N (UnitsCoeff K)) := by
@@ -249,10 +262,11 @@ theorem subsingleton_H1_unitsCoeff_of_isClosed (N : Subgroup (AbsoluteGaloisGrou
   rw [← h]
   exact subsingleton_H1_unitsCoeff_fixingSubgroup K (IntermediateField.fixedField N).val
 
-/-- **Inflation into `H²(G_K, (Kˢ)ˣ)` is injective**: for a closed normal subgroup `N` of `G_K`,
-inflation `H²(G_K ⧸ N, ((Kˢ)ˣ)^N) → H²(G_K, (Kˢ)ˣ)` is injective, since by Hilbert 90 for `N`
-the transgression out of `H¹(N, (Kˢ)ˣ)` vanishes. For the subgroup fixing a Galois subextension
-`L/K` this is the injectivity of `H²(Gal(L/K), Lˣ)` into the cohomological Brauer group. -/
+/-- *Inflation into $`H^2(G_K, (K^s)^x)` is injective*: for a closed normal subgroup {lean}`N` of
+$`G_K`, inflation $`H^2(G_K / N, ((K^s)^x)^N) \to H^2(G_K, (K^s)^x)` is injective, since by Hilbert
+90 for {lean}`N` the transgression out of $`H^1(N, (K^s)^x)` vanishes. For the subgroup fixing a
+Galois subextension $`L/K` this is the injectivity of $`H^2(\operatorname{Gal}(L/K), L^x)` into the
+cohomological Brauer group. -/
 theorem explicitInfl2_unitsCoeff_injective (N : Subgroup (AbsoluteGaloisGroup K)) [N.Normal]
     (hN : IsClosed (N : Set (AbsoluteGaloisGroup K)))
     [ContinuousSMul (AbsoluteGaloisGroup K ⧸ N) (FixedPoints.addSubgroup N (UnitsCoeff K))] :
@@ -260,10 +274,10 @@ theorem explicitInfl2_unitsCoeff_injective (N : Subgroup (AbsoluteGaloisGroup K)
   have := subsingleton_H1_unitsCoeff_of_isClosed K N hN
   explicitInfl2_injective_of_subsingleton _ _ N hN
 
-/-- **Hilbert 90 for the absolute Galois group**, stated for Mathlib's canonical continuous
-cohomology: `H¹(G_K, (Kˢ)ˣ) = 0` (NSW (6.2.1)). This is the form in which the vanishing feeds
-the canonical all-degree theory, where it makes the Kummer map `Kˣ → H¹(G_K, μₙ)` surjective for
-`n` positive and invertible in `K`. -/
+/-- *Hilbert 90 for the absolute Galois group*, stated for Mathlib's canonical continuous
+cohomology: $`H^1(G_K, (K^s)^x) = 0` (NSW (6.2.1)). This is the form in which the vanishing feeds
+the canonical all-degree theory, where it makes the Kummer map $`K^x \to H^1(G_K, \mu_n)` surjective
+for $`n` positive and invertible in {lean}`K`. -/
 theorem hilbert90 :
     Limits.IsZero (continuousCohomology 1
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K))) :=

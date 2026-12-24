@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Algebra.Field.ULift
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universe lift of an algebraically closed field
 
 Algebraic closedness transports along a ring isomorphism between fields in possibly different
-universes (`IsAlgClosed.of_ringEquiv'`); Mathlib's `IsAlgClosed.of_ringEquiv` only transports it
-between fields in the same universe. A polynomial is mapped back along the isomorphism, a root is
-found there, and it is transported forward. In particular the universe lift `ULift k` of an
-algebraically closed field `k` is algebraically closed (`IsAlgClosed.ulift`). This lets results
-over an algebraically closed base field, such as `AlgebraicGeometry.pointEquivClosedPoint`, be
-applied over `ULift ℂ` in every universe.
+universes ({forward}`IsAlgClosed.of_ringEquiv'`); Mathlib's {name}`IsAlgClosed.of_ringEquiv` only
+transports it between fields in the same universe. A polynomial is mapped back along the
+isomorphism, a root is found there, and it is transported forward. In particular the universe lift
+{forward_lean}`ULift k` of an algebraically closed field $`k` is algebraically closed
+({forward}`IsAlgClosed.ulift`). This lets results over an algebraically closed base field, such as
+{name (scope := "Mathlib.AlgebraicGeometry.AlgClosed.Basic")}`AlgebraicGeometry.pointEquivClosedPoint`,
+be applied over {forward_lean}`ULift ℂ` in every universe.
 -/
 
 public section
@@ -35,6 +39,6 @@ theorem IsAlgClosed.of_ringEquiv' {k : Type u} {k' : Type v} [Field k] [Field k'
         exact (Polynomial.degree_pos_of_irreducible hirr).ne')
     exact ⟨e x, by simpa [Polynomial.map_map] using hx.map e.toRingHom⟩
 
-/-- **The universe lift of an algebraically closed field is algebraically closed.** -/
+/-- *The universe lift of an algebraically closed field is algebraically closed.* -/
 instance IsAlgClosed.ulift {k : Type u} [Field k] [IsAlgClosed k] : IsAlgClosed (ULift.{v} k) :=
   .of_ringEquiv' ULift.ringEquiv.symm

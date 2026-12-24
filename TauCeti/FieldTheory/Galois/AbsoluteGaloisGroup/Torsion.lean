@@ -10,30 +10,33 @@ public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 import Mathlib.Algebra.Ring.Semireal.Basic
 import TauCeti.Algebra.Ring.Semireal
 import TauCeti.FieldTheory.RealClosure.ArtinSchreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of finite order in absolute Galois groups
 
-By the Artin–Schreier theorem, a nontrivial element `g` of finite order of the absolute Galois group
-of a field `k` has order two, and its fixed field in the algebraic closure is real closed. Since `k`
-lies in that fixed field, `k` is formally real.
+By the Artin–Schreier theorem, a nontrivial element $`g` of finite order of the absolute Galois
+group of a field $`k` has order two, and its fixed field in the algebraic closure is real closed.
+Since $`k` lies in that fixed field, $`k` is formally real.
 
 So the absolute Galois group of a field that is not formally real, for instance of a field of
-positive characteristic or of a field in which `-1` is a square, has no nontrivial element of
-finite order; in particular it has no element of prime order. This is what allows Serre's theorem
-on the cohomological dimension of open subgroups of profinite groups without elements of order `ℓ`
-to be applied to absolute Galois groups.
+positive characteristic or of a field in which $`-1` is a square, has no nontrivial element of
+finite order; in particular it has no element of prime order. This is what allows Serre's theorem on
+the cohomological dimension of open subgroups of profinite groups without elements of order
+$`\mathcal{l}` to be applied to absolute Galois groups.
 
 ## Main results
 
-* `Field.absoluteGaloisGroup.orderOf_eq_two_of_isOfFinOrder`: a nontrivial element of finite order
-  has order two.
-* `Field.absoluteGaloisGroup.isFormallyReal_of_isOfFinOrder`: if there is one, the field is
+* {forward}`Field.absoluteGaloisGroup.orderOf_eq_two_of_isOfFinOrder`: a nontrivial element of
+  finite order has order two.
+* {forward}`Field.absoluteGaloisGroup.isFormallyReal_of_isOfFinOrder`: if there is one, the field is
   formally real.
 
 ## References
 
-* E. Artin and O. Schreier, *Eine Kennzeichnung der reell abgeschlossenen Körper*, Abh. Math.
+* E. Artin and O. Schreier, _Eine Kennzeichnung der reell abgeschlossenen Körper_, Abh. Math.
   Sem. Univ. Hamburg 5 (1927), 225–231.
 * M. Artin, A. Grothendieck and J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas
   (SGA 4), tome 3*, Lecture Notes in Mathematics 305, Exposé X, proof of Théorème 2.1.
@@ -47,7 +50,7 @@ namespace Field.absoluteGaloisGroup
 
 variable {k : Type*} [Field k]
 
-/-- **Artin–Schreier.** A nontrivial element of finite order of the absolute Galois group of a field
+/-- *Artin–Schreier.* A nontrivial element of finite order of the absolute Galois group of a field
 has order two. -/
 theorem orderOf_eq_two_of_isOfFinOrder (g : absoluteGaloisGroup k) (hg : IsOfFinOrder g)
     (h1 : g ≠ 1) : orderOf g = 2 :=
@@ -55,8 +58,8 @@ theorem orderOf_eq_two_of_isOfFinOrder (g : absoluteGaloisGroup k) (hg : IsOfFin
   -- `AlgebraicClosure k`, with the same multiplication.
   TauCeti.RealClosure.orderOf_eq_two_of_isOfFinOrder (C := AlgebraicClosure k) hg h1
 
-/-- **Artin–Schreier.** If the absolute Galois group of a field `k` has a nontrivial element of
-finite order, then `k` is formally real. -/
+/-- *Artin–Schreier.* If the absolute Galois group of a field {lean}`k` has a nontrivial element of
+finite order, then {lean}`k` is formally real. -/
 theorem isFormallyReal_of_isOfFinOrder (g : absoluteGaloisGroup k) (hg : IsOfFinOrder g)
     (h1 : g ≠ 1) : IsFormallyReal k := by
   -- `absoluteGaloisGroup k` is by definition the group of `k`-automorphisms of

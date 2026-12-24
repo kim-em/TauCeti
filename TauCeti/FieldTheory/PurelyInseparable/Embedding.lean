@@ -8,36 +8,39 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.PurelyInseparable.Exponent
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding a purely inseparable extension into a reduced ring with enough roots
 
-Let `M / K` be a purely inseparable extension of exponent at most `n`, so that
-`x ↦ x ^ (p ^ n)` is a ring homomorphism `M →+* K` (`IsPurelyInseparable.iterateFrobenius`). If a
-reduced commutative ring `K'` over `K` contains `p ^ n`-th roots of the images of a generating set
-of `M`, then `M` embeds into `K'` over `K`: the embedding is `ψ⁻¹ ∘ φ` for `φ` the Frobenius of `M`
-into `K` and `ψ` the (injective, as `K'` is reduced) Frobenius of `K'`. Mathlib provides this
-embedding only into perfect fields
-(`IsPurelyInseparable.instNonemptyAlgHomOfPerfectField`); the target that
-normalization-finiteness needs, `k'(X_1, …, X_r)`, is not perfect.
+Let $`M / K` be a purely inseparable extension of exponent at most $`n`, so that
+$`x \mapsto x^{p^n}` is a ring homomorphism from $`M` to $`K`
+({name}`IsPurelyInseparable.iterateFrobenius`). If a reduced commutative ring $`K'` over $`K`
+contains $`p^n`-th roots of the images of a generating set of $`M`, then $`M` embeds into $`K'` over
+$`K`: the embedding is $`\psi^{-1} \circ \varphi` for $`\varphi` the Frobenius of $`M` into $`K` and
+$`\psi` the (injective, as $`K'` is reduced) Frobenius of $`K'`. Mathlib provides this embedding
+only into perfect fields ({name}`IsPurelyInseparable.instNonemptyAlgHomOfPerfectField`); the target
+that normalization-finiteness needs, $`k'(X_1, \ldots, X_r)`, is not perfect.
 
 The companion existence statement — for finitely many elements of a field, a finite extension
-containing `n`-th roots of all of them — is
-`TauCeti.exists_finiteDimensional_forall_exists_pow_eq`, in
-`TauCeti/FieldTheory/IntermediateField/Adjoin/Roots.lean`; nothing about it is specific to purely
-inseparable extensions.
+containing $`n`-th roots of all of them — is
+{name (scope := "TauCeti.FieldTheory.IntermediateField.Adjoin.Roots")}`TauCeti.exists_finiteDimensional_forall_exists_pow_eq`,
+in {module -checked}`TauCeti.FieldTheory.IntermediateField.Adjoin.Roots`; nothing about it is
+specific to purely inseparable extensions.
 
 ## Main results
 
-* `TauCeti.IsPurelyInseparable.nonempty_algHom_of_forall_exists_pow_eq`: the embedding of a
-  purely inseparable extension of bounded exponent into any reduced commutative ring over `K`
-  containing `p ^ n`-th roots of the Frobenius images of a generating set.
+* {forward}`TauCeti.IsPurelyInseparable.nonempty_algHom_of_forall_exists_pow_eq`: the embedding of a
+  purely inseparable extension of bounded exponent into any reduced commutative ring over $`K`
+  containing $`p^n`-th roots of the Frobenius images of a generating set.
 
 ## Provenance
 
 The mathematics is the field-theoretic half of the "some details omitted" sentence of Stacks
-10.161.13 (tag 032O): there is a finite purely inseparable `L' / K` and `q = p ^ e` with
-`L ⊂ L'(x^{1/q})`.
+10.161.13 (tag 032O): there is a finite purely inseparable $`L' / K` and $`q = p^e` with
+$`L \subset L'(x^{1/q})`.
 -/
 
 public section
@@ -46,11 +49,12 @@ universe u
 
 namespace TauCeti
 
-/-- Source: Stacks, Lemma 10.161.13 (tag 032O), proof: "`L ⊂ L′(x^{1/q})`; some details omitted"
-— the embedding. Let `M / K` be purely inseparable of exponent at most `n`, with Frobenius
-`φ = IsPurelyInseparable.iterateFrobenius K M p hn : M →+* K`, and let `s` generate `M` over
-`K`. If every `φ x` for `x ∈ s` has a `p ^ n`-th root in a reduced commutative ring `K'` over
-`K`, then `M` embeds into `K'` over `K`. -/
+/-- Source: Stacks, Lemma 10.161.13 (tag 032O), proof: "$`L \subset L'(x^{1/q})`; some details
+omitted" — the embedding. Let $`M / K` be purely inseparable of exponent at most {lean}`n`, with
+Frobenius $`\varphi` = {lean}`(IsPurelyInseparable.iterateFrobenius K M p hn : M →+* K)`, and let
+{lean}`s` generate {lean}`M` over {lean}`K`. If every $`\varphi x` for $`x \in s` has a $`p^n`-th
+root in a reduced commutative ring {lean}`K'` over {lean}`K`, then {lean}`M` embeds into {lean}`K'`
+over {lean}`K`. -/
 theorem IsPurelyInseparable.nonempty_algHom_of_forall_exists_pow_eq (K M : Type*) [Field K]
     [Field M] [Algebra K M] [IsPurelyInseparable.HasExponent K M] (p : ℕ) [ExpChar K p] {n : ℕ}
     (hn : IsPurelyInseparable.exponent K M ≤ n) (K' : Type*) [CommRing K'] [IsReduced K']

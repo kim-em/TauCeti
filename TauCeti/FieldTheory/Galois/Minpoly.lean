@@ -7,34 +7,37 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.Minpoly.ConjRootClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal polynomial of a primitive element of a Galois extension
 
-Let `L/K` be a finite Galois extension and let `x` generate `L` over `K`. The Galois group acts
-freely on `x`, so the conjugates `σ x` for `σ ∈ Gal(L/K)` are exactly the roots of `minpoly K x`,
-each once, and
+Let $`L/K` be a finite Galois extension and let $`x` generate $`L` over $`K`. The Galois group acts
+freely on $`x`, so the conjugates $`\sigma x` for $`\sigma \in \operatorname{Gal}(L/K)` are exactly
+the roots of $`\operatorname{minpoly}(K, x)`, each once, and
 
-`(minpoly K x).map (algebraMap K L) = ∏ σ : Gal(L/K), (X - C (σ x))`.
+$`\operatorname{map}(\operatorname{algebraMap}(K, L), \operatorname{minpoly}(K, x)) = \prod_{\sigma \in \operatorname{Gal}(L/K)} (X - C(\sigma(x)))`.
 
-Differentiating and evaluating at `x` kills every summand with a factor `X - C x` and leaves
+Differentiating and evaluating at $`x` kills every summand with a factor $`X - C(x)` and leaves
 
-`(minpoly K x)' (x) = ∏_{σ ≠ 1} (x - σ x)`.
+$`\operatorname{minpoly}(K, x)'(x) = \prod_{\sigma \ne 1} (x - \sigma(x))`.
 
 This is the form in which the derivative of the minimal polynomial enters the theory of the
 different: for a Galois extension of local fields it expresses the different exponent as a sum
-of valuations `v (σ x - x)` over the nontrivial automorphisms.
+of valuations $`v(\sigma(x) - x)` over the nontrivial automorphisms.
 
 ## Main results
 
-* `TauCeti.minpoly_map_eq_prod_X_sub_C_of_adjoin_eq_top`: the minimal polynomial of a primitive
-  element is, in `L[X]`, the product of `X - C (σ x)` over the Galois group.
-* `TauCeti.aeval_derivative_minpoly_eq_prod_of_adjoin_eq_top`: its derivative at `x` is the
-  product of `x - σ x` over the nontrivial automorphisms.
+* {forward}`TauCeti.minpoly_map_eq_prod_X_sub_C_of_adjoin_eq_top`: the minimal polynomial of a
+  primitive element is, in $`L[X]`, the product of $`X - C(\sigma(x))` over the Galois group.
+* {forward}`TauCeti.aeval_derivative_minpoly_eq_prod_of_adjoin_eq_top`: its derivative at $`x` is
+  the product of $`x - \sigma x` over the nontrivial automorphisms.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §6 and Chapter IV, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §6 and Chapter IV, §1.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace TauCeti
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The image in `L[X]` of the minimal polynomial of a primitive element `x` of a finite Galois
-extension `L/K` is `∏ σ : Gal(L/K), (X - C (σ x))`. -/
+/-- The image in $`L[X]` of the minimal polynomial of a primitive element {lean}`x` of a finite
+Galois extension $`L/K` is {lean}`∏ σ : Gal(L/K), (X - C (σ x))`. -/
 theorem minpoly_map_eq_prod_X_sub_C_of_adjoin_eq_top {x : L} (hx : K⟮x⟯ = ⊤) :
     (minpoly K x).map (algebraMap K L) = ∏ σ : L ≃ₐ[K] L, (X - C (σ x)) := by
   classical
@@ -63,8 +66,8 @@ theorem minpoly_map_eq_prod_X_sub_C_of_adjoin_eq_top {x : L} (hx : K⟮x⟯ = �
   rw [← ConjRootClass.minpoly_mk, ConjRootClass.minpoly.map_eq_prod, hcarrier,
     Finset.prod_image hinj.injOn]
 
-/-- The derivative of the minimal polynomial of a primitive element `x` of a finite Galois
-extension, evaluated at `x`, is `∏_{σ ≠ 1} (x - σ x)`. -/
+/-- The derivative of the minimal polynomial of a primitive element {lean}`x` of a finite Galois
+extension, evaluated at {lean}`x`, is $`\prod_{\sigma \ne 1} (x - \sigma x)`. -/
 theorem aeval_derivative_minpoly_eq_prod_of_adjoin_eq_top [DecidableEq (L ≃ₐ[K] L)] {x : L}
     (hx : K⟮x⟯ = ⊤) :
     aeval x (derivative (minpoly K x)) =

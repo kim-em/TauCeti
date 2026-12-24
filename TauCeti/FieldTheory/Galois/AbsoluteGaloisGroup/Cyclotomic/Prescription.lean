@@ -13,51 +13,58 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Inflation
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prescription property of the cyclotomic character
 
-Let `K` be a field in which the prime `p` is invertible and `χ = χ_cyc` the `p`-adic cyclotomic
-character of its absolute Galois group `G_K`. This file proves that `χ` has Labute's prescription
-property: every reduction `H¹(G_K, I(χ)/pⁱ) → H¹(G_K, I(χ)/p)` of the twisted coefficients is
-surjective. When `K` contains a primitive `p`-th root of unity, the same holds for the cyclotomic
-orientation of the maximal pro-`p` Galois group `G_K(p)`, the character through which `χ`
-factors. The proof is Kummer theory, with no input from local duality or reciprocity.
+Let $`K` be a field in which the prime $`p` is invertible and $`\chi = \chi_{\mathrm{cyc}}` the
+$`p`-adic cyclotomic character of its absolute Galois group $`G_K`. This file proves that $`\chi`
+has Labute's prescription property: every reduction $`H^1(G_K, I(\chi)/p^i) \to H^1(G_K, I(\chi)/p)`
+of the twisted coefficients is surjective. When $`K` contains a primitive $`p`-th root of unity, the
+same holds for the cyclotomic orientation of the maximal pro-$`p` Galois group $`G_K(p)`, the
+character through which $`\chi` factors. The proof is Kummer theory, with no input from local
+duality or reciprocity.
 
-A primitive `pʲ`-th root of unity `ζ` of the separable closure identifies `I(χ)/pʲ` with the
-roots of unity `μ_{pʲ}`, by `x ↦ ζ ^ x`. This is equivariant because `G_K` acts on `μ_{pʲ}`
-through `χ` modulo `pʲ` (`TauCeti.smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter`), which is
-how `χ` is defined. If the root used at level `j ≤ i` is the `p ^ (i - j)`-th power of the root
-used at level `i`, the reduction `I(χ)/pⁱ → I(χ)/pʲ` becomes the power map `μ_{pⁱ} → μ_{pʲ}`. On
-Kummer classes that power map only changes the level, so it is surjective on `H¹` because every
-class at level `pʲ` is a Kummer class (`TauCeti.explicitCoeff1_kummerCoeffPow_surjective`).
+A primitive $`p^j`-th root of unity $`\zeta` of the separable closure identifies $`I(\chi)/p^j` with
+the roots of unity $`\mu_{p^j}`, by $`x \mapsto \zeta^x`. This is equivariant because $`G_K` acts on
+$`\mu_{p^j}` through $`\chi` modulo $`p^j`
+({forward}`TauCeti.smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter`), which is how $`\chi` is
+defined. If the root used at level $`j \le i` is the $`p^{i - j}`-th power of the root used at level
+$`i`, the reduction $`I(\chi)/p^i \to I(\chi)/p^j` becomes the power map $`\mu_{p^i} \to \mu_{p^j}`.
+On Kummer classes that power map only changes the level, so it is surjective on $`H^1` because every
+class at level $`p^j` is a Kummer class ({name}`TauCeti.explicitCoeff1_kummerCoeffPow_surjective`).
 
 The prescription property is the hypothesis under which a character of a Demushkin group is its
-canonical character. It descends from `G_K` to the maximal pro-`p` quotient `G_K(p)`
-(`TauCeti.hasPrescriptionProperty_comp_quotientMk_proPKernel_iff`), because twisted inflation
-along `G_K → G_K(p)` is bijective and compatible with the reductions. The cyclotomic orientation
-pulls back to `χ` along this map, so it has the property as well.
+canonical character. It descends from $`G_K` to the maximal pro-$`p` quotient $`G_K(p)`
+({name}`TauCeti.hasPrescriptionProperty_comp_quotientMk_proPKernel_iff`), because twisted inflation
+along $`G_K \to G_K(p)` is bijective and compatible with the reductions. The cyclotomic orientation
+pulls back to $`\chi` along this map, so it has the property as well.
 
 ## Main definitions
 
-* `TauCeti.zModTwistEquivKummerCoeff`: the identification `I(χ_cyc)/pʲ ≃ μ_{pʲ}`, `x ↦ ζ ^ x`, of a
-  primitive `pʲ`-th root of unity `ζ`.
+* {forward}`TauCeti.zModTwistEquivKummerCoeff`: the identification
+  $`I(\chi_{\mathrm{cyc}})/p^j \simeq \mu_{p^j}`, $`x \mapsto \zeta^x`, of a primitive $`p^j`-th
+  root of unity $`\zeta`.
 
 ## Main results
 
-* `TauCeti.smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter`: the Galois action on `μ_{pʲ}` is
-  multiplication by the cyclotomic character modulo `pʲ`.
-* `TauCeti.zModTwistEquivKummerCoeff_smul`: the identification is equivariant.
-* `TauCeti.kummerCoeffPow_zModTwistEquivKummerCoeff`: it turns the reductions into power maps.
-* `TauCeti.continuousLocalCyclotomicCharacter_hasPrescriptionProperty`: the cyclotomic character
-  has the prescription property.
-* `TauCeti.cyclotomicOrientation_hasPrescriptionProperty`: if `μ_p ⊆ K`, the cyclotomic
-  orientation of `G_K(p)` has the prescription property.
+* {forward}`TauCeti.smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter`: the Galois action on
+  $`\mu_{p^j}` is multiplication by the cyclotomic character modulo $`p^j`.
+* {forward}`TauCeti.zModTwistEquivKummerCoeff_smul`: the identification is equivariant.
+* {forward}`TauCeti.kummerCoeffPow_zModTwistEquivKummerCoeff`: it turns the reductions into power
+  maps.
+* {forward}`TauCeti.continuousLocalCyclotomicCharacter_hasPrescriptionProperty`: the cyclotomic
+  character has the prescription property.
+* {forward}`TauCeti.cyclotomicOrientation_hasPrescriptionProperty`: if $`\mu_p \subseteq K`, the
+  cyclotomic orientation of $`G_K(p)` has the prescription property.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1).
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1).
 -/
 
 public section
@@ -68,9 +75,10 @@ open ContCohomology
 
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [Field K]
 
-/-- **The Galois action on `μ_{pʲ}` is the cyclotomic character modulo `pʲ`**: an element `τ` of
-`Gal(Kˢ/K)` raises every `pʲ`-th root of unity of `Kˢ` to the power `χ(τ) mod pʲ`, where `χ` is
-read on `τ` through the comparison with `Field.absoluteGaloisGroup K`. -/
+/-- *The Galois action on $`\mu_{p^j}` is the cyclotomic character modulo $`p^j`*: an element
+{lean}`τ` of $`\operatorname{Gal}(K^s/K)` raises every $`p^j`-th root of unity of $`K^s` to the
+power $`\chi(\tau) \bmod p^j`, where $`\chi` is read on {lean}`τ` through the comparison with
+{lean}`Field.absoluteGaloisGroup K`. -/
 theorem smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter {j : ℕ}
     (τ : AbsoluteGaloisGroup K) (x : KummerCoeff K (p ^ j)) :
     τ • x = (PadicInt.toZModPow j (localCyclotomicCharacter p K
@@ -101,15 +109,17 @@ theorem smul_kummerCoeff_eq_nsmul_localCyclotomicCharacter {j : ℕ}
   rfl
 
 variable (p K) in
-/-- **The identification `I(χ_cyc)/pʲ ≃ μ_{pʲ}`** of a primitive `pʲ`-th root of unity `ζ` of
-`Kˢ`: the residue class of `x` goes to `ζ ^ x`. It is equivariant for the comparison of
-`Field.absoluteGaloisGroup K` with `Gal(Kˢ/K)` (`TauCeti.zModTwistEquivKummerCoeff_smul`). -/
+/-- *The identification $`I(\chi_{\mathrm{cyc}})/p^j \simeq \mu_{p^j}`* of a primitive $`p^j`-th
+root of unity {lean}`ζ` of $`K^s`: the residue class of $`x` goes to $`\zeta^x`. It is equivariant
+for the comparison of {lean}`Field.absoluteGaloisGroup K` with $`\operatorname{Gal}(K^s/K)`
+({forward}`TauCeti.zModTwistEquivKummerCoeff_smul`). -/
 noncomputable def zModTwistEquivKummerCoeff {j : ℕ} {ζ : (SeparableClosure K)ˣ}
     (hζ : IsPrimitiveRoot ζ (p ^ j)) :
     ZModTwist (continuousLocalCyclotomicCharacter p K) j ≃+ KummerCoeff K (p ^ j) :=
   (ZModTwist.equiv _ j).trans hζ.zmodEquivRootsOfUnity
 
-/-- The identification `I(χ_cyc)/pʲ ≃ μ_{pʲ}` sends the residue class of `x` to `ζ ^ x`. -/
+/-- The identification $`I(\chi_{\mathrm{cyc}})/p^j \simeq \mu_{p^j}` sends the residue class of
+{lean}`x` to $`\zeta^x`. -/
 @[simp]
 theorem coe_toMul_zModTwistEquivKummerCoeff {j : ℕ} {ζ : (SeparableClosure K)ˣ}
     (hζ : IsPrimitiveRoot ζ (p ^ j)) (x : ZModTwist (continuousLocalCyclotomicCharacter p K) j) :
@@ -118,9 +128,9 @@ theorem coe_toMul_zModTwistEquivKummerCoeff {j : ℕ} {ζ : (SeparableClosure K)
     ← ZMod.natCast_zmod_val x.val, IsPrimitiveRoot.coe_zmodEquivRootsOfUnity_apply_natCast,
     ZMod.natCast_zmod_val]
 
-/-- **The identification `I(χ_cyc)/pʲ ≃ μ_{pʲ}` is equivariant**: the action of `σ` on the twisted
-module, multiplication by `χ(σ) mod pʲ`, corresponds to the action of the restriction of `σ` to
-`Kˢ` on the roots of unity. -/
+/-- *The identification $`I(\chi_{\mathrm{cyc}})/p^j \simeq \mu_{p^j}` is equivariant*: the action
+of $`\sigma` on the twisted module, multiplication by $`\chi(\sigma) \bmod p^j`, corresponds to the
+action of the restriction of $`\sigma` to $`K^s` on the roots of unity. -/
 @[simp]
 theorem zModTwistEquivKummerCoeff_smul {j : ℕ} {ζ : (SeparableClosure K)ˣ}
     (hζ : IsPrimitiveRoot ζ (p ^ j)) (τ : AbsoluteGaloisGroup K)
@@ -133,9 +143,10 @@ theorem zModTwistEquivKummerCoeff_smul {j : ℕ} {ζ : (SeparableClosure K)ˣ}
   rw [ZModTwist.val_smul, ZModTwist.val_nsmul, nsmul_eq_mul, ZMod.natCast_zmod_val,
     charScalar_apply, continuousLocalCyclotomicCharacter_apply]
 
-/-- **The identifications turn reductions into power maps**: if the root used at level `j ≤ i`
-is the `pⁱ / pʲ`-th power of the root `ζ` used at level `i`, the reduction
-`I(χ_cyc)/pⁱ → I(χ_cyc)/pʲ` corresponds to the power map `μ_{pⁱ} → μ_{pʲ}`. -/
+/-- *The identifications turn reductions into power maps*: if the root used at level $`j \le i` is
+the $`p^i / p^j`-th power of the root {lean}`ζ` used at level {lean}`i`, the reduction
+$`I(\chi_{\mathrm{cyc}})/p^i \to I(\chi_{\mathrm{cyc}})/p^j` corresponds to the power map
+$`\mu_{p^i} \to \mu_{p^j}`. -/
 theorem kummerCoeffPow_zModTwistEquivKummerCoeff {i j : ℕ} (h : j ≤ i)
     {ζ : (SeparableClosure K)ˣ} (hζ : IsPrimitiveRoot ζ (p ^ i))
     (x : ZModTwist (continuousLocalCyclotomicCharacter p K) i) :
@@ -153,11 +164,13 @@ theorem kummerCoeffPow_zModTwistEquivKummerCoeff {i j : ℕ} (h : j ≤ i)
     ZMod.val_natCast, ← Nat.mod_mod_of_dvd _ (pow_dvd_pow p h), hζ'.eq_orderOf, pow_mod_orderOf]
 
 variable (p K) in
-/-- **The cyclotomic character has the prescription property**: for a field `K` in
-which `p` is invertible, every reduction `H¹(G_K, I(χ_cyc)/pⁱ) → H¹(G_K, I(χ_cyc)/p)` is
-surjective. Through a compatible choice of primitive roots of unity the reduction is the power map
-`H¹(G_K, μ_{pⁱ}) → H¹(G_K, μ_p)`, which is onto because every class at level `p` is the Kummer
-class of a unit of `K`, and so the image of the Kummer class of that unit at level `pⁱ`. -/
+/-- *The cyclotomic character has the prescription property*: for a field {lean}`K` in which
+{lean}`p` is invertible, every reduction
+$`H^1(G_K, I(\chi_{\mathrm{cyc}})/p^i) \to H^1(G_K, I(\chi_{\mathrm{cyc}})/p)` is surjective.
+Through a compatible choice of primitive roots of unity the reduction is the power map
+$`H^1(G_K, \mu_{p^i}) \to H^1(G_K, \mu_p)`, which is onto because every class at level {lean}`p` is
+the Kummer class of a unit of {lean}`K`, and so the image of the Kummer class of that unit at level
+$`p^i`. -/
 theorem continuousLocalCyclotomicCharacter_hasPrescriptionProperty [NeZero (p : K)] :
     HasPrescriptionProperty (continuousLocalCyclotomicCharacter p K) := by
   rw [hasPrescriptionProperty_iff]
@@ -192,11 +205,11 @@ theorem continuousLocalCyclotomicCharacter_hasPrescriptionProperty [NeZero (p : 
   exact ⟨w, (E hζ').injective ((hsq w).trans hz)⟩
 
 variable (p K) in
-/-- **The cyclotomic orientation has the prescription property**: if `K` contains a primitive
-`p`-th root of unity, then for the cyclotomic orientation `χ` of the maximal pro-`p` Galois group
-`G_K(p)`, every reduction `H¹(G_K(p), I(χ)/pⁱ) → H¹(G_K(p), I(χ)/p)` is surjective. The
-orientation pulls back to the cyclotomic character of `G_K`, which has the property, and the
-property descends along `G_K → G_K(p)`. -/
+/-- *The cyclotomic orientation has the prescription property*: if {lean}`K` contains a primitive
+{lean}`p`-th root of unity, then for the cyclotomic orientation $`\chi` of the maximal pro-{lean}`p`
+Galois group $`G_K(p)`, every reduction $`H^1(G_K(p), I(\chi)/p^i) \to H^1(G_K(p), I(\chi)/p)` is
+surjective. The orientation pulls back to the cyclotomic character of $`G_K`, which has the
+property, and the property descends along $`G_K \to G_K(p)`. -/
 theorem cyclotomicOrientation_hasPrescriptionProperty (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p) :
     HasPrescriptionProperty (cyclotomicOrientation p K hmu) := by
   have : NeZero (p : K) := by

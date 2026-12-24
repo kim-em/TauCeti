@@ -8,56 +8,61 @@ module
 public import TauCeti.FieldTheory.Galois.SimpleComposita
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import TauCeti.FieldTheory.KrullTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly linearly disjoint families of normal extensions
 
-A family `K i` of normal subextensions of `Ω / k` is *strongly linearly disjoint* over `k` when
-restriction `Gal((⨆ i, K i) / k) → ∏ i, Gal(K i / k)` is an isomorphism, that is, when
-automorphisms of the members may be prescribed independently. Restriction is always injective
-(`IntermediateField.restrictNormalHomISupPi_injective`), so the condition is its surjectivity.
+A family $`K(i)` of normal subextensions of $`\Omega / k` is _strongly linearly disjoint_ over $`k`
+when restriction
+$`\operatorname{Gal}\left(\left(\bigvee_i K(i)\right) / k\right) \to \prod_i \operatorname{Gal}(K(i) / k)`
+is an isomorphism, that is, when automorphisms of the members may be prescribed independently.
+Restriction is always injective ({name}`IntermediateField.restrictNormalHomISupPi_injective`), so
+the condition is its surjectivity.
 
 This is stronger than pairwise disjointness: the three quadratic subfields of a biquadratic
-extension meet pairwise in `k`, but each lies in the compositum of the other two, so the
-compositum has degree `4` rather than `2 ^ 3`. Strong linear disjointness is the independence
+extension meet pairwise in $`k`, but each lies in the compositum of the other two, so the
+compositum has degree $`4` rather than $`2^3`. Strong linear disjointness is the independence
 condition used to prescribe Frobenius elements in several abelian extensions at once in
 Galois-theoretic lifting arguments, for example for the fields cut out by Galois cohomology
 classes in the lifting method of Fakhruddin, Khare and Patrikis.
 
 ## Main definitions
 
-* `IntermediateField.StronglyLinearDisjoint`: restriction from the compositum of a family of
-  normal subextensions to its members is bijective.
-* `IntermediateField.StronglyLinearDisjoint.mulEquiv`: the resulting isomorphism
-  `Gal((⨆ i, K i) / k) ≃* ∏ i, Gal(K i / k)`.
+* {forward}`IntermediateField.StronglyLinearDisjoint`: restriction from the compositum of a family
+  of normal subextensions to its members is bijective.
+* {forward}`IntermediateField.StronglyLinearDisjoint.mulEquiv`: the resulting isomorphism
+  $`\operatorname{Gal}\left(\left(\bigvee_i K(i)\right) / k\right) \simeq_{*} \prod_i \operatorname{Gal}(K(i) / k)`.
 
 ## Main results
 
-* `IntermediateField.stronglyLinearDisjoint_iff_surjective`: strong linear disjointness is
+* {forward}`IntermediateField.stronglyLinearDisjoint_iff_surjective`: strong linear disjointness is
   surjectivity of restriction.
-* `IntermediateField.stronglyLinearDisjoint_iff_forall_exists_restrictNormalHom_eq`: inside a
-  normal extension `Ω / k`, a family is strongly linearly disjoint iff every family of
-  automorphisms of the members is restricted from one automorphism of `Ω`.
-* `IntermediateField.StronglyLinearDisjoint.subtype`: every subfamily of a strongly linearly
-  disjoint family is strongly linearly disjoint.
-* `IntermediateField.stronglyLinearDisjoint_iff_forall_finset`: a family, possibly infinite, is
-  strongly linearly disjoint iff every finite subfamily is. The proof uses compactness of the
-  Krull topology.
-* `IntermediateField.StronglyLinearDisjoint.inf_biSup_eq_bot`: a Galois member meets the
-  compositum of members with other indices only in `k`; in particular the members are pairwise
-  disjoint (`IntermediateField.StronglyLinearDisjoint.inf_eq_bot`), and a nontrivial Galois member
-  never lies in the compositum of the others
-  (`IntermediateField.StronglyLinearDisjoint.eq_bot_of_le_biSup`).
-* `IntermediateField.StronglyLinearDisjoint.linearDisjoint_biSup`: for finitely many finite Galois
-  members, the composita of disjoint subfamilies are linearly disjoint.
-* `IntermediateField.stronglyLinearDisjoint_iff_finrank_eq`: finitely many finite Galois
+* {forward}`IntermediateField.stronglyLinearDisjoint_iff_forall_exists_restrictNormalHom_eq`: inside
+  a normal extension $`\Omega / k`, a family is strongly linearly disjoint iff every family of
+  automorphisms of the members is restricted from one automorphism of $`\Omega`.
+* {forward}`IntermediateField.StronglyLinearDisjoint.subtype`: every subfamily of a strongly
+  linearly disjoint family is strongly linearly disjoint.
+* {forward}`IntermediateField.stronglyLinearDisjoint_iff_forall_finset`: a family, possibly
+  infinite, is strongly linearly disjoint iff every finite subfamily is. The proof uses compactness
+  of the Krull topology.
+* {forward}`IntermediateField.StronglyLinearDisjoint.inf_biSup_eq_bot`: a Galois member meets the
+  compositum of members with other indices only in $`k`; in particular the members are pairwise
+  disjoint ({forward}`IntermediateField.StronglyLinearDisjoint.inf_eq_bot`), and a nontrivial Galois
+  member never lies in the compositum of the others
+  ({forward}`IntermediateField.StronglyLinearDisjoint.eq_bot_of_le_biSup`).
+* {forward}`IntermediateField.StronglyLinearDisjoint.linearDisjoint_biSup`: for finitely many finite
+  Galois members, the composita of disjoint subfamilies are linearly disjoint.
+* {forward}`IntermediateField.stronglyLinearDisjoint_iff_finrank_eq`: finitely many finite Galois
   extensions are strongly linearly disjoint iff the degree of their compositum is the product of
   their degrees.
 
 ## References
 
-* [N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod p Galois
-  representations over global fields*, Invent. Math. 228 (2022), 415–492], §1.3 and Lemma 3.7.
+* \[N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod p Galois
+  representations over global fields*, Invent. Math. 228 (2022), 415–492\], §1.3 and Lemma 3.7.
 -/
 
 public section
@@ -70,15 +75,16 @@ section Normal
 
 variable (K : ι → IntermediateField k Ω) [∀ i, Normal k (K i)]
 
-/-- A family `K i` of normal subextensions of `Ω / k` is **strongly linearly disjoint** over `k`
-when restriction `Gal((⨆ i, K i) / k) → ∏ i, Gal(K i / k)` is bijective: every family of
-automorphisms of the members comes from exactly one automorphism of the compositum. For an
-infinite family this is equivalent to strong linear disjointness of every finite subfamily
-(`IntermediateField.stronglyLinearDisjoint_iff_forall_finset`). -/
+/-- A family $`K(i)` of normal subextensions of $`\Omega / k` is *strongly linearly disjoint* over
+{lean}`k` when restriction
+$`\operatorname{Gal}\left(\left(\bigvee_i K(i)\right) / k\right) \to \prod_i \operatorname{Gal}(K(i) / k)`
+is bijective: every family of automorphisms of the members comes from exactly one automorphism of
+the compositum. For an infinite family this is equivalent to strong linear disjointness of every
+finite subfamily ({forward}`IntermediateField.stronglyLinearDisjoint_iff_forall_finset`). -/
 def StronglyLinearDisjoint : Prop :=
   Function.Bijective (restrictNormalHomISupPi K)
 
-/-- Unfolding `IntermediateField.StronglyLinearDisjoint`. -/
+/-- Unfolding {name}`IntermediateField.StronglyLinearDisjoint`. -/
 theorem stronglyLinearDisjoint_iff_bijective :
     StronglyLinearDisjoint K ↔ Function.Bijective (restrictNormalHomISupPi K) :=
   Iff.rfl
@@ -99,26 +105,27 @@ theorem surjective (h : StronglyLinearDisjoint K) :
     Function.Surjective (restrictNormalHomISupPi K) :=
   (stronglyLinearDisjoint_iff_surjective K).1 h
 
-/-- The isomorphism `Gal((⨆ i, K i) / k) ≃* ∏ i, Gal(K i / k)` given by restriction to the members
-of a strongly linearly disjoint family. -/
+/-- The isomorphism
+$`\operatorname{Gal}\left(\left(\bigvee_i K(i)\right) / k\right) \simeq_{*} \prod_i \operatorname{Gal}(K(i) / k)`
+given by restriction to the members of a strongly linearly disjoint family. -/
 noncomputable def mulEquiv (h : StronglyLinearDisjoint K) :
     Gal(↥(⨆ i, K i)/k) ≃* ((i : ι) → Gal(K i/k)) :=
   MulEquiv.ofBijective _ ((stronglyLinearDisjoint_iff_bijective K).1 h)
 
-/-- `StronglyLinearDisjoint.mulEquiv` is restriction to the members. -/
+/-- {name}`StronglyLinearDisjoint.mulEquiv` is restriction to the members. -/
 @[simp]
 theorem mulEquiv_apply (h : StronglyLinearDisjoint K) (σ : Gal(↥(⨆ i, K i)/k)) :
     h.mulEquiv σ = restrictNormalHomISupPi K σ := by
   rw [mulEquiv, MulEquiv.ofBijective_apply]
 
-/-- The inverse of `StronglyLinearDisjoint.mulEquiv` sends a family of automorphisms of the members
-to the automorphism of the compositum restricting to it. -/
+/-- The inverse of {name}`StronglyLinearDisjoint.mulEquiv` sends a family of automorphisms of the
+members to the automorphism of the compositum restricting to it. -/
 @[simp]
 theorem restrictNormalHomISupPi_mulEquiv_symm_apply (h : StronglyLinearDisjoint K)
     (σ : (i : ι) → Gal(K i/k)) : restrictNormalHomISupPi K (h.mulEquiv.symm σ) = σ :=
   h.mulEquiv.apply_symm_apply σ
 
-/-- **Subfamilies of a strongly linearly disjoint family are strongly linearly disjoint.** -/
+/-- *Subfamilies of a strongly linearly disjoint family are strongly linearly disjoint.* -/
 theorem subtype (h : StronglyLinearDisjoint K) (s : Set ι) :
     StronglyLinearDisjoint fun i : s ↦ K i := by
   classical
@@ -128,9 +135,9 @@ theorem subtype (h : StronglyLinearDisjoint K) (s : Set ι) :
   refine ⟨(inclusion (iSup_comp_le K ((↑) : s → ι))).restrictNormalHom τ, funext fun i ↦ ?_⟩
   simp [hτ]
 
-/-- **Members of a strongly linearly disjoint family meet the compositum of the others in `k`.**
-If `K j` is Galois over `k` and `j ∉ I`, then `K j ⊓ ⨆ i ∈ I, K i = k`. No finiteness is
-assumed. -/
+/-- *Members of a strongly linearly disjoint family meet the compositum of the others in {lean}`k`.*
+If {lean}`K j` is Galois over {lean}`k` and $`j \notin I`, then
+$`K(j) \wedge \bigvee_{i \in I} K(i) = k`. No finiteness is assumed. -/
 theorem inf_biSup_eq_bot (h : StronglyLinearDisjoint K) {j : ι} [IsGalois k (K j)] {I : Set ι}
     (hj : j ∉ I) : K j ⊓ ⨆ i ∈ I, K i = ⊥ := by
   classical
@@ -148,14 +155,14 @@ theorem inf_biSup_eq_bot (h : StronglyLinearDisjoint K) {j : ι} [IsGalois k (K 
   obtain ⟨c, hc⟩ := mem_bot.1 ((InfiniteGalois.mem_bot_iff_fixed _).2 hfix)
   exact mem_bot.2 ⟨c, congrArg Subtype.val hc⟩
 
-/-- **The members of a strongly linearly disjoint family are pairwise disjoint**: a Galois member
-`K i` meets every member `K j` with `j ≠ i` only in `k`. -/
+/-- *The members of a strongly linearly disjoint family are pairwise disjoint*: a Galois member
+{lean}`K i` meets every member {lean}`K j` with $`j \ne i` only in {lean}`k`. -/
 theorem inf_eq_bot (h : StronglyLinearDisjoint K) {i j : ι} [IsGalois k (K i)] (hij : i ≠ j) :
     K i ⊓ K j = ⊥ := by
   simpa using h.inf_biSup_eq_bot (I := {j}) hij
 
-/-- **A nontrivial Galois member of a strongly linearly disjoint family is not contained in the
-compositum of members with other indices.** This is what fails for the three quadratic subfields
+/-- *A nontrivial Galois member of a strongly linearly disjoint family is not contained in the
+compositum of members with other indices.* This is what fails for the three quadratic subfields
 of a biquadratic extension, although they are pairwise disjoint. -/
 theorem eq_bot_of_le_biSup (h : StronglyLinearDisjoint K) {j : ι} [IsGalois k (K j)]
     {I : Set ι} (hj : j ∉ I) (hle : K j ≤ ⨆ i ∈ I, K i) : K j = ⊥ := by
@@ -163,9 +170,9 @@ theorem eq_bot_of_le_biSup (h : StronglyLinearDisjoint K) {j : ι} [IsGalois k (
 
 end StronglyLinearDisjoint
 
-/-- **Strong linear disjointness inside a normal extension.** If `Ω / k` is normal, the family
-`K i` is strongly linearly disjoint iff every family of automorphisms `σ i` of the `K i` is the
-family of restrictions of a single automorphism of `Ω`. -/
+/-- *Strong linear disjointness inside a normal extension.* If $`\Omega / k` is normal, the family
+$`K(i)` is strongly linearly disjoint iff every family of automorphisms $`\sigma i` of the $`K(i)`
+is the family of restrictions of a single automorphism of {lean}`Ω`. -/
 theorem stronglyLinearDisjoint_iff_forall_exists_restrictNormalHom_eq [Normal k Ω] :
     StronglyLinearDisjoint K ↔ ∀ σ : (i : ι) → Gal(K i/k),
       ∃ τ : Gal(Ω/k), ∀ i, AlgEquiv.restrictNormalHom (K i) τ = σ i := by
@@ -177,15 +184,15 @@ theorem stronglyLinearDisjoint_iff_forall_exists_restrictNormalHom_eq [Normal k 
   · obtain ⟨τ, hτ⟩ := h σ
     exact ⟨AlgEquiv.restrictNormalHom ↥(⨆ i, K i) τ, funext fun i ↦ by simp [hτ]⟩
 
-/-- **Prescribing automorphisms of the members of a strongly linearly disjoint family.** Inside a
-normal extension `Ω / k`, automorphisms `σ i` of the members `K i` of a strongly linearly
-disjoint family are the restrictions of a single automorphism of `Ω`. -/
+/-- *Prescribing automorphisms of the members of a strongly linearly disjoint family.* Inside a
+normal extension $`\Omega / k`, automorphisms $`\sigma i` of the members $`K(i)` of a strongly
+linearly disjoint family are the restrictions of a single automorphism of {lean}`Ω`. -/
 theorem StronglyLinearDisjoint.exists_restrictNormalHom_eq [Normal k Ω]
     (h : StronglyLinearDisjoint K) (σ : (i : ι) → Gal(K i/k)) :
     ∃ τ : Gal(Ω/k), ∀ i, AlgEquiv.restrictNormalHom (K i) τ = σ i :=
   stronglyLinearDisjoint_iff_forall_exists_restrictNormalHom_eq.1 h σ
 
-/-- **Strong linear disjointness is a finitary condition.** A family `K i` of normal
+/-- *Strong linear disjointness is a finitary condition.* A family $`K(i)` of normal
 subextensions, possibly infinite, is strongly linearly disjoint iff each of its finite
 subfamilies is. -/
 theorem stronglyLinearDisjoint_iff_forall_finset :
@@ -226,9 +233,10 @@ section Galois
 
 variable {K : ι → IntermediateField k Ω} [∀ i, IsGalois k (K i)]
 
-/-- **Composita of disjoint parts of a strongly linearly disjoint family are linearly
-disjoint.** For finitely many finite Galois members `K i` and disjoint sets of indices `I` and
-`I'`, the composita `⨆ i ∈ I, K i` and `⨆ i ∈ I', K i` are linearly disjoint over `k`. -/
+/-- *Composita of disjoint parts of a strongly linearly disjoint family are linearly disjoint.* For
+finitely many finite Galois members $`K(i)` and disjoint sets of indices {lean}`I` and {lean}`I'`,
+the composita {lean}`⨆ i ∈ I, K i` and {lean}`⨆ i ∈ I', K i` are linearly disjoint over {lean}`k`.
+-/
 theorem StronglyLinearDisjoint.linearDisjoint_biSup [Finite ι] [∀ i, FiniteDimensional k (K i)]
     (h : StronglyLinearDisjoint K) {I I' : Set ι} (hII' : Disjoint I I') :
     (⨆ i ∈ I, K i : IntermediateField k Ω).LinearDisjoint
@@ -238,9 +246,9 @@ theorem StronglyLinearDisjoint.linearDisjoint_biSup [Finite ι] [∀ i, FiniteDi
   obtain ⟨τ, hτ⟩ := h.surjective fun i ↦ σ ⟨i, Set.mem_univ i⟩
   exact ⟨τ, funext fun j ↦ by rw [restrictNormalHomBiSupPi_apply, hτ]⟩
 
-/-- **The degree criterion for strong linear disjointness.** Finitely many finite Galois
-subextensions `K i` of `Ω / k` are strongly linearly disjoint iff the degree of their compositum
-is the product of their degrees. -/
+/-- *The degree criterion for strong linear disjointness.* Finitely many finite Galois subextensions
+$`K(i)` of $`\Omega / k` are strongly linearly disjoint iff the degree of their compositum is the
+product of their degrees. -/
 theorem stronglyLinearDisjoint_iff_finrank_eq [Fintype ι] [∀ i, FiniteDimensional k (K i)] :
     StronglyLinearDisjoint K ↔
       Module.finrank k ↥(⨆ i, K i : IntermediateField k Ω) = ∏ i, Module.finrank k (K i) := by

@@ -12,52 +12,58 @@ public import TauCeti.FieldTheory.RatFunc.Specialization
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 import TauCeti.FieldTheory.FunctionField.Belyi.BranchPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomials regular at zero and at infinity
 
-Inside the rational function field `K(T)` sit the Laurent polynomials `K[T, T⁻¹]`, the image of
-`TauCeti.laurentToRatFunc`, the ring `A₀` of functions regular at `T = 0`
-(`TauCeti.RationalSpecialization.regularSubring 0`) and the ring `A_∞` of functions regular at
-`T = ∞` (the valuation ring of `TauCeti.Place.infty`). The substitution `T ↦ T⁻¹`, which is
-`TauCeti.RatFunc.branchPointAut K (swap 0 2)`, exchanges `A₀` and `A_∞` and maps `K[T, T⁻¹]` onto
+Inside the rational function field $`K(T)` sit the Laurent polynomials $`K[T, T^{-1}]`, the image of
+{name}`TauCeti.laurentToRatFunc`, the ring $`A_0` of functions regular at $`T = 0`
+($`\operatorname{regularSubring}(0)`) and the ring $`A_{\infty}` of functions regular at
+$`T = \infty` (the valuation ring of {name}`TauCeti.Place.infty`). The substitution
+$`T \mapsto T^{-1}`, which is {name}`TauCeti.RatFunc.branchPointAut` applied to $`K` and
+{name}`Equiv.swap` $`0` $`2`, exchanges $`A_0` and $`A_{\infty}` and maps $`K[T, T^{-1}]` onto
 itself.
 
-A Laurent polynomial is regular at `0` exactly when it has no negative powers of `T`, and regular
-at `∞` exactly when it has no positive ones. So the Laurent polynomials regular at `0` are the
-polynomials, and those regular at both `0` and `∞` are the constants. The same holds for Laurent
-polynomials with coefficients in any ring `R` mapping to `K`, such as `ℤ[T, T⁻¹]` inside `ℚ(T)`.
-The Laurent hypothesis cannot be dropped: `T / (1 + T²)` is regular at `0` and at `∞` without
-being constant, so `A₀ ∩ A_∞` is strictly larger than `K`.
+A Laurent polynomial is regular at $`0` exactly when it has no negative powers of $`T`, and regular
+at $`\infty` exactly when it has no positive ones. So the Laurent polynomials regular at $`0` are
+the polynomials, and those regular at both $`0` and $`\infty` are the constants. The same holds for
+Laurent polynomials with coefficients in any ring $`R` mapping to $`K`, such as
+$`\mathbb{Z}[T, T^{-1}]` inside $`\mathbb{Q}(T)`. The Laurent hypothesis cannot be dropped:
+$`T / (1 + T^2)` is regular at $`0` and at $`\infty` without being constant, so
+$`A_0 \cap A_{\infty}` is strictly larger than $`K`.
 
-With `K = ℚ` and `T = q`, these are the rings `A₀`, `A_∞`, `ℚ[q, q⁻¹]` and `ℤ[q, q⁻¹]` of
-Kashiwara's theory of crystal bases, with the bar involution `q ↦ q⁻¹`; crystal lattices are
-`A₀`-modules, and the intersection `ℚ[q, q⁻¹] ∩ A₀ ∩ A_∞ = ℚ` underlies balanced triples.
+With $`K = \mathbb{Q}` and $`T = q`, these are the rings $`A_0`, $`A_{\infty}`,
+$`\mathbb{Q}[q, q^{-1}]` and $`\mathbb{Z}[q, q^{-1}]` of Kashiwara's theory of crystal bases, with
+the bar involution $`q \mapsto q^{-1}`; crystal lattices are $`A_0`-modules, and the intersection
+$`\mathbb{Q}[q, q^{-1}] \cap A_0 \cap A_{\infty} = \mathbb{Q}` underlies balanced triples.
 
 ## Main results
 
-* `TauCeti.laurentToRatFunc_mem_regularSubring_zero_iff`: a Laurent polynomial is regular at `0`
-  exactly when its negative coefficients vanish.
-* `TauCeti.laurentToRatFunc_mem_integers_infty_iff`: it is regular at `∞` exactly when its
-  positive coefficients vanish.
-* `TauCeti.laurentToRatFunc_mem_regularSubring_zero_and_mem_integers_infty_iff`: it is regular at
-  both exactly when it is constant.
-* `TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_regularSubring_zero_iff` and
-  `TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_integers_infty_iff`: `T ↦ T⁻¹` exchanges `A₀`
-  and `A_∞`.
-* `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring`: for `φ : R →+* K`, the
-  Laurent polynomials with coefficients from `R` that are regular at `0` are the polynomials with
-  coefficients from `R`.
-* `TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty`: those
-  regular at `0` and at `∞` are the constants from `R`.
-* `TauCeti.RatFunc.map_branchPointAut_swap_zero_two_range_laurentToRatFunc_comp_mapRingHom`:
-  `T ↦ T⁻¹` maps these Laurent polynomials onto themselves.
-* `TauCeti.range_algebraMap_lt_regularSubring_zero_inf_integers_infty`: the constants form a
-  proper subring of `A₀ ∩ A_∞`.
+* {forward}`TauCeti.laurentToRatFunc_mem_regularSubring_zero_iff`: a Laurent polynomial is regular
+  at $`0` exactly when its negative coefficients vanish.
+* {forward}`TauCeti.laurentToRatFunc_mem_integers_infty_iff`: it is regular at $`\infty` exactly
+  when its positive coefficients vanish.
+* {forward}`TauCeti.laurentToRatFunc_mem_regularSubring_zero_and_mem_integers_infty_iff`: it is
+  regular at both exactly when it is constant.
+* {forward}`TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_regularSubring_zero_iff` and
+  {forward}`TauCeti.RatFunc.branchPointAut_swap_zero_two_mem_integers_infty_iff`:
+  $`T \mapsto T^{-1}` exchanges $`A_0` and $`A_{\infty}`.
+* {forward}`TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring`: for a ring
+  homomorphism $`\varphi` from $`R` to $`K`, the Laurent polynomials with coefficients from $`R`
+  that are regular at $`0` are the polynomials with coefficients from $`R`.
+* {forward}`TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty`:
+  those regular at $`0` and at $`\infty` are the constants from $`R`.
+* {forward}`TauCeti.RatFunc.map_branchPointAut_swap_zero_two_range_laurentToRatFunc_comp_mapRingHom`:
+  $`T \mapsto T^{-1}` maps these Laurent polynomials onto themselves.
+* {forward}`TauCeti.range_algebraMap_lt_regularSubring_zero_inf_integers_infty`: the constants form
+  a proper subring of $`A_0 \cap A_{\infty}`.
 
 ## References
 
-* M. Kashiwara, *Global crystal bases of quantum groups*, Duke Math. J. 69 (1993), 455–485, §2.1.
+* M. Kashiwara, _Global crystal bases of quantum groups_, Duke Math. J. 69 (1993), 455–485, §2.1.
 -/
 
 public section
@@ -71,8 +77,8 @@ open RationalSpecialization
 
 variable {K : Type*} [Field K]
 
-/-- **Laurent polynomials regular at zero.** A Laurent polynomial, viewed in `K(T)`, is regular at
-`T = 0` exactly when all its coefficients of negative degree vanish. -/
+/-- *Laurent polynomials regular at zero.* A Laurent polynomial, viewed in $`K(T)`, is regular at
+$`T = 0` exactly when all its coefficients of negative degree vanish. -/
 theorem laurentToRatFunc_mem_regularSubring_zero_iff {p : K[T;T⁻¹]} :
     laurentToRatFunc K p ∈ regularSubring 0 ↔ ∀ n < 0, p.coeff n = 0 := by
   rw [← exists_toLaurent_eq_iff]
@@ -94,7 +100,7 @@ theorem laurentToRatFunc_mem_regularSubring_zero_iff {p : K[T;T⁻¹]} :
 
 namespace RatFunc
 
-/-- The substitution `T ↦ T⁻¹` acts on Laurent polynomials by inversion. -/
+/-- The substitution $`T \mapsto T^{-1}` acts on Laurent polynomials by inversion. -/
 @[simp]
 theorem branchPointAut_swap_zero_two_laurentToRatFunc (p : K[T;T⁻¹]) :
     branchPointAut K (swap 0 2) (laurentToRatFunc K p) =
@@ -104,8 +110,8 @@ theorem branchPointAut_swap_zero_two_laurentToRatFunc (p : K[T;T⁻¹]) :
     LaurentPolynomial.algHom_ext (by simp)
   exact congr($this p)
 
-/-- **The substitution `T ↦ T⁻¹` exchanges `A₀` and `A_∞`**: after the substitution, a function is
-regular at `0` exactly when it was regular at `∞`. -/
+/-- *The substitution $`T \mapsto T^{-1}` exchanges $`A_0` and $`A_{\infty}`*: after the
+substitution, a function is regular at $`0` exactly when it was regular at $`\infty`. -/
 theorem branchPointAut_swap_zero_two_mem_regularSubring_zero_iff {f : RatFunc K} :
     branchPointAut K (swap 0 2) f ∈ regularSubring 0 ↔ f ∈ (Place.infty K).integers := by
   -- The substitution carries the place at `0` to the place at `∞`, and it is its own inverse.
@@ -114,8 +120,8 @@ theorem branchPointAut_swap_zero_two_mem_regularSubring_zero_iff {f : RatFunc K}
   rw [← hmap, Place.mem_integers_map_iff, branchPointAut_swap_zero_two_symm,
     Place.markedPlace_zero, mem_regularSubring_zero_iff_mem_integers]
 
-/-- The substitution `T ↦ T⁻¹` exchanges `A_∞` and `A₀`: after the substitution, a function is
-regular at `∞` exactly when it was regular at `0`. -/
+/-- The substitution $`T \mapsto T^{-1}` exchanges $`A_{\infty}` and $`A_0`: after the substitution,
+a function is regular at $`\infty` exactly when it was regular at $`0`. -/
 theorem branchPointAut_swap_zero_two_mem_integers_infty_iff {f : RatFunc K} :
     branchPointAut K (swap 0 2) f ∈ (Place.infty K).integers ↔ f ∈ regularSubring 0 := by
   rw [← branchPointAut_swap_zero_two_mem_regularSubring_zero_iff,
@@ -123,8 +129,8 @@ theorem branchPointAut_swap_zero_two_mem_integers_infty_iff {f : RatFunc K} :
 
 end RatFunc
 
-/-- **Laurent polynomials regular at infinity.** A Laurent polynomial, viewed in `K(T)`, is
-regular at `T = ∞` exactly when all its coefficients of positive degree vanish. -/
+/-- *Laurent polynomials regular at infinity.* A Laurent polynomial, viewed in $`K(T)`, is
+regular at $`T = \infty` exactly when all its coefficients of positive degree vanish. -/
 theorem laurentToRatFunc_mem_integers_infty_iff {p : K[T;T⁻¹]} :
     laurentToRatFunc K p ∈ (Place.infty K).integers ↔ ∀ n, 0 < n → p.coeff n = 0 := by
   rw [← RatFunc.branchPointAut_swap_zero_two_mem_regularSubring_zero_iff,
@@ -133,8 +139,8 @@ theorem laurentToRatFunc_mem_integers_infty_iff {p : K[T;T⁻¹]} :
   simp only [LaurentPolynomial.invert_apply]
   exact ⟨fun h n hn ↦ by simpa using h (-n) (by omega), fun h n hn ↦ h (-n) (by omega)⟩
 
-/-- A Laurent polynomial, viewed in `K(T)`, is regular at both `T = 0` and `T = ∞` exactly when it
-is constant. -/
+/-- A Laurent polynomial, viewed in $`K(T)`, is regular at both $`T = 0` and $`T = \infty` exactly
+when it is constant. -/
 theorem laurentToRatFunc_mem_regularSubring_zero_and_mem_integers_infty_iff {p : K[T;T⁻¹]} :
     laurentToRatFunc K p ∈ regularSubring 0 ∧ laurentToRatFunc K p ∈ (Place.infty K).integers ↔
       ∃ a, LaurentPolynomial.C a = p := by
@@ -151,10 +157,11 @@ theorem laurentToRatFunc_mem_regularSubring_zero_and_mem_integers_infty_iff {p :
 
 variable {R : Type*} [CommRing R]
 
-/-- **Laurent polynomials regular at zero, with coefficients from `R`.** For a ring map
-`φ : R →+* K`, the Laurent polynomials with coefficients from `R` that are regular at `T = 0` are
-the polynomials with coefficients from `R`. For `φ = RingHom.id K` this is
-`K[T, T⁻¹] ∩ A₀ = K[T]`, and for `ℤ → ℚ` it is `ℤ[T, T⁻¹] ∩ A₀ = ℤ[T]`. -/
+/-- *Laurent polynomials regular at zero, with coefficients from {lean}`R`.* For a ring map
+{lean}`φ : R →+* K`, the Laurent polynomials with coefficients from {lean}`R` that are regular at
+$`T = 0` are the polynomials with coefficients from {lean}`R`. For {lean}`φ` equal to
+{name}`RingHom.id` on $`K` this is $`K[T, T^{-1}] \cap A_0 = K[T]`, and for
+$`\mathbb{Z} \to \mathbb{Q}` it is $`\mathbb{Z}[T, T^{-1}] \cap A_0 = \mathbb{Z}[T]`. -/
 theorem range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring (φ : R →+* K) :
     ((laurentToRatFunc K).toRingHom.comp (AddMonoidAlgebra.mapRingHom ℤ φ)).range ⊓
         regularSubring (0 : K) =
@@ -175,10 +182,12 @@ theorem range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring (φ : R →+* 
     refine ⟨⟨q.toLaurent, ?_⟩, algebraMap_mem_regularSubring 0 _⟩
     simp [← RingHom.comp_apply, ← LaurentPolynomial.toLaurent_comp_mapRingHom]
 
-/-- **Laurent polynomials regular at zero and infinity, with coefficients from `R`.** For a ring
-map `φ : R →+* K`, the Laurent polynomials with coefficients from `R` that are regular at `T = 0`
-and at `T = ∞` are the constants from `R`. For `φ = RingHom.id K` this is
-`K[T, T⁻¹] ∩ A₀ ∩ A_∞ = K`, and for `ℤ → ℚ` it is `ℤ[T, T⁻¹] ∩ A₀ ∩ A_∞ = ℤ`. -/
+/-- *Laurent polynomials regular at zero and infinity, with coefficients from {lean}`R`.* For a ring
+map {lean}`φ : R →+* K`, the Laurent polynomials with coefficients from {lean}`R` that are regular
+at $`T = 0` and at $`T = \infty` are the constants from {lean}`R`. For {lean}`φ` equal to
+{name}`RingHom.id` on $`K` this is $`K[T, T^{-1}] \cap A_0 \cap A_{\infty} = K`, and for
+$`\mathbb{Z} \to \mathbb{Q}` it is $`\mathbb{Z}[T, T^{-1}] \cap A_0 \cap A_{\infty} = \mathbb{Z}`.
+-/
 theorem range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty
     (φ : R →+* K) :
     ((laurentToRatFunc K).toRingHom.comp (AddMonoidAlgebra.mapRingHom ℤ φ)).range ⊓
@@ -197,8 +206,9 @@ theorem range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_i
     refine ⟨⟨⟨LaurentPolynomial.C a, by simp⟩, by simp⟩, ?_⟩
     exact (Place.infty K).algebraMap_mem_integers (φ a)
 
-/-- **The substitution `T ↦ T⁻¹` preserves Laurent polynomials.** For a ring map `φ : R →+* K`,
-`T ↦ T⁻¹` maps the Laurent polynomials with coefficients from `R` onto themselves. -/
+/-- *The substitution $`T \mapsto T^{-1}` preserves Laurent polynomials.* For a ring map
+{lean}`φ : R →+* K`, $`T \mapsto T^{-1}` maps the Laurent polynomials with coefficients from
+{lean}`R` onto themselves. -/
 theorem RatFunc.map_branchPointAut_swap_zero_two_range_laurentToRatFunc_comp_mapRingHom
     (φ : R →+* K) :
     ((laurentToRatFunc K).toRingHom.comp (AddMonoidAlgebra.mapRingHom ℤ φ)).range.map
@@ -215,11 +225,11 @@ theorem RatFunc.map_branchPointAut_swap_zero_two_range_laurentToRatFunc_comp_map
   · simp only [← hp, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, key, LaurentPolynomial.involutive_invert p]
 
-/-- **`A₀ ∩ A_∞` is larger than the constants.** The constants form a proper subring of the
-functions regular at both `T = 0` and `T = ∞`: `T / (1 + T²)` is regular at both without being
-constant. So the Laurent hypothesis in
-`TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty` cannot be
-dropped. -/
+/-- *$`A_0 \cap A_{\infty}` is larger than the constants.* The constants form a proper subring of
+the functions regular at both $`T = 0` and $`T = \infty`: $`T / (1 + T^2)` is regular at both
+without being constant. So the Laurent hypothesis in
+{name}`TauCeti.range_laurentToRatFunc_comp_mapRingHom_inf_regularSubring_inf_integers_infty` cannot
+be dropped. -/
 theorem range_algebraMap_lt_regularSubring_zero_inf_integers_infty :
     (algebraMap K (RatFunc K)).range <
       regularSubring (0 : K) ⊓ (Place.infty K).integers.toSubring := by

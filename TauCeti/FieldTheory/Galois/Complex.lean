@@ -11,17 +11,23 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation generates the real Galois group
 
-Mathlib classifies real algebra homomorphisms of `ℂ` as the identity or conjugation. Here that
-classification is expressed as the generator condition used by cyclic group cohomology, and
-conjugation is a nontrivial automorphism (`conjAe_ne_one`). The quadratic-extension instance
-makes the Galois structure of `ℂ/ℝ` available to that API.
+Mathlib classifies real algebra homomorphisms of $`\mathbb{C}` as the identity or conjugation. Here
+that classification is expressed as the generator condition used by cyclic group cohomology, and
+conjugation is a nontrivial automorphism ({forward (full := TauCeti.conjAe_ne_one)}`conjAe_ne_one`).
+The quadratic-extension instance makes the Galois structure of $`\mathbb{C}/\mathbb{R}` available to
+that API.
 
-Since `ℂ` is an algebraic closure of `ℝ` of degree `2`, `AbsoluteGaloisGroup ℝ` is finite of
-order `2` (`natCard_absoluteGaloisGroup_real`, `finite_absoluteGaloisGroup_real`).
+Since $`\mathbb{C}` is an algebraic closure of $`\mathbb{R}` of degree $`2`,
+{forward_lean (ns := TauCeti)}`AbsoluteGaloisGroup ℝ` is finite of order $`2`
+({forward (full := TauCeti.natCard_absoluteGaloisGroup_real)}`natCard_absoluteGaloisGroup_real`,
+{forward (full := TauCeti.finite_absoluteGaloisGroup_real)}`finite_absoluteGaloisGroup_real`).
 -/
 
 public section
@@ -32,12 +38,13 @@ namespace TauCeti
 instance instIsQuadraticExtensionRealComplex : Algebra.IsQuadraticExtension ℝ ℂ :=
   ⟨Complex.finrank_real_complex⟩
 
-/-- Complex conjugation is not the identity automorphism of `ℂ`: it sends `I` to `-I`. -/
+/-- Complex conjugation is not the identity automorphism of $`\mathbb{C}`: it sends $`I` to $`-I`.
+-/
 theorem conjAe_ne_one : (Complex.conjAe : Gal(ℂ/ℝ)) ≠ 1 := fun h ↦ by
   have := congrArg (· Complex.I) h
   norm_num [Complex.ext_iff] at this
 
-/-- Complex conjugation generates the full group of real algebra automorphisms of `ℂ`. -/
+/-- Complex conjugation generates the full group of real algebra automorphisms of $`\mathbb{C}`. -/
 @[simp] theorem zpowers_conjAe_eq_top : Subgroup.zpowers Complex.conjAe = ⊤ :=
   (Subgroup.eq_top_iff' _).2 fun σ ↦
     (Complex.real_algHom_eq_id_or_conj σ).elim
@@ -45,13 +52,13 @@ theorem conjAe_ne_one : (Complex.conjAe : Gal(ℂ/ℝ)) ≠ 1 := fun h ↦ by
         AlgEquiv.aut_one.symm) ▸ one_mem _)
       fun h ↦ AlgEquiv.coe_toAlgHom_injective h ▸ Subgroup.mem_zpowers _
 
-/-- The absolute Galois group of `ℝ` has order `2`. -/
+/-- The absolute Galois group of $`\mathbb{R}` has order $`2`. -/
 theorem natCard_absoluteGaloisGroup_real : Nat.card (AbsoluteGaloisGroup ℝ) = 2 := by
   have : IsAlgClosure ℝ ℂ := ⟨inferInstance, inferInstance⟩
   rw [Nat.card_congr (IsSepClosure.equiv ℝ (SeparableClosure ℝ) ℂ).autCongr.toEquiv,
     IsGalois.card_aut_eq_finrank, Complex.finrank_real_complex]
 
-/-- The absolute Galois group of `ℝ` is finite. -/
+/-- The absolute Galois group of $`\mathbb{R}` is finite. -/
 instance finite_absoluteGaloisGroup_real : Finite (AbsoluteGaloisGroup ℝ) :=
   Nat.finite_of_card_ne_zero (by rw [natCard_absoluteGaloisGroup_real]; decide)
 

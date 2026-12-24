@@ -12,63 +12,68 @@ import TauCeti.Algebra.MvPolynomial.Rename
 import TauCeti.Data.ZMod.Periodic
 import TauCeti.FieldTheory.GaloisGroups.Orbits
 import TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Solvable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Separation of the quintic `F₂₀` resolvent sextic
+# Separation of the quintic $`F_{20}` resolvent sextic
 
-The criterion `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec` reads the
+The criterion {name}`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec` reads the
 solvability of the Galois group of a monic, separable, irreducible quintic from a root of Dummit's
-`F₂₀` resolvent sextic, provided the specialized sextic is separable. This file proves, following
-Chapman, that the separation hypothesis always holds over a field in which `5 ≠ 0`: the sextic of a
-monic irreducible quintic is separable. Dummit's criterion then holds without it, and a root of the
-sextic in the base field splits off a linear factor whose cofactor is an irreducible quintic. The
-radical form of the criterion, in characteristic zero, is in
-`TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Radicals`.
+$`F_{20}` resolvent sextic, provided the specialized sextic is separable. This file proves,
+following Chapman, that the separation hypothesis always holds over a field in which $`5 \ne 0`: the
+sextic of a monic irreducible quintic is separable. Dummit's criterion then holds without it, and a
+root of the sextic in the base field splits off a linear factor whose cofactor is an irreducible
+quintic. The radical form of the criterion, in characteristic zero, is in
+{module -checked}`TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Radicals`.
 
-Both hypotheses are needed. Over `𝔽₅` the Artin–Schreier quintic `X ^ 5 - X - 1`, with roots
-`α, α + 1, …, α + 4`, has an inseparable sextic; over `ℚ` the reducible quintic `X ^ 5 - X` has
-one too (`TauCeti.not_separable_map_resolventSextic_X_pow_five_sub_X`).
+Both hypotheses are needed. Over $`\mathbb{F}_5` the Artin–Schreier quintic $`X^5 - X - 1`, with
+roots $`\alpha, \alpha + 1, \ldots, \alpha + 4`, has an inseparable sextic; over $`\mathbb{Q}` the
+reducible quintic $`X^5 - X` has one too
+({name (scope := "TauCeti.FieldTheory.GaloisGroups.Resolvent.Quintic.Collision")}`TauCeti.not_separable_map_resolventSextic_X_pow_five_sub_X`).
 
 ## Main results
 
-* `TauCeti.separable_galResolvent_quinticF20Invariant`: if a ring endomorphism rotates five
-  distinct elements of a field in which `5 ≠ 0`, the orbit resolvent of Dummit's invariant at them
-  is separable.
-* `TauCeti.separable_specialize_quinticF20Spec`: **the resolvent sextic of a monic irreducible
-  quintic is separable** when `5 ≠ 0`.
-* `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec_of_five_ne_zero`:
-  **Dummit's criterion, group form**: when `5 ≠ 0`, a monic irreducible quintic has solvable Galois
+* {forward}`TauCeti.separable_galResolvent_quinticF20Invariant`: if a ring endomorphism rotates five
+  distinct elements of a field in which $`5 \ne 0`, the orbit resolvent of Dummit's invariant at
+  them is separable.
+* {forward}`TauCeti.separable_specialize_quinticF20Spec`: *the resolvent sextic of a monic
+  irreducible quintic is separable* when $`5 \ne 0`.
+* {forward}`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec_of_five_ne_zero`:
+  *Dummit's criterion, group form*: when $`5 \ne 0`, a monic irreducible quintic has solvable Galois
   group exactly when its sextic has a root in the base field.
-* `TauCeti.exists_irreducible_eq_X_sub_C_mul_of_isRoot_specialize_quinticF20Spec`: when `5 ≠ 0`,
-  a root `a` of the sextic in the base field factors it as `(X - C a) * q` with `q` an irreducible
-  quintic.
+* {forward}`TauCeti.exists_irreducible_eq_X_sub_C_mul_of_isRoot_specialize_quinticF20Spec`: when
+  $`5 \ne 0`, a root $`a` of the sextic in the base field factors it as $`(X - C(a)) \cdot q` with
+  $`q` an irreducible quintic.
 
 ## Implementation notes
 
-The argument is about the six values `θ_σ = (σ Φ)(x)` of the conjugates of Dummit's invariant `Φ`
-at the five roots `x 0, …, x 4`, numbered so that some Galois automorphism `g` acts on them as the
-rotation `a ↦ a + 1` (`TauCeti.exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate`).
-The rotation fixes `Φ` (`TauCeti.rename_finRotate_quinticF20Invariant`), and it permutes the five
-other formal conjugates `σ Φ` in a single cycle, in the order of
-`TauCeti.quinticF20NontrivialRepresentatives`: each step is a quotient of representatives that lies
-in the stabilizer of `Φ`. Evaluating at `x`, `g` fixes the value of `Φ` and advances the
-five other values along that cycle, a cyclically indexed list whose entries may a priori coincide.
-Reindexed by `ZMod 5` through `ZMod.finEquiv`, a coincidence of two of the six values is therefore
-carried by the powers of `g` to the coincidence of all five values of the list
-(`Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`,
-`Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`). Each difference of two of them
-factors as two differences of roots times a quadratic bracket, and two of those brackets vanish
-only if `2 x 0 = x 1 + x 4 = x 2 + x 3`, that is, `5 x 0 = x 0 + ⋯ + x 4`. The sum is fixed by
-`g`, so also `5 x 1` is the sum, and `5 ≠ 0` gives `x 0 = x 1`, which is impossible. The same
-rotation shows that the cofactor of a root of the sextic in the base field is irreducible
-(`TauCeti.irreducible_of_map_eq_prod_X_sub_C_of_cycle`).
+The argument is about the six values $`\theta_{\sigma} = (\sigma \Phi)(x)` of the conjugates of
+Dummit's invariant $`\Phi` at the five roots $`x 0, \ldots, x 4`, numbered so that some Galois
+automorphism $`g` acts on them as the rotation $`a \mapsto a + 1`
+({name}`TauCeti.exists_algEquiv_apply_rootSet_numbering_eq_numbering_finRotate`). The rotation fixes
+$`\Phi` ({name}`TauCeti.rename_finRotate_quinticF20Invariant`), and it permutes the five other
+formal conjugates $`\sigma \Phi` in a single cycle, in the order of
+{name}`TauCeti.quinticF20NontrivialRepresentatives`: each step is a quotient of representatives that
+lies in the stabilizer of $`\Phi`. Evaluating at $`x`, $`g` fixes the value of $`\Phi` and advances
+the five other values along that cycle, a cyclically indexed list whose entries may a priori
+coincide. Reindexed by {lean}`ZMod 5` through {name}`ZMod.finEquiv`, a coincidence of two of the six
+values is therefore carried by the powers of $`g` to the coincidence of all five values of the list
+({name}`Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`,
+{name}`Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`). Each difference of two of them
+factors as two differences of roots times a quadratic bracket, and two of those brackets vanish only
+if $`2 x(0) = x(1) + x(4) = x(2) + x(3)`, that is, $`5 x 0 = x 0 + \cdots + x 4`. The sum is fixed
+by $`g`, so also $`5 x(1)` is the sum, and $`5 \ne 0` gives $`x(0) = x(1)`, which is impossible. The
+same rotation shows that the cofactor of a root of the sextic in the base field is irreducible
+({name}`TauCeti.irreducible_of_map_eq_prod_X_sub_C_of_cycle`).
 
 ## References
 
-* D. S. Dummit, *Solving solvable quintics*, Mathematics of Computation **57** (1991), §2 and
+* D. S. Dummit, _Solving solvable quintics_, Mathematics of Computation *57* (1991), §2 and
   Theorem 1.
-* R. Chapman, *Note on Dummit's paper Solving solvable quintics* (1992): the factorizations of
-  the differences and the separation argument, given there over `ℚ`.
+* R. Chapman, _Note on Dummit's paper Solving solvable quintics_ (1992): the factorizations of
+  the differences and the separation argument, given there over $`\mathbb{Q}`.
 -/
 
 public section
@@ -81,13 +86,14 @@ section Rotation
 
 variable {K : Type*} [Field K] {x : Fin 5 → K}
 
-/-- The value at `x` of the conjugate `σ Φ` of Dummit's invariant. -/
+/-- The value at {lean}`x` of the conjugate $`\sigma \Phi` of Dummit's invariant. -/
 private noncomputable def conjValue (x : Fin 5 → K) (σ : Perm (Fin 5)) : K :=
   MvPolynomial.eval₂ (Int.castRingHom K) x (MvPolynomial.rename (⇑σ) quinticF20Invariant)
 
-/-- **The rotation advances the conjugates.** Renaming the `k`-th nontrivial conjugate of Dummit's
-invariant along the rotation `a ↦ a + 1` gives the `(k + 1)`-th: the quotient of the two
-representatives lies in the stabilizer of the invariant, the reference subgroup of `5T3`. -/
+/-- *The rotation advances the conjugates.* Renaming the {lean}`k`-th nontrivial conjugate of
+Dummit's invariant along the rotation $`a \mapsto a + 1` gives the $`(k + 1)`-th: the quotient of
+the two representatives lies in the stabilizer of the invariant, the reference subgroup of $`5T_3`.
+-/
 private theorem rename_finRotate_mul_quinticF20NontrivialRepresentatives (k : Fin 5) :
     MvPolynomial.rename (⇑(finRotate 5 * quinticF20NontrivialRepresentatives k))
         quinticF20Invariant =
@@ -121,15 +127,15 @@ private theorem map_conjValue_one : g (conjValue x 1) = conjValue x 1 := by
     coe_one, MvPolynomial.rename_id_apply]
 
 /-- The rotation advances the values of the five other conjugates along
-`quinticF20NontrivialRepresentatives`. -/
+{name}`quinticF20NontrivialRepresentatives`. -/
 private theorem map_conjValue_quinticF20NontrivialRepresentatives (k : Fin 5) :
     g (conjValue x (quinticF20NontrivialRepresentatives k)) =
       conjValue x (quinticF20NontrivialRepresentatives (k + 1)) := by
   rw [map_conjValue g hg, conjValue, conjValue,
     rename_finRotate_mul_quinticF20NontrivialRepresentatives]
 
-/-- Reindexed by `ZMod 5` through `ZMod.finEquiv`, the values of the five nontrivial conjugates are
-advanced one step by the rotation. -/
+/-- Reindexed by {lean}`ZMod 5` through {name}`ZMod.finEquiv`, the values of the five nontrivial
+conjugates are advanced one step by the rotation. -/
 private theorem semiconj_conjValue_finEquiv_symm :
     Function.Semiconj (fun k : ZMod 5 =>
       conjValue x (quinticF20NontrivialRepresentatives ((ZMod.finEquiv 5).symm k))) (· + 1) g := by
@@ -137,9 +143,10 @@ private theorem semiconj_conjValue_finEquiv_symm :
   simp only [map_add, map_one]
   exact (map_conjValue_quinticF20NontrivialRepresentatives g hg _).symm
 
-/-- Chapman's identities. If a ring endomorphism rotates five distinct roots `x 0, …, x 4` in a
-field where `5 ≠ 0`, the values of the five nontrivial conjugates are not all equal: already the
-values of `(3 4)Φ` and `(3 4)(2 3)Φ`, or those of `(2 3)(3 4)Φ` and `(2 4)Φ`, differ. -/
+/-- Chapman's identities. If a ring endomorphism rotates five distinct roots $`x 0, \ldots, x 4` in
+a field where $`5 \ne 0`, the values of the five nontrivial conjugates are not all equal: already
+the values of $`(3 4)\Phi` and $`(3 4)(2 3)\Phi`, or those of $`(2 3)(3 4)\Phi` and $`(2 4)\Phi`,
+differ. -/
 private theorem not_forall_conjValue_quinticF20NontrivialRepresentatives_eq (h5 : (5 : K) ≠ 0)
     (hx : Function.Injective x) :
     ¬ ∀ k l, conjValue x (quinticF20NontrivialRepresentatives k) =
@@ -203,7 +210,7 @@ private theorem conjValue_one_ne_conjValue_quinticF20NontrivialRepresentatives (
   simpa using (hall (ZMod.finEquiv 5 a)).trans (hall (ZMod.finEquiv 5 b)).symm
 
 omit hg in
-/-- The orbit resolvent of Dummit's invariant at `x` is the linear factor of the value of the
+/-- The orbit resolvent of Dummit's invariant at {lean}`x` is the linear factor of the value of the
 invariant times the linear factors of the values of the five nontrivial conjugates. -/
 private theorem galResolvent_quinticF20Invariant_eq (x : Fin 5 → K) :
     MvPolynomial.galResolvent quinticF20Invariant x =
@@ -215,10 +222,11 @@ private theorem galResolvent_quinticF20Invariant_eq (x : Fin 5 → K) :
   simp [conjValue]
 
 omit hg in
-/-- **The six values of Dummit's invariant at rotated roots are distinct.** Let `x 0, …, x 4` be
-distinct elements of a field in which `5 ≠ 0`, and suppose a ring endomorphism `g` rotates them,
-`g (x a) = x (a + 1)`. Then the orbit resolvent of Dummit's `F₂₀`-invariant at `x` is separable:
-the six conjugates of the invariant take six distinct values at `x`. -/
+/-- *The six values of Dummit's invariant at rotated roots are distinct.* Let $`x 0, \ldots, x 4` be
+distinct elements of a field in which $`5 \ne 0`, and suppose a ring endomorphism {lean}`g` rotates
+them, {lean}`∀ a, g (x a) = x (a + 1)`. Then the orbit resolvent of Dummit's $`F_{20}`-invariant at
+{lean}`x` is separable: the six conjugates of the invariant take six distinct values at {lean}`x`.
+-/
 theorem separable_galResolvent_quinticF20Invariant (h5 : (5 : K) ≠ 0)
     (hx : Function.Injective x) (g : K →+* K) (hg : ∀ a, g (x a) = x (finRotate 5 a)) :
     (MvPolynomial.galResolvent quinticF20Invariant x).Separable := by
@@ -240,8 +248,8 @@ section Quintic
 
 variable {F : Type*} [Field F] {f : F[X]}
 
-/-- Over a field in which `5 ≠ 0`, an irreducible quintic is separable: an inseparable irreducible
-polynomial has degree divisible by the characteristic. -/
+/-- Over a field in which $`5 \ne 0`, an irreducible quintic is separable: an inseparable
+irreducible polynomial has degree divisible by the characteristic. -/
 private theorem separable_of_five_ne_zero (h5 : (5 : F) ≠ 0) (hirr : Irreducible f)
     (hdeg : f.natDegree = 5) : f.Separable :=
   hirr.separable_of_natCast_natDegree_ne_zero (by rw [hdeg]; exact_mod_cast h5)
@@ -264,10 +272,10 @@ private theorem exists_rotation_splittingField (h5 : (5 : F) ≠ 0) (hf : f.Moni
     exact (_root_.map_ne_zero _).2 h5
   · rw [quinticF20Spec.map_specialize_eq_galResolvent_numbering hf hdeg e, quinticF20Spec_Φ]
 
-/-- **The quintic `F₂₀` resolvent sextic is separable** (Chapman). Over a field in which
-`5 ≠ 0`, the specialization of Dummit's `F₂₀` resolvent at a monic irreducible quintic is
-separable. Over `𝔽₅` the irreducible quintic `X ^ 5 - X - 1` shows that `5 ≠ 0` cannot be
-dropped, and the reducible `X ^ 5 - X` over `ℚ` that irreducibility cannot. -/
+/-- *The quintic $`F_{20}` resolvent sextic is separable* (Chapman). Over a field in which
+$`5 \ne 0`, the specialization of Dummit's $`F_{20}` resolvent at a monic irreducible quintic is
+separable. Over $`\mathbb{F}_5` the irreducible quintic $`X^5 - X - 1` shows that $`5 \ne 0` cannot
+be dropped, and the reducible $`X^5 - X` over $`\mathbb{Q}` that irreducibility cannot. -/
 theorem separable_specialize_quinticF20Spec (h5 : (5 : F) ≠ 0) (hf : f.Monic)
     (hirr : Irreducible f) (hdeg : f.natDegree = 5) :
     (quinticF20Spec.specialize F f).Separable := by
@@ -275,11 +283,11 @@ theorem separable_specialize_quinticF20Spec (h5 : (5 : F) ≠ 0) (hf : f.Monic)
   rw [← Polynomial.separable_map (algebraMap F f.SplittingField), hmap]
   exact separable_galResolvent_quinticF20Invariant h5K hx (g : f.SplittingField →+* _) hg
 
-/-- **Dummit's criterion, group form.** Over a field in which `5 ≠ 0`, the Galois group of a
-monic irreducible quintic is solvable exactly when its `F₂₀` resolvent sextic has a root in the
-base field. Unlike `TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`, neither
+/-- *Dummit's criterion, group form.* Over a field in which $`5 \ne 0`, the Galois group of a monic
+irreducible quintic is solvable exactly when its $`F_{20}` resolvent sextic has a root in the base
+field. Unlike {name}`TauCeti.isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec`, neither
 the separability of the quintic nor that of the sextic is assumed: the first follows from
-irreducibility and `5 ≠ 0`, the second is `TauCeti.separable_specialize_quinticF20Spec`. -/
+irreducibility and $`5 \ne 0`, the second is {name}`TauCeti.separable_specialize_quinticF20Spec`. -/
 theorem isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec_of_five_ne_zero
     (h5 : (5 : F) ≠ 0) (hf : f.Monic) (hirr : Irreducible f) (hdeg : f.natDegree = 5) :
     Group.IsSolvable f.Gal ↔ ∃ a : F, (quinticF20Spec.specialize F f).IsRoot a :=
@@ -287,11 +295,11 @@ theorem isSolvable_gal_iff_exists_isRoot_specialize_quinticF20Spec_of_five_ne_ze
     (separable_of_five_ne_zero h5 hirr hdeg) hirr hdeg
     ⟨separable_specialize_quinticF20Spec h5 hf hirr hdeg⟩
 
-/-- **A root of the sextic splits off an irreducible quintic** (Dummit, Theorem 1). Over a field in
-which `5 ≠ 0`, if the `F₂₀` resolvent sextic of a monic irreducible quintic has a root `a` in the
-base field, then it is `(X - C a) * q` with `q` irreducible of degree five: in the splitting field
-the root `a` is the value of Dummit's invariant, and a Galois automorphism cycles the five other
-values, which are distinct. -/
+/-- *A root of the sextic splits off an irreducible quintic* (Dummit, Theorem 1). Over a field in
+which $`5 \ne 0`, if the $`F_{20}` resolvent sextic of a monic irreducible quintic has a root
+{lean}`a` in the base field, then it is $`(X - C(a)) \cdot q` with $`q` irreducible of degree five:
+in the splitting field the root {lean}`a` is the value of Dummit's invariant, and a Galois
+automorphism cycles the five other values, which are distinct. -/
 theorem exists_irreducible_eq_X_sub_C_mul_of_isRoot_specialize_quinticF20Spec (h5 : (5 : F) ≠ 0)
     (hf : f.Monic) (hirr : Irreducible f) (hdeg : f.natDegree = 5) {a : F}
     (ha : (quinticF20Spec.specialize F f).IsRoot a) :

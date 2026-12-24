@@ -11,34 +11,47 @@ public import TauCeti.FieldTheory.Place.Basic
 import TauCeti.Analysis.AbsoluteValue.Equivalence
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions and weak approximation at places of a field
 
-A place `v` determines a uniform structure on `K`. Its topology already determines `v`.
-We use the completion at `v.rep` as a model of the completion `v.Completion`. This gives
-a norm for doing analysis, but the norm depends on the choice of representative.
+A place $`v` determines a uniform structure on $`K`. Its topology already determines $`v`. We use
+the completion at {name}`TauCeti.Field.Place.rep` of $`v` as a model of the completion
+{forward}`TauCeti.Field.Place.Completion` of $`v`. This gives a norm for doing analysis, but the
+norm depends on the choice of representative.
 
-For any `h : mk a ha = v`, the proof `(mk_eq_iff.mp h).symm` of `v.rep.IsEquiv a` gives
-the comparison `(mk_eq_iff.mp h).symm.completionEquiv : v.Completion ≃A[K] a.Completion`
-and `(mk_eq_iff.mp h).symm.existsUnique_extension` extends `a` to `v.Completion`.
-The dense embedding is the algebra map, with `AbsoluteValue.Completion.denseRange_algebraMap`
-and `AbsoluteValue.Completion.isUniformEmbedding_algebraMap` applied to `v.rep`.
+For any $`h : \operatorname{mk}(a, ha) = v`, the proof
+{forward_lean (ns := TauCeti.Field.Place)}`fun {K : Type*} [Field K] {a : AbsoluteValue K ℝ} {ha}
+{v : Place K} (h : mk a ha = v) => (mk_eq_iff.mp h).symm` of
+{forward_lean (ns := TauCeti.Field.Place)}`fun {K : Type*} [Field K] (v : Place K)
+(a : AbsoluteValue K ℝ) => v.rep.IsEquiv a` gives the comparison
+{forward_lean (ns := TauCeti.Field.Place)}`fun {K : Type*} [Field K] {a : AbsoluteValue K ℝ} {ha}
+{v : Place K} (h : mk a ha = v) =>
+((mk_eq_iff.mp h).symm.completionEquiv : v.Completion ≃A[K] a.Completion)` and the unique
+extension statement for this proof extends $`a` to {forward}`TauCeti.Field.Place.Completion` of
+$`v`. The dense embedding is the algebra map, with
+{name}`AbsoluteValue.Completion.denseRange_algebraMap` and
+{name}`AbsoluteValue.Completion.isUniformEmbedding_algebraMap` applied to
+{name}`TauCeti.Field.Place.rep` of $`v`.
 
-* `TauCeti.Field.Place.Completion.map` extends field homomorphisms to completions at
-  compatible places. It is a uniform embedding even when the norms do not agree on `K`.
-* `TauCeti.Field.Place.denseRange_algebraMap_pi` is the Artin–Whaples weak approximation theorem.
-  The passage from Mathlib's `AbsoluteValue.denseRange_algebraMap_pi` to completions follows
-  `NumberField.InfiniteAdeleRing.denseRange_algebraMap`.
-* At a nonarchimedean place, `TauCeti.Field.Place.closure_image_valuationSubring`
+* {forward}`TauCeti.Field.Place.Completion.map` extends field homomorphisms to completions at
+  compatible places. It is a uniform embedding even when the norms do not agree on $`K`.
+* {forward}`TauCeti.Field.Place.denseRange_algebraMap_pi` is the Artin–Whaples weak approximation
+  theorem. The passage from Mathlib's {name}`AbsoluteValue.denseRange_algebraMap_pi` to completions
+  follows
+  {name (scope := "Mathlib.NumberTheory.NumberField.InfiniteAdeleRing")}`NumberField.InfiniteAdeleRing.denseRange_algebraMap`.
+* At a nonarchimedean place, {forward}`TauCeti.Field.Place.closure_image_valuationSubring`
   identifies the closure of the valuation ring with the valuation ring of the completion.
-  Reduction induces `TauCeti.Field.Place.residueFieldEquivCompletion` on residue fields.
+  Reduction induces {forward}`TauCeti.Field.Place.residueFieldEquivCompletion` on residue fields.
 
 ## References
 
 * E. Artin and G. Whaples, *Axiomatic characterization of fields by the product formula
   for valuations*, Bull. Amer. Math. Soc. 51 (1945), 469–492, §1.
-* J. W. S. Cassels, *Global fields*, in Cassels–Fröhlich, Algebraic Number Theory, §6.
+* J. W. S. Cassels, _Global fields_, in Cassels–Fröhlich, Algebraic Number Theory, §6.
 -/
 
 public section
@@ -49,7 +62,7 @@ open AbsoluteValue.Completion
 
 variable {K L M : Type*} [Field K] [Field L] [Field M]
 
-/-- The uniform structure on `K` associated to a place. Use `let := v.uniformSpace`
+/-- The uniform structure on {lean}`K` associated to a place. Use {tactic}`let := v.uniformSpace`
 to work locally with this uniformity. -/
 noncomputable abbrev uniformSpace (v : Place K) : UniformSpace K :=
   v.rep.uniformSpace
@@ -71,8 +84,9 @@ theorem toTopologicalSpace_inj {v w : Place K} :
     v.uniformSpace.toTopologicalSpace = w.uniformSpace.toTopologicalSpace ↔ v = w :=
   AbsoluteValue.isEquiv_iff_toTopologicalSpace_eq.symm.trans eq_iff_isEquiv_rep.symm
 
-/-- The completion of `K` at `v`, modelled by the completion for its chosen representative.
-Its algebra map has dense image and its norm restricts to `v.rep` on `K`. -/
+/-- The completion of {lean}`K` at {lean}`v`, modelled by the completion for its chosen
+representative. Its algebra map has dense image and its norm restricts to {lean}`v.rep` on
+{lean}`K`. -/
 abbrev Completion (v : Place K) : Type _ := v.rep.Completion
 
 namespace Completion
@@ -81,7 +95,7 @@ variable {v : Place K} {w : Place L} {u : Place M}
 
 /-- Extension of a field homomorphism to the completions when the target place restricts
 to the source place. The comparison changes the representative on the source to the
-pullback of the target representative, so that `AbsoluteValue.Completion.lift` applies. -/
+pullback of the target representative, so that {name}`AbsoluteValue.Completion.lift` applies. -/
 noncomputable def map (σ : K →+* L) {hσ : (w.rep.comp σ.injective).IsNontrivial}
     (h : w.comap σ hσ = v) : v.Completion →+* w.Completion :=
   let e := (comap_eq_iff.mp h).symm.completionEquiv
@@ -92,7 +106,7 @@ noncomputable def map (σ : K →+* L) {hσ : (w.rep.comp σ.injective).IsNontri
 
 variable {σ : K →+* L} {hσ : (w.rep.comp σ.injective).IsNontrivial} (h : w.comap σ hσ = v)
 
-/-- The map on completions acts by `σ` on the dense subfield. -/
+/-- The map on completions acts by {lean}`σ` on the dense subfield. -/
 @[simp]
 theorem map_algebraMap (x : K) :
     map σ h (algebraMap K v.Completion x) = algebraMap L w.Completion (σ x) := by
@@ -108,7 +122,7 @@ theorem isUniformEmbedding_map : IsUniformEmbedding (map σ h) := by
 theorem continuous_map : Continuous (map σ h) :=
   (isUniformEmbedding_map h).isEmbedding.continuous
 
-/-- A continuous map agreeing with `σ` on the dense subfield is its extension. -/
+/-- A continuous map agreeing with {lean}`σ` on the dense subfield is its extension. -/
 theorem eq_map_of_continuous {f : v.Completion → w.Completion} (hf : Continuous f)
     (hK : ∀ x, f (algebraMap K v.Completion x) = algebraMap L w.Completion (σ x)) :
     f = map σ h :=
@@ -131,7 +145,7 @@ theorem map_map {τ : L →+* M} {hτ : (u.rep.comp τ.injective).IsNontrivial}
 
 end Completion
 
-/-- **Weak approximation.** The diagonal image of the field is dense in a finite product
+/-- *Weak approximation.* The diagonal image of the field is dense in a finite product
 of its completions at distinct places. -/
 theorem denseRange_algebraMap_pi {ι : Type*} [Finite ι] (v : ι → Place K)
     (hv : Function.Injective v) :
@@ -197,7 +211,7 @@ theorem isClopen_completionValuationSubring :
   rw [he]
   exact IsUltrametricDist.isClopen_closedBall _ one_ne_zero
 
-/-- Pulling the completed valuation ring back to `K` recovers the original valuation ring. -/
+/-- Pulling the completed valuation ring back to {lean}`K` recovers the original valuation ring. -/
 @[simp]
 theorem comap_completionValuationSubring :
     (v.completionValuationSubring hv).comap (algebraMap K v.Completion) =
@@ -205,7 +219,7 @@ theorem comap_completionValuationSubring :
   ext x
   simp [ValuationSubring.mem_comap, mem_valuationSubring_iff]
 
-/-- The completed valuation ring is the closure of the image of the valuation ring of `K`. -/
+/-- The completed valuation ring is the closure of the image of the valuation ring of {lean}`K`. -/
 theorem closure_image_valuationSubring :
     closure (algebraMap K v.Completion '' (v.valuationSubring hv : Set K)) =
       (v.completionValuationSubring hv : Set v.Completion) := by

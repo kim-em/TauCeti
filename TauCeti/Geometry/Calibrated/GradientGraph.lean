@@ -14,52 +14,65 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Analysis.Matrix.Cayley
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient graphs and the special Lagrangian equation
 
-For a real `n × n` matrix `A`, the graph `{v + i A v | v ∈ ℝⁿ}` of `A` in `ℂⁿ` is the image of
-the real-linear map `Matrix.realGraphMap A`, `v ↦ v + i A v`, whose values `eⱼ + i A eⱼ` on the
-standard basis are the columns of the complex matrix `1 + i A`; it is the frame
-`Matrix.complexFrame 1 A` read on `EuclideanSpace` (`Matrix.realGraphMap_apply_eq_complexFrame`),
-from which its symplectic form is computed (`Matrix.im_inner_realGraphMap`). The gradient graph
-`x ↦ x + i ∇u(x)` of a function `u : ℝⁿ → ℝ` (`TauCeti.gradientGraph`) is the graph `y = ∇u(x)` in
-the coordinates `z = x + i y` of `ℂⁿ`; when `u` is `C²` at `x`, its derivative there is
-`realGraphMap` of the Hessian matrix `D²u(x)` (`TauCeti.hasFDerivAt_gradientGraph`), the matrix
-of `TauCeti.hessianOperator u x` in the standard basis. This file computes the special Lagrangian
-data of these graphs.
+For a real $`n \times n` matrix $`A`, the graph $`\{v + i A v \mid v \in \mathbb{R}^n\}` of $`A` in
+$`\mathbb{C}^n` is the image of the real-linear map {forward}`Matrix.realGraphMap` of $`A`,
+$`v \mapsto v + i A v`, whose values $`e_j + i A e_j` on the standard basis are the columns of the
+complex matrix $`1 + i A`; it is the frame {name}`Matrix.complexFrame` of $`1` and $`A` read on
+{name}`EuclideanSpace` ({forward}`Matrix.realGraphMap_apply_eq_complexFrame`), from which its
+symplectic form is computed ({forward}`Matrix.im_inner_realGraphMap`). The gradient graph
+$`x \mapsto x + i \nabla u(x)` of a function $`u : \mathbb{R}^n \to \mathbb{R}`
+({forward}`TauCeti.gradientGraph`) is the graph $`y = \nabla u(x)` in the coordinates $`z = x + i y`
+of $`\mathbb{C}^n`; when $`u` is $`C^2` at $`x`, its derivative there is
+{forward (full := Matrix.realGraphMap)}`realGraphMap` of the Hessian matrix $`D^2u(x)`
+({forward}`TauCeti.hasFDerivAt_gradientGraph`), the matrix of the Hessian operator
+{name}`TauCeti.hessianOperator` of $`u` at $`x` in the standard basis.
+This file computes the special Lagrangian data of these graphs.
 
-* **The Lagrangian condition.** `Im ⟪v + i A v, w + i A w⟫_ℂ = v ⬝ A w - A v ⬝ w`, so the graph of
-  `A` is Lagrangian exactly when `A` is symmetric
-  (`Matrix.forall_im_inner_realGraphMap_eq_zero_iff`). Hessians of `C²` functions are symmetric,
-  so gradient graphs are Lagrangian (`TauCeti.im_inner_fderiv_gradientGraph_eq_zero`).
-* **The holomorphic volume form.** The pullback of `Ω = dz₁ ∧ ⋯ ∧ dzₙ` along `v ↦ v + i A v` is
-  `det (1 + i A) dx₁ ∧ ⋯ ∧ dxₙ` (`TauCeti.standardComplexVolume_realGraphMap`); along a gradient
-  graph it is `det (1 + i D²u) dx₁ ∧ ⋯ ∧ dxₙ`
-  (`TauCeti.standardComplexVolume_fderiv_gradientGraph`).
-* **The special Lagrangian equation.** Oriented by the coordinates of `ℝⁿ`, the graph of `A` is
-  calibrated by the special Lagrangian form `φ_θ = Re (e^(-iθ) Ω)` exactly when `A` is symmetric
-  and `e^(-iθ) det (1 + i A)` is real and positive
-  (`TauCeti.standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff`). For a gradient
-  graph this is the equation `Im (e^(-iθ) det (1 + i D²u)) = 0` with
-  `Re (e^(-iθ) det (1 + i D²u)) > 0`
-  (`TauCeti.standardSpecialLagrangianForm_fderiv_gradientGraph_eq_norm_ιMulti_iff`).
-* **The phase-lift equation.** For symmetric `A` with eigenvalues `λⱼ`,
-  `det (1 + i A) = (∏ⱼ √(1 + λⱼ²)) e^(i ∑ⱼ arctan λⱼ)`
-  (`Matrix.IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp`), so `e^(-iθ) det (1 + i A)` is
-  real and positive exactly when `∑ⱼ arctan λⱼ = θ + 2πk` for some integer `k`
-  (`Matrix.IsHermitian.im_exp_mul_det_one_add_I_smul_map_ofReal_eq_zero_and_re_pos_iff`). The
-  integer `k` records the branch; nothing here selects one.
-* **The linearized equation.** At a symmetric solution `A` of `Im (e^(-iθ) det (1 + i A)) = 0`,
-  the derivative of the residual in a real direction `B` is
-  `Re (e^(-iθ) det (1 + i A)) tr ((1 + A²)⁻¹ B)`
-  (`Matrix.IsSymm.hasDerivAt_im_exp_mul_det_one_add_I_smul`), and `B ↦ tr ((1 + A²)⁻¹ B)` has
-  positive principal symbol (`Matrix.IsSymm.trace_inv_one_add_mul_self_mul_vecMulVec_pos`). On the
-  positive branch `Re (e^(-iθ) det (1 + i A)) > 0`, so the linearization is elliptic there.
+* *The Lagrangian condition.*
+  $`\operatorname{Im} \langle v + i A v, w + i A w \rangle_{\mathbb{C}} = v \cdot A w - A v \cdot w`,
+  so the graph of $`A` is Lagrangian exactly when $`A` is symmetric
+  ({forward}`Matrix.forall_im_inner_realGraphMap_eq_zero_iff`). Hessians of $`C^2` functions are
+  symmetric, so gradient graphs are Lagrangian
+  ({forward}`TauCeti.im_inner_fderiv_gradientGraph_eq_zero`).
+* *The holomorphic volume form.* The pullback of $`\Omega = dz_1 \land \cdots \land dz_n` along
+  $`v \mapsto v + i A v` is $`\det(1 + i(A), dx_1) \land \cdots \land dx_n`
+  ({forward}`TauCeti.standardComplexVolume_realGraphMap`); along a gradient graph it is
+  $`\det(1 + i D^2u)\, dx_1 \land \cdots \land dx_n`
+  ({forward}`TauCeti.standardComplexVolume_fderiv_gradientGraph`).
+* *The special Lagrangian equation.* Oriented by the coordinates of $`\mathbb{R}^n`, the graph of
+  $`A` is calibrated by the special Lagrangian form
+  $`\varphi_\theta = \operatorname{Re}(e^{-i\theta} \Omega)` exactly when $`A` is symmetric and
+  $`e^{-i\theta} \det(1 + i A)` is real and positive
+  ({forward}`TauCeti.standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff`). For a
+  gradient graph this is the equation $`\operatorname{Im}(e^{-i\theta} \det(1 + i D^2u)) = 0` with
+  $`\operatorname{Re}(e^{-i\theta} \det(1 + i D^2u)) > 0`
+  ({forward}`TauCeti.standardSpecialLagrangianForm_fderiv_gradientGraph_eq_norm_ιMulti_iff`).
+* *The phase-lift equation.* For symmetric $`A` with eigenvalues $`\lambda_j`,
+  $`\det(1 + i A) = \left(\prod_j \sqrt{1 + \lambda_j^2}\right) e^{i \sum_j \arctan \lambda_j}`
+  ({name}`Matrix.IsHermitian.det_one_add_I_smul_map_ofReal_eq_mul_exp`), so
+  $`e^{-i\theta} \det(1 + i A)` is real and positive exactly when
+  $`\sum_j \arctan \lambda_j = \theta + 2\pi k` for some integer $`k`
+  ({forward}`Matrix.IsHermitian.im_exp_mul_det_one_add_I_smul_map_ofReal_eq_zero_and_re_pos_iff`).
+  The integer $`k` records the branch; nothing here selects one.
+* *The linearized equation.* At a symmetric solution $`A` of
+  $`\operatorname{Im}(e^{-i\theta} \det(1 + i A)) = 0`, the derivative of the residual in a real
+  direction $`B` is
+  $`\operatorname{Re}(e^{-i\theta} \det(1 + i A)) \operatorname{tr}((1 + A^2)^{-1} B)`
+  ({forward}`Matrix.IsSymm.hasDerivAt_im_exp_mul_det_one_add_I_smul`), and
+  $`B \mapsto tr ((1 + A^2)^{-1} B)` has positive principal symbol
+  ({name}`Matrix.IsSymm.trace_inv_one_add_mul_self_mul_vecMulVec_pos`). On the positive branch
+  $`\operatorname{Re}(e^{-i\theta} \det(1 + i A)) > 0`, so the linearization is elliptic there.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. **148** (1982), 47–157,
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. *148* (1982), 47–157,
   Section III.2.
 -/
 
@@ -75,8 +88,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
 namespace Matrix
 
 omit [DecidableEq ι] in
-/-- The real-linear map `v ↦ v + i A v` from `ℝⁿ` to `ℂⁿ`, whose image is the graph of the real
-matrix `A` over the real points `ℝⁿ ⊆ ℂⁿ`. -/
+/-- The real-linear map $`v \mapsto v + i A v` from $`\mathbb{R}^n` to $`\mathbb{C}^n`, whose image
+is the graph of the real matrix {lean}`A` over the real points
+$`\mathbb{R}^n \subseteq \mathbb{C}^n`. -/
 def realGraphMap (A : Matrix ι ι ℝ) :
     EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℂ ι :=
   LinearMap.toContinuousLinearMap
@@ -91,14 +105,14 @@ def realGraphMap (A : Matrix ι ι ℝ) :
         ring }
 
 omit [DecidableEq ι] in
-/-- The coordinates of `v + i A v`. -/
+/-- The coordinates of $`v + i A v`. -/
 @[simp]
 theorem realGraphMap_apply (A : Matrix ι ι ℝ) (v : EuclideanSpace ℝ ι)
     (k : ι) : realGraphMap A v k = (v k : ℂ) + ((A *ᵥ v.ofLp) k : ℂ) * I :=
   (rfl)
 
-/-- On the standard basis vector `eⱼ`, the map `v ↦ v + i A v` gives the `j`-th column of the
-complex matrix `1 + i A`. -/
+/-- On the standard basis vector $`e_j`, the map $`v \mapsto v + i A v` gives the {lean}`j`-th
+column of the complex matrix $`1 + i A`. -/
 theorem realGraphMap_single_apply (A : Matrix ι ι ℝ) (j k : ι) :
     realGraphMap A (EuclideanSpace.single j 1) k =
       (1 + I • A.map ((↑) : ℝ → ℂ) : Matrix ι ι ℂ) k j := by
@@ -106,14 +120,17 @@ theorem realGraphMap_single_apply (A : Matrix ι ι ℝ) (j k : ι) :
   · subst h; simp [mul_comm]
   · simp [h, mul_comm]
 
-/-- The map `v ↦ v + i A v` is the frame `complexFrame 1 A` of `ℂⁿ`, read on `EuclideanSpace`. -/
+/-- The map $`v \mapsto v + i A v` is the frame {lean}`complexFrame 1 A` of $`\mathbb{C}^n`, read on
+{name}`EuclideanSpace`. -/
 theorem realGraphMap_apply_eq_complexFrame (A : Matrix ι ι ℝ) (v : EuclideanSpace ℝ ι) :
     realGraphMap A v = complexFrame 1 A v.ofLp :=
   PiLp.ext fun k ↦ Complex.ext (by simp) (by simp)
 
 omit [DecidableEq ι] in
-/-- The symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ` on the graph of `A`:
-`Im ⟪v + i A v, w + i A w⟫_ℂ = v ⬝ A w - A v ⬝ w`. -/
+/-- The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^n` on the graph of {lean}`A`:
+$`\operatorname{Im} \langle v + i A v, w + i A w \rangle_{\mathbb{C}} = v \cdot A w - A v \cdot w`.
+-/
 theorem im_inner_realGraphMap (A : Matrix ι ι ℝ) (v w : EuclideanSpace ℝ ι) :
     (⟪realGraphMap A v, realGraphMap A w⟫_ℂ).im =
       v.ofLp ⬝ᵥ (A *ᵥ w.ofLp) - (A *ᵥ v.ofLp) ⬝ᵥ w.ofLp := by
@@ -122,13 +139,14 @@ theorem im_inner_realGraphMap (A : Matrix ι ι ℝ) (v w : EuclideanSpace ℝ �
     im_inner_complexFrame 1 A 1 A v.ofLp w.ofLp
 
 omit [DecidableEq ι] in
-/-- The graph `{v + i A v}` of a real symmetric matrix `A` is isotropic for `Im ⟪·, ·⟫_ℂ`. -/
+/-- The graph $`\{v + i A v\}` of a real symmetric matrix {lean}`A` is isotropic for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. -/
 theorem IsSymm.im_inner_realGraphMap_eq_zero {A : Matrix ι ι ℝ} (hA : A.IsSymm)
     (v w : EuclideanSpace ℝ ι) : (⟪realGraphMap A v, realGraphMap A w⟫_ℂ).im = 0 := by
   rw [im_inner_realGraphMap, dotProduct_comm (A *ᵥ v.ofLp), hA.dotProduct_mulVec_comm, sub_self]
 
-/-- The tangent frame `eⱼ + i A eⱼ` of the graph of `A` is Lagrangian exactly when `A` is
-symmetric. -/
+/-- The tangent frame $`e_j + i A e_j` of the graph of {lean}`A` is Lagrangian exactly when
+{lean}`A` is symmetric. -/
 theorem forall_im_inner_realGraphMap_single_eq_zero_iff (A : Matrix ι ι ℝ) :
     (∀ i j, (⟪realGraphMap A (EuclideanSpace.single i 1),
       realGraphMap A (EuclideanSpace.single j 1)⟫_ℂ).im = 0) ↔ A.IsSymm := by
@@ -138,8 +156,9 @@ theorem forall_im_inner_realGraphMap_single_eq_zero_iff (A : Matrix ι ι ℝ) :
   simpa using this
 
 omit [DecidableEq ι] in
-/-- The graph `{v + i A v}` of a real matrix `A` is Lagrangian for `Im ⟪·, ·⟫_ℂ` exactly when `A`
-is symmetric. -/
+/-- The graph $`\{v + i A v\}` of a real matrix {lean}`A` is Lagrangian for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` exactly when {lean}`A` is symmetric.
+-/
 theorem forall_im_inner_realGraphMap_eq_zero_iff (A : Matrix ι ι ℝ) :
     (∀ v w, (⟪realGraphMap A v, realGraphMap A w⟫_ℂ).im = 0) ↔ A.IsSymm := by
   classical
@@ -147,14 +166,15 @@ theorem forall_im_inner_realGraphMap_eq_zero_iff (A : Matrix ι ι ℝ) :
     IsSymm.im_inner_realGraphMap_eq_zero⟩
 
 omit [DecidableEq ι] in
-/-- The real parts of `v + i A v` recover `v`, so the map `v ↦ v + i A v` is injective. -/
+/-- The real parts of $`v + i A v` recover $`v`, so the map $`v \mapsto v + i A v` is injective. -/
 theorem realGraphMap_injective (A : Matrix ι ι ℝ) :
     Function.Injective (realGraphMap A) := by
   classical
   exact fun v w h ↦ WithLp.ofLp_injective 2 (complexFrame_one_injective A (by
     simpa only [realGraphMap_apply_eq_complexFrame] using h))
 
-/-- The images `eⱼ + i A eⱼ` of the standard basis vectors are `ℝ`-linearly independent. -/
+/-- The images $`e_j + i A e_j` of the standard basis vectors are $`\mathbb{R}`-linearly
+independent. -/
 theorem linearIndependent_realGraphMap_single (A : Matrix ι ι ℝ) :
     LinearIndependent ℝ fun j ↦ realGraphMap A (EuclideanSpace.single j 1) := by
   have h := (EuclideanSpace.basisFun ι ℝ).toBasis.linearIndependent.map'
@@ -164,8 +184,9 @@ theorem linearIndependent_realGraphMap_single (A : Matrix ι ι ℝ) :
 
 /-! ### The phase in terms of the eigenvalues -/
 
-/-- **The phase-lift equation.** For a real symmetric matrix `A` with eigenvalues `λⱼ`,
-`e^(-iθ) det (1 + i A)` is real and positive exactly when `∑ⱼ arctan λⱼ = θ` modulo `2π`. -/
+/-- *The phase-lift equation.* For a real symmetric matrix {lean}`A` with eigenvalues $`\lambda_j`,
+$`e^{-i\theta} \det(1 + i A)` is real and positive exactly when $`\sum_j \arctan \lambda_j = \theta`
+modulo $`2\pi`. -/
 theorem IsHermitian.im_exp_mul_det_one_add_I_smul_map_ofReal_eq_zero_and_re_pos_iff
     {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (θ : ℝ) :
     ((Complex.exp (-(θ : ℂ) * I) * (1 + I • A.map ((↑) : ℝ → ℂ)).det).im = 0 ∧
@@ -194,11 +215,13 @@ theorem IsHermitian.im_exp_mul_det_one_add_I_smul_map_ofReal_eq_zero_and_re_pos_
 
 /-! ### The linearized equation -/
 
-/-- **The linearized special Lagrangian equation.** Let `A` be a real symmetric matrix solving the
-phase-`θ` equation `Im (e^(-iθ) det (1 + i A)) = 0`. Then the derivative of the imaginary residual
-`Im (e^(-iθ) det (1 + i (A + t B)))` at `t = 0`, in any real direction `B`, is
-`Re (e^(-iθ) det (1 + i A)) tr ((1 + A²)⁻¹ B)`: the linearized operator is the trace against
-`(1 + A²)⁻¹`, times `Re (e^(-iθ) det (1 + i A))`. -/
+/-- *The linearized special Lagrangian equation.* Let {lean}`A` be a real symmetric matrix solving
+the phase-{lean}`θ` equation $`\operatorname{Im}(e^{-i\theta} \det(1 + i A)) = 0`. Then the
+derivative of the imaginary residual $`\operatorname{Im}(e^{-i\theta} \det(1 + i (A + t B)))` at
+$`t = 0`, in any real direction {lean}`B`, is
+$`\operatorname{Re}(e^{-i\theta} \det(1 + i A)) \operatorname{tr}((1 + A^2)^{-1} B)`: the linearized
+operator is the trace against $`(1 + A^2)^{-1}`, times
+$`\operatorname{Re}(e^{-i\theta} \det(1 + i A))`. -/
 theorem IsSymm.hasDerivAt_im_exp_mul_det_one_add_I_smul {A : Matrix ι ι ℝ} (hA : A.IsSymm)
     (B : Matrix ι ι ℝ) {θ : ℝ}
     (hθ : (Complex.exp (-(θ : ℂ) * I) * (1 + I • A.map ((↑) : ℝ → ℂ)).det).im = 0) :
@@ -242,22 +265,23 @@ namespace TauCeti
 /-! ### Gradient graphs -/
 
 omit [DecidableEq ι] in
-/-- The **gradient graph** of `u : ℝⁿ → ℝ`: the map `x ↦ x + i ∇u(x)` from `ℝⁿ` to `ℂⁿ`, whose
-image is the graph `y = ∇u(x)` in `ℂⁿ`, with coordinates `z = x + i y`. -/
+/-- The *gradient graph* of $`u : \mathbb{R}^n \to \mathbb{R}`: the map
+$`x \mapsto x + i \nabla u(x)` from $`\mathbb{R}^n` to $`\mathbb{C}^n`, whose image is the graph
+$`y = \nabla u(x)` in $`\mathbb{C}^n`, with coordinates $`z = x + i y`. -/
 def gradientGraph (u : EuclideanSpace ℝ ι → ℝ) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℂ ι :=
   WithLp.toLp 2 fun k ↦ (x k : ℂ) + (∇ u x k : ℂ) * I
 
 omit [DecidableEq ι] in
-/-- The coordinates of `x + i ∇u(x)`. -/
+/-- The coordinates of $`x + i \nabla u(x)`. -/
 @[simp]
 theorem gradientGraph_apply (u : EuclideanSpace ℝ ι → ℝ) (x : EuclideanSpace ℝ ι)
     (k : ι) : gradientGraph u x k = (x k : ℂ) + (∇ u x k : ℂ) * I :=
   (rfl)
 
-/-- The **derivative of a gradient graph**: if `u` is `C²` at `x`, the gradient graph
-`x ↦ x + i ∇u(x)` has derivative `v ↦ v + i D²u(x) v` at `x`, the map `realGraphMap` of the
-Hessian matrix `(∂ᵢ∂ⱼu(x))`. -/
+/-- The *derivative of a gradient graph*: if {lean}`u` is $`C^2` at {lean}`x`, the gradient graph
+$`x \mapsto x + i \nabla u(x)` has derivative $`v \mapsto v + i D^2u(x) v` at {lean}`x`, the map
+{name}`realGraphMap` of the Hessian matrix $`(\partial_i \partial_j u(x))`. -/
 theorem hasFDerivAt_gradientGraph {u : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hu : ContDiffAt ℝ 2 u x) :
     HasFDerivAt (gradientGraph u)
@@ -280,9 +304,10 @@ theorem hasFDerivAt_gradientGraph {u : EuclideanSpace ℝ ι → ℝ}
     simp [L, hmul, mul_comm]
 
 omit [DecidableEq ι] in
-/-- **Gradient graphs are Lagrangian.** If `u` is `C²` at `x`, the tangent space of the gradient
-graph at `x` is isotropic for the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ`, by the symmetry of the
-Hessian. -/
+/-- *Gradient graphs are Lagrangian.* If {lean}`u` is $`C^2` at {lean}`x`, the tangent space of the
+gradient graph at {lean}`x` is isotropic for the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of $`\mathbb{C}^n`, by the symmetry
+of the Hessian. -/
 theorem im_inner_fderiv_gradientGraph_eq_zero {u : EuclideanSpace ℝ ι → ℝ}
     {x : EuclideanSpace ℝ ι} (hu : ContDiffAt ℝ 2 u x) (v w : EuclideanSpace ℝ ι) :
     (⟪fderiv ℝ (gradientGraph u) x v, fderiv ℝ (gradientGraph u) x w⟫_ℂ).im = 0 := by
@@ -293,8 +318,9 @@ theorem im_inner_fderiv_gradientGraph_eq_zero {u : EuclideanSpace ℝ ι → ℝ
 
 /-! ### The holomorphic volume form and the special Lagrangian equation -/
 
-/-- **The holomorphic volume form on a graph**: pulled back along `v ↦ v + i A v`, the complex
-volume form `Ω = dz₁ ∧ ⋯ ∧ dzₙ` is `det (1 + i A) dx₁ ∧ ⋯ ∧ dxₙ`. -/
+/-- *The holomorphic volume form on a graph*: pulled back along $`v \mapsto v + i A v`, the complex
+volume form $`\Omega = dz_1 \land \cdots \land dz_n` is
+$`\det(1 + i(A), dx_1) \land \cdots \land dx_n`. -/
 theorem standardComplexVolume_realGraphMap (A : Matrix (Fin n) (Fin n) ℝ)
     (w : Fin n → EuclideanSpace ℝ (Fin n)) :
     standardComplexVolume n (fun i ↦ realGraphMap A (w i)) =
@@ -320,8 +346,8 @@ theorem standardComplexVolume_realGraphMap (A : Matrix (Fin n) (Fin n) ℝ)
     simp [Module.Basis.toMatrix_apply]
   rw [standardComplexVolume_apply, hrows, det_mul, det_transpose, hdet, mul_comm]
 
-/-- On the tangent frame `eⱼ + i A eⱼ` of the graph of `A`, the complex volume form is
-`det (1 + i A)`. -/
+/-- On the tangent frame $`e_j + i A e_j` of the graph of {lean}`A`, the complex volume form is
+$`\det(1 + i(A))`. -/
 theorem standardComplexVolume_realGraphMap_single (A : Matrix (Fin n) (Fin n) ℝ) :
     standardComplexVolume n (fun j ↦ realGraphMap A (EuclideanSpace.single j 1)) =
       (1 + I • A.map ((↑) : ℝ → ℂ)).det := by
@@ -329,10 +355,11 @@ theorem standardComplexVolume_realGraphMap_single (A : Matrix (Fin n) (Fin n) �
   rw [Module.Basis.det_self] at h
   simpa using h
 
-/-- **The special Lagrangian equation for a graph.** The graph `{v + i A v}` of a real matrix `A`,
-oriented by the frame `eⱼ + i A eⱼ`, is calibrated by the phase-`θ` special Lagrangian form,
-`φ_θ (eⱼ + i A eⱼ) = ‖⋀ⱼ (eⱼ + i A eⱼ)‖`, exactly when `A` is symmetric (the graph is Lagrangian)
-and `e^(-iθ) det (1 + i A)` is real and positive. -/
+/-- *The special Lagrangian equation for a graph.* The graph $`\{v + i A v\}` of a real matrix
+{lean}`A`, oriented by the frame $`e_j + i A e_j`, is calibrated by the phase-{lean}`θ` special
+Lagrangian form, $`\varphi_\theta(e_j + i A e_j) = \left\| \bigwedge_j (e_j + i A e_j) \right\|`,
+exactly when {lean}`A` is symmetric (the graph is Lagrangian) and $`e^{-i\theta} \det(1 + i A)` is
+real and positive. -/
 theorem standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff
     (A : Matrix (Fin n) (Fin n) ℝ) (θ : ℝ) :
     standardSpecialLagrangianForm n θ (fun j ↦ realGraphMap A (EuclideanSpace.single j 1)) =
@@ -343,10 +370,10 @@ theorem standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff
       (linearIndependent_realGraphMap_single A),
     forall_im_inner_realGraphMap_single_eq_zero_iff, standardComplexVolume_realGraphMap_single]
 
-/-- **The special Lagrangian equation for the graph of a symmetric matrix**, in phase-lift form:
-for a real symmetric matrix `A` with eigenvalues `λⱼ`, the graph of `A` oriented by the frame
-`eⱼ + i A eⱼ` is calibrated by the phase-`θ` special Lagrangian form exactly when
-`∑ⱼ arctan λⱼ = θ + 2πk` for some integer `k`. -/
+/-- *The special Lagrangian equation for the graph of a symmetric matrix*, in phase-lift form: for a
+real symmetric matrix {lean}`A` with eigenvalues $`\lambda_j`, the graph of {lean}`A` oriented by
+the frame $`e_j + i A e_j` is calibrated by the phase-{lean}`θ` special Lagrangian form exactly when
+$`\sum_j \arctan \lambda_j = \theta + 2\pi k` for some integer $`k`. -/
 theorem standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff_exists_sum_arctan
     {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (θ : ℝ) :
     standardSpecialLagrangianForm n θ (fun j ↦ realGraphMap A (EuclideanSpace.single j 1)) =
@@ -356,8 +383,9 @@ theorem standardSpecialLagrangianForm_realGraphMap_single_eq_norm_ιMulti_iff_ex
     and_iff_right (isHermitian_iff_isSymm.1 hA),
     hA.im_exp_mul_det_one_add_I_smul_map_ofReal_eq_zero_and_re_pos_iff]
 
-/-- **The holomorphic volume form on a gradient graph**: if `u` is `C²` at `x`, the pullback of
-`Ω = dz₁ ∧ ⋯ ∧ dzₙ` along the gradient graph is `det (1 + i D²u(x)) dx₁ ∧ ⋯ ∧ dxₙ` at `x`. -/
+/-- *The holomorphic volume form on a gradient graph*: if {lean}`u` is $`C^2` at {lean}`x`, the
+pullback of $`\Omega = dz_1 \land \cdots \land dz_n` along the gradient graph is
+$`\det (1 + i D^2u(x)) dx_1 \land \cdots \land dx_n` at {lean}`x`. -/
 theorem standardComplexVolume_fderiv_gradientGraph {u : EuclideanSpace ℝ (Fin n) → ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (hu : ContDiffAt ℝ 2 u x)
     (w : Fin n → EuclideanSpace ℝ (Fin n)) :
@@ -368,10 +396,11 @@ theorem standardComplexVolume_fderiv_gradientGraph {u : EuclideanSpace ℝ (Fin 
         ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.det w : ℂ) := by
   rw [(hasFDerivAt_gradientGraph hu).fderiv, standardComplexVolume_realGraphMap]
 
-/-- **The special Lagrangian equation for gradient graphs.** If `u` is `C²` at `x`, the gradient
-graph, oriented by the coordinates of `ℝⁿ`, is calibrated at `x` by the phase-`θ` special Lagrangian
-form exactly when `e^(-iθ) det (1 + i D²u(x))` is real and positive: the imaginary equation
-`Im (e^(-iθ) det (1 + i D²u(x))) = 0` together with the positivity of the real part. -/
+/-- *The special Lagrangian equation for gradient graphs.* If {lean}`u` is $`C^2` at {lean}`x`, the
+gradient graph, oriented by the coordinates of $`\mathbb{R}^n`, is calibrated at {lean}`x` by the
+phase-{lean}`θ` special Lagrangian form exactly when $`e^{-i\theta} \det(1 + i D^2u(x))` is real and
+positive: the imaginary equation $`\operatorname{Im}(e^{-i\theta} \det(1 + i D^2u(x))) = 0` together
+with the positivity of the real part. -/
 theorem standardSpecialLagrangianForm_fderiv_gradientGraph_eq_norm_ιMulti_iff
     {u : EuclideanSpace ℝ (Fin n) → ℝ} {x : EuclideanSpace ℝ (Fin n)} (hu : ContDiffAt ℝ 2 u x)
     (θ : ℝ) :

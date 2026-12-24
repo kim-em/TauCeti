@@ -9,15 +9,18 @@ public import TauCeti.FieldTheory.RealClosure.OrderedIntermediateField
 public import TauCeti.FieldTheory.RealClosure.OddExtension
 public import Mathlib.FieldTheory.IsRealClosed.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Existence of ordered algebraic real closures
 
-A maximal ordered intermediate field of an algebraic closure is closed under
-positive square roots and has a root of every odd-degree polynomial. Both
-extension steps preserve the prescribed base order. `exists_realClosure` constructs
-an ordered, algebraic, real closed extension in the base universe with a strictly
-monotone embedding. `exists_intermediateField_isRealClosed` supplies a real closed
-intermediate field inside any algebraically closed extension.
+A maximal ordered intermediate field of an algebraic closure is closed under positive square roots
+and has a root of every odd-degree polynomial. Both extension steps preserve the prescribed base
+order. {forward (full := TauCeti.RealClosure.exists_realClosure)}`exists_realClosure` constructs an
+ordered, algebraic, real closed extension in the base universe with a strictly monotone embedding.
+{forward (full := TauCeti.RealClosure.exists_intermediateField_isRealClosed)}`exists_intermediateField_isRealClosed`
+supplies a real closed intermediate field inside any algebraically closed extension.
 
 ## References
 

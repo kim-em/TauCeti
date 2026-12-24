@@ -8,30 +8,34 @@ module
 public import Mathlib.GroupTheory.Exponent
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Character
 import TauCeti.Data.ZMod.PrincipalUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering a prime-power level of the cyclotomic character
 
-Let `K` be a field and `l` a natural number nonzero in `K`. The cyclotomic characters
-`χ_{l ^ (a + 1)}` and `χ_l` of `G_K` are related by reduction modulo `l`
-(`TauCeti.unitsMap_localModularCyclotomicCharacter`), and a unit of `ZMod (l ^ (a + 1))` that
-is `1` modulo `l` has `l ^ a`-th power `1` (`ZMod.pow_eq_one_of_unitsMap_eq_one`). So if a
-homomorphism `ψ` from `G_K` to a group whose exponent is prime to `l` is trivial on the kernel of
-`χ_{l ^ (a + 1)}`, it is trivial on the kernel of `χ_l`: for `σ` with `χ_l(σ) = 1`, the element
-`σ ^ (l ^ a)` lies in the kernel of `χ_{l ^ (a + 1)}`, so the order of `ψ(σ)` divides both
-`l ^ a` and the exponent.
+Let $`K` be a field and $`l` a natural number nonzero in $`K`. The cyclotomic characters
+$`\chi_{l^{a + 1}}` and $`\chi_l` of $`G_K` are related by reduction modulo $`l`
+({name}`TauCeti.unitsMap_localModularCyclotomicCharacter`), and a unit of
+{forward_lean}`ZMod (l ^ (a + 1))` that is $`1` modulo $`l` has $`l^a`-th power $`1`
+({name}`ZMod.pow_eq_one_of_unitsMap_eq_one`). So if a homomorphism $`\psi` from $`G_K` to a group
+whose exponent is prime to $`l` is trivial on the kernel of $`\chi_{l^{a + 1}}`, it is trivial on
+the kernel of $`\chi_l`: for $`\sigma` with $`\chi_l(\sigma) = 1`, the element $`\sigma^{l^a}` lies
+in the kernel of $`\chi_{l^{a + 1}}`, so the order of $`\psi(\sigma)` divides both $`l^a` and the
+exponent.
 
-In Galois-theoretic terms, the fixed field of `ψ` lies in `K(ζ_l)` as soon as it lies in
-`K(ζ_{l ^ (a + 1)})` and has degree prime to `l`. Over `ℚ`, where the Kronecker–Weber theorem
-puts the field cut out by a character unramified outside `l` inside some `ℚ(ζ_{l ^ (a + 1)})`,
-this shows that such a character with values of order prime to `l` is a character of
-`Gal(ℚ(ζ_l)/ℚ)`.
+In Galois-theoretic terms, the fixed field of $`\psi` lies in $`K(\zeta_l)` as soon as it lies in
+$`K(\zeta_{l^{a + 1}})` and has degree prime to $`l`. Over $`\mathbb{Q}`, where the Kronecker–Weber
+theorem puts the field cut out by a character unramified outside $`l` inside some
+$`\mathbb{Q}(\zeta_{l^{a + 1}})`, this shows that such a character with values of order prime to
+$`l` is a character of $`\operatorname{Gal}(\mathbb{Q}(\zeta_l)/\mathbb{Q})`.
 
 ## Main results
 
-* `TauCeti.ker_localModularCyclotomicCharacter_le_ker_of_coprime_exponent`: a homomorphism to a
-  group of exponent prime to `l` that is trivial on the kernel of `χ_{l ^ (a + 1)}` is trivial on
-  the kernel of `χ_l`.
+* {forward}`TauCeti.ker_localModularCyclotomicCharacter_le_ker_of_coprime_exponent`: a homomorphism
+  to a group of exponent prime to $`l` that is trivial on the kernel of $`\chi_{l^{a + 1}}` is
+  trivial on the kernel of $`\chi_l`.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {l a : ℕ} [NeZero (l : K)] [NeZero ((l ^ (a + 1) : ℕ) : K)]
 
-/-- **Lowering the level from `l ^ (a + 1)` to `l`.** A homomorphism `ψ` from `G_K` to a group
-whose exponent is prime to `l` and which is trivial on the kernel of the cyclotomic character
-mod `l ^ (a + 1)` is trivial on the kernel of the cyclotomic character mod `l`. -/
+/-- *Lowering the level from $`l^{a + 1}` to {lean}`l`.* A homomorphism {lean}`ψ` from $`G_K` to a
+group whose exponent is prime to {lean}`l` and which is trivial on the kernel of the cyclotomic
+character mod $`l^{a + 1}` is trivial on the kernel of the cyclotomic character mod {lean}`l`. -/
 theorem ker_localModularCyclotomicCharacter_le_ker_of_coprime_exponent {A : Type*} [Group A]
     {ψ : Field.absoluteGaloisGroup K →* A} (hA : (Monoid.exponent A).Coprime l)
     (hψ : (localModularCyclotomicCharacter K (l ^ (a + 1))).ker ≤ ψ.ker) :

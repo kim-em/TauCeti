@@ -10,39 +10,45 @@ public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduced monomials in `q`-th roots
+# Reduced monomials in $`q`-th roots
 
-Let `β₁, …, βₙ` be elements of a `K`-algebra whose `q`-th powers lie in `K`, indexed by a finite
-type `ι` with `n = Fintype.card ι`. Every monomial
-`∏ βⱼ ^ eⱼ` is a `K`-multiple of the reduced monomial `∏ βⱼ ^ (eⱼ % q)`, so the `qⁿ` reduced
-monomials, with exponents `0 ≤ rⱼ < q`, span `K[β₁, …, βₙ]`. Hence `[K[β] : K] ≤ qⁿ`, and when
-equality holds the reduced monomials are linearly independent over `K`. Equality is a hypothesis
-here: in a general `K`-algebra it does not follow from Kummer independence. It does when the `βⱼ`
-lie in a field extension of `K`, `K` contains a primitive `q`-th root of unity, and the classes of
-the `βⱼ ^ q` in `Kˣ ⧸ (Kˣ)^q` generate a subgroup of order `qⁿ`; see
-`TauCeti.FieldTheory.Kummer.Independent`.
+Let $`\beta_1, \ldots, \beta_n` be elements of a $`K`-algebra whose $`q`-th powers lie in $`K`,
+indexed by a finite type $`\iota` with $`n` equal to {name}`Fintype.card` of $`\iota`. Every
+monomial $`\prod_j \beta_j^{e_j}` is a $`K`-multiple of the reduced monomial
+$`\prod_j \beta_j^{e_j \% q}`, so the $`q^n` reduced monomials, with exponents $`0 \le r_j < q`,
+span $`K[\beta_1, \ldots, \beta_n]`. Hence $`[K[\beta] : K] \le q^n`, and when equality holds the
+reduced monomials are linearly independent over $`K`. Equality is a hypothesis here: in a general
+$`K`-algebra it does not follow from Kummer independence. It does when the $`\beta_j` lie in a field
+extension of $`K`, $`K` contains a primitive $`q`-th root of unity, and the classes of the
+$`\beta_j^q` in $`K^x / (K^x)^q` generate a subgroup of order $`q^n`; see
+{module -checked}`TauCeti.FieldTheory.Kummer.Independent`.
 
-In Yu's `p`-adic method this independence is how Kummer conjugates separate support classes: an
-algebraic relation `∑_r c_r ∏ βⱼ ^ rⱼ = 0` with `c_r ∈ K` forces every `c_r` to vanish.
+In Yu's $`p`-adic method this independence is how Kummer conjugates separate support classes: an
+algebraic relation $`\sum_r c_r \prod_j \beta_j^{r_j} = 0` with $`c_r \in K` forces every $`c_r` to
+vanish.
 
 ## Main results
 
-* `TauCeti.prod_pow_eq_smul_prod_pow_mod`: `∏ βⱼ ^ eⱼ = (∏ aⱼ ^ (eⱼ / q)) • ∏ βⱼ ^ (eⱼ % q)`.
-* `TauCeti.prod_pow_mem_span_prod_pow_mod`: every monomial in the `βⱼ` lies in the `K`-span of the
-  reduced monomials.
-* `TauCeti.toSubmodule_adjoin_le_span_prod_pow`: so does the subalgebra they generate.
-* `TauCeti.finrank_algebraAdjoin_range_le_pow`: `[K[β] : K] ≤ qⁿ`.
-* `TauCeti.linearIndependent_prod_pow_of_finrank_algebraAdjoin_eq`,
-  `TauCeti.linearIndependent_prod_pow_of_finrank_adjoin_eq`: if the degree is
-  `qⁿ`, the reduced monomials are linearly independent over `K`.
-* `TauCeti.sum_filter_mul_prod_pow_div_eq_zero`: a vanishing `K`-linear combination of monomials
-  vanishes on each residue class of exponents modulo `q`.
+* {forward}`TauCeti.prod_pow_eq_smul_prod_pow_mod`:
+  $`\prod_j \beta_j^{e_j} = \left(\prod_j a_j^{e_j / q}\right) \bullet \prod_j \beta_j^{e_j \% q}`.
+* {forward}`TauCeti.prod_pow_mem_span_prod_pow_mod`: every monomial in the $`\beta_j` lies in the
+  $`K`-span of the reduced monomials.
+* {forward}`TauCeti.toSubmodule_adjoin_le_span_prod_pow`: so does the subalgebra they generate.
+* {forward}`TauCeti.finrank_algebraAdjoin_range_le_pow`: $`[K[\beta] : K] \le q^n`.
+* {forward}`TauCeti.linearIndependent_prod_pow_of_finrank_algebraAdjoin_eq`,
+  {forward}`TauCeti.linearIndependent_prod_pow_of_finrank_adjoin_eq`: if the degree is
+  $`q^n`, the reduced monomials are linearly independent over $`K`.
+* {forward}`TauCeti.sum_filter_mul_prod_pow_div_eq_zero`: a vanishing $`K`-linear combination of
+  monomials vanishes on each residue class of exponents modulo $`q`.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §2.
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §2.
 -/
 
 public section
@@ -56,16 +62,16 @@ section CommSemiring
 variable {K A ι : Type*} [CommSemiring K] [CommSemiring A] [Algebra K A] [Fintype ι] {q : ℕ}
   {β : ι → A}
 
-/-- **Reduction of monomials in `q`-th roots.** If `βⱼ ^ q = aⱼ` with `aⱼ ∈ K`, then
-`∏ βⱼ ^ eⱼ = (∏ aⱼ ^ (eⱼ / q)) • ∏ βⱼ ^ (eⱼ % q)`. -/
+/-- *Reduction of monomials in {lean}`q`-th roots.* If $`\beta_j^q = a_j` with $`a_j \in K`, then
+$`\prod_j \beta_j^{e_j} = \left(\prod_j a_j^{e_j / q}\right) \bullet \prod_j \beta_j^{e_j \% q}`. -/
 theorem prod_pow_eq_smul_prod_pow_mod {a : ι → K} (ha : ∀ j, algebraMap K A (a j) = β j ^ q)
     (e : ι → ℕ) : ∏ j, β j ^ e j = (∏ j, a j ^ (e j / q)) • ∏ j, β j ^ (e j % q) := by
   rw [Algebra.smul_def, map_prod, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun j _ ↦ ?_
   rw [map_pow, ha, ← pow_mul, ← pow_add, Nat.div_add_mod]
 
-/-- Every monomial in elements whose `q`-th powers lie in `K` is a `K`-multiple of the reduced
-monomial with exponents taken modulo `q`. -/
+/-- Every monomial in elements whose {lean}`q`-th powers lie in {lean}`K` is a {lean}`K`-multiple of
+the reduced monomial with exponents taken modulo {lean}`q`. -/
 theorem prod_pow_mem_span_prod_pow_mod (hq : q ≠ 0)
     (hβ : ∀ j, ∃ a : K, algebraMap K A a = β j ^ q) (e : ι → ℕ) :
     ∏ j, β j ^ e j ∈ span K (Set.range fun r : ι → Fin q ↦ ∏ j, β j ^ (r j : ℕ)) := by
@@ -74,8 +80,8 @@ theorem prod_pow_mem_span_prod_pow_mod (hq : q ≠ 0)
   exact smul_mem _ _
     (subset_span ⟨fun j ↦ ⟨e j % q, Nat.mod_lt _ (Nat.pos_of_ne_zero hq)⟩, rfl⟩)
 
-/-- The subalgebra generated by elements whose `q`-th powers lie in `K` is spanned by the reduced
-monomials. -/
+/-- The subalgebra generated by elements whose {lean}`q`-th powers lie in {lean}`K` is spanned by
+the reduced monomials. -/
 theorem toSubmodule_adjoin_le_span_prod_pow (hq : q ≠ 0)
     (hβ : ∀ j, ∃ a : K, algebraMap K A a = β j ^ q) :
     Subalgebra.toSubmodule (Algebra.adjoin K (Set.range β)) ≤
@@ -91,8 +97,8 @@ section Field
 
 variable {K A ι : Type*} [Field K] [CommRing A] [Algebra K A] [Fintype ι] {q : ℕ} {β : ι → A}
 
-/-- **The degree bound of a Kummer extension.** Adjoining `n` elements whose `q`-th powers lie in
-`K` gives a `K`-algebra of dimension at most `qⁿ`. -/
+/-- *The degree bound of a Kummer extension.* Adjoining $`n` elements whose {lean}`q`-th powers lie
+in {lean}`K` gives a {lean}`K`-algebra of dimension at most $`q^n`. -/
 theorem finrank_algebraAdjoin_range_le_pow (hq : q ≠ 0)
     (hβ : ∀ j, ∃ a : K, algebraMap K A a = β j ^ q) :
     finrank K (Algebra.adjoin K (Set.range β)) ≤ q ^ Fintype.card ι := by
@@ -103,9 +109,9 @@ theorem finrank_algebraAdjoin_range_le_pow (hq : q ≠ 0)
   exact ((Submodule.finrank_mono (toSubmodule_adjoin_le_span_prod_pow hq hβ)).trans
     (finrank_range_le_card _)).trans_eq (by simp)
 
-/-- **Reduced monomials in independent `q`-th roots are independent.** If the `q`-th powers of
-`β₁, …, βₙ` lie in `K` and `[K[β] : K] = qⁿ`, then the monomials `∏ βⱼ ^ rⱼ` with `0 ≤ rⱼ < q` are
-linearly independent over `K`. -/
+/-- *Reduced monomials in independent {lean}`q`-th roots are independent.* If the {lean}`q`-th
+powers of $`\beta_1, \ldots, \beta_n` lie in {lean}`K` and $`[K[\beta] : K] = q^n`, then the
+monomials $`\prod_j \beta_j^{r_j}` with $`0 \le r_j < q` are linearly independent over {lean}`K`. -/
 theorem linearIndependent_prod_pow_of_finrank_algebraAdjoin_eq (hq : q ≠ 0)
     (hβ : ∀ j, ∃ a : K, algebraMap K A a = β j ^ q)
     (hdeg : finrank K (Algebra.adjoin K (Set.range β)) = q ^ Fintype.card ι) :
@@ -121,9 +127,10 @@ theorem linearIndependent_prod_pow_of_finrank_algebraAdjoin_eq (hq : q ≠ 0)
     Subalgebra.finrank_toSubmodule, hdeg]
   simp
 
-/-- **Reduced monomials in independent `q`-th roots are independent**, for the subfield generated
-by the roots: if the `q`-th powers of `β₁, …, βₙ` lie in `K` and `[K(β) : K] = qⁿ`, the monomials
-`∏ βⱼ ^ rⱼ` with `0 ≤ rⱼ < q` are linearly independent over `K`. -/
+/-- *Reduced monomials in independent {lean}`q`-th roots are independent*, for the subfield
+generated by the roots: if the {lean}`q`-th powers of $`\beta_1, \ldots, \beta_n` lie in {lean}`K`
+and $`[K(\beta) : K] = q^n`, the monomials $`\prod_j \beta_j^{r_j}` with $`0 \le r_j < q` are
+linearly independent over {lean}`K`. -/
 theorem linearIndependent_prod_pow_of_finrank_adjoin_eq {L : Type*} [Field L]
     [Algebra K L] {β : ι → L} (hq : q ≠ 0) (hβ : ∀ j, ∃ a : K, algebraMap K L a = β j ^ q)
     (hdeg : finrank K (IntermediateField.adjoin K (Set.range β)) = q ^ Fintype.card ι) :
@@ -136,11 +143,12 @@ theorem linearIndependent_prod_pow_of_finrank_adjoin_eq {L : Type*} [Field L]
   rw [← IntermediateField.adjoin_toSubalgebra_of_isAlgebraic halg,
     IntermediateField.finrank_eq_finrank_subalgebra, hdeg]
 
-/-- **Kummer conjugates separate support classes.** Let `aⱼ = βⱼ ^ q` with `aⱼ ∈ K`, and suppose the
-reduced monomials `∏ βⱼ ^ rⱼ`, `0 ≤ rⱼ < q`, are linearly independent over `K`. If a `K`-linear
-combination `∑_e c_e ∏ βⱼ ^ eⱼ` of arbitrary monomials vanishes, then so does each of its parts
-supported on one residue class `e ≡ r (mod q)`, after the factor `∏ βⱼ ^ rⱼ` is removed:
-`∑_{e ≡ r} c_e ∏ aⱼ ^ (eⱼ / q) = 0`. -/
+/-- *Kummer conjugates separate support classes.* Let $`a_j = \beta_j^q` with $`a_j \in K`, and
+suppose the reduced monomials $`\prod_j \beta_j^{r_j}`, $`0 \le r_j < q`, are linearly independent
+over {lean}`K`. If a {lean}`K`-linear combination $`\sum_e c_e \prod_j \beta_j^{e_j}` of arbitrary
+monomials vanishes, then so does each of its parts supported on one residue class
+$`e \equiv r(\operatorname{mod}(q))`, after the factor $`\prod_j \beta_j^{r_j}` is removed:
+$`\sum_{e \equiv r} c_e \prod_j a_j^{e_j / q} = 0`. -/
 theorem sum_filter_mul_prod_pow_div_eq_zero (hq : q ≠ 0) {a : ι → K}
     (ha : ∀ j, algebraMap K A (a j) = β j ^ q)
     (hli : LinearIndependent K fun r : ι → Fin q ↦ ∏ j, β j ^ (r j : ℕ))

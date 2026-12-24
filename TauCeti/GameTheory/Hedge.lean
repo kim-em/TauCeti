@@ -12,29 +12,32 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import TauCeti.Probability.Moments.SubGaussian.FiniteHoeffding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hedge
 
-`TauCeti.hedge` is the exponential-weights `TauCeti.OnlineAlgorithm` for maximizing payoffs.
-`TauCeti.hedge_play_eq_normalizeWeights` and `TauCeti.hedge_play_apply` express its plays in
-terms of the cumulative payoffs,
-and `TauCeti.hedge_play_mem_simplex` shows they are mixed strategies when there is an action to
-play. The total weight `TauCeti.hedgePotential` satisfies the one-round bound
-`TauCeti.log_hedgePotential_succ_sub_log_le` and the cumulative bound
-`TauCeti.log_hedgePotential_le`.
-`TauCeti.regret_hedge_le` bounds the regret against each fixed action by
-`Real.log (Fintype.card ι) / η + η * Δ ^ 2 * T / 8` at positive learning rate `η` for payoffs of
-range `Δ` over `T` rounds, using `Convexity.StdSimplex.sum_weights_mul_exp_le`.
-`TauCeti.regret_hedge_le_sqrt` tunes the learning rate to `√(8 * Real.log n / T) / Δ`, for `n`
-actions, giving the regret bound `Δ * √(T * Real.log n / 2)`.
+{forward}`TauCeti.hedge` is the exponential-weights {name}`TauCeti.OnlineAlgorithm` for maximizing
+payoffs. {forward}`TauCeti.hedge_play_eq_normalizeWeights` and {forward}`TauCeti.hedge_play_apply`
+express its plays in terms of the cumulative payoffs, and {forward}`TauCeti.hedge_play_mem_simplex`
+shows they are mixed strategies when there is an action to play. The total weight
+{forward}`TauCeti.hedgePotential` satisfies the one-round bound
+{forward}`TauCeti.log_hedgePotential_succ_sub_log_le` and the cumulative bound
+{forward}`TauCeti.log_hedgePotential_le`. {forward}`TauCeti.regret_hedge_le` bounds the regret
+against each fixed action by $`\log(\operatorname{card}(\iota)) / \eta + \eta \Delta^2 T / 8` at
+positive learning rate $`\eta` for payoffs of range $`\Delta` over $`T` rounds, using
+{name}`Convexity.StdSimplex.sum_weights_mul_exp_le`. {forward}`TauCeti.regret_hedge_le_sqrt` tunes
+the learning rate to {forward_lean}`√(8 * Real.log n / T) / Δ`, for $`n` actions, giving the regret
+bound {forward_lean}`Δ * √(T * Real.log n / 2)`.
 
 ## References
 
 * Y. Freund and R. E. Schapire, *A decision-theoretic generalization of on-line learning and an
-  application to boosting*, Journal of Computer and System Sciences **55** (1997), 119–139,
+  application to boosting*, Journal of Computer and System Sciences *55* (1997), 119–139,
   Section 2.
-* N. Cesa-Bianchi and G. Lugosi, *Prediction, learning, and games*, Cambridge University Press,
+* N. Cesa-Bianchi and G. Lugosi, _Prediction, learning, and games_, Cambridge University Press,
   2006, Theorem 2.2.
 -/
 
@@ -46,8 +49,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Hedge with learning rate `η` weights each action by the exponential of `η` times its
-cumulative payoff in `history`, then divides by the total weight. -/
+/-- Hedge with learning rate {lean}`η` weights each action by the exponential of {lean}`η` times its
+cumulative payoff in $`\mathit{history}`, then divides by the total weight. -/
 noncomputable def hedge (η : ℝ) : OnlineAlgorithm ι := fun t history ↦
   normalizeWeights (fun a ↦ Real.exp (η * ∑ s : Fin t, history s a))
 
@@ -59,8 +62,9 @@ theorem hedge_apply (η : ℝ) (t : ℕ) (history : Fin t → ι → ℝ) (a : �
         ∑ b : ι, Real.exp (η * ∑ s : Fin t, history s b) := by
   rw [hedge, normalizeWeights_apply]
 
-/-- At time `t`, Hedge with rate `η` plays the normalization of the exponential weights
-`Real.exp (η * ∑ s ∈ range t, u s a)`, computed from precisely the payoffs `u s` with `s < t`. -/
+/-- At time {lean}`t`, Hedge with rate {lean}`η` plays the normalization of the exponential weights
+{lean}`fun a ↦ Real.exp (η * ∑ s ∈ range t, u s a)`, computed from precisely the payoffs $`u(s)`
+with $`s < t`. -/
 theorem hedge_play_eq_normalizeWeights (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) :
     (hedge η).play u t = normalizeWeights fun a ↦ Real.exp (η * ∑ s ∈ range t, u s a) := by
   have hsum (b : ι) : (∑ s : Fin t, u s b) = ∑ s ∈ range t, u s b :=
@@ -68,8 +72,8 @@ theorem hedge_play_eq_normalizeWeights (η : ℝ) (u : ℕ → ι → ℝ) (t : 
   rw [OnlineAlgorithm.play_def, hedge]
   simp only [hsum]
 
-/-- The probability with which Hedge plays `a` at time `t` is its exponential weight divided by
-the sum of the weights of all actions. -/
+/-- The probability with which Hedge plays {lean}`a` at time {lean}`t` is its exponential weight
+divided by the sum of the weights of all actions. -/
 @[simp]
 theorem hedge_play_apply (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) (a : ι) :
     (hedge η).play u t a =
@@ -77,13 +81,14 @@ theorem hedge_play_apply (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) (a : ι) 
         ∑ b : ι, Real.exp (η * ∑ s ∈ range t, u s b) := by
   rw [hedge_play_eq_normalizeWeights, normalizeWeights_apply]
 
-/-- For a nonempty action type, Hedge's play at time `t` is a point of the probability simplex. -/
+/-- For a nonempty action type, Hedge's play at time {lean}`t` is a point of the probability
+simplex. -/
 theorem hedge_play_mem_simplex [Nonempty ι] (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) :
     (hedge η).play u t ∈ simplex ι := by
   rw [hedge_play_eq_normalizeWeights]
   exact normalizeWeights_mem_simplex_of_pos fun _ ↦ Real.exp_pos _
 
-/-- The total weight of Hedge at time `t`, summing over actions the exponential of `η`
+/-- The total weight of Hedge at time {lean}`t`, summing over actions the exponential of {lean}`η`
 times each action's cumulative payoff. -/
 noncomputable def hedgePotential (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) : ℝ :=
   ∑ b : ι, Real.exp (η * ∑ s ∈ range t, u s b)
@@ -93,8 +98,8 @@ noncomputable def hedgePotential (η : ℝ) (u : ℕ → ι → ℝ) (t : ℕ) :
     hedgePotential η u t = ∑ b : ι, Real.exp (η * ∑ s ∈ range t, u s b) :=
   (rfl)
 
-/-- If this round's payoffs lie in `[c, c + Δ]`, the increase in Hedge's log potential
-is at most `η` times its expected payoff plus `η ^ 2 * Δ ^ 2 / 8`. -/
+/-- If this round's payoffs lie in $`[c, c + \Delta]`, the increase in Hedge's log potential
+is at most {lean}`η` times its expected payoff plus $`\eta^2 \cdot \Delta^2 / 8`. -/
 theorem log_hedgePotential_succ_sub_log_le (η : ℝ) {u : ℕ → ι → ℝ} (t : ℕ) {c Δ : ℝ}
     (hc : ∀ i, u t i ∈ Set.Icc c (c + Δ)) :
     Real.log (hedgePotential η u (t + 1)) - Real.log (hedgePotential η u t) ≤
@@ -121,9 +126,9 @@ theorem log_hedgePotential_succ_sub_log_le (η : ℝ) {u : ℕ → ι → ℝ} (
     Real.log_le_iff_le_exp (div_pos (hW (t + 1)) (hW t)), hRatio]
   exact hHoeffding
 
-/-- For payoffs of range `Δ`, Hedge's log potential after `T` rounds is bounded by its
-initial log potential plus `η` times its cumulative expected payoff and the correction
-`η ^ 2 * Δ ^ 2 * T / 8`. -/
+/-- For payoffs of range {lean}`Δ`, Hedge's log potential after {lean}`T` rounds is bounded by its
+initial log potential plus {lean}`η` times its cumulative expected payoff and the correction
+$`\eta^2 \cdot \Delta^2 \cdot T / 8`. -/
 theorem log_hedgePotential_le (η : ℝ) {u : ℕ → ι → ℝ} {Δ : ℝ} (hu : HasRange u Δ) (T : ℕ) :
     Real.log (hedgePotential η u T) ≤ Real.log (Fintype.card ι) +
       η * (∑ t ∈ range T, (hedge η).play u t ⬝ᵥ u t) + η ^ 2 * Δ ^ 2 * T / 8 := by
@@ -137,9 +142,9 @@ theorem log_hedgePotential_le (η : ℝ) {u : ℕ → ι → ℝ} {Δ : ℝ} (hu
   rw [hW0] at hsum
   linarith only [hsum]
 
-/-- At a positive learning rate `η`, Hedge on payoffs of range `Δ` has regret against every
-fixed action bounded by `Real.log (Fintype.card ι) / η + η * Δ ^ 2 * T / 8` after `T` rounds.
-See Cesa-Bianchi and Lugosi, *Prediction, Learning, and Games*, Theorem 2.2. -/
+/-- At a positive learning rate {lean}`η`, Hedge on payoffs of range {lean}`Δ` has regret against
+every fixed action bounded by {lean}`Real.log (Fintype.card ι) / η + η * Δ ^ 2 * T / 8` after
+{lean}`T` rounds. See Cesa-Bianchi and Lugosi, _Prediction, Learning, and Games_, Theorem 2.2. -/
 theorem regret_hedge_le {η Δ : ℝ} (hη : 0 < η) {u : ℕ → ι → ℝ} (hu : HasRange u Δ)
     (T : ℕ) (a : ι) :
     regret ((hedge η).play u) u T a ≤ Real.log (Fintype.card ι) / η + η * Δ ^ 2 * T / 8 := by
@@ -154,13 +159,13 @@ theorem regret_hedge_le {η Δ : ℝ} (hη : 0 < η) {u : ℕ → ι → ℝ} (h
   linarith only [log_hedgePotential_le η hu T, hAction]
 
 
-/-- **The regret bound of Hedge with a tuned learning rate**: for payoffs of range `Δ` over `n`
-actions, Hedge with the learning rate `η = √(8 * Real.log n / T) / Δ` has regret at most
-`Δ * √(T * Real.log n / 2)` against every action after `T` rounds.
-See Cesa-Bianchi and Lugosi, *Prediction, Learning, and Games*, Theorem 2.2.
+/-- *The regret bound of Hedge with a tuned learning rate*: for payoffs of range {lean}`Δ` over $`n`
+actions, Hedge with the learning rate {forward_lean}`η = √(8 * Real.log n / T) / Δ` has regret at
+most {forward_lean}`Δ * √(T * Real.log n / 2)` against every action after {lean}`T` rounds. See
+Cesa-Bianchi and Lugosi, _Prediction, Learning, and Games_, Theorem 2.2.
 
-The learning rate is positive when `n ≥ 2`, `T ≥ 1` and `Δ > 0`. In each degenerate case
-(`n = 1`, `T = 0` or `Δ = 0`) the bound is `0`, and so is the regret. -/
+The learning rate is positive when $`n \ge 2`, $`T \ge 1` and $`\Delta > 0`. In each degenerate case
+($`n = 1`, $`T = 0` or $`\Delta = 0`) the bound is $`0`, and so is the regret. -/
 theorem regret_hedge_le_sqrt {Δ : ℝ} {u : ℕ → ι → ℝ} (hu : HasRange u Δ) (T : ℕ) (a : ι) :
     regret ((hedge (√(8 * Real.log (Fintype.card ι) / T) / Δ)).play u) u T a ≤
       Δ * √(T * Real.log (Fintype.card ι) / 2) := by

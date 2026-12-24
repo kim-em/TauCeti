@@ -10,16 +10,21 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banzhaf value
 
-`banzhafValue` uses `Finset.expect` to average a player's marginal contribution over the
-`Finset.powerset` of the other players. `banzhafValue_add` and `banzhafValue_smul` establish
-linearity on arbitrary worth functions, without requiring the empty coalition to have worth zero.
+{forward (full := TauCeti.banzhafValue)}`banzhafValue` uses {name}`Finset.expect` to average a
+player's marginal contribution over the {name}`Finset.powerset` of the other players.
+{forward (full := TauCeti.banzhafValue_add)}`banzhafValue_add` and
+{forward (full := TauCeti.banzhafValue_smul)}`banzhafValue_smul` establish linearity on arbitrary
+worth functions, without requiring the empty coalition to have worth zero.
 
 For the Banzhaf index in voting games, see Dubey and Shapley,
-*Mathematical properties of the Banzhaf power index* (1979).
+_Mathematical properties of the Banzhaf power index_ (1979).
 -/
 
 public noncomputable section
@@ -30,17 +35,18 @@ open Finset
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The Banzhaf value of player `i` for the worth function `v` is the sum of their marginal
-contributions over coalitions not containing `i`, divided by the number of such coalitions. -/
+/-- The Banzhaf value of player $`i` for the worth function {lean}`v` is the sum of their marginal
+contributions over coalitions not containing $`i`, divided by the number of such coalitions. -/
 def banzhafValue (v : Finset ι → ℝ) : ι → ℝ := fun i ↦
   Finset.expect (univ.erase i).powerset (fun S ↦ v (insert i S) - v S)
 
-/-- Evaluating `banzhafValue` at `i` averages the marginal contribution over coalitions
-not containing `i`. -/
+/-- Evaluating {name}`banzhafValue` at {lean}`i` averages the marginal contribution over coalitions
+not containing {lean}`i`. -/
 theorem banzhafValue_def (v : Finset ι → ℝ) (i : ι) :
     banzhafValue v i = Finset.expect (univ.erase i).powerset (fun S ↦ v (insert i S) - v S) := (rfl)
 
-/-- The coalition formula for the Banzhaf value of player `i` in the worth function `v`. -/
+/-- The coalition formula for the Banzhaf value of player {lean}`i` in the worth function {lean}`v`.
+-/
 theorem banzhafValue_eq_sum (v : Finset ι → ℝ) (i : ι) :
     banzhafValue v i =
       (∑ S ∈ (univ.erase i).powerset, (v (insert i S) - v S)) / 2 ^ (Fintype.card ι - 1) := by
@@ -49,33 +55,35 @@ theorem banzhafValue_eq_sum (v : Finset ι → ℝ) (i : ι) :
   rw [banzhafValue_def, expect_eq_sum_div_card, hcard]
   simp only [Nat.cast_pow, Nat.cast_ofNat]
 
-/-- `banzhafValue` preserves addition of worth functions `v` and `w`. -/
+/-- {name}`banzhafValue` preserves addition of worth functions {lean}`v` and {lean}`w`. -/
 @[simp]
 theorem banzhafValue_add (v w : Finset ι → ℝ) :
     banzhafValue (v + w) = banzhafValue v + banzhafValue w := by
   ext i
   simp only [Pi.add_apply, banzhafValue_def, add_sub_add_comm, expect_add_distrib]
 
-/-- `banzhafValue` preserves scalar multiplication of a worth function `v` by `c`. -/
+/-- {name}`banzhafValue` preserves scalar multiplication of a worth function {lean}`v` by {lean}`c`.
+-/
 @[simp]
 theorem banzhafValue_smul (c : ℝ) (v : Finset ι → ℝ) :
     banzhafValue (c • v) = c • banzhafValue v := by
   ext i
   simp only [Pi.smul_apply, banzhafValue_def, ← smul_sub, smul_expect]
 
-/-- The zero worth function has zero `banzhafValue`. -/
+/-- The zero worth function has zero {name}`banzhafValue`. -/
 @[simp]
 theorem banzhafValue_zero : banzhafValue (0 : Finset ι → ℝ) = 0 := by
   ext i
   simp only [Pi.zero_apply, banzhafValue_def, sub_self, expect_const_zero]
 
-/-- The Banzhaf value of the negation of `v` is the negation of its Banzhaf value. -/
+/-- The Banzhaf value of the negation of {lean}`v` is the negation of its Banzhaf value. -/
 @[simp]
 theorem banzhafValue_neg (v : Finset ι → ℝ) : banzhafValue (-v) = -banzhafValue v := by
   apply eq_neg_of_add_eq_zero_left
   rw [← banzhafValue_add, neg_add_cancel, banzhafValue_zero]
 
-/-- The Banzhaf value of `v - w` is the difference of the Banzhaf values of `v` and `w`. -/
+/-- The Banzhaf value of $`v - w` is the difference of the Banzhaf values of {lean}`v` and
+{lean}`w`. -/
 @[simp]
 theorem banzhafValue_sub (v w : Finset ι → ℝ) :
     banzhafValue (v - w) = banzhafValue v - banzhafValue w := by

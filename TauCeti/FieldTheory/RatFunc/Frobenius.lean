@@ -7,51 +7,63 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.FieldTheory.RatFunc.PowerTower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-th powers in a rational function field
+# The $`q`-th powers in a rational function field
 
-For a finite field `K` with `q` elements, the `q`-power map is a `K`-algebra endomorphism of the
-rational function field `K(X)` (Mathlib's `FiniteField.frobeniusAlgHom`). Its image is the
-subfield `K(X^q)`, and `K(X)` has degree exactly `q` over it.
+For a finite field $`K` with $`q` elements, the $`q`-power map is a $`K`-algebra endomorphism of the
+rational function field $`K(X)` (Mathlib's {name}`FiniteField.frobeniusAlgHom`). Its image is the
+subfield $`K(X^q)`, and $`K(X)` has degree exactly $`q` over it.
 
 ## Main results
 
-* `TauCeti.FiniteField.fieldRange_frobeniusAlgHom_ratFunc`: the image of the `q`-power map on
-  `K(X)` is `K⟮X ^ q⟯`.
-* `TauCeti.FiniteField.finrank_fieldRange_frobeniusAlgHom_ratFunc`: `[K(X) : K(X^q)] = q`, by
-  combining that description with the general power-tower degree.
+* {forward}`TauCeti.FiniteField.fieldRange_frobeniusAlgHom_ratFunc`: the image of the $`q`-power map
+  on $`K(X)` is $`K(X^q)`.
+* {forward}`TauCeti.FiniteField.finrank_fieldRange_frobeniusAlgHom_ratFunc`: $`[K(X) : K(X^q)] = q`,
+  by combining that description with the general power-tower degree.
 
-Both are `@[simp]`.
+Both are {attr}`@[simp]`.
 
 ## Application to Frobenius isogenies
 
-Computing the degree of a Frobenius isogeny requires the `Module.finrank` of `K(W)` over the field
-range of the `q`-power map. This file proves the corresponding statement for the rational function
-field. It supplies the inner degree in the comparison: `K(x^q)` sits below both `K(x)` and
-`K(W)^q` inside `K(W)`, the two intermediate degrees
-`[K(W) : K(x)]` and `[K(W)^q : K(x^q)]` are both `2`, and the tower law along the two routes reads
-`[K(W) : K(W)^q] · 2 = 2 · [K(x) : K(x^q)]`. The right-hand factor is the `q` proved here.
+Computing the degree of a Frobenius isogeny requires the {name}`Module.finrank` of $`K(W)` over the
+field range of the $`q`-power map. This file proves the corresponding statement for the rational
+function field. It supplies the inner degree in the comparison: $`K(x^q)` sits below both $`K(x)`
+and $`K(W)^q` inside $`K(W)`, the two intermediate degrees $`[K(W) : K(x)]` and $`[K(W)^q : K(x^q)]`
+are both $`2`, and the tower law along the two routes reads
+$`[K(W) : K(W)^q] \cdot 2 = 2 \cdot [K(x) : K(x^q)]`. The right-hand factor is the $`q` proved here.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0,
-`dev/hasse-weil @ 513e83879e2f`), `HasseWeil/FrobeniusIsogeny.lean`, declarations
-`frobenius_fieldRange_ratFunc` and `finrank_ratFunc_frobenius`.
+Ported from the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0,
+[dev/hasse-weil @ 513e83879e2f][AINTLIB-513e838]),
+[HasseWeil/FrobeniusIsogeny.lean][FrobeniusIsogeny], declarations the source's field-range lemma
+(ported here as {forward}`TauCeti.FiniteField.fieldRange_frobeniusAlgHom_ratFunc`) and the source's
+degree lemma (ported here as
+{forward}`TauCeti.FiniteField.finrank_fieldRange_frobeniusAlgHom_ratFunc`).
 
-Changes from the source. Both are `private` there, inside the file that builds the Frobenius
-isogeny, and are stated with an elliptic curve and a `DecidableEq K` in scope; neither is used by
-either proof, and neither statement mentions a curve. The degree is separated out here as
-`RatFunc.finrank_adjoin_X_pow`, over an arbitrary field and exponent, since nothing in it is about
-the Frobenius. That general result now lives in `TauCeti.FieldTheory.RatFunc.PowerTower`, so
-importers needing no finite-field theory do not acquire that dependency.
+Changes from the source. Both are private there, inside the file that builds the Frobenius
+isogeny, and are stated with an elliptic curve and a {forward_lean}`DecidableEq K` in scope; neither
+is used by either proof, and neither statement mentions a curve. The degree is separated out here as
+{name (full := TauCeti.RatFunc.finrank_adjoin_X_pow)}`RatFunc.finrank_adjoin_X_pow`, over an
+arbitrary field and exponent, since nothing in it is about the Frobenius. That general result now
+lives in {module}`TauCeti.FieldTheory.RatFunc.PowerTower`, so importers needing no finite-field
+theory do not acquire that dependency.
 
-Neither proof is ported. The source computes the field range by hand, passing an element of `K(X)`
-to its numerator and denominator and applying `FiniteField.expand_card` to each; Mathlib's
-`IsFractionRing.algHom_fieldRange_eq_of_comp_eq_of_range_eq` does that passage generically, so all
-that is left is to identify the restriction of the `q`-power map to `K[X]` with evaluation at
-`X ^ q` — one application of `Polynomial.algHom_ext` — and to name its range with
-`Algebra.adjoin_singleton_eq_range_aeval`.
+Neither proof is ported. The source computes the field range by hand, passing an element of $`K(X)`
+to its numerator and denominator and applying
+{name (scope := "Mathlib.FieldTheory.Finite.Basic")}`FiniteField.expand_card` to each; Mathlib's
+{name}`IsFractionRing.algHom_fieldRange_eq_of_comp_eq_of_range_eq` does that passage generically, so
+all that is left is to identify the restriction of the $`q`-power map to $`K[X]` with evaluation at
+$`X^q` — one application of {name}`Polynomial.algHom_ext` — and to name its range with
+{name}`Algebra.adjoin_singleton_eq_range_aeval`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
+[FrobeniusIsogeny]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/FrobeniusIsogeny.lean
 -/
 
 public section
@@ -64,7 +76,7 @@ namespace FiniteField
 
 variable (K : Type*) [Field K] [Fintype K]
 
-/-- **The `q`-th powers in `K(X)` are the rational functions in `X ^ q`.** -/
+/-- *The $`q`-th powers in $`K(X)` are the rational functions in $`X^q`.* -/
 @[simp]
 theorem fieldRange_frobeniusAlgHom_ratFunc :
     (_root_.FiniteField.frobeniusAlgHom K (RatFunc K)).fieldRange =
@@ -81,7 +93,7 @@ theorem fieldRange_frobeniusAlgHom_ratFunc :
       simp [_root_.FiniteField.frobeniusAlgHom_apply, RatFunc.algebraMap_X])
   exact congrArg (fun a : K[X] →ₐ[K] RatFunc K => (a : K[X] →+* RatFunc K)) h
 
-/-- **The rational function field has degree `q` over its subfield of `q`-th powers.** -/
+/-- *The rational function field has degree $`q` over its subfield of $`q`-th powers.* -/
 @[simp]
 theorem finrank_fieldRange_frobeniusAlgHom_ratFunc :
     Module.finrank (_root_.FiniteField.frobeniusAlgHom K (RatFunc K)).fieldRange (RatFunc K) =

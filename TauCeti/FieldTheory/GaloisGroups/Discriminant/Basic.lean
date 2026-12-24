@@ -8,72 +8,79 @@ module
 public import Mathlib.FieldTheory.Galois.Infinite
 public import TauCeti.FieldTheory.GaloisGroups.Parity
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square root of the discriminant, and the test for the alternating group
 
-Let `f` be a monic separable polynomial over a field `F`, and let `E` be an extension in which
-`f` splits. Numbering the roots of `f` in `E` by an equivalence `e : Fin f.natDegree ≃ f.rootSet E`
-turns the product of the root differences
+Let $`f` be a monic separable polynomial over a field $`F`, and let $`E` be an extension in which
+$`f` splits. Numbering the roots of $`f` in $`E` by an equivalence
+$`e : \operatorname{Fin}(\operatorname{natDegree}(f)) \simeq \operatorname{rootSet}(f, E)` turns the
+product of the root differences
 
-`δ = ∏_{i < j} (rᵢ - rⱼ)`
+$`\delta = \prod_{i < j} (r_i - r_j)`
 
-into an element of `E`. Its square is the image of `Polynomial.discr f`, so `δ` is a square root
-of the discriminant; it is only *a* square root, because a different numbering changes `δ` by the
-sign of the permutation relating the two numberings.
+into an element of $`E`. Its square is the image of $`\operatorname{discr}(f)`, so $`\delta` is a
+square root of the discriminant; it is only _a_ square root, because a different numbering changes
+$`\delta` by the sign of the permutation relating the two numberings.
 
-That sign is the whole point. In a Galois splitting extension, a field
-automorphism of `E` over `F` permutes the roots, hence multiplies `δ` by the sign of the
-permutation it induces. When `ringChar F ≠ 2`, consequently `δ` lies in `F` exactly when the
-Galois image consists of even permutations, and — since `δ² = discr f` — that happens exactly
-when `discr f` is a square in `F`. This is the **discriminant test** for containment in the
-alternating group.
+That sign is the whole point. In a Galois splitting extension, a field automorphism of $`E` over
+$`F` permutes the roots, hence multiplies $`\delta` by the sign of the permutation it induces. When
+$`\operatorname{ringChar}(F) \ne 2`, consequently $`\delta` lies in $`F` exactly when the Galois
+image consists of even permutations, and — since $`\delta^2 = \operatorname{discr}(f)` — that
+happens exactly when $`\operatorname{discr}(f)` is a square in $`F`. This is the *discriminant test*
+for containment in the alternating group.
 
-The discriminant test itself does not require monicity: the leading coefficient contributes only
-a square factor. For any polynomial with a degree-sized root numbering,
-`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq` supplies a square root by scaling the root-difference
-product, and `TauCeti.isSquare_discr_iff_mem_range` gives the same square criterion.
+The discriminant test itself does not require monicity: the leading coefficient contributes only a
+square factor. For any polynomial with a degree-sized root numbering,
+{name}`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq` supplies a square root by scaling the
+root-difference product, and {name}`TauCeti.isSquare_discr_iff_mem_range` gives the same square
+criterion.
 
-The characteristic hypothesis `ringChar F ≠ 2` is not decoration. In characteristic `2` one has
-`-1 = 1`, so the sign never moves `δ`; nonzero inseparable polynomials have zero discriminant.
-Thus the discriminant of every polynomial is *always* a square, and the test decides
-nothing; this is recorded as
-`Polynomial.isSquare_discr_of_char_two`.
+The characteristic hypothesis $`\operatorname{ringChar}(F) \ne 2` is not decoration. In
+characteristic $`2` one has $`-1 = 1`, so the sign never moves $`\delta`; nonzero inseparable
+polynomials have zero discriminant. Thus the discriminant of every polynomial is _always_ a square,
+and the test decides nothing; this is recorded as {forward}`Polynomial.isSquare_discr_of_char_two`.
 
 ## Main definitions
 
-* `TauCeti.discrSqrt`: the product of the differences of the roots of `f` in `E`, taken over the
-  pairs `i < j` of a numbering of the root set.
+* {name}`TauCeti.discrSqrt`: the product of the differences of the roots of $`f` in $`E`, taken over
+  the pairs $`i < j` of a numbering of the root set.
 
 ## Main results
 
-* `TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`: the root-difference product scaled by the indicated
-  leading-coefficient power squares to the image of the discriminant.
-* `Polynomial.Monic.discrSqrt_sq`: for monic `f`, the unscaled root-difference product suffices.
-* `TauCeti.discrSqrt_trans`: renumbering the roots by `π` multiplies `discrSqrt` by `sign π`.
-* `AlgEquiv.map_discrSqrt`: an automorphism of `E` over `F` multiplies `discrSqrt e` by the sign of
-  the permutation of the roots that it induces.
-* `TauCeti.isSquare_discr_iff_mem_range`: `discr f` is a square in `F` exactly when
-  `discrSqrt e` comes from `F`.
-* `TauCeti.discrSqrt_mem_range_iff`: the root-difference product comes from `F` exactly when the
-  Galois image is even; this does not require monicity.
-* `Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup`: **the discriminant test**,
-  valid away from characteristic `2`.
-* `Polynomial.isSquare_discr_of_char_two`: in characteristic `2` the discriminant of every
+* {name}`TauCeti.leadingCoeff_pow_mul_discrSqrt_sq`: the root-difference product scaled by the
+  indicated leading-coefficient power squares to the image of the discriminant.
+* {name}`Polynomial.Monic.discrSqrt_sq`: for monic $`f`, the unscaled root-difference product
+  suffices.
+* {name}`TauCeti.discrSqrt_trans`: renumbering the roots by $`\pi` multiplies
+  {name (full := TauCeti.discrSqrt)}`discrSqrt` by $`\operatorname{sign}(\pi)`.
+* {forward}`AlgEquiv.map_discrSqrt`: an automorphism of $`E` over $`F` multiplies
+  $`\operatorname{discrSqrt}(e)` by the sign of the permutation of the roots that it induces.
+* {name}`TauCeti.isSquare_discr_iff_mem_range`: $`\operatorname{discr}(f)` is a square in $`F`
+  exactly when $`\operatorname{discrSqrt}(e)` comes from $`F`.
+* {forward}`TauCeti.discrSqrt_mem_range_iff`: the root-difference product comes from $`F` exactly
+  when the Galois image is even; this does not require monicity.
+* {forward}`Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup`: *the discriminant
+  test*, valid away from characteristic $`2`.
+* {forward}`Polynomial.isSquare_discr_of_char_two`: in characteristic $`2` the discriminant of every
   polynomial is a square, so the test is vacuous there.
-* `Polynomial.Separable.isSquare_discr_iff_sign_eq_one`: the discriminant test in terms of the
-  parity character `Polynomial.Gal.sign`, with no choice of splitting extension.
+* {forward}`Polynomial.Separable.isSquare_discr_iff_sign_eq_one`: the discriminant test in terms of
+  the parity character {name}`Polynomial.Gal.sign`, with no choice of splitting extension.
 
 For a quadratic, the Galois image is even exactly when the quadratic has a root in the base field,
 in every characteristic and without reference to the discriminant
-(`Polynomial.Gal.range_le_alternatingGroup_iff_exists_isRoot_of_natDegree_eq_two`,
-in `TauCeti.FieldTheory.GaloisGroups.Parity`). Away from characteristic `2`, together with the
-quadratic formula `Polynomial.isSquare_discr_iff_exists_isRoot_of_degree_eq_two` this is the
-discriminant test for quadratics.
+({name}`Polynomial.Gal.range_le_alternatingGroup_iff_exists_isRoot_of_natDegree_eq_two`, in
+{module}`TauCeti.FieldTheory.GaloisGroups.Parity`). Away from characteristic $`2`, together with the
+quadratic formula
+{name (scope := "TauCeti.Algebra.Polynomial.SpecificDegree")}`Polynomial.isSquare_discr_iff_exists_isRoot_of_degree_eq_two`
+this is the discriminant test for quadratics.
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], §6.3.
+* {cite "cohen1993"}[H. Cohen, _A Course in Computational Algebraic Number Theory_], §6.3.
 -/
 
 public section
@@ -93,9 +100,9 @@ section Galois
 variable [Fact ((f.map (algebraMap F E)).Splits)]
 
 open scoped Classical in
-/-- **The transformation law for the square root of the discriminant.** An automorphism `ϕ` of a
-splitting extension `E` over `F` multiplies the product of the root differences by the sign of the
-permutation that `ϕ` induces on the roots of `f`. -/
+/-- *The transformation law for the square root of the discriminant.* An automorphism {lean}`ϕ` of a
+splitting extension {lean}`E` over {lean}`F` multiplies the product of the root differences by the
+sign of the permutation that {lean}`ϕ` induces on the roots of {lean}`f`. -/
 @[simp]
 theorem _root_.AlgEquiv.map_discrSqrt (ϕ : E ≃ₐ[F] E) (e : Fin f.natDegree ≃ f.rootSet E) :
     ϕ (discrSqrt e) =
@@ -122,7 +129,7 @@ theorem _root_.AlgEquiv.map_discrSqrt (ϕ : E ≃ₐ[F] E) (e : Fin f.natDegree 
     Gal.sign_galActionHom]
 
 open scoped Classical in
-/-- Away from characteristic `2`, the product of the root differences comes from the base field
+/-- Away from characteristic $`2`, the product of the root differences comes from the base field
 exactly when the Galois image consists of even permutations of the roots. -/
 theorem discrSqrt_mem_range_iff [IsGalois F E] (hchar : ringChar F ≠ 2)
     (e : Fin f.natDegree ≃ f.rootSet E) :
@@ -153,12 +160,12 @@ theorem discrSqrt_mem_range_iff [IsGalois F E] (hchar : ringChar F ≠ 2)
       Equiv.Perm.mem_alternatingGroup.mp (hle ⟨_, rfl⟩), one_smul]
 
 open scoped Classical in
-/-- **The discriminant test.** For a separable polynomial over a field of characteristic
-other than `2`, the discriminant is a square in the base field exactly when the Galois group acts
+/-- *The discriminant test.* For a separable polynomial over a field of characteristic
+other than $`2`, the discriminant is a square in the base field exactly when the Galois group acts
 on the roots by even permutations.
 
 The characteristic hypothesis cannot be dropped: see
-`Polynomial.isSquare_discr_of_char_two`. -/
+{forward}`Polynomial.isSquare_discr_of_char_two`. -/
 theorem _root_.Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup
     [IsGalois F E] (hsep : f.Separable)
     (hchar : ringChar F ≠ 2) :
@@ -167,14 +174,14 @@ theorem _root_.Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup
     ⟨(Fintype.equivFinOfCardEq (card_rootSet_eq_natDegree hsep Fact.out)).symm⟩
   exact (isSquare_discr_iff_mem_range e).trans (discrSqrt_mem_range_iff hchar e)
 
-/-- In characteristic `2` the discriminant of every polynomial is a square. For a separable
-polynomial, the sign of a permutation acts trivially because `-1 = 1`, so the product of the root
+/-- In characteristic $`2` the discriminant of every polynomial is a square. For a separable
+polynomial, the sign of a permutation acts trivially because $`-1 = 1`, so the product of the root
 differences is fixed by the whole Galois group and therefore lies in the base field. For a
 nonzero inseparable polynomial, the discriminant is zero; the zero polynomial has discriminant
 one.
 
-This is why the discriminant test carries the hypothesis `ringChar F ≠ 2`. The invariant that
-replaces the discriminant in characteristic `2` is Berlekamp's. -/
+This is why the discriminant test carries the hypothesis {lean}`ringChar F ≠ 2`. The invariant that
+replaces the discriminant in characteristic $`2` is Berlekamp's. -/
 theorem _root_.Polynomial.isSquare_discr_of_char_two (hchar : ringChar F = 2) :
     IsSquare f.discr := by
   classical
@@ -206,12 +213,12 @@ theorem _root_.Polynomial.isSquare_discr_of_char_two (hchar : ringChar F = 2) :
 end Galois
 
 open scoped Classical in
-/-- **The discriminant test, intrinsically.** For a separable polynomial over a field of
-characteristic other than `2`, the discriminant is a square exactly when the parity character of
+/-- *The discriminant test, intrinsically.* For a separable polynomial over a field of
+characteristic other than $`2`, the discriminant is a square exactly when the parity character of
 the Galois group is trivial. Unlike
-`Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup`, this mentions no splitting
-extension; through `Polynomial.Gal.sign_eq_one_iff_range_le_alternatingGroup` it reads the parity
-of the Galois image in any extension in which `f` splits. -/
+{name}`Polynomial.Separable.isSquare_discr_iff_range_le_alternatingGroup`, this mentions no
+splitting extension; through {name}`Polynomial.Gal.sign_eq_one_iff_range_le_alternatingGroup` it
+reads the parity of the Galois image in any extension in which {lean}`f` splits. -/
 theorem _root_.Polynomial.Separable.isSquare_discr_iff_sign_eq_one (hsep : f.Separable)
     (hchar : ringChar F ≠ 2) : IsSquare f.discr ↔ Gal.sign f = 1 := by
   have : IsGalois F f.SplittingField := IsGalois.of_separable_splitting_field hsep

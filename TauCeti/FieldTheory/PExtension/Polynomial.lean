@@ -7,16 +7,18 @@ module
 
 public import TauCeti.FieldTheory.PExtension.Closed
 
-/-!
-# Irreducible polynomials over a `P`-closed field
+set_option doc.verso true
 
-A field is `P`-closed precisely when every monic irreducible polynomial of `P`-number degree
+/-!
+# Irreducible polynomials over a $`P`-closed field
+
+A field is $`P`-closed precisely when every monic irreducible polynomial of $`P`-number degree
 is linear. This test is suited to lifting polynomials from a residue field. It works even for
 extensions with no primitive element, since the degree of each element divides the degree of
 the extension.
 
-In particular, for a prime `p ∈ P`, Mathlib's `irreducible_X_pow_sub_C_of_prime` gives a
-`p`-th root of every element of a `P`-closed field. Iterating gives roots of all `P`-number
+In particular, for a prime $`p \in P`, Mathlib's {name}`irreducible_X_pow_sub_C_of_prime` gives a
+$`p`-th root of every element of a $`P`-closed field. Iterating gives roots of all $`P`-number
 orders. This is the divisibility argument in M. Temkin, *Tame distillation and desingularization
 by p-alterations*, Ann. of Math. 186 (2017), proof of Theorem 2.6.6.
 -/
@@ -29,7 +31,8 @@ namespace TauCeti
 
 variable {P : Set ℕ} {K : Type*} [Field K]
 
-/-- Over a `P`-closed field, every irreducible polynomial of `P`-number degree is linear. -/
+/-- Over a {lean}`P`-closed field, every irreducible polynomial of {lean}`P`-number degree is
+linear. -/
 theorem IsPClosed.natDegree_eq_one (h : IsPClosed P K) {f : K[X]} (hf : Irreducible f)
     (hd : IsPNumber P f.natDegree) : f.natDegree = 1 := by
   have : Fact (Irreducible f) := ⟨hf⟩
@@ -38,7 +41,7 @@ theorem IsPClosed.natDegree_eq_one (h : IsPClosed P K) {f : K[X]} (hf : Irreduci
   have : FiniteDimensional K (AdjoinRoot f) := Module.finite_of_finrank_pos hd.pos
   exact h.finrank_eq_one _ hd
 
-/-- To test `P`-closedness it suffices to test monic irreducible polynomials. -/
+/-- To test {lean}`P`-closedness it suffices to test monic irreducible polynomials. -/
 theorem isPClosed_iff_forall_monic_irreducible :
     IsPClosed P K ↔ ∀ f : K[X], f.Monic → Irreducible f → IsPNumber P f.natDegree →
       f.natDegree = 1 := by
@@ -50,7 +53,8 @@ theorem isPClosed_iff_forall_monic_irreducible :
   exact minpoly.natDegree_eq_one_iff.mp
     (h _ (minpoly.monic hx) (minpoly.irreducible hx) (hE.of_dvd (minpoly.degree_dvd hx)))
 
-/-- Every element of a `P`-closed field is an `n`-th power for each `P`-number `n`. -/
+/-- Every element of a {lean}`P`-closed field is an {lean}`n`-th power for each {lean}`P`-number
+{lean}`n`. -/
 theorem IsPClosed.surjective_pow (h : IsPClosed P K) {n : ℕ} (hn : IsPNumber P n) :
     Function.Surjective fun x : K ↦ x ^ n := by
   induction n using Nat.recOnMul with

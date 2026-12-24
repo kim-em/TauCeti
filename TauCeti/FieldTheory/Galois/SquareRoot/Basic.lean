@@ -23,32 +23,37 @@ import TauCeti.FieldTheory.Separable.PrimeDegree
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms acting on square roots
 
-An automorphism `σ` of a commutative `F`-algebra `L` without zero divisors sends a square root `x`
-of an element of `F` to another square root of it, so `σ x = x` or `σ x = -x`. An algebra tower
-also allows the radicands to come from a smaller semiring. Consequently an automorphism is
-known on such roots once its signs on them are, and a group of automorphisms in which only the
-identity fixes each of `n` square roots has at most `2ⁿ` elements. Conversely, a square root
-generating a quadratic extension is negated by an automorphism, and in a normal extension with
-`2 ≠ 0` a square root fixed by every automorphism lies in the base field.
+An automorphism $`\sigma` of a commutative $`F`-algebra $`L` without zero divisors sends a square
+root $`x` of an element of $`F` to another square root of it, so $`\sigma x = x` or
+$`\sigma x = -x`. An algebra tower also allows the radicands to come from a smaller semiring.
+Consequently an automorphism is known on such roots once its signs on them are, and a group of
+automorphisms in which only the identity fixes each of $`n` square roots has at most $`2^n`
+elements. Conversely, a square root generating a quadratic extension is negated by an automorphism,
+and in a normal extension with $`2 \ne 0` a square root fixed by every automorphism lies in the base
+field.
 
 ## Main results
 
-* `AlgEquiv.apply_eq_or_eq_neg_of_sq_eq`: `σ x = ± x` when `x ^ 2` comes from the base.
-* `TauCeti.exists_algEquiv_apply_eq_neg_of_sq_eq`: some automorphism negates a square root
-  `y` generating a quadratic extension `K⟮y⟯ / K`.
-* `TauCeti.two_ne_zero_of_sq_eq`: a separable square root outside the base field
-  forces `2 ≠ 0` in the base field.
-* `TauCeti.mem_range_algebraMap_of_sq_eq_of_forall_apply_eq`: in a normal extension, with
-  `2 ≠ 0` in the base field, a square root fixed by every automorphism lies in the base field.
-* `Subgroup.card_le_two_pow_of_forall_apply_eq_self`: a subgroup in which only the identity fixes
-  each of `n` square roots has at most `2ⁿ` elements.
-* `Subgroup.card_eq_four_of_exists_apply_eq_neg`: a finite subgroup of order at most four
+* {forward}`AlgEquiv.apply_eq_or_eq_neg_of_sq_eq`: $`\sigma x = \pm x` when $`x^2` comes from the
+  base.
+* {forward}`TauCeti.exists_algEquiv_apply_eq_neg_of_sq_eq`: some automorphism negates a square root
+  $`y` generating a quadratic extension $`K(y) / K`.
+* {forward}`TauCeti.two_ne_zero_of_sq_eq`: a separable square root outside the base field
+  forces $`2 \ne 0` in the base field.
+* {forward}`TauCeti.mem_range_algebraMap_of_sq_eq_of_forall_apply_eq`: in a normal extension, with
+  $`2 \ne 0` in the base field, a square root fixed by every automorphism lies in the base field.
+* {forward}`Subgroup.card_le_two_pow_of_forall_apply_eq_self`: a subgroup in which only the identity
+  fixes each of $`n` square roots has at most $`2^n` elements.
+* {forward}`Subgroup.card_eq_four_of_exists_apply_eq_neg`: a finite subgroup of order at most four
   that negates two elements and their nonzero product has order four when multiplication by
-  `2` is injective.
+  $`2` is injective.
 -/
 
 public section
@@ -60,8 +65,8 @@ namespace AlgEquiv
 variable {R F L : Type*} [CommSemiring R] [CommSemiring F] [CommRing L] [NoZeroDivisors L]
   [Algebra R F] [Algebra R L] [Algebra F L] [IsScalarTower R F L]
 
-/-- An automorphism sends a square root of an element of the base semiring `R` to plus or minus
-itself. -/
+/-- An automorphism sends a square root of an element of the base semiring {lean}`R` to plus or
+minus itself. -/
 theorem apply_eq_or_eq_neg_of_sq_eq (σ : L ≃ₐ[F] L) {x : L} {c : R}
     (hx : x ^ 2 = algebraMap R L c) : σ x = x ∨ σ x = -x :=
   sq_eq_sq_iff_eq_or_eq_neg.mp (by
@@ -71,10 +76,10 @@ end AlgEquiv
 
 namespace TauCeti
 
-/-- **A square root generating a quadratic extension is negated by an automorphism**:
-if `L = K⟮y⟯` is an extension of degree two and `y ^ 2 ∈ K`, then some `K`-automorphism
-of `L` sends `y` to `-y`. In characteristic `2` the identity does it; otherwise the extension is
-separable. -/
+/-- *A square root generating a quadratic extension is negated by an automorphism*: if
+{lean}`L = K⟮y⟯` is an extension of degree two and $`y^2 \in K`, then some {lean}`K`-automorphism of
+{lean}`L` sends {lean}`y` to $`-y`. In characteristic $`2` the identity does it; otherwise the
+extension is separable. -/
 theorem exists_algEquiv_apply_eq_neg_of_sq_eq {K L : Type*} [Field K] [Field L] [Algebra K L]
     (hL : Module.finrank K L = 2) {y : L} (hgen : K⟮y⟯ = ⊤) {c : K}
     (hy : y ^ 2 = algebraMap K L c) : ∃ σ : L ≃ₐ[K] L, σ y = -y := by
@@ -92,9 +97,9 @@ theorem exists_algEquiv_apply_eq_neg_of_sq_eq {K L : Type*} [Field K] [Field L] 
   obtain rfl := Set.mem_singleton_iff.mp hx
   exact h
 
-/-- A separable square root outside the base field forces the characteristic
-to differ from `2`: in characteristic `2`, separability of `α` gives `K⟮α⟯ = K⟮α ^ 2⟯`, and
-`α ^ 2` comes from `K`, so `α` would lie in `K`. -/
+/-- A separable square root outside the base field forces the characteristic to differ from $`2`: in
+characteristic $`2`, separability of {lean}`α` gives {lean}`K⟮α⟯ = K⟮α ^ 2⟯`, and $`\alpha^2` comes
+from {lean}`K`, so {lean}`α` would lie in {lean}`K`. -/
 theorem two_ne_zero_of_sq_eq {K L : Type*} [Field K] [Field L] [Algebra K L]
     {c : K} {α : L} (hsep : IsSeparable K α) (hα : α ^ 2 = algebraMap K L c)
     (hαK : α ∉ Set.range (algebraMap K L)) : (2 : K) ≠ 0 := by
@@ -109,10 +114,10 @@ theorem two_ne_zero_of_sq_eq {K L : Type*} [Field K] [Field L] [Algebra K L]
     (IntermediateField.mem_bot.mpr ⟨c, rfl⟩)] at hmem
   exact IntermediateField.mem_bot.mp hmem
 
-/-- **A square root fixed by every automorphism lies in the base field.** In a normal extension
-`L/K` with `2 ≠ 0` in `K`, if `a ^ 2 ∈ K` and every `K`-automorphism of `L` fixes `a`, then
-`a ∈ K`. The hypothesis `2 ≠ 0` is needed: in characteristic `2` a square root of a nonsquare is
-purely inseparable, so every automorphism fixes it. -/
+/-- *A square root fixed by every automorphism lies in the base field.* In a normal extension $`L/K`
+with $`2 \ne 0` in {lean}`K`, if $`a^2 \in K` and every {lean}`K`-automorphism of {lean}`L` fixes
+{lean}`a`, then $`a \in K`. The hypothesis $`2 \ne 0` is needed: in characteristic $`2` a square
+root of a nonsquare is purely inseparable, so every automorphism fixes it. -/
 theorem mem_range_algebraMap_of_sq_eq_of_forall_apply_eq {K L : Type*} [Field K] [Field L]
     [Algebra K L] [Normal K L] {a : L} {c : K} (ha : a ^ 2 = algebraMap K L c)
     (h2 : (2 : K) ≠ 0) (hfix : ∀ g : L ≃ₐ[K] L, g a = a) :
@@ -136,9 +141,9 @@ namespace Subgroup
 variable {R F L : Type*} [CommSemiring R] [CommSemiring F] [CommRing L] [NoZeroDivisors L]
   [Algebra R F] [Algebra R L] [Algebra F L] [IsScalarTower R F L]
 
-/-- A subgroup of `L ≃ₐ[F] L` in which only the identity fixes each of `n` square roots of elements
-of `R` has at most `2ⁿ` elements: an element is determined by the signs by which it acts on
-them. -/
+/-- A subgroup of {lean}`L ≃ₐ[F] L` in which only the identity fixes each of {lean}`n` square roots
+of elements of {lean}`R` has at most $`2^n` elements: an element is determined by the signs by which
+it acts on them. -/
 theorem card_le_two_pow_of_forall_apply_eq_self (H : Subgroup (L ≃ₐ[F] L))
     {n : ℕ} {y : Fin n → L} {c : Fin n → R} (hy : ∀ k, y k ^ 2 = algebraMap R L (c k))
     (h : ∀ τ ∈ H, (∀ k, τ (y k) = y k) → τ = 1) : Nat.card H ≤ 2 ^ n := by
@@ -159,9 +164,9 @@ theorem card_le_two_pow_of_forall_apply_eq_self (H : Subgroup (L ≃ₐ[F] L))
     exact Subtype.ext (inv_mul_eq_one.mp h1).symm
   simpa using Nat.card_le_card_of_injective f hf
 
-/-- A finite subgroup of `L ≃ₐ[F] L` with at most four elements, containing elements that negate
-`y`, `z`, and their nonzero product, has exactly four elements when multiplication by `2` is
-injective. -/
+/-- A finite subgroup of {lean}`L ≃ₐ[F] L` with at most four elements, containing elements that
+negate {lean}`y`, {lean}`z`, and their nonzero product, has exactly four elements when
+multiplication by $`2` is injective. -/
 theorem card_eq_four_of_exists_apply_eq_neg {F L : Type*} [CommSemiring F] [Ring L]
     [Algebra F L] (H : Subgroup (L ≃ₐ[F] L)) [Finite H] (h2 : IsLeftRegular (2 : L))
     (hle : Nat.card H ≤ 4) {y z : L} (hyz : y * z ≠ 0)

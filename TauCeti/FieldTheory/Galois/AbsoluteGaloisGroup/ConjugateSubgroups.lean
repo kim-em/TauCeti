@@ -32,9 +32,10 @@ comparison {forward}`TauCeti.galoisSubgroupComparison` of the two subgroups thro
 The same holds for any other way of realizing $`G_L` inside $`G_K`: if a ring isomorphism
 $`e : \operatorname{AlgebraicClosure}(L) \simeq_{+*} \operatorname{AlgebraicClosure}(K)` of
 algebraic closures extends the embedding $`\sigma`, then conjugation by $`e` agrees with
-`TauCeti.absoluteGaloisGroupExtend K L σ` up to a single inner automorphism of $`G_K`
-({forward}`TauCeti.exists_absoluteGaloisGroupExtend_eq_conj`). The isomorphism $`e` restricts to the
-separable closures because separability over $`L` and over $`K` agree, $`L/K` being separable.
+the map {name}`TauCeti.absoluteGaloisGroupExtend` attached to $`\sigma` up to a single inner
+automorphism of $`G_K` ({forward}`TauCeti.exists_absoluteGaloisGroupExtend_eq_conj`). The
+isomorphism $`e` restricts to the separable closures because separability over $`L` and over $`K`
+agree, $`L/K` being separable.
 -/
 
 public section

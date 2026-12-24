@@ -17,41 +17,50 @@ public import TauCeti.FieldTheory.SquareClassGroup.Multiplicative
 public import TauCeti.LinearAlgebra.Dimension.FactFinrank
 public import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square classes of a line
 
-For a line `L` over a field `K`, `SquareClassLine K L` identifies nonzero vectors that differ by
-a square unit. It uses `MulAction.orbitRel` for the same subgroup `Subgroup.square Kˣ` that
-defines the multiplicative square-class group. The class map `SquareClassLine.mk` does not choose
-a basis of the line. The construction and equality criterion also work for general actions of a
-commutative monoid on a type with zero.
+For a line $`L` over a field $`K`, {forward}`TauCeti.SquareClassLine` of $`K` and $`L` identifies
+nonzero vectors that differ by a square unit. It uses {name}`MulAction.orbitRel` for the same
+subgroup $`(K^\times)^2` that defines the multiplicative square-class group. The class map
+{forward (full := TauCeti.SquareClassLine.mk)}`SquareClassLine.mk` does not choose a basis of the
+line. The construction and equality criterion also work for general actions of a commutative monoid
+on a type with zero.
 
-Over a field, the multiplicative square-class group `Kˣ ⧸ (Kˣ)²` acts freely on these classes by
-`[u] • [x] = [u • x]`. When `L` is a line, the action is also transitive, so the square classes of
-`L` form a torsor without a preferred origin: the quotient `c₁ /ₛ c₂` of two classes is a scalar
-square class, computed by `SquareClassLine.mk_sdiv_mk`. In particular, a nonzero vector `e` and a
-class `ν` of `L` give the scalar square class `mk K e /ₛ ν`, and replacing `e` by `u • e` multiplies
-it by the class of `u`. Square classes are transported along linear equivalences and multiplied
-along tensor products, and every tensor square `L ⊗ L` of a line has the canonical class of
-`x ⊗ x`, independent of the nonzero vector `x`. These are the square-root volumes of determinant
-lines used to define Reidemeister torsion modulo squares.
+Over a field, the multiplicative square-class group $`K^x / (K^x)^2` acts freely on these classes by
+$`[u] \cdot [x] = [u \cdot x]`. When $`L` is a line, the action is also transitive, so the square
+classes of $`L` form a torsor without a preferred origin: the quotient $`c_1 \mathbin{/_{s}} c_2` of
+two classes is a scalar square class, computed by
+{forward (full := TauCeti.SquareClassLine.mk_sdiv_mk)}`SquareClassLine.mk_sdiv_mk`. In particular, a
+nonzero vector $`e` and a class $`\nu` of $`L` give the scalar square class
+$`\operatorname{mk}(K, e) \mathbin{/_{s}} \nu`, and replacing $`e` by $`u \cdot e` multiplies it by
+the class of $`u`. Square classes are transported along linear equivalences and multiplied along
+tensor products, and every tensor square $`L \otimes L` of a line has the canonical class of
+$`x \otimes x`, independent of the nonzero vector $`x`. These are the square-root volumes of
+determinant lines used to define Reidemeister torsion modulo squares.
 
 ## Main definitions and results
 
-* `TauCeti.SquareClassLine`: nonzero vectors modulo squares, with the class map
-  `TauCeti.SquareClassLine.mk` and the criterion `TauCeti.SquareClassLine.mk_eq_mk_iff`.
-* The action of `TauCeti.MultiplicativeSquareClassGroup K` on `SquareClassLine K L`, computed by
-  `TauCeti.SquareClassLine.squareClassHom_smul_mk` and free by
-  `TauCeti.SquareClassLine.smul_eq_self_iff`.
-* The `Torsor` instance for a line, with `TauCeti.SquareClassLine.mk_sdiv_mk`.
-* `TauCeti.SquareClassLine.map`: transport along a linear equivalence, compatible with the
+* {forward}`TauCeti.SquareClassLine`: nonzero vectors modulo squares, with the class map
+  {forward}`TauCeti.SquareClassLine.mk` and the criterion
+  {forward}`TauCeti.SquareClassLine.mk_eq_mk_iff`.
+* The action of {name}`TauCeti.MultiplicativeSquareClassGroup` (for $`K`) on
+  {forward}`TauCeti.SquareClassLine` of $`K` and $`L`, computed by
+  {forward}`TauCeti.SquareClassLine.squareClassHom_smul_mk` and free by
+  {forward}`TauCeti.SquareClassLine.smul_eq_self_iff`.
+* The {name}`Torsor` instance for a line, with {forward}`TauCeti.SquareClassLine.mk_sdiv_mk`.
+* {forward}`TauCeti.SquareClassLine.map`: transport along a linear equivalence, compatible with the
   action and the quotient.
-* `TauCeti.SquareClassLine.tmul`: the class of a tensor product of nonzero vectors, compatible
-  with the action, the symmetry and associativity of the tensor product, and transport.
-* `TauCeti.SquareClassLine.tmulSelf`: the canonical class of `L ⊗ L` for a line `L`, represented
-  by `x ⊗ x` for every nonzero `x` (`TauCeti.SquareClassLine.tmulSelf_eq_mk`), natural in `L` and
-  compatible with the middle-four interchange of tensor products.
+* {forward}`TauCeti.SquareClassLine.tmul`: the class of a tensor product of nonzero vectors,
+  compatible with the action, the symmetry and associativity of the tensor product, and transport.
+* {forward}`TauCeti.SquareClassLine.tmulSelf`: the canonical class of $`L \otimes L` for a line
+  $`L`, represented by $`x \otimes x` for every nonzero $`x`
+  ({forward}`TauCeti.SquareClassLine.tmulSelf_eq_mk`), natural in $`L` and compatible with the
+  middle-four interchange of tensor products.
 
 See Abdurrahman–Venkatesh, *Symplectic L-functions and symplectic Reidemeister torsion
 (mod squares)*, arXiv:2303.13436v1, Appendix B.1.1, (B.3)–(B.4).
@@ -68,12 +77,14 @@ section Monoid
 
 variable (K L : Type*) [CommMonoid K] [Zero L] [MulAction K L]
 
-/-- The orbit relation of the square units of `K`, restricted to the nonzero elements of `L`. -/
+/-- The orbit relation of the square units of {lean}`K`, restricted to the nonzero elements of
+{lean}`L`. -/
 def squareClassLineRel : Setoid {x : L // x ≠ 0} :=
   Setoid.comap Subtype.val (MulAction.orbitRel (Subgroup.square Kˣ) L)
 
 variable {L} in
-/-- In `squareClassLineRel`, `x` is related to `y` exactly when a square unit sends `y` to `x`. -/
+/-- In {name}`squareClassLineRel`, {lean}`x` is related to {lean}`y` exactly when a square unit
+sends {lean}`y` to {lean}`x`. -/
 @[simp]
 theorem squareClassLineRel_apply (x y : {x : L // x ≠ 0}) :
     squareClassLineRel K L x y ↔ ∃ u : Kˣ, (u ^ 2) • (y : L) = (x : L) := by
@@ -86,7 +97,7 @@ theorem squareClassLineRel_apply (x y : {x : L // x ≠ 0}) :
     have hs : u ^ 2 ∈ Subgroup.square Kˣ := Subgroup.mem_square.mpr (IsSquare.sq u)
     exact ⟨⟨u ^ 2, hs⟩, by rwa [Subgroup.mk_smul]⟩
 
-/-- Nonzero elements of `L` modulo multiplication by square units of `K`. -/
+/-- Nonzero elements of {lean}`L` modulo multiplication by square units of {lean}`K`. -/
 abbrev SquareClassLine : Type _ :=
   Quotient (squareClassLineRel K L)
 
@@ -94,12 +105,12 @@ variable {L}
 
 namespace SquareClassLine
 
-/-- The square class of a nonzero element of `L`. -/
+/-- The square class of a nonzero element of {lean}`L`. -/
 abbrev mk (x : {x : L // x ≠ 0}) : SquareClassLine K L :=
   Quotient.mk _ x
 
 /-- Two nonzero elements have the same square class exactly when one is obtained from the other
-by the action of a square unit of `K`. -/
+by the action of a square unit of {lean}`K`. -/
 @[simp]
 theorem mk_eq_mk_iff (x y : {x : L // x ≠ 0}) :
     mk K x = mk K y ↔
@@ -118,8 +129,8 @@ variable {K L : Type*} [Field K] [AddCommGroup L] [Module K L]
 
 /-! ### The action of scalar square classes -/
 
-/-- The class of a unit `u` acts on square classes of nonzero vectors by
-`[u] • [x] = [u • x]`. -/
+/-- The class of a unit $`u` acts on square classes of nonzero vectors by
+$`[u] \cdot [x] = [u \cdot x]`. -/
 instance : SMul (MultiplicativeSquareClassGroup K) (SquareClassLine K L) where
   smul q c := Quotient.map₂ (sa := QuotientGroup.leftRel (Subgroup.square Kˣ))
     (fun (u : Kˣ) (x : {x : L // x ≠ 0}) => ⟨u • (x : L), (smul_ne_zero_iff_ne u).mpr x.property⟩)
@@ -136,7 +147,7 @@ instance : SMul (MultiplicativeSquareClassGroup K) (SquareClassLine K L) where
       field_simp)
     q c
 
-/-- The class of a unit `u` sends the class of `x` to the class of `u • x`. -/
+/-- The class of a unit {lean}`u` sends the class of {lean}`x` to the class of $`u \cdot x`. -/
 @[simp]
 theorem squareClassHom_smul_mk (u : Kˣ) (x : {x : L // x ≠ 0}) :
     squareClassHom u • mk K x = mk K ⟨u • (x : L), (smul_ne_zero_iff_ne u).mpr x.property⟩ := by
@@ -207,8 +218,9 @@ instance : MulAction.IsPretransitive (MultiplicativeSquareClassGroup K) (SquareC
     exact congrArg (mk K) (Subtype.ext hu)
 
 /-- The square classes of nonzero vectors of a line form a torsor under the multiplicative
-square-class group, without a preferred origin. The quotient `c₁ /ₛ c₂` of two classes is the
-scalar square class carrying `c₂` to `c₁` (`SquareClassLine.mk_sdiv_mk`). -/
+square-class group, without a preferred origin. The quotient $`c_1 \mathbin{/_{s}} c_2` of two
+classes is the scalar square class carrying $`c_2` to $`c_1`
+({forward}`SquareClassLine.mk_sdiv_mk`). -/
 noncomputable instance : Torsor (MultiplicativeSquareClassGroup K) (SquareClassLine K L) where
   sdiv c₁ c₂ := (MulAction.exists_smul_eq (MultiplicativeSquareClassGroup K) c₂ c₁).choose
   sdiv_smul' c₁ c₂ :=
@@ -217,8 +229,8 @@ noncomputable instance : Torsor (MultiplicativeSquareClassGroup K) (SquareClassL
     smul_left_injective c
       (MulAction.exists_smul_eq (MultiplicativeSquareClassGroup K) c (q • c)).choose_spec
 
-/-- The quotient of the classes of `x` and `y` in a line is the class of the unit `u` with
-`u • y = x`. -/
+/-- The quotient of the classes of {lean}`x` and {lean}`y` in a line is the class of the unit
+{lean}`u` with $`u \cdot y = x`. -/
 theorem mk_sdiv_mk {x y : {x : L // x ≠ 0}} {u : Kˣ} (h : u • (y : L) = x) :
     mk K x /ₛ mk K y = squareClassHom u := by
   rw [← smul_right_cancel_iff (mk K y), sdiv_smul, squareClassHom_smul_mk]
@@ -239,7 +251,7 @@ def map (f : L ≃ₗ[K] L') : SquareClassLine K L ≃ SquareClassLine K L' :=
     refine exists_congr fun u => ?_
     simp only [Units.smul_def, ← LinearEquiv.map_smul, f.injective.eq_iff]
 
-/-- Transport sends the class of `x` to the class of `f x`. -/
+/-- Transport sends the class of {lean}`x` to the class of {lean}`f x`. -/
 @[simp]
 theorem map_mk (f : L ≃ₗ[K] L') (x : {x : L // x ≠ 0}) :
     map f (mk K x) = mk K ⟨f x, f.map_ne_zero_iff.mpr x.property⟩ :=
@@ -303,7 +315,7 @@ def tmul (c : SquareClassLine K L) (d : SquareClassLine K M) : SquareClassLine K
         Units.val_pow_eq_pow_val, Units.val_mul, mul_pow])
     c d
 
-/-- The tensor product of the classes of `x` and `y` is the class of `x ⊗ y`. -/
+/-- The tensor product of the classes of {lean}`x` and {lean}`y` is the class of $`x \otimes y`. -/
 @[simp]
 theorem mk_tmul_mk (x : {x : L // x ≠ 0}) (y : {y : M // y ≠ 0}) :
     tmul (mk K x) (mk K y) = mk K ⟨(x : L) ⊗ₜ[K] (y : M), tmul_ne_zero x.property y.property⟩ :=
@@ -369,8 +381,8 @@ section TensorSquare
 variable {M : Type*} [AddCommGroup M] [Module K M] [Fact (finrank K L = 1)]
 
 variable (K L) in
-/-- The canonical square class of `L ⊗ L` for a line `L`: the class of `x ⊗ x` for any nonzero
-vector `x` of `L` (`SquareClassLine.tmulSelf_eq_mk`). -/
+/-- The canonical square class of $`L \otimes L` for a line {lean}`L`: the class of $`x \otimes x`
+for any nonzero vector $`x` of {lean}`L` ({forward}`SquareClassLine.tmulSelf_eq_mk`). -/
 noncomputable def tmulSelf : SquareClassLine K (L ⊗[K] L) :=
   tmul (Classical.arbitrary (SquareClassLine K L)) (Classical.arbitrary (SquareClassLine K L))
 
@@ -387,7 +399,8 @@ theorem tmul_self (c : SquareClassLine K L) : tmul c c = tmulSelf K L := by
   exact ⟨u, by
     simp only [← hu, Units.smul_def, TensorProduct.smul_tmul_smul, Units.val_mul, sq]⟩
 
-/-- The canonical square class of `L ⊗ L` is the class of `x ⊗ x` for every nonzero `x`. -/
+/-- The canonical square class of $`L \otimes L` is the class of $`x \otimes x` for every nonzero
+{lean}`x`. -/
 theorem tmulSelf_eq_mk (x : {x : L // x ≠ 0}) :
     tmulSelf K L = mk K ⟨(x : L) ⊗ₜ[K] (x : L), tmul_ne_zero x.property x.property⟩ := by
   rw [← tmul_self (mk K x), mk_tmul_mk]
@@ -399,9 +412,10 @@ theorem map_congr_tmulSelf {L' : Type*} [AddCommGroup L'] [Module K L']
     map (TensorProduct.congr f f) (tmulSelf K L) = tmulSelf K L' := by
   rw [← tmul_self (Classical.arbitrary (SquareClassLine K L)), map_congr_tmul, tmul_self]
 
-/-- The middle-four interchange `(L ⊗ L) ⊗ (M ⊗ M) ≃ (L ⊗ M) ⊗ (L ⊗ M)` carries the tensor
-product of the canonical square classes of `L ⊗ L` and `M ⊗ M` to the canonical square class of
-`(L ⊗ M) ⊗ (L ⊗ M)`. -/
+/-- The middle-four interchange
+$`(L \otimes L) \otimes (M \otimes M) \simeq (L \otimes M) \otimes (L \otimes M)` carries the tensor
+product of the canonical square classes of $`L \otimes L` and $`M \otimes M` to the canonical square
+class of $`(L \otimes M) \otimes (L \otimes M)`. -/
 theorem map_tensorTensorTensorComm_tmul_tmulSelf [Fact (finrank K M = 1)] :
     map (TensorProduct.tensorTensorTensorComm K L L M M)
         (tmul (tmulSelf K L) (tmulSelf K M)) = tmulSelf K (L ⊗[K] M) := by

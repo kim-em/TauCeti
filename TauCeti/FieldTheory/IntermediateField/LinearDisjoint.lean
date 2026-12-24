@@ -18,73 +18,78 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
 import TauCeti.FieldTheory.IntermediateField.FieldRange
 import TauCeti.FieldTheory.IntermediateField.ScalarTower
 import TauCeti.FieldTheory.Minpoly.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative degrees under linearly disjoint base change
 
-If `A` is algebraic over `k` and linearly disjoint from `B` over `k`, adjoining `A` preserves the
-relative degree of an intermediate extension `B/C`. This is the field-tower calculation behind
-the degree comparison for algebraic function fields after extending their constants, where `A`
-is a constant field extension, finite or not, for instance an algebraic closure.
+If $`A` is algebraic over $`k` and linearly disjoint from $`B` over $`k`, adjoining $`A` preserves
+the relative degree of an intermediate extension $`B/C`. This is the field-tower calculation behind
+the degree comparison for algebraic function fields after extending their constants, where $`A` is a
+constant field extension, finite or not, for instance an algebraic closure.
 
-The proof shows that a family in `B` linearly independent over `C` stays linearly independent over
-`A ⊔ C`. Every element of `A ⊔ C` is an `A`-linear combination of a `k`-basis `γ` of `C`, because
-the compositum with an algebraic extension is the ring it generates; and for a `C`-basis `β` of
-`B` the products `γ m * β i` form a `k`-basis of `B`, which linear disjointness keeps linearly
-independent over `A`.
+The proof shows that a family in $`B` linearly independent over $`C` stays linearly independent over
+$`A \sqcup C`. Every element of $`A \sqcup C` is an $`A`-linear combination of a $`k`-basis
+$`\gamma` of $`C`, because the compositum with an algebraic extension is the ring it generates; and
+for a $`C`-basis $`\beta` of $`B` the products $`\gamma(m) \cdot \beta(i)` form a $`k`-basis of
+$`B`, which linear disjointness keeps linearly independent over $`A`.
 
 ## Main results
 
-* `IntermediateField.coe_sup_eq_span_of_isAlgebraic_left`: for `A` algebraic, `A ⊔ D` is the
-  `A`-span of `D`.
-* `IntermediateField.LinearDisjoint.linearIndependent_sup_of_isAlgebraic_left`: linear
-  independence over `C ≤ B` persists over `A ⊔ C`.
-* `IntermediateField.relrank_sup_sup_eq_relrank_of_linearDisjoint` and
-  `IntermediateField.relfinrank_sup_sup_eq_relfinrank_of_linearDisjoint`:
-  `[A ⊔ B : A ⊔ C] = [B : C]`. Apply them as
-  `A.relfinrank_sup_sup_eq_relfinrank_of_linearDisjoint B C hCB h`, where `hCB : C ≤ B` and
-  `h : A.LinearDisjoint B`; the algebraicity of `A` is supplied by an instance.
-* `IntermediateField.relrank_eq_relrank_of_toSubfield_eq` and
-  `IntermediateField.relfinrank_eq_relfinrank_of_toSubfield_eq`: relative degrees depend only on
-  the underlying subfields, so they can be compared across base fields.
+* {forward}`IntermediateField.coe_sup_eq_span_of_isAlgebraic_left`: for $`A` algebraic,
+  $`A \sqcup D` is the $`A`-span of $`D`.
+* {forward}`IntermediateField.LinearDisjoint.linearIndependent_sup_of_isAlgebraic_left`: linear
+  independence over $`C \le B` persists over $`A \sqcup C`.
+* {forward}`IntermediateField.relrank_sup_sup_eq_relrank_of_linearDisjoint` and
+  {forward}`IntermediateField.relfinrank_sup_sup_eq_relfinrank_of_linearDisjoint`:
+  $`[A \sqcup B : A \sqcup C] = [B : C]`. Apply them by dot notation on $`A`, passing $`B`,
+  $`C`, a proof of $`C \le B` and a proof that $`A` and $`B` are linearly disjoint
+  ({name}`IntermediateField.LinearDisjoint`); the algebraicity of $`A` is supplied by an instance.
+* {forward}`IntermediateField.relrank_eq_relrank_of_toSubfield_eq` and
+  {forward}`IntermediateField.relfinrank_eq_relfinrank_of_toSubfield_eq`: relative degrees depend
+  only on the underlying subfields, so they can be compared across base fields.
 
-The declarations live in Mathlib's `IntermediateField` namespace so that this dot notation works.
+The declarations live in Mathlib's {name}`IntermediateField` namespace so that this dot notation
+works.
 
-`IntermediateField.LinearDisjoint.linearIndependent_algebraMap_comp` extends scalars on the other
-side: if the image of `k'` in a common overfield `E` is linearly disjoint from `F` over `k`, a
-family of `F` linearly independent over `k` stays linearly independent over `k'` in `E`.
-`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional` reduces that linear disjointness,
-for algebraic `k' / k`, to the finite subextensions of `k' / k`, and
-`IntermediateField.LinearDisjoint.fieldRange_intermediateField` restricts it to any intermediate
-field. With no algebraicity assumption on the new constants,
-`TauCeti.productMap_injective_iff_linearDisjoint` characterizes linear disjointness by
-injectivity of the multiplication map `F ⊗[k] k' → E`,
-`IntermediateField.LinearDisjoint.transcendental_algebraMap` preserves transcendental elements,
-`IntermediateField.LinearDisjoint.isIntegrallyClosedIn` descends relative integral closure along
-any linearly disjoint extension,
-`IntermediateField.linearDisjoint_adjoin_simple_of_transcendental` and
-`IntermediateField.linearDisjoint_of_transcendental_of_linearIndependent` establish linear
-disjointness from transcendence over `k'` and linear independence of a `k(x)`-basis over `k'(x)`,
-and `IntermediateField.LinearDisjoint.linearIndependent_adjoin_algebraMap_comp` preserves linear
-independence over an intermediate field after adjoining it to the new constants, so that
-`IntermediateField.LinearDisjoint.lift_rank_le_lift_rank_adjoin_algebraMap` bounds the degree over
-an intermediate field `C` by the degree over the field generated by `C` and the new constants.
-For `y` transcendental over `k'`, the linear disjointness of `k'` and `k(y)` gives
-`IntermediateField.finrank_adjoin_simple_eq_finrank_mul_finrank_adjoin_simple`:
-`[E : k(y)] = [k' : k] · [E : k'(y)]`.
+{forward}`IntermediateField.LinearDisjoint.linearIndependent_algebraMap_comp` extends scalars on the
+other side: if the image of $`k'` in a common overfield $`E` is linearly disjoint from $`F` over
+$`k`, a family of $`F` linearly independent over $`k` stays linearly independent over $`k'` in $`E`.
+{forward}`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional` reduces that linear
+disjointness, for algebraic $`k' / k`, to the finite subextensions of $`k' / k`, and
+{forward}`IntermediateField.LinearDisjoint.fieldRange_intermediateField` restricts it to any
+intermediate field. With no algebraicity assumption on the new constants,
+{forward}`TauCeti.productMap_injective_iff_linearDisjoint` characterizes linear disjointness by
+injectivity of the multiplication map $`F \otimes_{k} k' \to E`,
+{forward}`IntermediateField.LinearDisjoint.transcendental_algebraMap` preserves transcendental
+elements, {forward}`IntermediateField.LinearDisjoint.isIntegrallyClosedIn` descends relative
+integral closure along any linearly disjoint extension,
+{forward}`IntermediateField.linearDisjoint_adjoin_simple_of_transcendental` and
+{forward}`IntermediateField.linearDisjoint_of_transcendental_of_linearIndependent` establish linear
+disjointness from transcendence over $`k'` and linear independence of a $`k(x)`-basis over $`k'(x)`,
+and {forward}`IntermediateField.LinearDisjoint.linearIndependent_adjoin_algebraMap_comp` preserves
+linear independence over an intermediate field after adjoining it to the new constants, so that
+{forward}`IntermediateField.LinearDisjoint.lift_rank_le_lift_rank_adjoin_algebraMap` bounds the
+degree over an intermediate field $`C` by the degree over the field generated by $`C` and the new
+constants. For $`y` transcendental over $`k'`, the linear disjointness of $`k'` and $`k(y)` gives
+{forward}`IntermediateField.finrank_adjoin_simple_eq_finrank_mul_finrank_adjoin_simple`:
+$`[E : k(y)] = [k' : k] \cdot [E : k'(y)]`.
 
-Linear disjointness also passes up a tower. For intermediate fields `B ≤ A` and `D` of `L / k`
-with `A` and `D` linearly disjoint over `k`,
-`IntermediateField.LinearDisjoint.extendScalars_adjoin` shows that `A` and the compositum `BD`
-are linearly disjoint over `B`, and `IntermediateField.LinearDisjoint.inf_sup_eq_of_le` gives
-`A ⊓ (B ⊔ D) = B`. These are the facts used to keep a field extension disjoint from an
-avoidance field after enlarging the base field. A converse from the intersection alone needs the
-finite Galois hypotheses of `IntermediateField.LinearDisjoint.iff_inf_eq_bot`.
+Linear disjointness also passes up a tower. For intermediate fields $`B \le A` and $`D` of $`L / k`
+with $`A` and $`D` linearly disjoint over $`k`,
+{forward}`IntermediateField.LinearDisjoint.extendScalars_adjoin` shows that $`A` and the compositum
+$`BD` are linearly disjoint over $`B`, and
+{forward}`IntermediateField.LinearDisjoint.inf_sup_eq_of_le` gives $`A \sqcap (B \sqcup D) = B`.
+These are the facts used to keep a field extension disjoint from an avoidance field after enlarging
+the base field. A converse from the intersection alone needs the finite Galois hypotheses of
+{name}`IntermediateField.LinearDisjoint.iff_inf_eq_bot`.
 
 ## References
 
-* L. Qian, *Potential automorphy for `GL_n`*, Invent. Math. 231 (2023), 1239–1275, §2, the
-  facts on linear disjointness preceding Lemma 2.1.
+* L. Qian, _Potential automorphy for $`\operatorname{GL}_n`_, Invent. Math. 231 (2023), 1239–1275,
+  §2, the facts on linear disjointness preceding Lemma 2.1.
 -/
 
 public section
@@ -100,8 +105,9 @@ universe u v w
 variable {k : Type u} {L : Type v} [Field k] [Field L] [Algebra k L]
 
 open IntermediateField in
-/-- If `A` is linearly disjoint from a field `D` over `k`, the rank of `A` over `k` is at most the
-rank of the intermediate field `D[A]` over `D`; no algebraicity is assumed. -/
+/-- If {lean}`A` is linearly disjoint from a field {lean}`D` over {lean}`k`, the rank of {lean}`A`
+over {lean}`k` is at most the rank of the intermediate field $`D[A]` over {lean}`D`; no algebraicity
+is assumed. -/
 theorem _root_.IntermediateField.LinearDisjoint.rank_left_le_adjoin_rank
     {A : IntermediateField k L} {D : Type*} [Field D] [Algebra k D] [Algebra D L]
     [IsScalarTower k D L] (hAD : A.LinearDisjoint D) :
@@ -115,9 +121,9 @@ theorem _root_.IntermediateField.LinearDisjoint.rank_left_le_adjoin_rank
     (IntermediateField.algebra_adjoin_le_adjoin D _))
 
 open IntermediateField in
-/-- An extension linearly disjoint from `D` has the same degree after adjoining `D`. When `A` is
-not algebraic over `k` both degrees are `0`, because the rank of `D[A]` over `D` is at least the
-rank of `A` over `k`. -/
+/-- An extension linearly disjoint from {lean}`D` has the same degree after adjoining {lean}`D`.
+When {lean}`A` is not algebraic over {lean}`k` both degrees are $`0`, because the rank of $`D[A]`
+over {lean}`D` is at least the rank of {lean}`A` over {lean}`k`. -/
 theorem _root_.IntermediateField.relfinrank_sup_right_eq_finrank_of_linearDisjoint
     (A D : IntermediateField k L) (hAD : A.LinearDisjoint D) :
     IntermediateField.relfinrank D (A ⊔ D) =
@@ -132,9 +138,9 @@ theorem _root_.IntermediateField.relfinrank_sup_right_eq_finrank_of_linearDisjoi
     exact Module.rank_lt_aleph0_iff.1
       (hAD.rank_left_le_adjoin_rank.trans_lt (Module.rank_lt_aleph0 D _))
 
-/-- **The compositum with an algebraic extension is a span.** If `A` is algebraic over `k`, the
-compositum `A ⊔ D` is the `A`-span of `D`: it is the ring `A[D]`, and `D` is closed under
-multiplication. -/
+/-- *The compositum with an algebraic extension is a span.* If {lean}`A` is algebraic over
+{lean}`k`, the compositum $`A \sqcup D` is the {lean}`A`-span of {lean}`D`: it is the ring $`A[D]`,
+and {lean}`D` is closed under multiplication. -/
 theorem _root_.IntermediateField.coe_sup_eq_span_of_isAlgebraic_left (A D : IntermediateField k L)
     [Algebra.IsAlgebraic k A] :
     ((A ⊔ D : IntermediateField k L) : Set L) = Submodule.span A (D : Set L) := by
@@ -154,9 +160,9 @@ theorem _root_.IntermediateField.span_subset_span_of_le {S S' : IntermediateFiel
   haveI : IsScalarTower S S' L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   Submodule.span_subset_span S S' t
 
-/-- **Linear disjointness survives adjoining part of the other side.** Let `A` be algebraic over
-`k` and linearly disjoint from `B`, and let `C ≤ B`. A family in `B` that is linearly
-independent over `C` stays linearly independent over the compositum `A ⊔ C`. -/
+/-- *Linear disjointness survives adjoining part of the other side.* Let {lean}`A` be algebraic over
+{lean}`k` and linearly disjoint from {lean}`B`, and let $`C \le B`. A family in {lean}`B` that is
+linearly independent over {lean}`C` stays linearly independent over the compositum $`A \sqcup C`. -/
 theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_sup_of_isAlgebraic_left
     {A B C : IntermediateField k L} [Algebra.IsAlgebraic k A] (h : A.LinearDisjoint B)
     (hCB : C ≤ B) {ι : Type*} {β : ι → L} (hβB : ∀ i, β i ∈ B) (hβ : LinearIndependent C β) :
@@ -185,9 +191,10 @@ theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_sup_of_isAlgeb
   rw [IntermediateField.coe_sup_eq_span_of_isAlgebraic_left] at hx
   exact Submodule.span_le.mpr hC hx
 
-/-- **Base change by an algebraic linearly disjoint extension preserves relative degrees.** If `A`
-is algebraic over `k` and linearly disjoint from `B`, then adjoining `A` does not change the
-relative degree of an intermediate extension `B / C`: `[A ⊔ B : A ⊔ C] = [B : C]`, as cardinals. -/
+/-- *Base change by an algebraic linearly disjoint extension preserves relative degrees.* If
+{lean}`A` is algebraic over {lean}`k` and linearly disjoint from {lean}`B`, then adjoining {lean}`A`
+does not change the relative degree of an intermediate extension $`B / C`:
+$`[A \sqcup B : A \sqcup C] = [B : C]`, as cardinals. -/
 theorem _root_.IntermediateField.relrank_sup_sup_eq_relrank_of_linearDisjoint
     (A B C : IntermediateField k L) (hCB : C ≤ B) [Algebra.IsAlgebraic k A]
     (h : A.LinearDisjoint B) :
@@ -252,8 +259,8 @@ variable {k' : Type*} {F : Type*} {E : Type*} [Field k'] [Field F] [Field E]
 variable [Algebra k k'] [Algebra k F] [Algebra k E] [Algebra k' E] [Algebra F E]
 variable [IsScalarTower k k' E] [IsScalarTower k F E]
 
-/-- Multiplication `F ⊗[k] k' → E` into a common overfield is injective if and only if
-the image of `k'` and `F` are linearly disjoint over `k`. -/
+/-- Multiplication $`F \otimes_{k} k' \to E` into a common overfield is injective if and only if
+the image of {lean}`k'` and {lean}`F` are linearly disjoint over {lean}`k`. -/
 theorem productMap_injective_iff_linearDisjoint :
     Function.Injective (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k F E)
       (IsScalarTower.toAlgHom k k' E)) ↔
@@ -268,9 +275,10 @@ theorem productMap_injective_iff_linearDisjoint :
       (fF.range.mulMap fK.range).comp e.toAlgHom := by ext x <;> rfl
   rw [h, AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, Function.Injective.of_comp_iff' _ e.bijective]
 
-/-- **Linear independence over `k` persists over `k'` under linear disjointness**: if the image of
-`k'` in `E` and `F` are linearly disjoint over `k`, then a family of elements of `F` linearly
-independent over `k` stays linearly independent over `k'` inside `E`. -/
+/-- *Linear independence over {lean}`k` persists over {lean}`k'` under linear disjointness*: if the
+image of {lean}`k'` in {lean}`E` and {lean}`F` are linearly disjoint over {lean}`k`, then a family
+of elements of {lean}`F` linearly independent over {lean}`k` stays linearly independent over
+{lean}`k'` inside {lean}`E`. -/
 theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_algebraMap_comp
     (H : (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint F) {ι : Type*} {v : ι → F}
     (hv : LinearIndependent k v) : LinearIndependent k' (algebraMap F E ∘ v) :=
@@ -293,9 +301,9 @@ theorem _root_.IntermediateField.LinearDisjoint.transcendental_algebraMap
   simp only [Fintype.card_fin] at hbound
   omega
 
-/-- **Relative integral closure descends along any linearly disjoint extension.** If `k'` is
-integrally closed in `E` and the image of `k'` in `E` is linearly disjoint from `F` over `k`,
-then `k` is integrally closed in `F`. -/
+/-- *Relative integral closure descends along any linearly disjoint extension.* If {lean}`k'` is
+integrally closed in {lean}`E` and the image of {lean}`k'` in {lean}`E` is linearly disjoint from
+{lean}`F` over {lean}`k`, then {lean}`k` is integrally closed in {lean}`F`. -/
 theorem _root_.IntermediateField.LinearDisjoint.isIntegrallyClosedIn
     (H : (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint F)
     (hex' : IsIntegrallyClosedIn k' E) : IsIntegrallyClosedIn k F := by
@@ -309,8 +317,8 @@ theorem _root_.IntermediateField.LinearDisjoint.isIntegrallyClosedIn
   obtain ⟨a, ha⟩ := hmem
   exact ⟨a, (algebraMap F E).injective (by rwa [← IsScalarTower.algebraMap_apply k F E])⟩
 
-/-- If `y : E` is transcendental over `k'`, then the image of `k'` in `E` and `k(y)` are linearly
-disjoint over `k`. -/
+/-- If $`y : E` is transcendental over {lean}`k'`, then the image of {lean}`k'` in {lean}`E` and
+$`k(y)` are linearly disjoint over {lean}`k`. -/
 theorem _root_.IntermediateField.linearDisjoint_adjoin_simple_of_transcendental {y : E}
     (hy' : Transcendental k' y) :
     (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint k⟮y⟯ := by
@@ -355,10 +363,11 @@ theorem _root_.IntermediateField.linearDisjoint_adjoin_simple_of_minpoly_mem_lif
     rw [IntermediateField.linearDisjoint_iff, ← AlgHom.fieldRange_toSubalgebra]
     exact IntermediateField.linearDisjoint_iff'.mp hd
 
-/-- **The degree over `k(y)` factors through the intermediate constant field `k'`**: if `y : E` is
-transcendental over `k'`, then `[E : k(y)] = [k' : k] · [E : k'(y)]`. The middle step
-`k(y) ⊆ k'(y)` has degree `[k' : k]` because `k'` and `k(y)` are linearly disjoint over `k`. No
-finiteness is assumed: when one side is infinite both sides are the junk value `0`. -/
+/-- *The degree over $`k(y)` factors through the intermediate constant field {lean}`k'`*: if
+$`y : E` is transcendental over {lean}`k'`, then $`[E : k(y)] = [k' : k] \cdot [E : k'(y)]`. The
+middle step $`k(y) \subseteq k'(y)` has degree $`[k' : k]` because {lean}`k'` and $`k(y)` are
+linearly disjoint over {lean}`k`. No finiteness is assumed: when one side is infinite both sides are
+the junk value $`0`. -/
 theorem _root_.IntermediateField.finrank_adjoin_simple_eq_finrank_mul_finrank_adjoin_simple
     {y : E} (hy' : Transcendental k' y) :
     Module.finrank k⟮y⟯ E = Module.finrank k k' * Module.finrank k'⟮y⟯ E := by
@@ -380,8 +389,9 @@ theorem _root_.IntermediateField.finrank_adjoin_simple_eq_finrank_mul_finrank_ad
     _ = Module.finrank k k' * Module.finrank k'⟮y⟯ E := by
         rw [← hsup, IntermediateField.finrank_restrictScalars_eq]
 
-/-- If the image of `x : F` in `E` is transcendental over `k'` and a `k(x)`-basis of `F` remains
-linearly independent over `k'(x)`, then the image of `k'` and `F` are linearly disjoint over `k`. -/
+/-- If the image of $`x : F` in {lean}`E` is transcendental over {lean}`k'` and a $`k(x)`-basis of
+{lean}`F` remains linearly independent over $`k'(x)`, then the image of {lean}`k'` and {lean}`F` are
+linearly disjoint over {lean}`k`. -/
 theorem _root_.IntermediateField.linearDisjoint_of_transcendental_of_linearIndependent {x : F}
     (hx' : Transcendental k' (algebraMap F E x)) {ι : Type*} (b : Module.Basis ι k⟮x⟯ F)
     (hb : LinearIndependent k'⟮algebraMap F E x⟯ (algebraMap F E ∘ b)) :
@@ -445,17 +455,18 @@ theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_adjoin_algebra
   exact (LinearIndependent.iff_fractionRing S
     (IntermediateField.adjoin k' (Set.range (algebraMap C E)))).mp hli
 
-/-- Linear disjointness of the image of `k'` from `F` restricts to the image of every intermediate
-field `M` of `k' / k`. This is the converse of
-`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional`. -/
+/-- Linear disjointness of the image of {lean}`k'` from {lean}`F` restricts to the image of every
+intermediate field {lean}`M` of $`k' / k`. This is the converse of
+{forward}`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional`. -/
 theorem _root_.IntermediateField.LinearDisjoint.fieldRange_intermediateField
     (H : (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint F) (M : IntermediateField k k') :
     (IsScalarTower.toAlgHom k M E).fieldRange.LinearDisjoint F :=
   H.of_le_left (by rintro _ ⟨m, rfl⟩; exact ⟨m, rfl⟩)
 
-/-- **Linear disjointness from the finite subextensions**: if `k' / k` is algebraic and the image
-in `E` of every finite subextension `M` of `k' / k` is linearly disjoint from `F` over `k`, then so
-is the image of `k'`.  Finitely many elements of `k'` lie in a finite subextension. -/
+/-- *Linear disjointness from the finite subextensions*: if $`k' / k` is algebraic and the image in
+{lean}`E` of every finite subextension $`M` of $`k' / k` is linearly disjoint from {lean}`F` over
+{lean}`k`, then so is the image of {lean}`k'`. Finitely many elements of {lean}`k'` lie in a finite
+subextension. -/
 theorem linearDisjoint_fieldRange_of_forall_finiteDimensional [Algebra.IsAlgebraic k k']
     (h : ∀ M : IntermediateField k k', FiniteDimensional k M →
       (IsScalarTower.toAlgHom k M E).fieldRange.LinearDisjoint F) :
@@ -489,10 +500,11 @@ open IntermediateField
 
 variable {A B D : IntermediateField k L}
 
-/-- **Linear disjointness through a tower.** Let `B ≤ A` and `D` be intermediate fields of
-`L / k`. If `A` and `D` are linearly disjoint over `k`, then `A` and the compositum `BD` are
-linearly disjoint over `B`. Here `A` is regarded as an extension of `B` by `extendScalars`, and
-`BD` is `adjoin B D`, whose underlying field over `k` is `B ⊔ D`. No algebraicity is assumed. -/
+/-- *Linear disjointness through a tower.* Let $`B \le A` and {lean}`D` be intermediate fields of
+$`L / k`. If {lean}`A` and {lean}`D` are linearly disjoint over {lean}`k`, then {lean}`A` and the
+compositum $`BD` are linearly disjoint over {lean}`B`. Here {lean}`A` is regarded as an extension of
+{lean}`B` by {name}`extendScalars`, and $`BD` is $`\operatorname{adjoin}(B, D)`, whose underlying
+field over {lean}`k` is $`B \sqcup D`. No algebraicity is assumed. -/
 theorem _root_.IntermediateField.LinearDisjoint.extendScalars_adjoin (H : A.LinearDisjoint D)
     (hBA : B ≤ A) : (extendScalars hBA).LinearDisjoint (adjoin B (D : Set L)) := by
   let a := Module.Basis.ofVectorSpace B (extendScalars hBA)
@@ -530,8 +542,9 @@ theorem _root_.IntermediateField.LinearDisjoint.extendScalars_adjoin (H : A.Line
   exact .of_basis_left a (transport (equivOfEq heq).toRingEquiv (fun _ ↦ by simp)
     (H'.linearIndependent_adjoin_algebraMap_comp C hc))
 
-/-- **Intersection through a tower.** Let `B ≤ A` and `D` be intermediate fields of `L / k`. If
-`A` and `D` are linearly disjoint over `k`, then `A ⊓ (B ⊔ D) = B`. -/
+/-- *Intersection through a tower.* Let $`B \le A` and {lean}`D` be intermediate fields of $`L / k`.
+If {lean}`A` and {lean}`D` are linearly disjoint over {lean}`k`, then $`A \sqcap (B \sqcup D) = B`.
+-/
 theorem _root_.IntermediateField.LinearDisjoint.inf_sup_eq_of_le (H : A.LinearDisjoint D)
     (hBA : B ≤ A) : A ⊓ (B ⊔ D) = B := by
   have h := congrArg (restrictScalars k) (H.extendScalars_adjoin hBA).inf_eq_bot
@@ -546,10 +559,10 @@ variable {k' : Type*} {F : Type v} {E : Type w} [Field k'] [Field F] [Field E]
 variable [Algebra k k'] [Algebra k F] [Algebra k E] [Algebra k' E] [Algebra F E]
 variable [IsScalarTower k k' E] [IsScalarTower k F E]
 
-/-- **Degrees after a linearly disjoint extension of constants.** If the image of `k'` in `E` and
-`F` are linearly disjoint over `k`, then for every intermediate field `C` of `F / k` the degree of
-`F` over `C` is at most the degree of `E` over the field generated by `k'` and `C`. The constants
-may be transcendental. -/
+/-- *Degrees after a linearly disjoint extension of constants.* If the image of {lean}`k'` in
+{lean}`E` and {lean}`F` are linearly disjoint over {lean}`k`, then for every intermediate field
+{lean}`C` of $`F / k` the degree of {lean}`F` over {lean}`C` is at most the degree of {lean}`E` over
+the field generated by {lean}`k'` and {lean}`C`. The constants may be transcendental. -/
 theorem _root_.IntermediateField.LinearDisjoint.lift_rank_le_lift_rank_adjoin_algebraMap
     (H : (IsScalarTower.toAlgHom k k' E).fieldRange.LinearDisjoint F) (C : IntermediateField k F) :
     Cardinal.lift.{w} (Module.rank C F) ≤ Cardinal.lift.{v}

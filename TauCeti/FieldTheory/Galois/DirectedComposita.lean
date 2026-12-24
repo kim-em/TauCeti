@@ -9,31 +9,34 @@ public import Mathlib.FieldTheory.KrullTopology
 public import TauCeti.FieldTheory.Galois.SimpleComposita
 import Mathlib.Algebra.Algebra.Subalgebra.Directed
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois groups of directed composita
 
-Let `K i` be a family of normal subextensions of `Ω / k`. Restriction to the members embeds the
-Galois group of the compositum `⨆ i, K i` into `∏ i, Gal(K i / k)`
-(`IntermediateField.restrictNormalHomISupPi_injective`), and its image consists of families that
-are compatible under restriction: if `K i ≤ K j`, restricting the `j`-th component to `K i` gives
-the `i`-th one. When the family is directed, every compatible family is attained: the compositum
-is then the union of the `K i`, and a compatible family glues to an automorphism of it.
+Let $`K i` be a family of normal subextensions of $`\Omega / k`. Restriction to the members embeds
+the Galois group of the compositum $`\bigsqcup_i K i` into $`\prod_i \operatorname{Gal}(K i / k)`
+({name}`IntermediateField.restrictNormalHomISupPi_injective`), and its image consists of families
+that are compatible under restriction: if $`K i \le K j`, restricting the $`j`-th component to
+$`K i` gives the $`i`-th one. When the family is directed, every compatible family is attained: the
+compositum is then the union of the $`K i`, and a compatible family glues to an automorphism of it.
 
 This identifies the Galois group of a directed union of normal extensions, such as an increasing
 tower of ray class fields, with the inverse limit of the Galois groups of its members.
 
 ## Main results
 
-* `IntermediateField.exists_restrictNormalHomISupPi_eq`: over a directed family, every family of
-  automorphisms compatible under restriction is the restriction of an automorphism of the
+* {forward}`IntermediateField.exists_restrictNormalHomISupPi_eq`: over a directed family, every
+  family of automorphisms compatible under restriction is the restriction of an automorphism of the
   compositum.
-* `IntermediateField.exists_restrictNormalHomISupPi_eq_of_monotone`: the same for an increasing
-  family over a directed preorder, where compatibility is only asked along the order.
-* `IntermediateField.mem_range_restrictNormalHomISupPi_iff`: over a directed family, the image of
-  restriction consists exactly of the compatible families.
-* `IntermediateField.hasBasis_nhds_one_ker_restrictNormalHom_iSup`: for a directed family of
-  finite-dimensional members, the kernels of restriction to the members form a basis of
+* {forward}`IntermediateField.exists_restrictNormalHomISupPi_eq_of_monotone`: the same for an
+  increasing family over a directed preorder, where compatibility is only asked along the order.
+* {forward}`IntermediateField.mem_range_restrictNormalHomISupPi_iff`: over a directed family, the
+  image of restriction consists exactly of the compatible families.
+* {forward}`IntermediateField.hasBasis_nhds_one_ker_restrictNormalHom_iSup`: for a directed family
+  of finite-dimensional members, the kernels of restriction to the members form a basis of
   neighbourhoods of the identity, so that the Krull topology is the inverse-limit topology.
 -/
 
@@ -45,10 +48,10 @@ variable {k Ω ι : Type*} [Field k] [Field Ω] [Algebra k Ω]
 
 variable {K : ι → IntermediateField k Ω} [∀ i, Normal k (K i)]
 
-/-- **Compatible automorphisms of a directed family glue.** If the normal subextensions `K i` of
-`Ω / k` form a directed family, a family of automorphisms `σ i` of the `K i` that is compatible
-under restriction is the family of restrictions of an automorphism of the compositum
-`⨆ i, K i`. -/
+/-- *Compatible automorphisms of a directed family glue.* If the normal subextensions $`K i` of
+$`\Omega / k` form a directed family, a family of automorphisms $`\sigma i` of the $`K i` that is
+compatible under restriction is the family of restrictions of an automorphism of the compositum
+{lean}`⨆ i, K i`. -/
 theorem exists_restrictNormalHomISupPi_eq (dir : Directed (· ≤ ·) K) {σ : ∀ i, Gal(K i/k)}
     (hσ : ∀ i j (h : K i ≤ K j), (inclusion h).restrictNormalHom (σ j) = σ i) :
     ∃ τ : Gal(↥(⨆ i, K i)/k), restrictNormalHomISupPi K τ = σ := by
@@ -80,9 +83,9 @@ theorem exists_restrictNormalHomISupPi_eq (dir : Directed (· ≤ ·) K) {σ : �
   apply Subtype.ext
   exact Subalgebra.iSupLift_mk (fun i ↦ (K i).toSubalgebra) (dir := hdir) (hf := hf) x _
 
-/-- **The Galois group of a directed compositum is the inverse limit of its members'.** For a
-directed family of normal subextensions `K i` of `Ω / k`, a family of automorphisms of the `K i`
-is the family of restrictions of an automorphism of `⨆ i, K i` exactly when it is compatible
+/-- *The Galois group of a directed compositum is the inverse limit of its members'.* For a directed
+family of normal subextensions $`K i` of $`\Omega / k`, a family of automorphisms of the $`K i` is
+the family of restrictions of an automorphism of {lean}`⨆ i, K i` exactly when it is compatible
 under restriction. -/
 theorem mem_range_restrictNormalHomISupPi_iff (dir : Directed (· ≤ ·) K)
     {σ : ∀ i, Gal(K i/k)} :
@@ -92,10 +95,10 @@ theorem mem_range_restrictNormalHomISupPi_iff (dir : Directed (· ≤ ·) K)
   rintro ⟨τ, rfl⟩ i j h
   exact restrictNormalHom_inclusion_restrictNormalHomISupPi τ h
 
-/-- **Compatible automorphisms of an increasing family glue.** For a monotone family of normal
-subextensions `K i` of `Ω / k` over a directed preorder, a family of automorphisms `σ i` of the
-`K i` such that `σ j` restricts to `σ i` whenever `i ≤ j` is the family of restrictions of an
-automorphism of the compositum `⨆ i, K i`. -/
+/-- *Compatible automorphisms of an increasing family glue.* For a monotone family of normal
+subextensions $`K i` of $`\Omega / k` over a directed preorder, a family of automorphisms
+$`\sigma i` of the $`K i` such that $`\sigma j` restricts to $`\sigma i` whenever $`i \le j` is the
+family of restrictions of an automorphism of the compositum {lean}`⨆ i, K i`. -/
 theorem exists_restrictNormalHomISupPi_eq_of_monotone [Preorder ι] [IsDirected ι (· ≤ ·)]
     (hK : Monotone K) {σ : ∀ i, Gal(K i/k)}
     (hσ : ∀ ⦃i j⦄ (h : i ≤ j), (inclusion (hK h)).restrictNormalHom (σ j) = σ i) :
@@ -106,9 +109,10 @@ theorem exists_restrictNormalHomISupPi_eq_of_monotone [Preorder ι] [IsDirected 
   rw [← hσ hil, ← hσ hjl, restrictNormalHom_inclusion_restrictNormalHom_inclusion]
 
 open Topology in
-/-- **The Krull topology of a directed compositum is the inverse-limit topology.** For a directed
-family of finite-dimensional normal subextensions `K i` of `Ω / k`, the kernels of restriction to
-the members form a basis of neighbourhoods of the identity in `Gal((⨆ i, K i) / k)`. -/
+/-- *The Krull topology of a directed compositum is the inverse-limit topology.* For a directed
+family of finite-dimensional normal subextensions $`K i` of $`\Omega / k`, the kernels of
+restriction to the members form a basis of neighbourhoods of the identity in
+{lean}`Gal(↥(⨆ i, K i)/k)`. -/
 theorem hasBasis_nhds_one_ker_restrictNormalHom_iSup [Nonempty ι] [∀ i, FiniteDimensional k (K i)]
     (dir : Directed (· ≤ ·) K) :
     (𝓝 (1 : Gal(↥(⨆ i, K i)/k))).HasBasis (fun _ : ι ↦ True)

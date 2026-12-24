@@ -12,60 +12,68 @@ public import TauCeti.Analysis.AbsoluteValue.ValuationSubring
 
 import TauCeti.Analysis.AbsoluteValue.FiniteOrder
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The places of a field
 
-A *place* of a field `K` is an equivalence class of nontrivial real absolute values on `K`, for
-Mathlib's equivalence `AbsoluteValue.IsEquiv`: two absolute values are equivalent when they
+A _place_ of a field $`K` is an equivalence class of nontrivial real absolute values on $`K`, for
+Mathlib's equivalence {name}`AbsoluteValue.IsEquiv`: two absolute values are equivalent when they
 define the same order on values, equivalently when one is a positive real power of the other
-(`AbsoluteValue.isEquiv_iff_exists_rpow_eq`). The type `TauCeti.Field.Place K` is defined for
-every field, with no choice of base field, ring of integers or normalization, so that it can index
-the product formula, the completions and the adele ring of a global field uniformly. It differs
-from Tau Ceti's `AbsoluteValue.Place L`, which is defined only in characteristic zero and consists
-of the absolute values normalized on `ℚ`, and from the place types of number fields and function
-fields (`NumberField.InfinitePlace`, `IsDedekindDomain.HeightOneSpectrum`, `TauCeti.Place`), each
-of which describes some of the places of a particular kind of field by a chosen normalization.
+({name}`AbsoluteValue.isEquiv_iff_exists_rpow_eq`). The type {forward}`TauCeti.Field.Place` of $`K`
+is defined for every field, with no choice of base field, ring of integers or normalization, so that
+it can index the product formula, the completions and the adele ring of a global field uniformly. It
+differs from Tau Ceti's place type of $`L`, which is defined only in characteristic zero and
+consists of the absolute values normalized on $`\mathbb{Q}`, and from the place types of number
+fields and function fields
+({name (scope := "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic")}`NumberField.InfinitePlace`,
+{name (scope := "Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas")}`IsDedekindDomain.HeightOneSpectrum`,
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Basic")}`TauCeti.Place`), each of which
+describes some of the places of a particular kind of field by a chosen normalization.
 
-A place is not the set of all positive powers of one of its members: on `ℚ` the function
-`|·| ^ 2` is not an absolute value, since `|1 + 1| ^ 2 = 4 > 2`. It does contain every power
-`v ^ c` with `0 < c` that is an absolute value (`TauCeti.Field.Place.mk_rpow`), in particular
-every power with `0 < c ≤ 1` (`AbsoluteValue.rpow_add_le_of_le_one`).
+A place is not the set of all positive powers of one of its members: on $`\mathbb{Q}` the function
+$`|\cdot|^2` is not an absolute value, since $`|1 + 1|^2 = 4 > 2`. It does contain every power
+$`v^c` with $`0 < c` that is an absolute value ({forward}`TauCeti.Field.Place.mk_rpow`), in
+particular every power with $`0 < c \le 1` ({name}`AbsoluteValue.rpow_add_le_of_le_one`).
 
 ## Main definitions
 
-* `TauCeti.Field.placeSetoid K`: equivalence of nontrivial real absolute values on `K`.
-* `TauCeti.Field.Place K`: the places of `K`, the quotient by `TauCeti.Field.placeSetoid K`.
-* `TauCeti.Field.Place.mk`: the place of a nontrivial absolute value, and
-  `TauCeti.Field.Place.rep`, a chosen representative of a place.
-* `TauCeti.Field.Place.IsArchimedean`: a place whose absolute values are archimedean.
-* `TauCeti.Field.Place.valuationSubring`: the valuation subring `{x | v x ≤ 1}` of a
-  nonarchimedean place, which does not depend on the representative.
-* `TauCeti.Field.Place.comap`: the restriction of a place along a field homomorphism on whose
-  image it is nontrivial, and `TauCeti.Field.Place.under`, the restriction of a place of an
-  algebraic extension, which is always defined.
+* {forward}`TauCeti.Field.placeSetoid` of $`K`: equivalence of nontrivial real absolute values on
+  $`K`.
+* {forward}`TauCeti.Field.Place` of $`K`: the places of $`K`, the quotient by
+  {forward}`TauCeti.Field.placeSetoid` of $`K`.
+* {forward}`TauCeti.Field.Place.mk`: the place of a nontrivial absolute value, and
+  {forward}`TauCeti.Field.Place.rep`, a chosen representative of a place.
+* {forward}`TauCeti.Field.Place.IsArchimedean`: a place whose absolute values are archimedean.
+* {forward}`TauCeti.Field.Place.valuationSubring`: the valuation subring $`\{x \mid v(x) \le 1\}` of
+  a nonarchimedean place, which does not depend on the representative.
+* {forward}`TauCeti.Field.Place.comap`: the restriction of a place along a field homomorphism on
+  whose image it is nontrivial, and {forward}`TauCeti.Field.Place.under`, the restriction of a place
+  of an algebraic extension, which is always defined.
 
 ## Main results
 
-* `TauCeti.Field.Place.mk_eq_mk`: two absolute values define the same place if and only if they
-  are equivalent.
-* `TauCeti.Field.Place.mk_rpow`: a positive power of an absolute value that is again an absolute
-  value defines the same place.
-* `TauCeti.Field.Place.isArchimedean_mk_iff`: archimedean places are those of archimedean absolute
-  values, for every representative.
-* `TauCeti.Field.Place.isArchimedean_iff_not_bddAbove`: a place is archimedean if and only if its
-  absolute values are unbounded on the natural numbers, and
-  `TauCeti.Field.Place.charZero_of_isArchimedean`: a field with an archimedean place has
+* {forward}`TauCeti.Field.Place.mk_eq_mk`: two absolute values define the same place if and only if
+  they are equivalent.
+* {forward}`TauCeti.Field.Place.mk_rpow`: a positive power of an absolute value that is again an
+  absolute value defines the same place.
+* {forward}`TauCeti.Field.Place.isArchimedean_mk_iff`: archimedean places are those of archimedean
+  absolute values, for every representative.
+* {forward}`TauCeti.Field.Place.isArchimedean_iff_not_bddAbove`: a place is archimedean if and only
+  if its absolute values are unbounded on the natural numbers, and
+  {forward}`TauCeti.Field.Place.charZero_of_isArchimedean`: a field with an archimedean place has
   characteristic zero.
-* `TauCeti.Field.Place.eq_of_valuationSubring_eq`: a nonarchimedean place is determined by its
-  valuation subring.
-* `TauCeti.Field.Place.isEmpty_of_finite`: a finite field has no places.
+* {forward}`TauCeti.Field.Place.eq_of_valuationSubring_eq`: a nonarchimedean place is determined by
+  its valuation subring.
+* {forward}`TauCeti.Field.Place.isEmpty_of_finite`: a finite field has no places.
 
 ## References
 
-* J. W. S. Cassels, *Global fields*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number
+* J. W. S. Cassels, _Global fields_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number
   Theory*, Academic Press, 1967, Chapter II, §§1 to 4.
-* E. Artin, *Algebraic Numbers and Algebraic Functions*, Gordon and Breach, 1967, Chapter 1.
+* E. Artin, _Algebraic Numbers and Algebraic Functions_, Gordon and Breach, 1967, Chapter 1.
 -/
 
 public section
@@ -75,18 +83,18 @@ namespace TauCeti.Field
 variable (K : Type*) [Field K]
 
 /-- Equivalence of nontrivial real absolute values on a field: Mathlib's setoid of
-`AbsoluteValue.IsEquiv`, restricted to the nontrivial absolute values. -/
+{name}`AbsoluteValue.IsEquiv`, restricted to the nontrivial absolute values. -/
 def placeSetoid : Setoid {v : AbsoluteValue K ℝ // v.IsNontrivial} :=
   Setoid.comap Subtype.val inferInstance
 
-/-- Two nontrivial absolute values are related by `TauCeti.Field.placeSetoid` if and only if they
-are equivalent. -/
+/-- Two nontrivial absolute values are related by {name}`TauCeti.Field.placeSetoid` if and only if
+they are equivalent. -/
 theorem placeSetoid_r_iff {v w : {v : AbsoluteValue K ℝ // v.IsNontrivial}} :
     placeSetoid K v w ↔ v.val.IsEquiv w.val :=
   Iff.rfl
 
-/-- The **places** of a field `K`: the classes of nontrivial real absolute values on `K` for the
-equivalence `AbsoluteValue.IsEquiv`. -/
+/-- The *places* of a field {lean}`K`: the classes of nontrivial real absolute values on {lean}`K`
+for the equivalence {name}`AbsoluteValue.IsEquiv`. -/
 def Place : Type _ :=
   Quotient (placeSetoid K)
 
@@ -99,8 +107,8 @@ def mk (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) : Place K :=
   Quotient.mk (placeSetoid K) ⟨v, hv⟩
 
 /-- A chosen representative of a place. Statements about places should not depend on the choice:
-`TauCeti.Field.Place.isEquiv_rep_mk` says that the representative of `mk v hv` is equivalent to
-`v`. -/
+{forward}`TauCeti.Field.Place.isEquiv_rep_mk` says that the representative of
+{name}`TauCeti.Field.Place.mk` applied to $`v` and $`hv` is equivalent to {lean}`v`. -/
 noncomputable def rep (v : Place K) : AbsoluteValue K ℝ :=
   (Quotient.out v).val
 
@@ -119,11 +127,12 @@ theorem mk_eq_mk {v w : AbsoluteValue K ℝ} {hv : v.IsNontrivial} {hw : w.IsNon
     mk v hv = mk w hw ↔ v.IsEquiv w :=
   Quotient.eq
 
-/-- The representative of the place of `v` is equivalent to `v`. -/
+/-- The representative of the place of {lean}`v` is equivalent to {lean}`v`. -/
 theorem isEquiv_rep_mk (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) : (mk v hv).rep.IsEquiv v :=
   mk_eq_mk.1 (mk_rep (mk v hv))
 
-/-- The place of `v` is `w` if and only if `v` is equivalent to the representative of `w`. -/
+/-- The place of {lean}`v` is {lean}`w` if and only if {lean}`v` is equivalent to the representative
+of {lean}`w`. -/
 theorem mk_eq_iff {v : AbsoluteValue K ℝ} {hv : v.IsNontrivial} {w : Place K} :
     mk v hv = w ↔ v.IsEquiv w.rep := by
   conv_lhs => rw [← mk_rep w]
@@ -138,16 +147,16 @@ theorem eq_iff_isEquiv_rep {v w : Place K} : v = w ↔ v.rep.IsEquiv w.rep := by
 theorem exists_mk_eq (v : Place K) : ∃ (w : AbsoluteValue K ℝ) (hw : w.IsNontrivial), mk w hw = v :=
   ⟨v.rep, v.isNontrivial_rep, mk_rep v⟩
 
-/-- **Induction on places**: to prove a statement for every place it suffices to prove it for the
+/-- *Induction on places*: to prove a statement for every place it suffices to prove it for the
 place of every nontrivial absolute value. -/
 @[elab_as_elim]
 theorem induction {motive : Place K → Prop} (h : ∀ v hv, motive (mk v hv)) (w : Place K) :
     motive w :=
   Quotient.ind (fun v ↦ h v.val v.property) w
 
-/-- A positive real power `x ↦ v x ^ t` of a nontrivial absolute value, when it is an absolute
-value, defines the same place as `v`. It is one when `t ≤ 1`, by
-`AbsoluteValue.rpow_add_le_of_le_one`. -/
+/-- A positive real power $`x \mapsto v x^t` of a nontrivial absolute value, when it is an absolute
+value, defines the same place as {lean}`v`. It is one when $`t \le 1`, by
+{name}`AbsoluteValue.rpow_add_le_of_le_one`. -/
 theorem mk_rpow (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) {t : ℝ} (ht : 0 < t)
     (hadd : ∀ x y, v (x + y) ^ t ≤ v x ^ t + v y ^ t) :
     mk (v.rpow ht hadd) ((v.isEquiv_rpow ht hadd).isNontrivial hv) = mk v hv :=
@@ -155,9 +164,9 @@ theorem mk_rpow (v : AbsoluteValue K ℝ) (hv : v.IsNontrivial) {t : ℝ} (ht : 
 
 /-! ### Archimedean places -/
 
-/-- A place is **archimedean** when its absolute values are archimedean, that is, not
+/-- A place is *archimedean* when its absolute values are archimedean, that is, not
 nonarchimedean. This does not depend on the representative
-(`TauCeti.Field.Place.isArchimedean_mk_iff`). -/
+({forward}`TauCeti.Field.Place.isArchimedean_mk_iff`). -/
 def IsArchimedean (v : Place K) : Prop :=
   ¬ IsNonarchimedean v.rep
 
@@ -165,14 +174,14 @@ def IsArchimedean (v : Place K) : Prop :=
 theorem isArchimedean_iff {v : Place K} : v.IsArchimedean ↔ ¬ IsNonarchimedean v.rep :=
   Iff.rfl
 
-/-- The place of `v` is archimedean if and only if `v` is archimedean. -/
+/-- The place of {lean}`v` is archimedean if and only if {lean}`v` is archimedean. -/
 @[simp]
 theorem isArchimedean_mk_iff {v : AbsoluteValue K ℝ} {hv : v.IsNontrivial} :
     (mk v hv).IsArchimedean ↔ ¬ IsNonarchimedean v :=
   (isEquiv_rep_mk v hv).isNonarchimedean_iff.not
 
-/-- A place is archimedean if and only if its chosen representative `v.rep` is unbounded on the
-natural numbers. -/
+/-- A place is archimedean if and only if its chosen representative {lean}`v.rep` is unbounded on
+the natural numbers. -/
 theorem isArchimedean_iff_not_bddAbove {v : Place K} :
     v.IsArchimedean ↔ ¬ BddAbove (Set.range fun n : ℕ ↦ v.rep n) :=
   isArchimedean_iff.trans AbsoluteValue.isNonarchimedean_iff_bddAbove_range_natCast.not
@@ -188,26 +197,28 @@ theorem not_isArchimedean_of_charP (p : ℕ) [CharP K p] [NeZero p] (v : Place K
 
 /-! ### The valuation subring of a nonarchimedean place -/
 
-/-- The **valuation subring** `{x | v x ≤ 1}` of a nonarchimedean place, for any representative
-`v` (`TauCeti.Field.Place.mem_valuationSubring_mk_iff`). Its nonunits form the maximal ideal
-`{x | v x < 1}` (`TauCeti.Field.Place.mem_nonunits_valuationSubring_iff`). -/
+/-- The *valuation subring* $`\{x \mid v(x) \le 1\}` of a nonarchimedean place, for any
+representative {lean}`v` ({forward}`TauCeti.Field.Place.mem_valuationSubring_mk_iff`). Its nonunits
+form the maximal ideal $`\{x \mid v(x) < 1\}`
+({forward}`TauCeti.Field.Place.mem_nonunits_valuationSubring_iff`). -/
 noncomputable def valuationSubring (v : Place K) (hv : ¬ v.IsArchimedean) : ValuationSubring K :=
   v.rep.valuationSubring (not_not.1 (isArchimedean_iff.not.1 hv))
 
 /-- An element lies in the valuation subring of a place if and only if the representative is at
-most `1` there. -/
+most $`1` there. -/
 theorem mem_valuationSubring_iff {v : Place K} (hv : ¬ v.IsArchimedean) {x : K} :
     x ∈ v.valuationSubring hv ↔ v.rep x ≤ 1 :=
   AbsoluteValue.mem_valuationSubring_iff _
 
-/-- The valuation subring of the place of a nonarchimedean absolute value `v` is the valuation
-subring of `v`. -/
+/-- The valuation subring of the place of a nonarchimedean absolute value {lean}`v` is the valuation
+subring of {lean}`v`. -/
 theorem valuationSubring_mk {v : AbsoluteValue K ℝ} {hv : v.IsNontrivial}
     (h : ¬ (mk v hv).IsArchimedean) :
     (mk v hv).valuationSubring h = v.valuationSubring (not_not.1 (isArchimedean_mk_iff.not.1 h)) :=
   (isEquiv_rep_mk v hv).valuationSubring_eq _ _
 
-/-- An element lies in the valuation subring of the place of `v` if and only if `v x ≤ 1`. -/
+/-- An element lies in the valuation subring of the place of {lean}`v` if and only if
+{lean}`v x ≤ 1`. -/
 @[simp]
 theorem mem_valuationSubring_mk_iff {v : AbsoluteValue K ℝ} {hv : v.IsNontrivial}
     (h : ¬ (mk v hv).IsArchimedean) {x : K} :
@@ -215,12 +226,13 @@ theorem mem_valuationSubring_mk_iff {v : AbsoluteValue K ℝ} {hv : v.IsNontrivi
   rw [valuationSubring_mk, AbsoluteValue.mem_valuationSubring_iff]
 
 /-- The nonunits of the valuation subring of a place are the elements at which the representative
-is less than `1`. -/
+is less than $`1`. -/
 theorem mem_nonunits_valuationSubring_iff {v : Place K} (hv : ¬ v.IsArchimedean) {x : K} :
     x ∈ (v.valuationSubring hv).nonunits ↔ v.rep x < 1 :=
   AbsoluteValue.mem_nonunits_valuationSubring_iff _
 
-/-- The nonunits of the valuation subring of the place of `v` are the elements with `v x < 1`. -/
+/-- The nonunits of the valuation subring of the place of {lean}`v` are the elements with
+{lean}`v x < 1`. -/
 @[simp]
 theorem mem_nonunits_valuationSubring_mk_iff {v : AbsoluteValue K ℝ} {hv : v.IsNontrivial}
     (h : ¬ (mk v hv).IsArchimedean) {x : K} :
@@ -240,7 +252,7 @@ theorem eq_of_valuationSubring_eq {v w : Place K} (hv : ¬ v.IsArchimedean)
 /-! ### Fields without places -/
 
 /-- A field in which every nonzero element has finite multiplicative order has no places: every
-absolute value takes the value `1` at every nonzero element. -/
+absolute value takes the value $`1` at every nonzero element. -/
 theorem isEmpty_of_forall_isOfFinOrder (h : ∀ x : K, x ≠ 0 → IsOfFinOrder x) : IsEmpty (Place K) :=
   ⟨fun v ↦ by
     obtain ⟨x, hx, hvx⟩ := v.isNontrivial_rep
@@ -256,22 +268,23 @@ section Comap
 
 variable {L : Type*} [Field L]
 
-/-- The representative of a place of `L` is nontrivial on the image of a field homomorphism
-`σ : K →+* L` if and only if a given absolute value of that place is: nontriviality on `σ(K)` does
-not depend on the representative. -/
+/-- The representative of a place of {lean}`L` is nontrivial on the image of a field homomorphism
+{lean}`σ : K →+* L` if and only if a given absolute value of that place is: nontriviality on
+$`\sigma(K)` does not depend on the representative. -/
 theorem isNontrivial_comp_rep_mk_iff {w : AbsoluteValue L ℝ} {hw : w.IsNontrivial}
     (σ : K →+* L) :
     ((mk w hw).rep.comp σ.injective).IsNontrivial ↔ (w.comp σ.injective).IsNontrivial :=
   AbsoluteValue.IsEquiv.isNontrivial_congr fun x y ↦ isEquiv_rep_mk w hw (σ x) (σ y)
 
-/-- The **restriction** `w ∘ σ` of a place `w` of `L` along a field homomorphism `σ : K →+* L`,
-when the absolute values of `w` are nontrivial on the image of `σ`. -/
+/-- The *restriction* $`w \circ \sigma` of a place {lean}`w` of {lean}`L` along a field homomorphism
+{lean}`σ : K →+* L`, when the absolute values of {lean}`w` are nontrivial on the image of {lean}`σ`.
+-/
 noncomputable def comap (w : Place L) (σ : K →+* L) (h : (w.rep.comp σ.injective).IsNontrivial) :
     Place K :=
   mk (w.rep.comp σ.injective) h
 
-/-- A place restricts to `v` exactly when the restriction of its representative is
-equivalent to the representative of `v`. -/
+/-- A place restricts to {lean}`v` exactly when the restriction of its representative is
+equivalent to the representative of {lean}`v`. -/
 theorem comap_eq_iff {w : Place L} {v : Place K} {σ : K →+* L}
     {h : (w.rep.comp σ.injective).IsNontrivial} :
     w.comap σ h = v ↔ (w.rep.comp σ.injective).IsEquiv v.rep :=
@@ -287,7 +300,7 @@ theorem isNontrivial_comp_comp_iff {M : Type*} [Field M] {u : Place M} {w : Plac
     simpa only [AbsoluteValue.comp_apply, RingHom.comp_apply] using
       (comap_eq_iff.mp h).le_iff_le (x := σ x) (y := σ y)
 
-/-- The restriction of the place of `w` is the place of the restriction of `w`. -/
+/-- The restriction of the place of {lean}`w` is the place of the restriction of {lean}`w`. -/
 theorem comap_mk {w : AbsoluteValue L ℝ} {hw : w.IsNontrivial} (σ : K →+* L)
     (h : ((mk w hw).rep.comp σ.injective).IsNontrivial) :
     (mk w hw).comap σ h = mk (w.comp σ.injective) ((isNontrivial_comp_rep_mk_iff σ).1 h) :=
@@ -308,7 +321,8 @@ theorem comap_comap {M : Type*} [Field M] (w : Place L) (σ : K →+* L) (τ : M
   (comap_mk τ h').trans
     (mk_eq_mk.2 fun _ _ ↦ by simp only [AbsoluteValue.comp_apply, RingHom.comp_apply])
 
-/-- If `u` restricts to `w` and `w` to `v`, then `u` restricts to `v` along the composite. -/
+/-- If {lean}`u` restricts to {lean}`w` and {lean}`w` to {lean}`v`, then {lean}`u` restricts to
+{lean}`v` along the composite. -/
 theorem comap_comp_eq {M : Type*} [Field M] {u : Place M} {w : Place L} {v : Place K}
     {τ : L →+* M} {σ : K →+* L} {hτ : (u.rep.comp τ.injective).IsNontrivial}
     {hσ : (w.rep.comp σ.injective).IsNontrivial} (h' : u.comap τ hτ = w) (h : w.comap σ hσ = v) :
@@ -323,18 +337,19 @@ section Under
 
 variable (K) {L : Type*} [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
 
-/-- The **restriction** of a place of an algebraic extension `L` of `K` to `K`. It is always
-defined, because an absolute value on `L` that is trivial on `K` is trivial on `L`. -/
+/-- The *restriction* of a place of an algebraic extension {lean}`L` of {lean}`K` to {lean}`K`. It
+is always defined, because an absolute value on {lean}`L` that is trivial on {lean}`K` is trivial on
+{lean}`L`. -/
 noncomputable def under (w : Place L) : Place K :=
   mk (w.rep.under K) ((AbsoluteValue.isNontrivial_iff_of_liesOver w.rep _).1 w.isNontrivial_rep)
 
-/-- The representative of the restriction of `w` is equivalent to the restriction of the
-representative of `w`. -/
+/-- The representative of the restriction of {lean}`w` is equivalent to the restriction of the
+representative of {lean}`w`. -/
 theorem isEquiv_rep_under (w : Place L) : (w.under K).rep.IsEquiv (w.rep.under K) :=
   isEquiv_rep_mk _ _
 
-/-- The restriction to `K` of the place of an absolute value `w` on `L` is the place of the
-restriction of `w`. -/
+/-- The restriction to {lean}`K` of the place of an absolute value {lean}`w` on {lean}`L` is the
+place of the restriction of {lean}`w`. -/
 @[simp]
 theorem under_mk (w : AbsoluteValue L ℝ) (hw : w.IsNontrivial) :
     (mk w hw).under K = mk (w.under K) ((AbsoluteValue.isNontrivial_iff_of_liesOver w _).1 hw) :=
@@ -352,7 +367,7 @@ theorem under_eq_comap (w : Place L) :
 theorem under_self (w : Place K) : w.under K = w :=
   mk_eq_iff.2 fun x y ↦ by simp
 
-/-- A place of `L` is archimedean if and only if its restriction to `K` is. -/
+/-- A place of {lean}`L` is archimedean if and only if its restriction to {lean}`K` is. -/
 @[simp]
 theorem isArchimedean_under_iff {w : Place L} : (w.under K).IsArchimedean ↔ w.IsArchimedean := by
   rw [under, isArchimedean_mk_iff, ← AbsoluteValue.isNonarchimedean_iff_of_liesOver w.rep,

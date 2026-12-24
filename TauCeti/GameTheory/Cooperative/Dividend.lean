@@ -16,42 +16,48 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.Enumerative.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unanimity games and Harsanyi dividends
 
-The Harsanyi dividends of a set function `v : Finset ι → ℝ` on the coalitions of players `ι`
-are the Möbius transform of `v` on the lattice of finite subsets of `ι`. On a finite type of
-players, `v` is a unique linear combination of unanimity games, and its coefficients are the
-dividends of `v`.
+The Harsanyi dividends of a set function $`v : \operatorname{Finset}(\iota) \to \mathbb{R}` on the
+coalitions of players $`\iota` are the Möbius transform of $`v` on the lattice of finite subsets of
+$`\iota`. On a finite type of players, $`v` is a unique linear combination of unanimity games, and
+its coefficients are the dividends of $`v`.
 
 ## Main definitions
 
-* `TauCeti.unanimity S`: the set function with value `1` at the coalitions that contain `S` and
-  `0` at the others.
-* `TauCeti.dividend v S`: the Harsanyi dividend `∑_{R ⊆ S} (-1) ^ (|S| - |R|) v R`.
+* {name}`TauCeti.unanimity` of $`S`: the set function with value $`1` at the coalitions that contain
+  $`S` and $`0` at the others.
+* {forward_lean}`TauCeti.dividend v S`: the Harsanyi dividend
+  $`\sum_{R \subseteq S} (-1)^{|S| - |R|} v R`.
 
 ## Main statements
 
-* `TauCeti.sum_powerset_dividend`: `∑_{S ⊆ T} dividend v S = v T`, on every type `ι`.
-* `TauCeti.eq_dividend_iff_sum_powerset_eq`: the dividends are the only coefficients with this
-  property.
-* `TauCeti.sum_powerset_mul_unanimity`: for `T ⊆ U`,
-  `∑_{S ⊆ U} d S * unanimity S T = ∑_{S ⊆ T} d S`.
-* `TauCeti.eq_sum_smul_unanimity_iff`: on a finite type, `v = ∑_S d S • unanimity S` if and only
-  if `d = dividend v`.
-* `TauCeti.eq_sum_nonempty_smul_unanimity_iff`: for `v ∅ = 0`, the same basis statement with the
-  unanimity games of the nonempty coalitions.
-* `TauCeti.dividend_unanimity`, `TauCeti.dividend_finsetSum`: the dividends of a unanimity game
-  and of an additive set function.
-* `TauCeti.isSubmodular_neg_unanimity`: a unanimity game is convex.
-* `TauCeti.isSubmodular_neg_of_dividend_nonneg`: a set function whose dividends are nonnegative
-  on the coalitions of at least two players is convex.
+* {forward}`TauCeti.sum_powerset_dividend`:
+  $`\sum_{S \subseteq T} \operatorname{dividend}(v, S) = v(T)`, on every type $`\iota`.
+* {forward}`TauCeti.eq_dividend_iff_sum_powerset_eq`: the dividends are the only coefficients with
+  this property.
+* {forward}`TauCeti.sum_powerset_mul_unanimity`: for $`T \subseteq U`,
+  $`\sum_{S \subseteq U} d(S) \cdot \operatorname{unanimity}(S, T) = \sum_{S \subseteq T} d(S)`.
+* {forward}`TauCeti.eq_sum_smul_unanimity_iff`: on a finite type,
+  $`v = \sum_S d(S) \cdot \operatorname{unanimity}(S)` if and only if
+  {forward_lean (ns := TauCeti)}`d = dividend v`.
+* {forward}`TauCeti.eq_sum_nonempty_smul_unanimity_iff`: for $`v \emptyset = 0`, the same basis
+  statement with the unanimity games of the nonempty coalitions.
+* {forward}`TauCeti.dividend_unanimity`, {forward}`TauCeti.dividend_finsetSum`: the dividends of a
+  unanimity game and of an additive set function.
+* {forward}`TauCeti.isSubmodular_neg_unanimity`: a unanimity game is convex.
+* {forward}`TauCeti.isSubmodular_neg_of_dividend_nonneg`: a set function whose dividends are
+  nonnegative on the coalitions of at least two players is convex.
 
 ## References
 
-* L. S. Shapley, *A value for n-person games*, RAND paper P-295, 1952; published in
-  *Contributions to the theory of games II*, Ann. of Math. Stud. **28**, Princeton University
+* L. S. Shapley, _A value for n-person games_, RAND paper P-295, 1952; published in
+  _Contributions to the theory of games II_, Ann. of Math. Stud. *28*, Princeton University
   Press, 1953, 307-317. Lemma 3 with (7) and (8), for the expansion of a game. The dividend
   criterion is proved here.
 -/
@@ -68,34 +74,35 @@ section Unanimity
 
 variable [DecidableEq ι]
 
-/-- The unanimity game of a coalition `S`: its worth is `1` at the coalitions that contain `S`
-and `0` at the others. -/
+/-- The unanimity game of a coalition {lean}`S`: its worth is $`1` at the coalitions that contain
+{lean}`S` and $`0` at the others. -/
 def unanimity (S : Finset ι) : Finset ι → ℝ := fun T ↦ if S ⊆ T then 1 else 0
 
 /-- The value of a unanimity game. -/
 theorem unanimity_apply (S T : Finset ι) : unanimity S T = if S ⊆ T then 1 else 0 := (rfl)
 
-/-- A unanimity game is `1` at the coalitions that contain `S`. -/
+/-- A unanimity game is $`1` at the coalitions that contain {lean}`S`. -/
 @[simp]
 theorem unanimity_of_subset {S T : Finset ι} (h : S ⊆ T) : unanimity S T = 1 := by
   rw [unanimity_apply, ite_eq_left h]
 
-/-- A unanimity game is `0` at the coalitions that do not contain `S`. -/
+/-- A unanimity game is $`0` at the coalitions that do not contain {lean}`S`. -/
 @[simp]
 theorem unanimity_of_not_subset {S T : Finset ι} (h : ¬S ⊆ T) : unanimity S T = 0 := by
   rw [unanimity_apply, ite_eq_right h]
 
-/-- A unanimity game is `1` at a coalition exactly when the coalition contains `S`. -/
+/-- A unanimity game is $`1` at a coalition exactly when the coalition contains {lean}`S`. -/
 @[simp]
 theorem unanimity_eq_one_iff {S T : Finset ι} : unanimity S T = 1 ↔ S ⊆ T := by
   by_cases h : S ⊆ T <;> simp [h]
 
-/-- A unanimity game is `0` at a coalition exactly when the coalition does not contain `S`. -/
+/-- A unanimity game is $`0` at a coalition exactly when the coalition does not contain {lean}`S`.
+-/
 @[simp]
 theorem unanimity_eq_zero_iff {S T : Finset ι} : unanimity S T = 0 ↔ ¬S ⊆ T := by
   by_cases h : S ⊆ T <;> simp [h]
 
-/-- A unanimity game takes only the values `0` and `1`. -/
+/-- A unanimity game takes only the values $`0` and $`1`. -/
 theorem unanimity_eq_zero_or_eq_one (S T : Finset ι) :
     unanimity S T = 0 ∨ unanimity S T = 1 := by
   by_cases h : S ⊆ T
@@ -110,13 +117,13 @@ theorem monotone_unanimity (S : Finset ι) : Monotone (unanimity S) := by
   · rw [unanimity_of_not_subset h, unanimity_apply]
     split_ifs <;> norm_num
 
-/-- The unanimity game of the empty coalition is the constant set function `1`. -/
+/-- The unanimity game of the empty coalition is the constant set function $`1`. -/
 @[simp]
 theorem unanimity_empty : unanimity (∅ : Finset ι) = 1 := by
   ext T
   rw [unanimity_of_subset (empty_subset T), Pi.one_apply]
 
-/-- A unanimity game vanishes at the empty coalition exactly when `S` is nonempty. -/
+/-- A unanimity game vanishes at the empty coalition exactly when {lean}`S` is nonempty. -/
 theorem unanimity_apply_empty_eq_zero_iff {S : Finset ι} :
     unanimity S ∅ = 0 ↔ S.Nonempty := by
   rw [unanimity_eq_zero_iff, subset_empty, ← not_nonempty_iff_eq_empty, not_not]
@@ -130,9 +137,9 @@ end Unanimity
 
 section Dividend
 
-/-- The Harsanyi dividend of a coalition `S` in a set function `v`: the alternating sum
-`∑_{R ⊆ S} (-1) ^ (|S| - |R|) v R`, the Möbius transform of `v` on the lattice of finite
-subsets. -/
+/-- The Harsanyi dividend of a coalition {lean}`S` in a set function {lean}`v`: the alternating sum
+$`\sum_{R \subseteq S} (-1)^{|S| - |R|} v R`, the Möbius transform of {lean}`v` on the lattice of
+finite subsets. -/
 def dividend (v : Finset ι → ℝ) (S : Finset ι) : ℝ :=
   ∑ R ∈ S.powerset, (-1) ^ (#S - #R) * v R
 
@@ -140,7 +147,7 @@ def dividend (v : Finset ι → ℝ) (S : Finset ι) : ℝ :=
 theorem dividend_def (v : Finset ι → ℝ) (S : Finset ι) :
     dividend v S = ∑ R ∈ S.powerset, (-1) ^ (#S - #R) * v R := (rfl)
 
-/-- A dividend with the sign written as an integer power acting on `v R`, as in subset
+/-- A dividend with the sign written as an integer power acting on $`v(R)`, as in subset
 inversion. -/
 theorem dividend_eq_sum_zsmul [DecidableEq ι] (v : Finset ι → ℝ) (S : Finset ι) :
     dividend v S = ∑ R ∈ S.powerset, ((-1 : ℤ) ^ #(S \ R)) • v R := by
@@ -200,14 +207,14 @@ theorem eq_dividend_iff_sum_powerset_eq {v d : Finset ι → ℝ} :
   simp_rw [dividend_eq_sum_zsmul, ← sum_subset_eq_iff d v]
   exact forall_congr' fun _ ↦ eq_comm
 
-/-- **Inversion of the dividends.** A set function is the sum of the dividends of the
+/-- *Inversion of the dividends.* A set function is the sum of the dividends of the
 subcoalitions of each coalition. -/
 @[simp]
 theorem sum_powerset_dividend (v : Finset ι → ℝ) (T : Finset ι) :
     ∑ S ∈ T.powerset, dividend v S = v T :=
   eq_dividend_iff_sum_powerset_eq.mp rfl T
 
-/-- The dividends of a unanimity game: `1` at `S` and `0` at every other coalition. -/
+/-- The dividends of a unanimity game: $`1` at {lean}`S` and $`0` at every other coalition. -/
 @[simp]
 theorem dividend_unanimity [DecidableEq ι] (S T : Finset ι) :
     dividend (unanimity S) T = if T = S then 1 else 0 := by
@@ -215,15 +222,15 @@ theorem dividend_unanimity [DecidableEq ι] (S T : Finset ι) :
     eq_dividend_iff_sum_powerset_eq.mpr fun U ↦ by simp [sum_ite_eq', unanimity_apply]
   exact (congrFun h T).symm
 
-/-- The dividends of the constant set function `1`: `1` at the empty coalition and `0` at every
+/-- The dividends of the constant set function $`1`: $`1` at the empty coalition and $`0` at every
 other coalition. -/
 @[simp]
 theorem dividend_one [DecidableEq ι] (T : Finset ι) :
     dividend (1 : Finset ι → ℝ) T = if T = ∅ then 1 else 0 := by
   rw [← unanimity_empty, dividend_unanimity]
 
-/-- The dividends of an additive set function `S ↦ ∑ i ∈ S, a i`: the sum over `T` when `T` has
-one player, and `0` otherwise. -/
+/-- The dividends of an additive set function {lean}`fun S : Finset ι ↦ ∑ i ∈ S, a i`: the sum over
+{lean}`T` when {lean}`T` has one player, and $`0` otherwise. -/
 theorem dividend_finsetSum (a : ι → ℝ) (T : Finset ι) :
     dividend (fun S ↦ ∑ i ∈ S, a i) T = if #T = 1 then ∑ i ∈ T, a i else 0 := by
   have h : (fun T : Finset ι ↦ if #T = 1 then ∑ i ∈ T, a i else 0) =
@@ -233,14 +240,15 @@ theorem dividend_finsetSum (a : ι → ℝ) (T : Finset ι) :
       simp only [Function.Embedding.coeFn_mk, sum_singleton]
   exact (congrFun h T).symm
 
-/-- The dividend of an additive set function `S ↦ ∑ i ∈ S, a i` at `{i}` is `a i`. -/
+/-- The dividend of an additive set function {lean}`fun S : Finset ι ↦ ∑ i ∈ S, a i` at
+{lean}`({i} : Finset ι)` is {lean}`a i`. -/
 @[simp]
 theorem dividend_finsetSum_singleton (a : ι → ℝ) (i : ι) :
     dividend (fun S ↦ ∑ j ∈ S, a j) {i} = a i := by
   rw [dividend_finsetSum, ite_eq_left (card_singleton i), sum_singleton]
 
-/-- A combination of the unanimity games of the subcoalitions of `U`, at a subcoalition `T` of
-`U`, is the sum of the coefficients of the subcoalitions of `T`. -/
+/-- A combination of the unanimity games of the subcoalitions of {lean}`U`, at a subcoalition
+{lean}`T` of {lean}`U`, is the sum of the coefficients of the subcoalitions of {lean}`T`. -/
 theorem sum_powerset_mul_unanimity [DecidableEq ι] (d : Finset ι → ℝ) {T U : Finset ι}
     (hTU : T ⊆ U) : ∑ S ∈ U.powerset, d S * unanimity S T = ∑ S ∈ T.powerset, d S := by
   simp only [unanimity_apply, mul_ite, mul_one, mul_zero]
@@ -258,17 +266,18 @@ theorem sum_smul_unanimity_apply [Fintype ι] [DecidableEq ι] (d : Finset ι �
   rw [← powerset_univ]
   exact sum_powerset_mul_unanimity d (subset_univ T)
 
-/-- **The unanimity basis.** On a finite type of players, a set function is a linear combination
-of the unanimity games with coefficients `d` if and only if `d` is its family of dividends. -/
+/-- *The unanimity basis.* On a finite type of players, a set function is a linear combination of
+the unanimity games with coefficients {lean}`d` if and only if {lean}`d` is its family of dividends.
+-/
 theorem eq_sum_smul_unanimity_iff [Fintype ι] [DecidableEq ι] (v d : Finset ι → ℝ) :
     v = ∑ S, d S • unanimity S ↔ d = dividend v := by
   rw [eq_dividend_iff_sum_powerset_eq, funext_iff]
   exact forall_congr' fun T ↦ by rw [sum_smul_unanimity_apply, eq_comm]
 
-/-- **The unanimity basis of the games.** On a finite type of players, a set function `v` with
-`v ∅ = 0` is a linear combination of the unanimity games of the nonempty coalitions with
-coefficients `d` if and only if `d` agrees with the dividends of `v` on the nonempty
-coalitions. -/
+/-- *The unanimity basis of the games.* On a finite type of players, a set function {lean}`v` with
+$`v \emptyset = 0` is a linear combination of the unanimity games of the nonempty coalitions with
+coefficients {lean}`d` if and only if {lean}`d` agrees with the dividends of {lean}`v` on the
+nonempty coalitions. -/
 theorem eq_sum_nonempty_smul_unanimity_iff [Fintype ι] [DecidableEq ι] {v : Finset ι → ℝ}
     (hv : v ∅ = 0) (d : Finset ι → ℝ) :
     v = ∑ S with S.Nonempty, d S • unanimity S ↔ ∀ S, S.Nonempty → d S = dividend v S := by
@@ -282,13 +291,13 @@ theorem eq_sum_nonempty_smul_unanimity_iff [Fintype ι] [DecidableEq ι] {v : Fi
   · simp [hS, h S hS]
   · simp [not_nonempty_iff_eq_empty.1 hS, hv]
 
-/-- On the subcoalitions `T` of a coalition `U`, a set function is the combination of the
-unanimity games of the subcoalitions of `U` with its dividends as coefficients. -/
+/-- On the subcoalitions {lean}`T` of a coalition {lean}`U`, a set function is the combination of
+the unanimity games of the subcoalitions of {lean}`U` with its dividends as coefficients. -/
 theorem sum_powerset_dividend_mul_unanimity [DecidableEq ι] (v : Finset ι → ℝ)
     {T U : Finset ι} (hTU : T ⊆ U) : ∑ S ∈ U.powerset, dividend v S * unanimity S T = v T :=
   (sum_powerset_mul_unanimity (dividend v) hTU).trans (sum_powerset_dividend v T)
 
-/-- **The dividend criterion.** A set function whose dividends are nonnegative on the coalitions
+/-- *The dividend criterion.* A set function whose dividends are nonnegative on the coalitions
 of at least two players is convex: its negation is submodular. -/
 theorem isSubmodular_neg_of_dividend_nonneg [DecidableEq ι] {v : Finset ι → ℝ}
     (h : ∀ S : Finset ι, 2 ≤ #S → 0 ≤ dividend v S) : IsSubmodular (-v) := by

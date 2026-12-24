@@ -8,23 +8,26 @@ module
 public import TauCeti.FieldTheory.IsCi.Basic
 import Mathlib.FieldTheory.ChevalleyWarning
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite fields are `C₁`
+# Finite fields are $`C_1`
 
 By the Chevalley–Warning theorem, the number of zeros of a polynomial of total degree less than
 the number of variables over a finite field is divisible by the characteristic. A homogeneous
 polynomial of positive degree vanishes at the origin, so when its degree is less than the number
-of variables it has a nonzero zero: every finite field is `C₁`. This is the base case of the
+of variables it has a nonzero zero: every finite field is $`C_1`. This is the base case of the
 Tsen–Lang theorem in positive characteristic.
 
 ## Main results
 
-* `TauCeti.isCi_one_of_finite`: every finite field is `C₁`.
+* {forward}`TauCeti.isCi_one_of_finite`: every finite field is $`C_1`.
 
 ## References
 
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   §97.
 -/
 
@@ -36,8 +39,8 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] [Finite K]
 
-/-- **Finite fields are `C₁`** (Chevalley–Warning): a homogeneous polynomial of positive degree
-`d` in `N > d` variables over a finite field has a nonzero zero. -/
+/-- *Finite fields are $`C_1`* (Chevalley–Warning): a homogeneous polynomial of positive degree
+{lean}`d` in $`N > d` variables over a finite field has a nonzero zero. -/
 theorem isCi_one_of_finite : IsCi 1 K := by
   classical
   refine isCi_iff.mpr fun N d f hd hf hN ↦ ?_

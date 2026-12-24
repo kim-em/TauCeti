@@ -11,48 +11,54 @@ public import Mathlib.RingTheory.Algebraic.Defs
 import TauCeti.Algebra.Order.Ring.Ordering.Semireal
 import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 import TauCeti.FieldTheory.RealClosure.OddExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Real closed fields are the maximal real fields
 
-A field `R` is real closed exactly when `-1` is not a sum of squares in `R` and `R` has no proper
-algebraic extension in which `-1` is not a sum of squares
-(`TauCeti.RealClosure.isRealClosed_iff_isSemireal_and_maximal`). This is the definition of real
-closed fields used by Artin and Schreier, and by Bochnak–Coste–Roy and Prestel–Delzell; Mathlib's
-`IsRealClosed` characterizes real closed fields among semireal fields by squares and roots of
-odd-degree polynomials.
+A field $`R` is real closed exactly when $`-1` is not a sum of squares in $`R` and $`R` has no
+proper algebraic extension in which $`-1` is not a sum of squares
+({forward}`TauCeti.RealClosure.isRealClosed_iff_isSemireal_and_maximal`). This is the definition of
+real closed fields used by Artin and Schreier, and by Bochnak–Coste–Roy and Prestel–Delzell;
+Mathlib's {name}`IsRealClosed` characterizes real closed fields among semireal fields by squares and
+roots of odd-degree polynomials.
 
-For the forward direction (`TauCeti.RealClosure.algebraMap_surjective_of_not_isSquare_neg_one`),
-let `L` be an algebraic extension of a real closed field `R` in which `-1` is not a square, for
-instance a semireal one. It embeds over `R` into the field `R[i] = QuadraticAlgebra R (-1) 0`,
-which is algebraically closed by `TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`. If the image
-of some `x` had a nonzero imaginary part `b`, then `x` minus its real part would square to `-b²`,
-making `-1` a square in `L`. So every imaginary part vanishes, and the image of `L` lies in `R`.
+For the forward direction
+({forward}`TauCeti.RealClosure.algebraMap_surjective_of_not_isSquare_neg_one`), let $`L` be an
+algebraic extension of a real closed field $`R` in which $`-1` is not a square, for instance a
+semireal one. It embeds over $`R` into the field $`R[i]` =
+{forward_lean (ns := TauCeti.RealClosure)}`QuadraticAlgebra R (-1) 0`, which is algebraically closed
+by {name}`TauCeti.RealClosure.isAlgClosed_quadraticAlgebra`. If the image of some $`x` had a nonzero
+imaginary part $`b`, then $`x` minus its real part would square to $`-b^2`, making $`-1` a square in
+$`L`. So every imaginary part vanishes, and the image of $`L` lies in $`R`.
 
-For the converse (`TauCeti.RealClosure.isRealClosed_of_forall_algebraMap_surjective`), a semireal
-field carries a compatible linear order. A nonnegative element `c` which is not a square gives the
-proper extension `R(√c) = QuadraticAlgebra R c 0`, ordered compatibly with `R` by
-`QuadraticAlgebra.exists_linearOrder`. An irreducible polynomial `q` of odd degree without a root
-gives the proper extension `AdjoinRoot q`, ordered compatibly with `R` by
-`AdjoinRoot.exists_linearOrder`. Both are therefore semireal, so maximality excludes them.
+For the converse ({forward}`TauCeti.RealClosure.isRealClosed_of_forall_algebraMap_surjective`), a
+semireal field carries a compatible linear order. A nonnegative element $`c` which is not a square
+gives the proper extension $`R(\sqrt{c})` =
+{forward_lean (ns := TauCeti.RealClosure)}`QuadraticAlgebra R c 0`, ordered compatibly with $`R` by
+{name}`QuadraticAlgebra.exists_linearOrder`. An irreducible polynomial $`q` of odd degree without a
+root gives the proper extension {name}`AdjoinRoot` of $`q`, ordered compatibly with $`R` by
+{name}`AdjoinRoot.exists_linearOrder`. Both are therefore semireal, so maximality excludes them.
 
 ## Main results
 
-* `TauCeti.RealClosure.algebraMap_surjective_of_not_isSquare_neg_one`: an algebraic extension of
-  a real closed field in which `-1` is not a square is the field itself.
-* `TauCeti.RealClosure.isRealClosed_of_forall_algebraMap_surjective`: a semireal field without a
-  proper semireal finite extension is real closed.
-* `TauCeti.RealClosure.isRealClosed_iff_isSemireal_and_maximal`: the Artin–Schreier
+* {forward}`TauCeti.RealClosure.algebraMap_surjective_of_not_isSquare_neg_one`: an algebraic
+  extension of a real closed field in which $`-1` is not a square is the field itself.
+* {forward}`TauCeti.RealClosure.isRealClosed_of_forall_algebraMap_surjective`: a semireal field
+  without a proper semireal finite extension is real closed.
+* {forward}`TauCeti.RealClosure.isRealClosed_iff_isSemireal_and_maximal`: the Artin–Schreier
   characterization of real closed fields as the maximal real fields.
 
 ## References
 
-* E. Artin and O. Schreier, *Algebraische Konstruktion reeller Körper*, Abh. Math. Sem. Univ.
+* E. Artin and O. Schreier, _Algebraische Konstruktion reeller Körper_, Abh. Math. Sem. Univ.
   Hamburg 5 (1927), 85–99.
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Theorem 2.11, a ⇔ d.
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Definition 1.2.1 and
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Definition 1.2.1 and
   Theorem 1.2.2.
-* A. Prestel, C. N. Delzell, *Positive Polynomials*, Definition 1.2.8 and Theorem 1.2.10.
+* A. Prestel, C. N. Delzell, _Positive Polynomials_, Definition 1.2.8 and Theorem 1.2.10.
 -/
 
 public section
@@ -65,7 +71,7 @@ universe u
 
 variable {R : Type u} [Field R]
 
-/-- An algebraic extension of a real closed field in which `-1` is not a square is the field
+/-- An algebraic extension of a real closed field in which $`-1` is not a square is the field
 itself: the algebra map is surjective. -/
 theorem algebraMap_surjective_of_not_isSquare_neg_one [IsRealClosed R] (L : Type*) [Field L]
     [Algebra R L] [Algebra.IsAlgebraic R L] (h : ¬IsSquare (-1 : L)) :
@@ -94,8 +100,8 @@ theorem algebraMap_surjective_of_not_isSquare_neg_one [IsRealClosed R] (L : Type
       field_simp
     exact (h ⟨_, hneg⟩).elim
 
-/-- A field in which `-1` is not a sum of squares, and which has no proper finite extension (in its
-own universe) in which `-1` is not a sum of squares, is real closed. -/
+/-- A field in which $`-1` is not a sum of squares, and which has no proper finite extension (in its
+own universe) in which $`-1` is not a sum of squares, is real closed. -/
 theorem isRealClosed_of_forall_algebraMap_surjective [IsSemireal R]
     (h : ∀ (L : Type u) [Field L] [Algebra R L] [FiniteDimensional R L] [IsSemireal L],
       Function.Surjective (algebraMap R L)) :
@@ -118,9 +124,10 @@ theorem isRealClosed_of_forall_algebraMap_surjective [IsSemireal R]
     refine ⟨r, IsRoot.dvd (isRoot_of_aeval_algebraMap_eq_zero (S := AdjoinRoot q) ?_) hqf⟩
     rw [hr, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
 
-/-- **Artin–Schreier.** A field `R` is real closed if and only if `-1` is not a sum of squares in
-`R` and every algebraic extension of `R` in which `-1` is not a sum of squares is `R` itself, that
-is, `R` is a maximal real field. The extensions range over fields in the universe of `R`. -/
+/-- *Artin–Schreier.* A field {lean}`R` is real closed if and only if $`-1` is not a sum of squares
+in {lean}`R` and every algebraic extension of {lean}`R` in which $`-1` is not a sum of squares is
+{lean}`R` itself, that is, {lean}`R` is a maximal real field. The extensions range over fields in
+the universe of {lean}`R`. -/
 theorem isRealClosed_iff_isSemireal_and_maximal :
     IsRealClosed R ↔ IsSemireal R ∧
       ∀ (L : Type u) [Field L] [Algebra R L], Algebra.IsAlgebraic R L → IsSemireal L →

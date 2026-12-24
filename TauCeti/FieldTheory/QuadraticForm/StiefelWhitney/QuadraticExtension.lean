@@ -15,75 +15,89 @@ import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.Kummer.Value
 import TauCeti.FieldTheory.Separable.PrimeDegree
 import TauCeti.NumberTheory.HilbertSymbol.ExtensionNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stiefel–Whitney classes of the trace forms of a quadratic extension
 
-Let `K` be a field in which `2` is invertible and let `L = K(x)` be a quadratic extension with
-`x ∉ K` and `x² = d ∈ Kˣ`. For `a ∈ Lˣ` write `Tr_*⟨a⟩` for the twisted trace form
-`y ↦ Tr_{L/K}(a y²)` on `L` regarded as a `K`-space, and `(c) ∈ H¹(G_K, 𝔽₂)` for the Kummer class
-of `c ∈ Kˣ`. This file evaluates the Stiefel–Whitney classes of these forms in degrees one and
-two:
+Let $`K` be a field in which $`2` is invertible and let $`L = K(x)` be a quadratic extension with
+$`x \notin K` and $`x^2 = d \in K^x`. For $`a \in L^x` write $`\operatorname{Tr}_*\langle a\rangle`
+for the twisted trace form $`y \mapsto \operatorname{Tr}_{L/K}(a y^2)` on $`L` regarded as a
+$`K`-space, and $`(c) \in H^1(G_K, \mathbb{F}_2)` for the Kummer class of $`c \in K^x`. This file
+evaluates the Stiefel–Whitney classes of these forms in degrees one and two:
 
-```text
+```
 w₁(Tr_*⟨1⟩) = (d),        w₂(Tr_*⟨1⟩) = (2) ∪ (d),
 w₂(Tr_*⟨a⟩) = (Tr a) ∪ (−d · N a)   if Tr a ≠ 0,
 w₂(Tr_*⟨a⟩) = 0                     if Tr a = 0.
 ```
 
-The trace form is `⟨2, 2d⟩` (`TauCeti.equivalent_traceTransfer_sq_weightedSumSquares_of_sq`), and
-`(2) ∪ (2) = 0` because `2 = 2² − 2 · 1²`. If `Tr a ≠ 0`, Kahn's basis `(1, x / a)` gives
-`Tr_*⟨a⟩ ≅ ⟨Tr a, d · Tr a / N a⟩`
-(`TauCeti.equivalent_traceTransfer_smul_sq_weightedSumSquares_of_sq`), and
-`(t) ∪ (d t / N) = (t) ∪ (−d N) + (t) ∪ (−t) = (t) ∪ (−d N)`, because `d t / N` and
-`(−d N)(−t)` differ by the square `N²` and `(t) ∪ (−t) = 0`. If `Tr a = 0`, the form is the
-hyperbolic plane (`TauCeti.equivalent_traceTransfer_smul_sq_hyperbolicPlane`).
+The trace form is $`\langle2, 2d\rangle`
+({name}`TauCeti.equivalent_traceTransfer_sq_weightedSumSquares_of_sq`), and $`(2) \cup (2) = 0`
+because $`2 = 2^2 - 2 \cdot 1^2`. If $`\operatorname{Tr} a \ne 0`, Kahn's basis $`(1, x / a)` gives
+$`\operatorname{Tr}_*\langle a\rangle \cong \langle \operatorname{Tr} a, d \cdot \operatorname{Tr} a / N a\rangle`
+({name}`TauCeti.equivalent_traceTransfer_smul_sq_weightedSumSquares_of_sq`), and
+$`(t) \cup (d t / N) = (t) \cup (-d N) + (t) \cup (-t) = (t) \cup (-d N)`, because $`d t / N` and
+$`(-d N)(-t)` differ by the square $`N^2` and $`(t) \cup (-t) = 0`. If $`\operatorname{Tr} a = 0`,
+the form is the hyperbolic plane ({name}`TauCeti.equivalent_traceTransfer_smul_sq_hyperbolicPlane`).
 
-Finally, for a `K`-embedding `σ` of `L` into a separable closure of `K`, the cross term
-`w₁(Tr_*⟨1⟩) ∪ cor (a)` vanishes: it is `(d) ∪ (N a)`, and `N a = u² − d v²`.
+Finally, for a $`K`-embedding $`\sigma` of $`L` into a separable closure of $`K`, the cross term
+$`w_1(\operatorname{Tr}_*\langle 1\rangle) \cup \operatorname{cor}(a)` vanishes: it is
+$`(d) \cup (N a)`, and $`N a = u^2 - d v^2`.
 
-Together with the value of the Evens norm `N^{Ev}((a))` on the Kummer class of `a`, which is
-`(Tr a) ∪ (−d · N a) + (2) ∪ (d)`, and `(2) ∪ (d)` at trace zero
-(`TauCeti.galoisEvens2_kummerClass`, `TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`), these
-give Kahn's relative Stiefel–Whitney formula in degree two,
+Together with the value of the Evens norm $`N^{\mathrm{Ev}}((a))` on the Kummer class of $`a`, which
+is $`(\operatorname{Tr} a) \cup (-d \cdot N a) + (2) \cup (d)`, and $`(2) \cup (d)` at trace zero
+({name}`TauCeti.galoisEvens2_kummerClass`,
+{name}`TauCeti.galoisEvens2_kummerClass_of_trace_eq_zero`), these give Kahn's relative
+Stiefel–Whitney formula in degree two,
 
-```text
+```
 w₂(Tr_*⟨a⟩) = w₂(Tr_*⟨1⟩) + N^{Ev}((a)) + w₁(Tr_*⟨1⟩) ∪ cor (a),
 ```
 
-on the trace forms of an arbitrary quadratic extension `L/K`
-(`TauCeti.sw2Class_formClass_traceTransfer_smul_sq`). Its degree-one companion
-`w₁(Tr_*⟨a⟩) = w₁(Tr_*⟨1⟩) + cor (a)` holds for every finite extension
-(`TauCeti.sw1Class_formClass_traceTransfer_smul_sq`).
+on the trace forms of an arbitrary quadratic extension $`L/K`
+({forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq`). Its degree-one companion
+$`w_1(\operatorname{Tr}_*\langle a\rangle) = w_1(\operatorname{Tr}_*\langle 1\rangle) + \operatorname{cor}(a)`
+holds for every finite extension
+({name (scope := "TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Transfer")}`TauCeti.sw1Class_formClass_traceTransfer_smul_sq`).
 
-Read on diagonal presentations `Tr_*⟨1⟩ ≅ ⟨t₁, …, tₘ⟩` and `Tr_*⟨a⟩ ≅ ⟨b₁, …, bₙ⟩`, the formula
-is an identity between the classes of the tuples `t` and `b`
-(`TauCeti.sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer`), the shape in which it is
-applied to an explicit diagonalization over a fixed base field. Its degree-one companion is
-`TauCeti.sw1_eq_add_galoisCor_of_equivalent_traceTransfer`.
+Read on diagonal presentations
+$`\operatorname{Tr}_*\langle 1\rangle \cong \langle t_1, \ldots, t_m\rangle` and
+$`\operatorname{Tr}_*\langle a\rangle \cong \langle b_1, \ldots, b_n\rangle`, the formula is an
+identity between the classes of the tuples $`t` and $`b`
+({forward}`TauCeti.sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer`), the shape in which
+it is applied to an explicit diagonalization over a fixed base field. Its degree-one companion is
+{name (scope := "TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Transfer")}`TauCeti.sw1_eq_add_galoisCor_of_equivalent_traceTransfer`.
 
 ## Main results
 
-* `TauCeti.sw1Class_formClass_traceTransfer_sq_of_sq`: `w₁(Tr_*⟨1⟩) = (d)`.
-* `TauCeti.sw2Class_formClass_traceTransfer_sq_of_sq`: `w₂(Tr_*⟨1⟩) = (2) ∪ (d)`.
-* `TauCeti.sw2Class_formClass_traceTransfer_smul_sq_of_sq`: for `Tr a ≠ 0`,
-  `w₂(Tr_*⟨a⟩) = (Tr a) ∪ (−d · N a)`.
-* `TauCeti.sw2Class_formClass_traceTransfer_smul_sq_of_trace_eq_zero`: for `Tr a = 0`,
-  `w₂(Tr_*⟨a⟩) = 0`.
-* `TauCeti.cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero`:
-  `w₁(Tr_*⟨1⟩) ∪ cor (a) = 0`.
-* `TauCeti.sw2Class_formClass_traceTransfer_smul_sq_eq_add_galoisEvens`:
-  `w₂(Tr_*⟨a⟩) = w₂(Tr_*⟨1⟩) + N^{Ev}((a))`.
-* `TauCeti.sw2Class_formClass_traceTransfer_smul_sq`: **the relative Stiefel–Whitney formula in
-  degree two**, `w₂(Tr_*⟨a⟩) = w₂(Tr_*⟨1⟩) + N^{Ev}((a)) + w₁(Tr_*⟨1⟩) ∪ cor (a)`.
-* `TauCeti.sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer`: the same formula on
-  diagonal presentations of the trace forms, `w₂(b) = w₂(t) + N^{Ev}((a)) + w₁(t) ∪ cor (a)`.
+* {forward}`TauCeti.sw1Class_formClass_traceTransfer_sq_of_sq`:
+  $`w_1(\operatorname{Tr}_*\langle 1\rangle) = (d)`.
+* {forward}`TauCeti.sw2Class_formClass_traceTransfer_sq_of_sq`:
+  $`w_2(\operatorname{Tr}_*\langle 1\rangle) = (2) \cup (d)`.
+* {forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq_of_sq`: for
+  $`\operatorname{Tr} a \ne 0`,
+  $`w_2(\operatorname{Tr}_*\langle a\rangle) = (\operatorname{Tr} a) \cup (-d \cdot N a)`.
+* {forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq_of_trace_eq_zero`: for
+  $`\operatorname{Tr} a = 0`, $`w_2(\operatorname{Tr}_*\langle a\rangle) = 0`.
+* {forward}`TauCeti.cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero`:
+  $`w_1(\operatorname{Tr}_*\langle 1\rangle) \cup \operatorname{cor}(a) = 0`.
+* {forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq_eq_add_galoisEvens`:
+  $`w_2(\operatorname{Tr}_*\langle a\rangle) = w_2(\operatorname{Tr}_*\langle 1\rangle) + N^{\mathrm{Ev}}((a))`.
+* {forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq`: *the relative Stiefel–Whitney formula
+  in degree two*,
+  $`w_2(\operatorname{Tr}_*\langle a\rangle) = w_2(\operatorname{Tr}_*\langle 1\rangle) + N^{\mathrm{Ev}}((a)) + w_1(\operatorname{Tr}_*\langle 1\rangle) \cup \operatorname{cor}(a)`.
+* {forward}`TauCeti.sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer`: the same formula on
+  diagonal presentations of the trace forms,
+  $`w_2(b) = w_2(t) + N^{\mathrm{Ev}}((a)) + w_1(t) \cup \operatorname{cor}(a)`.
 
 ## References
 
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1 and Théorème 2.
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1 and Théorème 2.
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676.
 -/
 
@@ -104,8 +118,8 @@ section CommRing
 variable [CommRing L] [Algebra K L] [FiniteDimensional K L] {x : L} {d : Kˣ}
 
 omit [FiniteDimensional K L] in
-/-- The trace form `Tr_*⟨1⟩` of a quadratic algebra generated by a square root of `d` is the
-diagonal form `⟨2, 2d⟩` with unit coefficients. -/
+/-- The trace form $`\operatorname{Tr}_*\langle 1\rangle` of a quadratic algebra generated by a
+square root of {lean}`d` is the diagonal form $`\langle2, 2d\rangle` with unit coefficients. -/
 private theorem equivalent_traceTransfer_sq_unitOfInvertible (hfin : Module.finrank K L = 2)
     (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L (d : K)) :
     ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Equivalent
@@ -115,8 +129,9 @@ private theorem equivalent_traceTransfer_sq_unitOfInvertible (hfin : Module.finr
   ext i
   fin_cases i <;> simp
 
-/-- **The first Stiefel–Whitney class of the trace form of a quadratic algebra**: if `L` is
-generated over `K` by a square root `x ∉ K` of `d`, then `w₁(Tr_*⟨1⟩) = (d)`. -/
+/-- *The first Stiefel–Whitney class of the trace form of a quadratic algebra*: if {lean}`L` is
+generated over {lean}`K` by a square root $`x \notin K` of {lean}`d`, then
+$`w_1(\operatorname{Tr}_*\langle 1\rangle) = (d)`. -/
 theorem sw1Class_formClass_traceTransfer_sq_of_sq (hfin : Module.finrank K L = 2)
     (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L (d : K))
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate) :
@@ -126,9 +141,11 @@ theorem sw1Class_formClass_traceTransfer_sq_of_sq (hfin : Module.finrank K L = 2
     kummerClass_eq_kummerClass_iff_isSquare_mul]
   exact ⟨unitOfInvertible 2 * d, by ac_rfl⟩
 
-/-- **The second Stiefel–Whitney class of the trace form of a quadratic algebra**: if `L` is
-generated over `K` by a square root `x ∉ K` of `d`, then `w₂(Tr_*⟨1⟩) = (2) ∪ (d)`. Indeed
-`Tr_*⟨1⟩ ≅ ⟨2, 2d⟩`, and `(2) ∪ (2) = 0` because `2 = 2² − 2 · 1²`. -/
+/-- *The second Stiefel–Whitney class of the trace form of a quadratic algebra*: if {lean}`L` is
+generated over {lean}`K` by a square root $`x \notin K` of {lean}`d`, then
+$`w_2(\operatorname{Tr}_*\langle 1\rangle) = (2) \cup (d)`. Indeed
+$`\operatorname{Tr}_*\langle 1\rangle \cong \langle 2, 2d\rangle`, and $`(2) \cup (2) = 0` because
+$`2 = 2^2 - 2 \cdot 1^2`. -/
 theorem sw2Class_formClass_traceTransfer_sq_of_sq (hfin : Module.finrank K L = 2)
     (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L (d : K))
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate) :
@@ -147,9 +164,10 @@ section Field
 
 variable [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **The second Stiefel–Whitney class of a twisted trace form, by Kahn's basis**: let `L` be
-generated over `K` by a square root `x ∉ K` of `d`, and let `a ∈ Lˣ` have nonzero trace `t`. Then
-`w₂(Tr_*⟨a⟩) = (t) ∪ (−d · N a)`. -/
+/-- *The second Stiefel–Whitney class of a twisted trace form, by Kahn's basis*: let {lean}`L` be
+generated over {lean}`K` by a square root $`x \notin K` of {lean}`d`, and let $`a \in L^x` have
+nonzero trace {lean}`t`. Then $`w_2(\operatorname{Tr}_*\langle a\rangle) = (t) \cup (-d \cdot N a)`.
+-/
 theorem sw2Class_formClass_traceTransfer_smul_sq_of_sq (hfin : Module.finrank K L = 2) {x : L}
     {d : Kˣ} (hx : x ∉ Set.range (algebraMap K L)) (hx2 : x ^ 2 = algebraMap K L (d : K))
     (a : Lˣ) {t : Kˣ} (ht : (t : K) = Algebra.trace K L a)
@@ -174,9 +192,9 @@ theorem sw2Class_formClass_traceTransfer_smul_sq_of_sq (hfin : Module.finrank K 
   simp only [sw2_fin_two, Matrix.cons_val_zero, Matrix.cons_val_one, hsq, map_add,
     cup_kummerClass_neg_self, add_zero]
 
-/-- **The second Stiefel–Whitney class of a twisted trace form at trace zero**: if `L/K` is a
-quadratic extension and `a ∈ Lˣ` has trace zero, then `Tr_*⟨a⟩` is the hyperbolic plane, so
-`w₂(Tr_*⟨a⟩) = 0`. -/
+/-- *The second Stiefel–Whitney class of a twisted trace form at trace zero*: if $`L/K` is a
+quadratic extension and $`a \in L^x` has trace zero, then $`\operatorname{Tr}_*\langle a\rangle` is
+the hyperbolic plane, so $`w_2(\operatorname{Tr}_*\langle a\rangle) = 0`. -/
 theorem sw2Class_formClass_traceTransfer_smul_sq_of_trace_eq_zero
     (hfin : Module.finrank K L = 2) (a : Lˣ) (htr : Algebra.trace K L a = 0)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate) :
@@ -185,10 +203,12 @@ theorem sw2Class_formClass_traceTransfer_smul_sq_of_trace_eq_zero
       (equivalent_traceTransfer_smul_sq_hyperbolicPlane hfin a.ne_zero htr),
     formClass_hyperbolicPlane, sw2Class_hyperbolicClass]
 
-/-- **The cross term of the relative Stiefel–Whitney formula vanishes for a quadratic
-extension**: if `L` is generated over `K` by a square root `x ∉ K` of `d`, as every quadratic
-extension is, then `w₁(Tr_*⟨1⟩) ∪ cor (a) = (d) ∪ (N a) = 0` for every `a ∈ Lˣ`, with
-corestriction taken along any `K`-embedding `σ` of `L` into a separable closure of `K`. -/
+/-- *The cross term of the relative Stiefel–Whitney formula vanishes for a quadratic extension*: if
+{lean}`L` is generated over {lean}`K` by a square root $`x \notin K` of $`d`, as every quadratic
+extension is, then
+$`w_1(\operatorname{Tr}_*\langle 1\rangle) \cup \operatorname{cor}(a) = (d) \cup (N a) = 0` for
+every $`a \in L^x`, with corestriction taken along any {lean}`K`-embedding {lean}`σ` of {lean}`L`
+into a separable closure of {lean}`K`. -/
 theorem cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero [Invertible (2 : L)]
     (σ : L →ₐ[K] SeparableClosure K) (hfin : Module.finrank K L = 2)
     (h1 : ((QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate) (a : Lˣ) :
@@ -199,17 +219,18 @@ theorem cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero [Invertible (2
     cup_kummerClass_eq_zero_iff_hilbertSymbol_eq_one]
   exact hilbertSymbol_normUnits_eq_one ⟨x, by rw [← hx2, _root_.sq]⟩ a
 
-/-- **The Evens norm is the change of `w₂` under twisting the trace form**: for a quadratic
-extension `L/K` and `a ∈ Lˣ`,
+/-- *The Evens norm is the change of $`w_2` under twisting the trace form*: for a quadratic
+extension $`L/K` and $`a \in L^x`,
 
-```text
+```
 w₂(Tr_*⟨a⟩) = w₂(Tr_*⟨1⟩) + N^{Ev}((a)),
 ```
 
-where the Evens norm is taken along any `K`-embedding `σ` of `L` into a separable closure of `K`.
-This is the relative formula `TauCeti.sw2Class_formClass_traceTransfer_smul_sq` without its
-cross term `w₁(Tr_*⟨1⟩) ∪ cor (a)`, which vanishes for a quadratic extension
-(`TauCeti.cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero`). -/
+where the Evens norm is taken along any {lean}`K`-embedding {lean}`σ` of {lean}`L` into a separable
+closure of {lean}`K`. This is the relative formula
+{forward}`TauCeti.sw2Class_formClass_traceTransfer_smul_sq` without its cross term
+$`w_1(\operatorname{Tr}_*\langle 1\rangle) \cup \operatorname{cor}(a)`, which vanishes for a
+quadratic extension ({name}`TauCeti.cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero`). -/
 theorem sw2Class_formClass_traceTransfer_smul_sq_eq_add_galoisEvens [Invertible (2 : L)]
     (σ : L →ₐ[K] SeparableClosure K) (hfin : Module.finrank K L = 2) (a : Lˣ)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate)
@@ -235,17 +256,18 @@ theorem sw2Class_formClass_traceTransfer_smul_sq_eq_add_galoisEvens [Invertible 
       galoisEvens2_kummerClass σ hfin d hx hx2 a (Units.mk0 _ htr) rfl, hN, ← add_assoc,
       add_right_comm, h2d, zero_add]
 
-/-- **The relative Stiefel–Whitney formula in degree two, on the trace forms themselves** (Kahn,
-Théorème 2 in degree two): for a quadratic extension `L/K`, which is separable as `2` is
-invertible, and `a ∈ Lˣ` with Kummer class `(a) ∈ H¹(G_L, 𝔽₂)`,
+/-- *The relative Stiefel–Whitney formula in degree two, on the trace forms themselves* (Kahn,
+Théorème 2 in degree two): for a quadratic extension $`L/K`, which is separable as $`2` is
+invertible, and $`a \in L^x` with Kummer class $`(a) \in H^1(G_L, \mathbb{F}_2)`,
 
-```text
+```
 w₂(Tr_*⟨a⟩) = w₂(Tr_*⟨1⟩) + N^{Ev}((a)) + w₁(Tr_*⟨1⟩) ∪ cor (a),
 ```
 
-where the Evens norm `N^{Ev}` and the corestriction `cor` are taken along any `K`-embedding `σ`
-of `L` into a separable closure of `K`. The two sides are the classes of the regular forms
-`y ↦ Tr_{L/K}(a y²)` and `y ↦ Tr_{L/K}(y²)` on `L`; their regularity is a hypothesis. -/
+where the Evens norm $`N^{\mathrm{Ev}}` and the corestriction $`\operatorname{cor}` are taken along
+any {lean}`K`-embedding {lean}`σ` of {lean}`L` into a separable closure of {lean}`K`. The two sides
+are the classes of the regular forms $`y \mapsto \operatorname{Tr}_{L/K}(a y^2)` and
+$`y \mapsto \operatorname{Tr}_{L/K}(y^2)` on {lean}`L`; their regularity is a hypothesis. -/
 theorem sw2Class_formClass_traceTransfer_smul_sq [Invertible (2 : L)]
     (σ : L →ₐ[K] SeparableClosure K) (hfin : Module.finrank K L = 2) (a : Lˣ)
     (ha : (((a : L) • QuadraticMap.sq (R := L) (A := L)).traceTransfer K).Nondegenerate)
@@ -257,12 +279,14 @@ theorem sw2Class_formClass_traceTransfer_smul_sq [Invertible (2 : L)]
   rw [cup_sw1Class_formClass_traceTransfer_sq_galoisCor_eq_zero σ hfin h1, add_zero,
     sw2Class_formClass_traceTransfer_smul_sq_eq_add_galoisEvens σ hfin a ha h1]
 
-/-- **The relative Stiefel–Whitney formula in degree two, on diagonal presentations of the trace
-forms**: for a quadratic extension `L/K` and `a ∈ Lˣ`, if `Tr_*⟨1⟩ ≅ ⟨t₁, …, tₘ⟩` and
-`Tr_*⟨a⟩ ≅ ⟨b₁, …, bₙ⟩`, then `w₂(b) = w₂(t) + N^{Ev}((a)) + w₁(t) ∪ cor (a)`, with the Evens
-norm and the corestriction taken along any `K`-embedding `σ` of `L` into a separable closure of
-`K`. No regularity hypothesis is needed: isometry with a diagonal form with unit coefficients
-already makes both trace forms regular. -/
+/-- *The relative Stiefel–Whitney formula in degree two, on diagonal presentations of the trace
+forms*: for a quadratic extension $`L/K` and $`a \in L^x`, if
+$`\operatorname{Tr}_*\langle 1\rangle \cong \langle t_1, \ldots, t_m\rangle` and
+$`\operatorname{Tr}_*\langle a\rangle \cong \langle b_1, \ldots, b_n\rangle`, then
+$`w_2(b) = w_2(t) + N^{\mathrm{Ev}}((a)) + w_1(t) \cup \operatorname{cor}(a)`, with the Evens norm
+and the corestriction taken along any {lean}`K`-embedding {lean}`σ` of {lean}`L` into a separable
+closure of {lean}`K`. No regularity hypothesis is needed: isometry with a diagonal form with unit
+coefficients already makes both trace forms regular. -/
 theorem sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer [Invertible (2 : L)]
     (σ : L →ₐ[K] SeparableClosure K) (hfin : Module.finrank K L = 2) (a : Lˣ) {m n : ℕ}
     {t : Fin m → Kˣ} {b : Fin n → Kˣ}

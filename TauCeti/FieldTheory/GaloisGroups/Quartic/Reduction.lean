@@ -8,13 +8,15 @@ module
 public import TauCeti.FieldTheory.GaloisGroups.Quartic.Examples
 public import TauCeti.FieldTheory.GaloisGroups.Reduction
 
+set_option doc.verso true
+
 /-!
 # The eighth cyclotomic polynomial modulo primes
 
-The Galois group of `X⁴ + 1` has label `4T2`: it is the Klein four-group, acting on the four
+The Galois group of $`X^4 + 1` has label $`4T_2`: it is the Klein four-group, acting on the four
 roots by even permutations. An irreducible reduction modulo a prime would give a four-cycle in
-this action, which is odd. Thus `X⁴ + 1` is reducible modulo every prime, even though it is
-irreducible over `ℚ`.
+this action, which is odd. Thus $`X^4 + 1` is reducible modulo every prime, even though it is
+irreducible over $`\mathbb{Q}`.
 -/
 
 public section
@@ -29,8 +31,8 @@ local instance quarticFactSplitsSplittingField (f : ℚ[X]) :
     Fact ((f.map (algebraMap ℚ f.SplittingField)).Splits) :=
   ⟨SplittingField.splits f⟩
 
-/-- The eighth cyclotomic polynomial `X⁴ + 1` becomes reducible modulo every prime. Its
-Galois action over `ℚ` has label `4T2`, so every induced permutation is even, whereas an
+/-- The eighth cyclotomic polynomial $`X^4 + 1` becomes reducible modulo every prime. Its
+Galois action over $`\mathbb{Q}` has label $`4T_2`, so every induced permutation is even, whereas an
 irreducible reduction would exhibit an odd four-cycle. -/
 @[simp]
 theorem not_irreducible_X_pow_four_add_one (p : ℕ) [Fact p.Prime] :

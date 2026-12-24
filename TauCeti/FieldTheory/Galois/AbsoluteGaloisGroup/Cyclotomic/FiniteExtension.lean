@@ -20,13 +20,13 @@ set_option doc.verso true
 
 Let $`L/K` be a finite extension embedded in a separable closure $`K^s` by $`\sigma`. The absolute
 Galois group $`G_L` is identified with the open subgroup of $`G_K` fixing $`\sigma(L)`, and
-`absoluteGaloisGroupExtend K L σ : G_L →* G_K` is the resulting embedding. Since $`G_L` acts on the
-roots of unity of $`L^s = K^s` through this embedding, the $`p`-adic cyclotomic character of $`G_L`
-is the restriction of that of $`G_K`:
+the resulting embedding is the group homomorphism
+$`\operatorname{absoluteGaloisGroupExtend}(K, L, \sigma) : G_L \to G_K`
+({name (full := TauCeti.absoluteGaloisGroupExtend)}`absoluteGaloisGroupExtend`). Since $`G_L` acts
+on the roots of unity of $`L^s = K^s` through this embedding, the $`p`-adic cyclotomic character of
+$`G_L` is the restriction of that of $`G_K`:
 
-```
-χ_K (absoluteGaloisGroupExtend K L σ τ) = χ_L τ.
-```
+$$`\chi_K(\operatorname{absoluteGaloisGroupExtend}(K, L, \sigma)(\tau)) = \chi_L(\tau).`
 
 This is the comparison through which a statement about the cyclotomic character of $`G_K`, such as
 its value on the image of a local Artin symbol, passes to finite extensions of $`K` by norm

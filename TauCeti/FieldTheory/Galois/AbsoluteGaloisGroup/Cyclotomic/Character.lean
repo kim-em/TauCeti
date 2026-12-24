@@ -27,10 +27,11 @@ set_option doc.verso true
 /-!
 # The cyclotomic character of an absolute Galois group
 
-The character {forward}`TauCeti.localCyclotomicCharacter` of $`p` and $`K` records the action of
-`Field.absoluteGaloisGroup K` on roots of unity of $`p`-power order in an algebraic closure. It is
-Mathlib's cyclotomic character restricted from ring automorphisms to the Galois group. The pointwise
-equation fixes this choice of character for later arithmetic comparisons. Its bundled form
+The character {forward}`TauCeti.localCyclotomicCharacter` of $`p` and $`K` records the action of the
+absolute Galois group {name}`Field.absoluteGaloisGroup` of $`K` on roots of unity of $`p`-power
+order in an algebraic closure. It is Mathlib's cyclotomic character restricted from ring
+automorphisms to the Galois group. The pointwise equation fixes this choice of character
+for later arithmetic comparisons. Its bundled form
 {forward}`TauCeti.continuousLocalCyclotomicCharacter` of $`p` and $`K` is the continuous
 homomorphism that the twisted coefficients
 {name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist")}`TauCeti.ZModTwist` and
@@ -51,7 +52,7 @@ the $`N`-th roots of unity, with its power equation, its uniqueness, continuity 
 topology, its open kernel (the fixing subgroup of $`K(\zeta)` for a primitive $`N`-th root of unity
 $`\zeta`), compatibility with reduction to a divisor of $`N`, and surjectivity when the $`N`-th
 cyclotomic polynomial is irreducible over $`K`. For $`N = p^k` it is the reduction of
-`localCyclotomicCharacter p K` modulo $`p^k`
+{forward}`TauCeti.localCyclotomicCharacter` of $`p` and $`K` modulo $`p^k`
 ({forward (full := TauCeti.toZModPow_localCyclotomicCharacter)}`toZModPow_localCyclotomicCharacter`,
 and on units
 {forward (full := TauCeti.unitsToZModPow_comp_localCyclotomicCharacter)}`unitsToZModPow_comp_localCyclotomicCharacter`).

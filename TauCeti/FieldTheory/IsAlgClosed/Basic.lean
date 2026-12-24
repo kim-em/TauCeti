@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off a linear factor over an algebraically closed field
 
-Over an algebraically closed field a polynomial of degree `n + 1` has a root `σ`
-(`IsAlgClosed.exists_root`), so it is `q * (X - C σ)` for a nonzero `q` of degree `n`. This is the
-step of an induction on the degree that peels off one linear factor at a time.
+Over an algebraically closed field a polynomial of degree $`n + 1` has a root $`\sigma`
+({name}`IsAlgClosed.exists_root`), so it is $`q \cdot (X - C(\sigma))` for a nonzero $`q` of degree
+$`n`. This is the step of an induction on the degree that peels off one linear factor at a time.
 
 ## Main results
 
-* `Polynomial.exists_eq_mul_X_sub_C_of_natDegree_eq_add_one`: a polynomial of degree `n + 1` over
-  an algebraically closed field is `q * (X - C σ)` with `q ≠ 0` of degree `n`.
+* {forward}`Polynomial.exists_eq_mul_X_sub_C_of_natDegree_eq_add_one`: a polynomial of degree
+  $`n + 1` over an algebraically closed field is $`q \cdot (X - C(\sigma))` with $`q \ne 0` of
+  degree $`n`.
 -/
 
 public section
@@ -26,8 +30,8 @@ namespace Polynomial
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
 
-/-- Over an algebraically closed field a polynomial of degree `n + 1` is `q * (X - C σ)` for a
-nonzero polynomial `q` of degree `n`. -/
+/-- Over an algebraically closed field a polynomial of degree $`n + 1` is $`q \cdot (X - C(\sigma))`
+for a nonzero polynomial $`q` of degree {lean}`n`. -/
 theorem exists_eq_mul_X_sub_C_of_natDegree_eq_add_one {p : k[X]} {n : ℕ}
     (hn : p.natDegree = n + 1) : ∃ σ q, p = q * (X - C σ) ∧ q.natDegree = n ∧ q ≠ 0 := by
   obtain ⟨σ, hσ⟩ := IsAlgClosed.exists_root p (by

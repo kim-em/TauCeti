@@ -12,64 +12,73 @@ public import TauCeti.RingTheory.MvPolynomial.Quotient.Lift
 import TauCeti.Geometry.ComplexAnalyticSpace.Noetherian
 import TauCeti.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.AdicCompletion.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms between affine analytic models
 
-For an ideal `I` of `ℂ[X₀, …, Xₙ₋₁]`, the affine analytic model `Ideal.toComplexAnalyticSpace I`
-comes with the comparison morphism `Ideal.toSpecQuotient I` to `Spec (ℂ[X] ⧸ I)`. This file shows
-that morphisms into the model are determined by their composite with the comparison, and that a
-map of `ℂ`-algebras `φ : ℂ[Y₀, …, Yₘ₋₁] ⧸ J → ℂ[X] ⧸ I` induces a morphism from the model of `I`
-to that of `J` lying over `Spec φ`. The construction is functorial, so the analytic model of a
-finitely generated `ℂ`-algebra does not depend, up to canonical isomorphism, on its presentation.
-These are the transition maps needed to glue affine analytic models along an arbitrary affine
-cover of a scheme locally of finite type over `ℂ`.
+For an ideal $`I` of $`\mathbb{C}[X_0, \ldots, X_{n-1}]`, the affine analytic model
+{forward_lean}`Ideal.toComplexAnalyticSpace I` comes with the comparison morphism
+{forward_lean}`Ideal.toSpecQuotient I` to $`\operatorname{Spec} (\mathbb{C}[X] / I)`. This file
+shows that morphisms into the model are determined by their composite with the comparison, and that
+a map of $`\mathbb{C}`-algebras
+$`\varphi : \mathbb{C}[Y_0, \ldots, Y_{m-1}] / J \to \mathbb{C}[X] / I` induces a morphism from the
+model of $`I` to that of $`J` lying over $`\operatorname{Spec} \varphi`. The construction is
+functorial, so the analytic model of a finitely generated $`\mathbb{C}`-algebra does not depend, up
+to canonical isomorphism, on its presentation. These are the transition maps needed to glue affine
+analytic models along an arbitrary affine cover of a scheme locally of finite type over
+$`\mathbb{C}`.
 
-Uniqueness (`Ideal.hom_ext_of_comp_toSpecQuotient`) is the injectivity half of the universal
-property `Hom(A, X^an) ≃ Hom(A, X)` of analytification for affine `X`. Two morphisms with the same
-composite agree on points, since the comparison is injective on points
-(`Ideal.toSpecQuotient_base_injective`). On stalks, the two local homomorphisms agree on the image
-of the algebraic local ring, and every analytic germ agrees with such an image to every finite
-order (`Ideal.exists_sub_stalkMap_toSpecQuotient_toStalk_mem`), so they agree up to every power of
+Uniqueness ({forward}`Ideal.hom_ext_of_comp_toSpecQuotient`) is the injectivity half of the
+universal property $`\operatorname{Hom}(A, X^{an}) \simeq \operatorname{Hom}(A, X)` of
+analytification for affine $`X`. Two morphisms with the same composite agree on points, since the
+comparison is injective on points ({name}`Ideal.toSpecQuotient_base_injective`). On stalks, the two
+local homomorphisms agree on the image of the algebraic local ring, and every analytic germ agrees
+with such an image to every finite order
+({name}`Ideal.exists_sub_stalkMap_toSpecQuotient_toStalk_mem`), so they agree up to every power of
 the maximal ideal of the target stalk. The stalks of complex analytic spaces are Noetherian
-(`TauCeti.ComplexAnalyticSpace.isNoetherianRing_stalk`), hence separated for this topology by
-Krull's intersection theorem (`IsHausdorff.of_isLocalRing`). Not every germ comes from the
-algebraic local ring (the germ of `exp` at a point of `ℂ` is not a rational function), so
-agreement on its image does not give equality directly; equality follows from agreement on jets
-together with this separation (`IsHausdorff.ringHom_ext_of_forall_exists_sub_mem_pow`).
+({name}`TauCeti.ComplexAnalyticSpace.isNoetherianRing_stalk`), hence separated for this topology by
+Krull's intersection theorem ({name}`IsHausdorff.of_isLocalRing`). Not every germ comes from the
+algebraic local ring (the germ of $`\exp` at a point of $`\mathbb{C}` is not a rational function),
+so agreement on its image does not give equality directly; equality follows from agreement on jets
+together with this separation ({name}`IsHausdorff.ringHom_ext_of_forall_exists_sub_mem_pow`).
 
-Existence uses polynomials `P j` lifting the images `φ(Yⱼ)`: the polynomial map `ℂⁿ → ℂᵐ` with
-coordinates `P` is holomorphic, pulls the extension of `J` into that of `I`, and so induces a
-morphism of the closed analytic subspaces (`TauCeti.closedAnalyticSubspace.map`). By uniqueness
-the result does not depend on the lifts. Nilpotents are kept throughout: the models are those of
-the ideals themselves, not of their radicals.
+Existence uses polynomials $`P_j` lifting the images $`\varphi(Y_j)`: the polynomial map
+$`\mathbb{C}^n \to \mathbb{C}^m` with coordinates $`P` is holomorphic, pulls the extension of $`J`
+into that of $`I`, and so induces a morphism of the closed analytic subspaces
+({name}`TauCeti.closedAnalyticSubspace.map`). By uniqueness the result does not depend on the lifts.
+Nilpotents are kept throughout: the models are those of the ideals themselves, not of their
+radicals.
 
 ## Main definitions
 
-* `AlgHom.toComplexAnalyticSpaceMap φ`: the morphism of affine analytic models induced by a map of
-  `ℂ`-algebras `φ : ℂ[Y] ⧸ J → ℂ[X] ⧸ I`.
-* `AlgEquiv.toComplexAnalyticSpaceIso e`: the isomorphism of affine analytic models induced by an
-  isomorphism of `ℂ`-algebras.
+* {forward_lean}`AlgHom.toComplexAnalyticSpaceMap φ`: the morphism of affine analytic models induced
+  by a map of $`\mathbb{C}`-algebras $`\varphi : \mathbb{C}[Y] / J \to \mathbb{C}[X] / I`.
+* {forward_lean}`AlgEquiv.toComplexAnalyticSpaceIso e`: the isomorphism of affine analytic models
+  induced by an isomorphism of $`\mathbb{C}`-algebras.
 
 ## Main results
 
-* `Ideal.hom_ext_of_comp_toSpecQuotient_left`, `Ideal.hom_ext_of_comp_toSpecQuotient`: morphisms
-  into an affine analytic model, from a locally ringed space with maximal-adically separated
-  stalks or from a complex analytic space, are determined by their composites with the
-  comparison.
-* `AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`: the morphism induced by `φ`
-  lies over the morphism of spectra induced by `φ`, and `AlgHom.eq_toComplexAnalyticSpaceMap`: it
-  is the only one.
-* `AlgHom.toComplexAnalyticSpaceMap_hom_left`,
-  `AlgHom.toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap`: in coordinates, it is the
-  polynomial map whose coordinates lift the images of the variables.
-* `AlgHom.toComplexAnalyticSpaceMap_id`, `AlgHom.toComplexAnalyticSpaceMap_comp`: functoriality.
-* `Ideal.basicOpenProjection_eq_toComplexAnalyticSpaceMap`: the chart of a basic open subset is
-  the morphism induced by the localization map.
+* {forward}`Ideal.hom_ext_of_comp_toSpecQuotient_left`,
+  {forward}`Ideal.hom_ext_of_comp_toSpecQuotient`: morphisms into an affine analytic model, from a
+  locally ringed space with maximal-adically separated stalks or from a complex analytic space, are
+  determined by their composites with the comparison.
+* {forward}`AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`: the morphism induced by
+  $`\varphi` lies over the morphism of spectra induced by $`\varphi`, and
+  {forward}`AlgHom.eq_toComplexAnalyticSpaceMap`: it is the only one.
+* {forward}`AlgHom.toComplexAnalyticSpaceMap_hom_left`,
+  {forward}`AlgHom.toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap`: in coordinates, it
+  is the polynomial map whose coordinates lift the images of the variables.
+* {forward}`AlgHom.toComplexAnalyticSpaceMap_id`, {forward}`AlgHom.toComplexAnalyticSpaceMap_comp`:
+  functoriality.
+* {forward}`Ideal.basicOpenProjection_eq_toComplexAnalyticSpaceMap`: the chart of a basic open
+  subset is the morphism induced by the localization map.
 
 ## References
 
-* A. Grothendieck et al., *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII,
+* A. Grothendieck et al., _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII,
   Théorème et définition 1.1 and its proof.
 -/
 
@@ -87,10 +96,10 @@ namespace Ideal
 
 variable (I : Ideal (MvPolynomial (Fin n) ℂ))
 
-/-- **Morphisms into an affine analytic model are determined by the comparison.** Two morphisms
-into the analytic model of `I` from a locally ringed space whose stalks are separated for the
+/-- *Morphisms into an affine analytic model are determined by the comparison.* Two morphisms
+into the analytic model of {lean}`I` from a locally ringed space whose stalks are separated for the
 topology of their maximal ideals (for instance, Noetherian) are equal as soon as their composites
-with the comparison morphism to `Spec (ℂ[X] ⧸ I)` are. -/
+with the comparison morphism to $`\operatorname{Spec} (\mathbb{C}[X] / I)` are. -/
 theorem hom_ext_of_comp_toSpecQuotient_left {X : LocallyRingedSpace.{u}}
     [∀ x : X, IsHausdorff (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)]
     {f g : X ⟶ (toComplexAnalyticSpace.{u} I).obj.left}
@@ -124,9 +133,10 @@ theorem hom_ext_of_comp_toSpecQuotient_left {X : LocallyRingedSpace.{u}}
   obtain ⟨p, hp⟩ := exists_sub_stalkMap_toSpecQuotient_toStalk_mem I (f.base x) k b
   exact ⟨_, hp⟩
 
-/-- **Morphisms of complex analytic spaces into an affine analytic model are determined by the
-comparison.** Two morphisms from a complex analytic space into the analytic model of `I` are equal
-as soon as their composites with the comparison morphism to `Spec (ℂ[X] ⧸ I)` are. -/
+/-- *Morphisms of complex analytic spaces into an affine analytic model are determined by the
+comparison.* Two morphisms from a complex analytic space into the analytic model of {lean}`I` are
+equal as soon as their composites with the comparison morphism to
+$`\operatorname{Spec} (\mathbb{C}[X] / I)` are. -/
 theorem hom_ext_of_comp_toSpecQuotient {X : ComplexAnalyticSpace.{u}}
     {f g : X ⟶ toComplexAnalyticSpace.{u} I}
     (h : f.hom ≫ toSpecQuotient I = g.hom ≫ toSpecQuotient I) : f = g :=
@@ -143,7 +153,8 @@ variable {m : ℕ} {P : Fin m → MvPolynomial (Fin n) ℂ} {I : Ideal (MvPolyno
   {J : Ideal (MvPolynomial (Fin m) ℂ)}
 
 variable (P) in
-/-- The morphism of affine analytic models induced by polynomials `P` mapping `J` into `I`. -/
+/-- The morphism of affine analytic models induced by polynomials {lean}`P` mapping {lean}`J` into
+{lean}`I`. -/
 private def polynomialModelMap (h : J ≤ I.comap (MvPolynomial.aeval P).toRingHom) :
     Ideal.toComplexAnalyticSpace.{u} I ⟶ Ideal.toComplexAnalyticSpace.{u} J :=
   ObjectProperty.homMk (eqToHom (Ideal.toComplexAnalyticSpace_obj _) ≫
@@ -166,8 +177,9 @@ private theorem polynomialModelMap_hom_left (h : J ≤ I.comap (MvPolynomial.aev
   rfl
 
 variable (P) in
-/-- The morphism induced by polynomials `P` lifting a `ℂ`-algebra map `φ : ℂ[Y] ⧸ J → ℂ[X] ⧸ I` is
-compatible with the comparison morphisms and the morphism of spectra induced by `φ`. -/
+/-- The morphism induced by polynomials {lean}`P` lifting a $`\mathbb{C}`-algebra map
+$`\varphi : \mathbb{C}[Y] / J \to \mathbb{C}[X] / I` is compatible with the comparison morphisms and
+the morphism of spectra induced by {lean}`φ`. -/
 private theorem polynomialModelMap_comp_toSpecQuotient
     (h : J ≤ I.comap (MvPolynomial.aeval P).toRingHom)
     (φ : MvPolynomial (Fin m) ℂ ⧸ J →ₐ[ℂ] MvPolynomial (Fin n) ℂ ⧸ I)
@@ -182,7 +194,7 @@ private theorem polynomialModelMap_comp_toSpecQuotient
 
 end TauCeti.ComplexAnalyticSpace
 
-/-! ### Morphisms induced by maps of finitely generated `ℂ`-algebras -/
+/-! ### Morphisms induced by maps of finitely generated $`\mathbb{C}`-algebras -/
 
 namespace AlgHom
 
@@ -191,7 +203,7 @@ open TauCeti.ComplexAnalyticSpace
 variable {m : ℕ} {I : Ideal (MvPolynomial (Fin n) ℂ)} {J : Ideal (MvPolynomial (Fin m) ℂ)}
   (φ : MvPolynomial (Fin m) ℂ ⧸ J →ₐ[ℂ] MvPolynomial (Fin n) ℂ ⧸ I)
 
-/-- Polynomials lifting the images under `φ` of the coordinates. -/
+/-- Polynomials lifting the images under {lean}`φ` of the coordinates. -/
 private def coordinateLift (j : Fin m) : MvPolynomial (Fin n) ℂ :=
   (Ideal.Quotient.mk_surjective (φ (Ideal.Quotient.mk J (MvPolynomial.X j)))).choose
 
@@ -199,21 +211,26 @@ private theorem quotient_mk_coordinateLift (j : Fin m) :
     Ideal.Quotient.mk I (φ.coordinateLift j) = φ (Ideal.Quotient.mk J (MvPolynomial.X j)) :=
   (Ideal.Quotient.mk_surjective (φ (Ideal.Quotient.mk J (MvPolynomial.X j)))).choose_spec
 
-/-- **The morphism of affine analytic models induced by a map of `ℂ`-algebras.** A `ℂ`-algebra
-map `φ : ℂ[Y₀, …, Yₘ₋₁] ⧸ J → ℂ[X₀, …, Xₙ₋₁] ⧸ I` induces the morphism from the analytic model of
-`I` to that of `J` which, on points, is the polynomial map whose coordinates lift the images of the
-`Yⱼ` (`AlgHom.toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap`), and which pulls back
-germs along this map (`AlgHom.toComplexAnalyticSpaceMap_hom_left`). It is the unique morphism
-compatible with the morphism of spectra induced by `φ`
-(`AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`,
-`AlgHom.eq_toComplexAnalyticSpaceMap`), so it does not depend on the choice of the lifts. -/
+/-- *The morphism of affine analytic models induced by a map of $`\mathbb{C}`-algebras.* A
+$`\mathbb{C}`-algebra map
+$`\varphi : \mathbb{C}[Y_0, \ldots, Y_{m-1}] / J \to \mathbb{C}[X_0, \ldots, X_{n-1}] / I` induces
+the morphism from the analytic model of {lean}`I` to that of {lean}`J` which, on points, is the
+polynomial map whose coordinates lift the images of the $`Y_j`
+({forward}`AlgHom.toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap`), and which pulls back
+germs along this map ({forward}`AlgHom.toComplexAnalyticSpaceMap_hom_left`). It is the unique
+morphism compatible with the morphism of spectra induced by {lean}`φ`
+({forward}`AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`,
+{forward}`AlgHom.eq_toComplexAnalyticSpaceMap`), so it does not depend on the choice of the lifts.
+-/
 def toComplexAnalyticSpaceMap :
     Ideal.toComplexAnalyticSpace.{u} I ⟶ Ideal.toComplexAnalyticSpace.{u} J :=
   polynomialModelMap φ.coordinateLift (φ.le_comap_aeval φ.quotient_mk_coordinateLift)
 
-/-- **The morphism induced by `φ` is compatible with the comparisons.** Mapping the analytic model
-of `I` to that of `J` and comparing with `Spec (ℂ[Y] ⧸ J)` is comparing with `Spec (ℂ[X] ⧸ I)` and
-then applying the morphism of spectra induced by `φ`. -/
+/-- *The morphism induced by {lean}`φ` is compatible with the comparisons.* Mapping the analytic
+model of {lean}`I` to that of {lean}`J` and comparing with
+$`\operatorname{Spec} (\mathbb{C}[Y] / J)` is comparing with
+$`\operatorname{Spec} (\mathbb{C}[X] / I)` and then applying the morphism of spectra induced by
+{lean}`φ`. -/
 @[reassoc]
 theorem toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient :
     (φ.toComplexAnalyticSpaceMap.{u}).hom.left ≫ (Ideal.toSpecQuotient.{u} J).left =
@@ -222,9 +239,9 @@ theorem toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient :
   polynomialModelMap_comp_toSpecQuotient _ _ φ fun q ↦
     (φ.quotient_mk_aeval φ.quotient_mk_coordinateLift q).symm
 
-/-- **Uniqueness of the morphism induced by `φ`.** A morphism between the analytic models of `I`
-and `J` which is compatible with the comparisons and the morphism of spectra induced by `φ` is the
-morphism induced by `φ`. -/
+/-- *Uniqueness of the morphism induced by {lean}`φ`.* A morphism between the analytic models of
+{lean}`I` and {lean}`J` which is compatible with the comparisons and the morphism of spectra induced
+by {lean}`φ` is the morphism induced by {lean}`φ`. -/
 theorem eq_toComplexAnalyticSpaceMap
     {f : Ideal.toComplexAnalyticSpace.{u} I ⟶ Ideal.toComplexAnalyticSpace.{u} J}
     (hf : f.hom.left ≫ (Ideal.toSpecQuotient.{u} J).left =
@@ -234,9 +251,10 @@ theorem eq_toComplexAnalyticSpaceMap
   ObjectProperty.hom_ext _ (Over.OverMorphism.ext (Ideal.hom_ext_of_comp_toSpecQuotient_left J
     (hf.trans (φ.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient).symm)))
 
-/-- **The morphism induced by `φ` in coordinates.** For any polynomials `P j` lifting the images
-under `φ` of the coordinates, the morphism induced by `φ` is the universe lift of the morphism of
-closed analytic subspaces induced by the polynomial map with coordinates `P`. -/
+/-- *The morphism induced by {lean}`φ` in coordinates.* For any polynomials $`P_j` lifting the
+images under {lean}`φ` of the coordinates, the morphism induced by {lean}`φ` is the universe lift of
+the morphism of closed analytic subspaces induced by the polynomial map with coordinates {lean}`P`.
+-/
 theorem toComplexAnalyticSpaceMap_hom_left {P : Fin m → MvPolynomial (Fin n) ℂ}
     (hP : ∀ j, Ideal.Quotient.mk I (P j) = φ (Ideal.Quotient.mk J (MvPolynomial.X j))) :
     (φ.toComplexAnalyticSpaceMap.{u}).hom.left =
@@ -248,9 +266,9 @@ theorem toComplexAnalyticSpaceMap_hom_left {P : Fin m → MvPolynomial (Fin n) �
   rw [← polynomialModelMap_hom_left P (φ.le_comap_aeval hP), φ.eq_toComplexAnalyticSpaceMap
     (polynomialModelMap_comp_toSpecQuotient P _ φ fun q ↦ (φ.quotient_mk_aeval hP q).symm)]
 
-/-- **The morphism induced by `φ` on points.** For any polynomials `P j` lifting the images under
-`φ` of the coordinates, the morphism induced by `φ` sends a complex zero `z` of `I` to
-`(P₀(z), …, Pₘ₋₁(z))`. -/
+/-- *The morphism induced by {lean}`φ` on points.* For any polynomials $`P_j` lifting the images
+under {lean}`φ` of the coordinates, the morphism induced by {lean}`φ` sends a complex zero $`z` of
+{lean}`I` to $`(P_0(z), \ldots, P_{m-1}(z))`. -/
 theorem toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap
     {P : Fin m → MvPolynomial (Fin n) ℂ}
     (hP : ∀ j, Ideal.Quotient.mk I (P j) = φ (Ideal.Quotient.mk J (MvPolynomial.X j)))
@@ -270,7 +288,7 @@ theorem toComplexAnalyticSpaceHomeomorph_toComplexAnalyticSpaceMap
     (coe_polynomialMapTop P _)
 
 variable (I) in
-/-- The identity of `ℂ[X] ⧸ I` induces the identity of the analytic model of `I`. -/
+/-- The identity of $`\mathbb{C}[X] / I` induces the identity of the analytic model of {lean}`I`. -/
 @[simp]
 theorem toComplexAnalyticSpaceMap_id :
     (AlgHom.id ℂ (MvPolynomial (Fin n) ℂ ⧸ I)).toComplexAnalyticSpaceMap.{u} = 𝟙 _ :=
@@ -283,8 +301,8 @@ theorem toComplexAnalyticSpaceMap_id :
       AlgHom.toRingHom_eq_coe, AlgHom.id_toRingHom, this, Spec.locallyRingedSpaceMap_id]
     exact (Category.comp_id _).symm)).symm
 
-/-- **Functoriality.** The morphism induced by a composite of `ℂ`-algebra maps is the composite,
-in the opposite order, of the induced morphisms. -/
+/-- *Functoriality.* The morphism induced by a composite of $`\mathbb{C}`-algebra maps is the
+composite, in the opposite order, of the induced morphisms. -/
 @[simp]
 theorem toComplexAnalyticSpaceMap_comp {k : ℕ} {K : Ideal (MvPolynomial (Fin k) ℂ)}
     (ψ : MvPolynomial (Fin k) ℂ ⧸ K →ₐ[ℂ] MvPolynomial (Fin m) ℂ ⧸ J) :
@@ -309,11 +327,12 @@ namespace AlgEquiv
 
 variable {m : ℕ} {I : Ideal (MvPolynomial (Fin n) ℂ)} {J : Ideal (MvPolynomial (Fin m) ℂ)}
 
-/-- **Independence of the presentation.** An isomorphism of `ℂ`-algebras
-`ℂ[Y₀, …, Yₘ₋₁] ⧸ J ≃ ℂ[X₀, …, Xₙ₋₁] ⧸ I` induces an isomorphism between the analytic models of
-`I` and `J`, compatible with the comparisons to the spectra
-(`AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`). So the affine analytic model
-depends, up to canonical isomorphism, only on the `ℂ`-algebra and not on its presentation. -/
+/-- *Independence of the presentation.* An isomorphism of $`\mathbb{C}`-algebras
+$`\mathbb{C}[Y_0, \ldots, Y_{m-1}] / J \simeq \mathbb{C}[X_0, \ldots, X_{n-1}] / I` induces an
+isomorphism between the analytic models of {lean}`I` and {lean}`J`, compatible with the comparisons
+to the spectra ({name}`AlgHom.toComplexAnalyticSpaceMap_hom_left_comp_toSpecQuotient`). So the
+affine analytic model depends, up to canonical isomorphism, only on the $`\mathbb{C}`-algebra and
+not on its presentation. -/
 def toComplexAnalyticSpaceIso
     (e : (MvPolynomial (Fin m) ℂ ⧸ J) ≃ₐ[ℂ] (MvPolynomial (Fin n) ℂ ⧸ I)) :
     Ideal.toComplexAnalyticSpace.{u} I ≅ Ideal.toComplexAnalyticSpace.{u} J where
@@ -328,14 +347,15 @@ def toComplexAnalyticSpaceIso
     congr 1
     exact AlgHom.ext e.symm_apply_apply
 
-/-- The isomorphism induced by `e` is the morphism induced by `e`. -/
+/-- The isomorphism induced by {lean}`e` is the morphism induced by {lean}`e`. -/
 @[simp]
 theorem toComplexAnalyticSpaceIso_hom
     (e : (MvPolynomial (Fin m) ℂ ⧸ J) ≃ₐ[ℂ] (MvPolynomial (Fin n) ℂ ⧸ I)) :
     (e.toComplexAnalyticSpaceIso.{u}).hom = e.toAlgHom.toComplexAnalyticSpaceMap :=
   (rfl)
 
-/-- The inverse of the isomorphism induced by `e` is the morphism induced by `e.symm`. -/
+/-- The inverse of the isomorphism induced by {lean}`e` is the morphism induced by {lean}`e.symm`.
+-/
 @[simp]
 theorem toComplexAnalyticSpaceIso_inv
     (e : (MvPolynomial (Fin m) ℂ ⧸ J) ≃ₐ[ℂ] (MvPolynomial (Fin n) ℂ ⧸ I)) :
@@ -346,8 +366,8 @@ end AlgEquiv
 
 namespace Ideal
 
-/-- The projection from the model of the standard presentation of a basic open subset `D(p)` is
-the morphism induced by the localization map `ℂ[X] ⧸ I → (ℂ[X] ⧸ I)[1/p]`. -/
+/-- The projection from the model of the standard presentation of a basic open subset $`D(p)` is
+the morphism induced by the localization map $`\mathbb{C}[X] / I \to (\mathbb{C}[X] / I)[1/p]`. -/
 theorem basicOpenProjection_eq_toComplexAnalyticSpaceMap (I : Ideal (MvPolynomial (Fin n) ℂ))
     (p : MvPolynomial (Fin n) ℂ) :
     basicOpenProjection.{u} I p = (basicOpenQuotientMap I p).toComplexAnalyticSpaceMap :=

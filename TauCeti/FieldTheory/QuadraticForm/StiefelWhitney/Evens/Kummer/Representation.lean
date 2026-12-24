@@ -8,39 +8,45 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.EvensNorm
 public import TauCeti.FieldTheory.QuadraticForm.StiefelWhitney.Evens.TracePlane
 public import TauCeti.LinearAlgebra.Matrix.PinPlusPlane.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on the transferred plane
 
-Let `L/K` be a quadratic extension, `σ : L → Kˢ` a `K`-embedding, `a ∈ Lˣ` with a square root
-`r² = σ(a)`, and `s ∈ G_K` outside `G_L = galoisSubgroup K L σ`. The transferred plane is realized
-inside `(Kˢ)²` by the Kummer points `φ(y) = (σ(y) r, s(σ(y) r))` (`TauCeti.kummerPoint`), whose
-dot product is the twisted trace pairing (`TauCeti.kummerPoint_dotProduct`).
+Let $`L/K` be a quadratic extension, $`\sigma : L \to K^s` a $`K`-embedding, $`a \in L^x` with a
+square root $`r^2 = \sigma(a)`, and $`s \in G_K` outside
+$`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)`. The transferred plane is realized inside
+$`(K^s)^2` by the Kummer points $`\varphi(y) = (\sigma(y) r, s(\sigma(y) r))`
+({name}`TauCeti.kummerPoint`), whose dot product is the twisted trace pairing
+({name}`TauCeti.kummerPoint_dotProduct`).
 
-This file computes the action of `G_K` on these points coordinatewise: it is given by the
-transpose of the signed-permutation matrix of `ρ_a = Ind α_a : G_K → C₂ ≀ C₂`
-(`TauCeti.kummerInd`), the representation induced from the Kummer character `α_a` of `G_L`:
+This file computes the action of $`G_K` on these points coordinatewise: it is given by the transpose
+of the signed-permutation matrix of $`\rho_a = \operatorname{Ind} \alpha_a : G_K \to C_2 \wr C_2`
+({name}`TauCeti.kummerInd`), the representation induced from the Kummer character $`\alpha_a` of
+$`G_L`:
 
-```text
+```
 g(φ(y)) = ρ_a(g)ᵀ φ(y).
 ```
 
-At `y = 1` this says that the columns of `ρ_a(g)` record the images of the roots `r` and `s r`
-of `X² − σ(a)` and `X² − s(σ(a))` under `g`, in the basis `(r, s r)`. The map `g ↦ ρ_a(g)ᵀ` is an
-anti-homomorphism, while `ρ_a` itself is a homomorphism. This is the representation through which
-the Evens norm of the Kummer class of `a` is computed, by diagonalizing `ρ_a` in an orthogonal
-basis of the transferred form.
+At $`y = 1` this says that the columns of $`\rho_a(g)` record the images of the roots $`r` and
+$`s(r)` of $`X^2 - \sigma(a)` and $`X^2 - s(\sigma(a))` under $`g`, in the basis $`(r, s(r))`. The
+map $`g \mapsto \rho_a(g)^T` is an anti-homomorphism, while $`\rho_a` itself is a homomorphism. This
+is the representation through which the Evens norm of the Kummer class of $`a` is computed, by
+diagonalizing $`\rho_a` in an orthogonal basis of the transferred form.
 
 ## Main results
 
-* `TauCeti.kummerPoint_galois`: `g(φ(y)) = ρ_a(g)ᵀ φ(y)`.
+* {forward}`TauCeti.kummerPoint_galois`: $`g(\varphi(y)) = \rho_a(g)^T \varphi(y)`.
 
 ## References
 
-* J.-P. Serre, *L'invariant de Witt de la forme Tr(x²)*, Comment. Math. Helv. **59** (1984),
+* J.-P. Serre, _L'invariant de Witt de la forme Tr(x²)_, Comment. Math. Helv. *59* (1984),
   651–676, second proof of Théorème 1′.
 * B. Kahn, *Classes de Stiefel-Whitney de formes quadratiques et de représentations galoisiennes
-  réelles*, Invent. Math. **78** (1984), 223–256, Lemme II.2.1.
+  réelles*, Invent. Math. *78* (1984), 223–256, Lemme II.2.1.
 -/
 
 public section
@@ -57,7 +63,7 @@ universe u
 
 variable {K : Type u} [Field K] {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- The case `g ∈ G_L` of `kummerPoint_galois`: `ρ_a(g)` is diagonal. -/
+/-- The case $`g \in G_L` of {forward}`kummerPoint_galois`: $`\rho_a(g)` is diagonal. -/
 private theorem kummerPoint_galois_of_mem (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (a : Lˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
@@ -99,7 +105,7 @@ private theorem kummerPoint_galois_of_mem (σ : L →ₐ[K] SeparableClosure K)
     rw [h₁, hφ hsgs]
     simp [wreathSignedPerm_apply, hA, hB, hC, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- The case `g ∉ G_L` of `kummerPoint_galois`: `ρ_a(g)` is anti-diagonal. -/
+/-- The case $`g \notin G_L` of {forward}`kummerPoint_galois`: $`\rho_a(g)` is anti-diagonal. -/
 private theorem kummerPoint_galois_of_notMem (σ : L →ₐ[K] SeparableClosure K)
     (hdeg : Module.finrank K L = 2) (a : Lˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
@@ -145,10 +151,10 @@ private theorem kummerPoint_galois_of_notMem (σ : L →ₐ[K] SeparableClosure 
     simp [wreathSignedPerm_apply, hA, hB, hC, Matrix.mulVec, Matrix.mul_apply, dotProduct,
       Fin.sum_univ_two, pinE2_def, ZMod.val_one]
 
-/-- **The Galois action on the transferred plane** is the transpose of the induced Kummer
-representation: for `g ∈ G_K`, applying `g` to the coordinates of the Kummer point
-`φ(y) = (σ(y) r, s(σ(y) r))` gives `ρ_a(g)ᵀ φ(y)`, where `ρ_a = kummerInd σ hdeg a r hr s hs`
-acts on `(Kˢ)²` by signed permutations. -/
+/-- *The Galois action on the transferred plane* is the transpose of the induced Kummer
+representation: for $`g \in G_K`, applying {lean}`g` to the coordinates of the Kummer point
+$`\varphi(y) = (\sigma(y) r, s(\sigma(y) r))` gives $`\rho_a(g)^T \varphi(y)`, where
+$`\rho_a` = {lean}`kummerInd σ hdeg a r hr s hs` acts on $`(K^s)^2` by signed permutations. -/
 theorem kummerPoint_galois (σ : L →ₐ[K] SeparableClosure K) (hdeg : Module.finrank K L = 2)
     (a : Lˣ) (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (s : AbsoluteGaloisGroup K)
     (hs : s ∉ galoisSubgroup K L σ) (y : L) (g : AbsoluteGaloisGroup K) :

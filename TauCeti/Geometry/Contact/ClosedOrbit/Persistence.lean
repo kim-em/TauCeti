@@ -9,15 +9,18 @@ public import TauCeti.Geometry.Contact.ClosedOrbit.Basic
 public import Mathlib.Topology.GDelta.Basic
 import TauCeti.Geometry.Contact.Family
 import TauCeti.Geometry.Manifold.Flow.Persistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Openness of bounded-action Reeb nondegeneracy
 
-For a family of contact forms on a compact boundaryless phase manifold with jointly `C¹` Reeb
+For a family of contact forms on a compact boundaryless phase manifold with jointly $`C^1` Reeb
 fields, parametrized by a boundaryless manifold, the parameters for which every closed Reeb orbit
-of action at most `A` is nondegenerate form an open set. The action is the period, and the
-condition includes orbits and covers whose own positive periods are at most `A`, including
-equality with `A`. The parameters with nondegenerate closed Reeb orbits at every action form a Gδ
+of action at most $`A` is nondegenerate form an open set. The action is the period, and the
+condition includes orbits and covers whose own positive periods are at most $`A`, including
+equality with $`A`. The parameters with nondegenerate closed Reeb orbits at every action form a Gδ
 set. Density requires a separate perturbation argument.
 
 The parameter manifold may be modelled on an infinite-dimensional Banach space. A smooth
@@ -25,15 +28,19 @@ one-form on the product whose slices are contact provides such a family.
 
 ## Main results
 
-* `isOpen_setOf_forall_isNondegenerateOrbit_period_le` and
-  `isGδ_setOf_forall_isNondegenerateOrbit` for families with jointly `C¹` Reeb fields.
-* `isOpen_setOf_forall_isNondegenerateOrbit_period_le_mpullback_prodMk` and
-  `isGδ_setOf_forall_isNondegenerateOrbit_mpullback_prodMk` for slices of a smooth product form.
+* {forward (full := TauCeti.SmoothForm.isOpen_setOf_forall_isNondegenerateOrbit_period_le)}`isOpen_setOf_forall_isNondegenerateOrbit_period_le`
+  and
+  {forward (full := TauCeti.SmoothForm.isGδ_setOf_forall_isNondegenerateOrbit)}`isGδ_setOf_forall_isNondegenerateOrbit`
+  for families with jointly $`C^1` Reeb fields.
+* {forward (full := TauCeti.SmoothForm.isOpen_setOf_forall_isNondegenerateOrbit_period_le_mpullback_prodMk)}`isOpen_setOf_forall_isNondegenerateOrbit_period_le_mpullback_prodMk`
+  and
+  {forward (full := TauCeti.SmoothForm.isGδ_setOf_forall_isNondegenerateOrbit_mpullback_prodMk)}`isGδ_setOf_forall_isNondegenerateOrbit_mpullback_prodMk`
+  for slices of a smooth product form.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki, and E. Zehnder,
-  *Compactness results in Symplectic Field Theory*, Geom. Topol. 7 (2003), Section 2.3.
+  _Compactness results in Symplectic Field Theory_, Geom. Topol. 7 (2003), Section 2.3.
 -/
 
 public section
@@ -107,9 +114,9 @@ private theorem eventually_forall_isNondegenerateOrbit_period_le
     ⟨⟨(ha.self_of_nhdsSet δ.point (mem_univ _)) δ.period δ.period_pos hp, hγ⟩, mem_univ _⟩ hp
 
 /-- For a family of contact forms on a compact boundaryless phase manifold, parametrized by a
-boundaryless manifold and with jointly `C¹` Reeb fields, the parameters where all closed Reeb
-orbits of action at most `A` are nondegenerate form an open set. The action equals the period.
-This includes orbits and covers whose own periods are at most `A`, including equality. -/
+boundaryless manifold and with jointly $`C^1` Reeb fields, the parameters where all closed Reeb
+orbits of action at most {lean}`A` are nondegenerate form an open set. The action equals the period.
+This includes orbits and covers whose own periods are at most {lean}`A`, including equality. -/
 theorem isOpen_setOf_forall_isNondegenerateOrbit_period_le
     {α : N → SmoothForm I M ℝ 1} (hα : ∀ a, (α a).IsContactForm)
     (hv : ContMDiff (J.prod I) I.tangent 1
@@ -121,7 +128,7 @@ theorem isOpen_setOf_forall_isNondegenerateOrbit_period_le
   isOpen_iff_mem_nhds.2 fun _ ha ↦ eventually_forall_isNondegenerateOrbit_period_le hα hv A ha
 
 /-- For a family of contact forms on a compact boundaryless phase manifold, parametrized by a
-boundaryless manifold and with jointly `C¹` Reeb fields, the parameters where every closed Reeb
+boundaryless manifold and with jointly $`C^1` Reeb fields, the parameters where every closed Reeb
 orbit is nondegenerate form a Gδ set. This includes all covers. -/
 theorem isGδ_setOf_forall_isNondegenerateOrbit
     {α : N → SmoothForm I M ℝ 1} (hα : ∀ a, (α a).IsContactForm)
@@ -151,10 +158,10 @@ end C1Family
 
 variable [IsManifold J ∞ N]
 
-/-- For the contact slices of a smooth product form on a compact boundaryless phase manifold
-and a boundaryless parameter manifold, nondegeneracy of every closed Reeb orbit of action at most
-`A` is open in the parameter. This includes orbits and covers whose own periods are at most `A`,
-including equality. -/
+/-- For the contact slices of a smooth product form on a compact boundaryless phase manifold and a
+boundaryless parameter manifold, nondegeneracy of every closed Reeb orbit of action at most
+{lean}`A` is open in the parameter. This includes orbits and covers whose own periods are at most
+{lean}`A`, including equality. -/
 theorem isOpen_setOf_forall_isNondegenerateOrbit_period_le_mpullback_prodMk
     (α : SmoothForm (J.prod I) (N × M) ℝ 1)
     (hα : ∀ a, (mpullback (Prod.mk a) (contMDiff_const.prodMk contMDiff_id) α).IsContactForm)

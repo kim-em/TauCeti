@@ -8,59 +8,67 @@ module
 public import TauCeti.FieldTheory.Galois.FixedField
 public import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois groups of composita as fibre products
 
-Let `E/F` be a finite Galois extension and let `K₁`, `K₂` be normal subextensions. Restricting
-automorphisms of `E` gives a homomorphism `Gal(E/F) → Gal(K₁/F) × Gal(K₂/F)`. This file
-identifies its image: a pair `(σ₁, σ₂)` comes from an automorphism of `E` exactly when `σ₁` and
-`σ₂` agree on the elements that `K₁` and `K₂` have in common inside `E`. Consequently the map
-is surjective exactly when `K₁` and `K₂` meet only in `F`.
+Let $`E/F` be a finite Galois extension and let $`K_1`, $`K_2` be normal subextensions. Restricting
+automorphisms of $`E` gives a homomorphism
+$`\operatorname{Gal}(E/F) \to \operatorname{Gal}(K_1/F) \times \operatorname{Gal}(K_2/F)`. This file
+identifies its image: a pair $`(\sigma_1, \sigma_2)` comes from an automorphism of $`E` exactly when
+$`\sigma_1` and $`\sigma_2` agree on the elements that $`K_1` and $`K_2` have in common inside $`E`.
+Consequently the map is surjective exactly when $`K_1` and $`K_2` meet only in $`F`.
 
-For two finite Galois intermediate fields `K` and `L`, Mathlib's
-`IntermediateField.restrictNormalHomSupProd` embeds the automorphism group of the compositum
-`K ⊔ L` into `Gal(K/F) × Gal(L/F)`. Its range consists of the pairs with equal restrictions to
-`K ⊓ L`, so `Gal(K ⊔ L / F)` is the fibre product `Gal(K/F) ×_{Gal(K ⊓ L / F)} Gal(L/F)`. More
-generally, inside any normal extension `E/F` (possibly infinite or inseparable), a pair of
-automorphisms of two normal intermediate fields `K` and `L` lifts to `Gal(E/F)` if and only if its
-restrictions to `K ⊓ L` agree.
+For two finite Galois intermediate fields $`K` and $`L`, Mathlib's
+{name}`IntermediateField.restrictNormalHomSupProd` embeds the automorphism group of the compositum
+$`K \sqcup L` into $`\operatorname{Gal}(K/F) \times \operatorname{Gal}(L/F)`. Its range consists of
+the pairs with equal restrictions to $`K \sqcap L`, so $`\operatorname{Gal}(K \sqcup L / F)` is the
+fibre product
+$`\operatorname{Gal}(K/F) \times_{\operatorname{Gal}(K \sqcap L / F)} \operatorname{Gal}(L/F)`. More
+generally, inside any normal extension $`E/F` (possibly infinite or inseparable), a pair of
+automorphisms of two normal intermediate fields $`K` and $`L` lifts to $`\operatorname{Gal}(E/F)` if
+and only if its restrictions to $`K \sqcap L` agree.
 
-Those restriction maps to `K ⊓ L` are named with `AlgHom.restrictNormalHom` from
-`TauCeti.FieldTheory.Galois.Restriction`. For abstract `K₁` and `K₂` the intersection lies in `E`
-rather than in either of them, and the restriction maps to it are
-`AlgHom.restrictNormalHomOfLE`.
+Those restriction maps to $`K \sqcap L` are named with {name}`AlgHom.restrictNormalHom` from
+{module}`TauCeti.FieldTheory.Galois.Restriction`. For abstract $`K_1` and $`K_2` the intersection
+lies in $`E` rather than in either of them, and the restriction maps to it are
+{name}`AlgHom.restrictNormalHomOfLE`.
 
 ## Main definitions and results
 
-* `AlgEquiv.mem_range_restrictNormalHom_prod_restrictNormalHom_iff`: a pair of automorphisms of
-  two normal subextensions of a finite Galois extension extends to the whole extension iff it
-  agrees on common elements.
-* `AlgEquiv.mem_range_restrictNormalHom_prod_iff_restrictNormalHomOfLE_eq`: equivalently, the
-  pair has equal restrictions to the intersection of the two subextensions, so the image is the
+* {forward}`AlgEquiv.mem_range_restrictNormalHom_prod_restrictNormalHom_iff`: a pair of
+  automorphisms of two normal subextensions of a finite Galois extension extends to the whole
+  extension iff it agrees on common elements.
+* {forward}`AlgEquiv.mem_range_restrictNormalHom_prod_iff_restrictNormalHomOfLE_eq`: equivalently,
+  the pair has equal restrictions to the intersection of the two subextensions, so the image is the
   fibre product over the Galois group of that intersection.
-* `AlgEquiv.restrictNormalHom_prod_restrictNormalHom_surjective_iff`: the joint restriction map is
-  surjective iff the two subextensions meet in `F`.
-* `IntermediateField.mem_range_restrictNormalHomSupProd_iff`: the Galois group of a compositum of
-  two finite Galois intermediate fields is the fibre product over their intersection.
-* `IntermediateField.restrictNormalHomSupProd_bijective_of_inf_eq_bot`: when the two fields meet
-  in `F`, it is the full product.
-* `IntermediateField.fixingSubgroup_inf_of_normal_right`: inside any normal extension `E/F`, the
-  fixing subgroup of `K ⊓ L` is `K.fixingSubgroup ⊔ L.fixingSubgroup` whenever `L/F` is normal.
-* `IntermediateField.mem_range_restrictNormalHom_prod_restrictNormalHom_iff`: inside any normal
-  extension `E/F`, a pair of automorphisms of two normal intermediate fields `K` and `L` extends to
-  `Gal(E/F)` iff its restrictions to `K ⊓ L` agree.
-* `AlgHom.restrictNormalHom_fixingSubgroup_injective_iff`,
-  `AlgHom.restrictNormalHom_fixingSubgroup_surjective_iff`: in a Galois extension `E/F`,
-  restriction to a normal subfield `K` on the subgroup fixing `M` is injective iff `K ⊔ M = E`,
-  and surjective iff `K ⊓ M = F`.
-* `IntermediateField.fixingSubgroupRestrictEquiv`: for Galois intermediate fields `S` and `B`
-  meeting in `F`, restriction identifies the subgroup of `Gal(S ⊔ B / F)` fixing `B` with
-  `Gal(S/F)`.
+* {forward}`AlgEquiv.restrictNormalHom_prod_restrictNormalHom_surjective_iff`: the joint restriction
+  map is surjective iff the two subextensions meet in $`F`.
+* {forward}`IntermediateField.mem_range_restrictNormalHomSupProd_iff`: the Galois group of a
+  compositum of two finite Galois intermediate fields is the fibre product over their intersection.
+* {forward}`IntermediateField.restrictNormalHomSupProd_bijective_of_inf_eq_bot`: when the two fields
+  meet in $`F`, it is the full product.
+* {forward}`IntermediateField.fixingSubgroup_inf_of_normal_right`: inside any normal extension
+  $`E/F`, the fixing subgroup of $`K \sqcap L` is
+  $`\operatorname{fixingSubgroup}(K) \sqcup \operatorname{fixingSubgroup}(L)` whenever $`L/F` is
+  normal.
+* {forward}`IntermediateField.mem_range_restrictNormalHom_prod_restrictNormalHom_iff`: inside any
+  normal extension $`E/F`, a pair of automorphisms of two normal intermediate fields $`K` and $`L`
+  extends to $`\operatorname{Gal}(E/F)` iff its restrictions to $`K \sqcap L` agree.
+* {forward}`AlgHom.restrictNormalHom_fixingSubgroup_injective_iff`,
+  {forward}`AlgHom.restrictNormalHom_fixingSubgroup_surjective_iff`: in a Galois extension $`E/F`,
+  restriction to a normal subfield $`K` on the subgroup fixing $`M` is injective iff
+  $`K \sqcup M = E`, and surjective iff $`K \sqcap M = F`.
+* {forward}`IntermediateField.fixingSubgroupRestrictEquiv`: for Galois intermediate fields $`S` and
+  $`B` meeting in $`F`, restriction identifies the subgroup of $`\operatorname{Gal}(S \sqcup B / F)`
+  fixing $`B` with $`\operatorname{Gal}(S/F)`.
 
 ## References
 
-* S. Lang, *Algebra*, Chapter VI, §1.
+* S. Lang, _Algebra_, Chapter VI, §1.
 -/
 
 public section
@@ -75,10 +83,10 @@ variable {F E K₁ K₂ : Type*} [Field F] [Field E] [Field K₁] [Field K₂]
   [Algebra F E] [Algebra F K₁] [Algebra F K₂] [Algebra K₁ E] [Algebra K₂ E]
   [IsScalarTower F K₁ E] [IsScalarTower F K₂ E] [Normal F K₁] [Normal F K₂]
 
-/-- **Galois groups of composita as fibre products.** In a finite Galois extension `E/F` with
-normal subextensions `K₁` and `K₂`, a pair `(σ₁, σ₂)` of automorphisms is the restriction of a
-single automorphism of `E` if and only if `σ₁` and `σ₂` agree on the elements common to `K₁` and
-`K₂` inside `E`. -/
+/-- *Galois groups of composita as fibre products.* In a finite Galois extension $`E/F` with normal
+subextensions {lean}`K₁` and {lean}`K₂`, a pair $`(\sigma_1, \sigma_2)` of automorphisms is the
+restriction of a single automorphism of {lean}`E` if and only if {lean}`σ₁` and {lean}`σ₂` agree on
+the elements common to {lean}`K₁` and {lean}`K₂` inside {lean}`E`. -/
 theorem mem_range_restrictNormalHom_prod_restrictNormalHom_iff
     [FiniteDimensional F E] [IsGalois F E] (σ₁ : Gal(K₁/F)) (σ₂ : Gal(K₂/F)) :
     (σ₁, σ₂) ∈ ((restrictNormalHom (F := F) (K₁ := E) K₁).prod
@@ -151,12 +159,14 @@ theorem restrictNormalHom_prod_restrictNormalHom_surjective_iff
     rw [h₁, h₂, commutes, commutes, ← IsScalarTower.algebraMap_apply,
       ← IsScalarTower.algebraMap_apply]
 
-/-- **Galois groups of composita as fibre products over the common part.** In a finite Galois
-extension `E/F` with normal subextensions `K₁` and `K₂`, a pair `(σ₁, σ₂)` of automorphisms is
-the restriction of a single automorphism of `E` if and only if `σ₁` and `σ₂` have the same
-restriction to the intersection of `K₁` and `K₂` inside `E`. So the image of `Gal(E/F)` in
-`Gal(K₁/F) × Gal(K₂/F)` is the fibre product over `Gal((K₁ ∩ K₂)/F)` of the two restriction maps
-`AlgHom.restrictNormalHomOfLE`. -/
+/-- *Galois groups of composita as fibre products over the common part.* In a finite Galois
+extension $`E/F` with normal subextensions {lean}`K₁` and {lean}`K₂`, a pair $`(\sigma_1, \sigma_2)`
+of automorphisms is the restriction of a single automorphism of {lean}`E` if and only if {lean}`σ₁`
+and {lean}`σ₂` have the same restriction to the intersection of {lean}`K₁` and {lean}`K₂` inside
+{lean}`E`. So the image of $`\operatorname{Gal}(E/F)` in
+$`\operatorname{Gal}(K_1/F) \times \operatorname{Gal}(K_2/F)` is the fibre product over
+$`\operatorname{Gal}((K_1 \cap K_2)/F)` of the two restriction maps
+{name}`AlgHom.restrictNormalHomOfLE`. -/
 theorem mem_range_restrictNormalHom_prod_iff_restrictNormalHomOfLE_eq
     [FiniteDimensional F E] [IsGalois F E] (σ₁ : Gal(K₁/F)) (σ₂ : Gal(K₂/F)) :
     (σ₁, σ₂) ∈ ((restrictNormalHom (F := F) (K₁ := E) K₁).prod
@@ -193,11 +203,14 @@ section Compositum
 variable {F E : Type*} [Field F] [Field E] [Algebra F E] (K L : IntermediateField F E)
   [IsGalois F K] [IsGalois F L] [FiniteDimensional F K] [FiniteDimensional F L]
 
-/-- **The Galois group of a compositum is a fibre product.** For finite Galois intermediate fields
-`K` and `L`, the image of `Gal(K ⊔ L / F)` in `Gal(K/F) × Gal(L/F)` under
-`IntermediateField.restrictNormalHomSupProd` consists of the pairs whose restrictions to `K ⊓ L`
-agree. Since `restrictNormalHomSupProd` is injective, `Gal(K ⊔ L / F)` is the fibre product
-`Gal(K/F) ×_{Gal(K ⊓ L / F)} Gal(L/F)`. -/
+/-- *The Galois group of a compositum is a fibre product.* For finite Galois intermediate fields
+{lean}`K` and {lean}`L`, the image of $`\operatorname{Gal}(K \sqcup L / F)` in
+$`\operatorname{Gal}(K/F) \times \operatorname{Gal}(L/F)` under
+{name}`IntermediateField.restrictNormalHomSupProd` consists of the pairs whose restrictions to
+$`K \sqcap L` agree. Since {name}`restrictNormalHomSupProd` is injective,
+$`\operatorname{Gal}(K \sqcup L / F)` is the fibre product
+$`\operatorname{Gal}(K/F) \times_{\operatorname{Gal}(K \sqcap L / F)} \operatorname{Gal}(L/F)`.
+-/
 theorem mem_range_restrictNormalHomSupProd_iff (σ : Gal(K/F))
     (τ : Gal(L/F)) :
     (σ, τ) ∈ (restrictNormalHomSupProd K L).range ↔
@@ -230,8 +243,10 @@ theorem mem_range_restrictNormalHomSupProd_iff (σ : Gal(K/F))
     rw [h, key₂, hm₂] at hm
     exact Subtype.ext hm.symm
 
-/-- **Automorphisms of finite Galois fields meeting in `F` extend to the compositum.** If
-`K ⊓ L = ⊥`, the restriction map `Gal(K ⊔ L / F) → Gal(K/F) × Gal(L/F)` is bijective. -/
+/-- *Automorphisms of finite Galois fields meeting in {lean}`F` extend to the compositum.* If
+$`K \sqcap L = \bot`, the restriction map
+$`\operatorname{Gal}(K \sqcup L / F) \to \operatorname{Gal}(K/F) \times \operatorname{Gal}(L/F)` is
+bijective. -/
 theorem restrictNormalHomSupProd_bijective_of_inf_eq_bot (h : K ⊓ L = ⊥) :
     Function.Bijective (restrictNormalHomSupProd K L) := by
   refine ⟨restrictNormalHomSupProd_injective K L, fun ⟨σ, τ⟩ ↦ ?_⟩
@@ -245,12 +260,12 @@ section NormalAmbient
 
 open scoped Pointwise
 
-/-- **The fixing subgroup of an intersection with a normal intermediate field.** In any normal
-extension `E/F` (possibly infinite or inseparable), for intermediate fields `K` and `L` with `L/F`
-normal, the automorphisms fixing `K ⊓ L` pointwise form the subgroup `K.fixingSubgroup ⊔
-L.fixingSubgroup`. Unlike `IntermediateField.fixingSubgroup_inf`, neither finiteness nor
-separability is assumed; normality of `L/F` makes the product of the two compact fixing subgroups a
-closed subgroup of `Gal(E/F)`. -/
+/-- *The fixing subgroup of an intersection with a normal intermediate field.* In any normal
+extension $`E/F` (possibly infinite or inseparable), for intermediate fields {lean}`K` and {lean}`L`
+with $`L/F` normal, the automorphisms fixing $`K \sqcap L` pointwise form the subgroup
+{lean}`K.fixingSubgroup ⊔ L.fixingSubgroup`. Unlike {name}`IntermediateField.fixingSubgroup_inf`,
+neither finiteness nor separability is assumed; normality of $`L/F` makes the product of the two
+compact fixing subgroups a closed subgroup of $`\operatorname{Gal}(E/F)`. -/
 theorem fixingSubgroup_inf_of_normal_right
     {F E : Type*} [Field F] [Field E] [Algebra F E] [Normal F E]
     (K L : IntermediateField F E) [Normal F L] :
@@ -278,11 +293,12 @@ theorem fixingSubgroup_inf_of_normal_right
       (fixedField K.fixingSubgroup ⊓ fixedField L.fixingSubgroup),
     hsep, fixingSubgroup_inf_separableClosure]
 
-/-- **Joint restriction to two normal intermediate fields of a normal extension.** For any normal
-extension `E/F` (possibly infinite or inseparable) and normal intermediate fields `K` and `L`
-(possibly infinite-dimensional or inseparable over `F`), a pair `(σ, τ) ∈ Gal(K/F) × Gal(L/F)` is
-the restriction of a single automorphism of `E/F` if and only if `σ` and `τ` have the same
-restriction to `K ⊓ L`. -/
+/-- *Joint restriction to two normal intermediate fields of a normal extension.* For any normal
+extension $`E/F` (possibly infinite or inseparable) and normal intermediate fields {lean}`K` and
+{lean}`L` (possibly infinite-dimensional or inseparable over {lean}`F`), a pair
+$`(\sigma, \tau) \in \operatorname{Gal}(K/F) \times \operatorname{Gal}(L/F)` is the restriction of a
+single automorphism of $`E/F` if and only if {lean}`σ` and {lean}`τ` have the same restriction to
+$`K \sqcap L`. -/
 theorem mem_range_restrictNormalHom_prod_restrictNormalHom_iff
     {F E : Type*} [Field F] [Field E] [Algebra F E] [Normal F E]
     (K L : IntermediateField F E) [Normal F K] [Normal F L]
@@ -327,7 +343,7 @@ section FixingSubgroup
 variable {F E K : Type*} [Field F] [Field E] [Field K] [Algebra F E] [Algebra F K]
   (f : K →ₐ[F] E) [Normal F K] (M : IntermediateField F E)
 
-/-- Restriction on the subgroup fixing `M` has trivial kernel precisely when `M` and the
+/-- Restriction on the subgroup fixing {lean}`M` has trivial kernel precisely when {lean}`M` and the
 embedded subfield generate the ambient Galois extension. -/
 theorem restrictNormalHom_fixingSubgroup_injective_iff [IsGalois F E] :
     Function.Injective (f.restrictNormalHom.domRestrict M.fixingSubgroup) ↔
@@ -340,8 +356,8 @@ theorem restrictNormalHom_fixingSubgroup_injective_iff [IsGalois F E] :
   -- By the Galois correspondence, it is trivial exactly when the compositum is `E`.
   exact InfiniteGalois.fixingSubgroup_injective.eq_iff
 
-/-- Restriction on the subgroup fixing `M` is onto precisely when the embedded subfield meets
-`M` only in the base field. -/
+/-- Restriction on the subgroup fixing {lean}`M` is onto precisely when the embedded subfield meets
+{lean}`M` only in the base field. -/
 theorem restrictNormalHom_fixingSubgroup_surjective_iff [IsGalois F E] :
     Function.Surjective (f.restrictNormalHom.domRestrict M.fixingSubgroup) ↔
       f.fieldRange ⊓ M = ⊥ := by
@@ -370,9 +386,9 @@ section FixingSubgroupRestrict
 variable {F Ω : Type*} [Field F] [Field Ω] [Algebra F Ω] {S B : IntermediateField F Ω}
   [IsGalois F S] [IsGalois F B]
 
-/-- **Restriction on the subgroup fixing one factor of a compositum.** For Galois intermediate
-fields `S` and `B` meeting only in `F`, restriction to `S` identifies the subgroup of
-`Gal(S ⊔ B / F)` fixing `B` with `Gal(S/F)`. -/
+/-- *Restriction on the subgroup fixing one factor of a compositum.* For Galois intermediate fields
+{lean}`S` and {lean}`B` meeting only in {lean}`F`, restriction to {lean}`S` identifies the subgroup
+of $`\operatorname{Gal}(S \sqcup B / F)` fixing {lean}`B` with $`\operatorname{Gal}(S/F)`. -/
 noncomputable def fixingSubgroupRestrictEquiv (h : S ⊓ B = ⊥) :
     (B.restrict (le_sup_right : B ≤ S ⊔ B)).fixingSubgroup ≃* Gal(S/F) := by
   let f := inclusion (le_sup_left : S ≤ S ⊔ B)
@@ -386,7 +402,7 @@ noncomputable def fixingSubgroupRestrictEquiv (h : S ⊓ B = ⊥) :
   · apply (f.restrictNormalHom_fixingSubgroup_surjective_iff B').mpr
     exact lift_injective (S ⊔ B) (by rw [lift_inf, hS, lift_restrict, lift_bot, h])
 
-/-- `IntermediateField.fixingSubgroupRestrictEquiv` acts on `S` by restricting the given
+/-- {name}`IntermediateField.fixingSubgroupRestrictEquiv` acts on {lean}`S` by restricting the given
 automorphism. -/
 @[simp] theorem inclusion_fixingSubgroupRestrictEquiv_apply (h : S ⊓ B = ⊥)
     (σ : (B.restrict (le_sup_right : B ≤ S ⊔ B)).fixingSubgroup) (x : S) :

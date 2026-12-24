@@ -11,25 +11,32 @@ public import Mathlib.Analysis.RCLike.Sqrt
 public import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.FieldTheory.RealClosure.Sqrt
 import TauCeti.Algebra.Order.Ring.Ordering.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Square roots in the complexification of a real closed field
 
-`QuadraticAlgebra.isSquare` specializes the algebraic square-root construction to a real
+{forward}`QuadraticAlgebra.isSquare` specializes the algebraic square-root construction to a real
 closed field, without requiring an order on that field as a hypothesis. This square-closure
 property is used to prove algebraic closedness of the complexification.
 
 ## Main results
 
-* `QuadraticAlgebra.sqrt` constructs a square root in `R[i]` over an ordered real closed field,
-  deriving the scalar root existence it needs. `sq_sqrt`, `sqrt_coordinates`, `sqrt_unique`, and
-  the sign lemmas characterize this root.
-* `QuadraticAlgebra.isSquare` shows every element of `R[i]` is a square when `R` is real closed,
-  without choosing an order.
-* `QuadraticAlgebra.equivComplex` identifies `ℝ[i]` with `ℂ`, and
-  `equivComplex_sqrt` identifies the constructed root with `Complex.sqrt`.
+* {forward}`QuadraticAlgebra.sqrt` constructs a square root in $`R[i]` over an ordered real closed
+  field, deriving the scalar root existence it needs.
+  {forward (full := QuadraticAlgebra.sq_sqrt)}`sq_sqrt`,
+  {forward (full := QuadraticAlgebra.sqrt_coordinates)}`sqrt_coordinates`,
+  {forward (full := QuadraticAlgebra.sqrt_unique)}`sqrt_unique`, and the sign lemmas characterize
+  this root.
+* {forward}`QuadraticAlgebra.isSquare` shows every element of $`R[i]` is a square when $`R` is real
+  closed, without choosing an order.
+* {forward}`QuadraticAlgebra.equivComplex` identifies $`\mathbb{R}[i]` with $`\mathbb{C}`, and
+  {forward (full := QuadraticAlgebra.equivComplex_sqrt)}`equivComplex_sqrt` identifies the
+  constructed root with {name}`Complex.sqrt`.
 
 The semireal square obstruction supplies the field instance on
-`QuadraticAlgebra R (-1) 0`.
+{name}`QuadraticAlgebra` with parameters $`R`, $`-1` and $`0`.
 -/
 
 public section
@@ -71,7 +78,7 @@ private noncomputable def complex_sqrt_imag_part
     (a b : R) : R :=
   nonnegSqrt (complex_sqrt_radicands_nonneg a b).2
 
-/-- The square root in `R[i]` whose real part is nonnegative and whose imaginary part is
+/-- The square root in $`R[i]` whose real part is nonnegative and whose imaginary part is
 nonnegative when the input's imaginary part is nonnegative, and nonpositive otherwise. -/
 noncomputable def _root_.QuadraticAlgebra.sqrt
     (z : QuadraticAlgebra R (-1) 0) : QuadraticAlgebra R (-1) 0 := by
@@ -185,7 +192,8 @@ theorem _root_.QuadraticAlgebra.im_sqrt_nonpos_of_im_neg
   simpa only [QuadraticAlgebra.sqrt, ite_eq_right (not_le_of_gt hz), complex_sqrt_imag_part] using
     (neg_nonpos.mpr (nonnegSqrt_nonneg (complex_sqrt_radicands_nonneg z.re z.im).2))
 
-/-- A square root with nonnegative real part and the chosen imaginary-part sign is `sqrt z`. -/
+/-- A square root with nonnegative real part and the chosen imaginary-part sign is {lean}`sqrt z`.
+-/
 theorem _root_.QuadraticAlgebra.sqrt_unique
     (z w : QuadraticAlgebra R (-1) 0) (hw_sq : w ^ 2 = z) (hw_re : 0 ≤ w.re)
     (hw_im_sign : if 0 ≤ z.im then 0 ≤ w.im else w.im ≤ 0) : w = z.sqrt := by
@@ -219,7 +227,7 @@ theorem _root_.QuadraticAlgebra.sqrt_unique
     rw [hwv, hv_zero]
     simp
 
-/-- The canonical real-algebra equivalence from `ℝ[i]` to `ℂ`. -/
+/-- The canonical real-algebra equivalence from $`\mathbb{R}[i]` to $`\mathbb{C}`. -/
 noncomputable def _root_.QuadraticAlgebra.equivComplex :
     QuadraticAlgebra ℝ (-1) 0 ≃ₐ[ℝ] ℂ :=
   AlgEquiv.ofBijective quadratic_to_complex_hom (by
@@ -235,7 +243,7 @@ noncomputable def _root_.QuadraticAlgebra.equivComplex :
       rw [quadratic_to_complex_hom_apply]
       apply Complex.ext <;> simp)
 
-/-- The real coordinate of `QuadraticAlgebra.equivComplex` is unchanged. -/
+/-- The real coordinate of {name}`QuadraticAlgebra.equivComplex` is unchanged. -/
 @[simp]
 theorem _root_.QuadraticAlgebra.re_equivComplex (z : QuadraticAlgebra ℝ (-1) 0) :
     (QuadraticAlgebra.equivComplex z).re = z.re := by
@@ -244,7 +252,7 @@ theorem _root_.QuadraticAlgebra.re_equivComplex (z : QuadraticAlgebra ℝ (-1) 0
   rw [quadratic_to_complex_hom_apply]
   simp
 
-/-- The imaginary coordinate of `QuadraticAlgebra.equivComplex` is unchanged. -/
+/-- The imaginary coordinate of {name}`QuadraticAlgebra.equivComplex` is unchanged. -/
 @[simp]
 theorem _root_.QuadraticAlgebra.im_equivComplex (z : QuadraticAlgebra ℝ (-1) 0) :
     (QuadraticAlgebra.equivComplex z).im = z.im := by
@@ -253,7 +261,8 @@ theorem _root_.QuadraticAlgebra.im_equivComplex (z : QuadraticAlgebra ℝ (-1) 0
   rw [quadratic_to_complex_hom_apply]
   simp
 
-/-- `QuadraticAlgebra.sqrt` agrees with Mathlib's principal complex square root over `ℝ`. -/
+/-- {name}`QuadraticAlgebra.sqrt` agrees with Mathlib's principal complex square root over
+$`\mathbb{R}`. -/
 theorem _root_.QuadraticAlgebra.equivComplex_sqrt (z : QuadraticAlgebra ℝ (-1) 0) :
     QuadraticAlgebra.equivComplex z.sqrt =
       Complex.sqrt (QuadraticAlgebra.equivComplex z) := by
@@ -267,7 +276,8 @@ theorem _root_.QuadraticAlgebra.equivComplex_sqrt (z : QuadraticAlgebra ℝ (-1)
     by_cases hb : 0 ≤ z.im <;> simp [hb]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- Every element of `R[i]` is a square when `R` is real closed, without choosing an order. -/
+/-- Every element of $`R[i]` is a square when {lean}`R` is real closed, without choosing an order.
+-/
 theorem isSquare (z : QuadraticAlgebra R (-1) 0) : IsSquare z := by
   obtain ⟨o, ho⟩ := IsSemireal.exists_linearOrder (K := R)
   let := o

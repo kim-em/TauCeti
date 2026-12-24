@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Relrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intermediate fields of a prime-degree step
 
-If `K ≤ L` are intermediate fields of `E / F` and `[L : K]` is prime, then every intermediate
-field between `K` and `L` is one of the two ends. No finiteness over `F` is required.
-This is a relative form of Mathlib's `IntermediateField.isSimpleOrder_of_finrank_prime`,
-which treats the step from `⊥` to `⊤`.
+If $`K \le L` are intermediate fields of $`E / F` and $`[L : K]` is prime, then every intermediate
+field between $`K` and $`L` is one of the two ends. No finiteness over $`F` is required.
+This is a relative form of Mathlib's {name}`IntermediateField.isSimpleOrder_of_finrank_prime`,
+which treats the step from $`\bot` to $`\top`.
 
 ## Main results
 
-* `TauCeti.IntermediateField.eq_or_eq_of_le_of_le_of_relfinrank_prime`: if `K ≤ M ≤ L` and
-  `[L : K]` is prime, then `M = K` or `M = L`.
+* {forward}`TauCeti.IntermediateField.eq_or_eq_of_le_of_le_of_relfinrank_prime`: if $`K \le M \le L`
+  and $`[L : K]` is prime, then $`M = K` or $`M = L`.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti.IntermediateField
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
-/-- **Intermediate fields of a prime-degree step.** If `K ≤ M ≤ L` and `[L : K]` is prime,
-then `M` is `K` or `L`. -/
+/-- *Intermediate fields of a prime-degree step.* If $`K \le M \le L` and $`[L : K]` is prime,
+then {lean}`M` is {lean}`K` or {lean}`L`. -/
 theorem eq_or_eq_of_le_of_le_of_relfinrank_prime {K M L : IntermediateField F E}
     (hKM : K ≤ M) (hML : M ≤ L) (hp : (relfinrank K L).Prime) : M = K ∨ M = L := by
   have hmul := relfinrank_mul_relfinrank hKM hML

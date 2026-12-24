@@ -11,31 +11,41 @@ public import TauCeti.RingTheory.TensorProduct.FractionRing
 import Mathlib.RingTheory.PolynomialAlgebra
 import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational function fields as fraction rings of tensor products
 
-For any field extension `K / k` (not necessarily algebraic) and any `k`-algebra map
-`RatFunc k → RatFunc K` fixing the indeterminate `RatFunc.X`, the rational function field
-`RatFunc K` is a fraction field of `RatFunc k ⊗[k] K` along any compatible
-`RatFunc k ⊗[k] K`-algebra structure (`TauCeti.isFractionRing_ratFunc_tensorProduct`). This
-follows from identifying `k[X] ⊗[k] K` with `K[X]` and transferring the fraction-ring property
-along the localization `k[X] → RatFunc k` via
-`TauCeti.isFractionRing_tensorProduct_of_isFractionRing_base_tensorProduct`.
+For any field extension $`K / k` (not necessarily algebraic) and any $`k`-algebra map
+$`\operatorname{RatFunc}(k) \to \operatorname{RatFunc}(K)` fixing the indeterminate
+{name}`RatFunc.X`, the rational function field $`\operatorname{RatFunc}(K)` is a fraction field of
+$`\operatorname{RatFunc}(k) \otimes_{k} K` along any compatible
+$`\operatorname{RatFunc}(k) \otimes_{k} K`-algebra structure
+({forward}`TauCeti.isFractionRing_ratFunc_tensorProduct`). This follows from identifying
+$`k[X] \otimes_{k} K` with $`K[X]` and transferring the fraction-ring property along the
+localization $`k[X] \to \operatorname{RatFunc}(k)` via
+{name}`TauCeti.isFractionRing_tensorProduct_of_isFractionRing_base_tensorProduct`.
 
-In particular, equipping `RatFunc K` with the `RatFunc k ⊗[k] K`-algebra structure that multiplies
-the scalar maps from `RatFunc k` and `K` (the special case
-`TauCeti.compositumTensorProductAlgebra k (RatFunc k) K (RatFunc K)`) makes `RatFunc K`
-a specified fraction field of `RatFunc k ⊗[k] K`
-(`TauCeti.isFractionRing_ratFunc_compositumTensorProductAlgebra`).
+In particular, equipping $`\operatorname{RatFunc}(K)` with the
+$`\operatorname{RatFunc}(k) \otimes_{k} K`-algebra structure that multiplies the scalar maps from
+$`\operatorname{RatFunc}(k)` and $`K` (the special case
+{name}`TauCeti.compositumTensorProductAlgebra` applied to $`k`, $`\operatorname{RatFunc}(k)`, $`K`
+and $`\operatorname{RatFunc}(K)`) makes $`\operatorname{RatFunc}(K)` a specified fraction field of
+$`\operatorname{RatFunc}(k) \otimes_{k} K`
+({forward}`TauCeti.isFractionRing_ratFunc_compositumTensorProductAlgebra`).
 
 ## Main declarations
 
-* `TauCeti.isFractionRing_ratFunc_tensorProduct`: `RatFunc K` is a fraction ring of
-  `RatFunc k ⊗[k] K` whenever `algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X` and the
-  `RatFunc k`- and `K`-scalar maps form scalar towers through `RatFunc k ⊗[k] K`.
-* `TauCeti.isFractionRing_ratFunc_compositumTensorProductAlgebra`: `RatFunc K` is a fraction ring of
-  `RatFunc k ⊗[k] K` under `TauCeti.compositumTensorProductAlgebra`.
+* {forward}`TauCeti.isFractionRing_ratFunc_tensorProduct`: $`\operatorname{RatFunc}(K)` is a
+  fraction ring of $`\operatorname{RatFunc}(k) \otimes_{k} K` whenever {name}`algebraMap` from
+  $`\operatorname{RatFunc}(k)` to $`\operatorname{RatFunc}(K)` sends {name}`RatFunc.X` to
+  {name}`RatFunc.X` and the $`\operatorname{RatFunc}(k)`- and $`K`-scalar maps form scalar towers
+  through $`\operatorname{RatFunc}(k) \otimes_{k} K`.
+* {forward}`TauCeti.isFractionRing_ratFunc_compositumTensorProductAlgebra`:
+  $`\operatorname{RatFunc}(K)` is a fraction ring of $`\operatorname{RatFunc}(k) \otimes_{k} K`
+  under {name}`TauCeti.compositumTensorProductAlgebra`.
 -/
 
 public section
@@ -49,8 +59,9 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- Auxiliary `k[X] ⊗[k] K`-algebra structure on `RatFunc K` via `k[X] ⊗[k] K ≃ₐ[k] K[X]`, used to
-descend `IsFractionRing K[X] (RatFunc K)` to `RatFunc k ⊗[k] K`. -/
+/-- Auxiliary $`k[X] \otimes_{k} K`-algebra structure on {lean}`RatFunc K` via
+{lean}`k[X] ⊗[k] K ≃ₐ[k] K[X]`, used to descend {lean}`IsFractionRing K[X] (RatFunc K)` to
+{lean}`RatFunc k ⊗[k] K`. -/
 @[instance_reducible]
 private noncomputable def polynomialTensorRatFuncAlgebra : Algebra (k[X] ⊗[k] K) (RatFunc K) :=
   ((algebraMap K[X] (RatFunc K)).comp
@@ -58,8 +69,9 @@ private noncomputable def polynomialTensorRatFuncAlgebra : Algebra (k[X] ⊗[k] 
 
 variable [Algebra (RatFunc k) (RatFunc K)] [IsScalarTower k (RatFunc k) (RatFunc K)]
 
-/-- Under `polynomialTensorRatFuncAlgebra`, `algebraMap` sends a pure tensor `p ⊗ₜ c` to the product
-of the constant image of `c` and the image of `p` via `RatFunc k`. -/
+/-- Under {name}`polynomialTensorRatFuncAlgebra`, {name}`algebraMap` sends a pure tensor
+{lean}`p ⊗ₜ[k] c` to the product of the constant image of {lean}`c` and the image of {lean}`p` via
+{lean}`RatFunc k`. -/
 private theorem algebraMap_polynomialTensorRatFuncAlgebra_tmul
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X) (p : k[X]) (c : K) :
     letI := polynomialTensorRatFuncAlgebra (k := k) (K := K)
@@ -72,9 +84,10 @@ private theorem algebraMap_polynomialTensorRatFuncAlgebra_tmul
   rw [halg, polyEquivTensor_symm_apply_tmul_eq_smul, Algebra.smul_def]
   simp [algebraMap_ratFunc_algebraMap_polynomial hX]
 
-/-- **`RatFunc K` is a fraction field of `RatFunc k ⊗[k] K`**, for any `k`-algebra map
-`RatFunc k → RatFunc K` sending `X` to `X` and any compatible `RatFunc k ⊗[k] K`-algebra
-structure on `RatFunc K`. Here `K/k` may be transcendental. -/
+/-- *{lean}`RatFunc K` is a fraction field of {lean}`RatFunc k ⊗[k] K`*, for any {lean}`k`-algebra
+map {lean}`RatFunc k → RatFunc K` sending $`X` to $`X` and any compatible
+{lean}`RatFunc k ⊗[k] K`-algebra structure on {lean}`RatFunc K`. Here $`K/k` may be transcendental.
+-/
 theorem isFractionRing_ratFunc_tensorProduct
     [Algebra (RatFunc k ⊗[k] K) (RatFunc K)]
     [IsScalarTower (RatFunc k) (RatFunc k ⊗[k] K) (RatFunc K)]
@@ -92,8 +105,9 @@ theorem isFractionRing_ratFunc_tensorProduct
     (k := k) (A := k[X]) (F := RatFunc k) (K := K) (Q := RatFunc K) fun p c ↦ ?_
   rw [algebraMap_polynomialTensorRatFuncAlgebra_tmul hX, algebraMap_tensorProduct_tmul, mul_comm]
 
-/-- **`RatFunc K` is a fraction field of `RatFunc k ⊗[k] K`** under
-`TauCeti.compositumTensorProductAlgebra` whenever `algebraMap (RatFunc k) (RatFunc K)` fixes `X`. -/
+/-- *{lean}`RatFunc K` is a fraction field of {lean}`RatFunc k ⊗[k] K`* under
+{name}`TauCeti.compositumTensorProductAlgebra` whenever {lean}`algebraMap (RatFunc k) (RatFunc K)`
+fixes $`X`. -/
 theorem isFractionRing_ratFunc_compositumTensorProductAlgebra
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X) :
     letI := compositumTensorProductAlgebra k (RatFunc k) K (RatFunc K)

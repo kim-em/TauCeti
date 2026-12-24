@@ -10,14 +10,18 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Characte
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.FiniteExtension
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Rational
 
+set_option doc.verso true
+
 /-!
 # Separation by powers of the cyclotomic character
 
-Reduction of the `p`-adic cyclotomic image modulo `p` has index in `(ℤ/pℤ)ˣ` dividing
-`[K : ℚ]`. Lifting a generator of this cyclic residue image gives a single Galois element
-at which all the powers with exponent smaller than the residue image order are separated
-by units. The separation problem comes from `New.Selmer.exists_isUnit_cyclotomicChar_pow_sub_one`
-in `grh/src/New/Congruences/FirstOrder/DenominatorBound.lean` of lsernau/grh-lean (`72fead1`).
+Reduction of the $`p`-adic cyclotomic image modulo $`p` has index in
+$`(\mathbb{Z}/p\mathbb{Z})^\times` dividing $`[K : \mathbb{Q}]`. Lifting a generator of this cyclic
+residue image gives a single Galois element at which all the powers with exponent smaller than the
+residue image order are separated by units. The separation problem comes from the source's lemma
+that some cyclotomic character powers minus one are units in
+[grh/src/New/Congruences/FirstOrder/DenominatorBound.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Congruences/FirstOrder/DenominatorBound.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -25,7 +29,7 @@ public section
 namespace TauCeti
 
 /-- The residue image of the cyclotomic character has index dividing the degree of the
-base field over `ℚ`, with the degree set to zero in infinite dimension. -/
+base field over $`\mathbb{Q}`, with the degree set to zero in infinite dimension. -/
 theorem index_map_range_localCyclotomicCharacter_toZMod_dvd_finrank (p : ℕ) [Fact p.Prime]
     (K : Type*) [Field K] [CharZero K] :
     ((localCyclotomicCharacter p K).range.map
@@ -42,8 +46,8 @@ theorem index_map_range_localCyclotomicCharacter_toZMod_dvd_finrank (p : ℕ) [F
     (IsLocalRing.surjective_units_map_of_local_ringHom PadicInt.toZMod
       (ZMod.ringHom_surjective _) inferInstance)).trans h
 
-/-- There is a Galois element whose cyclotomic character to the power `k` differs from `1`
-by a unit exactly when `k` is not divisible by the size of the residue image. The same
+/-- There is a Galois element whose cyclotomic character to the power $`k` differs from $`1`
+by a unit exactly when $`k` is not divisible by the size of the residue image. The same
 Galois element works for every exponent. -/
 theorem exists_isUnit_localCyclotomicCharacter_pow_sub_one_iff (p : ℕ) [Fact p.Prime]
     (K : Type*) [Field K] :
@@ -65,9 +69,9 @@ theorem exists_isUnit_localCyclotomicCharacter_pow_sub_one_iff (p : ℕ) [Fact p
     sub_ne_zero]
   exact not_congr (Units.ext_iff (u := (f g) ^ k) (v := 1)).symm
 
-/-- If `(n - 1) [K : ℚ] < p - 1`, one Galois element separates the first `n` powers of the
-`p`-adic cyclotomic character: every positive difference of exponents below `n` gives
-a unit after subtracting `1` from the corresponding power. -/
+/-- If $`(n - 1) [K : \mathbb{Q}] < p - 1`, one Galois element separates the first {lean}`n` powers
+of the {lean}`p`-adic cyclotomic character: every positive difference of exponents below {lean}`n`
+gives a unit after subtracting $`1` from the corresponding power. -/
 theorem exists_isUnit_localCyclotomicCharacter_pow_sub_one (p : ℕ) [hp : Fact p.Prime]
     (K : Type*) [Field K] [CharZero K] [FiniteDimensional ℚ K] {n : ℕ}
     (hn : (n - 1) * Module.finrank ℚ K < p - 1) :

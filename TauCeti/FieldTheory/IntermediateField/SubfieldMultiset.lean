@@ -9,56 +9,61 @@ public import Mathlib.FieldTheory.IntermediateField.Algebraic
 public import TauCeti.FieldTheory.IntermediateField.Adjoin.PrimitiveElement
 public import TauCeti.FieldTheory.IntermediateField.Isomorphic
 public import TauCeti.FieldTheory.IntermediateField.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subfield multiset of a field extension
 
-The *subfield multiset* of a field extension `L / K` records the proper intermediate fields
-`K ⊊ E ⊊ L` up to `K`-isomorphism, each `K`-isomorphism class counted with the number of
-intermediate fields in it. Different intermediate fields may be `K`-isomorphic (the three cubic
-subfields `ℚ(∛2)`, `ℚ(ω∛2)`, `ℚ(ω²∛2)` of the splitting field of `X ^ 3 - 2` over `ℚ`), so the
-multiplicities carry information that the set of classes does not. This is the list of
-intermediate fields, with multiplicities, that databases of `p`-adic fields attach to each
-extension.
+The _subfield multiset_ of a field extension $`L / K` records the proper intermediate fields
+$`K \subsetneq E \subsetneq L` up to $`K`-isomorphism, each $`K`-isomorphism class counted with the
+number of intermediate fields in it. Different intermediate fields may be $`K`-isomorphic (the three
+cubic subfields $`\mathbb{Q}(\sqrt[3]{2})`, $`\mathbb{Q}(\omega\sqrt[3]{2})`,
+$`\mathbb{Q}(\omega^2\sqrt[3]{2})` of the splitting field of $`X^3 - 2` over $`\mathbb{Q}`), so the
+multiplicities carry information that the set of classes does not. This is the list of intermediate
+fields, with multiplicities, that databases of $`p`-adic fields attach to each extension.
 
-The classes live in the quotient of `IntermediateField K L` by `K`-isomorphism
-(`IntermediateField.algEquivSetoid`). The multiset is
-defined when `L / K` has finitely many intermediate fields, for instance when `L / K` is finite
-separable (`IntermediateField.finite_of_isSeparable`); otherwise `subfieldMultiset K L` is `0` by
-convention. For a finite Galois extension the multiplicities are computed in
-`TauCeti.FieldTheory.Galois.ConjugateFields` as indices of normalizers.
+The classes live in the quotient of {name}`IntermediateField` $`K` $`L` by $`K`-isomorphism
+({name}`IntermediateField.algEquivSetoid`). The multiset is defined when $`L / K` has finitely many
+intermediate fields, for instance when $`L / K` is finite separable
+({name}`IntermediateField.finite_of_isSeparable`); otherwise
+{forward}`IntermediateField.subfieldMultiset` $`K` $`L` is $`0` by convention. For a finite Galois
+extension the multiplicities are computed in
+{module -checked}`TauCeti.FieldTheory.Galois.ConjugateFields` as indices of normalizers.
 
 ## Main definitions
 
-* `IntermediateField.subfieldMultiset K L`: the multiset of `K`-isomorphism classes of the proper
-  intermediate fields of `L / K`.
-* `IntermediateField.quotientAlgEquivSetoidCongr e`: the bijection of `K`-isomorphism classes
-  induced by a `K`-algebra isomorphism `e : L ≃ₐ[K] L'`.
+* {forward}`IntermediateField.subfieldMultiset` $`K` $`L`: the multiset of $`K`-isomorphism classes
+  of the proper intermediate fields of $`L / K`.
+* {forward}`IntermediateField.quotientAlgEquivSetoidCongr` $`e`: the bijection of $`K`-isomorphism
+  classes induced by a $`K`-algebra isomorphism $`e` from $`L` to $`L'`.
 
 ## Main results
 
-* `IntermediateField.count_subfieldMultiset`: the multiplicity of a class is the number of proper
-  intermediate fields in it; `IntermediateField.count_mk_subfieldMultiset_of_ne_bot_of_ne_top`
-  identifies it, for a proper `E`, with the number of intermediate fields `K`-isomorphic to `E`.
-* `IntermediateField.card_subfieldMultiset`: the size of the multiset is the number of proper
-  intermediate fields.
-* `IntermediateField.mk_mem_subfieldMultiset_iff` and
-  `IntermediateField.mk_mem_subfieldMultiset_iff_finrank`: the class of `E` occurs exactly when
-  `E` is proper, that is when `1 < [E : K] < [L : K]`.
-* `IntermediateField.subfieldMultiset_eq_zero_iff`: the multiset is empty exactly when `L / K` has
-  no proper intermediate field; `IntermediateField.subfieldMultiset_eq_zero_of_finrank_prime`
-  covers extensions of prime degree, and `IntermediateField.subfieldMultiset_self` the trivial
-  extension.
-* `IntermediateField.map_subfieldMultiset`: a `K`-algebra isomorphism `L ≃ₐ[K] L'` carries the
-  subfield multiset of `L / K` onto that of `L' / K`.
-* `IntermediateField.count_mk_subfieldMultiset_of_normal` and
-  `IntermediateField.nodup_subfieldMultiset_of_normal`: a proper normal intermediate field is
-  alone in its class, so the multiset has no repetition when every proper intermediate field is
+* {forward}`IntermediateField.count_subfieldMultiset`: the multiplicity of a class is the number of
+  proper intermediate fields in it;
+  {forward}`IntermediateField.count_mk_subfieldMultiset_of_ne_bot_of_ne_top` identifies it, for a
+  proper $`E`, with the number of intermediate fields $`K`-isomorphic to $`E`.
+* {forward}`IntermediateField.card_subfieldMultiset`: the size of the multiset is the number of
+  proper intermediate fields.
+* {forward}`IntermediateField.mk_mem_subfieldMultiset_iff` and
+  {forward}`IntermediateField.mk_mem_subfieldMultiset_iff_finrank`: the class of $`E` occurs exactly
+  when $`E` is proper, that is when $`1 < [E : K] < [L : K]`.
+* {forward}`IntermediateField.subfieldMultiset_eq_zero_iff`: the multiset is empty exactly when
+  $`L / K` has no proper intermediate field;
+  {forward}`IntermediateField.subfieldMultiset_eq_zero_of_finrank_prime` covers extensions of prime
+  degree, and {forward}`IntermediateField.subfieldMultiset_self` the trivial extension.
+* {forward}`IntermediateField.map_subfieldMultiset`: a $`K`-algebra isomorphism from $`L` to $`L'`
+  carries the subfield multiset of $`L / K` onto that of $`L' / K`.
+* {forward}`IntermediateField.count_mk_subfieldMultiset_of_normal` and
+  {forward}`IntermediateField.nodup_subfieldMultiset_of_normal`: a proper normal intermediate field
+  is alone in its class, so the multiset has no repetition when every proper intermediate field is
   normal.
 
 ## References
 
-* J. W. Jones and D. P. Roberts, *A database of local fields*, J. Symbolic Comput. 41 (2006),
+* J. W. Jones and D. P. Roberts, _A database of local fields_, J. Symbolic Comput. 41 (2006),
   80–97 (arXiv:math/0309309).
 -/
 
@@ -71,11 +76,11 @@ namespace IntermediateField
 
 variable {K L L' : Type*} [Field K] [Field L] [Field L'] [Algebra K L] [Algebra K L']
 
-/-! ### `K`-isomorphism classes of intermediate fields -/
+/-! ### $`K`-isomorphism classes of intermediate fields -/
 
-/-- A `K`-algebra isomorphism `e : L ≃ₐ[K] L'` induces a bijection between the `K`-isomorphism
-classes of intermediate fields of `L / K` and of `L' / K`, sending the class of `E` to the class
-of its image `E.map e`. -/
+/-- A {lean}`K`-algebra isomorphism {lean}`e : L ≃ₐ[K] L'` induces a bijection between the
+{lean}`K`-isomorphism classes of intermediate fields of $`L / K` and of $`L' / K`, sending the class
+of $`E` to the class of its image {name}`IntermediateField.map` of $`E` along {lean}`e`. -/
 def quotientAlgEquivSetoidCongr (e : L ≃ₐ[K] L') :
     Quotient (algEquivSetoid K L) ≃ Quotient (algEquivSetoid K L') :=
   Quotient.congr (orderIsoMapComap e).toEquiv fun E F ↦ by
@@ -92,9 +97,10 @@ theorem quotientAlgEquivSetoidCongr_mk (e : L ≃ₐ[K] L') (E : IntermediateFie
 /-! ### The subfield multiset -/
 
 variable (K L) in
-/-- The **subfield multiset** of `L / K`: the `K`-isomorphism classes of the proper intermediate
-fields `K ⊊ E ⊊ L`, each class counted with the number of intermediate fields in it. When `L / K`
-has infinitely many intermediate fields it is `0` by convention. -/
+/-- The *subfield multiset* of $`L / K`: the {lean}`K`-isomorphism classes of the proper
+intermediate fields $`K \subsetneq E \subsetneq L`, each class counted with the number of
+intermediate fields in it. When $`L / K` has infinitely many intermediate fields it is $`0` by
+convention. -/
 def subfieldMultiset : Multiset (Quotient (algEquivSetoid K L)) :=
   open scoped Classical in
   if h : Finite (IntermediateField K L) then
@@ -103,8 +109,8 @@ def subfieldMultiset : Multiset (Quotient (algEquivSetoid K L)) :=
   else 0
 
 variable (K L) in
-/-- When `L / K` has finitely many intermediate fields, its subfield multiset is the image of the
-finite set of proper intermediate fields in the set of `K`-isomorphism classes. -/
+/-- When $`L / K` has finitely many intermediate fields, its subfield multiset is the image of the
+finite set of proper intermediate fields in the set of {lean}`K`-isomorphism classes. -/
 theorem subfieldMultiset_eq_map [Finite (IntermediateField K L)] :
     subfieldMultiset K L =
       (Set.toFinite {E : IntermediateField K L | E ≠ ⊥ ∧ E ≠ ⊤}).toFinset.val.map
@@ -112,14 +118,14 @@ theorem subfieldMultiset_eq_map [Finite (IntermediateField K L)] :
   dite_eq_left ‹_›
 
 variable (K L) in
-/-- The subfield multiset of an extension with infinitely many intermediate fields is `0`. -/
+/-- The subfield multiset of an extension with infinitely many intermediate fields is $`0`. -/
 theorem subfieldMultiset_of_infinite [Infinite (IntermediateField K L)] :
     subfieldMultiset K L = 0 :=
   dite_eq_right (not_finite_iff_infinite.2 ‹_›)
 
 variable (K L) in
-/-- **The multiplicity of a class.** The class `c` occurs in the subfield multiset as often as
-there are proper intermediate fields in `c`. -/
+/-- *The multiplicity of a class.* The class {lean}`c` occurs in the subfield multiset as often as
+there are proper intermediate fields in {lean}`c`. -/
 theorem count_subfieldMultiset [Finite (IntermediateField K L)]
     [DecidableEq (Quotient (algEquivSetoid K L))] (c : Quotient (algEquivSetoid K L)) :
     (subfieldMultiset K L).count c =
@@ -146,8 +152,8 @@ theorem mem_subfieldMultiset [Finite (IntermediateField K L)]
       Quotient.mk _ E = c := by
   simp [subfieldMultiset_eq_map, and_assoc]
 
-/-- Being proper is invariant under `K`-isomorphism, so the class of `E` occurs in the subfield
-multiset exactly when `E` itself is proper. -/
+/-- Being proper is invariant under {lean}`K`-isomorphism, so the class of {lean}`E` occurs in the
+subfield multiset exactly when {lean}`E` itself is proper. -/
 @[simp]
 theorem mk_mem_subfieldMultiset_iff [Finite (IntermediateField K L)]
     {E : IntermediateField K L} :
@@ -158,8 +164,8 @@ theorem mk_mem_subfieldMultiset_iff [Finite (IntermediateField K L)]
   exact ⟨fun h ↦ hbot (eq_bot_of_algEquiv_bot (φ.trans (equivOfEq h))),
     fun h ↦ htop (eq_top_of_algEquiv_top (φ.trans (equivOfEq h)))⟩
 
-/-- The class of a proper intermediate field `E` occurs in the subfield multiset as often as
-there are intermediate fields `K`-isomorphic to `E`. -/
+/-- The class of a proper intermediate field {lean}`E` occurs in the subfield multiset as often as
+there are intermediate fields {lean}`K`-isomorphic to {lean}`E`. -/
 theorem count_mk_subfieldMultiset_of_ne_bot_of_ne_top [Finite (IntermediateField K L)]
     [DecidableEq (Quotient (algEquivSetoid K L))] {E : IntermediateField K L} (hbot : E ≠ ⊥)
     (htop : E ≠ ⊤) :
@@ -175,8 +181,8 @@ theorem count_mk_subfieldMultiset_of_ne_bot_of_ne_top [Finite (IntermediateField
     exact mk_mem_subfieldMultiset_iff.2 ⟨hbot, htop⟩
   exact ⟨(mk_mem_subfieldMultiset_iff.1 hF).1, (mk_mem_subfieldMultiset_iff.1 hF).2, ⟨φ.symm⟩⟩
 
-/-- When `L / K` has finitely many intermediate fields (for instance when it is finite separable),
-the class of `E` occurs in the subfield multiset exactly when `1 < [E : K] < [L : K]`. -/
+/-- When $`L / K` has finitely many intermediate fields (for instance when it is finite separable),
+the class of {lean}`E` occurs in the subfield multiset exactly when $`1 < [E : K] < [L : K]`. -/
 theorem mk_mem_subfieldMultiset_iff_finrank [Finite (IntermediateField K L)]
     {E : IntermediateField K L} :
     Quotient.mk _ E ∈ subfieldMultiset K L ↔ 1 < finrank K E ∧ finrank K E < finrank K L := by
@@ -188,7 +194,7 @@ theorem mk_mem_subfieldMultiset_iff_finrank [Finite (IntermediateField K L)]
     eq_iff_finrank_eq_of_le le_top, finrank_top']
   omega
 
-/-- The subfield multiset is empty when `L / K` has no proper intermediate field. -/
+/-- The subfield multiset is empty when $`L / K` has no proper intermediate field. -/
 theorem subfieldMultiset_eq_zero_of_forall
     (h : ∀ E : IntermediateField K L, E = ⊥ ∨ E = ⊤) : subfieldMultiset K L = 0 := by
   have : Finite (IntermediateField K L) := Set.finite_univ_iff.1 <|
@@ -197,8 +203,8 @@ theorem subfieldMultiset_eq_zero_of_forall
     Set.Finite.toFinset_eq_empty, Set.eq_empty_iff_forall_notMem]
   simpa [or_iff_not_imp_left] using h
 
-/-- **The empty subfield multiset.** When `L / K` has finitely many intermediate fields, its
-subfield multiset is empty exactly when `L / K` has no proper intermediate field. -/
+/-- *The empty subfield multiset.* When $`L / K` has finitely many intermediate fields, its
+subfield multiset is empty exactly when $`L / K` has no proper intermediate field. -/
 theorem subfieldMultiset_eq_zero_iff [Finite (IntermediateField K L)] :
     subfieldMultiset K L = 0 ↔ ∀ E : IntermediateField K L, E = ⊥ ∨ E = ⊤ := by
   refine ⟨fun h E ↦ ?_, subfieldMultiset_eq_zero_of_forall⟩
@@ -213,15 +219,15 @@ theorem subfieldMultiset_eq_zero_of_finrank_prime (hp : (finrank K L).Prime) :
   subfieldMultiset_eq_zero_of_forall IsSimpleOrder.eq_bot_or_eq_top
 
 variable (K) in
-/-- The trivial extension `K / K` has an empty subfield multiset. -/
+/-- The trivial extension $`K / K` has an empty subfield multiset. -/
 @[simp]
 theorem subfieldMultiset_self : subfieldMultiset K K = 0 :=
   subfieldMultiset_eq_zero_of_forall fun _ ↦ .inl (Subsingleton.elim _ _)
 
-/-! ### Transport along `K`-algebra isomorphisms -/
+/-! ### Transport along $`K`-algebra isomorphisms -/
 
-/-- **Transport of the subfield multiset.** A `K`-algebra isomorphism `e : L ≃ₐ[K] L'` carries
-the subfield multiset of `L / K` onto that of `L' / K`, class by class. -/
+/-- *Transport of the subfield multiset.* A {lean}`K`-algebra isomorphism {lean}`e : L ≃ₐ[K] L'`
+carries the subfield multiset of $`L / K` onto that of $`L' / K`, class by class. -/
 theorem map_subfieldMultiset (e : L ≃ₐ[K] L') :
     (subfieldMultiset K L).map (quotientAlgEquivSetoidCongr e) = subfieldMultiset K L' := by
   let f := (orderIsoMapComap e).toEquiv
@@ -246,7 +252,7 @@ theorem map_subfieldMultiset (e : L ≃ₐ[K] L') :
 
 /-! ### Normal intermediate fields -/
 
-/-- A proper normal intermediate field is the only intermediate field in its `K`-isomorphism
+/-- A proper normal intermediate field is the only intermediate field in its {lean}`K`-isomorphism
 class, so its class occurs once in the subfield multiset. -/
 theorem count_mk_subfieldMultiset_of_normal [Finite (IntermediateField K L)]
     [DecidableEq (Quotient (algEquivSetoid K L))] {E : IntermediateField K L} [Normal K E]
@@ -255,8 +261,8 @@ theorem count_mk_subfieldMultiset_of_normal [Finite (IntermediateField K L)]
   rw [count_mk_subfieldMultiset_of_ne_bot_of_ne_top hbot htop,
     setOf_isomorphic_eq_singleton_of_normal, Set.ncard_singleton]
 
-/-- When every proper intermediate field of `L / K` is normal over `K`, as for an abelian Galois
-extension, no `K`-isomorphism class occurs twice in the subfield multiset. -/
+/-- When every proper intermediate field of $`L / K` is normal over {lean}`K`, as for an abelian
+Galois extension, no {lean}`K`-isomorphism class occurs twice in the subfield multiset. -/
 theorem nodup_subfieldMultiset_of_normal
     (h : ∀ E : IntermediateField K L, E ≠ ⊥ → E ≠ ⊤ → Normal K E) :
     (subfieldMultiset K L).Nodup := by

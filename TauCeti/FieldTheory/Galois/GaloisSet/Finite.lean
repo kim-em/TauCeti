@@ -7,26 +7,32 @@ module
 
 public import TauCeti.FieldTheory.Galois.GaloisSet.Sum
 import TauCeti.FieldTheory.Galois.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of labelled Galois sets of a given size
 
-The point stabilizers of a labelled Galois set `ρ : TauCeti.GaloisSet K n` have fixed fields of
-degree at most `n` over `K` (`TauCeti.GaloisSet.finrank_fixedField_stabilizer_le`). Conversely,
-every subextension of `SeparableClosure K` of degree `m` with `0 < m ≤ n` is the fixed field of a
-point stabilizer of some Galois set of size `n`: a transitive Galois set on `m` labels, padded by
-`n - m` fixed labels (`TauCeti.GaloisSet.exists_fixedField_stabilizer_eq`).
+The point stabilizers of a labelled Galois set $`\rho` of type {name}`TauCeti.GaloisSet` over $`K`
+with $`n` labels have fixed fields of degree at most $`n` over $`K`
+({forward}`TauCeti.GaloisSet.finrank_fixedField_stabilizer_le`). Conversely, every subextension of
+the {name}`SeparableClosure` of $`K` of degree $`m` with $`0 < m \le n` is the fixed field of a
+point stabilizer of some Galois set of size $`n`: a transitive Galois set on $`m` labels, padded by
+$`n - m` fixed labels ({forward}`TauCeti.GaloisSet.exists_fixedField_stabilizer_eq`).
 
-So there are finitely many labelled Galois sets of size `n` exactly when `SeparableClosure K` has
-finitely many subextensions of each degree `m` with `0 < m ≤ n` (`TauCeti.finite_galoisSet_iff`).
-When there are, all point stabilizers of all Galois sets of size `n` contain the fixing subgroup
-of the compositum of these finitely many subextensions, an open subgroup of finite index, and a
-Galois set is determined by its values on the cosets of that subgroup.
+So there are finitely many labelled Galois sets of size $`n` exactly when {name}`SeparableClosure`
+of $`K` has finitely many subextensions of each degree $`m` with $`0 < m \le n`
+({forward}`TauCeti.finite_galoisSet_iff`). When there are, all point stabilizers of all Galois sets
+of size $`n` contain the fixing subgroup of the compositum of these finitely many subextensions, an
+open subgroup of finite index, and a Galois set is determined by its values on the cosets of that
+subgroup.
 
 This is the field-theoretic half of the finiteness dichotomy for Galois sets over a local field:
-there the subextensions of a given degree `m > 0` are finite in number unless `K` has equal
-characteristic `p` and `p ∣ m` (`TauCeti.infinite_setOf_finrank_eq_iff`), which is why the étale
-mass is a sum in `ℝ≥0∞`.
+there the subextensions of a given degree $`m > 0` are finite in number unless $`K` has equal
+characteristic $`p` and $`p \mid m`
+({name (scope := "TauCeti.NumberTheory.LocalField.EtaleMassFormula.Finite")}`TauCeti.infinite_setOf_finrank_eq_iff`),
+which is why the étale mass is a sum in $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -41,8 +47,8 @@ variable {K : Type u} [Field K] {n : ℕ}
 
 namespace GaloisSet
 
-/-- The fixed field of a point stabilizer of a Galois set of size `n` has degree at most `n`, the
-size of the set. -/
+/-- The fixed field of a point stabilizer of a Galois set of size {lean}`n` has degree at most
+{lean}`n`, the size of the set. -/
 theorem finrank_fixedField_stabilizer_le (ρ : GaloisSet K n) (i : Fin n) :
     letI := ρ.mulAction
     Module.finrank K (IntermediateField.fixedField
@@ -51,8 +57,8 @@ theorem finrank_fixedField_stabilizer_le (ρ : GaloisSet K n) (i : Fin n) :
   rw [ρ.finrank_fixedField_stabilizer]
   exact (Finite.card_subtype_le _).trans (Nat.card_fin n).le
 
-/-- Every subextension of `SeparableClosure K` of degree `m` with `0 < m ≤ n` is the fixed field
-of a point stabilizer of some labelled Galois set of size `n`. -/
+/-- Every subextension of {lean}`SeparableClosure K` of degree $`m` with $`0 < m \le n` is the fixed
+field of a point stabilizer of some labelled Galois set of size {lean}`n`. -/
 theorem exists_fixedField_stabilizer_eq (L : IntermediateField K (SeparableClosure K))
     (hpos : 0 < Module.finrank K L) (hle : Module.finrank K L ≤ n) :
     ∃ (ρ : GaloisSet K n) (i : Fin n),
@@ -71,9 +77,9 @@ theorem exists_fixedField_stabilizer_eq (L : IntermediateField K (SeparableClosu
 
 end GaloisSet
 
-/-- **Finiteness of labelled Galois sets.** There are finitely many labelled Galois sets of size `n`
-over `K` exactly when `SeparableClosure K` has finitely many subextensions of each degree `m` with
-`0 < m ≤ n`. -/
+/-- *Finiteness of labelled Galois sets.* There are finitely many labelled Galois sets of size
+{lean}`n` over {lean}`K` exactly when {lean}`SeparableClosure K` has finitely many subextensions of
+each degree $`m` with $`0 < m \le n`. -/
 theorem finite_galoisSet_iff :
     Finite (GaloisSet K n) ↔ ∀ m, 0 < m → m ≤ n →
       {L : IntermediateField K (SeparableClosure K) | Module.finrank K L = m}.Finite := by

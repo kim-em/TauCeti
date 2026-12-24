@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.Polynomial.RationalRoot
 import TauCeti.FieldTheory.Kummer.Capelli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomials over a rational function field
 
-Let `F` be a field and `K` a fraction field of `F[X]`, such as `FractionRing F[X]` or `RatFunc F`.
-For `e ≠ 0`, `c ∈ F` with `c ≠ 0` and `f ∈ F[X]`, the binomial `Tᵉ - c / f` is irreducible over
-`K` when `f` is not of the form `C b * hˡ` for any `ℓ > 1` dividing `e`
-(`Polynomial.irreducible_X_pow_sub_C_div`).
+Let $`F` be a field and $`K` a fraction field of $`F[X]`, such as {name}`FractionRing` of $`F[X]` or
+$`\operatorname{RatFunc}(F)`. For $`e \ne 0`, $`c \in F` with $`c \ne 0` and $`f \in F[X]`, the
+binomial $`T^e - c / f` is irreducible over $`K` when $`f` is not of the form $`C(b) \cdot h^l` for
+any $`\mathcal{l} > 1` dividing $`e` ({forward}`Polynomial.irreducible_X_pow_sub_C_div`).
 
-The proof applies Capelli's theorem (`TauCeti.X_pow_sub_C_irreducible_of_forall_prime`). If
-`bˡ = d / f` for some `b ∈ K` and a nonzero constant `d`, then `b⁻¹` is a root of the monic
-polynomial `Tˡ - C d⁻¹ * f` over `F[X]`, so `b⁻¹` lies in `F[X]` because `F[X]` is integrally
-closed, and `f = C d * (b⁻¹)ˡ`. The case `-4 b⁴ = c / f` with `4 ∣ e` is the case `ℓ = 4`,
-`d = c / -4`.
+The proof applies Capelli's theorem ({name}`TauCeti.X_pow_sub_C_irreducible_of_forall_prime`). If
+$`b^l = d / f` for some $`b \in K` and a nonzero constant $`d`, then $`b^{-1}` is a root of the
+monic polynomial $`T^l - C(d^{-1}) \cdot f` over $`F[X]`, so $`b^{-1}` lies in $`F[X]` because
+$`F[X]` is integrally closed, and $`f = C(d) \cdot (b^{-1})^l`. The case $`-4 b^4 = c / f` with
+$`4 \mid e` is the case $`\mathcal{l} = 4`, $`d = c / -4`.
 
-Stepanov's method for `y^e = f(x)` uses this irreducibility with `c = f(a)`.
+Stepanov's method for $`y^e = f(x)` uses this irreducibility with $`c = f(a)`.
 -/
 
 public section
@@ -35,8 +38,9 @@ namespace Polynomial
 
 variable {F : Type*} [Field F]
 
-/-- Over a fraction field `K` of `F[X]`, the binomial `Tᵉ - c / f` is irreducible when `e ≠ 0`,
-`c ≠ 0` and `f` is not of the form `C b * hˡ` for any `ℓ > 1` dividing `e`. -/
+/-- Over a fraction field {lean}`K` of $`F[X]`, the binomial $`T^e - c / f` is irreducible when
+$`e \ne 0`, $`c \ne 0` and {lean}`f` is not of the form $`C(b) \cdot h^l` for any $`\mathcal{l} > 1`
+dividing {lean}`e`. -/
 theorem irreducible_X_pow_sub_C_div {K : Type*} [Field K] [Algebra F[X] K] [IsFractionRing F[X] K]
     {e : ℕ} (he : e ≠ 0) {f : F[X]} {c : F} (hc : c ≠ 0)
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ) :

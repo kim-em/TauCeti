@@ -14,85 +14,93 @@ import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.RepresentationTheory.GaloisDescent.Discrete
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of a field along a semilinear action
 
-Let `L / k` be a Galois extension, possibly of infinite degree, and let `F` be a field containing
-`L`. A *semilinear action* of `Gal(L/k)` on `F` is a group homomorphism
-`ρ : Gal(L/k) →* (F ≃ₐ[k] F)` such that each `ρ σ` restricts to `σ` on `L`:
+Let $`L / k` be a Galois extension, possibly of infinite degree, and let $`F` be a field containing
+$`L`. A _semilinear action_ of $`\operatorname{Gal}(L/k)` on $`F` is a group homomorphism $`\rho`
+from $`\operatorname{Gal}(L/k)` to the group of $`k`-algebra automorphisms of $`F` such that each
+$`\rho \sigma` restricts to $`\sigma` on $`L`:
 
-`ρ σ (a • x) = σ a • ρ σ x`   for `a ∈ L` and `x ∈ F`.
+$`\rho \sigma (a \cdot x) = \sigma a \cdot \rho \sigma x`   for $`a \in L` and $`x \in F`.
 
-This is the form a Weil descent datum takes once the conjugates of `F` along `σ ∈ Gal(L/k)` are
-all realised on the field `F` itself: an isomorphism from the conjugate of `F` along `σ` to `F` is
-a field automorphism of `F` acting on `L` as `σ`, and the cocycle condition on a family of such
-isomorphisms says that `σ ↦ ρ σ` is a group homomorphism.
+This is the form a Weil descent datum takes once the conjugates of $`F` along
+$`\sigma \in \operatorname{Gal}(L/k)` are all realised on the field $`F` itself: an isomorphism from
+the conjugate of $`F` along $`\sigma` to $`F` is a field automorphism of $`F` acting on $`L` as
+$`\sigma`, and the cocycle condition on a family of such isomorphisms says that
+$`\sigma \mapsto \rho \sigma` is a group homomorphism.
 
-Equip `Gal(L/k)` with its Krull topology. When every element of `F` has an open stabilizer under
-`ρ` (which is automatic via `isOpen_discrete` when `L / k` is finite), the fixed field
-`F₀ = F ^ ρ` of the action is a `k`-form of `F`: extending its scalars back to `L` recovers `F`,
+Equip $`\operatorname{Gal}(L/k)` with its Krull topology. When every element of $`F` has an open
+stabilizer under $`\rho` (which is automatic via {name}`isOpen_discrete` when $`L / k` is finite),
+the fixed field $`F_0 = F^{\rho}` of the action is a $`k`-form of $`F`: extending its scalars back
+to $`L` recovers $`F`,
 
-`L ⊗[k] F₀ ≃ₐ[L] F`,   `a ⊗ x ↦ a • x`
+$`L \otimes_k F_0 \simeq_{L} F`,   $`a \otimes x \mapsto a \cdot x`
 
-(`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`). Surjectivity says that `F` is spanned over `L`
-by `F₀`, which is equivalent to openness of stabilizers by Speiser's theorem
-(`TauCeti.GaloisDescent.span_fixedField_eq_top_iff_forall_isOpen`), and injectivity says that `F₀`
-and `L` are linearly disjoint over `k`; both come from the Galois descent theorems for discrete
-semilinear representations in `TauCeti.RepresentationTheory.GaloisDescent.Discrete`. No finiteness
-of `F` over `L` is needed, so the result applies to function fields, where `F` has transcendence
-degree one over `L`.
+({forward}`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`). Surjectivity says that $`F` is spanned
+over $`L` by $`F_0`, which is equivalent to openness of stabilizers by Speiser's theorem
+({forward}`TauCeti.GaloisDescent.span_fixedField_eq_top_iff_forall_isOpen`), and injectivity says
+that $`F_0` and $`L` are linearly disjoint over $`k`; both come from the Galois descent theorems for
+discrete semilinear representations in
+{module}`TauCeti.RepresentationTheory.GaloisDescent.Discrete`. No finiteness of $`F` over $`L` is
+needed, so the result applies to function fields, where $`F` has transcendence degree one over $`L`.
 
-Conversely, a `k`-form `E` of `F`, an intermediate field for which `a ⊗ x ↦ a • x` is a bijection
-`L ⊗[k] E → F`, carries the semilinear action `TauCeti.GaloisDescent.baseChangeAction` of
-`Gal(L/k)` on its first factor, with open stabilizers
-(`TauCeti.GaloisDescent.isOpen_baseChangeAction`), and this is the only semilinear action fixing
-`E` pointwise (`TauCeti.GaloisDescent.eq_baseChangeAction`). Its fixed field is `E` for any Galois
-extension `L / k` (`TauCeti.GaloisDescent.fixedField_baseChangeAction`), and the action attached to
-the fixed field of a discrete semilinear action `ρ` is `ρ`
-(`TauCeti.GaloisDescent.baseChangeAction_fixedField`). So discrete semilinear actions of
-`Gal(L/k)` on `F` and `k`-forms of `F` determine each other.
+Conversely, a $`k`-form $`E` of $`F`, an intermediate field for which
+$`a \otimes x \mapsto a \cdot x` is a bijection $`L \otimes_{k} E \to F`, carries the semilinear
+action {forward}`TauCeti.GaloisDescent.baseChangeAction` of $`\operatorname{Gal}(L/k)` on its first
+factor, with open stabilizers ({forward}`TauCeti.GaloisDescent.isOpen_baseChangeAction`), and this
+is the only semilinear action fixing $`E` pointwise
+({forward}`TauCeti.GaloisDescent.eq_baseChangeAction`). Its fixed field is $`E` for any Galois
+extension $`L / k` ({forward}`TauCeti.GaloisDescent.fixedField_baseChangeAction`), and the action
+attached to the fixed field of a discrete semilinear action $`\rho` is $`\rho`
+({forward}`TauCeti.GaloisDescent.baseChangeAction_fixedField`). So discrete semilinear actions of
+$`\operatorname{Gal}(L/k)` on $`F` and $`k`-forms of $`F` determine each other.
 
-If `L` is relatively algebraically closed in `F`, then `k` is relatively algebraically closed in
-`F₀` (`TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`), for any Galois extension `L / k`,
-finite or not: an element of `F₀` algebraic over `k` is algebraic over `L`, hence lies in `L`, and
-being fixed by every `σ` it lies in `k`. For function fields this says that the exact constant
-field descends.
+If $`L` is relatively algebraically closed in $`F`, then $`k` is relatively algebraically closed in
+$`F_0` ({forward}`TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`), for any Galois extension
+$`L / k`, finite or not: an element of $`F_0` algebraic over $`k` is algebraic over $`L`, hence lies
+in $`L`, and being fixed by every $`\sigma` it lies in $`k`. For function fields this says that the
+exact constant field descends.
 
 ## Main definitions
 
-* `TauCeti.GaloisDescent.openStabilizerSubfield`: the intermediate field over `L` of elements of
-  `F` with open stabilizer in `Gal(L/k)`.
-* `TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`: the isomorphism `L ⊗[k] F₀ ≃ₐ[L] F` for a
-  semilinear action with open stabilizers.
-* `TauCeti.GaloisDescent.baseChangeAction`: the semilinear action of `Gal(L/k)` attached to a
-  `k`-form of `F`.
+* {forward}`TauCeti.GaloisDescent.openStabilizerSubfield`: the intermediate field over $`L` of
+  elements of $`F` with open stabilizer in $`\operatorname{Gal}(L/k)`.
+* {forward}`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`: the isomorphism
+  $`L \otimes_k F_0 \simeq_{L} F` for a semilinear action with open stabilizers.
+* {forward}`TauCeti.GaloisDescent.baseChangeAction`: the semilinear action of
+  $`\operatorname{Gal}(L/k)` attached to a $`k`-form of $`F`.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.span_fixedField_eq_top_of_isOpen`,
-  `TauCeti.GaloisDescent.span_fixedField_eq_top_iff_forall_isOpen`, and
-  `TauCeti.GaloisDescent.span_fixedField_eq_top`: `F` is spanned over `L` by the fixed field iff
-  all stabilizers are open (in particular whenever `Aut_k(L)` is finite).
-* `TauCeti.GaloisDescent.isOpen_of_adjoin_eq_top`: openness of stabilizers propagates from field
-  generators over `L` to all of `F`.
-* `TauCeti.GaloisDescent.liftEquiv_fixedField_bijective`: the multiplication map `L ⊗[k] F₀ → F`
-  is bijective when stabilizers are open.
-* `TauCeti.GaloisDescent.isOpen_baseChangeAction`,
-  `TauCeti.GaloisDescent.fixedField_baseChangeAction`, and
-  `TauCeti.GaloisDescent.baseChangeAction_fixedField`: discrete semilinear actions and `k`-forms
-  correspond.
-* `TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`: relative algebraic closure descends.
+* {forward}`TauCeti.GaloisDescent.span_fixedField_eq_top_of_isOpen`,
+  {forward}`TauCeti.GaloisDescent.span_fixedField_eq_top_iff_forall_isOpen`, and
+  {forward}`TauCeti.GaloisDescent.span_fixedField_eq_top`: $`F` is spanned over $`L` by the fixed
+  field iff all stabilizers are open (in particular whenever $`\operatorname{Aut}_k(L)` is finite).
+* {forward}`TauCeti.GaloisDescent.isOpen_of_adjoin_eq_top`: openness of stabilizers propagates from
+  field generators over $`L` to all of $`F`.
+* {forward}`TauCeti.GaloisDescent.liftEquiv_fixedField_bijective`: the multiplication map
+  $`L \otimes_{k} F_0 \to F` is bijective when stabilizers are open.
+* {forward}`TauCeti.GaloisDescent.isOpen_baseChangeAction`,
+  {forward}`TauCeti.GaloisDescent.fixedField_baseChangeAction`, and
+  {forward}`TauCeti.GaloisDescent.baseChangeAction_fixedField`: discrete semilinear actions and
+  $`k`-forms correspond.
+* {forward}`TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`: relative algebraic closure
+  descends.
 
 ## References
 
-* A. Speiser, *Zahlentheoretische Sätze aus der Gruppentheorie*, Mathematische Zeitschrift 5
+* A. Speiser, _Zahlentheoretische Sätze aus der Gruppentheorie_, Mathematische Zeitschrift 5
   (1919), 1–6.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   (1.9) Theorem and (1.10) Lemma.
-* J.-M. Couveignes, *Calcul et rationalité de fonctions de Belyi en genre 0*, Annales de
+* J.-M. Couveignes, _Calcul et rationalité de fonctions de Belyi en genre 0_, Annales de
   l'Institut Fourier 44 (1994), Théorème 3 (critère de Weil).
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 public section
@@ -105,7 +113,8 @@ namespace TauCeti.GaloisDescent
 
 variable {k L F : Type*} [Field k] [Field L] [Field F] [Algebra k L] [Algebra k F]
 
-/-- The `k`-linear representation of `Gal(L/k)` on `F` underlying a semilinear action. -/
+/-- The {lean}`k`-linear representation of $`\operatorname{Gal}(L/k)` on {lean}`F` underlying a
+semilinear action. -/
 private noncomputable def toRepresentation (ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)) :
     Representation k (L ≃ₐ[k] L) F :=
   (AlgEquiv.toLinearMapHom k F).comp ρ
@@ -137,8 +146,8 @@ private theorem isSmooth_toRepresentation_iff (ρ : (L ≃ₐ[k] L) →* (F ≃�
     (toRepresentation ρ).IsSmooth ↔ ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x} := by
   simp_rw [Representation.isSmooth_iff, coe_stabilizer_toRepresentation]
 
-/-- If every automorphism in an open subgroup `H` fixes `z` under `ρ`, then the stabilizer of `z`
-is open. -/
+/-- If every automorphism in an open subgroup {lean}`H` fixes {lean}`z` under {lean}`ρ`, then the
+stabilizer of {lean}`z` is open. -/
 private theorem isOpen_stabilizer_of_forall_eq {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     {H : Subgroup (L ≃ₐ[k] L)} (hH : IsOpen (H : Set (L ≃ₐ[k] L))) {z : F}
     (hz : ∀ σ ∈ H, ρ σ z = z) :
@@ -147,8 +156,8 @@ private theorem isOpen_stabilizer_of_forall_eq {ρ : (L ≃ₐ[k] L) →* (F ≃
   exact Subgroup.isOpen_mono (H₂ := (toRepresentation ρ).stabilizer z)
     (fun σ hσ ↦ mem_stabilizer_toRepresentation.mpr (hz σ hσ)) hH
 
-/-- If `ρ σ z = z` whenever `ρ σ x = x` and `ρ σ y = y`, and `x` and `y` have open stabilizers,
-then so does `z`. -/
+/-- If $`\rho \sigma z = z` whenever $`\rho \sigma x = x` and $`\rho \sigma y = y`, and {lean}`x`
+and {lean}`y` have open stabilizers, then so does {lean}`z`. -/
 private theorem isOpen_stabilizer_of_inter {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)} {x y z : F}
     (hx : IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x}) (hy : IsOpen {σ : L ≃ₐ[k] L | ρ σ y = y})
     (hz : ∀ σ, ρ σ x = x → ρ σ y = y → ρ σ z = z) :
@@ -175,9 +184,9 @@ private theorem toRepresentation_apply_smul {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ
     (x : F) : toRepresentation ρ σ (a • x) = σ a • toRepresentation ρ σ x := by
   simp_rw [toRepresentation_apply, apply_smul hρ]
 
-/-- **The fixed field spans.** For a semilinear action `ρ` of the automorphism group of `L / k`
-on `F`, every element of `F` is an `L`-linear combination of elements fixed by the action. Only
-finiteness of the automorphism group of `L / k` is used. -/
+/-- *The fixed field spans.* For a semilinear action {lean}`ρ` of the automorphism group of $`L / k`
+on {lean}`F`, every element of {lean}`F` is an {lean}`L`-linear combination of elements fixed by the
+action. Only finiteness of the automorphism group of $`L / k` is used. -/
 theorem span_fixedField_eq_top [Finite (L ≃ₐ[k] L)] {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a)) :
     Submodule.span L (fixedField ρ.range : Set F) = ⊤ := by
@@ -185,8 +194,9 @@ theorem span_fixedField_eq_top [Finite (L ≃ₐ[k] L)] {ρ : (L ≃ₐ[k] L) �
   exact span_invariants_eq_top fun σ a x ↦ by
     rw [AlgEquiv.smul_def, toRepresentation_apply_smul hρ]
 
-/-- Over an algebraic extension `L / k`, if `F` is spanned over `L` by the fixed field of a
-semilinear action `ρ`, then every element of `F` has an open stabilizer in `Gal(L/k)`. -/
+/-- Over an algebraic extension $`L / k`, if {lean}`F` is spanned over {lean}`L` by the fixed field
+of a semilinear action {lean}`ρ`, then every element of {lean}`F` has an open stabilizer in
+$`\operatorname{Gal}(L/k)`. -/
 theorem isOpen_of_span_fixedField_eq_top [Algebra.IsIntegral k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -196,8 +206,8 @@ theorem isOpen_of_span_fixedField_eq_top [Algebra.IsIntegral k L]
   exact (isSmooth_toRepresentation_iff ρ).mp
     (isSmooth_of_span_invariants_eq_top (toRepresentation_apply_smul hρ) hspan) x
 
-/-- The intermediate field over `L` of elements of `F` whose stabilizer in `Gal(L/k)` is open for
-the Krull topology under a semilinear action `ρ`. -/
+/-- The intermediate field over {lean}`L` of elements of {lean}`F` whose stabilizer in
+$`\operatorname{Gal}(L/k)` is open for the Krull topology under a semilinear action {lean}`ρ`. -/
 def openStabilizerSubfield [Algebra.IsIntegral k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a)) :
@@ -220,7 +230,8 @@ def openStabilizerSubfield [Algebra.IsIntegral k L]
     algebraMap_mem' c := Algebra.algebraMap_eq_smul_one (A := F) c ▸
       (hmem (c • 1)).mp (Submodule.smul_mem _ c ((hmem 1).mpr h1)) }
 
-/-- Membership in `openStabilizerSubfield hρ` is openness of the stabilizer in `Gal(L/k)`. -/
+/-- Membership in {lean}`openStabilizerSubfield hρ` is openness of the stabilizer in
+$`\operatorname{Gal}(L/k)`. -/
 @[simp]
 theorem mem_openStabilizerSubfield [Algebra.IsIntegral k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
@@ -228,9 +239,9 @@ theorem mem_openStabilizerSubfield [Algebra.IsIntegral k L]
     x ∈ openStabilizerSubfield hρ ↔ IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x} :=
   Iff.rfl
 
-/-- Over an algebraic extension `L / k`, if `F` is generated as a field over `L` by elements with
-open stabilizer under a semilinear action `ρ`, then every element of `F` has an open stabilizer in
-`Gal(L/k)`. -/
+/-- Over an algebraic extension $`L / k`, if {lean}`F` is generated as a field over {lean}`L` by
+elements with open stabilizer under a semilinear action {lean}`ρ`, then every element of {lean}`F`
+has an open stabilizer in $`\operatorname{Gal}(L/k)`. -/
 theorem isOpen_of_adjoin_eq_top [Algebra.IsIntegral k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -243,9 +254,10 @@ theorem isOpen_of_adjoin_eq_top [Algebra.IsIntegral k L]
 
 variable [IsScalarTower k L F]
 
-/-- **The fixed field of a discrete semilinear action spans.** For an arbitrary Galois extension
-`L / k`, if every element of `F` has an open stabilizer in `Gal(L/k)` under a semilinear action
-`ρ`, then `F` is spanned over `L` by `fixedField ρ.range`. -/
+/-- *The fixed field of a discrete semilinear action spans.* For an arbitrary Galois extension
+$`L / k`, if every element of {lean}`F` has an open stabilizer in $`\operatorname{Gal}(L/k)` under a
+semilinear action {lean}`ρ`, then {lean}`F` is spanned over {lean}`L` by {lean}`fixedField ρ.range`.
+-/
 theorem span_fixedField_eq_top_of_isOpen [IsGalois k L] {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x}) :
@@ -254,9 +266,9 @@ theorem span_fixedField_eq_top_of_isOpen [IsGalois k L] {ρ : (L ≃ₐ[k] L) �
   have := (isSmooth_toRepresentation_iff ρ).mpr hopen
   exact span_invariants_eq_top_of_isSmooth (toRepresentation_apply_smul hρ)
 
-/-- For a Galois extension `L / k` and a semilinear action `ρ` of `Gal(L/k)` on `F`, the fixed
-field `fixedField ρ.range` spans `F` over `L` if and only if every element of `F` has an open
-stabilizer in `Gal(L/k)`. -/
+/-- For a Galois extension $`L / k` and a semilinear action {lean}`ρ` of $`\operatorname{Gal}(L/k)`
+on {lean}`F`, the fixed field {lean}`fixedField ρ.range` spans {lean}`F` over {lean}`L` if and only
+if every element of {lean}`F` has an open stabilizer in $`\operatorname{Gal}(L/k)`. -/
 theorem span_fixedField_eq_top_iff_forall_isOpen [IsGalois k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a)) :
@@ -264,9 +276,9 @@ theorem span_fixedField_eq_top_iff_forall_isOpen [IsGalois k L]
       ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x} :=
   ⟨isOpen_of_span_fixedField_eq_top hρ, span_fixedField_eq_top_of_isOpen hρ⟩
 
-/-- **The exact constant field descends.** If `L` is relatively algebraically closed in `F`, then
-`k` is relatively algebraically closed in the fixed field of a semilinear action of `Gal(L/k)` on
-`F`. The extension `L / k` may be infinite. -/
+/-- *The exact constant field descends.* If {lean}`L` is relatively algebraically closed in
+{lean}`F`, then {lean}`k` is relatively algebraically closed in the fixed field of a semilinear
+action of $`\operatorname{Gal}(L/k)` on {lean}`F`. The extension $`L / k` may be infinite. -/
 theorem isIntegrallyClosedIn_fixedField [IsGalois k L] {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hL : IsIntegrallyClosedIn L F) : IsIntegrallyClosedIn k (fixedField ρ.range) := by
@@ -285,10 +297,10 @@ section FixedField
 
 variable [IsGalois k L]
 
-/-- **Discrete Galois descent of a field.** For an arbitrary Galois extension `L / k` and a
-semilinear action `ρ` of `Gal(L/k)` on `F` whose stabilizers are open (automatic via
-`isOpen_discrete` when `L / k` is finite), the multiplication map `L ⊗[k] F^ρ → F`,
-`a ⊗ x ↦ a • x`, is bijective. -/
+/-- *Discrete Galois descent of a field.* For an arbitrary Galois extension $`L / k` and a
+semilinear action {lean}`ρ` of $`\operatorname{Gal}(L/k)` on {lean}`F` whose stabilizers are open
+(automatic via {name}`isOpen_discrete` when $`L / k` is finite), the multiplication map
+$`L \otimes_{k} F^{\rho} \to F`, $`a \otimes x \mapsto a \cdot x`, is bijective. -/
 theorem liftEquiv_fixedField_bijective {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x}) :
@@ -311,16 +323,17 @@ theorem liftEquiv_fixedField_bijective {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F
   simpa only [← AlgHom.coe_toLinearMap, ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp,
     hcomp] using hbij
 
-/-- **Discrete Galois descent of a field.** A semilinear action `ρ` of `Gal(L/k)` on `F` with open
-stabilizers exhibits its fixed field as a `k`-form of `F`: extending scalars from `k` to `L`
-recovers `F`, by `a ⊗ x ↦ a • x`. -/
+/-- *Discrete Galois descent of a field.* A semilinear action {lean}`ρ` of
+$`\operatorname{Gal}(L/k)` on {lean}`F` with open stabilizers exhibits its fixed field as a
+{lean}`k`-form of {lean}`F`: extending scalars from {lean}`k` to {lean}`L` recovers {lean}`F`, by
+$`a \otimes x \mapsto a \cdot x`. -/
 noncomputable def fixedFieldBaseChangeEquiv {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x}) :
     L ⊗[k] fixedField ρ.range ≃ₐ[L] F :=
   AlgEquiv.ofBijective _ (liftEquiv_fixedField_bijective hρ hopen)
 
-/-- `TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv` sends `a ⊗ x` to `a • x`. -/
+/-- {name}`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv` sends $`a \otimes x` to $`a \cdot x`. -/
 @[simp]
 theorem fixedFieldBaseChangeEquiv_tmul {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -329,8 +342,8 @@ theorem fixedFieldBaseChangeEquiv_tmul {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F
     fixedFieldBaseChangeEquiv hρ hopen (a ⊗ₜ x) = a • (x : F) := by
   simp [fixedFieldBaseChangeEquiv]
 
-/-- The inverse of `TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv` sends an element of the fixed
-field to its pure tensor with `1`. -/
+/-- The inverse of {name}`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv` sends an element of the
+fixed field to its pure tensor with $`1`. -/
 @[simp]
 theorem fixedFieldBaseChangeEquiv_symm_apply_coe {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -340,27 +353,29 @@ theorem fixedFieldBaseChangeEquiv_symm_apply_coe {ρ : (L ≃ₐ[k] L) →* (F �
 
 end FixedField
 
-/-! ### The semilinear action of a `k`-form -/
+/-! ### The semilinear action of a $`k`-form -/
 
 section Form
 
 variable {E : IntermediateField k F}
 
-/-- The identification `L ⊗[k] E ≃ F` of a `k`-form `E` of `F`, over `k`. -/
+/-- The identification $`L \otimes_{k} E \simeq F` of a {lean}`k`-form {lean}`E` of {lean}`F`, over
+{lean}`k`. -/
 private noncomputable abbrev formEquiv (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val)) :
     L ⊗[k] E ≃ₐ[k] F :=
   (AlgEquiv.ofBijective _ hE).restrictScalars k
 
-/-- The **semilinear action of a `k`-form**. If `E` is a `k`-form of `F`, in the sense that
-`a ⊗ x ↦ a • x` is a bijection `L ⊗[k] E → F`, then `Gal(L/k)` acts on `F = L ⊗[k] E` through the
-first factor (`TauCeti.ScalarAut.toAlgAut`): `σ (a • x) = σ a • x` for `a ∈ L` and `x ∈ E`
-(`TauCeti.GaloisDescent.baseChangeAction_apply_smul`). -/
+/-- The *semilinear action of a {lean}`k`-form*. If {lean}`E` is a {lean}`k`-form of {lean}`F`, in
+the sense that $`a \otimes x \mapsto a \cdot x` is a bijection $`L \otimes_{k} E \to F`, then
+$`\operatorname{Gal}(L/k)` acts on $`F = L \otimes_{k} E` through the first factor
+({name}`TauCeti.ScalarAut.toAlgAut`): $`\sigma (a \cdot x) = \sigma a \cdot x` for $`a \in L` and
+$`x \in E` ({forward}`TauCeti.GaloisDescent.baseChangeAction_apply_smul`). -/
 noncomputable def baseChangeAction (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val)) :
     (L ≃ₐ[k] L) →* (F ≃ₐ[k] F) :=
   (AlgEquiv.autCongr (formEquiv hE)).toMonoidHom.comp (ScalarAut.toAlgAut (A := E))
 
-/-- The semilinear action of a `k`-form `E` acts on `a • x`, for `a ∈ L` and `x ∈ E`, through
-`a`. -/
+/-- The semilinear action of a {lean}`k`-form {lean}`E` acts on $`a \cdot x`, for $`a \in L` and
+$`x \in E`, through {lean}`a`. -/
 @[simp]
 theorem baseChangeAction_apply_smul (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val))
     (σ : L ≃ₐ[k] L) (a : L) (x : E) : baseChangeAction hE σ (a • (x : F)) = σ a • (x : F) := by
@@ -369,20 +384,22 @@ theorem baseChangeAction_apply_smul (hE : Function.Bijective (AlgHom.liftEquiv k
   -- Cancel `formEquiv hE` against its inverse before evaluating it on the pure tensor.
   simp [baseChangeAction, -AlgHom.liftEquiv_tmul]
 
-/-- The action of a `k`-form fixes the elements of the form. -/
+/-- The action of a {lean}`k`-form fixes the elements of the form. -/
 @[simp]
 theorem baseChangeAction_apply_coe (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val))
     (σ : L ≃ₐ[k] L) (x : E) : baseChangeAction hE σ (x : F) = x := by
   simpa using baseChangeAction_apply_smul hE σ 1 x
 
-/-- The action of a `k`-form is semilinear: it acts on `L` through `Gal(L/k)`. -/
+/-- The action of a {lean}`k`-form is semilinear: it acts on {lean}`L` through
+$`\operatorname{Gal}(L/k)`. -/
 @[simp]
 theorem baseChangeAction_algebraMap (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val))
     (σ : L ≃ₐ[k] L) (a : L) : baseChangeAction hE σ (algebraMap L F a) = algebraMap L F (σ a) := by
   simpa [Algebra.smul_def] using baseChangeAction_apply_smul hE σ a 1
 
-/-- **The semilinear action of a `k`-form has open stabilizers.** Over any algebraic extension
-`L / k`, every element of `F` has an open stabilizer in `Aut_k(L)` under `baseChangeAction hE`. -/
+/-- *The semilinear action of a {lean}`k`-form has open stabilizers.* Over any algebraic extension
+$`L / k`, every element of {lean}`F` has an open stabilizer in $`\operatorname{Aut}_k(L)` under
+{lean}`baseChangeAction hE`. -/
 theorem isOpen_baseChangeAction [Algebra.IsIntegral k L]
     (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val)) (y : F) :
     IsOpen {σ : L ≃ₐ[k] L | baseChangeAction hE σ y = y} := by
@@ -396,8 +413,9 @@ theorem isOpen_baseChangeAction [Algebra.IsIntegral k L]
         hσ ▸ baseChangeAction_apply_coe hE σ x)
   | add t u ht hu => simpa only [map_add] using add_mem ht hu
 
-/-- **A semilinear action is determined by a `k`-form it fixes.** A semilinear action of
-`Gal(L/k)` on `F` fixing every element of a `k`-form `E` is the action of `E`. -/
+/-- *A semilinear action is determined by a {lean}`k`-form it fixes.* A semilinear action of
+$`\operatorname{Gal}(L/k)` on {lean}`F` fixing every element of a {lean}`k`-form {lean}`E` is the
+action of {lean}`E`. -/
 theorem eq_baseChangeAction (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val))
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -410,10 +428,12 @@ theorem eq_baseChangeAction (hE : Function.Bijective (AlgHom.liftEquiv k L E F E
 
 variable [IsGalois k L]
 
-/-- **The fixed field of the action of a `k`-form is the form.** Together with
-`TauCeti.GaloisDescent.baseChangeAction_fixedField`, this makes `E ↦ baseChangeAction` and
-`ρ ↦ fixedField ρ.range` mutually inverse between the `k`-forms of `F` and the discrete semilinear
-actions of `Gal(L/k)` on `F` for any Galois extension `L / k`. -/
+/-- *The fixed field of the action of a {lean}`k`-form is the form.* Together with
+{forward}`TauCeti.GaloisDescent.baseChangeAction_fixedField`, this makes $`E \mapsto`
+{name}`TauCeti.GaloisDescent.baseChangeAction` and
+{lean}`fun ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F) => fixedField ρ.range` mutually inverse between the
+{lean}`k`-forms of {lean}`F` and the discrete semilinear actions of $`\operatorname{Gal}(L/k)` on
+{lean}`F` for any Galois extension $`L / k`. -/
 theorem fixedField_baseChangeAction (hE : Function.Bijective (AlgHom.liftEquiv k L E F E.val)) :
     fixedField (baseChangeAction hE).range = E := by
   have h := range_eq_invariants_of_liftBaseChange_surjective_of_isGalois
@@ -426,7 +446,7 @@ theorem fixedField_baseChangeAction (hE : Function.Bijective (AlgHom.liftEquiv k
   ext x
   simpa [mem_invariants_toRepresentation_iff] using (SetLike.ext_iff.mp h x).symm
 
-/-- **A discrete semilinear action is the action of its fixed field.** -/
+/-- *A discrete semilinear action is the action of its fixed field.* -/
 theorem baseChangeAction_fixedField {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x}) :

@@ -11,37 +11,42 @@ public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 import TauCeti.RingTheory.RamificationInertia.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of a square class under a finite extension
 
-Let `B / A` be a finite torsion-free extension of Dedekind domains, with fraction fields `L / K`.
-For a prime `w` of `B` above the prime `v` of `A`, the valuation of a unit `u` of `K` at `w` is
-`e(w | v)` times its valuation at `v`. So `w` lies in the odd support of the image of `u` in `L`
-exactly when `v` lies in the odd support of `u` and the ramification index `e(w | v)` is odd.
+Let $`B / A` be a finite torsion-free extension of Dedekind domains, with fraction fields $`L / K`.
+For a prime $`w` of $`B` above the prime $`v` of $`A`, the valuation of a unit $`u` of $`K` at $`w`
+is $`e(w \mid v)` times its valuation at $`v`. So $`w` lies in the odd support of the image of $`u`
+in $`L` exactly when $`v` lies in the odd support of $`u` and the ramification index $`e(w \mid v)`
+is odd.
 
-At a prime `v` of the odd support of a class `s` over which every prime of `B` is unramified,
-the primes `w | v` all lie in the odd support of the image `s_L` of `s`, and their norms multiply
-to `N v ^ [L : K]`. Comparing the heights of `s` and `s_L`, only the ramified primes can be
-lost: if every prime of `B` outside a finite set `T` of primes of `A` is unramified, then
+At a prime $`v` of the odd support of a class $`s` over which every prime of $`B` is unramified, the
+primes $`w \mid v` all lie in the odd support of the image $`s_L` of $`s`, and their norms multiply
+to $`N(v)^{[L : K]}`. Comparing the heights of $`s` and $`s_L`, only the ramified primes can be
+lost: if every prime of $`B` outside a finite set $`T` of primes of $`A` is unramified, then
 
 ```
 H_A(s) ^ [L : K] ≤ (∏_{v ∈ T} N v) ^ [L : K] · H_B(s_L).
 ```
 
-This is how the height over a number field of the image of a rational square class is bounded
-below, which shows that each coset of the image of `ℚˣ / ℚˣ²` contains few classes of small
-height.
+This is how the height over a number field of the image of a rational square class is bounded below,
+which shows that each coset of the image of $`\mathbb{Q}^x / \mathbb{Q}^{x2}` contains few classes
+of small height.
 
 ## Main results
 
-* `TauCeti.mem_oddSupport_map`: the odd support of the image of a unit.
-* `TauCeti.SquareClassGroup.oddSupport_squareClassMap`: the odd support of the image of a square
-  class.
-* `TauCeti.SquareClassGroup.prod_absNorm_pow_finrank_le_height_squareClassMap`: unramified primes
-  of the odd support contribute their norms to the power `[L : K]` to the height of the image.
-* `TauCeti.SquareClassGroup.height_pow_finrank_le_mul_height_squareClassMap`:
-  `H_A(s) ^ [L : K] ≤ (∏_{v ∈ T} N v) ^ [L : K] · H_B(s_L)`.
+* {forward}`TauCeti.mem_oddSupport_map`: the odd support of the image of a unit.
+* {forward}`TauCeti.SquareClassGroup.oddSupport_squareClassMap`: the odd support of the image of a
+  square class.
+* {forward}`TauCeti.SquareClassGroup.prod_absNorm_pow_finrank_le_height_squareClassMap`: unramified
+  primes of the odd support contribute their norms to the power $`[L : K]` to the height of the
+  image.
+* {forward}`TauCeti.SquareClassGroup.height_pow_finrank_le_mul_height_squareClassMap`:
+  $`H_A(s)^{[L : K]} \le \left(\prod_{v \in T} N(v)\right)^{[L : K]} \cdot H_B(s_L)`.
 -/
 
 public section
@@ -55,9 +60,10 @@ variable {A K B L : Type*} [CommRing A] [IsDedekindDomain A] [Field K] [Algebra 
   [IsFractionRing B L] [Algebra A B] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
   [IsScalarTower A B L] [Module.IsTorsionFree A B]
 
-/-- A prime `w` of `B` lies in the odd support of the image in `L` of a unit `u` of `K` exactly
-when `u` has odd valuation at the prime `v` of `A` below `w` and the ramification index
-`e(w | v)` is odd: the valuation of `u` at `w` is `e(w | v)` times its valuation at `v`. -/
+/-- A prime {lean}`w` of {lean}`B` lies in the odd support of the image in {lean}`L` of a unit
+{lean}`u` of {lean}`K` exactly when {lean}`u` has odd valuation at the prime $`v` of {lean}`A` below
+{lean}`w` and the ramification index $`e(w \mid v)` is odd: the valuation of {lean}`u` at {lean}`w`
+is $`e(w \mid v)` times its valuation at $`v`. -/
 theorem mem_oddSupport_map [Algebra.IsIntegral A B] {u : Kˣ} {w : HeightOneSpectrum B} :
     w ∈ oddSupport B (Units.map (algebraMap K L).toMonoidHom u) ↔
       w.under A ∈ oddSupport A u ∧ Odd (w.asIdeal.ramificationIdx A) := by
@@ -70,8 +76,8 @@ theorem mem_oddSupport_map [Algebra.IsIntegral A B] {u : Kˣ} {w : HeightOneSpec
 
 namespace SquareClassGroup
 
-/-- The odd support of the image of a square class of `K` in `L` consists of the primes `w` of `B`
-above the odd support of the class at which the ramification index is odd. -/
+/-- The odd support of the image of a square class of {lean}`K` in {lean}`L` consists of the primes
+$`w` of {lean}`B` above the odd support of the class at which the ramification index is odd. -/
 theorem oddSupport_squareClassMap [Algebra.IsIntegral A B] (s : SquareClassGroup K) :
     ((algebraMap K L).squareClassMap s).oddSupport B =
       {w | w.under A ∈ s.oddSupport A ∧ Odd (w.asIdeal.ramificationIdx A)} := by
@@ -82,11 +88,12 @@ theorem oddSupport_squareClassMap [Algebra.IsIntegral A B] (s : SquareClassGroup
 
 variable [Module.Finite A B] [Ring.HasFiniteQuotients B]
 
-/-- **Unramified primes of the odd support contribute their norms to the power `[L : K]`.** If `S`
-is a finite set of primes in the odd support of a square class `s` of `K`, and every prime of `B`
-above `S` is unramified, then `(∏_{v ∈ S} N v) ^ [L : K]` is at most the height of the image of
-`s` in `L`: the primes of `B` above `S` lie in its odd support, with norms multiplying to
-`(∏_{v ∈ S} N v) ^ [L : K]`. -/
+/-- *Unramified primes of the odd support contribute their norms to the power $`[L : K]`.* If
+{lean}`S` is a finite set of primes in the odd support of a square class {lean}`s` of {lean}`K`, and
+every prime of {lean}`B` above {lean}`S` is unramified, then
+$`\left(\prod_{v \in S} N(v)\right)^{[L : K]}` is at most the height of the image of {lean}`s` in
+{lean}`L`: the primes of {lean}`B` above {lean}`S` lie in its odd support, with norms multiplying to
+$`\left(\prod_{v \in S} N(v)\right)^{[L : K]}`. -/
 theorem prod_absNorm_pow_finrank_le_height_squareClassMap (s : SquareClassGroup K)
     {S : Finset (HeightOneSpectrum A)} (hS : ↑S ⊆ s.oddSupport A)
     (hram : ∀ w : HeightOneSpectrum B, w.under A ∈ S → w.asIdeal.ramificationIdx A = 1) :
@@ -123,10 +130,11 @@ theorem prod_absNorm_pow_finrank_le_height_squareClassMap (s : SquareClassGroup 
 
 variable [Ring.HasFiniteQuotients A]
 
-/-- **The height of the image of a square class under a finite extension.** Let `T` be a finite
-set of primes of `A` outside which every prime of `B` is unramified. For every square class `s`
-of `K`, `H_A(s) ^ [L : K] ≤ (∏_{v ∈ T} N v) ^ [L : K] · H_B(s_L)`, where `s_L` is the image of
-`s` in `L`. -/
+/-- *The height of the image of a square class under a finite extension.* Let {lean}`T` be a finite
+set of primes of {lean}`A` outside which every prime of {lean}`B` is unramified. For every square
+class {lean}`s` of {lean}`K`,
+$`H_A(s)^{[L : K]} \le \left(\prod_{v \in T} N(v)\right)^{[L : K]} \cdot H_B(s_L)`, where $`s_L` is
+the image of {lean}`s` in {lean}`L`. -/
 theorem height_pow_finrank_le_mul_height_squareClassMap (T : Finset (HeightOneSpectrum A))
     (hT : ∀ w : HeightOneSpectrum B, w.under A ∉ T → w.asIdeal.ramificationIdx A = 1)
     (s : SquareClassGroup K) :

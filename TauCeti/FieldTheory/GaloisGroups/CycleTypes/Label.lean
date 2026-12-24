@@ -9,16 +9,18 @@ public import TauCeti.FieldTheory.GaloisGroups.CycleTypes.Basic
 public import TauCeti.FieldTheory.GaloisGroups.Label
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.CycleTypes
 
+set_option doc.verso true
+
 /-!
 # Galois cycle types from transitive-group labels
 
 A Galois label identifies the root action with a conjugate of a reference permutation group.
-Consequently `Polynomial.Gal.cycleTypes` is exactly the full cycle-type set of that reference,
+Consequently {name}`Polynomial.Gal.cycleTypes` is exactly the full cycle-type set of that reference,
 independently of the numbering of the roots. The reference-group calculations in degree five
 then give the complete cycle-type set of every labelled quintic, including fixed points.
 
-The comparison uses `Polynomial.Gal.mem_cycleTypes_iff_exists_mem_range`, transport of full
-cycle types along an equivalence, and `TauCeti.TransitiveGroupLabel.image_fullCycleType_eq`.
+The comparison uses {name}`Polynomial.Gal.mem_cycleTypes_iff_exists_mem_range`, transport of full
+cycle types along an equivalence, and {name}`TauCeti.TransitiveGroupLabel.image_fullCycleType_eq`.
 -/
 
 public section

@@ -6,50 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Convex.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequence forms of strategies in tree-form decision processes
 
-A tree-form sequential decision process has finitely many decision points `j : J`, each with
-finitely many actions `A j`. Each decision point is reached through a *sequence*, the last
-decision point and action that lead to it, given by a map `parent : J → Option (Σ j, A j)`, where
-`none` is the empty sequence at the start of the process. Several decision points may share a
-parent; between them the process makes an observation. A rank `ρ : J → ℕ` that increases from
-each decision point to the decision points following it makes the process a forest.
+A tree-form sequential decision process has finitely many decision points $`j : J`, each with
+finitely many actions $`A(j)`. Each decision point is reached through a _sequence_, the last
+decision point and action that lead to it, given by a map
+$`\operatorname{parent} : J \to \operatorname{Option}(\Sigma j, A(j))`, where {name}`none` is the
+empty sequence at the start of the process. Several decision points may share a parent; between them
+the process makes an observation. A rank $`\rho : J \to \mathbb{N}` that increases from each
+decision point to the decision points following it makes the process a forest.
 
-A strategy of the player is recorded by its *sequence form* `x : Option (Σ j, A j) → ℝ`, the
-probability with which the player plays all the actions of each sequence. This turns the
-player's expected utility into a linear function of the strategy.
+A strategy of the player is recorded by its _sequence form_
+$`x : \operatorname{Option}(\Sigma j, A(j)) \to \mathbb{R}`, the probability with which the player
+plays all the actions of each sequence. This turns the player's expected utility into a linear
+function of the strategy.
 
-* `TauCeti.sequenceFormPolytope parent`: the sequence-form polytope, the vectors `x` with
-  `x none = 1`, `x ≥ 0` and `∑ a, x (some ⟨j, a⟩) = x (parent j)` for each decision point `j`.
-* `TauCeti.IsSequenceForm parent b x`: `x` is the sequence form of the weights `b`, that is,
-  `x none = 1` and `x (some ⟨j, a⟩) = x (parent j) * b j a`.
-* `TauCeti.IsBestResponseValue parent ℓ W`: `W` satisfies the recursion computing the best value
-  of the linear utility `ℓ` from each sequence onwards, from the leaves up.
+* {forward}`TauCeti.sequenceFormPolytope` applied to $`\operatorname{parent}`: the sequence-form
+  polytope, the vectors $`x` with $`x(\operatorname{none}) = 1`, $`x \ge 0` and
+  $`\sum_a x(\operatorname{some}\langle j, a\rangle) = x(\operatorname{parent}(j))` for each
+  decision point $`j`.
+* {forward}`TauCeti.IsSequenceForm` applied to $`\operatorname{parent}`, $`b` and $`x`: $`x` is the
+  sequence form of the weights $`b`, that is, $`x(\operatorname{none}) = 1` and
+  $`x(\operatorname{some}\langle j, a\rangle) = x(\operatorname{parent}(j)) \cdot b(j, a)`.
+* {forward}`TauCeti.IsBestResponseValue` applied to $`\operatorname{parent}`, $`\mathcal{l}` and
+  $`W`: $`W` satisfies the recursion computing the best value of the linear utility $`\mathcal{l}`
+  from each sequence onwards, from the leaves up.
 
 ## Main results
 
-* `TauCeti.exists_isSequenceForm`, `TauCeti.IsSequenceForm.unique`: every family of weights has
-  a unique sequence form.
-* `TauCeti.mem_sequenceFormPolytope_iff`: Kuhn's theorem in sequence form. The points of the
-  sequence-form polytope are exactly the sequence forms of the behavioral strategies, the
-  families of weights `b` with each `b j` in the probability simplex.
-* `TauCeti.sequenceFormPolytope_subset_Icc`, `TauCeti.isCompact_sequenceFormPolytope`,
-  `TauCeti.convex_sequenceFormPolytope`, `TauCeti.sequenceFormPolytope_nonempty`: the polytope
-  is a nonempty compact convex subset of `[0, 1]^(sequences)`.
-* `TauCeti.exists_isBestResponseValue`: the best-response values exist for every utility.
-* `TauCeti.isGreatest_linear_bestResponse`: the maximum of the linear function
-  `x ↦ ∑ s, ℓ s * x s` over the sequence-form polytope is `ℓ none` plus the sum, over the first
-  decision points, of their best values; it is attained at the sequence form of a pure strategy
-  playing a best action at every decision point
-  (`TauCeti.IsSequenceForm.sum_mul_eq_of_isBestResponseValue`).
+* {forward}`TauCeti.exists_isSequenceForm`, {forward}`TauCeti.IsSequenceForm.unique`: every family
+  of weights has a unique sequence form.
+* {forward}`TauCeti.mem_sequenceFormPolytope_iff`: Kuhn's theorem in sequence form. The points of
+  the sequence-form polytope are exactly the sequence forms of the behavioral strategies, the
+  families of weights $`b` with each $`b(j)` in the probability simplex.
+* {forward}`TauCeti.sequenceFormPolytope_subset_Icc`,
+  {forward}`TauCeti.isCompact_sequenceFormPolytope`, {forward}`TauCeti.convex_sequenceFormPolytope`,
+  {forward}`TauCeti.sequenceFormPolytope_nonempty`: the polytope is a nonempty compact convex subset
+  of $`[0, 1]^{\text{sequences}}`.
+* {forward}`TauCeti.exists_isBestResponseValue`: the best-response values exist for every utility.
+* {forward}`TauCeti.isGreatest_linear_bestResponse`: the maximum of the linear function
+  $`x \mapsto \sum_s \ell(s) \cdot x(s)` over the sequence-form polytope is
+  $`\ell(\operatorname{none})` plus the sum, over the first decision points, of their best values;
+  it is attained at the sequence form of a pure strategy playing a best action at every decision
+  point ({forward}`TauCeti.IsSequenceForm.sum_mul_eq_of_isBestResponseValue`).
 
 ## References
 
 * D. Koller, N. Megiddo and B. von Stengel, *Fast algorithms for finding randomized strategies
   in game trees*, STOC 1994, 750–759, Lemma 5.1.
-* B. von Stengel, *Efficient computation of behavior strategies*, Games Econom. Behav. **14**
+* B. von Stengel, _Efficient computation of behavior strategies_, Games Econom. Behav. *14*
   (1996), 220–246, Definition 3.3 and Proposition 3.4 for realization plans and Corollary 4.2
   for Kuhn's theorem.
 -/
@@ -68,10 +78,10 @@ section Polytope
 
 variable [∀ j, Fintype (A j)]
 
-/-- The sequence-form polytope of the decision process with parent map `parent`: the vectors
-indexed by sequences that are `1` at the empty sequence, nonnegative, and such that at each
-decision point `j` the values at the sequences `⟨j, a⟩` add up to the value at the sequence
-`parent j` leading to `j`. -/
+/-- The sequence-form polytope of the decision process with parent map {lean}`parent`: the vectors
+indexed by sequences that are $`1` at the empty sequence, nonnegative, and such that at each
+decision point $`j` the values at the sequences $`\langle j, a\rangle` add up to the value at the
+sequence $`\operatorname{parent}(j)` leading to $`j`. -/
 def sequenceFormPolytope (parent : J → Option (Σ j, A j)) : Set (Option (Σ j, A j) → ℝ) :=
   {x | x none = 1 ∧ (∀ s, 0 ≤ x s) ∧ ∀ j, ∑ a, x (some ⟨j, a⟩) = x (parent j)}
 
@@ -85,25 +95,26 @@ theorem mem_sequenceFormPolytope {parent : J → Option (Σ j, A j)}
 
 end Polytope
 
-/-- `x` is the sequence form of the weights `b : ∀ j, A j → ℝ`: it is `1` at the empty sequence,
-and its value at the sequence `⟨j, a⟩` is its value at the sequence `parent j` leading to `j`
-times the weight `b j a`. For a behavioral strategy `b`, `x s` is the probability that the
-player plays all the actions of the sequence `s`. -/
+/-- {lean}`x` is the sequence form of the weights {lean}`b : ∀ j, A j → ℝ`: it is $`1` at the empty
+sequence, and its value at the sequence $`\langle j, a\rangle` is its value at the sequence
+$`\operatorname{parent}(j)` leading to $`j` times the weight $`b(j, a)`. For a behavioral strategy
+{lean}`b`, $`x(s)` is the probability that the player plays all the actions of the sequence $`s`. -/
 structure IsSequenceForm (parent : J → Option (Σ j, A j)) (b : ∀ j, A j → ℝ)
     (x : Option (Σ j, A j) → ℝ) : Prop where
-  /-- The sequence form is `1` at the empty sequence. -/
+  /-- The sequence form is $`1` at the empty sequence. -/
   apply_none : x none = 1
-  /-- The value at `⟨j, a⟩` is the value at `parent j` times the weight of `a` at `j`. -/
+  /-- The value at $`\langle j, a\rangle` is the value at {lean}`parent j` times the weight of
+  {lean}`a` at {lean}`j`. -/
   apply_some (j : J) (a : A j) : x (some ⟨j, a⟩) = x (parent j) * b j a
 
 section Rank
 
 variable {parent : J → Option (Σ j, A j)} {ρ : J → ℕ}
 
-/-- Induction over the sequences of a decision process whose rank increases from each decision
-point to the decision points following it: a property of sequences that holds at the empty
-sequence, and holds at each sequence `⟨j, a⟩` as soon as it holds at the sequence `parent j`
-leading to `j`, holds at every sequence. -/
+/-- Induction over the sequences of a decision process whose rank increases from each decision point
+to the decision points following it: a property of sequences that holds at the empty sequence, and
+holds at each sequence $`\langle j, a\rangle` as soon as it holds at the sequence
+$`\operatorname{parent}(j)` leading to $`j`, holds at every sequence. -/
 @[elab_as_elim]
 theorem sequence_induction (hρ : ∀ j j' a, parent j = some ⟨j', a⟩ → ρ j' < ρ j)
     {P : Option (Σ j, A j) → Prop} (empty : P none)
@@ -186,7 +197,7 @@ theorem exists_isSequenceForm_of_mem_sequenceFormPolytope [∀ j, Nonempty (A j)
       rw [hj0, zero_mul]
       exact (sum_eq_zero_iff_of_nonneg fun a _ ↦ hx0 _).1 ((hxsum j).trans hj0) a (mem_univ a)
 
-/-- **Kuhn's theorem in sequence form**: the points of the sequence-form polytope are exactly
+/-- *Kuhn's theorem in sequence form*: the points of the sequence-form polytope are exactly
 the sequence forms of the behavioral strategies. -/
 theorem mem_sequenceFormPolytope_iff [∀ j, Nonempty (A j)]
     (hρ : ∀ j j' a, parent j = some ⟨j', a⟩ → ρ j' < ρ j) {x : Option (Σ j, A j) → ℝ} :
@@ -196,7 +207,7 @@ theorem mem_sequenceFormPolytope_iff [∀ j, Nonempty (A j)]
   ⟨exists_isSequenceForm_of_mem_sequenceFormPolytope, fun ⟨_, hb, hx⟩ ↦
     hx.mem_sequenceFormPolytope hρ hb⟩
 
-/-- The values of a point of the sequence-form polytope lie in `[0, 1]`. -/
+/-- The values of a point of the sequence-form polytope lie in $`[0, 1]`. -/
 theorem sequenceFormPolytope_subset_Icc
     (hρ : ∀ j j' a, parent j = some ⟨j', a⟩ → ρ j' < ρ j) :
     sequenceFormPolytope parent ⊆ Set.Icc 0 1 := by
@@ -254,9 +265,11 @@ section BestResponse
 variable [Fintype J] [DecidableEq J] [∀ j, DecidableEq (A j)]
   {parent : J → Option (Σ j, A j)} {ρ : J → ℕ}
 
-/-- `W` satisfies the best-response recursion for the utility vector `ℓ`: the value `W ⟨j, a⟩` of
-the sequence `⟨j, a⟩` is its utility plus, for each decision point `j'` that it leads to, the best
-value `⨆ a', W ⟨j', a'⟩` of the sequences at `j'`. -/
+/-- {lean}`W` satisfies the best-response recursion for the utility vector {lean}`ℓ`: the value
+$`W \langle j, a\rangle` of the sequence $`\langle j, a\rangle` is its utility plus, for each
+decision point $`j'` that it leads to, the best value $`\sup_{a'} W\langle j', a'\rangle` of the
+sequences at $`j'`.
+-/
 def IsBestResponseValue (parent : J → Option (Σ j, A j)) (ℓ : Option (Σ j, A j) → ℝ)
     (W : (Σ j, A j) → ℝ) : Prop :=
   ∀ s : Σ j, A j, W s = ℓ (some s) + ∑ j' with parent j' = some s, ⨆ a', W ⟨j', a'⟩
@@ -286,8 +299,8 @@ theorem exists_isBestResponseValue (hρ : ∀ j j' a, parent j = some ⟨j', a�
 
 variable [∀ j, Fintype (A j)]
 
-/-- The utility of `x` and the best values of the decision points weighted by `x` at their
-parents: the identity behind the best-response theorem, valid for every vector `x`. -/
+/-- The utility of {lean}`x` and the best values of the decision points weighted by {lean}`x` at
+their parents: the identity behind the best-response theorem, valid for every vector {lean}`x`. -/
 private theorem sum_mul_add_sum_eq {ℓ : Option (Σ j, A j) → ℝ} {W : (Σ j, A j) → ℝ}
     (hW : IsBestResponseValue parent ℓ W) (x : Option (Σ j, A j) → ℝ) :
     ∑ s, ℓ s * x s + ∑ j, (⨆ a, W ⟨j, a⟩) * x (parent j) =
@@ -307,8 +320,8 @@ private theorem sum_mul_add_sum_eq {ℓ : Option (Σ j, A j) → ℝ} {W : (Σ j
   simp_rw [hW', sum_add_distrib]
   ring
 
-/-- The utility of a point of the sequence-form polytope is at most `ℓ none` plus the sum, over
-the first decision points, of their best values. -/
+/-- The utility of a point of the sequence-form polytope is at most {lean}`ℓ none` plus the sum,
+over the first decision points, of their best values. -/
 theorem sum_mul_le_of_isBestResponseValue {ℓ : Option (Σ j, A j) → ℝ} {W : (Σ j, A j) → ℝ}
     (hW : IsBestResponseValue parent ℓ W) {x : Option (Σ j, A j) → ℝ}
     (hx : x ∈ sequenceFormPolytope parent) :
@@ -340,9 +353,9 @@ theorem IsSequenceForm.sum_mul_eq_of_isBestResponseValue {ℓ : Option (Σ j, A 
   rw [hx.apply_none, mul_one] at this
   linarith
 
-/-- **Best response in sequence form**: the maximum of the linear function `x ↦ ∑ s, ℓ s * x s`
-over the sequence-form polytope is `ℓ none` plus the sum, over the first decision points, of
-their best values. -/
+/-- *Best response in sequence form*: the maximum of the linear function
+$`x \mapsto \sum_s \ell(s) \cdot x(s)` over the sequence-form polytope is {lean}`ℓ none` plus the
+sum, over the first decision points, of their best values. -/
 theorem isGreatest_linear_bestResponse [∀ j, Nonempty (A j)]
     (hρ : ∀ j j' a, parent j = some ⟨j', a⟩ → ρ j' < ρ j) {ℓ : Option (Σ j, A j) → ℝ}
     {W : (Σ j, A j) → ℝ} (hW : IsBestResponseValue parent ℓ W) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.GameTheory.Cooperative.Veto
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Weighted voting games
 
@@ -33,7 +35,7 @@ open Finset
 
 variable {ι : Type*}
 
-/-- The zero-one worth function in which a coalition wins when its total weight meets `q`. -/
+/-- The zero-one worth function in which a coalition wins when its total weight meets {lean}`q`. -/
 noncomputable def weightedVotingGame (q : ℝ) (p : ι → ℝ) (S : Finset ι) : ℝ := by
   classical
   exact if q ≤ ∑ i ∈ S, p i then 1 else 0

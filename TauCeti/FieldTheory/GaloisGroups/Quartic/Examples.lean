@@ -14,48 +14,64 @@ import TauCeti.Algebra.Polynomial.SpecificDegree
 import TauCeti.FieldTheory.GaloisGroups.Reduction
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The five quartic labels over `ℚ`
+# The five quartic labels over $`\mathbb{Q}`
 
 One monic integral quartic for each of the five transitive-group labels of degree four, with its
-label proved through the quartic decision table of `TauCeti.FieldTheory.GaloisGroups.Quartic.Basic`.
+label proved through the quartic decision table of
+{module}`TauCeti.FieldTheory.GaloisGroups.Quartic.Basic`.
 
+```table
 | polynomial | resolvent cubic | discriminant | label |
 |---|---|---|---|
-| `X⁴ + X + 1` | `X³ - 4X - 1`, irreducible | `229`, not a square | `S₄ = 4T5` |
-| `X⁴ + 8X + 12` | `X³ - 48X - 64`, irreducible | `331776 = 576²` | `A₄ = 4T4` |
-| `X⁴ - 2` | `X³ + 8X`, one rational root | `-2048`, not a square | `D₄ = 4T3` |
-| `X⁴ + 1` | `X³ - 4X`, splits completely | `256 = 16²` | `V₄ = 4T2` |
-| `X⁴ + X³ + X² + X + 1` | `X³ - X² - 3X + 2`, one root | `125`, not a square | `C₄ = 4T1` |
+| $`X^4 + X + 1` | $`X^3 - 4X - 1`, irreducible | $`229`, not a square | $`S_4 = 4T_5` |
+| $`X^4 + 8X + 12` | $`X^3 - 48X - 64`, irreducible | $`331776 = 576^2` | $`A_4 = 4T_4` |
+| $`X^4 - 2` | $`X^3 + 8X`, one rational root | $`-2048`, not a square | $`D_4 = 4T_3` |
+| $`X^4 + 1` | $`X^3 - 4X`, splits completely | $`256 = 16^2` | $`V_4 = 4T_2` |
+| $`X^4 + X^3 + X^2 + X + 1` | $`X^3 - X^2 - 3X + 2`, one root | $`125`, not a square | $`C_4 = 4T_1` |
+```
 
 The table decides the first, second and fourth rows outright. The third and fifth rows are only
-placed in the pair `{4T1, 4T3}` by the table, and a further datum separates them. For
-`X⁴ + X³ + X² + X + 1 = Φ₅` the Galois group is `(ℤ/5)ˣ` of order four, the order of `4T1` and
-not of `4T3`. For `X⁴ - 2` the reduction modulo `7` factors as `(X - 2)(X - 5)(X² + 4)`, so by
-Dedekind's theorem the Galois image contains a transposition, which fixes two roots; a group with
-the cyclic label `4T1` has as many elements as there are roots, so it acts freely on them and
-contains no such element.
+placed in the pair $`\{4T_1, 4T_3\}` by the table, and a further datum separates them. For
+$`X^4 + X^3 + X^2 + X + 1 = \Phi_5` the Galois group is $`(\mathbb{Z}/5)^x` of order four, the order
+of $`4T_1` and not of $`4T_3`. For $`X^4 - 2` the reduction modulo $`7` factors as
+$`(X - 2)(X - 5)(X^2 + 4)`, so by Dedekind's theorem the Galois image contains a transposition,
+which fixes two roots; a group with the cyclic label $`4T_1` has as many elements as there are
+roots, so it acts freely on them and contains no such element.
 
-Irreducibility over `ℚ` is proved by Gauss's lemma for `X⁴ + X + 1` and `X⁴ + 8X + 12`, ruling
-out integral roots and integral monic quadratic factors by reduction modulo `2` and `5`; by the
-Eisenstein criterion at `2` for `X⁴ - 2`; and from the irreducibility of the cyclotomic
-polynomials `Φ₈ = X⁴ + 1` and `Φ₅` over `ℚ`.
+Irreducibility over $`\mathbb{Q}` is proved by Gauss's lemma for $`X^4 + X + 1` and
+$`X^4 + 8X + 12`, ruling out integral roots and integral monic quadratic factors by reduction modulo
+$`2` and $`5`; by the Eisenstein criterion at $`2` for $`X^4 - 2`; and from the irreducibility of
+the cyclotomic polynomials $`\Phi_8 = X^4 + 1` and $`\Phi_5` over $`\mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.hasGaloisLabel_X_pow_four_add_X_add_one`: `X⁴ + X + 1` has label `4T5`.
-* `TauCeti.hasGaloisLabel_X_pow_four_add_eight_mul_X_add_twelve`: `X⁴ + 8X + 12` has label `4T4`.
-* `TauCeti.hasGaloisLabel_X_pow_four_sub_two`: `X⁴ - 2` has label `4T3`.
-* `TauCeti.hasGaloisLabel_X_pow_four_add_one`: `X⁴ + 1` has label `4T2`.
-* `TauCeti.hasGaloisLabel_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one`:
-  `X⁴ + X³ + X² + X + 1` has label `4T1`.
-* The orders `24, 12, 8, 4, 4` of the five Galois groups, as `TauCeti.natCard_gal_*`.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_four_add_X_add_one`: $`X^4 + X + 1` has label $`4T_5`.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_four_add_eight_mul_X_add_twelve`: $`X^4 + 8X + 12` has
+  label $`4T_4`.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_four_sub_two`: $`X^4 - 2` has label $`4T_3`.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_four_add_one`: $`X^4 + 1` has label $`4T_2`.
+* {forward}`TauCeti.hasGaloisLabel_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one`:
+  $`X^4 + X^3 + X^2 + X + 1` has label $`4T_1`.
+* The orders $`24, 12, 8, 4, 4` of the five Galois groups:
+  {forward}`TauCeti.natCard_gal_X_pow_four_add_X_add_one`,
+  {forward}`TauCeti.natCard_gal_X_pow_four_add_eight_mul_X_add_twelve`,
+  {forward}`TauCeti.natCard_gal_X_pow_four_sub_two`,
+  {forward}`TauCeti.natCard_gal_X_pow_four_add_one` and
+  {forward}`TauCeti.natCard_gal_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one`.
 
 ## References
 
-* K. Conrad, *Galois groups of cubics and quartics (not in characteristic 2)*, §3, Examples.
-* LMFDB, number fields `4.0.229.1`, `4.0.5184.1`, `4.2.2048.1`, `4.0.256.1` and `4.0.125.1`.
+* K. Conrad, _Galois groups of cubics and quartics (not in characteristic 2)_, §3, Examples.
+* LMFDB, number fields [4.0.229.1](https://www.lmfdb.org/NumberField/4.0.229.1),
+  [4.0.5184.1](https://www.lmfdb.org/NumberField/4.0.5184.1),
+  [4.2.2048.1](https://www.lmfdb.org/NumberField/4.2.2048.1),
+  [4.0.256.1](https://www.lmfdb.org/NumberField/4.0.256.1) and
+  [4.0.125.1](https://www.lmfdb.org/NumberField/4.0.125.1).
 -/
 
 public section
@@ -68,11 +84,11 @@ private instance factPrimeFive : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 local instance factPrimeSeven : Fact (Nat.Prime 7) := ⟨by decide⟩
 
-/-! ### `X ^ 4 + X + 1`: the symmetric group, `4T5` -/
+/-! ### $`X^4 + X + 1`: the symmetric group, $`4T_5` -/
 
-/-- `X ^ 4 + X + 1` is irreducible over `ℚ`: it has no root modulo `2`, and a monic quadratic
-factor `X² + aX + b` would force `1 = a³ - 2ab` and `1 = a²b - b²`, which has no solution
-modulo `2`. -/
+/-- $`X^4 + X + 1` is irreducible over $`\mathbb{Q}`: it has no root modulo $`2`, and a monic
+quadratic factor $`X^2 + aX + b` would force $`1 = a^3 - 2ab` and $`1 = a^2b - b^2`, which has no
+solution modulo $`2`. -/
 theorem irreducible_X_pow_four_add_X_add_one : Irreducible (X ^ 4 + X + 1 : ℚ[X]) := by
   have := Monic.irreducible_map_of_natDegree_eq_four (K := ℚ) (g := (X ^ 4 + X + 1 : ℤ[X]))
     (by monicity!) (by compute_degree!)
@@ -95,7 +111,7 @@ theorem irreducible_X_pow_four_add_X_add_one : Irreducible (X ^ 4 + X + 1 : ℚ[
       decide)
   simpa using this
 
-/-- The resolvent cubic of `X ^ 4 + X + 1` is `X ^ 3 - 4 * X - 1`. -/
+/-- The resolvent cubic of $`X^4 + X + 1` is $`X^3 - 4 \cdot X - 1`. -/
 theorem quarticD4Spec_specialize_X_pow_four_add_X_add_one :
     quarticD4Spec.specialize ℚ (X ^ 4 + X + 1) = X ^ 3 - 4 * X - 1 := by
   rw [quarticD4Spec_specialize]
@@ -103,7 +119,7 @@ theorem quarticD4Spec_specialize_X_pow_four_add_X_add_one :
   norm_num [map_ofNat]
   ring
 
-/-- The discriminant of `X ^ 4 + X + 1` is `229`. -/
+/-- The discriminant of $`X^4 + X + 1` is $`229`. -/
 theorem discr_X_pow_four_add_X_add_one : (X ^ 4 + X + 1 : ℚ[X]).discr = 229 := by
   rw [discr_quarticD4Spec_specialize (by monicity!) (by compute_degree!),
     quarticD4Spec_specialize_X_pow_four_add_X_add_one,
@@ -111,8 +127,8 @@ theorem discr_X_pow_four_add_X_add_one : (X ^ 4 + X + 1 : ℚ[X]).discr = 229 :=
   simp only [coeff_sub, coeff_X_pow, coeff_X, coeff_one, coeff_ofNat_mul]
   norm_num
 
-/-- The resolvent cubic `X ^ 3 - 4 * X - 1` of `X ^ 4 + X + 1` is irreducible over `ℚ`: it has
-no root modulo `3`, so no integral root. -/
+/-- The resolvent cubic $`X^3 - 4 \cdot X - 1` of $`X^4 + X + 1` is irreducible over $`\mathbb{Q}`:
+it has no root modulo $`3`, so no integral root. -/
 theorem irreducible_X_pow_three_sub_four_mul_X_sub_one :
     Irreducible (X ^ 3 - 4 * X - 1 : ℚ[X]) := by
   have := Monic.irreducible_map_of_natDegree_eq_three (K := ℚ) (g := (X ^ 3 - 4 * X - 1 : ℤ[X]))
@@ -124,8 +140,8 @@ theorem irreducible_X_pow_three_sub_four_mul_X_sub_one :
       decide
   simpa using this
 
-/-- **`X ^ 4 + X + 1` has label `4T5`**: its Galois group over `ℚ` is the symmetric group on its
-four roots. The discriminant `229` is prime, hence not a square, and the resolvent cubic is
+/-- *$`X^4 + X + 1` has label $`4T_5`*: its Galois group over $`\mathbb{Q}` is the symmetric group
+on its four roots. The discriminant $`229` is prime, hence not a square, and the resolvent cubic is
 irreducible. -/
 theorem hasGaloisLabel_X_pow_four_add_X_add_one :
     HasGaloisLabel (X ^ 4 + X + 1 : ℚ[X]) (⟨4, by simp⟩ : TransitiveGroupIndex 4) :=
@@ -135,15 +151,15 @@ theorem hasGaloisLabel_X_pow_four_add_X_add_one :
       by rw [quarticD4Spec_specialize_X_pow_four_add_X_add_one]
          exact irreducible_X_pow_three_sub_four_mul_X_sub_one⟩
 
-/-- The Galois group of `X ^ 4 + X + 1` over `ℚ` has order `24`. -/
+/-- The Galois group of $`X^4 + X + 1` over $`\mathbb{Q}` has order $`24`. -/
 theorem natCard_gal_X_pow_four_add_X_add_one : Nat.card (X ^ 4 + X + 1 : ℚ[X]).Gal = 24 := by
   rw [hasGaloisLabel_X_pow_four_add_X_add_one.natCard_gal, natCard_referenceSubgroup_four_four]
 
-/-! ### `X ^ 4 + 8 * X + 12`: the alternating group, `4T4` -/
+/-! ### $`X^4 + 8 \cdot X + 12`: the alternating group, $`4T_4` -/
 
-/-- `X ^ 4 + 8 * X + 12` is irreducible over `ℚ`: it is positive at every integer, being
-`(m² - 2)² + 4 (m + 1)² + 4`, and a monic quadratic factor `X² + aX + b` would force
-`8 = a³ - 2ab` and `12 = a²b - b²`, which has no solution modulo `5`. -/
+/-- $`X^4 + 8 \cdot X + 12` is irreducible over $`\mathbb{Q}`: it is positive at every integer,
+being $`(m^2 - 2)^2 + 4 (m + 1)^2 + 4`, and a monic quadratic factor $`X^2 + aX + b` would force
+$`8 = a^3 - 2ab` and $`12 = a^2b - b^2`, which has no solution modulo $`5`. -/
 theorem irreducible_X_pow_four_add_eight_mul_X_add_twelve :
     Irreducible (X ^ 4 + 8 * X + 12 : ℚ[X]) := by
   have := Monic.irreducible_map_of_natDegree_eq_four (K := ℚ) (g := (X ^ 4 + 8 * X + 12 : ℤ[X]))
@@ -166,7 +182,7 @@ theorem irreducible_X_pow_four_add_eight_mul_X_add_twelve :
       decide)
   simpa using this
 
-/-- The resolvent cubic of `X ^ 4 + 8 * X + 12` is `X ^ 3 - 48 * X - 64`. -/
+/-- The resolvent cubic of $`X^4 + 8 \cdot X + 12` is $`X^3 - 48 \cdot X - 64`. -/
 theorem quarticD4Spec_specialize_X_pow_four_add_eight_mul_X_add_twelve :
     quarticD4Spec.specialize ℚ (X ^ 4 + 8 * X + 12) = X ^ 3 - 48 * X - 64 := by
   rw [quarticD4Spec_specialize]
@@ -174,7 +190,7 @@ theorem quarticD4Spec_specialize_X_pow_four_add_eight_mul_X_add_twelve :
   norm_num [map_ofNat]
   ring
 
-/-- The discriminant of `X ^ 4 + 8 * X + 12` is `331776 = 576 ^ 2`. -/
+/-- The discriminant of $`X^4 + 8 \cdot X + 12` is $`331776 = 576^2`. -/
 theorem discr_X_pow_four_add_eight_mul_X_add_twelve :
     (X ^ 4 + 8 * X + 12 : ℚ[X]).discr = 331776 := by
   rw [discr_quarticD4Spec_specialize (by monicity!) (by compute_degree!),
@@ -183,8 +199,8 @@ theorem discr_X_pow_four_add_eight_mul_X_add_twelve :
   simp only [coeff_sub, coeff_X_pow, coeff_ofNat_mul, coeff_X, coeff_ofNat_zero, coeff_ofNat_succ]
   norm_num
 
-/-- The resolvent cubic `X ^ 3 - 48 * X - 64` of `X ^ 4 + 8 * X + 12` is irreducible over `ℚ`:
-it has no root modulo `5`, so no integral root. -/
+/-- The resolvent cubic $`X^3 - 48 \cdot X - 64` of $`X^4 + 8 \cdot X + 12` is irreducible over
+$`\mathbb{Q}`: it has no root modulo $`5`, so no integral root. -/
 theorem irreducible_X_pow_three_sub_fortyEight_mul_X_sub_sixtyFour :
     Irreducible (X ^ 3 - 48 * X - 64 : ℚ[X]) := by
   have := Monic.irreducible_map_of_natDegree_eq_three (K := ℚ) (g := (X ^ 3 - 48 * X - 64 : ℤ[X]))
@@ -196,9 +212,9 @@ theorem irreducible_X_pow_three_sub_fortyEight_mul_X_sub_sixtyFour :
       decide
   simpa using this
 
-/-- **`X ^ 4 + 8 * X + 12` has label `4T4`**: its Galois group over `ℚ` is the alternating group
-on its four roots. The discriminant `576 ^ 2` is a square and the resolvent cubic is
-irreducible. -/
+/-- *$`X^4 + 8 \cdot X + 12` has label $`4T_4`*: its Galois group over $`\mathbb{Q}` is the
+alternating group on its four roots. The discriminant $`576^2` is a square and the resolvent cubic
+is irreducible. -/
 theorem hasGaloisLabel_X_pow_four_add_eight_mul_X_add_twelve :
     HasGaloisLabel (X ^ 4 + 8 * X + 12 : ℚ[X]) (⟨3, by simp⟩ : TransitiveGroupIndex 4) :=
   (hasGaloisLabel_four_three_iff (by simp) (by monicity!)).mpr
@@ -207,15 +223,15 @@ theorem hasGaloisLabel_X_pow_four_add_eight_mul_X_add_twelve :
       by rw [quarticD4Spec_specialize_X_pow_four_add_eight_mul_X_add_twelve]
          exact irreducible_X_pow_three_sub_fortyEight_mul_X_sub_sixtyFour⟩
 
-/-- The Galois group of `X ^ 4 + 8 * X + 12` over `ℚ` has order `12`. -/
+/-- The Galois group of $`X^4 + 8 \cdot X + 12` over $`\mathbb{Q}` has order $`12`. -/
 theorem natCard_gal_X_pow_four_add_eight_mul_X_add_twelve :
     Nat.card (X ^ 4 + 8 * X + 12 : ℚ[X]).Gal = 12 := by
   rw [hasGaloisLabel_X_pow_four_add_eight_mul_X_add_twelve.natCard_gal,
     natCard_referenceSubgroup_four_three]
 
-/-! ### `X ^ 4 + 1`: the Klein four-group, `4T2` -/
+/-! ### $`X^4 + 1`: the Klein four-group, $`4T_2` -/
 
-/-- `X ^ 4 + 1` is the eighth cyclotomic polynomial, hence irreducible over `ℚ`. -/
+/-- $`X^4 + 1` is the eighth cyclotomic polynomial, hence irreducible over $`\mathbb{Q}`. -/
 theorem irreducible_X_pow_four_add_one : Irreducible (X ^ 4 + 1 : ℚ[X]) := by
   have hcyc : cyclotomic 8 ℚ = X ^ 4 + 1 := by
     have h8 : (8 : ℕ) = 2 ^ (2 + 1) := by norm_num
@@ -224,7 +240,8 @@ theorem irreducible_X_pow_four_add_one : Irreducible (X ^ 4 + 1 : ℚ[X]) := by
   rw [← hcyc]
   exact cyclotomic.irreducible_rat (by norm_num)
 
-/-- The resolvent cubic of `X ^ 4 + 1` is `X ^ 3 - 4 * X`, which splits completely over `ℚ`. -/
+/-- The resolvent cubic of $`X^4 + 1` is $`X^3 - 4 \cdot X`, which splits completely over
+$`\mathbb{Q}`. -/
 theorem quarticD4Spec_specialize_X_pow_four_add_one :
     quarticD4Spec.specialize ℚ (X ^ 4 + 1) = X ^ 3 - 4 * X := by
   rw [quarticD4Spec_specialize]
@@ -232,16 +249,16 @@ theorem quarticD4Spec_specialize_X_pow_four_add_one :
   norm_num [map_ofNat]
   ring
 
-/-- The discriminant of `X ^ 4 + 1` is `256 = 16 ^ 2`. -/
+/-- The discriminant of $`X^4 + 1` is $`256 = 16^2`. -/
 theorem discr_X_pow_four_add_one : (X ^ 4 + 1 : ℚ[X]).discr = 256 := by
   rw [discr_quarticD4Spec_specialize (by monicity!) (by compute_degree!),
     quarticD4Spec_specialize_X_pow_four_add_one, discr_of_degree_eq_three (by compute_degree!)]
   simp only [coeff_sub, coeff_X_pow, coeff_ofNat_mul, coeff_X]
   norm_num
 
-/-- **`X ^ 4 + 1` has label `4T2`**: its Galois group over `ℚ` is the Klein four-group acting
-regularly on its four roots, the primitive eighth roots of unity. The discriminant `16 ^ 2` is a
-square and the resolvent cubic `X ^ 3 - 4 * X` has the root `0`. -/
+/-- *$`X^4 + 1` has label $`4T_2`*: its Galois group over $`\mathbb{Q}` is the Klein four-group
+acting regularly on its four roots, the primitive eighth roots of unity. The discriminant $`16^2` is
+a square and the resolvent cubic $`X^3 - 4 \cdot X` has the root $`0`. -/
 theorem hasGaloisLabel_X_pow_four_add_one :
     HasGaloisLabel (X ^ 4 + 1 : ℚ[X]) (⟨1, by simp⟩ : TransitiveGroupIndex 4) :=
   (hasGaloisLabel_four_one_iff (by simp) (by monicity!)).mpr
@@ -249,21 +266,21 @@ theorem hasGaloisLabel_X_pow_four_add_one :
       by rw [discr_X_pow_four_add_one]; exact ⟨16, by norm_num⟩,
       ⟨0, by rw [quarticD4Spec_specialize_X_pow_four_add_one]; simp⟩⟩
 
-/-- The Galois group of `X ^ 4 + 1` over `ℚ` has order `4`. -/
+/-- The Galois group of $`X^4 + 1` over $`\mathbb{Q}` has order $`4`. -/
 theorem natCard_gal_X_pow_four_add_one : Nat.card (X ^ 4 + 1 : ℚ[X]).Gal = 4 := by
   rw [hasGaloisLabel_X_pow_four_add_one.natCard_gal, natCard_referenceSubgroup_four_one]
 
-/-! ### `X ^ 4 + X ^ 3 + X ^ 2 + X + 1`: the cyclic group, `4T1` -/
+/-! ### $`X^4 + X^3 + X^2 + X + 1`: the cyclic group, $`4T_1` -/
 
-/-- `X ^ 4 + X ^ 3 + X ^ 2 + X + 1` is the fifth cyclotomic polynomial, hence irreducible over
-`ℚ`. -/
+/-- $`X^4 + X^3 + X^2 + X + 1` is the fifth cyclotomic polynomial, hence irreducible over
+$`\mathbb{Q}`. -/
 theorem irreducible_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     Irreducible (X ^ 4 + X ^ 3 + X ^ 2 + X + 1 : ℚ[X]) := by
   rw [← cyclotomic_five ℚ]
   exact cyclotomic.irreducible_rat (by norm_num)
 
-/-- The Galois group of `X ^ 4 + X ^ 3 + X ^ 2 + X + 1` over `ℚ` has order `4`: it is the unit
-group of `ℤ/5`. -/
+/-- The Galois group of $`X^4 + X^3 + X^2 + X + 1` over $`\mathbb{Q}` has order $`4`: it is the unit
+group of $`\mathbb{Z}/5`. -/
 theorem natCard_gal_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     Nat.card (X ^ 4 + X ^ 3 + X ^ 2 + X + 1 : ℚ[X]).Gal = 4 := by
   -- The `ℚ`-algebra structure of the cyclotomic field is passed explicitly: instance search
@@ -274,8 +291,8 @@ theorem natCard_gal_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     (CyclotomicField.algebra 5 ℚ) inferInstance (cyclotomic.irreducible_rat (by norm_num))
   rw [← cyclotomic_five ℚ, Nat.card_congr e.toEquiv, Nat.card_eq_fintype_card, ZMod.card_units]
 
-/-- The resolvent cubic of `X ^ 4 + X ^ 3 + X ^ 2 + X + 1` is `X ^ 3 - X ^ 2 - 3 * X + 2`, with
-the rational root `2`. -/
+/-- The resolvent cubic of $`X^4 + X^3 + X^2 + X + 1` is $`X^3 - X^2 - 3 \cdot X + 2`, with
+the rational root $`2`. -/
 theorem quarticD4Spec_specialize_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     quarticD4Spec.specialize ℚ (X ^ 4 + X ^ 3 + X ^ 2 + X + 1) = X ^ 3 - X ^ 2 - 3 * X + 2 := by
   rw [quarticD4Spec_specialize]
@@ -283,7 +300,7 @@ theorem quarticD4Spec_specialize_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_o
   norm_num [map_ofNat]
   ring
 
-/-- The discriminant of `X ^ 4 + X ^ 3 + X ^ 2 + X + 1` is `125 = 5 ^ 3`. -/
+/-- The discriminant of $`X^4 + X^3 + X^2 + X + 1` is $`125 = 5^3`. -/
 theorem discr_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     (X ^ 4 + X ^ 3 + X ^ 2 + X + 1 : ℚ[X]).discr = 125 := by
   rw [discr_quarticD4Spec_specialize (by monicity!) (by compute_degree!),
@@ -293,10 +310,10 @@ theorem discr_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     coeff_ofNat_succ]
   norm_num
 
-/-- **`X ^ 4 + X ^ 3 + X ^ 2 + X + 1` has label `4T1`**: its Galois group over `ℚ` is cyclic of
-order four, acting regularly on the primitive fifth roots of unity. The discriminant `125` is not
-a square and the resolvent cubic has the rational root `2`, which places the label in
-`{4T1, 4T3}`; the order `4` of the Galois group rules out `4T3`, of order `8`. -/
+/-- *$`X^4 + X^3 + X^2 + X + 1` has label $`4T_1`*: its Galois group over $`\mathbb{Q}` is cyclic of
+order four, acting regularly on the primitive fifth roots of unity. The discriminant $`125` is not
+a square and the resolvent cubic has the rational root $`2`, which places the label in
+$`\{4T_1, 4T_3\}`; the order $`4` of the Galois group rules out $`4T_3`, of order $`8`. -/
 theorem hasGaloisLabel_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     HasGaloisLabel (X ^ 4 + X ^ 3 + X ^ 2 + X + 1 : ℚ[X])
       (⟨0, by simp⟩ : TransitiveGroupIndex 4) := by
@@ -314,14 +331,14 @@ theorem hasGaloisLabel_X_pow_four_add_X_pow_three_add_X_sq_add_X_add_one :
     natCard_referenceSubgroup_four_two] at hcard
   omega
 
-/-! ### `X ^ 4 - 2`: the dihedral group, `4T3` -/
+/-! ### $`X^4 - 2`: the dihedral group, $`4T_3` -/
 
 private theorem monic_X_pow_four_sub_two_int : (X ^ 4 - 2 : ℤ[X]).Monic := by monicity!
 
 private theorem map_X_pow_four_sub_two :
     (X ^ 4 - 2 : ℤ[X]).map (Int.castRingHom ℚ) = X ^ 4 - 2 := by simp
 
-/-- `X ^ 4 - 2` is irreducible over `ℚ`, by the Eisenstein criterion at the prime `2`. -/
+/-- $`X^4 - 2` is irreducible over $`\mathbb{Q}`, by the Eisenstein criterion at the prime $`2`. -/
 theorem irreducible_X_pow_four_sub_two : Irreducible (X ^ 4 - 2 : ℚ[X]) := by
   have hint : Irreducible (X ^ 4 - 2 : ℤ[X]) := by
     have hdeg : (X ^ 4 - 2 : ℤ[X]).natDegree = 4 := by compute_degree!
@@ -345,29 +362,30 @@ theorem irreducible_X_pow_four_sub_two : Irreducible (X ^ 4 - 2 : ℚ[X]) := by
   exact (IsPrimitive.Int.irreducible_iff_irreducible_map_cast
     monic_X_pow_four_sub_two_int.isPrimitive).mp hint
 
-/-- The resolvent cubic of `X ^ 4 - 2` is `X ^ 3 + 8 * X`, with the rational root `0`. -/
+/-- The resolvent cubic of $`X^4 - 2` is $`X^3 + 8 \cdot X`, with the rational root $`0`. -/
 theorem quarticD4Spec_specialize_X_pow_four_sub_two :
     quarticD4Spec.specialize ℚ (X ^ 4 - 2) = X ^ 3 + 8 * X := by
   rw [quarticD4Spec_specialize]
   simp only [coeff_sub, coeff_X_pow, coeff_ofNat_zero, coeff_ofNat_succ]
   norm_num [map_ofNat]
 
-/-- The discriminant of `X ^ 4 - 2` over `ℚ` is `-2048 = -2 ^ 11`. -/
+/-- The discriminant of $`X^4 - 2` over $`\mathbb{Q}` is $`-2048 = -2^{11}`. -/
 theorem discr_X_pow_four_sub_two : (X ^ 4 - 2 : ℚ[X]).discr = -2048 := by
   rw [discr_quarticD4Spec_specialize (by monicity!) (by compute_degree!),
     quarticD4Spec_specialize_X_pow_four_sub_two, discr_of_degree_eq_three (by compute_degree!)]
   simp only [coeff_add, coeff_X_pow, coeff_ofNat_mul, coeff_X]
   norm_num
 
-/-- The discriminant of `X ^ 4 - 2` over `ℤ` is `-2048 = -2 ^ 11`, so every odd prime is a good
-prime for `X ^ 4 - 2`. -/
+/-- The discriminant of $`X^4 - 2` over $`\mathbb{Z}` is $`-2048 = -2^{11}`, so every odd prime is a
+good prime for $`X^4 - 2`. -/
 theorem discr_X_pow_four_sub_two_int : (X ^ 4 - 2 : ℤ[X]).discr = -2048 := by
   have h := monic_X_pow_four_sub_two_int.discr_map (Int.castRingHom ℚ)
   rw [map_X_pow_four_sub_two, discr_X_pow_four_sub_two, eq_intCast] at h
   exact_mod_cast h.symm
 
-/-- Modulo `7`, `X ^ 4 - 2` factors as `(X - 2)(X - 5)(X ^ 2 + 4)`, where `X ^ 2 + 4` is
-irreducible because `-4 = 3` is not a square modulo `7`. Its factor degrees are `{1, 1, 2}`. -/
+/-- Modulo $`7`, $`X^4 - 2` factors as $`(X - 2)(X - 5)(X^2 + 4)`, where $`X^2 + 4` is irreducible
+because $`-4 = 3` is not a square modulo $`7`. Its factor degrees are
+{lean}`({1, 1, 2} : Multiset ℕ)`. -/
 theorem _root_.Polynomial.factorDegrees_X_pow_four_sub_two_seven :
     (X ^ 4 - 2 : ℤ[X]).factorDegrees 7 = {1, 1, 2} := by
   have hquaddeg : (X ^ 2 + C 4 : (ZMod 7)[X]).natDegree = 2 := by compute_degree!
@@ -399,9 +417,9 @@ theorem _root_.Polynomial.factorDegrees_X_pow_four_sub_two_seven :
 attribute [local instance] Gal.splits_ℚ_ℂ
 
 open scoped Classical in
-/-- **`X ^ 4 - 2` does not have cyclic Galois group.** Modulo `7` it factors with exactly one
+/-- *$`X^4 - 2` does not have cyclic Galois group.* Modulo $`7` it factors with exactly one
 quadratic factor, so by Dedekind's theorem its Galois image contains a transposition, which fixes
-two of the four roots. A group with the cyclic label `4T1` has order four and acts freely on the
+two of the four roots. A group with the cyclic label $`4T_1` has order four and acts freely on the
 four roots, so it contains no such element. -/
 theorem not_hasGaloisLabel_four_zero_X_pow_four_sub_two :
     ¬ HasGaloisLabel (X ^ 4 - 2 : ℚ[X]) (⟨0, by simp⟩ : TransitiveGroupIndex 4) := by
@@ -428,10 +446,10 @@ theorem not_hasGaloisLabel_four_zero_X_pow_four_sub_two :
   have hσ : σ = 1 := h.eq_one_of_smul_eq_self natCard_referenceSubgroup_four_zero hfix
   exact hτ.isCycle.ne_one (by rw [hσ, map_one])
 
-/-- **`X ^ 4 - 2` has label `4T3`**: its Galois group over `ℚ` is dihedral of order eight. The
-discriminant `-2048` is not a square and the resolvent cubic `X ^ 3 + 8 * X` has the rational root
-`0`, which places the label in `{4T1, 4T3}`; the transposition exhibited by the factorization
-modulo `7` rules out `4T1`. -/
+/-- *$`X^4 - 2` has label $`4T_3`*: its Galois group over $`\mathbb{Q}` is dihedral of order eight.
+The discriminant $`-2048` is not a square and the resolvent cubic $`X^3 + 8 \cdot X` has the
+rational root $`0`, which places the label in $`\{4T_1, 4T_3\}`; the transposition exhibited by the
+factorization modulo $`7` rules out $`4T_1`. -/
 theorem hasGaloisLabel_X_pow_four_sub_two :
     HasGaloisLabel (X ^ 4 - 2 : ℚ[X]) (⟨2, by simp⟩ : TransitiveGroupIndex 4) := by
   have hor := (hasGaloisLabel_four_zero_or_two_iff (by simp) (by monicity!)).mpr
@@ -440,7 +458,7 @@ theorem hasGaloisLabel_X_pow_four_sub_two :
       ⟨0, by rw [quarticD4Spec_specialize_X_pow_four_sub_two]; simp⟩⟩
   exact hor.resolve_left not_hasGaloisLabel_four_zero_X_pow_four_sub_two
 
-/-- The Galois group of `X ^ 4 - 2` over `ℚ` has order `8`. -/
+/-- The Galois group of $`X^4 - 2` over $`\mathbb{Q}` has order $`8`. -/
 theorem natCard_gal_X_pow_four_sub_two : Nat.card (X ^ 4 - 2 : ℚ[X]).Gal = 8 := by
   rw [hasGaloisLabel_X_pow_four_sub_two.natCard_gal, natCard_referenceSubgroup_four_two]
 

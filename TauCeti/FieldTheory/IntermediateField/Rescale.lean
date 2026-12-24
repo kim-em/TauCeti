@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling generators by the base field
@@ -13,12 +16,12 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 Multiplying each generator of an intermediate field by a nonzero scalar from the base field does
 not change the field it generates: the base scalars and their inverses are already there. This is
 the field-theoretic content of "generators matter only up to their square class" arguments, where
-a generator `√(a c²)` is replaced by `√a = c⁻¹ · √(a c²)`.
+a generator $`\sqrt{a c^2}` is replaced by $`\sqrt{a} = c^{-1} \cdot \sqrt{a c^2}`.
 
 ## Main results
 
-* `TauCeti.IntermediateField.adjoin_range_algebraMap_mul`: for nonzero `u : ι → K`,
-  `K(u i · x i : i) = K(x i : i)`.
+* {forward}`TauCeti.IntermediateField.adjoin_range_algebraMap_mul`: for nonzero $`u : \iota \to K`,
+  $`K(u i \cdot x i : i) = K(x i : i)`.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace TauCeti.IntermediateField
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **Rescaling generators by nonzero base scalars.** If every `u i` is a nonzero element of the
-base field `K`, then the family `(u i) · x i` generates the same intermediate field of `L / K` as
-the family `x`. -/
+/-- *Rescaling generators by nonzero base scalars.* If every $`u(i)` is a nonzero element of the
+base field {lean}`K`, then the family $`(u i) \cdot x i` generates the same intermediate field of
+$`L / K` as the family {lean}`x`. -/
 theorem adjoin_range_algebraMap_mul {ι : Type*} {u : ι → K} (hu : ∀ i, u i ≠ 0) (x : ι → L) :
     adjoin K (Set.range fun i => algebraMap K L (u i) * x i) = adjoin K (Set.range x) := by
   refine le_antisymm (adjoin_le_iff.mpr ?_) (adjoin_le_iff.mpr ?_) <;> rintro _ ⟨i, rfl⟩

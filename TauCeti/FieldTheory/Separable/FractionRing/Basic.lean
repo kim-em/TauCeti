@@ -8,6 +8,8 @@ module
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Separability for canonical fraction fields
 
@@ -22,8 +24,8 @@ attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_l
 
 namespace TauCeti
 
-/-- If `L / K` is separable for fraction fields `K` of `A` and `L` of `B`, then the extension
-of canonical fraction fields is separable. -/
+/-- If $`L / K` is separable for fraction fields {lean}`K` of {lean}`A` and {lean}`L` of {lean}`B`,
+then the extension of canonical fraction fields is separable. -/
 theorem isSeparable_fractionRing_of_isFractionRing (A B K L : Type*)
     [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Field K] [Field L]
     [Algebra A B] [FaithfulSMul A B] [Algebra A K] [Algebra B L] [Algebra K L] [Algebra A L]

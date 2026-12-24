@@ -11,20 +11,23 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.RingTheory.Ideal.GoingUp
 import TauCeti.Data.Int.Divisibility
 import TauCeti.FieldTheory.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of integral elements from ideal contractions
 
-`IsIntegral.eq_zero_of_infinite_ideal_contractions_le_span` detects zero for elements integral
-over `ℤ` in a ring without zero divisors, using ideal contractions contained in `(p)` for
-infinitely many natural numbers `p`.
+{forward}`IsIntegral.eq_zero_of_infinite_ideal_contractions_le_span` detects zero for elements
+integral over $`\mathbb{Z}` in a ring without zero divisors, using ideal contractions contained in
+$`(p)` for infinitely many natural numbers $`p`.
 -/
 
 public section
 
-/-- An element integral over `ℤ` in a ring without zero divisors is zero if,
-for infinitely many natural numbers `p`, it belongs to an ideal whose contraction to `ℤ` is
-contained in `(p)`. -/
+/-- An element integral over $`\mathbb{Z}` in a ring without zero divisors is zero if, for
+infinitely many natural numbers $`p`, it belongs to an ideal whose contraction to $`\mathbb{Z}` is
+contained in $`(p)`. -/
 theorem IsIntegral.eq_zero_of_infinite_ideal_contractions_le_span {A : Type*}
     [CommRing A] [NoZeroDivisors A] {x : A} (hx : IsIntegral ℤ x) {s : Set ℕ} (hs : s.Infinite)
     (h : ∀ p ∈ s, ∃ I : Ideal A, x ∈ I ∧ I.under ℤ ≤ Ideal.span {(p : ℤ)}) : x = 0 := by

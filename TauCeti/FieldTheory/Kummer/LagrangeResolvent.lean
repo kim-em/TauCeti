@@ -13,28 +13,34 @@ import TauCeti.Algebra.Algebra.Equiv
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange resolvents of a field automorphism
 
-When `σ ^ n = 1` and `η ^ n = 1` with `n > 0`, the Lagrange resolvent
-`(η, y) = ∑ k < n, ηᵏ σᵏ(y)` lies in the `η⁻¹`-eigenspace of `σ`.
-If the base field contains a primitive `n`-th root of unity,
-`IsPrimitiveRoot.sum_inv_pow_mul_lagrangeResolvent` recovers every term of the orbit segment
-from the resolvents. This inversion does not require `σ ^ n = 1`.
+When $`\sigma^n = 1` and $`\eta^n = 1` with $`n > 0`, the Lagrange resolvent
+$`(\eta, y) = \sum_{k < n} \eta^k \sigma^k(y)` lies in the $`\eta^{-1}`-eigenspace of $`\sigma`. If
+the base field contains a primitive $`n`-th root of unity,
+{forward}`IsPrimitiveRoot.sum_inv_pow_mul_lagrangeResolvent` recovers every term of the orbit
+segment from the resolvents. This inversion does not require $`\sigma^n = 1`.
 
-For a generator of a cyclic Galois group of order `n` and a primitive `n`-th root `ζ` in the
-base field, Dedekind independence gives a nonzero `(ζ, y)`. Every such resolvent generates the
-extension and has its `n`-th power in the base field. This gives explicit radical generators
+For a generator of a cyclic Galois group of order $`n` and a primitive $`n`-th root $`\zeta` in the
+base field, Dedekind independence gives a nonzero $`(\zeta, y)`. Every such resolvent generates the
+extension and has its $`n`-th power in the base field. This gives explicit radical generators
 for cyclic extensions.
 
 ## References
 
-* J.-P. Escofier, *Galois Theory*, §§10.5–10.6, pp. 182–184.
-* J. S. Milne, *Fields and Galois Theory*, v5.10, Proposition 5.27. The stabilizer argument
-  parallels the eigenvector step in Mathlib's `exists_root_adjoin_eq_top_of_isCyclic`.
-* See also lean-POLY, `POLY/Galois/Kummer.lean` (commit `ee86ee8`), for the function form of
-  the resolvent and inversion at index zero.
+* J.-P. Escofier, _Galois Theory_, §§10.5–10.6, pp. 182–184.
+* J. S. Milne, _Fields and Galois Theory_, v5.10, Proposition 5.27. The stabilizer argument
+  parallels the eigenvector step in Mathlib's
+  {name (scope := "Mathlib.FieldTheory.KummerExtension")}`exists_root_adjoin_eq_top_of_isCyclic`.
+* See also lean-POLY, [POLY/Galois/Kummer.lean][POLY-Kummer] (commit ee86ee8), for the
+  function form of the resolvent and inversion at index zero.
+
+[POLY-Kummer]: https://github.com/bjbraams/lean-POLY/blob/ee86ee8a5ef656c99cbf2ad1663ff06b8be8a5cd/POLY/Galois/Kummer.lean
 -/
 
 public noncomputable section
@@ -48,7 +54,8 @@ section Algebra
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The Lagrange resolvent of length `n` with weight `η`, linear in the element being resolved. -/
+/-- The Lagrange resolvent of length {lean}`n` with weight {lean}`η`, linear in the element being
+resolved. -/
 def lagrangeResolvent (σ : A ≃ₐ[R] A) (n : ℕ) (η : R) : A →ₗ[R] A :=
   ∑ k ∈ range n, η ^ k • (σ ^ k).toLinearMap
 
@@ -69,7 +76,7 @@ theorem lagrangeResolvent_apply (σ : A ≃ₐ[R] A) (n : ℕ) (η : R) (y : A) 
 theorem lagrangeResolvent_zero_length (σ : A ≃ₐ[R] A) (η : R) : σ.lagrangeResolvent 0 η = 0 := by
   simp [lagrangeResolvent_def]
 
-/-- If both the automorphism and the weight have `n`-th power one, applying the automorphism
+/-- If both the automorphism and the weight have {lean}`n`-th power one, applying the automorphism
 to a resolvent and multiplying by the weight recovers the resolvent. -/
 theorem lagrangeResolvent_apply_mul {σ : A ≃ₐ[R] A} {n : ℕ} (hσ : σ ^ n = 1)
     {η : R} (hη : η ^ n = 1) (y : A) :
@@ -85,8 +92,8 @@ theorem lagrangeResolvent_apply_mul {σ : A ≃ₐ[R] A} {n : ℕ} (hσ : σ ^ n
 
 end Algebra
 
-/-- Dedekind independence ensures that for any weight some resolvent of length `orderOf σ`
-is nonzero when `σ` has finite order. -/
+/-- Dedekind independence ensures that for any weight some resolvent of length {lean}`orderOf σ`
+is nonzero when {lean}`σ` has finite order. -/
 theorem exists_lagrangeResolvent_ne_zero {R A : Type*} [CommSemiring R] [CommRing A]
     [IsDomain A] [Algebra R A] {σ : A ≃ₐ[R] A} (hσ : 0 < orderOf σ) (η : R) :
     ∃ y : A, σ.lagrangeResolvent (orderOf σ) η y ≠ 0 := by
@@ -106,7 +113,8 @@ theorem exists_lagrangeResolvent_ne_zero {R A : Type*} [CommSemiring R] [CommRin
         LinearMap.zero_apply] using hy) ⟨0, hσ⟩
   simp at h0
 
-/-- Inversion of the Lagrange resolvents at index `r`. At `r = 0` their sum is `n • y`. -/
+/-- Inversion of the Lagrange resolvents at index {lean}`r`. At $`r = 0` their sum is $`n \cdot y`.
+-/
 theorem _root_.IsPrimitiveRoot.sum_inv_pow_mul_lagrangeResolvent {F E : Type*}
     [Field F] [Semiring E] [Algebra F E] {n : ℕ} {ζ : F}
     (hζ : IsPrimitiveRoot ζ n) (σ : E ≃ₐ[F] E) (y : E) {r : ℕ} (hr : r < n) :
@@ -122,9 +130,9 @@ theorem _root_.IsPrimitiveRoot.sum_inv_pow_mul_lagrangeResolvent {F E : Type*}
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E] [IsGalois F E] {σ : E ≃ₐ[F] E}
 
-/-- For a generator `σ` of the Galois group and a common period `n` of `σ` and `η`, both
-the `n`-th power of the resolvent and its product with the inverse-weight resolvent lie in
-the base field. -/
+/-- For a generator {lean}`σ` of the Galois group and a common period {lean}`n` of {lean}`σ` and
+{lean}`η`, both the {lean}`n`-th power of the resolvent and its product with the inverse-weight
+resolvent lie in the base field. -/
 theorem lagrangeResolvent_pow_mem_range_and_mul_mem_range (hgen : ∀ τ, τ ∈ Subgroup.zpowers σ)
     {n : ℕ} (hσ : σ ^ n = 1) {η : F} (hη : η ^ n = 1) (y : E) :
     σ.lagrangeResolvent n η y ^ n ∈ (algebraMap F E).range ∧
@@ -144,7 +152,7 @@ theorem lagrangeResolvent_pow_mem_range_and_mul_mem_range (hgen : ∀ τ, τ ∈
     simpa only [mul_mul_mul_comm (algebraMap F E η), mul_inv_cancel₀ hu.ne_zero, one_mul,
       map_mul] using congrArg₂ (· * ·) h hi
 
-/-- Every nonzero resolvent at a primitive root of order `orderOf σ` generates the cyclic
+/-- Every nonzero resolvent at a primitive root of order {lean}`orderOf σ` generates the cyclic
 Galois extension, and its power of that order belongs to the base field. -/
 theorem adjoin_lagrangeResolvent_eq_top (hgen : ∀ τ, τ ∈ Subgroup.zpowers σ) {ζ : F}
     (hζ : IsPrimitiveRoot ζ (orderOf σ)) {y : E}

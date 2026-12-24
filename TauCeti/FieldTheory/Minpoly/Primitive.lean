@@ -19,61 +19,73 @@ import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.Algebra.Polynomial.Normalize
 import TauCeti.RingTheory.Polynomial.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The primitive minimal polynomial over `ℤ`
+# The primitive minimal polynomial over $`\mathbb{Z}`
 
-For an element `x` of a division ring `F` of characteristic zero (typically a field), the
-*primitive minimal polynomial* `F_x = primitiveMinpoly x ∈ ℤ[X]` is obtained from `minpoly ℚ x`
-by clearing denominators and dividing by the content, with the sign chosen so that the leading
-coefficient `a₀` is positive.
-For algebraic `x` it is the unique primitive irreducible integer polynomial with positive leading
-coefficient vanishing at `x`, and its image in `ℚ[X]` is `a₀ • minpoly ℚ x`. When `x` is
-transcendental over `ℚ` the junk value is `1`.
+For an element $`x` of a division ring $`F` of characteristic zero (typically a field), the
+_primitive minimal polynomial_ $`F_x = \operatorname{primitiveMinpoly}(x) \in \mathbb{Z}[X]` is
+obtained from $`\operatorname{minpoly}(\mathbb{Q}, x)` by clearing denominators and dividing by the
+content, with the sign chosen so that the leading coefficient $`a_0` is positive. For algebraic $`x`
+it is the unique primitive irreducible integer polynomial with positive leading coefficient
+vanishing at $`x`, and its image in $`\mathbb{Q}[X]` is
+$`a_0 \cdot \operatorname{minpoly}(\mathbb{Q}, x)`. When $`x` is transcendental over $`\mathbb{Q}`
+the junk value is $`1`.
 
-This is the polynomial from which the classical size invariants of an algebraic number are read
-off: its naive height is the largest absolute value of a coefficient of `F_x`, and its Mahler
-measure is the Mahler measure of `F_x`. Unlike `minpoly ℤ x`, which vanishes at non-integral
-algebraic numbers, `F_x` is meaningful for every algebraic `x`, and its leading coefficient
-clears the denominator of `x` when `F` is a field.
+This is the polynomial from which the classical size invariants of an algebraic number are read off:
+its naive height is the largest absolute value of a coefficient of $`F_x`, and its Mahler measure is
+the Mahler measure of $`F_x`. Unlike $`\operatorname{minpoly}(\mathbb{Z}, x)`, which vanishes at
+non-integral algebraic numbers, $`F_x` is meaningful for every algebraic $`x`, and its leading
+coefficient clears the denominator of $`x` when $`F` is a field.
 
 ## Main definitions
 
-* `TauCeti.primitiveMinpoly x`: the primitive minimal polynomial `F_x ∈ ℤ[X]` of `x`.
+* {forward}`TauCeti.primitiveMinpoly` applied to $`x`: the primitive minimal polynomial
+  $`F_x \in \mathbb{Z}[X]` of $`x`.
 
 ## Main results
 
-* `TauCeti.map_primitiveMinpoly`, `TauCeti.coeff_primitiveMinpoly`: the image of `F_x` in `ℚ[X]`
-  is `a₀ • minpoly ℚ x`, so the `n`-th coefficient of `F_x` is `a₀` times that of `minpoly ℚ x`.
-* `TauCeti.isPrimitive_primitiveMinpoly`, `TauCeti.leadingCoeff_primitiveMinpoly_pos`,
-  `TauCeti.irreducible_primitiveMinpoly`, `TauCeti.aeval_primitiveMinpoly`: `F_x` is primitive,
-  has positive leading coefficient, and for algebraic `x` is irreducible and vanishes at `x`.
-* `TauCeti.rootSet_primitiveMinpoly`: `F_x` and `minpoly ℚ x` have the same
-  roots in every commutative domain that is a `ℚ`-algebra.
-* `TauCeti.isAlgebraic_rat_of_aeval_eq_zero`, `TauCeti.primitiveMinpoly_dvd_iff`,
-  `TauCeti.natDegree_minpoly_rat_le_of_aeval_eq_zero`,
-  `TauCeti.aeval_ne_zero_of_not_natDegree_minpoly_rat_le`: any root of a nonzero `P ∈ ℤ[X]` is
-  algebraic over `ℚ` of degree at most `P.natDegree`, and for algebraic `x`, `F_x ∣ P` in `ℤ[X]`
-  iff `P(x) = 0`.
-* `TauCeti.primitiveMinpoly_eq_of_irreducible`: the uniqueness characterisation of `F_x`.
-* `TauCeti.primitiveMinpoly_eq_minpoly_int`: `F_x = minpoly ℤ x` for `x` integral over `ℤ`.
-* `TauCeti.primitiveMinpoly_ratCast`: `F_q = (den q) X - num q` for `q ∈ ℚ`.
-* `TauCeti.primitiveMinpoly_map`, `TauCeti.primitiveMinpoly_eq_of_minpoly_eq`: `F_x` depends only
-  on `minpoly ℚ x`, so it is preserved by ring homomorphisms between division rings of
-  characteristic zero (such as field embeddings) and shared by conjugates.
-* `TauCeti.coeff_zero_primitiveMinpoly_ne_zero`: for nonzero `x`, the constant
-  coefficient of `F_x` is nonzero.
-* `TauCeti.isIntegral_leadingCoeff_primitiveMinpoly_smul`,
-  `TauCeti.natDenominator_dvd_leadingCoeff_primitiveMinpoly`,
-  `TauCeti.leadingCoeff_primitiveMinpoly_le_natDenominator_pow`: `a₀ x` is an algebraic integer,
-  so in fields the denominator of `x` divides `a₀`, and conversely `a₀` is at most the `d`-th
-  power of the denominator.
-* `TauCeti.natDegree_minpoly_int_natDenominator_smul`: in fields, `D x` for the denominator `D`
-  of `x` has the same degree over `ℤ` as `x` has over `ℚ`.
+* {forward}`TauCeti.map_primitiveMinpoly`, {forward}`TauCeti.coeff_primitiveMinpoly`: the image of
+  $`F_x` in $`\mathbb{Q}[X]` is $`a_0 \cdot \operatorname{minpoly}(\mathbb{Q}, x)`, so the $`n`-th
+  coefficient of $`F_x` is $`a_0` times that of $`\operatorname{minpoly}(\mathbb{Q}, x)`.
+* {forward}`TauCeti.isPrimitive_primitiveMinpoly`,
+  {forward}`TauCeti.leadingCoeff_primitiveMinpoly_pos`,
+  {forward}`TauCeti.irreducible_primitiveMinpoly`, {forward}`TauCeti.aeval_primitiveMinpoly`: $`F_x`
+  is primitive, has positive leading coefficient, and for algebraic $`x` is irreducible and vanishes
+  at $`x`.
+* {forward}`TauCeti.rootSet_primitiveMinpoly`: $`F_x` and $`\operatorname{minpoly}(\mathbb{Q}, x)`
+  have the same roots in every commutative domain that is a $`\mathbb{Q}`-algebra.
+* {forward}`TauCeti.isAlgebraic_rat_of_aeval_eq_zero`, {forward}`TauCeti.primitiveMinpoly_dvd_iff`,
+  {forward}`TauCeti.natDegree_minpoly_rat_le_of_aeval_eq_zero`,
+  {forward}`TauCeti.aeval_ne_zero_of_not_natDegree_minpoly_rat_le`: any root of a nonzero
+  $`P \in \mathbb{Z}[X]` is algebraic over $`\mathbb{Q}` of degree at most
+  {name}`Polynomial.natDegree` of $`P`, and for algebraic $`x`, $`F_x \mid P` in $`\mathbb{Z}[X]`
+  iff $`P(x) = 0`.
+* {forward}`TauCeti.primitiveMinpoly_eq_of_irreducible`: the uniqueness characterisation of $`F_x`.
+* {forward}`TauCeti.primitiveMinpoly_eq_minpoly_int`: $`F_x = \operatorname{minpoly}(\mathbb{Z}, x)`
+  for $`x` integral over $`\mathbb{Z}`.
+* {forward}`TauCeti.primitiveMinpoly_ratCast`:
+  $`F_q = (\operatorname{den}(q))(X) - \operatorname{num}(q)` for $`q \in \mathbb{Q}`.
+* {forward}`TauCeti.primitiveMinpoly_map`, {forward}`TauCeti.primitiveMinpoly_eq_of_minpoly_eq`:
+  $`F_x` depends only on $`\operatorname{minpoly}(\mathbb{Q}, x)`, so it is preserved by ring
+  homomorphisms between division rings of characteristic zero (such as field embeddings) and shared
+  by conjugates.
+* {forward}`TauCeti.coeff_zero_primitiveMinpoly_ne_zero`: for nonzero $`x`, the constant
+  coefficient of $`F_x` is nonzero.
+* {forward}`TauCeti.isIntegral_leadingCoeff_primitiveMinpoly_smul`,
+  {forward}`TauCeti.natDenominator_dvd_leadingCoeff_primitiveMinpoly`,
+  {forward}`TauCeti.leadingCoeff_primitiveMinpoly_le_natDenominator_pow`: $`a_0 x` is an algebraic
+  integer, so in fields the denominator of $`x` divides $`a_0`, and conversely $`a_0` is at most the
+  $`d`-th power of the denominator.
+* {forward}`TauCeti.natDegree_minpoly_int_natDenominator_smul`: in fields, $`D x` for the
+  denominator $`D` of $`x` has the same degree over $`\mathbb{Z}` as $`x` has over $`\mathbb{Q}`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 3, §3.1 and Lemma 3.7;
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 3, §3.1 and Lemma 3.7;
   ch. 6, §6.1.
 -/
 
@@ -87,18 +99,19 @@ namespace TauCeti
 
 variable {F : Type*} [DivisionRing F] [CharZero F] {F' : Type*} [DivisionRing F'] [CharZero F']
 
-/-- The *primitive minimal polynomial* `F_x ∈ ℤ[X]` of `x` over `ℚ`: the primitive integer
-multiple of `minpoly ℚ x` with positive leading coefficient. It is obtained by clearing the
-denominators of `minpoly ℚ x`, taking the primitive part and normalizing the sign.
+/-- The _primitive minimal polynomial_ $`F_x \in \mathbb{Z}[X]` of {lean}`x` over $`\mathbb{Q}`: the
+primitive integer multiple of {lean}`minpoly ℚ x` with positive leading coefficient. It is obtained
+by clearing the denominators of {lean}`minpoly ℚ x`, taking the primitive part and normalizing the
+sign.
 
-For `x` transcendental over `ℚ`, `minpoly ℚ x = 0` and the value is `1`
-(`primitiveMinpoly_of_not_isAlgebraic`). -/
+For {lean}`x` transcendental over $`\mathbb{Q}`, {lean}`minpoly ℚ x = 0` and the value is $`1`
+({forward}`primitiveMinpoly_of_not_isAlgebraic`). -/
 noncomputable def primitiveMinpoly (x : F) : ℤ[X] :=
   normalize (IsLocalization.integerNormalization (nonZeroDivisors ℤ) (minpoly ℚ x)).primPart
 
-/-- `F_x` depends only on `minpoly ℚ x`: elements with the same minimal polynomial over `ℚ`, for
-instance conjugates, possibly lying in different division rings, share their primitive minimal
-polynomial. -/
+/-- $`F_x` depends only on {lean}`minpoly ℚ x`: elements with the same minimal polynomial over
+$`\mathbb{Q}`, for instance conjugates, possibly lying in different division rings, share their
+primitive minimal polynomial. -/
 theorem primitiveMinpoly_eq_of_minpoly_eq {x : F} {y : F'} (h : minpoly ℚ x = minpoly ℚ y) :
     primitiveMinpoly x = primitiveMinpoly y := by
   rw [primitiveMinpoly, primitiveMinpoly, h]
@@ -110,7 +123,7 @@ theorem primitiveMinpoly_map (f : F →+* F') (x : F) :
     primitiveMinpoly (f x) = primitiveMinpoly x :=
   primitiveMinpoly_eq_of_minpoly_eq (minpoly.algHom_eq f.toRatAlgHom f.injective x)
 
-/-- The junk value: `F_x = 1` for `x` transcendental over `ℚ`. -/
+/-- The junk value: $`F_x = 1` for {lean}`x` transcendental over $`\mathbb{Q}`. -/
 @[simp]
 theorem primitiveMinpoly_of_not_isAlgebraic {x : F} (hx : ¬IsAlgebraic ℚ x) :
     primitiveMinpoly x = 1 := by
@@ -122,19 +135,20 @@ theorem primitiveMinpoly_of_not_isAlgebraic {x : F} (hx : ¬IsAlgebraic ℚ x) :
 theorem isPrimitive_primitiveMinpoly (x : F) : (primitiveMinpoly x).IsPrimitive :=
   isPrimitive_of_dvd (isPrimitive_primPart _) (normalize_dvd_iff.mpr dvd_rfl)
 
-/-- The primitive minimal polynomial is nonzero, also for transcendental `x`. -/
+/-- The primitive minimal polynomial is nonzero, also for transcendental {lean}`x`. -/
 @[simp]
 theorem primitiveMinpoly_ne_zero (x : F) : primitiveMinpoly x ≠ 0 :=
   (isPrimitive_primitiveMinpoly x).ne_zero
 
-/-- The leading coefficient `a₀` of the primitive minimal polynomial is positive. -/
+/-- The leading coefficient $`a_0` of the primitive minimal polynomial is positive. -/
 theorem leadingCoeff_primitiveMinpoly_pos (x : F) : 0 < (primitiveMinpoly x).leadingCoeff := by
   rw [primitiveMinpoly, leadingCoeff_normalize, ← Int.abs_eq_normalize, abs_pos,
     leadingCoeff_ne_zero]
   exact primPart_ne_zero _
 
-/-- For algebraic `x`, the image of `F_x` in `ℚ[X]` is `a₀ • minpoly ℚ x`, where `a₀` is the
-leading coefficient of `F_x`. -/
+/-- For algebraic {lean}`x`, the image of $`F_x` in $`\mathbb{Q}[X]` is
+$`a_0 \cdot \operatorname{minpoly}(\mathbb{Q}, x)`, where $`a_0` is the leading coefficient of
+$`F_x`. -/
 theorem map_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) :
     (primitiveMinpoly x).map (Int.castRingHom ℚ) =
       C ((primitiveMinpoly x).leadingCoeff : ℚ) * minpoly ℚ x := by
@@ -164,23 +178,23 @@ theorem map_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) :
     (minpoly.monic (isAlgebraic_iff_isIntegral.mp hx)) hdvd hdeg,
     leadingCoeff_map_of_injective (RingHom.injective_int _), eq_intCast]
 
-/-- For algebraic `x`, the coefficients of `F_x` are those of `minpoly ℚ x` scaled by the
-leading coefficient `a₀` of `F_x`. -/
+/-- For algebraic {lean}`x`, the coefficients of $`F_x` are those of {lean}`minpoly ℚ x` scaled by
+the leading coefficient $`a_0` of $`F_x`. -/
 theorem coeff_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) (n : ℕ) :
     ((primitiveMinpoly x).coeff n : ℚ) =
       (primitiveMinpoly x).leadingCoeff * (minpoly ℚ x).coeff n := by
   simpa only [coeff_map, Int.coe_castRingHom, coeff_C_mul] using
     congrArg (fun p : ℚ[X] => p.coeff n) (map_primitiveMinpoly hx)
 
-/-- For algebraic `x`, the primitive minimal polynomial vanishes at `x`. -/
+/-- For algebraic {lean}`x`, the primitive minimal polynomial vanishes at {lean}`x`. -/
 @[simp]
 theorem aeval_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) :
     aeval x (primitiveMinpoly x) = 0 := by
   rw [← aeval_map_algebraMap ℚ, algebraMap_int_eq, map_primitiveMinpoly hx, aeval_mul,
     minpoly.aeval, mul_zero]
 
-/-- For nonzero `x`, the constant coefficient of the primitive minimal polynomial is nonzero.
-For transcendental `x` the primitive minimal polynomial is the junk value `1`. -/
+/-- For nonzero {lean}`x`, the constant coefficient of the primitive minimal polynomial is nonzero.
+For transcendental {lean}`x` the primitive minimal polynomial is the junk value $`1`. -/
 theorem coeff_zero_primitiveMinpoly_ne_zero {x : F} (hx0 : x ≠ 0) :
     (primitiveMinpoly x).coeff 0 ≠ 0 := by
   by_cases hx : IsAlgebraic ℚ x
@@ -195,9 +209,10 @@ theorem coeff_zero_primitiveMinpoly_ne_zero {x : F} (hx0 : x ≠ 0) :
   · exact hlc h'
   · exact minpoly.coeff_zero_ne_zero hx.isIntegral hx0 h'
 
-/-- The primitive minimal polynomial has the same roots as `minpoly ℚ x` in every commutative
-domain that is a `ℚ`-algebra: for algebraic `x` its image in `ℚ[X]` is a nonzero multiple of
-`minpoly ℚ x`, and for transcendental `x` both root sets are empty. -/
+/-- The primitive minimal polynomial has the same roots as {lean}`minpoly ℚ x` in every commutative
+domain that is a $`\mathbb{Q}`-algebra: for algebraic {lean}`x` its image in $`\mathbb{Q}[X]` is a
+nonzero multiple of {lean}`minpoly ℚ x`, and for transcendental {lean}`x` both root sets are empty.
+-/
 @[simp]
 theorem rootSet_primitiveMinpoly (x : F) (K : Type*) [CommRing K]
     [IsDomain K] [Algebra ℚ K] : (primitiveMinpoly x).rootSet K = (minpoly ℚ x).rootSet K := by
@@ -211,8 +226,8 @@ theorem rootSet_primitiveMinpoly (x : F) (K : Type*) [CommRing K]
     map_primitiveMinpoly hx, aeval_mul, aeval_C]
   simp [minpoly.ne_zero hx.isIntegral]
 
-/-- The primitive minimal polynomial has the degree of `x` over `ℚ`. For transcendental `x` both
-sides are `0`. -/
+/-- The primitive minimal polynomial has the degree of {lean}`x` over $`\mathbb{Q}`. For
+transcendental {lean}`x` both sides are $`0`. -/
 @[simp]
 theorem natDegree_primitiveMinpoly (x : F) :
     (primitiveMinpoly x).natDegree = (minpoly ℚ x).natDegree := by
@@ -223,22 +238,23 @@ theorem natDegree_primitiveMinpoly (x : F) :
   · rw [primitiveMinpoly_of_not_isAlgebraic hx,
       minpoly.eq_zero (isAlgebraic_iff_isIntegral.not.mp hx), natDegree_one, natDegree_zero]
 
-/-- For algebraic `x`, the image of `F_x` in `ℚ[X]` is associated to `minpoly ℚ x`. -/
+/-- For algebraic {lean}`x`, the image of $`F_x` in $`\mathbb{Q}[X]` is associated to
+{lean}`minpoly ℚ x`. -/
 private lemma associated_map_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) :
     Associated ((primitiveMinpoly x).map (Int.castRingHom ℚ)) (minpoly ℚ x) := by
   rw [map_primitiveMinpoly hx]
   refine associated_unit_mul_left _ _ (isUnit_C.mpr (Ne.isUnit ?_))
   exact_mod_cast (leadingCoeff_primitiveMinpoly_pos x).ne'
 
-/-- For algebraic `x`, the primitive minimal polynomial is irreducible in `ℤ[X]`. -/
+/-- For algebraic {lean}`x`, the primitive minimal polynomial is irreducible in $`\mathbb{Z}[X]`. -/
 theorem irreducible_primitiveMinpoly {x : F} (hx : IsAlgebraic ℚ x) :
     Irreducible (primitiveMinpoly x) :=
   (IsPrimitive.Int.irreducible_iff_irreducible_map_cast (isPrimitive_primitiveMinpoly x)).mpr
     ((associated_map_primitiveMinpoly hx).symm.irreducible
       (minpoly.irreducible (isAlgebraic_iff_isIntegral.mp hx)))
 
-/-- For algebraic `x`, the integer polynomials vanishing at `x` are exactly the multiples of
-`F_x` in `ℤ[X]`. -/
+/-- For algebraic {lean}`x`, the integer polynomials vanishing at {lean}`x` are exactly the
+multiples of $`F_x` in $`\mathbb{Z}[X]`. -/
 theorem primitiveMinpoly_dvd_iff {x : F} (hx : IsAlgebraic ℚ x) {P : ℤ[X]} :
     primitiveMinpoly x ∣ P ↔ aeval x P = 0 := by
   refine ⟨fun ⟨Q, hQ⟩ ↦ by rw [hQ, aeval_mul, aeval_primitiveMinpoly hx, zero_mul], fun h ↦ ?_⟩
@@ -246,14 +262,15 @@ theorem primitiveMinpoly_dvd_iff {x : F} (hx : IsAlgebraic ℚ x) {P : ℤ[X]} :
     (associated_map_primitiveMinpoly hx).dvd_iff_dvd_left]
   exact minpoly.dvd ℚ x (by rw [← algebraMap_int_eq, aeval_map_algebraMap, h])
 
-/-- Any root in a `ℚ`-algebra of a nonzero integer polynomial is algebraic over `ℚ`. -/
+/-- Any root in a $`\mathbb{Q}`-algebra of a nonzero integer polynomial is algebraic over
+$`\mathbb{Q}`. -/
 theorem isAlgebraic_rat_of_aeval_eq_zero {A : Type*} [Ring A] [Algebra ℚ A] {x : A} {P : ℤ[X]}
     (hP : P ≠ 0) (hx : aeval x P = 0) :
     IsAlgebraic ℚ x :=
   IsAlgebraic.extendScalars (RingHom.injective_int (algebraMap ℤ ℚ)) ⟨P, hP, hx⟩
 
-/-- If a nonzero integer polynomial `P` vanishes at `x`, then `x` has degree over `ℚ` at most
-`P.natDegree`. -/
+/-- If a nonzero integer polynomial {lean}`P` vanishes at {lean}`x`, then {lean}`x` has degree over
+$`\mathbb{Q}` at most {lean}`P.natDegree`. -/
 theorem natDegree_minpoly_rat_le_of_aeval_eq_zero {A : Type*} [Ring A] [Algebra ℚ A] {x : A}
     {P : ℤ[X]} (hP : P ≠ 0) (hx : aeval x P = 0) :
     (minpoly ℚ x).natDegree ≤ P.natDegree := by
@@ -263,17 +280,17 @@ theorem natDegree_minpoly_rat_le_of_aeval_eq_zero {A : Type*} [Ring A] [Algebra 
     (minpoly.degree_le_of_ne_zero ℚ x ((Polynomial.map_ne_zero_iff hinj).2 hP)
       (by rwa [aeval_map_algebraMap]))
 
-/-- If `x` is not algebraic over `ℚ` of degree at most `n`, no nonzero integer polynomial of
-degree at most `n` vanishes at `x`. -/
+/-- If {lean}`x` is not algebraic over $`\mathbb{Q}` of degree at most {lean}`n`, no nonzero integer
+polynomial of degree at most {lean}`n` vanishes at {lean}`x`. -/
 theorem aeval_ne_zero_of_not_natDegree_minpoly_rat_le {A : Type*} [Ring A] [Algebra ℚ A] {x : A}
     {n : ℕ} (hx : ¬(IsAlgebraic ℚ x ∧ (minpoly ℚ x).natDegree ≤ n)) {P : ℤ[X]} (hP0 : P ≠ 0)
     (hP : P.natDegree ≤ n) : aeval x P ≠ 0 := fun h0 ↦
   hx ⟨isAlgebraic_rat_of_aeval_eq_zero hP0 h0,
     (natDegree_minpoly_rat_le_of_aeval_eq_zero hP0 h0).trans hP⟩
 
-/-- If the primitive minimal polynomial of `x` vanishes at `y`, possibly in another
-division ring, then `x` and `y` are conjugate: they have the same minimal polynomial over `ℚ`.
-(For transcendental `x` the hypothesis is never satisfied.) -/
+/-- If the primitive minimal polynomial of {lean}`x` vanishes at {lean}`y`, possibly in another
+division ring, then {lean}`x` and {lean}`y` are conjugate: they have the same minimal polynomial
+over $`\mathbb{Q}`. (For transcendental {lean}`x` the hypothesis is never satisfied.) -/
 theorem minpoly_eq_of_aeval_primitiveMinpoly_eq_zero {x : F} {y : F'}
     (h : aeval y (primitiveMinpoly x) = 0) : minpoly ℚ x = minpoly ℚ y := by
   by_cases hx : IsAlgebraic ℚ x
@@ -285,8 +302,8 @@ theorem minpoly_eq_of_aeval_primitiveMinpoly_eq_zero {x : F} {y : F'}
   exact minpoly.eq_of_irreducible_of_monic (minpoly.irreducible hx.isIntegral)
     ((mul_eq_zero.1 h).resolve_left (by simp)) (minpoly.monic hx.isIntegral)
 
-/-- Reversing a primitive defining polynomial gives a multiple of the primitive
-minimal polynomial of the inverse root. For transcendental `x` the latter is the junk value `1`. -/
+/-- Reversing a primitive defining polynomial gives a multiple of the primitive minimal polynomial
+of the inverse root. For transcendental {lean}`x` the latter is the junk value $`1`. -/
 theorem primitiveMinpoly_inv_dvd_reverse {x : F} (hx0 : x ≠ 0) :
     primitiveMinpoly x⁻¹ ∣ (primitiveMinpoly x).reverse := by
   by_cases hx : IsAlgebraic ℚ x
@@ -299,9 +316,9 @@ theorem primitiveMinpoly_inv_dvd_reverse {x : F} (hx0 : x ≠ 0) :
     ((primitiveMinpoly x).eval₂_inv_reverse_eq_zero_iff (algebraMap ℤ F) hx0).mpr
       (aeval_primitiveMinpoly hx)
 
-/-- The uniqueness characterisation: an irreducible `P ∈ ℤ[X]` with positive leading coefficient
-vanishing at `x` is the primitive minimal polynomial of `x`. Such a `P` is automatically
-nonconstant, hence primitive. -/
+/-- The uniqueness characterisation: an irreducible $`P \in \mathbb{Z}[X]` with positive leading
+coefficient vanishing at {lean}`x` is the primitive minimal polynomial of {lean}`x`. Such a
+{lean}`P` is automatically nonconstant, hence primitive. -/
 theorem primitiveMinpoly_eq_of_irreducible {x : F} {P : ℤ[X]} (hirr : Irreducible P)
     (hlc : 0 < P.leadingCoeff) (hPx : aeval x P = 0) :
     primitiveMinpoly x = P := by
@@ -313,15 +330,16 @@ theorem primitiveMinpoly_eq_of_irreducible {x : F} {P : ℤ[X]} (hirr : Irreduci
       ((primitiveMinpoly_dvd_iff hx).mpr hPx))
     (hnorm _ (leadingCoeff_primitiveMinpoly_pos x)) (hnorm _ hlc)
 
-/-- For `x` integral over `ℤ`, the primitive minimal polynomial is the minimal polynomial over
-`ℤ`. -/
+/-- For {lean}`x` integral over $`\mathbb{Z}`, the primitive minimal polynomial is the minimal
+polynomial over $`\mathbb{Z}`. -/
 theorem primitiveMinpoly_eq_minpoly_int {x : F} (hx : IsIntegral ℤ x) :
     primitiveMinpoly x = minpoly ℤ x := by
   have hmon := minpoly.monic hx
   exact primitiveMinpoly_eq_of_irreducible (minpoly.irreducible hx)
     (by rw [hmon.leadingCoeff]; exact one_pos) (minpoly.aeval ℤ x)
 
-/-- The primitive minimal polynomial of a rational number `q` is `(den q) X - num q`. -/
+/-- The primitive minimal polynomial of a rational number {lean}`q` is
+$`(\operatorname{den}(q))(X) - \operatorname{num}(q)`. -/
 @[simp]
 theorem primitiveMinpoly_ratCast (q : ℚ) :
     primitiveMinpoly (q : F) = C (q.den : ℤ) * X - C q.num := by
@@ -333,8 +351,8 @@ theorem primitiveMinpoly_ratCast (q : ℚ) :
   rw [aeval_add, aeval_mul, aeval_C, aeval_C, aeval_X, algebraMap_int_eq, eq_intCast, eq_intCast]
   exact_mod_cast add_neg_eq_zero.mpr (Rat.den_mul_eq_num q)
 
-/-- For algebraic `x`, the element `a₀ x` is integral over `ℤ`, where `a₀` is the leading
-coefficient of `F_x` (Evertse, Lemma 3.7). -/
+/-- For algebraic {lean}`x`, the element $`a_0 x` is integral over $`\mathbb{Z}`, where $`a_0` is
+the leading coefficient of $`F_x` (Evertse, Lemma 3.7). -/
 theorem isIntegral_leadingCoeff_primitiveMinpoly_smul {x : F} (hx : IsAlgebraic ℚ x) :
     IsIntegral ℤ ((primitiveMinpoly x).leadingCoeff • x) := by
   refine ⟨_, monic_integralNormalization (primitiveMinpoly_ne_zero x), ?_⟩
@@ -345,14 +363,16 @@ section Field
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- For algebraic `x`, the denominator of `x` divides the leading coefficient of `F_x`. -/
+/-- For algebraic {lean}`x`, the denominator of {lean}`x` divides the leading coefficient of $`F_x`.
+-/
 theorem natDenominator_dvd_leadingCoeff_primitiveMinpoly {x : K} (hx : IsAlgebraic ℚ x) :
     (Algebra.natDenominator x : ℤ) ∣ (primitiveMinpoly x).leadingCoeff := by
   rw [Algebra.natDenominator_def, Int.natCast_natAbs, abs_dvd, Algebra.denominator_dvd_iff]
   exact isIntegral_leadingCoeff_primitiveMinpoly_smul hx
 
-/-- For algebraic `x`, the integral multiple `D x` of `x` by its denominator `D` has the same
-degree over `ℤ` as `x` has over `ℚ`: it generates the same field. -/
+/-- For algebraic {lean}`x`, the integral multiple $`D x` of {lean}`x` by its denominator $`D` has
+the same degree over $`\mathbb{Z}` as {lean}`x` has over $`\mathbb{Q}`: it generates the same field.
+-/
 theorem natDegree_minpoly_int_natDenominator_smul {x : K} (hx : IsAlgebraic ℚ x) :
     (minpoly ℤ (Algebra.natDenominator x • x)).natDegree = (minpoly ℚ x).natDegree := by
   have hD0 : Algebra.natDenominator x ≠ 0 := Algebra.natDenominator_ne_zero_of_isAlgebraic_rat hx
@@ -370,10 +390,10 @@ theorem natDegree_minpoly_int_natDenominator_smul {x : K} (hx : IsAlgebraic ℚ 
     ← IntermediateField.adjoin.finrank (K := ℚ) (hy.tower_top (A := ℚ)),
     ← IntermediateField.adjoin.finrank (K := ℚ) hx.isIntegral, hadj]
 
-/-- The leading coefficient of `F_x` is at most `D ^ d`, where `D` is the denominator of `x` and
-`d` its degree. Together with `natDenominator_dvd_leadingCoeff_primitiveMinpoly`, which gives
-`D ≤ a₀` for algebraic `x`, this bounds `a₀` between `D` and `D ^ d`. For transcendental `x`,
-`F_x = 1` and `d = 0`. -/
+/-- The leading coefficient of $`F_x` is at most $`D^d`, where $`D` is the denominator of {lean}`x`
+and $`d` its degree. Together with {name}`natDenominator_dvd_leadingCoeff_primitiveMinpoly`, which
+gives $`D \le a_0` for algebraic {lean}`x`, this bounds $`a_0` between $`D` and $`D^d`. For
+transcendental {lean}`x`, $`F_x = 1` and $`d = 0`. -/
 theorem leadingCoeff_primitiveMinpoly_le_natDenominator_pow (x : K) :
     (primitiveMinpoly x).leadingCoeff ≤
       (Algebra.natDenominator x : ℤ) ^ (minpoly ℚ x).natDegree := by

@@ -16,6 +16,9 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.BaseChange
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
 import TauCeti.LinearAlgebra.Dimension.IsQuadraticExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace lemmas for field extensions
@@ -24,36 +27,39 @@ This file collects reusable trace facts for field extensions.
 
 ## Main results
 
-* `NumberField.trace_eq_zero_of_sq_ratCast`: the number-field
-  specialization saying that `x² ∈ ℚ`, `x ∉ ℚ` implies `Tr x = 0`.
-* `TauCeti.Algebra.trace_eq_zero_of_sq_algebraMap_of_not_mem_range`: the corresponding
+* {forward}`NumberField.trace_eq_zero_of_sq_ratCast`: the number-field specialization saying that
+  $`x^2 \in \mathbb{Q}`, $`x \notin \mathbb{Q}` implies $`\operatorname{Tr} x = 0`.
+* {forward}`TauCeti.Algebra.trace_eq_zero_of_sq_algebraMap_of_not_mem_range`: the corresponding
   trace-vanishing statement for any field extension.
-* `TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm`: in a quadratic algebra, the
-  trace-form discriminant of `{1, x}` is `tr(x)² - 4 N(x)`.
-* `Module.Basis.discr_eq_trace_sq_sub_four_mul_norm`: the same formula for a basis `1, α`
-  indexed by `Fin 2`.
-* `TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap`: in a quadratic extension, the
-  trace-form discriminant of the square-root basis `{1, x}` is `4a` when `x² = a` and
-  `x ∉ F`.
-* `TauCeti.Algebra.exists_trace_mul_ne_zero`: in a finite separable extension, a nonzero `x`
-  has some `y` with `Tr (x * y) ≠ 0`.
-* `TauCeti.trace_adjoin_simple_of_minpoly_mem_lifts`: field trace commutes with the descent of a
-  simple extension when the minimal polynomial lifts to the smaller field.
-* `TauCeti.Algebra.normalizedTrace_eq_of_equiv_equiv`: normalized trace equivariance for commuting
-  field isomorphisms.
-* `IntermediateField.normalizedTrace_algEquiv_apply_of_map_le`: equivariance for automorphisms
-  preserving the target intermediate field.
-* `TauCeti.Algebra.normalizedTrace_normalizedTrace_of_le`: for intermediate fields `E ≤ F` of an
-  algebraic extension, the normalized trace to `E` factors through the normalized trace to `F`.
-* `TauCeti.Algebra.normalizedTrace_eq_self_of_mem`: the normalized trace to an intermediate field
-  `E` is the identity on `E`.
-* `TauCeti.Algebra.normalizedTrace_apply_eq_of_fix_intermediateField`: an automorphism fixing the
-  target intermediate field preserves its normalized trace.
-* `IntermediateField.normalizedTraceKer`: the trace-zero submodule in an intermediate field.
-* `IntermediateField.normalizedTraceKerSub`: the endomorphism `σ - 1` of an invariant trace kernel.
-* `IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_injective`: injectivity
-  of `σ - 1` on a finite-dimensional trace kernel implies surjectivity.
-* `IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_finiteDimensional_cover`:
+* {forward}`TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm`: in a quadratic algebra,
+  the trace-form discriminant of $`\{1, x\}` is $`tr(x)^2 - 4 N(x)`.
+* {forward}`Module.Basis.discr_eq_trace_sq_sub_four_mul_norm`: the same formula for a basis
+  $`1, \alpha` indexed by {lean}`Fin 2`.
+* {forward}`TauCeti.Algebra.discr_one_elem_eq_of_sq_algebraMap`: in a quadratic extension, the
+  trace-form discriminant of the square-root basis $`\{1, x\}` is $`4a` when $`x^2 = a` and
+  $`x \notin F`.
+* {forward}`TauCeti.Algebra.exists_trace_mul_ne_zero`: in a finite separable extension, a nonzero
+  $`x` has some $`y` with $`\operatorname{Tr} (x \cdot y) \ne 0`.
+* {forward}`TauCeti.trace_adjoin_simple_of_minpoly_mem_lifts`: field trace commutes with the descent
+  of a simple extension when the minimal polynomial lifts to the smaller field.
+* {forward}`TauCeti.Algebra.normalizedTrace_eq_of_equiv_equiv`: normalized trace equivariance for
+  commuting field isomorphisms.
+* {forward}`IntermediateField.normalizedTrace_algEquiv_apply_of_map_le`: equivariance for
+  automorphisms preserving the target intermediate field.
+* {forward}`TauCeti.Algebra.normalizedTrace_normalizedTrace_of_le`: for intermediate fields
+  $`E \le F` of an algebraic extension, the normalized trace to $`E` factors through the normalized
+  trace to $`F`.
+* {forward}`TauCeti.Algebra.normalizedTrace_eq_self_of_mem`: the normalized trace to an intermediate
+  field $`E` is the identity on $`E`.
+* {forward}`TauCeti.Algebra.normalizedTrace_apply_eq_of_fix_intermediateField`: an automorphism
+  fixing the target intermediate field preserves its normalized trace.
+* {forward}`IntermediateField.normalizedTraceKer`: the trace-zero submodule in an intermediate
+  field.
+* {forward}`IntermediateField.normalizedTraceKerSub`: the endomorphism $`\sigma - 1` of an invariant
+  trace kernel.
+* {forward}`IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_injective`:
+  injectivity of $`\sigma - 1` on a finite-dimensional trace kernel implies surjectivity.
+* {forward}`IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_finiteDimensional_cover`:
   the same conclusion under a finite-dimensional invariant cover.
 
 ## Provenance
@@ -160,9 +166,9 @@ section IsQuadraticExtension
 variable {R S : Type*} [CommRing R] [Nontrivial R] [CommRing S] [Algebra R S]
   [Algebra.IsQuadraticExtension R S]
 
-/-- In a quadratic algebra `S / R`, the trace-form discriminant of the pair `{1, x}` is the
-discriminant `tr(x)² - 4 N(x)` of the characteristic polynomial `X² - tr(x) X + N(x)` of `x`.
-No hypothesis on `x` is needed: for `x ∈ R` both sides vanish. -/
+/-- In a quadratic algebra $`S / R`, the trace-form discriminant of the pair $`\{1, x\}` is the
+discriminant $`tr(x)^2 - 4 N(x)` of the characteristic polynomial $`X^2 - tr(x) X + N(x)` of
+{lean}`x`. No hypothesis on {lean}`x` is needed: for $`x \in R` both sides vanish. -/
 theorem discr_one_elem_eq_trace_sq_sub_four_mul_norm (x : S) :
     Algebra.discr R ![1, x] = Algebra.trace R S x ^ 2 - 4 * Algebra.norm R x := by
   have hx2 : x * x = Algebra.trace R S x • x - algebraMap R S (Algebra.norm R x) := by
@@ -181,8 +187,8 @@ end IsQuadraticExtension
 
 variable {F L : Type*} [Field F] [Field L] [Algebra F L]
 
-/-- For a quadratic extension `L / F` and an element `x ∉ F` whose square is `a ∈ F`, the
-trace-form discriminant of the square-root basis `{1, x}` equals `4 a`. -/
+/-- For a quadratic extension $`L / F` and an element $`x \notin F` whose square is $`a \in F`, the
+trace-form discriminant of the square-root basis $`\{1, x\}` equals $`4 a`. -/
 theorem discr_one_elem_eq_of_sq_algebraMap {x : L} {a : F} (hfin : finrank F L = 2)
     (hx2 : x ^ 2 = algebraMap F L a) (hx : x ∉ (algebraMap F L).range) :
     Algebra.discr F ![1, x] = 4 * a := by
@@ -197,16 +203,19 @@ theorem discr_one_elem_eq_of_sq_algebraMap {x : L} {a : F} (hfin : finrank F L =
     (algebraMap F L).injective hnorm]
   ring
 
-/-- In a finite separable extension `L / F`, a nonzero `x` has some `y` with `Tr (x * y) ≠ 0`,
-by nondegeneracy of the trace form (`traceForm_nondegenerate`). This generalizes Mathlib's
-`FiniteField.trace_to_zmod_nondegenerate` from `ZMod (ringChar L)` to any base field. -/
+/-- In a finite separable extension $`L / F`, a nonzero {lean}`x` has some $`y` with
+$`\operatorname{Tr} (x \cdot y) \ne 0`, by nondegeneracy of the trace form
+({name}`traceForm_nondegenerate`). This generalizes Mathlib's
+{name (scope := "Mathlib.FieldTheory.Finite.Trace")}`FiniteField.trace_to_zmod_nondegenerate` from
+{lean}`ZMod (ringChar L)` to any base field. -/
 theorem exists_trace_mul_ne_zero [FiniteDimensional F L] [Algebra.IsSeparable F L] {x : L}
     (hx : x ≠ 0) : ∃ y, Algebra.trace F L (x * y) ≠ 0 := by
   by_contra! h
   exact hx ((traceForm_nondegenerate F L).1 x fun y ↦ by simpa using h y)
 
-/-- For intermediate fields `E ≤ F` of an algebraic extension `Ω / k` in characteristic zero, the
-normalized trace from `Ω` to `E` factors through the normalized trace from `Ω` to `F`. -/
+/-- For intermediate fields $`E \le F` of an algebraic extension $`\Omega / k` in characteristic
+zero, the normalized trace from {lean}`Ω` to {lean}`E` factors through the normalized trace from
+{lean}`Ω` to {lean}`F`. -/
 theorem normalizedTrace_normalizedTrace_of_le {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
     [CharZero k] [Algebra.IsIntegral k Ω] {E F : IntermediateField k Ω} (h : E ≤ F) (x : Ω) :
     Algebra.normalizedTrace E Ω (Algebra.normalizedTrace F Ω x) =
@@ -217,8 +226,8 @@ theorem normalizedTrace_normalizedTrace_of_le {k Ω : Type*} [Field k] [Field Ω
   rw [← Algebra.normalizedTrace_trans_apply E F Ω x,
     ← Algebra.normalizedTrace_algebraMap_apply E F Ω, IntermediateField.algebraMap_apply]
 
-/-- The normalized trace from an algebraic extension `Ω / k` in characteristic zero to an
-intermediate field `E` is the identity on `E`. -/
+/-- The normalized trace from an algebraic extension $`\Omega / k` in characteristic zero to an
+intermediate field {lean}`E` is the identity on {lean}`E`. -/
 theorem normalizedTrace_eq_self_of_mem {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
     [CharZero k] [Algebra.IsIntegral k Ω] {E : IntermediateField k Ω} {x : Ω} (hx : x ∈ E) :
     (Algebra.normalizedTrace E Ω x : Ω) = x := by
@@ -357,9 +366,10 @@ end IntermediateField
 
 namespace Module.Basis
 
-/-- The discriminant of a basis `1, α` of an `R`-algebra `S`, indexed by `Fin 2`, is
-`tr(α)² - 4 N(α)`. The basis makes `S` a quadratic algebra over `R`, so this is
-`TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm` read in the basis. -/
+/-- The discriminant of a basis $`1, \alpha` of an {lean}`R`-algebra {lean}`S`, indexed by
+{lean}`Fin 2`, is $`tr(\alpha)^2 - 4 N(\alpha)`. The basis makes {lean}`S` a quadratic algebra over
+{lean}`R`, so this is {name}`TauCeti.Algebra.discr_one_elem_eq_trace_sq_sub_four_mul_norm` read in
+the basis. -/
 theorem discr_eq_trace_sq_sub_four_mul_norm {R S : Type*} [CommRing R] [Nontrivial R]
     [CommRing S] [Algebra R S] (b : Basis (Fin 2) R S) (hb : b 0 = 1) :
     Algebra.discr R b = Algebra.trace R S (b 1) ^ 2 - 4 * Algebra.norm R (b 1) := by

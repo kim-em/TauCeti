@@ -10,19 +10,21 @@ public import TauCeti.FieldTheory.PExtension.Polynomial
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
-/-!
-# Valuations on a `P`-closed field
+set_option doc.verso true
 
-Every valuation on a `P`-closed field has a `P`-closed residue field and a value group divisible
-by every `P`-number, regardless of the residue characteristic.
+/-!
+# Valuations on a $`P`-closed field
+
+Every valuation on a $`P`-closed field has a $`P`-closed residue field and a value group divisible
+by every $`P`-number, regardless of the residue characteristic.
 
 The residue statement holds for any integrally closed local domain with the given fraction
-field. Mathlib's `Polynomial.lifts_and_natDegree_eq_and_monic` and Gauss's lemma let us test
+field. Mathlib's {name}`Polynomial.lifts_and_natDegree_eq_and_monic` and Gauss's lemma let us test
 closedness one irreducible polynomial at a time, without any separability hypothesis.
 
 ## References
 
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. 186
   (2017), proof of Theorem 2.6.6, p. 112.
 -/
 
@@ -34,8 +36,9 @@ namespace TauCeti
 
 variable {P : Set ℕ} {K : Type*} [Field K]
 
-/-- The residue field of an integrally closed local domain with `P`-closed fraction field is
-`P`-closed. In particular, for any `V : ValuationSubring K`, use `h.residueField V`. -/
+/-- The residue field of an integrally closed local domain with {lean}`P`-closed fraction field is
+{lean}`P`-closed. In particular, for any $`V` in {lean}`ValuationSubring K`, use
+{lean}`fun (V : ValuationSubring K) => h.residueField V`. -/
 theorem IsPClosed.residueField (h : IsPClosed P K) (R : Type*) [CommRing R] [IsLocalRing R]
     [IsIntegrallyClosed R] [Algebra R K] [IsFractionRing R K] :
     IsPClosed P (ResidueField R) := by
@@ -50,7 +53,8 @@ theorem IsPClosed.residueField (h : IsPClosed P K) (R : Type*) [CommRing R] [IsL
   rw [← heq] at hd ⊢
   exact h.natDegree_eq_one hgirr hd
 
-/-- The value group of any valuation on a `P`-closed field is divisible by each `P`-number. -/
+/-- The value group of any valuation on a {lean}`P`-closed field is divisible by each
+{lean}`P`-number. -/
 theorem IsPClosed.surjective_pow_valueGroup (h : IsPClosed P K) (V : ValuationSubring K)
     {n : ℕ} (hn : IsPNumber P n) :
     Function.Surjective fun γ : V.ValueGroupˣ ↦ γ ^ n := by

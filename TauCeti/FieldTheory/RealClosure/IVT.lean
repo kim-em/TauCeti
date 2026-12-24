@@ -9,24 +9,28 @@ public import TauCeti.FieldTheory.RealClosure.AlgebraicClosed
 import TauCeti.Algebra.Polynomial.Eval.Infinity
 import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 import TauCeti.Algebra.Polynomial.RealClosed.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial intermediate values over an abstract real closed field
 
-The polynomial API gives roots from strict or weak endpoint sign changes and both
-orientations of closed-interval image inclusion. `Polynomial.eval_mul_pos_of_no_roots`
-is the constant-sign result used by polynomial Rolle. A polynomial whose values strictly
-alternate in sign at `m + 1` increasing points has a root between each consecutive pair, hence
-at least `m` roots counted with multiplicity and natural degree at least `m`
-(`Polynomial.le_card_roots_of_eval_mul_eval_neg`, `Polynomial.le_natDegree_of_eval_mul_eval_neg`).
+The polynomial API gives roots from strict or weak endpoint sign changes and both orientations of
+closed-interval image inclusion. {forward}`Polynomial.eval_mul_pos_of_no_roots` is the constant-sign
+result used by polynomial Rolle. A polynomial whose values strictly alternate in sign at $`m + 1`
+increasing points has a root between each consecutive pair, hence at least $`m` roots counted with
+multiplicity and natural degree at least $`m`
+({forward}`Polynomial.le_card_roots_of_eval_mul_eval_neg`,
+{forward}`Polynomial.le_natDegree_of_eval_mul_eval_neg`).
 
 Irreducible factors have degree at most two; quadratic factors have constant
 nonzero sign, so a sign change forces a root of a linear factor.
 
-Conversely, an ordered field with this intermediate value property is real closed, which gives
-the characterization `TauCeti.RealClosure.isRealClosed_iff_forall_exists_isRoot_Ioo`: a positive
-`c` is a square because `X ^ 2 - c` changes sign on `[0, c + 1]`, and a polynomial of odd degree
-changes sign between points far to the left and far to the right
-(`Polynomial.exists_lt_and_eval_mul_eval_neg_of_odd_natDegree`).
+Conversely, an ordered field with this intermediate value property is real closed, which gives the
+characterization {forward}`TauCeti.RealClosure.isRealClosed_iff_forall_exists_isRoot_Ioo`: a
+positive $`c` is a square because $`X^2 - c` changes sign on $`[0, c + 1]`, and a polynomial of odd
+degree changes sign between points far to the left and far to the right
+({name}`Polynomial.exists_lt_and_eval_mul_eval_neg_of_odd_natDegree`).
 
 ## References
 
@@ -34,7 +38,7 @@ Salma Kuhlmann,
 [Real Algebraic Geometry, Lecture 5](https://www.math.uni-konstanz.de/algebra/WS0910/Notes05.pdf),
 Corollaries 3.1 and 3.2.
 
-S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer,
+S. Basu, R. Pollack and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer,
 2006, Theorem 2.11 (a ⇔ c), p. 34, with its proof, pp. 37–39.
 -/
 
@@ -116,7 +120,7 @@ theorem _root_.Polynomial.exists_root_Ioo_of_mul_neg (p : R[X]) {a b : R} (hab :
     exact ⟨c, hc, by simpa using he⟩
   · exact exists_root_Ioo p hab h.1 h.2
 
-/-- Polynomial intermediate value on a closed interval, for `p.eval a ≤ y ≤ p.eval b`. -/
+/-- Polynomial intermediate value on a closed interval, for $`p(a) \le y \le p(b)`. -/
 theorem _root_.Polynomial.intermediate_value_Icc (p : R[X]) {a b : R} (hab : a ≤ b) :
     Set.Icc (p.eval a) (p.eval b) ⊆ p.eval '' Set.Icc a b := by
   rintro y ⟨hay, hyb⟩
@@ -124,7 +128,7 @@ theorem _root_.Polynomial.intermediate_value_Icc (p : R[X]) {a b : R} (hab : a �
     (by simpa using sub_nonpos.mpr hay) (by simpa using sub_nonneg.mpr hyb)
   exact ⟨c, hc, by simpa only [eval_sub, eval_C, sub_eq_zero] using he⟩
 
-/-- Polynomial intermediate value on a closed interval, for `p.eval b ≤ y ≤ p.eval a`. -/
+/-- Polynomial intermediate value on a closed interval, for $`p(b) \le y \le p(a)`. -/
 theorem _root_.Polynomial.intermediate_value_Icc' (p : R[X]) {a b : R} (hab : a ≤ b) :
     Set.Icc (p.eval b) (p.eval a) ⊆ p.eval '' Set.Icc a b := by
   rintro y ⟨hby, hya⟩
@@ -132,8 +136,8 @@ theorem _root_.Polynomial.intermediate_value_Icc' (p : R[X]) {a b : R} (hab : a 
     (by simpa using sub_nonpos.mpr hya) (by simpa using sub_nonneg.mpr hby)
   exact ⟨c, hc, (by simpa only [eval_sub, eval_C, sub_eq_zero] using he : y = p.eval c).symm⟩
 
-/-- A polynomial whose values strictly alternate in sign at `m + 1` strictly increasing points
-has a root strictly between each consecutive pair of them, hence at least `m` roots. -/
+/-- A polynomial whose values strictly alternate in sign at $`m + 1` strictly increasing points
+has a root strictly between each consecutive pair of them, hence at least {lean}`m` roots. -/
 theorem _root_.Polynomial.le_card_roots_of_eval_mul_eval_neg (p : R[X]) {m : ℕ}
     {x : Fin (m + 1) → R} (hx : StrictMono x)
     (h : ∀ i : Fin m, p.eval (x i.castSucc) * p.eval (x i.succ) < 0) :
@@ -157,8 +161,8 @@ theorem _root_.Polynomial.le_card_roots_of_eval_mul_eval_neg (p : R[X]) {m : ℕ
         exact hz0 i
     _ ≤ Multiset.card p.roots := Multiset.toFinset_card_le _
 
-/-- A polynomial whose values strictly alternate in sign at `m + 1` strictly increasing points
-has natural degree at least `m`. -/
+/-- A polynomial whose values strictly alternate in sign at $`m + 1` strictly increasing points
+has natural degree at least {lean}`m`. -/
 theorem _root_.Polynomial.le_natDegree_of_eval_mul_eval_neg (p : R[X]) {m : ℕ}
     {x : Fin (m + 1) → R} (hx : StrictMono x)
     (h : ∀ i : Fin m, p.eval (x i.castSucc) * p.eval (x i.succ) < 0) :
@@ -168,8 +172,8 @@ theorem _root_.Polynomial.le_natDegree_of_eval_mul_eval_neg (p : R[X]) {m : ℕ}
 end IsRealClosed
 
 /-- An ordered field is real closed if and only if it has the intermediate value property for
-polynomials: every polynomial `f` with `f(a) f(b) < 0` for some `a < b` has a root in the open
-interval `(a, b)` (Basu–Pollack–Roy, Theorem 2.11, a ⇔ c). -/
+polynomials: every polynomial $`f` with $`f(a) f(b) < 0` for some $`a < b` has a root in the open
+interval $`(a, b)` (Basu–Pollack–Roy, Theorem 2.11, a ⇔ c). -/
 theorem isRealClosed_iff_forall_exists_isRoot_Ioo :
     IsRealClosed R ↔
       ∀ (f : R[X]) (a b : R), a < b → f.eval a * f.eval b < 0 → ∃ c ∈ Set.Ioo a b, f.IsRoot c := by

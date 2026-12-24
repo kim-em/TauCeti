@@ -9,22 +9,27 @@ public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Matrix.Basis
 import TauCeti.RepresentationTheory.GaloisDescent.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert 90 for the general linear group
 
-Let a finite group `G` act faithfully on a field `L` by ring automorphisms. Every cocycle of `G`
-with values in `GL n L`, for the entrywise action, is a coboundary. A cocycle twists the entrywise
-action on `n → L` into a semilinear action. The invariant vectors of that action span `n → L`, and
-a basis of invariant vectors gives the columns of the matrix that splits the cocycle.
+Let a finite group $`G` act faithfully on a field $`L` by ring automorphisms. Every cocycle of $`G`
+with values in $`\operatorname{GL}(n, L)`, for the entrywise action, is a coboundary. A cocycle
+twists the entrywise action on $`n \to L` into a semilinear action. The invariant vectors of that
+action span $`n \to L`, and a basis of invariant vectors gives the columns of the matrix that splits
+the cocycle.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.exists_mul_map_eq_of_generalLinearGroup_cocycle`: Hilbert 90 for `GL n L`.
+* {forward}`TauCeti.GaloisDescent.exists_mul_map_eq_of_generalLinearGroup_cocycle`: Hilbert 90 for
+  $`\operatorname{GL}(n, L)`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §1, Proposition 3.
+* J.-P. Serre, _Local Fields_, Chapter X, §1, Proposition 3.
 -/
 
 public section
@@ -33,8 +38,8 @@ namespace TauCeti.GaloisDescent
 
 open Matrix
 
-/-- **Hilbert 90** for the general linear group. Let a finite group act faithfully on a field.
-Every cocycle for the entrywise action on `GL n L` is a coboundary. -/
+/-- *Hilbert 90* for the general linear group. Let a finite group act faithfully on a field.
+Every cocycle for the entrywise action on {lean}`GL n L` is a coboundary. -/
 theorem exists_mul_map_eq_of_generalLinearGroup_cocycle {G L n : Type*} [Group G] [Finite G]
     [Field L] [MulSemiringAction G L] [FaithfulSMul G L] [Fintype n] [DecidableEq n]
     (c : G → GL n L)

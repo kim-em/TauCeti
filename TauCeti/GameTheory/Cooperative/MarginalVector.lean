@@ -15,22 +15,27 @@ import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders and marginal vectors of cooperative games
 
-An order of a finite player set `ι` is an equivalence from `ι` to `Fin (Fintype.card ι)`:
-its value at a player is that player's position. The coalition `orderPrefix σ k` consists of
-players in the first `k` positions, and `predecessors σ i` consists of those strictly before `i`.
-The marginal vector assigns each player the change in worth when it joins its predecessors.
+An order of a finite player set $`\iota` is an equivalence from $`\iota` to
+$`\operatorname{Fin}(\operatorname{card}(\iota))`: its value at a player is that player's position.
+The coalition $`\operatorname{orderPrefix}(\sigma, k)` consists of players in the first $`k`
+positions, and $`\operatorname{predecessors}(\sigma, i)` consists of those strictly before $`i`. The
+marginal vector assigns each player the change in worth when it joins its predecessors.
 
 The sum of marginal payoffs over any prefix telescopes to the worth of that prefix minus the
 worth of the empty coalition. Thus the total marginal payoff is the grand coalition's worth
 exactly when the empty coalition has worth zero. No normalization or nonempty-player assumption
 is imposed. Marginal vectors are linear in worth functions and recover additive payoffs.
 
-For a player `i` outside a coalition `S`, exactly `|S|! * (n - 1 - |S|)!` orders have `S` as the
-predecessors of `i`, where `n` is the number of players (`card_filter_predecessors_eq`).
+For a player $`i` outside a coalition $`S`, exactly $`|S|! \cdot (n - 1 - |S|)!` orders have $`S` as
+the predecessors of $`i`, where $`n` is the number of players
+({forward (full := TauCeti.card_filter_predecessors_eq)}`card_filter_predecessors_eq`).
 
 The marginal-vector convention is that of L. S. Shapley, *Notes on n-person games VII: cores of
 convex games*, RAND RM-4571-PR (1965), Section 2.3, equations (9)–(10).
@@ -45,7 +50,7 @@ open scoped Nat
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The players in the first `k` positions of an order. If `k` is at least the number of
+/-- The players in the first {lean}`k` positions of an order. If {lean}`k` is at least the number of
 players, this is the grand coalition. -/
 def orderPrefix (σ : ι ≃ Fin (Fintype.card ι)) (k : ℕ) : Finset ι :=
   univ.filter fun i ↦ (σ i).val < k
@@ -131,7 +136,7 @@ theorem mem_predecessors (σ : ι ≃ Fin (Fintype.card ι)) (i j : ι) :
     j ∈ predecessors σ i ↔ σ j < σ i := by
   simp [predecessors_eq_orderPrefix]
 
-/-- The predecessors of the player in position `k` form the prefix of length `k`. -/
+/-- The predecessors of the player in position {lean}`k` form the prefix of length {lean}`k`. -/
 @[simp]
 theorem predecessors_symm_apply (σ : ι ≃ Fin (Fintype.card ι)) (k : Fin (Fintype.card ι)) :
     predecessors σ (σ.symm k) = orderPrefix σ k.val := by
@@ -261,15 +266,17 @@ theorem marginalVector_fun_sum_eq_self (a : ι → ℝ) (σ : ι ≃ Fin (Fintyp
   ext i
   simp [marginalVector_apply]
 
-/-! ### Counting orders -/
+/-! ## Counting orders -/
 
-/-- The label of the player `j` relative to the player `i` and the coalition `S`: `lt` on `S`,
-`eq` at `i` and `gt` elsewhere. -/
+/-- The label of the player {lean}`j` relative to the player {lean}`i` and the coalition {lean}`S`:
+{name (full := Ordering.lt)}`lt` on {lean}`S`, {name (full := Ordering.eq)}`eq` at {lean}`i` and
+{name (full := Ordering.gt)}`gt` elsewhere. -/
 private def blockLabel (i : ι) (S : Finset ι) (j : ι) : Ordering :=
   if j ∈ S then .lt else if j = i then .eq else .gt
 
-/-- For `i ∉ S`, the fibers of `blockLabel i S` over `lt`, `eq` and `gt` have sizes `|S|`, `1`
-and `n - 1 - |S|`. -/
+/-- For $`i \notin S`, the fibers of {lean}`blockLabel i S` over {name (full := Ordering.lt)}`lt`,
+{name (full := Ordering.eq)}`eq` and {name (full := Ordering.gt)}`gt` have sizes $`|S|`, $`1` and
+$`n - 1 - |S|`. -/
 private theorem card_filter_blockLabel_eq {i : ι} {S : Finset ι} (hi : i ∉ S) (c : Ordering) :
     #{j | blockLabel i S j = c} =
       match c with
@@ -295,8 +302,9 @@ private theorem card_filter_blockLabel_eq {i : ι} {S : Finset ι} (hi : i ∉ S
     dsimp only
     omega
 
-/-- For `i ∉ S`, the predecessors of `i` in `σ` are exactly `S` when `σ` places the players of
-`S` before position `|S|`, the player `i` at position `|S|`, and the others after it. -/
+/-- For $`i \notin S`, the predecessors of {lean}`i` in {lean}`σ` are exactly {lean}`S` when
+{lean}`σ` places the players of {lean}`S` before position $`|S|`, the player {lean}`i` at position
+$`|S|`, and the others after it. -/
 private theorem predecessors_eq_iff_compare {i : ι} {S : Finset ι} (hi : i ∉ S)
     (σ : ι ≃ Fin (Fintype.card ι)) {s : Fin (Fintype.card ι)} (hs : (s : ℕ) = #S) :
     predecessors σ i = S ↔
@@ -318,8 +326,8 @@ private theorem predecessors_eq_iff_compare {i : ι} {S : Finset ι} (hi : i ∉
     rw [mem_predecessors, hσi, ← compare_lt_iff_lt, h j, blockLabel]
     by_cases hj : j ∈ S <;> by_cases hji : j = i <;> simp [hj, hji]
 
-/-- For `i ∉ S`, the number of orders in which the predecessors of `i` are exactly `S` is
-`|S|! * (n - 1 - |S|)!`, where `n` is the number of players. -/
+/-- For $`i \notin S`, the number of orders in which the predecessors of {lean}`i` are exactly
+{lean}`S` is $`|S|! \cdot (n - 1 - |S|)!`, where $`n` is the number of players. -/
 theorem card_filter_predecessors_eq {i : ι} {S : Finset ι} (hi : i ∉ S) :
     #{σ : ι ≃ Fin (Fintype.card ι) | predecessors σ i = S} =
       (#S)! * (Fintype.card ι - 1 - #S)! := by

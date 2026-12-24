@@ -13,70 +13,75 @@ import Mathlib.FieldTheory.Galois.Infinite
 import TauCeti.Algebra.MvPolynomial.Rename
 import TauCeti.FieldTheory.GaloisGroups.Orbits
 import TauCeti.RingTheory.Polynomial.RootEnumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots and factors of a resolvent over the base field
 
-A resolvent specification `TauCeti.ResolventSpec n` carries an invariant `Φ` in `n` formal roots
-whose stabilizer under renaming the variables is exactly its subgroup `H ≤ Equiv.Perm (Fin n)`.
-Specializing it at a monic `f : F[X]` of degree `n` gives
-`TauCeti.ResolventSpec.specialize`, a monic polynomial over `F` whose image in a field extension `E`
-with a complete numbering of the roots of `f` is the product of `X - Ψ(x)` over the orbit of `Φ`,
-evaluated at those roots `x`.
+A resolvent specification {forward_lean}`TauCeti.ResolventSpec n` carries an invariant $`\Phi` in
+$`n` formal roots whose stabilizer under renaming the variables is exactly its subgroup $`H` ≤
+{forward_lean}`Equiv.Perm (Fin n)`. Specializing it at a monic $`f : F[X]` of degree $`n` gives
+{name}`TauCeti.ResolventSpec.specialize`, a monic polynomial over $`F` whose image in a field
+extension $`E` with a complete numbering of the roots of $`f` is the product of $`X - \Psi(x)` over
+the orbit of $`\Phi`, evaluated at those roots $`x`.
 
-This file compares the roots of that polynomial in `F` with the Galois group. Numbering the roots
-of `f` in `E` by an equivalence `e : f.rootSet E ≃ Fin n` turns the image of the Galois action on
-the roots into a subgroup of `Equiv.Perm (Fin n)`. An automorphism of `E` over `F` carries the
-value of `Φ` at the roots to the value of the invariant renamed along the permutation it induces,
-so that value is fixed by the whole Galois group, hence lies in `F`, as soon as the image lies in
-`H`; and it is a root of the resolvent. Renaming the invariant, the resolvent therefore has a root
-in `F` whenever the image lies in a conjugate of `H`. That direction assumes nothing about the
-resolvent.
+This file compares the roots of that polynomial in $`F` with the Galois group. Numbering the roots
+of $`f` in $`E` by an equivalence $`e : \operatorname{rootSet}(f, E) \simeq \operatorname{Fin}(n)`
+turns the image of the Galois action on the roots into a subgroup of
+{forward_lean}`Equiv.Perm (Fin n)`. An automorphism of $`E` over $`F` carries the value of $`\Phi`
+at the roots to the value of the invariant renamed along the permutation it induces, so that value
+is fixed by the whole Galois group, hence lies in $`F`, as soon as the image lies in $`H`; and it is
+a root of the resolvent. Renaming the invariant, the resolvent therefore has a root in $`F` whenever
+the image lies in a conjugate of $`H`. That direction assumes nothing about the resolvent.
 
 The converse does assume something. After specialization two distinct elements of the orbit may
-take the same value at the roots of `f`, and a root of the resolvent then no longer singles out
-one coset of `H`. Separability of the specialized resolvent rules this out: it makes the values of
-the orbit pairwise distinct, so a root in `F` is the value of exactly one renamed invariant, that
+take the same value at the roots of $`f`, and a root of the resolvent then no longer singles out
+one coset of $`H`. Separability of the specialized resolvent rules this out: it makes the values of
+the orbit pairwise distinct, so a root in $`F` is the value of exactly one renamed invariant, that
 invariant is fixed by every element of the Galois image, and the image lies in its stabilizer,
-which is a conjugate of `H`.
+which is a conjugate of $`H`.
 
-Both readings pass through a numbering of the roots by the degree of `f`. Over fields this already
-forces `f` to be separable, so the root criterion needs no separate separability hypothesis on `f`.
-The resolvent itself and the property of being conjugate into `H` do not depend on the numbering.
+Both readings pass through a numbering of the roots by the degree of $`f`. Over fields this already
+forces $`f` to be separable, so the root criterion needs no separate separability hypothesis on
+$`f`. The resolvent itself and the property of being conjugate into $`H` do not depend on the
+numbering.
 
-The root criterion is the linear case of a description of the whole factorization. The value of
-the invariant renamed along `τ` depends only on the coset `τH`, and an automorphism of `E` moves it
-to the value at the coset obtained by applying the permutation the automorphism induces: the
-Galois action on the values of the orbit is the action of the Galois image on the cosets of `H`.
-When the resolvent is separable the values at distinct cosets are distinct, so the roots of the
-resolvent in `E` are in equivariant bijection with the cosets. Its monic irreducible factors over
-`F`, which are the minimal polynomials of these roots, therefore correspond to the orbits of the
-Galois image on the cosets, and the degree of a factor is the size of its orbit.
+The root criterion is the linear case of a description of the whole factorization. The value of the
+invariant renamed along $`\tau` depends only on the coset $`\tau H`, and an automorphism of $`E`
+moves it to the value at the coset obtained by applying the permutation the automorphism induces:
+the Galois action on the values of the orbit is the action of the Galois image on the cosets of
+$`H`. When the resolvent is separable the values at distinct cosets are distinct, so the roots of
+the resolvent in $`E` are in equivariant bijection with the cosets. Its monic irreducible factors
+over $`F`, which are the minimal polynomials of these roots, therefore correspond to the orbits of
+the Galois image on the cosets, and the degree of a factor is the size of its orbit.
 
 ## Main results
 
-* `TauCeti.ResolventSpec.exists_isRoot_specialize_of_le` and
-  `TauCeti.ResolventSpec.exists_isRoot_specialize_of_le_map_conj`: a Galois image inside `H`,
-  respectively inside a conjugate of `H`, gives the resolvent a root in the base field.
-* `TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize`: conversely, when the
+* {forward}`TauCeti.ResolventSpec.exists_isRoot_specialize_of_le` and
+  {forward}`TauCeti.ResolventSpec.exists_isRoot_specialize_of_le_map_conj`: a Galois image inside
+  $`H`, respectively inside a conjugate of $`H`, gives the resolvent a root in the base field.
+* {forward}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize`: conversely, when the
   specialized resolvent is separable, a root of it in the base field confines the Galois image to
-  a conjugate of `H`.
-* `TauCeti.ResolventSpec.exists_isRoot_specialize_iff_exists_le_map_conj`: the two together, the
-  criterion that a separable resolvent provides.
-* `TauCeti.ResolventSpec.orbitQuotientEquivFactors`: **the factorization theorem**, the bijection
-  between the orbits of the Galois image on the cosets of `H` and the monic irreducible factors of
-  a separable resolvent.
-* `TauCeti.ResolventSpec.orbitQuotientEquivFactors_apply_mk` and
-  `TauCeti.ResolventSpec.orbitQuotientEquivFactors_symm_apply_eq_mk_iff`: the orbit of the coset
-  of `τ` goes to the minimal polynomial of the value of the invariant renamed along `τ`.
-* `TauCeti.ResolventSpec.natCard_orbit_eq_natDegree_factor`: along it, the size of an orbit is the
-  degree of the matching factor.
-* `TauCeti.ResolventSpec.map_natDegree_normalizedFactors_specialize`: the multiset of factor
-  degrees of a separable resolvent is the multiset of orbit sizes.
+  a conjugate of $`H`.
+* {forward}`TauCeti.ResolventSpec.exists_isRoot_specialize_iff_exists_le_map_conj`: the two
+  together, the criterion that a separable resolvent provides.
+* {forward}`TauCeti.ResolventSpec.orbitQuotientEquivFactors`: *the factorization theorem*, the
+  bijection between the orbits of the Galois image on the cosets of $`H` and the monic irreducible
+  factors of a separable resolvent.
+* {forward}`TauCeti.ResolventSpec.orbitQuotientEquivFactors_apply_mk` and
+  {forward}`TauCeti.ResolventSpec.orbitQuotientEquivFactors_symm_apply_eq_mk_iff`: the orbit of the
+  coset of $`\tau` goes to the minimal polynomial of the value of the invariant renamed along
+  $`\tau`.
+* {forward}`TauCeti.ResolventSpec.natCard_orbit_eq_natDegree_factor`: along it, the size of an orbit
+  is the degree of the matching factor.
+* {forward}`TauCeti.ResolventSpec.map_natDegree_normalizedFactors_specialize`: the multiset of
+  factor degrees of a separable resolvent is the multiset of orbit sizes.
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], §6.3.
+* {cite "cohen1993"}[H. Cohen, _A Course in Computational Algebraic Number Theory_], §6.3.
 -/
 
 public section
@@ -92,7 +97,8 @@ variable {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E] {f : F[X]} 
 
 /-! ## The numbered roots and the Galois action -/
 
-/-- The roots of `f` in `E`, enumerated by `Fin n` through a numbering `e` of the root set. -/
+/-- The roots of {lean}`f` in {lean}`E`, enumerated by {lean}`Fin n` through a numbering {lean}`e`
+of the root set. -/
 private def rootEnum (e : f.rootSet E ≃ Fin n) (i : Fin n) : E := (e.symm i : f.rootSet E)
 
 private theorem rootEnum_def (e : f.rootSet E ≃ Fin n) :
@@ -154,14 +160,15 @@ section
 
 variable [Fact ((f.map (algebraMap F E)).Splits)]
 
-/-- **A Galois image inside `H` gives the resolvent a root in the base field.** If, read through
-some numbering of the roots of a monic `f` of degree `n` in a Galois splitting extension
-`E`, the image of the Galois action lies in the subgroup of the specification, then the value of
-the invariant at those roots is fixed by every automorphism of `E` over `F`, hence lies in `F`,
-and it is a root of the resolvent of `f`.
+/-- *A Galois image inside {name}`H` gives the resolvent a root in the base field.* If, read through
+some numbering of the roots of a monic {lean}`f` of degree {lean}`n` in a Galois splitting extension
+{lean}`E`, the image of the Galois action lies in the subgroup of the specification, then the value
+of the invariant at those roots is fixed by every automorphism of {lean}`E` over {lean}`F`, hence
+lies in {lean}`F`, and it is a root of the resolvent of {lean}`f`.
 
 Nothing is assumed about the resolvent here; the converse
-`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize` does assume its separability. -/
+{forward}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize` does assume its
+separability. -/
 theorem exists_isRoot_specialize_of_le [IsGalois F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hle : (Gal.galActionHom f E).range.map
@@ -185,7 +192,7 @@ theorem exists_isRoot_specialize_of_le [IsGalois F E] (hf : f.Monic)
   rw [Polynomial.IsRoot, Polynomial.eval_map, Polynomial.eval₂_at_apply] at hroot
   exact (map_eq_zero_iff _ (algebraMap F E).injective).1 hroot
 
-/-- **A Galois image inside a conjugate of `H` gives the resolvent a root in the base field.**
+/-- *A Galois image inside a conjugate of {name}`H` gives the resolvent a root in the base field.*
 The conjugated subgroup is the subgroup of the specification of the renamed invariant, and
 renaming the invariant does not change the resolvent. -/
 theorem exists_isRoot_specialize_of_le_map_conj [IsGalois F E] (hf : f.Monic)
@@ -273,18 +280,18 @@ private theorem apply_cosetValue (e : f.rootSet E ≃ Fin n) (ϕ : E ≃ₐ[F] E
   rw [MulAction.Quotient.smul_mk, smul_eq_mul, cosetValue_mk, cosetValue_mk,
     apply_eval₂_rootEnum, MvPolynomial.rename_rename, ← Equiv.Perm.coe_mul]
 
-/-- **A root of a separable resolvent confines the Galois image to a conjugate of `H`.** Let `f`
-be monic of degree `n`, let `E` be a normal splitting extension, number the roots of `f` in `E`
-by `Fin n`, and let the resolvent of `f` for the specification be separable. The values of the
-orbit of the invariant at the roots of `f` are then pairwise distinct, so a root of the resolvent
-in `F` is the value of
-exactly one renamed invariant; that invariant is fixed by every element of the Galois image, which
-therefore lies in its stabilizer, a conjugate of `H`.
+/-- *A root of a separable resolvent confines the Galois image to a conjugate of {name}`H`.* Let
+{lean}`f` be monic of degree {lean}`n`, let {lean}`E` be a normal splitting extension, number the
+roots of {lean}`f` in {lean}`E` by {lean}`Fin n`, and let the resolvent of {lean}`f` for the
+specification be separable. The values of the orbit of the invariant at the roots of {lean}`f` are
+then pairwise distinct, so a root of the resolvent in {lean}`F` is the value of exactly one renamed
+invariant; that invariant is fixed by every element of the Galois image, which therefore lies in its
+stabilizer, a conjugate of {name}`H`.
 
-Separability of the resolvent is what makes the argument work, and it cannot be dropped: two
-cosets whose invariants happen to collide at the roots of a particular `f` produce a root of the
-resolvent in `F` that constrains the Galois image no further. The opposite implication,
-`TauCeti.ResolventSpec.exists_isRoot_specialize_of_le_map_conj`, holds unconditionally. -/
+Separability of the resolvent is what makes the argument work, and it cannot be dropped: two cosets
+whose invariants happen to collide at the roots of a particular {lean}`f` produce a root of the
+resolvent in {lean}`F` that constrains the Galois image no further. The opposite implication,
+{name}`TauCeti.ResolventSpec.exists_isRoot_specialize_of_le_map_conj`, holds unconditionally. -/
 theorem exists_le_map_conj_of_isRoot_specialize [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hres : ResolventSeparationEvidence spec f) {a : F}
@@ -312,11 +319,11 @@ theorem exists_le_map_conj_of_isRoot_specialize [Normal F E] (hf : f.Monic)
   simpa only [MulAut.conj_symm_apply, MulEquiv.coe_toMonoidHom, mul_assoc,
     inv_mul_cancel_left] using hcos
 
-/-- **The resolvent criterion.** Let `f` be monic of degree `n`, let `E` be a Galois splitting
-extension, number the roots of `f` in `E` by `Fin n`, and let the resolvent of `f` for the
-specification be separable. The resolvent then has a root in the base field exactly when the
-Galois image, read through the numbering, lies in a conjugate of the subgroup of the
-specification. -/
+/-- *The resolvent criterion.* Let {lean}`f` be monic of degree {lean}`n`, let {lean}`E` be a Galois
+splitting extension, number the roots of {lean}`f` in {lean}`E` by {lean}`Fin n`, and let the
+resolvent of {lean}`f` for the specification be separable. The resolvent then has a root in the base
+field exactly when the Galois image, read through the numbering, lies in a conjugate of the subgroup
+of the specification. -/
 theorem exists_isRoot_specialize_iff_exists_le_map_conj [IsGalois F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hres : ResolventSeparationEvidence spec f) :
@@ -393,15 +400,15 @@ private theorem cosetValueEquiv_orbitRel [Normal F E] (hf : f.Monic)
   rw [MulAction.orbitRel_apply, MulAction.orbitRel_apply, mem_orbit_iff_minpoly_eq E]
   exact (minpoly_cosetValue_eq_iff spec hf hdeg e hres).symm
 
-/-- **The factorization theorem for a separable resolvent.** Let `f` be monic of
-degree `n`, let `E` be a normal splitting extension, number the roots of `f` in `E` by `e`, and
-let the resolvent of `f` for the specification be separable. The orbits of the Galois image, read
-through `e`, on the cosets of `H` are then in bijection with the monic irreducible factors of the
-resolvent over `F`: the orbit of the coset of `τ` goes to the minimal polynomial of the value at
-the roots of the invariant renamed along `τ`.
+/-- *The factorization theorem for a separable resolvent.* Let {lean}`f` be monic of degree
+{lean}`n`, let {lean}`E` be a normal splitting extension, number the roots of {lean}`f` in {lean}`E`
+by {lean}`e`, and let the resolvent of {lean}`f` for the specification be separable. The orbits of
+the Galois image, read through {lean}`e`, on the cosets of {name}`H` are then in bijection with the
+monic irreducible factors of the resolvent over {lean}`F`: the orbit of the coset of $`\tau` goes to
+the minimal polynomial of the value at the roots of the invariant renamed along $`\tau`.
 
 The degree of each factor is the size of the matching orbit,
-`TauCeti.ResolventSpec.natCard_orbit_eq_natDegree_factor`. -/
+{forward}`TauCeti.ResolventSpec.natCard_orbit_eq_natDegree_factor`. -/
 noncomputable def orbitQuotientEquivFactors [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hres : ResolventSeparationEvidence spec f) :
@@ -425,8 +432,8 @@ private theorem orbitQuotientEquivFactors_mk [Normal F E] (hf : f.Monic)
         (Quotient.mk _ (cosetValueEquiv spec hf hdeg e hres.specializationSeparated c)) := by
   rw [orbitQuotientEquivFactors, Equiv.trans_apply, Quotient.congr_mk]
 
-/-- The factorization equivalence sends the orbit of the coset of `τ` to the minimal polynomial
-of the value at the roots of `f` of the invariant renamed along `τ`. -/
+/-- The factorization equivalence sends the orbit of the coset of {lean}`τ` to the minimal
+polynomial of the value at the roots of {lean}`f` of the invariant renamed along {lean}`τ`. -/
 @[simp]
 theorem orbitQuotientEquivFactors_apply_mk [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
@@ -441,8 +448,8 @@ theorem orbitQuotientEquivFactors_apply_mk [Normal F E] (hf : f.Monic)
   rw [orbitQuotientEquivFactors_mk, TauCeti.orbitQuotientEquivFactors_apply_mk,
     coe_cosetValueEquiv, cosetValue_mk, rootEnum_def]
 
-/-- A factor corresponds to the orbit of the coset of `τ` exactly when it is the minimal
-polynomial of the value at the roots of `f` of the invariant renamed along `τ`. -/
+/-- A factor corresponds to the orbit of the coset of {lean}`τ` exactly when it is the minimal
+polynomial of the value at the roots of {lean}`f` of the invariant renamed along {lean}`τ`. -/
 @[simp]
 theorem orbitQuotientEquivFactors_symm_apply_eq_mk_iff [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
@@ -454,9 +461,9 @@ theorem orbitQuotientEquivFactors_symm_apply_eq_mk_iff [Normal F E] (hf : f.Moni
         (fun i => ((e.symm i : f.rootSet E) : E)) (MvPolynomial.rename ⇑τ spec.Φ)) := by
   rw [Equiv.symm_apply_eq, Subtype.ext_iff, orbitQuotientEquivFactors_apply_mk]
 
-/-- **Factor degrees are orbit sizes.** Along `TauCeti.ResolventSpec.orbitQuotientEquivFactors`,
-the size of an orbit of the Galois image on the cosets of `H` is the degree of the matching monic
-irreducible factor of the separable resolvent. -/
+/-- *Factor degrees are orbit sizes.* Along {name}`TauCeti.ResolventSpec.orbitQuotientEquivFactors`,
+the size of an orbit of the Galois image on the cosets of {name}`H` is the degree of the matching
+monic irreducible factor of the separable resolvent. -/
 theorem natCard_orbit_eq_natDegree_factor [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hres : ResolventSeparationEvidence spec f)
@@ -490,10 +497,10 @@ theorem natCard_orbit_eq_natDegree_factor [Normal F E] (hf : f.Monic)
       (Quotient.mk _ (v c)) (hres.specializationSeparated.of_dvd (Factors.dvd _))
 
 open scoped Classical in
-/-- **The factor degrees of a separable resolvent are the orbit sizes.** Under the hypotheses of
-`TauCeti.ResolventSpec.orbitQuotientEquivFactors`, the multiset of degrees of the monic irreducible
-factors of the resolvent is the multiset of sizes of the orbits of the Galois image on the cosets
-of `H`. -/
+/-- *The factor degrees of a separable resolvent are the orbit sizes.* Under the hypotheses of
+{name}`TauCeti.ResolventSpec.orbitQuotientEquivFactors`, the multiset of degrees of the monic
+irreducible factors of the resolvent is the multiset of sizes of the orbits of the Galois image on
+the cosets of {name}`H`. -/
 theorem map_natDegree_normalizedFactors_specialize [Normal F E] (hf : f.Monic)
     (hdeg : f.natDegree = n) (e : f.rootSet E ≃ Fin n)
     (hres : ResolventSeparationEvidence spec f) :

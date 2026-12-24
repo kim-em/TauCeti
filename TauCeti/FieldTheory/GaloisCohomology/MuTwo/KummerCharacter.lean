@@ -9,47 +9,55 @@ public import TauCeti.FieldTheory.Galois.SquareRoot.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer class of a unit as the class of a character
 
-Let `K` be a field and `G_K = AbsoluteGaloisGroup K`. For `r ∈ Kˢ` the sign `rootSign r g ∈ 𝔽₂`
-records whether `g ∈ G_K` moves `r`. When `r² = b` lies in `K`, every `g` sends `r` to `±r`, so
-`g ↦ rootSign r g` is a continuous homomorphism `G_K → 𝔽₂`, the **Kummer character** of `b`
-(`TauCeti.kummerCharacter`). It is the Kummer cocycle `g ↦ g r / r ∈ μ₂` of
-`TauCeti.kummerCocycleModTwo` read in `𝔽₂`, and when `2` is invertible in `K` the Kummer class
-`(b) ∈ H¹(G_K, 𝔽₂)` is the class `TauCeti.ContCohomology.homClass` of this character
-(`TauCeti.kummerClass_eq_homClass`). This pins the Kummer class at cochain level: an explicit
-cocycle computation with Kummer classes, such as a cup product of two of them or an Evens norm,
-can be carried out on the characters `rootSign r`.
+Let $`K` be a field and $`G_K = \operatorname{AbsoluteGaloisGroup}(K)`. For $`r \in K^s` the sign
+$`\operatorname{rootSign}(r, g) \in \mathbb{F}_2` records whether $`g \in G_K` moves $`r`. When
+$`r^2 = b` lies in $`K`, every $`g` sends $`r` to $`\pm r`, so
+$`g \mapsto \operatorname{rootSign}(r, g)` is a continuous homomorphism $`G_K \to \mathbb{F}_2`, the
+*Kummer character* of $`b` ({forward}`TauCeti.kummerCharacter`). It is the Kummer cocycle
+$`g \mapsto g r / r \in \mu_2` of {name}`TauCeti.kummerCocycleModTwo` read in $`\mathbb{F}_2`, and
+when $`2` is invertible in $`K` the Kummer class $`(b) \in H^1(G_K, \mathbb{F}_2)` is the class
+{name}`TauCeti.ContCohomology.homClass` of this character
+({forward}`TauCeti.kummerClass_eq_homClass`). This pins the Kummer class at cochain level: an
+explicit cocycle computation with Kummer classes, such as a cup product of two of them or an Evens
+norm, can be carried out on the characters {forward}`TauCeti.rootSign` $`r`.
 
-For a finite extension `L/K` with an embedding `σ : L → Kˢ`, the same construction on the open
-subgroup `G_L = galoisSubgroup K L σ` of `G_K` gives the Kummer character
-`TauCeti.galoisKummerCharacter σ a r` of `a ∈ Lˣ`, for a square root `r` of `σ a`, and the Kummer
-class of `a`, carried from `G_L` to `galoisSubgroup K L σ` by `TauCeti.galoisF2Iso`, is its class
-(`TauCeti.galoisF2Iso_inv_kummerClass`).
+For a finite extension $`L/K` with an embedding $`\sigma : L \to K^s`, the same construction on the
+open subgroup $`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)` of $`G_K` gives the Kummer
+character $`\operatorname{galoisKummerCharacter}(\sigma, a, r)` of $`a \in L^x`, for a square root
+$`r` of $`\sigma a`, and the Kummer class of $`a`, carried from $`G_L` to
+$`\operatorname{galoisSubgroup}(K, L, \sigma)` by {name}`TauCeti.galoisF2Iso`, is its class
+({forward}`TauCeti.galoisF2Iso_inv_kummerClass`).
 
 ## Main definitions
 
-* `TauCeti.rootSign r g`: `0` when `g r = r` and `1` otherwise.
-* `TauCeti.kummerCharacter b r hr`: the Kummer character `g ↦ rootSign r g` of `b = r²`.
-* `TauCeti.galoisKummerCharacter σ a r hr`: the Kummer character of `a ∈ Lˣ` on
-  `galoisSubgroup K L σ`, for `r² = σ a`.
+* {forward}`TauCeti.rootSign` of $`r` and $`g`: $`0` when $`g(r) = r` and $`1` otherwise.
+* {forward}`TauCeti.kummerCharacter` of $`b`, $`r` and hr: the Kummer character
+  $`g \mapsto \operatorname{rootSign}(r, g)` of $`b = r^2`.
+* $`\operatorname{galoisKummerCharacter}(\sigma, a, r, hr)`: the Kummer character of $`a \in L^x` on
+  $`\operatorname{galoisSubgroup}(K, L, \sigma)`, for $`r^2 = \sigma a`.
 
 ## Main results
 
-* `TauCeti.continuous_rootSign`, `TauCeti.continuous_kummerCharacter`,
-  `TauCeti.continuous_galoisKummerCharacter`: the characters are continuous.
-* `TauCeti.kummerClass_eq_homClass`: the Kummer class of `b` is the class of its Kummer character.
-* `TauCeti.toAdd_indexTwoCharacter_galoisSubgroup_eq_rootSign`: for a quadratic extension `L/K`,
-  the character of `G_K` with kernel `G_L` is the sign of any generator of `L`.
-* `TauCeti.galoisF2Iso_inv_kummerClass`: the Kummer class of `a ∈ Lˣ`, carried to
-  `galoisSubgroup K L σ`, is the class of its Kummer character there.
+* {forward}`TauCeti.continuous_rootSign`, {forward}`TauCeti.continuous_kummerCharacter`,
+  {forward}`TauCeti.continuous_galoisKummerCharacter`: the characters are continuous.
+* {forward}`TauCeti.kummerClass_eq_homClass`: the Kummer class of $`b` is the class of its Kummer
+  character.
+* {forward}`TauCeti.toAdd_indexTwoCharacter_galoisSubgroup_eq_rootSign`: for a quadratic extension
+  $`L/K`, the character of $`G_K` with kernel $`G_L` is the sign of any generator of $`L`.
+* {forward}`TauCeti.galoisF2Iso_inv_kummerClass`: the Kummer class of $`a \in L^x`, carried to
+  $`\operatorname{galoisSubgroup}(K, L, \sigma)`, is the class of its Kummer character there.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1): the
-  Kummer map sends `b` to the class of `g ↦ g r / r`.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1): the
+  Kummer map sends $`b` to the class of $`g \mapsto g r / r`.
 -/
 
 public section
@@ -67,25 +75,25 @@ variable {K : Type u} [Field K]
 /-! ### The sign of a root -/
 
 open Classical in
-/-- **The sign of `r` under `g`**: `rootSign r g` is `0` when `g` fixes `r` and `1` otherwise.
-When `r ≠ 0`, `r² ∈ K`, and `2` is invertible in `K`, it is the Kummer cocycle
-`g ↦ g r / r ∈ μ₂` read in `𝔽₂`. -/
+/-- *The sign of {lean}`r` under {lean}`g`*: {lean}`rootSign r g` is $`0` when {lean}`g` fixes
+{lean}`r` and $`1` otherwise. When $`r \ne 0`, $`r^2 \in K`, and $`2` is invertible in {lean}`K`, it
+is the Kummer cocycle $`g \mapsto g r / r \in \mu_2` read in $`\mathbb{F}_2`. -/
 def rootSign (r : SeparableClosure K) (g : AbsoluteGaloisGroup K) : ZMod 2 :=
   if g r = r then 0 else 1
 
-/-- The sign of a root that `g` fixes is `0`. -/
+/-- The sign of a root that {lean}`g` fixes is $`0`. -/
 @[simp]
 theorem rootSign_of_apply_eq {r : SeparableClosure K} {g : AbsoluteGaloisGroup K}
     (h : g r = r) : rootSign r g = 0 := by
   simp [rootSign, h]
 
-/-- The sign of a root that `g` moves is `1`. -/
+/-- The sign of a root that {lean}`g` moves is $`1`. -/
 @[simp]
 theorem rootSign_of_apply_ne {r : SeparableClosure K} {g : AbsoluteGaloisGroup K}
     (h : g r ≠ r) : rootSign r g = 1 := by
   simp [rootSign, h]
 
-/-- The sign of `r` under `g` vanishes exactly when `g` fixes `r`. -/
+/-- The sign of {lean}`r` under {lean}`g` vanishes exactly when {lean}`g` fixes {lean}`r`. -/
 @[simp]
 theorem rootSign_eq_zero_iff {r : SeparableClosure K} {g : AbsoluteGaloisGroup K} :
     rootSign r g = 0 ↔ g r = r := by
@@ -93,7 +101,7 @@ theorem rootSign_eq_zero_iff {r : SeparableClosure K} {g : AbsoluteGaloisGroup K
   · simp [h]
   · simp [h]
 
-/-- The sign of `r` under `g` is `1` exactly when `g` moves `r`. -/
+/-- The sign of {lean}`r` under {lean}`g` is $`1` exactly when {lean}`g` moves {lean}`r`. -/
 @[simp]
 theorem rootSign_eq_one_iff {r : SeparableClosure K} {g : AbsoluteGaloisGroup K} :
     rootSign r g = 1 ↔ g r ≠ r := by
@@ -101,19 +109,20 @@ theorem rootSign_eq_one_iff {r : SeparableClosure K} {g : AbsoluteGaloisGroup K}
   · simp [h]
   · simp [h]
 
-/-- The sign of `r` under the identity is `0`. -/
+/-- The sign of {lean}`r` under the identity is $`0`. -/
 @[simp]
 theorem rootSign_one (r : SeparableClosure K) : rootSign r 1 = 0 :=
   rootSign_of_apply_eq rfl
 
-/-- An element sending `r` to `±r` acts on `r` by the sign `(-1) ^ rootSign r g`. -/
+/-- An element sending {lean}`r` to $`\pm r` acts on {lean}`r` by the sign
+{lean}`(-1 : SeparableClosure K) ^ (rootSign r g).val`. -/
 theorem apply_eq_neg_one_pow_rootSign_mul {r : SeparableClosure K} {g : AbsoluteGaloisGroup K}
     (hg : g r = r ∨ g r = -r) : g r = (-1) ^ (rootSign r g).val * r := by
   by_cases h : g r = r
   · simp [h]
   · rw [rootSign_of_apply_ne h, ZMod.val_one, pow_one, neg_one_mul, hg.resolve_left h]
 
-/-- **The sign of a root is additive** on the elements that send `r` to `±r`. -/
+/-- *The sign of a root is additive* on the elements that send {lean}`r` to $`\pm r`. -/
 theorem rootSign_mul {r : SeparableClosure K} {g h : AbsoluteGaloisGroup K}
     (hg : g r = r ∨ g r = -r) (hh : h r = r ∨ h r = -r) :
     rootSign r (g * h) = rootSign r g + rootSign r h := by
@@ -131,8 +140,8 @@ theorem rootSign_mul {r : SeparableClosure K} {g h : AbsoluteGaloisGroup K}
       · decide
       · rw [hgh, hhn, map_neg, hg.resolve_left hgr, neg_neg]
 
-/-- **The sign of a root is continuous**: its fibres are the stabilizer of `r`, which is open for
-the Krull topology, and its complement. -/
+/-- *The sign of a root is continuous*: its fibres are the stabilizer of {lean}`r`, which is open
+for the Krull topology, and its complement. -/
 theorem continuous_rootSign (r : SeparableClosure K) : Continuous (rootSign r) := by
   have hS := stabilizer_isOpen_of_isIntegral (K := K) r
   have hS' := (Subgroup.isClosed_of_isOpen _ hS).isOpen_compl
@@ -149,8 +158,9 @@ theorem continuous_rootSign (r : SeparableClosure K) : Continuous (rootSign r) :
 
 /-! ### The Kummer character of a unit -/
 
-/-- **The Kummer character of `b ∈ Kˣ`**, `g ↦ rootSign r g` for a square root `r` of `b` in
-`Kˢ`. It is a homomorphism because every `g` sends `r` to `±r`. -/
+/-- *The Kummer character of $`b \in K^x`*, $`g \mapsto \operatorname{rootSign}(r, g)` for a square
+root {lean}`r` of {lean}`b` in $`K^s`. It is a homomorphism because every $`g` sends {lean}`r` to
+$`\pm r`. -/
 def kummerCharacter (b : Kˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = algebraMap K (SeparableClosure K) b) :
     AbsoluteGaloisGroup K →* Multiplicative (ZMod 2) where
@@ -160,21 +170,22 @@ def kummerCharacter (b : Kˣ) (r : SeparableClosure K)
     rw [rootSign_mul (g.apply_eq_or_eq_neg_of_sq_eq hr) (h.apply_eq_or_eq_neg_of_sq_eq hr),
       ofAdd_add]
 
-/-- The value of the Kummer character at `g` is the sign of `r` under `g`. -/
+/-- The value of the Kummer character at {lean}`g` is the sign of {lean}`r` under {lean}`g`. -/
 @[simp]
 theorem toAdd_kummerCharacter (b : Kˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = algebraMap K (SeparableClosure K) b) (g : AbsoluteGaloisGroup K) :
     Multiplicative.toAdd (kummerCharacter b r hr g) = rootSign r g :=
   (rfl)
 
-/-- The Kummer character is continuous: the stabilizer of `r` is open. -/
+/-- The Kummer character is continuous: the stabilizer of {lean}`r` is open. -/
 theorem continuous_kummerCharacter (b : Kˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = algebraMap K (SeparableClosure K) b) :
     Continuous (kummerCharacter b r hr) :=
   continuous_ofAdd.comp (continuous_rootSign r)
 
-/-- **The Kummer class is the class of the Kummer character.** If `r² = b`, the Kummer class
-`(b) ∈ H¹(G_K, 𝔽₂)` is the class of the continuous homomorphism `g ↦ rootSign r g`. -/
+/-- *The Kummer class is the class of the Kummer character.* If $`r^2 = b`, the Kummer class
+$`(b) \in H^1(G_K, \mathbb{F}_2)` is the class of the continuous homomorphism
+$`g \mapsto \operatorname{rootSign}(r, g)`. -/
 theorem kummerClass_eq_homClass [Invertible (2 : K)] (b : Kˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = algebraMap K (SeparableClosure K) b) :
     kummerClass b =
@@ -206,7 +217,9 @@ theorem kummerClass_eq_homClass [Invertible (2 : K)] (b : Kˣ) (r : SeparableClo
 
 variable {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- Every element of `galoisSubgroup K L σ` sends a square root of `σ a` to `±` itself. -/
+/-- Every element of {lean}`galoisSubgroup K L σ` sends a square root of {lean}`σ a` to $`\pm`
+itself.
+-/
 theorem apply_eq_or_eq_neg_of_sq_eq_galoisSubgroup (σ : L →ₐ[K] SeparableClosure K) {a : L}
     {r : SeparableClosure K} (hr : r ^ 2 = σ a) (γ : (galoisSubgroup K L σ).toSubgroup) :
     (γ : AbsoluteGaloisGroup K) r = r ∨ (γ : AbsoluteGaloisGroup K) r = -r :=
@@ -214,8 +227,8 @@ theorem apply_eq_or_eq_neg_of_sq_eq_galoisSubgroup (σ : L →ₐ[K] SeparableCl
     rw [← map_pow, hr]
     exact (mem_galoisSubgroup_iff K L σ).1 γ.property a
 
-/-- An element of `G_L = galoisSubgroup K L σ` acts on the Kummer coordinate `σ(y) r` through the
-sign of `r`, for a square root `r` of `σ a`. -/
+/-- An element of $`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)` acts on the Kummer coordinate
+$`\sigma(y) r` through the sign of {lean}`r`, for a square root {lean}`r` of {lean}`σ a`. -/
 theorem apply_mul_eq_neg_one_pow_rootSign_mul (σ : L →ₐ[K] SeparableClosure K) {a : L}
     {r : SeparableClosure K} (hr : r ^ 2 = σ a) (y : L) {q : AbsoluteGaloisGroup K}
     (hq : q ∈ galoisSubgroup K L σ) :
@@ -224,9 +237,11 @@ theorem apply_mul_eq_neg_one_pow_rootSign_mul (σ : L →ₐ[K] SeparableClosure
     apply_eq_neg_one_pow_rootSign_mul (apply_eq_or_eq_neg_of_sq_eq_galoisSubgroup σ hr ⟨q, hq⟩)]
   ring
 
-/-- **The quadratic character is the sign of a generator.** If `L/K` is quadratic, so that
-`G_L = galoisSubgroup K L σ` has index two, then for any `x ∈ L ∖ K` the character of `G_K` with
-kernel `G_L` is `g ↦ rootSign (σ x) g`: `g` fixes `σ(L)` exactly when it fixes `σ x`. -/
+/-- *The quadratic character is the sign of a generator.* If $`L/K` is quadratic, so that
+$`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)` has index two, then for any
+$`x \in L \setminus K` the character of $`G_K` with kernel $`G_L` is
+{lean}`fun g => rootSign (σ x) g`: {lean}`g` fixes $`\sigma(L)` exactly when it fixes {lean}`σ x`.
+-/
 theorem toAdd_indexTwoCharacter_galoisSubgroup_eq_rootSign (σ : L →ₐ[K] SeparableClosure K)
     (hU : (galoisSubgroup K L σ).toSubgroup.index = 2) {x : L}
     (hx : x ∉ Set.range (algebraMap K L)) (g : AbsoluteGaloisGroup K) :
@@ -238,8 +253,9 @@ theorem toAdd_indexTwoCharacter_galoisSubgroup_eq_rootSign (σ : L →ₐ[K] Sep
   · rw [Subgroup.toAdd_indexTwoCharacter_of_mem _ hg, rootSign_of_apply_eq (hG.1 hg)]
   · rw [Subgroup.toAdd_indexTwoCharacter_of_notMem _ hg, rootSign_of_apply_ne (mt hG.2 hg)]
 
-/-- **The Kummer character of `a ∈ Lˣ` on `G_L = galoisSubgroup K L σ`**, `γ ↦ rootSign r γ` for a
-square root `r` of `σ a`: every `γ` in `G_L` fixes `σ L`, hence `r²`, so `γ r = ±r`. -/
+/-- *The Kummer character of $`a \in L^x` on $`G_L = \operatorname{galoisSubgroup}(K, L, \sigma)`*,
+{lean}`fun γ => rootSign r γ` for a square root {lean}`r` of {lean}`σ a`: every $`\gamma` in $`G_L`
+fixes $`\sigma L`, hence $`r^2`, so $`\gamma r = \pm r`. -/
 def galoisKummerCharacter (σ : L →ₐ[K] SeparableClosure K) (a : Lˣ) (r : SeparableClosure K)
     (hr : r ^ 2 = σ (a : L)) :
     (galoisSubgroup K L σ).toSubgroup →* Multiplicative (ZMod 2) where
@@ -249,7 +265,8 @@ def galoisKummerCharacter (σ : L →ₐ[K] SeparableClosure K) (a : Lˣ) (r : S
     rw [Subgroup.coe_mul, rootSign_mul (apply_eq_or_eq_neg_of_sq_eq_galoisSubgroup σ hr γ)
       (apply_eq_or_eq_neg_of_sq_eq_galoisSubgroup σ hr γ'), ofAdd_add]
 
-/-- The value of the Kummer character of `a` at `γ` is the sign of `r` under `γ`. -/
+/-- The value of the Kummer character of {lean}`a` at {lean}`γ` is the sign of {lean}`r` under
+{lean}`γ`. -/
 @[simp]
 theorem toAdd_galoisKummerCharacter (σ : L →ₐ[K] SeparableClosure K) (a : Lˣ)
     (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) (γ : (galoisSubgroup K L σ).toSubgroup) :
@@ -257,15 +274,15 @@ theorem toAdd_galoisKummerCharacter (σ : L →ₐ[K] SeparableClosure K) (a : L
       rootSign r (γ : AbsoluteGaloisGroup K) :=
   (rfl)
 
-/-- The Kummer character of `a` on `G_L` is continuous. -/
+/-- The Kummer character of {lean}`a` on $`G_L` is continuous. -/
 theorem continuous_galoisKummerCharacter (σ : L →ₐ[K] SeparableClosure K) (a : Lˣ)
     (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) :
     Continuous (galoisKummerCharacter σ a r hr) :=
   continuous_ofAdd.comp ((continuous_rootSign r).comp continuous_subtypeVal)
 
-/-- **The Kummer class of `a ∈ Lˣ`, carried to `galoisSubgroup K L σ`, is the class of its Kummer
-character**: for a square root `r` of `σ a`, the transported class is represented by the character
-`γ ↦ rootSign r γ`. -/
+/-- *The Kummer class of $`a \in L^x`, carried to {lean}`galoisSubgroup K L σ`, is the class of its
+Kummer character*: for a square root {lean}`r` of {lean}`σ a`, the transported class is represented
+by the character {lean}`fun γ => rootSign r γ`. -/
 theorem galoisF2Iso_inv_kummerClass [Invertible (2 : L)] (σ : L →ₐ[K] SeparableClosure K)
     (a : Lˣ) (r : SeparableClosure K) (hr : r ^ 2 = σ (a : L)) :
     (galoisF2Iso K L σ 1).inv (kummerClass a) =

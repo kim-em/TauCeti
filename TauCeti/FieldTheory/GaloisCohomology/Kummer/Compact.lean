@@ -15,18 +15,22 @@ import all TauCeti.Algebra.Module.Torsion.TateModule
 import all TauCeti.RingTheory.RootsOfUnity.PadicTateTwist
 import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
 import all TauCeti.RepresentationTheory.Continuous.TopRep.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact Tate coefficients and the Kummer coefficient limit
 
-The compact Tate representation uses `PadicTateTwist` with its inverse-limit topology and
-cyclotomic Galois action. Its roots-of-unity projections identify its underlying additive
-representation with the limit of `kummerCoeffTower`. In particular continuous cohomology
-of the actual Tate twist can be compared with the finite Kummer coefficient groups.
+The compact Tate representation uses {forward_lean (ns := TauCeti)}`PadicTateTwist` with its
+inverse-limit topology and cyclotomic Galois action. Its roots-of-unity projections identify its
+underlying additive representation with the limit of
+{forward_lean (ns := TauCeti)}`kummerCoeffTower`. In particular continuous cohomology of the actual
+Tate twist can be compared with the finite Kummer coefficient groups.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Proposition 2.3.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Proposition 2.3.
 -/
 
 public section
@@ -39,7 +43,8 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K]
 
-/-- The compact Tate twist `ℤ_p(1)` of the separable closure, with its cyclotomic action. -/
+/-- The compact Tate twist $`\mathbb{Z}_p(1)` of the separable closure, with its cyclotomic action.
+-/
 abbrev compactTateCoefficients : TopRep ℤ_[p] (AbsoluteGaloisGroup K) :=
   -- Pin the carrier so the constructor uses the Tate module's topology and scalar action.
   TopRep.of (show ContRepresentation ℤ_[p] (AbsoluteGaloisGroup K)
@@ -70,7 +75,7 @@ theorem compactTateCoefficients_ρ_apply (g : AbsoluteGaloisGroup K)
     (compactTateCoefficients p K).ρ g x = PadicTateTwist.galoisRepresentation g x :=
   (PadicTateTwist.galoisRepresentation_apply_eq_smul g x).symm
 
-/-- Projection from the underlying additive Tate representation to its discrete `μ_{p^m}`. -/
+/-- Projection from the underlying additive Tate representation to its discrete $`\mu_{p^m}`. -/
 def compactTateCoeffProj (m : ℕ) :
     restrictScalarsInt.obj (compactTateCoefficients p K) ⟶
       ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K (p ^ m)) :=
@@ -99,8 +104,8 @@ def compactTateCoeffProj (m : ℕ) :
 theorem compactTateCoeffProj_apply (m : ℕ) (x : PadicTateTwist p (SeparableClosure K)) :
     (compactTateCoeffProj p K m).hom x = PadicTateTwist.proj m x := (rfl)
 
-/-- On the `m`-th coefficient projection, a p-adic scalar acts through its residue modulo
-`p^m`. The right-hand scalar is an integer scalar on the discrete coefficient object. -/
+/-- On the {lean}`m`-th coefficient projection, a p-adic scalar acts through its residue modulo
+$`p^m`. The right-hand scalar is an integer scalar on the discrete coefficient object. -/
 theorem smul_comp_compactTateCoeffProj (m : ℕ) (a : ℤ_[p]) :
     restrictScalarsInt.map (a • 𝟙 (compactTateCoefficients p K)) ≫ compactTateCoeffProj p K m =
       compactTateCoeffProj p K m ≫ ((a.appr m : ℤ) • 𝟙 _) := by

@@ -9,35 +9,39 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import TauCeti.FieldTheory.Galois.Restriction
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import TauCeti.FieldTheory.Galois.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal closure of a finite intermediate field
 
-In a normal extension `K/k`, the normal closure of a finite separable intermediate field `L` is
-finite and Galois over `k`. This file records it as an element of
-`FiniteGaloisIntermediateField k K` (`FiniteGaloisIntermediateField.normalClosure`), the smallest
-one containing `L` (`FiniteGaloisIntermediateField.normalClosure_le_iff`). In particular every
-finite intermediate field of a Galois extension lies in a finite Galois one, which is how
-statements about the finite Galois subextensions of an infinite Galois extension reach its other
-finite subextensions.
+In a normal extension $`K/k`, the normal closure of a finite separable intermediate field $`L` is
+finite and Galois over $`k`. This file records it as an element of
+{forward_lean}`FiniteGaloisIntermediateField k K`
+({forward}`FiniteGaloisIntermediateField.normalClosure`), the smallest one containing $`L`
+({forward}`FiniteGaloisIntermediateField.normalClosure_le_iff`). In particular every finite
+intermediate field of a Galois extension lies in a finite Galois one, which is how statements about
+the finite Galois subextensions of an infinite Galois extension reach its other finite
+subextensions.
 
 ## Main definitions
 
-* `FiniteGaloisIntermediateField.normalClosure k L`: the normal closure of `L`, as a finite Galois
-  intermediate field.
+* {forward}`FiniteGaloisIntermediateField.normalClosure` applied to $`k` and $`L`: the normal
+  closure of $`L`, as a finite Galois intermediate field.
 
 ## Main results
 
-* `FiniteGaloisIntermediateField.le_normalClosure`: `L` lies in its normal closure.
-* `FiniteGaloisIntermediateField.normalClosure_le_iff`: the normal closure of `L` is the smallest
-  finite Galois intermediate field containing `L`.
-* `FiniteGaloisIntermediateField.exists_pow_ringExpChar_pow_mem`: in a normal extension, every
-  element has a power `x ^ q ^ n`, `q` the exponential characteristic, in a finite Galois
+* {forward}`FiniteGaloisIntermediateField.le_normalClosure`: $`L` lies in its normal closure.
+* {forward}`FiniteGaloisIntermediateField.normalClosure_le_iff`: the normal closure of $`L` is the
+  smallest finite Galois intermediate field containing $`L`.
+* {forward}`FiniteGaloisIntermediateField.exists_pow_ringExpChar_pow_mem`: in a normal extension,
+  every element has a power $`x^{q^n}`, $`q` the exponential characteristic, in a finite Galois
   intermediate field.
-* `IntermediateField.fixingSubgroup_normalClosure`: in a normal extension, the subgroup fixing
-  the normal closure of `L` is the normal core of the subgroup fixing `L`.
-* `IntermediateField.normalClosure_fixedField`: in a finite Galois extension, the normal closure
-  of the fixed field of `H` is the fixed field of the normal core of `H`.
+* {forward}`IntermediateField.fixingSubgroup_normalClosure`: in a normal extension, the subgroup
+  fixing the normal closure of $`L` is the normal core of the subgroup fixing $`L`.
+* {forward}`IntermediateField.normalClosure_fixedField`: in a finite Galois extension, the normal
+  closure of the fixed field of $`H` is the fixed field of the normal core of $`H`.
 -/
 
 public section
@@ -47,15 +51,16 @@ namespace FiniteGaloisIntermediateField
 variable (k : Type*) {K : Type*} [Field k] [Field K] [Algebra k K] [Normal k K]
   (L : IntermediateField k K) [FiniteDimensional k L] [Algebra.IsSeparable k L]
 
-/-- **The normal closure of a finite separable intermediate field** `L` of a normal extension
-`K/k`, as a finite Galois intermediate field. It is the smallest finite Galois intermediate field
-containing `L` (`normalClosure_le_iff`). -/
+/-- *The normal closure of a finite separable intermediate field* {lean}`L` of a normal extension
+$`K/k`, as a finite Galois intermediate field. It is the smallest finite Galois intermediate field
+containing {lean}`L` ({forward}`normalClosure_le_iff`). -/
 noncomputable def normalClosure : FiniteGaloisIntermediateField k K where
   toIntermediateField := IntermediateField.normalClosure k L K
   finiteDimensional := normalClosure.is_finiteDimensional k L K
   isGalois := IsGalois.normalClosure_of_isSeparable k L K
 
-/-- The underlying intermediate field of `normalClosure k L` is the normal closure of `L`. -/
+/-- The underlying intermediate field of {lean}`normalClosure k L` is the normal closure of
+{lean}`L`. -/
 @[simp]
 theorem normalClosure_toIntermediateField :
     (normalClosure k L).toIntermediateField = IntermediateField.normalClosure k L K :=
@@ -66,8 +71,8 @@ theorem le_normalClosure : L ≤ (normalClosure k L).toIntermediateField :=
   IntermediateField.le_normalClosure L
 
 variable {k L} in
-/-- **The universal property of the normal closure**: it lies in a finite Galois intermediate
-field `M` exactly when `L` does. -/
+/-- *The universal property of the normal closure*: it lies in a finite Galois intermediate
+field {lean}`M` exactly when {lean}`L` does. -/
 theorem normalClosure_le_iff {M : FiniteGaloisIntermediateField k K} :
     normalClosure k L ≤ M ↔ L ≤ M.toIntermediateField :=
   IntermediateField.normalClosure_le_iff_of_normal
@@ -78,11 +83,11 @@ open IntermediateField
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] [Normal k K]
 
-/-- **Every element of a normal extension has a power in a finite Galois intermediate field.**
-In a normal extension `K/k`, every `x` has a power `x ^ q ^ n`, where `q` is the exponential
-characteristic of `k`, lying in a finite Galois intermediate field: such a power is separable over
-`k`, and the normal closure of the field it generates is finite Galois over `k`. In characteristic
-zero `q = 1`, so `x` itself lies in a finite Galois intermediate field. -/
+/-- *Every element of a normal extension has a power in a finite Galois intermediate field.* In a
+normal extension $`K/k`, every {lean}`x` has a power $`x^{q^n}`, where $`q` is the exponential
+characteristic of {lean}`k`, lying in a finite Galois intermediate field: such a power is separable
+over {lean}`k`, and the normal closure of the field it generates is finite Galois over {lean}`k`. In
+characteristic zero $`q = 1`, so {lean}`x` itself lies in a finite Galois intermediate field. -/
 theorem exists_pow_ringExpChar_pow_mem (x : K) :
     ∃ (M : FiniteGaloisIntermediateField k K) (n : ℕ),
       x ^ ringExpChar k ^ n ∈ M.toIntermediateField := by
@@ -104,9 +109,9 @@ namespace IntermediateField
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- **The subgroup fixing a normal closure is a normal core.** In a normal extension `K/k`, the
-subgroup fixing the normal closure of an intermediate field `L` is the largest normal subgroup
-fixing `L`, that is, the normal core of the subgroup fixing `L`. -/
+/-- *The subgroup fixing a normal closure is a normal core.* In a normal extension $`K/k`, the
+subgroup fixing the normal closure of an intermediate field {lean}`L` is the largest normal subgroup
+fixing {lean}`L`, that is, the normal core of the subgroup fixing {lean}`L`. -/
 theorem fixingSubgroup_normalClosure [Normal k K] (L : IntermediateField k K) :
     (normalClosure k L K).fixingSubgroup = L.fixingSubgroup.normalCore := by
   -- The subgroup fixing the normal closure is normal (`IntermediateField.fixingSubgroup_normal`),
@@ -119,9 +124,9 @@ theorem fixingSubgroup_normalClosure [Normal k K] (L : IntermediateField k K) :
     le_fixedField_iff_le_fixingSubgroup]
   exact Subgroup.normalCore_le _
 
-/-- **The normal closure of a fixed field.** In a finite Galois extension `K/k`, the normal
-closure of the fixed field of a subgroup `H` of `Gal(K/k)` is the fixed field of the normal core
-of `H`. -/
+/-- *The normal closure of a fixed field.* In a finite Galois extension $`K/k`, the normal closure
+of the fixed field of a subgroup {lean}`H` of $`\operatorname{Gal}(K/k)` is the fixed field of the
+normal core of {lean}`H`. -/
 theorem normalClosure_fixedField [IsGalois k K] [FiniteDimensional k K] (H : Subgroup Gal(K/k)) :
     normalClosure k (fixedField H) K = fixedField H.normalCore := by
   rw [← IsGalois.fixedField_fixingSubgroup (normalClosure k (fixedField H) K),

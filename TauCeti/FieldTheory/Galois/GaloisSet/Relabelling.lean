@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.Galois.GaloisSet.Basic
 import Mathlib.GroupTheory.Subgroup.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Relabelling finite Galois sets
 
@@ -22,7 +24,7 @@ mass formulas.
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density
   of number field discriminants*, IMRN 2007, rnm052, §2.
-* K. S. Kedlaya, *Mass formulas for local Galois representations*, IMRN 2007, rnm021.
+* K. S. Kedlaya, _Mass formulas for local Galois representations_, IMRN 2007, rnm021.
 -/
 
 public section
@@ -39,7 +41,7 @@ instance : SMul (Equiv.Perm (Fin n)) (GaloisSet K n) where
     rw [MonoidHom.ker_comp_of_injective _ _ (MulAut.conj e).injective]
     exact ρ.property⟩
 
-/-- Relabelling by `e` transports the action through `e`. -/
+/-- Relabelling by {lean}`e` transports the action through {lean}`e`. -/
 @[simp]
 theorem smul_val_apply (ρ : GaloisSet K n) (e : Equiv.Perm (Fin n))
     (σ : Gal(SeparableClosure K/K)) (i : Fin n) :

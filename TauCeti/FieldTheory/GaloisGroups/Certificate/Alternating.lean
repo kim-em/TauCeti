@@ -11,16 +11,20 @@ import TauCeti.Algebra.Polynomial.SpecificDegree
 import TauCeti.RingTheory.Polynomial.Resultant.Trinomial
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An alternating quintic certificate
 
-The polynomial `X⁵ + 20X - 16` has discriminant `32000²`, is irreducible modulo `3`,
-and has factor degrees `(1,1,3)` modulo `7`. These data give an alternating-route
-certificate, proving that its Galois group over `ℚ` has label `5T4`.
+The polynomial $`X^5 + 20X - 16` has discriminant $`32000^2`, is irreducible modulo $`3`,
+and has factor degrees $`(1,1,3)` modulo $`7`. These data give an alternating-route
+certificate, proving that its Galois group over $`\mathbb{Q}` has label $`5T_4`.
 
-The main results are `TauCeti.QuinticCertificate.check_X_pow_five_add_twenty_mul_X_sub_sixteen`
-and `TauCeti.hasGaloisLabel_X_pow_five_add_twenty_mul_X_sub_sixteen`.
+The main results are
+{forward}`TauCeti.QuinticCertificate.check_X_pow_five_add_twenty_mul_X_sub_sixteen` and
+{forward}`TauCeti.hasGaloisLabel_X_pow_five_add_twenty_mul_X_sub_sixteen`.
 -/
 
 public section
@@ -29,7 +33,7 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The discriminant of `X⁵ + 20X - 16` is `32000²`. -/
+/-- The discriminant of $`X^5 + 20X - 16` is $`32000^2`. -/
 theorem discr_X_pow_five_add_twenty_mul_X_sub_sixteen :
     (X ^ 5 + 20 * X - 16 : ℤ[X]).discr = 32000 ^ 2 := by
   simpa [sub_eq_add_neg] using discr_X_pow_five_add_C_mul_X_add_C (20 : ℤ) (-16)
@@ -38,7 +42,7 @@ end TauCeti
 
 namespace Polynomial
 
-/-- The reduction of `X⁵ + 20X - 16` modulo `3` is irreducible. -/
+/-- The reduction of $`X^5 + 20X - 16` modulo $`3` is irreducible. -/
 theorem irreducible_X_pow_five_add_twenty_mul_X_sub_sixteen_zmod_three :
     Irreducible (X ^ 5 + 20 * X - 16 : (ZMod 3)[X]) := by
   have hf : (X ^ 5 + 20 * X - 16 : (ZMod 3)[X]) = X ^ 5 + C 20 * X + C (-16) := by
@@ -47,7 +51,7 @@ theorem irreducible_X_pow_five_add_twenty_mul_X_sub_sixteen_zmod_three :
   rw [hf]
   exact irreducible_X_pow_five_add_C_mul_X_add_C (by decide) (by decide)
 
-/-- The alternating quintic has a single irreducible factor of degree five modulo `3`. -/
+/-- The alternating quintic has a single irreducible factor of degree five modulo $`3`. -/
 @[simp] theorem factorDegrees_X_pow_five_add_twenty_mul_X_sub_sixteen_three :
     (X ^ 5 + 20 * X - 16 : ℤ[X]).factorDegrees 3 = {5} := by
   rw [factorDegrees_eq_singleton_iff]
@@ -57,7 +61,8 @@ theorem irreducible_X_pow_five_add_twenty_mul_X_sub_sixteen_zmod_three :
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 
-/-- The reduction of `X⁵ + 20X - 16` modulo `7` has factor degrees `{1, 1, 3}`. -/
+/-- The reduction of $`X^5 + 20X - 16` modulo $`7` has factor degrees
+{lean}`({1, 1, 3} : Multiset ℕ)`. -/
 @[simp] theorem factorDegrees_X_pow_five_add_twenty_mul_X_sub_sixteen_seven :
     (X ^ 5 + 20 * X - 16 : ℤ[X]).factorDegrees 7 = {1, 1, 3} := by
   have hirr : Irreducible (X ^ 3 + 5 * X ^ 2 + 5 * X + 2 : (ZMod 7)[X]) := by
@@ -92,8 +97,8 @@ end Polynomial
 
 namespace TauCeti
 
-/-- The alternating-route certificate for `X⁵ + 20X - 16` checks, using primes `3` and `7`
-and the square root `32000` of its discriminant. -/
+/-- The alternating-route certificate for $`X^5 + 20X - 16` checks, using primes $`3` and $`7`
+and the square root $`32000` of its discriminant. -/
 @[simp] theorem QuinticCertificate.check_X_pow_five_add_twenty_mul_X_sub_sixteen :
     (QuinticCertificate.alternating 3 7 32000).check (X ^ 5 + 20 * X - 16) = true := by
   have : Fact (Nat.Prime 7) := ⟨by decide⟩
@@ -109,7 +114,7 @@ and the square root `32000` of its discriminant. -/
     discr_X_pow_five_add_twenty_mul_X_sub_sixteen,
     HasFactorDegrees.mk hgood7 factorDegrees_X_pow_five_add_twenty_mul_X_sub_sixteen_seven⟩
 
-/-- **`X⁵ + 20X - 16` has Galois label `5T4`.** -/
+/-- *$`X^5 + 20X - 16` has Galois label $`5T_4`.* -/
 theorem hasGaloisLabel_X_pow_five_add_twenty_mul_X_sub_sixteen :
     HasGaloisLabel ((X ^ 5 + 20 * X - 16 : ℤ[X]).map (Int.castRingHom ℚ))
       (⟨3, by simp⟩ : TransitiveGroupIndex 5) := by

@@ -11,68 +11,74 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LongExact
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²(G_K, μₙ)` is the `n`-torsion of the cohomological Brauer group
+# $`H^2(G_K, \mu_n)` is the $`n`-torsion of the cohomological Brauer group
 
-Let `K` be a field, `Kˢ` a separable closure, `G_K = AbsoluteGaloisGroup K`, and `n` a natural
-number invertible in `K`. The inclusion `μₙ ⊆ (Kˢ)ˣ` induces
+Let $`K` be a field, $`K^s` a separable closure, $`G_K` = {name}`Field.absoluteGaloisGroup` $`K`
+(the absolute Galois group of $`K`), and $`n` a natural number invertible in $`K`. The inclusion
+$`\mu_n \subseteq (K^s)^x` induces
 
-```text
+```
 H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ),
 ```
 
-and this map is injective with image the `n`-torsion of `H²(G_K, (Kˢ)ˣ)`. Both facts are read off
-the long exact sequence of the Kummer sequence `1 → μₙ → (Kˢ)ˣ → (Kˢ)ˣ → 1`
-(`TauCeti.kummerShortExact`):
+and this map is injective with image the $`n`-torsion of $`H^2(G_K, (K^s)^x)`. Both facts are read
+off the long exact sequence of the Kummer sequence $`1 \to \mu_n \to (K^s)^x \to (K^s)^x \to 1`
+({name}`TauCeti.kummerShortExact`):
 
-```text
+```
 H¹(G_K, (Kˢ)ˣ) →δ¹→ H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ) →n→ H²(G_K, (Kˢ)ˣ).
 ```
 
-* Injectivity is exactness at `H²(G_K, μₙ)` together with Hilbert 90,
-  `H¹(G_K, (Kˢ)ˣ) = 0` (`TauCeti.subsingleton_H1_unitsCoeff`).
-* The image is exactness at `H²(G_K, (Kˢ)ˣ)`, once the map induced by the `n`-th power map of
-  `(Kˢ)ˣ` is recognised as multiplication by `n` on `H²`
-  (`TauCeti.explicitCoeff2_kummerShortExact_proj`).
+* Injectivity is exactness at $`H^2(G_K, \mu_n)` together with Hilbert 90,
+  $`H^1(G_K, (K^s)^x) = 0` ({name}`TauCeti.subsingleton_H1_unitsCoeff`).
+* The image is exactness at $`H^2(G_K, (K^s)^x)`, once the map induced by the $`n`-th power map of
+  $`(K^s)^x` is recognised as multiplication by $`n` on $`H^2`
+  ({forward}`TauCeti.explicitCoeff2_kummerShortExact_proj`).
 
 The argument runs in the explicit low-degree model, where the long exact sequence lives, and the
-result is transported to Mathlib's `continuousCohomology 2` through the comparison
-`TauCeti.ContCohomology.explicitH2AddEquivContinuousCohomology` and its naturality in coefficient
-maps, `TauCeti.ContCohomology.explicitH2AddEquivContinuousCohomology_coeffMap`.
+result is transported to Mathlib's $`\operatorname{continuousCohomology}(2)` through the comparison
+{name}`TauCeti.ContCohomology.explicitH2AddEquivContinuousCohomology` and its naturality in
+coefficient maps, {name}`TauCeti.ContCohomology.explicitH2AddEquivContinuousCohomology_coeffMap`.
 
-This is how the `n`-torsion subgroup of the Brauer group is seen cohomologically: for a local field
-the local invariant identifies the `n`-torsion of `H²(G_K, (Kˢ)ˣ)` with `(1/n)ℤ/ℤ`, and composing
-with the injection here gives `H²(G_K, μₙ) ≃ ℤ/n`.
+This is how the $`n`-torsion subgroup of the Brauer group is seen cohomologically: for a local field
+the local invariant identifies the $`n`-torsion of $`H^2(G_K, (K^s)^x)` with
+$`(1/n)\mathbb{Z}/\mathbb{Z}`, and composing with the injection here gives
+$`H^2(G_K, \mu_n) \simeq \mathbb{Z}/n`.
 
 ## Main definitions
 
-* `TauCeti.kummerCoeffToUnits`: the inclusion `μₙ ⊆ (Kˢ)ˣ` as a morphism of canonical coefficient
-  objects.
-* `TauCeti.h2KummerToUnits`: the induced map `H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ)` on Mathlib's continuous
-  cohomology.
+* {forward}`TauCeti.kummerCoeffToUnits`: the inclusion $`\mu_n \subseteq (K^s)^x` as a morphism of
+  canonical coefficient objects.
+* {forward}`TauCeti.h2KummerToUnits`: the induced map $`H^2(G_K, \mu_n) \to H^2(G_K, (K^s)^x)` on
+  Mathlib's continuous cohomology.
 
 ## Main results
 
-* `TauCeti.explicitCoeff2_kummerShortExact_incl_injective` and
-  `TauCeti.mem_range_explicitCoeff2_kummerShortExact_incl_iff`: injectivity and the image, on the
-  explicit model.
-* `TauCeti.H2pi_kummerCoeff_eq_zero_iff`: a continuous `2`-cocycle into `μₙ` has zero class in
-  `H²(G_K, μₙ)` exactly when, read in `(Kˢ)ˣ`, it is a continuous `2`-coboundary.
-* `TauCeti.explicitCoeff2_kummerShortExact_restrict_incl_injective` and
-  `TauCeti.mem_range_explicitCoeff2_kummerShortExact_restrict_incl_iff`: the corresponding
+* {forward}`TauCeti.explicitCoeff2_kummerShortExact_incl_injective` and
+  {forward}`TauCeti.mem_range_explicitCoeff2_kummerShortExact_incl_iff`: injectivity and the image,
+  on the explicit model.
+* {forward}`TauCeti.H2pi_kummerCoeff_eq_zero_iff`: a continuous $`2`-cocycle into $`\mu_n` has zero
+  class in $`H^2(G_K, \mu_n)` exactly when, read in $`(K^s)^x`, it is a continuous $`2`-coboundary.
+* {forward}`TauCeti.explicitCoeff2_kummerShortExact_restrict_incl_injective` and
+  {forward}`TauCeti.mem_range_explicitCoeff2_kummerShortExact_restrict_incl_iff`: the corresponding
   statements for subgroups; injectivity requires the subgroup to be closed.
-* `TauCeti.H2pi_kummerCoeff_eq_zero_iff_of_isClosed`: the coboundary criterion for a closed
-  subgroup of `G_K`.
-* `TauCeti.explicitCor2_kummerCoeff_bijective_of_unitsCoeff_bijective`: bijectivity of
+* {forward}`TauCeti.H2pi_kummerCoeff_eq_zero_iff_of_isClosed`: the coboundary criterion for a closed
+  subgroup of $`G_K`.
+* {forward}`TauCeti.explicitCor2_kummerCoeff_bijective_of_unitsCoeff_bijective`: bijectivity of
   corestriction on roots-of-unity coefficients, assuming bijectivity on units coefficients.
-* `TauCeti.h2KummerToUnits_injective`: `H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ)` is injective.
-* `TauCeti.h2KummerToUnits_range`: its image is the `n`-torsion.
+* {forward}`TauCeti.h2KummerToUnits_injective`: $`H^2(G_K, \mu_n) \to H^2(G_K, (K^s)^x)` is
+  injective.
+* {forward}`TauCeti.h2KummerToUnits_range`: its image is the $`n`-torsion.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Theorem 2 and its proof.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1) and the
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Theorem 2 and its proof.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1) and the
   exact sequence following it.
 -/
 
@@ -92,9 +98,9 @@ section Explicit
 
 variable (K : Type u) [Field K] {n : ℕ} (hn : IsUnit (n : K))
 
-/-- The map on explicit `H²` induced by the `n`-th power map of `(Kˢ)ˣ` is multiplication by `n`:
-in additive notation the power map is `n • ·`, and a coefficient map acts on cocycles by
-postcomposition. -/
+/-- The map on explicit $`H^2` induced by the {lean}`n`-th power map of $`(K^s)^x` is multiplication
+by {lean}`n`: in additive notation the power map is $`n \cdot \cdot`, and a coefficient map acts on
+cocycles by postcomposition. -/
 @[simp]
 theorem explicitCoeff2_kummerShortExact_proj (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     explicitCoeff2 _ _ (kummerShortExact K n hn).projDistribMulActionHom
@@ -106,7 +112,7 @@ theorem explicitCoeff2_kummerShortExact_proj (x : H2 (AbsoluteGaloisGroup K) (Un
     refine (cocyclesMap2_apply _ _ _ _ _ _ _ _ c p.1 p.2).trans ?_
     simp [unitsCoeffPow_eq_nsmul]
 
-/-- **`H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ)` is injective**, on the explicit model. -/
+/-- *$`H^2(G_K, \mu_n) \to H^2(G_K, (K^s)^x)` is injective*, on the explicit model. -/
 theorem explicitCoeff2_kummerShortExact_incl_injective :
     Function.Injective (explicitCoeff2 _ _ (kummerShortExact K n hn).inclDistribMulActionHom
       continuous_of_discreteTopology) := by
@@ -119,10 +125,10 @@ theorem explicitCoeff2_kummerShortExact_incl_injective :
 
 include hn in
 variable {K} in
-/-- **A `2`-cocycle into `μₙ` bounds in `μₙ` exactly when it bounds in `(Kˢ)ˣ`.** For `n`
-invertible in `K`, a continuous `2`-cocycle `z : G_K × G_K → μₙ` has zero class in `H²(G_K, μₙ)`
-if and only if its composite with the inclusion `μₙ ⊆ (Kˢ)ˣ` is the coboundary of a continuous
-`1`-cochain `G_K → (Kˢ)ˣ`. -/
+/-- *A $`2`-cocycle into $`\mu_n` bounds in $`\mu_n` exactly when it bounds in $`(K^s)^x`.* For
+{lean}`n` invertible in {lean}`K`, a continuous $`2`-cocycle $`z : G_K \times G_K \to \mu_n` has
+zero class in $`H^2(G_K, \mu_n)` if and only if its composite with the inclusion
+$`\mu_n \subseteq (K^s)^x` is the coboundary of a continuous $`1`-cochain $`G_K \to (K^s)^x`. -/
 theorem H2pi_kummerCoeff_eq_zero_iff (z : Z2 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :
     (z : H2 (AbsoluteGaloisGroup K) (KummerCoeff K n)) = 0 ↔
       (fun q => kummerCoeffIncl K n ((z : _ × _ → KummerCoeff K n) q)) ∈
@@ -133,8 +139,8 @@ theorem H2pi_kummerCoeff_eq_zero_iff (z : Z2 (AbsoluteGaloisGroup K) (KummerCoef
   refine Iff.of_eq (congrArg (· ∈ B2 _ _) (funext fun ⟨g, h⟩ => ?_))
   simp [cochainsMap2_apply]
 
-/-- **The image of `H²(G_K, μₙ)` in `H²(G_K, (Kˢ)ˣ)` is the `n`-torsion**, on the explicit
-model. -/
+/-- *The image of $`H^2(G_K, \mu_n)` in $`H^2(G_K, (K^s)^x)` is the {lean}`n`-torsion*, on the
+explicit model. -/
 -- Not `@[simp]`: simplifying the explicit quotient's additive structure exceeds the simp
 -- linter's deterministic typeclass-synthesis budget. Use this theorem explicitly to rewrite
 -- image membership.
@@ -154,7 +160,7 @@ section Subgroup
 variable (K : Type u) [Field K] {n : ℕ} (hn : IsUnit (n : K))
   (U : Subgroup (AbsoluteGaloisGroup K))
 
-/-- The Kummer coefficient inclusion is injective on `H²` of every closed subgroup of `G_K`. -/
+/-- The Kummer coefficient inclusion is injective on $`H^2` of every closed subgroup of $`G_K`. -/
 theorem explicitCoeff2_kummerShortExact_restrict_incl_injective
     (hU : IsClosed (U : Set (AbsoluteGaloisGroup K))) :
     Function.Injective (explicitCoeff2 U (KummerCoeff K n)
@@ -171,10 +177,11 @@ theorem explicitCoeff2_kummerShortExact_restrict_incl_injective
 
 include hn in
 variable {K U} in
-/-- **A `2`-cocycle into `μₙ` bounds in `μₙ` exactly when it bounds in `(Kˢ)ˣ`**, for a closed
-subgroup `U` of `G_K`: for `n` invertible in `K`, a continuous `2`-cocycle `z : U × U → μₙ` has
-zero class in `H²(U, μₙ)` if and only if its composite with the inclusion `μₙ ⊆ (Kˢ)ˣ` is the
-coboundary of a continuous `1`-cochain `U → (Kˢ)ˣ`. -/
+/-- *A $`2`-cocycle into $`\mu_n` bounds in $`\mu_n` exactly when it bounds in $`(K^s)^x`*, for a
+closed subgroup {lean}`U` of $`G_K`: for {lean}`n` invertible in {lean}`K`, a continuous
+$`2`-cocycle $`z : U \times U \to \mu_n` has zero class in $`H^2(U, \mu_n)` if and only if its
+composite with the inclusion $`\mu_n \subseteq (K^s)^x` is the coboundary of a continuous
+$`1`-cochain $`U \to (K^s)^x`. -/
 theorem H2pi_kummerCoeff_eq_zero_iff_of_isClosed
     (hU : IsClosed (U : Set (AbsoluteGaloisGroup K))) (z : Z2 U (KummerCoeff K n)) :
     (z : H2 U (KummerCoeff K n)) = 0 ↔
@@ -186,8 +193,8 @@ theorem H2pi_kummerCoeff_eq_zero_iff_of_isClosed
   refine Iff.of_eq (congrArg (· ∈ B2 _ _) (funext fun ⟨g, h⟩ => ?_))
   simp [cochainsMap2_apply]
 
-/-- The image of the Kummer coefficient inclusion on `H²` of any subgroup of `G_K` is precisely
-its `n`-torsion. Unlike injectivity, this image statement does not require closedness. -/
+/-- The image of the Kummer coefficient inclusion on $`H^2` of any subgroup of $`G_K` is precisely
+its {lean}`n`-torsion. Unlike injectivity, this image statement does not require closedness. -/
 theorem mem_range_explicitCoeff2_kummerShortExact_restrict_incl_iff
     (x : H2 U (UnitsCoeff K)) :
     x ∈ (explicitCoeff2 U (KummerCoeff K n)
@@ -202,7 +209,7 @@ theorem mem_range_explicitCoeff2_kummerShortExact_restrict_incl_iff
 
 include hn
 
-/-- If corestriction on `H²` with units coefficients is bijective, so is corestriction
+/-- If corestriction on $`H^2` with units coefficients is bijective, so is corestriction
 with roots-of-unity coefficients, for every exponent invertible in the field. -/
 theorem explicitCor2_kummerCoeff_bijective_of_unitsCoeff_bijective [U.FiniteIndex]
     (hU : IsOpen (U : Set (AbsoluteGaloisGroup K)))
@@ -247,37 +254,40 @@ local instance {K : Type u} [Field K] : LocallyCompactSpace (AbsoluteGaloisGroup
 
 variable (K : Type u) [Field K] (n : ℕ)
 
-/-- The inclusion `μₙ ⊆ (Kˢ)ˣ` as a morphism of canonical coefficient objects over `G_K`. -/
+/-- The inclusion $`\mu_n \subseteq (K^s)^x` as a morphism of canonical coefficient objects over
+$`G_K`. -/
 def kummerCoeffToUnits :
     ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K n) ⟶
       ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
   ofDiscreteModuleMap (kummerCoeffIncl K n).toIntLinearMap (kummerCoeffIncl_equivariant K n)
 
-/-- The morphism `kummerCoeffToUnits` is the inclusion `μₙ ⊆ (Kˢ)ˣ` on elements. -/
+/-- The morphism {name}`kummerCoeffToUnits` is the inclusion $`\mu_n \subseteq (K^s)^x` on elements.
+-/
 @[simp]
 theorem kummerCoeffToUnits_hom_apply (x : KummerCoeff K n) :
     (kummerCoeffToUnits K n).hom x = kummerCoeffIncl K n x :=
   (rfl)
 
-/-- **The map `H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ)`** induced by the inclusion `μₙ ⊆ (Kˢ)ˣ`, on Mathlib's
-continuous cohomology. It is how the `n`-torsion subgroup of `H²` sits inside the cohomological
-Brauer group: injective (`TauCeti.h2KummerToUnits_injective`) with image the `n`-torsion
-(`TauCeti.h2KummerToUnits_range`) when `n` is invertible in `K`. -/
+/-- *The map $`H^2(G_K, \mu_n) \to H^2(G_K, (K^s)^x)`* induced by the inclusion
+$`\mu_n \subseteq (K^s)^x`, on Mathlib's continuous cohomology. It is how the {lean}`n`-torsion
+subgroup of $`H^2` sits inside the cohomological Brauer group: injective
+({forward}`TauCeti.h2KummerToUnits_injective`) with image the {lean}`n`-torsion
+({forward}`TauCeti.h2KummerToUnits_range`) when {lean}`n` is invertible in {lean}`K`. -/
 def h2KummerToUnits :
     continuousCohomology 2 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K n)) ⟶
       continuousCohomology 2 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K)) :=
   ContinuousCohomology.coeffMap (kummerCoeffToUnits K n) 2
 
-/-- The defining equation of `h2KummerToUnits`: it is the coefficient map of the inclusion
-`kummerCoeffToUnits K n`. -/
+/-- The defining equation of {name}`h2KummerToUnits`: it is the coefficient map of the inclusion
+{lean}`kummerCoeffToUnits K n`. -/
 theorem h2KummerToUnits_def :
     h2KummerToUnits K n = ContinuousCohomology.coeffMap (kummerCoeffToUnits K n) 2 :=
   (rfl)
 
 variable {K n}
 
-/-- The comparison with the explicit model carries the explicit coefficient map of `μₙ ⊆ (Kˢ)ˣ` to
-`h2KummerToUnits`. -/
+/-- The comparison with the explicit model carries the explicit coefficient map of
+$`\mu_n \subseteq (K^s)^x` to {name}`h2KummerToUnits`. -/
 theorem h2KummerToUnits_explicitH2AddEquivContinuousCohomology
     (x : H2 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :
     (h2KummerToUnits K n).hom (explicitH2AddEquivContinuousCohomology _ _ x) =
@@ -287,7 +297,8 @@ theorem h2KummerToUnits_explicitH2AddEquivContinuousCohomology
     explicitH2AddEquivContinuousCohomology_coeffMap
       (AbsoluteGaloisGroup K) (KummerCoeff K n) (UnitsCoeff K) (kummerCoeffInclHom K n) x
 
-/-- **`H²(G_K, μₙ) → H²(G_K, (Kˢ)ˣ)` is injective** for `n` invertible in `K`. -/
+/-- *$`H^2(G_K, \mu_n) \to H^2(G_K, (K^s)^x)` is injective* for {lean}`n` invertible in {lean}`K`.
+-/
 theorem h2KummerToUnits_injective (hn : IsUnit (n : K)) :
     Function.Injective (h2KummerToUnits K n).hom := by
   intro x y hxy
@@ -300,8 +311,8 @@ theorem h2KummerToUnits_injective (hn : IsUnit (n : K)) :
   simpa only [kummerShortExact_inclDistribMulActionHom] using
     (explicitH2AddEquivContinuousCohomology _ _).injective hxy
 
-/-- **The image of `H²(G_K, μₙ)` in `H²(G_K, (Kˢ)ˣ)` is the `n`-torsion** for `n` invertible in
-`K`. -/
+/-- *The image of $`H^2(G_K, \mu_n)` in $`H^2(G_K, (K^s)^x)` is the {lean}`n`-torsion* for {lean}`n`
+invertible in {lean}`K`. -/
 -- Not `@[simp]`: the invertibility witness does not occur in the left-hand side, so the simplifier
 -- cannot infer it and the rule would never apply.
 theorem h2KummerToUnits_range (hn : IsUnit (n : K))

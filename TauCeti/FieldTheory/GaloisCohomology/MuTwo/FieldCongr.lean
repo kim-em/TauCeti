@@ -8,42 +8,49 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.Congr
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Cup
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mod-two Kummer classes of isomorphic fields
 
-Let `e : K ≃+* L` be an isomorphism of fields in which `2` is invertible, with `K` and `L` in
-independent universes; the main example is `K ≃+* ULift K`. The isomorphism induces the
-continuous equivalence `e.absoluteGaloisGroupCongr : G_L ≃ₜ* G_K` of absolute Galois groups,
-conjugation through the chosen identification `e.separableClosureCongr` of separable closures,
-and hence the transports `TauCeti.trivialF2Map1Equiv` of `H¹(-, 𝔽₂)` and
-`TauCeti.trivialF2Map2Equiv` of `H²(-, 𝔽₂)`. This file proves that these transports carry Kummer
-classes, and cup products of Kummer classes, to the corresponding classes of `L`:
+Let $`e : K \simeq_{+*} L` be an isomorphism of fields in which $`2` is invertible, with $`K` and
+$`L` in independent universes; the main example is $`K \simeq_{+*} \operatorname{ULift}(K)`. The
+isomorphism induces the continuous equivalence
+{name (full := RingEquiv.absoluteGaloisGroupCongr)}`absoluteGaloisGroupCongr` of absolute Galois
+groups, a continuous group isomorphism $`G_L \simeq_{\mathrm{t}*} G_K`, conjugation through the
+chosen identification {name (full := RingEquiv.separableClosureCongr)}`separableClosureCongr` of
+separable closures, and hence the transports {name}`TauCeti.trivialF2Map1Equiv` of
+$`H^1(-, \mathbb{F}_2)` and {name}`TauCeti.trivialF2Map2Equiv` of $`H^2(-, \mathbb{F}_2)`. This file
+proves that these transports carry Kummer classes, and cup products of Kummer classes, to the
+corresponding classes of $`L`:
 
-```text
+```
 trivialF2Map1Equiv e.absoluteGaloisGroupCongr (a) = (e a),
 trivialF2Map2Equiv e.absoluteGaloisGroupCongr ((a) ⌣ (b)) = (e a) ⌣ (e b),
 ```
 
-for `a, b ∈ Kˣ`. On explicit cocycles the first is the observation that if `α² = a` in `Kˢ`,
-then the image `β` of `α` in `Lˢ` is a square root of `e a`, and `g ∈ G_L` fixes `β` exactly when
-its conjugate in `G_K` fixes `α`, so the two `𝔽₂`-valued Kummer cocycles correspond under the
-compatible pair. The second is then a `simp` consequence, because the transports intertwine
-cup products (`TauCeti.trivialF2Map2Equiv_cup_one_one`); examples at the end of the file record
-it for Kummer classes and for the Kummer cup pairing `TauCeti.kummerCup`.
+for $`a, b \in K^x`. On explicit cocycles the first is the observation that if $`\alpha^2 = a` in
+$`K^s`, then the image $`\beta` of $`\alpha` in $`L^s` is a square root of $`e(a)`, and $`g \in G_L`
+fixes $`\beta` exactly when its conjugate in $`G_K` fixes $`\alpha`, so the two
+$`\mathbb{F}_2`-valued Kummer cocycles correspond under the compatible pair. The second is then a
+{tactic}`simp` consequence, because the transports intertwine cup products
+({name}`TauCeti.trivialF2Map2Equiv_cup_one_one`); examples at the end of the file record it for
+Kummer classes and for the Kummer cup pairing {name}`TauCeti.kummerCup`.
 
 ## Main results
 
-* `RingEquiv.trivialF2Map1Equiv_kummerClass`: transport along a field isomorphism sends the Kummer
-  class of `a` to the Kummer class of `e a`.
-* `RingEquiv.trivialF2Map1Equiv_symm_kummerClass`: the inverse transport sends the Kummer class
-  of `b ∈ Lˣ` to the Kummer class of `e⁻¹ b`.
-* `RingEquiv.trivialF2Map1Equiv_kummerSquareClassEquiv`: the square-class form, through the
-  pushforward `RingHom.squareClassMap` of square classes.
+* {forward}`RingEquiv.trivialF2Map1Equiv_kummerClass`: transport along a field isomorphism sends the
+  Kummer class of $`a` to the Kummer class of $`e(a)`.
+* {forward}`RingEquiv.trivialF2Map1Equiv_symm_kummerClass`: the inverse transport sends the Kummer
+  class of $`b \in L^x` to the Kummer class of $`e^{-1} b`.
+* {forward}`RingEquiv.trivialF2Map1Equiv_kummerSquareClassEquiv`: the square-class form, through the
+  pushforward {name}`RingHom.squareClassMap` of square classes.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §5 and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §5 and
   Ch. VI, §2: compatible pairs, and the Kummer sequence (6.2.1).
 -/
 
@@ -59,8 +66,8 @@ variable {K : Type u} {L : Type v} [Field K] [Field L]
 
 attribute [local instance] TopRep.distribMulAction locallyCompactSpace_absoluteGaloisGroup
 
-/-- A square root of `a` in `Kˢ` is carried by the chosen identification of separable closures to
-a square root of `e a` in `Lˢ`. -/
+/-- A square root of {lean}`a` in $`K^s` is carried by the chosen identification of separable
+closures to a square root of {lean}`e a` in $`L^s`. -/
 private theorem units_map_separableClosureCongr_symm_pow (e : K ≃+* L) {a : Kˣ}
     {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
@@ -71,8 +78,8 @@ private theorem units_map_separableClosureCongr_symm_pow (e : K ≃+* L) {a : K�
   ext
   simp
 
-/-- An automorphism of `Lˢ` fixes the transported square root exactly when its conjugate in
-`G_K` fixes the original one. -/
+/-- An automorphism of $`L^s` fixes the transported square root exactly when its conjugate in
+$`G_K` fixes the original one. -/
 private theorem absoluteGaloisGroupCongr_smul_eq_iff (e : K ≃+* L) (g : AbsoluteGaloisGroup L)
     (α : (SeparableClosure K)ˣ) :
     e.absoluteGaloisGroupCongr g • α = α ↔
@@ -84,8 +91,9 @@ private theorem absoluteGaloisGroupCongr_smul_eq_iff (e : K ≃+* L) (g : Absolu
 
 variable [Invertible (2 : K)] [Invertible (2 : L)]
 
-/-- **The mod-two Kummer cocycles of a square root and of its transport correspond** under the
-compatible pair of `e.absoluteGaloisGroupCongr` and the identity of `𝔽₂`. -/
+/-- *The mod-two Kummer cocycles of a square root and of its transport correspond* under the
+compatible pair of {lean}`(absoluteGaloisGroupCongr : K ≃+* L → _)` and the identity of
+$`\mathbb{F}_2`. -/
 private theorem cocyclesMap1_kummerCocycleModTwo (e : K ≃+* L) {a : Kˣ}
     {α : (SeparableClosure K)ˣ}
     (hα : α ^ 2 = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a) :
@@ -108,9 +116,10 @@ private theorem cocyclesMap1_kummerCocycleModTwo (e : K ≃+* L) {a : Kˣ}
   · exact absurd ((absoluteGaloisGroupCongr_smul_eq_iff e g α).mpr h₂) h₁
   · rfl
 
-/-- **Kummer classes are natural in field isomorphisms**: for `e : K ≃+* L` with `K` and `L` in
-independent universes, transport of `H¹(-, 𝔽₂)` along `G_L ≃ G_K` sends the Kummer class
-`(a) ∈ H¹(G_K, 𝔽₂)` to the Kummer class `(e a) ∈ H¹(G_L, 𝔽₂)`. -/
+/-- *Kummer classes are natural in field isomorphisms*: for {lean}`e : K ≃+* L` with {lean}`K` and
+{lean}`L` in independent universes, transport of $`H^1(-, \mathbb{F}_2)` along $`G_L \simeq G_K`
+sends the Kummer class $`(a) \in H^1(G_K, \mathbb{F}_2)` to the Kummer class
+$`(e a) \in H^1(G_L, \mathbb{F}_2)`. -/
 @[simp]
 theorem trivialF2Map1Equiv_kummerClass (e : K ≃+* L) (a : Kˣ) :
     trivialF2Map1Equiv e.absoluteGaloisGroupCongr (kummerClass a) =
@@ -123,8 +132,8 @@ theorem trivialF2Map1Equiv_kummerClass (e : K ≃+* L) (a : Kˣ) :
     kummerCocycleModTwoClass_def, kummerCocycleModTwoClass_def, explicitMap1_mk,
     cocyclesMap1_kummerCocycleModTwo]
 
-/-- The inverse transport of `H¹(-, 𝔽₂)` sends the Kummer class of `b ∈ Lˣ` to the Kummer class
-of `e⁻¹ b ∈ Kˣ`. -/
+/-- The inverse transport of $`H^1(-, \mathbb{F}_2)` sends the Kummer class of $`b \in L^x` to the
+Kummer class of $`e^{-1} b \in K^x`. -/
 @[simp]
 theorem trivialF2Map1Equiv_symm_kummerClass (e : K ≃+* L) (b : Lˣ) :
     trivialF2Map1Equiv e.absoluteGaloisGroupCongr.symm (kummerClass b) =
@@ -134,8 +143,9 @@ theorem trivialF2Map1Equiv_symm_kummerClass (e : K ≃+* L) (b : Lˣ) :
   ext
   simp
 
-/-- **The Kummer isomorphism on square classes is natural in field isomorphisms**: transport of
-`H¹(-, 𝔽₂)` along `G_L ≃ G_K` corresponds to pushforward of square classes along `e`. -/
+/-- *The Kummer isomorphism on square classes is natural in field isomorphisms*: transport of
+$`H^1(-, \mathbb{F}_2)` along $`G_L \simeq G_K` corresponds to pushforward of square classes along
+{lean}`e`. -/
 @[simp]
 theorem trivialF2Map1Equiv_kummerSquareClassEquiv (e : K ≃+* L) (x : SquareClassGroup K) :
     trivialF2Map1Equiv e.absoluteGaloisGroupCongr (kummerSquareClassEquiv K x) =
@@ -144,11 +154,11 @@ theorem trivialF2Map1Equiv_kummerSquareClassEquiv (e : K ≃+* L) (x : SquareCla
     kummerSquareClassEquiv_squareClass, kummerSquareClassEquiv_squareClass,
     trivialF2Map1Equiv_kummerClass, RingHom.toMonoidHom_eq_coe]
 
-/-! Cup products of Kummer classes are natural in field isomorphisms: `simp` sends
-`(a) ⌣ (b)` to `(e a) ⌣ (e b)` through `TauCeti.trivialF2Map2Equiv_cup_one_one` and
-`RingEquiv.trivialF2Map1Equiv_kummerClass`, and likewise for the Kummer cup pairing
-`TauCeti.kummerCup` on square classes through `TauCeti.kummerCup_apply` and
-`RingEquiv.trivialF2Map1Equiv_kummerSquareClassEquiv`. -/
+/-! Cup products of Kummer classes are natural in field isomorphisms: {tactic}`simp` sends
+$`(a) \smile (b)` to $`(e(a)) \smile (e(b))` through {name}`TauCeti.trivialF2Map2Equiv_cup_one_one`
+and {forward}`RingEquiv.trivialF2Map1Equiv_kummerClass`, and likewise for the Kummer cup pairing
+{name}`TauCeti.kummerCup` on square classes through {name}`TauCeti.kummerCup_apply` and
+{forward}`RingEquiv.trivialF2Map1Equiv_kummerSquareClassEquiv`. -/
 
 example (e : K ≃+* L) (a b : Kˣ) :
     trivialF2Map2Equiv e.absoluteGaloisGroupCongr

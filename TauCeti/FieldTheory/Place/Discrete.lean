@@ -15,6 +15,9 @@ import TauCeti.RingTheory.Valuation.Approximation
 import TauCeti.RingTheory.Valuation.Discrete.Basic
 import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import TauCeti.RingTheory.Valuation.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete places and prescribed orders
@@ -22,20 +25,20 @@ import TauCeti.RingTheory.Valuation.Surjective
 At a nonarchimedean place, the nonzero values of a representative form a discrete
 subgroup of the positive reals exactly when the valuation subring is a discrete
 valuation ring. The group depends on the representative, but the normalized integer
-order on `Kˣ` depends only on the place.
+order on $`K^x` depends only on the place.
 
-* `TauCeti.Field.Place.valuation` is the unique surjective `ℤᵐ⁰`-valued valuation
-  with the given valuation ring. We use `Valuation.discreteNormalization` on the
+* {forward}`TauCeti.Field.Place.valuation` is the unique surjective $`\mathbb{Z}^{m0}`-valued
+  valuation with the given valuation ring. We use {name}`Valuation.discreteNormalization` on the
   valuation of the ring itself.
-* `TauCeti.Field.Place.ord` uses the sign convention of `Valuation.ord`: a generator
+* {forward}`TauCeti.Field.Place.ord` uses the sign convention of {name}`Valuation.ord`: a generator
   of the maximal ideal has order one. Its domain excludes zero.
-* `TauCeti.Field.Place.exists_forall_ord_eq` is weak approximation for orders.
-  It transports `Valuation.exists_forall_sub_eq_exp` to distinct discrete places.
+* {forward}`TauCeti.Field.Place.exists_forall_ord_eq` is weak approximation for orders.
+  It transports {name}`Valuation.exists_forall_sub_eq_exp` to distinct discrete places.
   No assumption on the residue fields or on the characteristic is needed.
 
 ## References
 
-* J. W. S. Cassels, *Global fields*, in Cassels–Fröhlich, Algebraic Number Theory,
+* J. W. S. Cassels, _Global fields_, in Cassels–Fröhlich, Algebraic Number Theory,
   Chapter II, §§1–4 and §6.
 -/
 
@@ -49,7 +52,7 @@ open scoped WithZero
 
 variable {K : Type*} [Field K] {v w : Place K}
 
-/-- A **discrete place** is a nonarchimedean place with a gap below one in the
+/-- A *discrete place* is a nonarchimedean place with a gap below one in the
 values of a representative. -/
 structure IsDiscrete (v : Place K) : Prop where
   /-- The place is nonarchimedean. -/
@@ -112,7 +115,7 @@ theorem valuationSubring_valuation :
     ValuationSubring.valuationSubring_valuation]
 
 /-- Among surjective valuations the valuation ring characterizes the normalized valuation.
-This compares it directly with any other normalization taking values in `ℤᵐ⁰`. -/
+This compares it directly with any other normalization taking values in $`\mathbb{Z}^{m0}`. -/
 theorem valuation_eq_iff {u : Valuation K ℤᵐ⁰} (hu : Function.Surjective u) :
     v.valuation hv = u ↔ v.valuationSubring hv.not_isArchimedean = u.valuationSubring := by
   rw [← valuationSubring_valuation hv, ← Valuation.isEquiv_iff_valuationSubring]
@@ -136,7 +139,7 @@ def ord (v : Place K) (hv : v.IsDiscrete) (x : Kˣ) : ℤ :=
 /-- The order is the additive order of the normalized valuation. -/
 theorem ord_def (x : Kˣ) : v.ord hv x = (v.valuation hv).ord (x : K) := (rfl)
 
-/-- The order is `n` exactly at elements of valuation `exp (-n)`. -/
+/-- The order is {lean}`n` exactly at elements of valuation $`\exp (-n)`. -/
 theorem ord_eq_iff_valuation_eq_exp_neg {x : Kˣ} {n : ℤ} :
     v.ord hv x = n ↔ v.valuation hv x = WithZero.exp (-n) := by
   rw [ord_def, Valuation.ord_eq_iff_valuation_eq_exp_neg _ (by simp)]
@@ -206,7 +209,7 @@ theorem maximalIdeal_eq_span_iff_ord_eq_one (π : v.valuationSubring hv.not_isAr
     Valuation.isUniformizer_iff_ord_eq_one_of_valueGroup_eq_top (v.valuation hv)
       ((v.valuation hv).valueGroup_eq_top_of_surjective (valuation_surjective hv))]
 
-/-- **Weak approximation with prescribed orders.** Given finitely many distinct discrete
+/-- *Weak approximation with prescribed orders.* Given finitely many distinct discrete
 places and an integer at each, a single nonzero field element has all the prescribed orders. -/
 theorem exists_forall_ord_eq {ι : Type*} [Finite ι] (v : ι → Place K)
     (hinj : Function.Injective v) (hv : ∀ i, (v i).IsDiscrete) (n : ι → ℤ) :

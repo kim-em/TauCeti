@@ -9,27 +9,32 @@ public import TauCeti.GameTheory.FairDivision.CutSet
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Measure.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proportional division of the cake
 
-For `n + 1` measures on `ℝ`, each finite on the cake `[0, 1)` and without atoms there, the cake can
-be cut into `n + 1` intervals and the intervals handed out so that every player receives a piece
-worth at least `1 / (n + 1)` of its value of the whole cake. The measures need not be probability
-measures nor positive on intervals.
+For $`n + 1` measures on $`\mathbb{R}`, each finite on the cake $`[0, 1)` and without atoms there,
+the cake can be cut into $`n + 1` intervals and the intervals handed out so that every player
+receives a piece worth at least $`1 / (n + 1)` of its value of the whole cake. The measures need not
+be probability measures nor positive on intervals.
 
-The proof is the moving-knife procedure. On the remaining cake `[a, 1)` with `r` remaining players,
-every player marks the point `s` with `r * μ [a, s) = μ [a, 1)` (by the intermediate value
-theorem for the continuous function `t ↦ μ [a, t)`); a player with the leftmost mark takes
-`[a, s)`, and every other player values the rest `[s, 1)` at least `(r - 1) / r` of `[a, 1)`.
+The proof is the moving-knife procedure. On the remaining cake $`[a, 1)` with $`r` remaining
+players, every player marks the point $`s` with $`r \cdot \mu [a, s) = \mu [a, 1)` (by the
+intermediate value theorem for the continuous function $`t \mapsto \mu [a, t)`); a player with the
+leftmost mark takes $`[a, s)`, and every other player values the rest $`[s, 1)` at least
+$`(r - 1) / r` of $`[a, 1)`.
 
 ## Main results
 
-* `TauCeti.FairDivision.exists_proportional_intervals`: proportional division into intervals.
+* {forward}`TauCeti.FairDivision.exists_proportional_intervals`: proportional division into
+  intervals.
 
 ## References
 
-* A. R. Karlin and Y. Peres, *Game Theory, Alive*, American Mathematical Society, 2017,
+* A. R. Karlin and Y. Peres, _Game Theory, Alive_, American Mathematical Society, 2017,
   Definition 11.1.1 and Lemma 11.1.4, p. 194.
 -/
 
@@ -42,10 +47,10 @@ open scoped ENNReal
 
 namespace TauCeti.FairDivision
 
-/-- The statement proved by the moving-knife induction for `n + 1` players on the cake `[a, 1)`:
-the cake can be cut into `n + 1` consecutive intervals of nonnegative lengths `x`, starting at `a`,
-and assigned by a permutation so that every player receives at least `1 / (n + 1)` of its value of
-`[a, 1)`. -/
+/-- The statement proved by the moving-knife induction for $`n + 1` players on the cake $`[a, 1)`:
+the cake can be cut into $`n + 1` consecutive intervals of nonnegative lengths $`x`, starting at
+$`a`, and assigned by a permutation so that every player receives at least $`1 / (n + 1)` of its
+value of $`[a, 1)`. -/
 private def ProportionalOn (n : ℕ) : Prop :=
   ∀ a : ℝ, a ≤ 1 → ∀ μ : Fin (n + 1) → Measure ℝ, (∀ p, μ p (Ico a 1) ≠ ∞) →
     (∀ p, ∀ t ∈ Ico a 1, μ p {t} = 0) →
@@ -112,9 +117,9 @@ private theorem proportionalOn (n : ℕ) : ProportionalOn n := by
             by gcongr; exact hp₀ _ (Finset.mem_univ _)
         _ = μ (p₀.succAbove i) (Ico a 1) := by rw [hsμ, ENNReal.mul_div_cancel hK0 hKt]
 
-/-- **Proportional division into intervals.** For `n + 1` measures that are finite and have no
-atoms on `[0, 1)`, some cut-set and some assignment of its pieces give every player a piece worth
-at least `1 / (n + 1)` of that player's value of the whole cake. -/
+/-- *Proportional division into intervals.* For $`n + 1` measures that are finite and have no
+atoms on $`[0, 1)`, some cut-set and some assignment of its pieces give every player a piece worth
+at least $`1 / (n + 1)` of that player's value of the whole cake. -/
 theorem exists_proportional_intervals (n : ℕ) (μ : Fin (n + 1) → Measure ℝ)
     (hfin : ∀ p, μ p (Ico 0 1) ≠ ∞) (hatom : ∀ p, ∀ t ∈ Ico (0 : ℝ) 1, μ p {t} = 0) :
     ∃ x ∈ simplex (Fin (n + 1)), ∃ π : Equiv.Perm (Fin (n + 1)),

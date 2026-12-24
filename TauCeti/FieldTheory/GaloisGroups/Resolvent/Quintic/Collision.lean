@@ -13,37 +13,43 @@ import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.FieldTheory.GaloisGroups.Orbits
 import TauCeti.GroupTheory.Perm.Partition
 import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A collision in the quintic resolvent
 
-The quintic `X⁵ - X` is separable (with discriminant `-256`), while Dummit's sextic resolvent
-is `(X - 2)⁴ (X² + 16)` and is inseparable with rational root `2`. Its Galois image nevertheless
-lies in no conjugate of the Frobenius group `F₂₀`: complex conjugation fixes the roots `0, ±1`
-and exchanges `±i`, so it acts as a transposition, and `F₂₀` contains no transposition.
+The quintic $`X^5 - X` is separable (with discriminant $`-256`), while Dummit's sextic resolvent is
+$`(X - 2)^4 (X^2 + 16)` and is inseparable with rational root $`2`. Its Galois image nevertheless
+lies in no conjugate of the Frobenius group $`F_{20}`: complex conjugation fixes the roots
+$`0, \pm1` and exchanges $`\pm i`, so it acts as a transposition, and $`F_{20}` contains no
+transposition.
 
-So `X⁵ - X` satisfies every hypothesis of
-`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize` for the `F₂₀` specification,
-except separability of the specialized resolvent, and the conclusion fails. A rational root of
-the resolvent confines the Galois image to a conjugate of `F₂₀` only when the six orbit values
-are distinct, and separability of `f` does not ensure that: here the six values at the roots
-`0, 1, -1, i, -i` are `2`, four times, and `±4i`.
+So $`X^5 - X` satisfies every hypothesis of
+{name (scope := "TauCeti.FieldTheory.GaloisGroups.Resolvent.Root")}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize`
+for the $`F_{20}` specification, except separability of the specialized resolvent, and the
+conclusion fails. A rational root of the resolvent confines the Galois image to a conjugate of
+$`F_{20}` only when the six orbit values are distinct, and separability of $`f` does not ensure
+that: here the six values at the roots $`0, 1, -1, i, -i` are $`2`, four times, and $`\pm4i`.
 
 ## Main results
 
-* `TauCeti.discr_X_pow_five_sub_X`: the discriminant is `-256`.
-* `TauCeti.separable_X_pow_five_sub_X`: the quintic is separable over `ℚ`.
-* `TauCeti.resolventSextic_X_pow_five_sub_X`: the sextic is `(X - 2)⁴ (X² + 16)`.
-* `TauCeti.isRoot_resolventSextic_X_pow_five_sub_X`: `2` is an integral root.
-* `TauCeti.discr_resolventSextic_X_pow_five_sub_X`: the sextic has discriminant zero.
-* `TauCeti.not_separable_map_resolventSextic_X_pow_five_sub_X`: the sextic is inseparable over `ℚ`.
-* `TauCeti.not_resolventSeparationEvidence_quinticF20Spec_X_pow_five_sub_X`: the quintic has no
-  separation evidence for the `F₂₀` specification.
-* `TauCeti.isRoot_specialize_quinticF20Spec_X_pow_five_sub_X`: the `F₂₀` resolvent specialized
-  over `ℚ` has the root `2`.
-* `TauCeti.not_exists_le_map_conj_quinticF20Spec_X_pow_five_sub_X`: the Galois image of `X⁵ - X`
-  lies in no conjugate of `F₂₀`, for any splitting extension and any numbering of the roots.
-* `TauCeti.not_forall_exists_le_map_conj_of_isRoot_specialize_quinticF20Spec`: hence the
+* {forward}`TauCeti.discr_X_pow_five_sub_X`: the discriminant is $`-256`.
+* {forward}`TauCeti.separable_X_pow_five_sub_X`: the quintic is separable over $`\mathbb{Q}`.
+* {forward}`TauCeti.resolventSextic_X_pow_five_sub_X`: the sextic is $`(X - 2)^4 (X^2 + 16)`.
+* {forward}`TauCeti.isRoot_resolventSextic_X_pow_five_sub_X`: $`2` is an integral root.
+* {forward}`TauCeti.discr_resolventSextic_X_pow_five_sub_X`: the sextic has discriminant zero.
+* {forward}`TauCeti.not_separable_map_resolventSextic_X_pow_five_sub_X`: the sextic is inseparable
+  over $`\mathbb{Q}`.
+* {forward}`TauCeti.not_resolventSeparationEvidence_quinticF20Spec_X_pow_five_sub_X`: the quintic
+  has no separation evidence for the $`F_{20}` specification.
+* {forward}`TauCeti.isRoot_specialize_quinticF20Spec_X_pow_five_sub_X`: the $`F_{20}` resolvent
+  specialized over $`\mathbb{Q}` has the root $`2`.
+* {forward}`TauCeti.not_exists_le_map_conj_quinticF20Spec_X_pow_five_sub_X`: the Galois image of
+  $`X^5 - X` lies in no conjugate of $`F_{20}`, for any splitting extension and any numbering of the
+  roots.
+* {forward}`TauCeti.not_forall_exists_le_map_conj_of_isRoot_specialize_quinticF20Spec`: hence the
   resolvent criterion fails without its separability hypothesis on the specialized resolvent.
 -/
 
@@ -53,10 +59,11 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The polynomial `X⁵ - X` is monic over `ℤ`. -/
+/-- The polynomial $`X^5 - X` is monic over $`\mathbb{Z}`. -/
 theorem monic_X_pow_five_sub_X : (X ^ 5 - X : ℤ[X]).Monic := by monicity!
 
-/-- The discriminant of `X⁵ - X` is `-256`. Its nonzero value proves separability over `ℚ`. -/
+/-- The discriminant of $`X^5 - X` is $`-256`. Its nonzero value proves separability over
+$`\mathbb{Q}`. -/
 @[simp]
 theorem discr_X_pow_five_sub_X : (X ^ 5 - X : ℤ[X]).discr = -256 := by
   have h := monic_X_pow_five_sub_X.discr_map (Int.castRingHom ℂ)
@@ -73,14 +80,14 @@ theorem discr_X_pow_five_sub_X : (X ^ 5 - X : ℤ[X]).discr = -256 := by
   apply Int.cast_injective (α := ℂ)
   simpa using h.symm
 
-/-- The quintic `X⁵ - X` is separable over `ℚ`. -/
+/-- The quintic $`X^5 - X` is separable over $`\mathbb{Q}`. -/
 theorem separable_X_pow_five_sub_X : (X ^ 5 - X : ℚ[X]).Separable := by
   have hsep := (monic_X_pow_five_sub_X.discr_ne_zero_iff_separable_map ℚ).mp (by
     rw [discr_X_pow_five_sub_X]
     norm_num)
   simpa using hsep
 
-/-- Dummit's sextic of `X⁵ - X` has a quadruple root at `2` and two nonreal roots. -/
+/-- Dummit's sextic of $`X^5 - X` has a quadruple root at $`2` and two nonreal roots. -/
 @[simp]
 theorem resolventSextic_X_pow_five_sub_X :
     resolventSextic (X ^ 5 - X : ℤ[X]) = (X - 2) ^ 4 * (X ^ 2 + 16) := by
@@ -89,13 +96,13 @@ theorem resolventSextic_X_pow_five_sub_X :
   norm_num
   ring
 
-/-- The quintic `X⁵ - X` has `2` as an integral root of its sextic resolvent. -/
+/-- The quintic $`X^5 - X` has $`2` as an integral root of its sextic resolvent. -/
 theorem isRoot_resolventSextic_X_pow_five_sub_X :
     (resolventSextic (X ^ 5 - X : ℤ[X])).IsRoot 2 := by
   rw [resolventSextic_X_pow_five_sub_X]
   simp
 
-/-- The sextic resolvent of `X⁵ - X` has discriminant zero. -/
+/-- The sextic resolvent of $`X^5 - X` has discriminant zero. -/
 theorem discr_resolventSextic_X_pow_five_sub_X :
     (resolventSextic (X ^ 5 - X : ℤ[X])).discr = 0 := by
   by_contra h
@@ -110,8 +117,8 @@ theorem discr_resolventSextic_X_pow_five_sub_X :
   exact absurd (hsep.of_mul_left.of_pow (not_isUnit_X_sub_C (2 : ℚ)) (by decide)).2
     (by norm_num)
 
-/-- The specialized sextic of `X⁵ - X` over `ℚ` is inseparable, despite the quintic having
-distinct roots. -/
+/-- The specialized sextic of $`X^5 - X` over $`\mathbb{Q}` is inseparable, despite the quintic
+having distinct roots. -/
 theorem not_separable_map_resolventSextic_X_pow_five_sub_X :
     ¬ (Polynomial.Separable
       ((resolventSextic (X ^ 5 - X : ℤ[X])).map (Int.castRingHom ℚ))) := by
@@ -119,8 +126,8 @@ theorem not_separable_map_resolventSextic_X_pow_five_sub_X :
   exact ((monic_resolventSextic _).discr_ne_zero_iff_separable_map ℚ).mpr hsep
     discr_resolventSextic_X_pow_five_sub_X
 
-/-- The separable quintic `X⁵ - X` does not carry separation evidence for the `F₂₀` resolvent:
-four symbolic orbit values collide at the rational root `2`. -/
+/-- The separable quintic $`X^5 - X` does not carry separation evidence for the $`F_{20}` resolvent:
+four symbolic orbit values collide at the rational root $`2`. -/
 theorem not_resolventSeparationEvidence_quinticF20Spec_X_pow_five_sub_X :
     ¬ ResolventSeparationEvidence quinticF20Spec (X ^ 5 - X : ℚ[X]) := by
   intro h
@@ -128,7 +135,7 @@ theorem not_resolventSeparationEvidence_quinticF20Spec_X_pow_five_sub_X :
   rw [resolventSextic_def, ResolventSpec.specialize_map]
   simpa using h.specializationSeparated
 
-/-- The `F₂₀` resolvent of `X⁵ - X`, specialized over `ℚ`, has the root `2`. -/
+/-- The $`F_{20}` resolvent of $`X^5 - X`, specialized over $`\mathbb{Q}`, has the root $`2`. -/
 theorem isRoot_specialize_quinticF20Spec_X_pow_five_sub_X :
     (quinticF20Spec.specialize ℚ (X ^ 5 - X : ℚ[X])).IsRoot 2 := by
   have h := isRoot_resolventSextic_X_pow_five_sub_X.map (f := Int.castRingHom ℚ)
@@ -137,19 +144,19 @@ theorem isRoot_specialize_quinticF20Spec_X_pow_five_sub_X :
 
 attribute [local instance] Gal.splits_ℚ_ℂ
 
-/-- `i` is a root of `X⁵ - X` in `ℂ`. -/
+/-- $`i` is a root of $`X^5 - X` in $`\mathbb{C}`. -/
 private theorem I_mem_rootSet_X_pow_five_sub_X : Complex.I ∈ (X ^ 5 - X : ℚ[X]).rootSet ℂ := by
   rw [mem_rootSet_of_ne separable_X_pow_five_sub_X.ne_zero]
   simp [pow_succ, Complex.I_mul_I]
 
-/-- `-i` is a root of `X⁵ - X` in `ℂ`. -/
+/-- $`-i` is a root of $`X^5 - X` in $`\mathbb{C}`. -/
 private theorem neg_I_mem_rootSet_X_pow_five_sub_X :
     -Complex.I ∈ (X ^ 5 - X : ℚ[X]).rootSet ℂ := by
   rw [mem_rootSet_of_ne separable_X_pow_five_sub_X.ne_zero]
   simp [pow_succ, Complex.I_mul_I]
 
-/-- Complex conjugation acts on the roots `0, ±1, ±i` of `X⁵ - X` in `ℂ` as the transposition of
-`i` and `-i`. -/
+/-- Complex conjugation acts on the roots $`0, \pm1, \pm i` of $`X^5 - X` in $`\mathbb{C}` as the
+transposition of $`i` and $`-i`. -/
 private theorem galActionHom_conj_X_pow_five_sub_X :
     Gal.galActionHom (X ^ 5 - X : ℚ[X]) ℂ
         (Gal.restrict _ ℂ (Complex.conjAe.restrictScalars ℚ)) =
@@ -168,14 +175,15 @@ private theorem galActionHom_conj_X_pow_five_sub_X :
   fin_cases i <;>
     simp [Equiv.swap_apply_def, Complex.ext_iff, Complex.conj_I]
 
-/-- **The collision is not a containment.** The Galois image of `X⁵ - X` over `ℚ`, in any
+/-- *The collision is not a containment.* The Galois image of $`X^5 - X` over $`\mathbb{Q}`, in any
 splitting extension and through any numbering of its roots, lies in no conjugate of the Frobenius
-group `F₂₀`.
+group $`F_{20}`.
 
-By `TauCeti.isRoot_specialize_quinticF20Spec_X_pow_five_sub_X`, the specialized `F₂₀` resolvent
-nevertheless has the root `2` in `ℚ`. As `X⁵ - X` is monic and separable of degree five, this
-shows that `TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize` fails without its
-hypothesis that the specialized resolvent is separable. -/
+By {name}`TauCeti.isRoot_specialize_quinticF20Spec_X_pow_five_sub_X`, the specialized $`F_{20}`
+resolvent nevertheless has the root $`2` in $`\mathbb{Q}`. As $`X^5 - X` is monic and separable of
+degree five, this shows that
+{name (scope := "TauCeti.FieldTheory.GaloisGroups.Resolvent.Root")}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize`
+fails without its hypothesis that the specialized resolvent is separable. -/
 theorem not_exists_le_map_conj_quinticF20Spec_X_pow_five_sub_X {E : Type*} [Field E]
     [Algebra ℚ E] [Fact (((X ^ 5 - X : ℚ[X])).map (algebraMap ℚ E)).Splits]
     (e : (X ^ 5 - X : ℚ[X]).rootSet E ≃ Fin 5) :
@@ -201,11 +209,12 @@ theorem not_exists_le_map_conj_quinticF20Spec_X_pow_five_sub_X {E : Type*} [Fiel
     Equiv.Perm.card_supportFinset_swap]
   norm_num [Subtype.ext_iff, Complex.ext_iff]
 
-/-- **The separability hypothesis on the resolvent cannot be dropped.** For the `F₂₀`
+/-- *The separability hypothesis on the resolvent cannot be dropped.* For the $`F_{20}`
 specification, a rational root of the specialized resolvent of a monic separable quintic over
-`ℚ` does not in general confine the Galois image to a conjugate of `F₂₀`: `X⁵ - X` is a
-counterexample. This is `TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize` with
-its separability hypothesis on the specialized resolvent removed. -/
+$`\mathbb{Q}` does not in general confine the Galois image to a conjugate of $`F_{20}`: $`X^5 - X`
+is a counterexample. This is
+{name (scope := "TauCeti.FieldTheory.GaloisGroups.Resolvent.Root")}`TauCeti.ResolventSpec.exists_le_map_conj_of_isRoot_specialize`
+with its separability hypothesis on the specialized resolvent removed. -/
 theorem not_forall_exists_le_map_conj_of_isRoot_specialize_quinticF20Spec :
     ¬ ∀ f : ℚ[X], f.Monic → f.natDegree = 5 →
       ∀ e : f.rootSet ℂ ≃ Fin 5, ∀ a : ℚ, (quinticF20Spec.specialize ℚ f).IsRoot a →

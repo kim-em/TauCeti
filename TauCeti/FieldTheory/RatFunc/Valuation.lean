@@ -8,21 +8,23 @@ module
 public import Mathlib.FieldTheory.RatFunc.Valuation
 import TauCeti.RingTheory.Valuation.Discrete.Order
 
+set_option doc.verso true
+
 /-!
 # The valuation at infinity on rational functions
 
-A polynomial has valuation at infinity less than `exp n` exactly when its degree is less than
-`n`; this turns `O(T^n)` bounds on rational functions into degree bounds on polynomials.
+A polynomial has valuation at infinity less than $`\exp n` exactly when its degree is less than
+$`n`; this turns $`O(T^n)` bounds on rational functions into degree bounds on polynomials.
 
-The variable `X` is not an `n`-th power in `K(X)` for `n > 1`: its order at infinity is `-1`,
-whereas the order of an `n`-th power is divisible by `n`. This supplies non-power coefficients
+The variable $`X` is not an $`n`-th power in $`K(X)` for $`n > 1`: its order at infinity is $`-1`,
+whereas the order of an $`n`-th power is divisible by $`n`. This supplies non-power coefficients
 for Laurent-series pole obstructions over rational function fields.
 -/
 
 public section
 
-/-- A polynomial has valuation at infinity less than `exp n` exactly when its degree is less
-than `n`. -/
+/-- A polynomial has valuation at infinity less than $`\exp n` exactly when its degree is less
+than {lean}`n`. -/
 theorem RatFunc.inftyValuation_algebraMap_lt_exp_iff {K : Type*} [Field K]
     [DecidableEq (RatFunc K)] {p : Polynomial K} {n : ℕ} :
     inftyValuation K (algebraMap (Polynomial K) (RatFunc K) p) < WithZero.exp (n : ℤ) ↔
@@ -34,7 +36,7 @@ theorem RatFunc.inftyValuation_algebraMap_lt_exp_iff {K : Type*} [Field K]
 
 namespace TauCeti
 
-/-- The rational-function variable is not an `n`-th power when `n > 1`. -/
+/-- The rational-function variable is not an {lean}`n`-th power when $`n > 1`. -/
 theorem ratFunc_pow_ne_X {K : Type*} [Field K] {n : ℕ} (hn : 1 < n)
     (b : RatFunc K) : b ^ n ≠ RatFunc.X := by
   classical

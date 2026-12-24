@@ -8,6 +8,9 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Congr
 public import TauCeti.FieldTheory.GaloisCohomology.Coefficients
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.DegreeTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-valued Galois cohomology of isomorphic fields
@@ -15,18 +18,19 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.Degree
 A field isomorphism transports the discrete unit modules of the chosen separable closures,
 continuous two-cocycles, and their explicit second cohomology groups. The group map is
 contravariant, and the coefficient map is covariant. Their compatibility follows from the
-conjugation equation for the chosen absolute-Galois-group equivalence. The same compatible pair
-also identifies Mathlib's canonical `continuousCohomology 2` groups, by
-`TauCeti.ContCohomology.continuousCohomologyMap2Equiv`, and the comparison with the explicit model
-carries one identification to the other
-(`RingEquiv.explicitH2AddEquivContinuousCohomology_unitsH2Congr`).
+conjugation equation for the chosen absolute-Galois-group equivalence. The same compatible pair also
+identifies Mathlib's canonical $`\operatorname{continuousCohomology}(2)` groups, by
+{name}`TauCeti.ContCohomology.continuousCohomologyMap2Equiv`, and the comparison with the explicit
+model carries one identification to the other
+({forward}`RingEquiv.explicitH2AddEquivContinuousCohomology_unitsH2Congr`).
 
 The compatible-pair construction is extracted from
-`TauCeti.ClassFieldTheory.brCongr` and specializes continuous cohomology's `cocyclesMap2`
-and `explicitMap2Equiv`.
-Both field universes remain independent. The lift to separable closures is chosen: the
-inverse below is the inverse of this supplied identification, rather than a separately
-chosen lift of the inverse field isomorphism.
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Congr")}`TauCeti.ClassFieldTheory.brCongr`
+and specializes continuous cohomology's
+{name (full := TauCeti.ContCohomology.cocyclesMap2)}`cocyclesMap2` and
+{name (full := TauCeti.ContCohomology.explicitMap2Equiv)}`explicitMap2Equiv`. Both field universes
+remain independent. The lift to separable closures is chosen: the inverse below is the inverse of
+this supplied identification, rather than a separately chosen lift of the inverse field isomorphism.
 -/
 
 public noncomputable section
@@ -135,7 +139,7 @@ theorem unitsH2Congr_symm_mk (e : K ≃+* L)
 
 /-- The absolute Galois group is locally compact, being compact and Hausdorff. Instance search
 does not find this within its default budget, so it is assembled here from the Krull topology
-being Hausdorff, as in `TauCeti.Algebra.CrossedProduct.Comparison`. -/
+being Hausdorff, as in {module -checked}`TauCeti.Algebra.CrossedProduct.Comparison`. -/
 local instance locallyCompactSpace_absoluteGaloisGroup {F : Type*} [Field F] :
     LocallyCompactSpace (AbsoluteGaloisGroup F) :=
   have : R1Space (AbsoluteGaloisGroup F) := @T2Space.r1Space _ _ krullTopology_t2
@@ -144,7 +148,7 @@ local instance locallyCompactSpace_absoluteGaloisGroup {F : Type*} [Field F] :
   WeaklyLocallyCompactSpace.locallyCompactSpace
 
 /-- A field isomorphism identifies Mathlib's canonical second continuous Galois cohomology groups
-with unit coefficients, along the same group and coefficient maps as `RingEquiv.unitsH2Congr`.
+with unit coefficients, along the same group and coefficient maps as {name}`RingEquiv.unitsH2Congr`.
 The field universes remain independent. -/
 def unitsContinuousH2Congr (e : K ≃+* L) :
     continuousCohomology 2 (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K)) ≃+
@@ -162,8 +166,8 @@ theorem unitsContinuousH2Congr_apply (e : K ≃+* L)
         e.unitsCoeffCongr_smul x :=
   continuousCohomologyMap2Equiv_apply _ _ _ _ _ _ _ x
 
-/-- The comparison of the explicit `H²` with Mathlib's continuous cohomology carries explicit
-field transport `RingEquiv.unitsH2Congr` to canonical field transport. -/
+/-- The comparison of the explicit $`H^2` with Mathlib's continuous cohomology carries explicit
+field transport {name}`RingEquiv.unitsH2Congr` to canonical field transport. -/
 @[simp]
 theorem explicitH2AddEquivContinuousCohomology_unitsH2Congr (e : K ≃+* L)
     (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
